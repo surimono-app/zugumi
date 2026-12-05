@@ -23,7 +23,7 @@ This produces a `zugumi-<version>.tgz` archive. Install that file into your
 application with your package manager, for example:
 
 ```sh
-npm install /path/to/zugumi-0.1.0-rc.28.tgz
+npm install /path/to/zugumi-0.1.0-rc.29.tgz
 ```
 
 The package includes compiled JavaScript, TypeScript declarations, English

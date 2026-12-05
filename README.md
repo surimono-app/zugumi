@@ -6,7 +6,7 @@ Zugumi lays out diagrams for a real text area, such as an A4 or A5 page, while p
 
 The project is a **v0.1 release candidate**. It runs offline after its JavaScript assets and fonts are available. A host application does not need Node.js, Bun, a server, or a remote rendering service at runtime.
 
-[Host API](docs/api.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC28 changes](docs/releases/rc28.md) · [MIT license amendment](docs/releases/rc28-mit.md)
+[Host API](docs/api.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC29 changes](docs/releases/rc29.md)
 
 ## What it does
 
@@ -113,7 +113,7 @@ Explicit host options take precedence over manuscript options. Page dimensions, 
 
 The source repository retains the development fixtures and license sources. The RC27 baseline includes 26 supported declaration families and 360 engineering manuscripts. Historical acceptance reports, original design documents, and large rendered artifacts remain in the full-history handoff. These earlier records describe their own releases only; they are not a claim that later source changes reran those checks.
 
-RC28 adds conservative sequence-message spacing, removal of excessive empty caption bands, a typed ES module entry, and an English offline playground. See [the release notes](docs/releases/rc28.md) for results and retained limitations. The full measured RC27/RC28 comparison is available in the corresponding development handoff.
+RC29 fits ER tables with authored multiline headings, recovers safe sequence-caption space at natural identifier boundaries, makes selected flowchart connectors more compact, and isolates asynchronous rendering requests. It also establishes the public GitHub source and reproducible source exports. See [the release notes](docs/releases/rc29.md) for behavior and retained limits, and [the source export guide](docs/public-source.md) for the exact public-tree policy. Earlier [RC28 changes](docs/releases/rc28.md) remain documented separately.
 
 Maintained guides and new contributions use English. Japanese layout fixtures remain in the source repository. Original Japanese design and release records remain unchanged in the historical handoff.
 

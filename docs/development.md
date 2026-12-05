@@ -82,9 +82,52 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
+## Current RC29 acceptance
+
+Build the current distribution and retain the actual MIT-amended RC28 `dist/`
+as a separate baseline. The compact handoff includes it at `baselines/rc28/dist`.
+A public clone needs this baseline from the handoff before running the focused
+before/after comparisons; its normal source checks do not need that archive.
+
+```sh
+bun run build
+python tests/inspect_bundle.py
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc29.zip
+python scripts/reproduce_rc29.py \
+  --previous-dist /path/to/rc28/dist \
+  --runtime /tmp/zugumi-runtime-rc29.zip \
+  --output evidence/rc29/my-acceptance-run
+python scripts/make_rc29_report.py \
+  --evidence evidence/rc29/my-acceptance-run \
+  --output evidence/rc29 --pdf
+```
+
+Use a **new acceptance directory for every attempt**. The runner refuses an
+existing directory, preserves failed logs, and hashes the tested assets, source,
+measurement tools, manuscripts, manifests, browser lock, and playground inputs
+throughout the run. An edit during acceptance stops the run. Git metadata is
+optional, so an extracted compact source archive can run the same checks.
+
+The serial stages cover ER headings, compact flowchart connectors, natural
+sequence-caption columns, request isolation and cancellation, module and
+playground consumers, the extracted runtime, and all 360 catalogue manuscripts
+at A4 and A5 in both browsers. `--only <stage-name>` is an explicitly partial
+run and cannot be reported as full acceptance. The pinned browser and font
+environment is required.
+
+The retained RC28 catalogue was measured before the MIT amendment. It remains
+unchanged. The runner verifies the separate byte comparison proving that the
+amendment only changed the original-code license banner and left executable
+content identical. Focused comparisons execute the actual MIT-amended bundle.
+New measurements always identify the current build; historical observations
+are never presented as freshly executed tests.
+
+The [offline exporter](public-source.md) can produce and verify the exact public
+source tree without network access, credentials, or the full recovered history.
+
 ## Historical archives
 
-### Current RC28 acceptance
+### Archived RC28 acceptance
 
 Build the current distribution and keep the actual RC27 `dist/` directory
 separately. The runner checks the baseline SHA-256 before executing and binds
