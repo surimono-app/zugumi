@@ -280,13 +280,13 @@ def verify_export(directory):
 
 def export_public_source(destination, *, repository=ROOT, ref="HEAD"):
     repository = Path(repository).resolve(strict=True)
-    worktree = Path(git(repository, "rev-parse", "--show-toplevel").decode().strip()).resolve()
+    worktree = Path(git(repository, "rev-parse", "--show-toplevel").decode().rstrip("\n")).resolve()
     requested = Path(destination).absolute()
     if requested.is_symlink() or requested.exists():
         raise ValueError("Export destination already exists; choose a new directory.")
     parent = requested.parent.resolve(strict=True)
     destination = parent / requested.name
-    common = Path(git(repository, "rev-parse", "--git-common-dir").decode().strip())
+    common = Path(git(repository, "rev-parse", "--git-common-dir").decode().rstrip("\n"))
     common = (repository / common).resolve() if not common.is_absolute() else common.resolve()
     if any(destination == root or root in destination.parents for root in (worktree, common)):
         raise ValueError("Export destination must be outside the source checkout and Git metadata.")

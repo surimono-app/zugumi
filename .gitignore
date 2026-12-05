@@ -3,10 +3,9 @@ dist/
 /coverage/
 .DS_Store
 
-# These files are part of this project's public development guide.
+# Keep the contributor guide public; historical notes belong to the handoff.
 !/AGENTS.md
-!/.docs/
-!/.docs/*.md
+/.docs/
 
 __pycache__/
 *.py[cod]
