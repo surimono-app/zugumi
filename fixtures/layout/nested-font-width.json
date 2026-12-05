@@ -1,0 +1,111 @@
+{
+  "direction": "LR",
+  "nodes": [
+    {
+      "id": "N2",
+      "parentId": "F",
+      "shape": "diamond",
+      "label": "原稿に組む"
+    },
+    {
+      "id": "N0",
+      "parentId": "D",
+      "shape": "stadium",
+      "label": "海辺を取材",
+      "cssStyles": ["stroke:#9b352c", "stroke-width:5px"]
+    },
+    {
+      "id": "N1",
+      "parentId": "D",
+      "shape": "circle",
+      "label": "写真を選ぶ"
+    },
+    {
+      "id": "N5",
+      "shape": "stadium",
+      "label": "地図を公開"
+    },
+    {
+      "id": "N4",
+      "parentId": "P",
+      "shape": "rounded",
+      "label": "配布",
+      "cssStyles": ["stroke:#9b352c", "stroke-width:2.5px"]
+    },
+    {
+      "id": "N3",
+      "parentId": "P",
+      "shape": "rect",
+      "label": "校正"
+    },
+    {
+      "id": "F",
+      "isGroup": true,
+      "dir": "RL",
+      "label": "編集部"
+    },
+    {
+      "id": "D",
+      "parentId": "F",
+      "isGroup": true,
+      "dir": "TB",
+      "label": "取材"
+    },
+    {
+      "id": "P",
+      "isGroup": true,
+      "dir": "RL",
+      "label": "出版"
+    }
+  ],
+  "edges": [
+    {
+      "id": "L_N0_N1_0",
+      "start": "N0",
+      "end": "N1",
+      "pattern": "dotted",
+      "arrowTypeStart": "none",
+      "arrowTypeEnd": "arrow_point"
+    },
+    {
+      "id": "L_N1_N2_0",
+      "start": "N1",
+      "end": "N2",
+      "pattern": "normal",
+      "arrowTypeStart": "none",
+      "arrowTypeEnd": "arrow_point"
+    },
+    {
+      "id": "L_N0_N2_0",
+      "start": "N0",
+      "end": "N2",
+      "pattern": "thick",
+      "arrowTypeStart": "none",
+      "arrowTypeEnd": "arrow_point"
+    },
+    {
+      "id": "L_N2_N3_0",
+      "start": "N2",
+      "end": "N3",
+      "pattern": "normal",
+      "arrowTypeStart": "arrow_cross",
+      "arrowTypeEnd": "arrow_cross"
+    },
+    {
+      "id": "L_N3_N4_0",
+      "start": "N3",
+      "end": "N4",
+      "pattern": "normal",
+      "arrowTypeStart": "none",
+      "arrowTypeEnd": "none"
+    },
+    {
+      "id": "L_N1_N5_0",
+      "start": "N1",
+      "end": "N5",
+      "pattern": "normal",
+      "arrowTypeStart": "arrow_cross",
+      "arrowTypeEnd": "arrow_cross"
+    }
+  ]
+}

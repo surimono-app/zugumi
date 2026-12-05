@@ -1,0 +1,15 @@
+flowchart TB
+  client[店舗画面] --> entry
+  subgraph app[注文アプリケーション]
+    entry[注文を受理] --> check[入力を検証]
+    subgraph tx[保存トランザクション]
+      save[(注文台帳)] --> planned[(通知予定)]
+    end
+    check --> save
+    planned --> reply[注文番号を返す]
+  end
+  subgraph delivery[通知サービス]
+    worker[未送信を取得] --> send[通知を配信]
+  end
+  planned -.-> worker
+  reply --> client

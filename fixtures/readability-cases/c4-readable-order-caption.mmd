@@ -1,0 +1,10 @@
+C4Container
+Person(customer, "購入を希望するお客様", "購入したい商品と配送先を入力する利用者")
+System_Boundary(shop, "商品販売と注文管理を担当する電子商取引システム") {
+ Container(web, "購入手続き画面", "Vue / TypeScript", "カートの内容と配送先と支払い方法を確認して注文を確定する")
+ Container(api, "注文受付API", "Ruby / Rails", "注文情報を検証して在庫を引き当て支払いの承認を処理する")
+ ContainerDb(db, "注文保存データベース", "MySQL", "確定した注文と明細と状態変更履歴を永続化する")
+}
+Rel(customer, web, "購入する商品を選択して配送先を登録する")
+Rel(web, api, "注文を確定するための申請を送信する", "HTTPS")
+Rel(api, db, "注文と配送予定をトランザクション内で保存する", "SQL")

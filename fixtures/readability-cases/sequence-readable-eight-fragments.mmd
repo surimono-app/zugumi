@@ -1,0 +1,23 @@
+sequenceDiagram
+participant P0 as 担当1
+participant P1 as 担当2
+participant P2 as 担当3
+participant P3 as 担当4
+participant P4 as 担当5
+participant P5 as 担当6
+participant P6 as 担当7
+participant P7 as 担当8
+P0->>P1: 検証を依頼
+activate P1
+alt 更新が可能
+P1->>P2: 台帳へ保存
+P2-->>P1: 保存結果
+else 差し戻し
+P1-->>P0: 理由を返す
+end
+par 記録
+P1->>P6: 監査記録
+and 通知
+P1->>P7: 結果を通知
+end
+deactivate P1

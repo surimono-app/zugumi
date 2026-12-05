@@ -1,0 +1,11 @@
+C4Deployment
+  Deployment_Node(site, "店舗内", "拠点") {
+    Deployment_Node(edge, "店頭端末", "Linux") {
+      Container(pos, "精算画面", "Web", "販売額を入力")
+    }
+  }
+  Deployment_Node(office, "本部", "クラウド") {
+    Container(api, "売上集計", "Rails", "日次売上を集計")
+  }
+  Rel(pos, api, "売上を送信")
+  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

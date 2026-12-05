@@ -1,0 +1,13 @@
+gantt
+  title 互換期間を持つ移行
+  dateFormat YYYY-MM-DD
+  axisFormat %m/%d
+  section データ
+  互換APIを配布 :api, 2026-04-06, 2d
+  データ補完 :backfill, after api, 4d
+  section 画面
+  新画面を試験 :ui, 2026-04-08, 3d
+  全体へ展開 :rollout, after ui, 2d
+  section 照合
+  更新結果を照合 :check, after backfill, 2d
+  旧経路を停止 :milestone, after check, 0d

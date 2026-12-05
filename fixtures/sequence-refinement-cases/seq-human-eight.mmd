@@ -1,0 +1,18 @@
+sequenceDiagram
+actor P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+participant P3 as 在庫管理
+participant P4 as 決済処理
+participant P5 as 配送手配
+participant P6 as 通知配信
+actor P7 as 監査記録
+P0->>P1: 相談内容を登録
+P1->>P7: 担当者へ相談
+alt 内容を確認できる
+P7-->>P1: 対応内容を返す
+P1->>P2: 受付を記録
+else 追加説明が必要
+P7-->>P0: 詳細を確認
+end
+P1-->>P0: 受付結果を連絡

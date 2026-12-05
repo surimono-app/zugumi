@@ -1,0 +1,6 @@
+flowchart TB
+  create[新索引を作成] --> start[開始位置を保存]
+  start --> load[全件を投入] --> replay[差分を再生]
+  replay --> compare{照合結果}
+  compare -->|一致| swap[参照名を切替]
+  compare -->|差あり| keep[旧索引を継続]

@@ -1,0 +1,20 @@
+flowchart BT
+  subgraph loans["貸出"]
+    req(["申請"])
+    card["登録票<br/>受付番号"]
+    loan["貸出を記す"]
+    receipt(["控えを渡す"])
+  end
+  subgraph returns["返却"]
+    give(["返却受付"])
+    test{"破損は？"}
+    repair["修理を記録"]
+    shelf(["棚へ戻す"])
+  end
+  req --> card
+  card --> loan
+  loan --> receipt
+  give --> test
+  test -.->|あり| repair
+  test -->|なし| shelf
+  repair --> shelf

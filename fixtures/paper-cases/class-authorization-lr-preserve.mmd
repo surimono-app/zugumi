@@ -1,0 +1,16 @@
+classDiagram
+ direction LR
+ class AccessRequest {
+  +String subjectIdentifier
+  +String resourceIdentifier
+ }
+ class PermissionPolicy {
+  +String policyIdentifier
+  +evaluate(request) Decision
+ }
+ class PolicyDecision {
+  +Boolean permitted
+  +String reasonCode
+ }
+ AccessRequest --> PermissionPolicy : evaluates
+ PermissionPolicy --> PolicyDecision : returns

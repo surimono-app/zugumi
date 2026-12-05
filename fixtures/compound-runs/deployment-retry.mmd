@@ -1,0 +1,24 @@
+flowchart LR
+  %% zugumi: fold=branches lanes=4 style=return
+  subgraph build["成果物の準備"]
+    checkout["変更を取得"]
+    deps["依存を解決"]
+    lint["静的解析"]
+    unit["単体テスト"]
+    compile["ビルド"]
+    sign["署名"]
+    store["成果物を保存"]
+  end
+  subgraph prod["本番反映"]
+    fetch["成果物を取得"]
+    verify["署名を検査"]
+    deploy["一部に配信"]
+    watch["監視値を確認"]
+    expand["全体に配信"]
+    audit["監査記録"]
+    close["結果を通知"]
+  end
+  checkout --> deps --> lint --> unit --> compile --> sign --> store
+  store --> fetch --> verify --> deploy --> watch --> expand --> audit --> close
+  watch -.->|復旧後に再試行| deploy
+  style deploy stroke:#753b2c,stroke-width:3px

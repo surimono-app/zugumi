@@ -1,0 +1,14 @@
+gitGraph
+  commit id: "base"
+  branch feature
+  checkout feature
+  commit id: "work"
+  checkout main
+  branch hotfix
+  checkout hotfix
+  commit id: "patch"
+  checkout main
+  merge hotfix tag: "v1.1"
+  checkout feature
+  merge main
+  commit id: "resume"

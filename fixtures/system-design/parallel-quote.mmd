@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant A as 見積API
+  participant S as 運賃計算
+  participant I as 在庫照会
+  par 配送費
+    A->>S: 地域と重量
+    S-->>A: 配送料
+  and 在庫数
+    A->>I: 商品と数量
+    I-->>A: 引当可能数
+  end
+  Note over A: 見積結果を確定

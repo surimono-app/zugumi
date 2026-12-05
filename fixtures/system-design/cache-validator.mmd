@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant C as 一覧画面
+  participant A as API
+  C->>A: 初回の取得
+  A-->>C: 本文とETag
+  C->>A: If-None-Match
+  alt 版が同じ
+    A-->>C: 304
+  else 更新あり
+    A-->>C: 200と新しいETag
+  end

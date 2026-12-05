@@ -1,0 +1,8 @@
+flowchart TB
+  read[進捗IDを読む] --> scan[次の行を取得]
+  scan --> exist{行あり}
+  exist -->|はい| patch[値を補完]
+  patch --> pos[進捗IDを更新]
+  pos --> seal[一緒に確定]
+  seal --> scan
+  exist -->|いいえ| done[補完を終了]

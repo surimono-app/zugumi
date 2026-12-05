@@ -1,0 +1,19 @@
+sequenceDiagram
+participant P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+participant P3 as 在庫管理
+participant P4 as 決済処理
+participant P5 as 配送手配
+participant P6 as 通知配信
+participant P7 as 監査記録
+Note over P0,P7: この例の情報は架空の検証用データ
+P0->>+P1: 受付
+P1->>+P1: 記録
+P1-->>-P1: 結果
+opt 確認の継続が必要
+P1->>P2: 調査
+P2-->>P1: 回答
+end
+P1->>P7: 通知
+P1-->>-P0: 完了

@@ -1,0 +1,15 @@
+flowchart TD
+  subgraph edit["編集"]
+    direction TB
+    draft["起稿"]
+    send["提出"]
+  end
+  subgraph proof["校閲"]
+    direction TB
+    check["照合"]
+    pass["採用"]
+  end
+  draft --> send
+  send --> check
+  check -.->|訂正| draft
+  check -->|確認済| pass

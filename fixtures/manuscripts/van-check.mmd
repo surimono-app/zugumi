@@ -1,0 +1,5 @@
+flowchart RL
+  start["出庫前点検"] --> test{"警告灯は？"}
+  test -->|点灯| adjust["整備"]
+  adjust -. 再点検 .-> test
+  test -->|消灯| release["出庫"]

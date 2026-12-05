@@ -1,0 +1,30 @@
+{
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "formatter": {
+    "indentStyle": "space"
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/comparison/vendor",
+      "!!**/integration/surimono/upstream",
+      "!!**/evidence",
+      "!!**/licenses",
+      "!!**/comparison/snapshots",
+      "!!**/comparison/catalog.js",
+      "!!**/comparison/font-data.js",
+      "!!**/tests/elk-0.9.3-tools-lock.json"
+    ]
+  }
+}

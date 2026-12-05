@@ -1,0 +1,16 @@
+classDiagram
+  %% zugumi: orientation=auto
+ direction LR
+ class CheckoutService {
+  +completePayment() Receipt
+ }
+ class PaymentGateway {
+  <<interface>>
+  +authorize(amount) Result
+ }
+ class BankGateway {
+  +String merchantIdentifier
+  +authorize(amount) Result
+ }
+ CheckoutService ..> PaymentGateway : depends
+ PaymentGateway <|.. BankGateway : implements

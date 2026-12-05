@@ -1,0 +1,10 @@
+architecture-beta
+  group app(server)[Service]
+  group ops(cloud)[Monitoring]
+  service api(server)[API] in app
+  service agent(server)[Collector] in ops
+  service stats(database)[Metrics] in ops
+  service traces(disk)[Traces] in ops
+  api:R -- L:agent
+  agent:T -- B:stats
+  agent:R -- L:traces

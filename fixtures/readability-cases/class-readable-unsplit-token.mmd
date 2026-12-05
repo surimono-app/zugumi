@@ -1,0 +1,9 @@
+classDiagram
+ direction TB
+ class TransactionReference {
+  +String identifierwithoutwordboundariesforlegacypaymentsystemtransactioncompatibility
+ }
+ class Record {
+  +String reference
+ }
+ TransactionReference --> Record : identifies

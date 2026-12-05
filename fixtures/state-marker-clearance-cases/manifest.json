@@ -1,0 +1,29 @@
+{
+  "description": "RC21の状態図。LR/RL/TBの曲線、文字背景と矢印の実形状の境界を確認する。",
+  "cases": [
+    {
+      "id": "state-marker-clearance-lr",
+      "title": "戻り線と矢印に近い遷移条件",
+      "type": "stateDiagram-v2",
+      "purpose": "遷移の線だけを文字の下で隠し、矢印・別の線・状態の位置を保持する。",
+      "check": "原稿、全ての既存図形と線、矢印の塗りと線幅、固定組版、A4/A5の寸法を確認する。",
+      "anchors": ["AuthenticationService", "TokenValidator", "token received"]
+    },
+    {
+      "id": "state-marker-clearance-rl",
+      "title": "逆方向の矢印に近い遷移条件",
+      "type": "stateDiagram-v2",
+      "purpose": "遷移の線だけを文字の下で隠し、矢印・別の線・状態の位置を保持する。",
+      "check": "原稿、全ての既存図形と線、矢印の塗りと線幅、固定組版、A4/A5の寸法を確認する。",
+      "anchors": ["AuthenticationService", "TokenValidator", "token received"]
+    },
+    {
+      "id": "state-marker-clearance-tb",
+      "title": "縦方向の曲線と遷移条件",
+      "type": "stateDiagram-v2",
+      "purpose": "遷移の線だけを文字の下で隠し、矢印・別の線・状態の位置を保持する。",
+      "check": "原稿、全ての既存図形と線、矢印の塗りと線幅、固定組版、A4/A5の寸法を確認する。",
+      "anchors": ["AuthenticationService", "TokenValidator", "request received"]
+    }
+  ]
+}

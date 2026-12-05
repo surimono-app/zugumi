@@ -1,0 +1,6 @@
+flowchart LR
+  %% zugumi: lanes=3 style=return
+  choose[復元点] --> target[隔離先作成]
+  target --> base[基準復元] --> logs[差分再生]
+  logs --> verify[検査]
+  verify --> report[記録]

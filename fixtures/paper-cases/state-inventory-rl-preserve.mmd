@@ -1,0 +1,10 @@
+stateDiagram-v2
+ direction RL
+ state "在庫の仮押さえ" as Reserved
+ state "注文の確定済み" as Committed
+ state "在庫の解放済み" as Released
+ [*] --> Reserved
+ Reserved --> Committed : 支払いの承認を受信
+ Reserved --> Released : 有効期限を超過
+ Released --> [*]
+ Committed --> [*]

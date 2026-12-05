@@ -1,0 +1,9 @@
+flowchart LR
+  begin["入力"]
+  store[("原本を保存")]
+  verify["検証"]
+  done("確定")
+  begin --> store
+  store --> verify
+  verify --> done
+  done -.->|再検証| store

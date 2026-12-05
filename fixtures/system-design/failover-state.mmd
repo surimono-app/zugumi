@@ -1,0 +1,10 @@
+stateDiagram-v2
+  state "主系で運転" as Primary
+  state "書込を停止" as Freeze
+  state "待機系を昇格" as Promote
+  state "旧主系を再同期" as Resync
+  [*] --> Primary
+  Primary --> Freeze: 異常を確認
+  Freeze --> Promote: 書込停止を確認
+  Promote --> Resync: 新主系が稼働
+  Resync --> Primary: 冗長化を回復

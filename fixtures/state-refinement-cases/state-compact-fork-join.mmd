@@ -1,0 +1,14 @@
+stateDiagram-v2
+ direction LR
+ state Fork <<fork>>
+ state Join <<join>>
+ state "内容を確認する" as Content
+ state "公開条件を確認する" as Policy
+ state "公開を完了する" as Published
+ [*] --> Fork
+ Fork --> Content
+ Fork --> Policy
+ Content --> Join : 内容の確認が完了
+ Policy --> Join : 条件の確認が完了
+ Join --> Published : すべての確認が完了
+ Published --> [*]

@@ -1,0 +1,8 @@
+C4Component
+ Container_Boundary(api, "申請内容の確認") {
+  Component(entry, "申請受付", "Controller", "変更内容を受け取る")
+  Component(policy, "権限の判定", "Policy", "対象組織の操作権限を調べる")
+  Component(save, "変更の記録", "Repository", "判定後に履歴を保存する")
+ }
+ Rel(entry, policy, "対象と操作を伝えて変更の許可を確認する", "Ruby / Policy call")
+ Rel(policy, save, "許可された変更と判定の根拠を保存する", "SQL / Transaction")

@@ -1,0 +1,13 @@
+sequenceDiagram
+participant U as 注文者
+participant A as 注文API
+participant P as 決済サービス
+Note over U,P: 支払い結果を確認できない場合には同じ冪等性キーを使用して再照会する
+U->>A: 注文を確定
+alt 決済が成功する
+A->>P: 支払いを承認
+P-->>A: 承認済み
+else 支払額が利用上限を超過している
+P-->>A: 利用上限を通知
+A-->>U: 別の支払い方法を案内
+end

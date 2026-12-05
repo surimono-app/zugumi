@@ -1,0 +1,27 @@
+flowchart RL
+  %% zugumi: fold=branches lanes=4 style=return
+  subgraph release["リリースパイプライン"]
+    subgraph build["ビルドと検証"]
+      revision["対象コミットを固定"]
+      lockfile["依存を復元"]
+      lint["静的解析"]
+      unit["単体テスト"]
+      contract["契約テスト"]
+      compile["イメージをビルド"]
+      sign["署名を付与"]
+      registry["レジストリへ保存"]
+    end
+    subgraph deploy["本番への配信"]
+      resolve["ダイジェストを照合"]
+      plan["配信計画を承認"]
+      canary["一部へ配信"]
+      observe["エラー率を確認"]
+      expand["全体へ配信"]
+      tag["公開タグを付与"]
+      audit["監査記録を保存"]
+      report["変更履歴を更新"]
+    end
+  end
+  revision --> lockfile --> lint --> unit --> contract --> compile --> sign --> registry
+  registry --> resolve --> plan --> canary --> observe --> expand --> tag --> audit --> report
+  revision -.->|コミットID| audit

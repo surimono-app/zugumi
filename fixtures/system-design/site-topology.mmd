@@ -1,0 +1,10 @@
+architecture-beta
+  group edge(cloud)[Public]
+  group core(server)[Private]
+  service gateway(internet)[Gateway] in edge
+  service api(server)[API] in core
+  service db(database)[Primary] in core
+  service objects(disk)[Files] in core
+  gateway:R -- L:api
+  api:R -- L:db
+  api:B -- T:objects

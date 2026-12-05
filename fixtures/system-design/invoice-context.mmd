@@ -1,0 +1,7 @@
+C4Context
+  Person(staff, "経理担当", "入金差額を確認")
+  System(bill, "請求台帳", "請求と消込を記録")
+  System_Ext(bank, "銀行明細", "着金情報を提供")
+  Rel(staff, bill, "差額を承認")
+  Rel(bank, bill, "入金を通知")
+  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

@@ -1,0 +1,16 @@
+flowchart TB
+  subgraph atelier["作業場"]
+    direction TB
+    subgraph bind["製本係"]
+      direction TB
+      glue["糊付け"]
+      dry["乾燥"]
+      bindup["製本"]
+    end
+    subgraph stock["在庫係"]
+      direction TB
+      pack["梱包"]
+    end
+  end
+  glue --> dry
+  dry --> bindup

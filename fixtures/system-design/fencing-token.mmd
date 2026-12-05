@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant O as 旧担当
+  participant N as 新担当
+  participant D as 保存先
+  N->>D: 世代8で更新
+  D-->>N: 確定
+  O->>D: 世代7で更新
+  D-->>O: 古い世代を拒否

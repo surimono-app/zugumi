@@ -1,0 +1,11 @@
+flowchart LR
+  %% zugumi: lanes=2 style=return fit=auto
+  n0["01 注文APIで受付"]
+  n1["02 入力JSONを検証"]
+  n2["03 OrderServiceで照会"]
+  n3["04 注文記録を保存"]
+  n4["05 HTTP応答を作成"]
+  n5["06 通知APIを呼出"]
+  n6["07 結果JSONを照合"]
+  n7["08 監査記録を保存"]
+  n0 --> n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7

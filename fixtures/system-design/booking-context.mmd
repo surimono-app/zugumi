@@ -1,0 +1,7 @@
+C4Context
+  Person(staff, "受付担当", "来店日時を登録する")
+  System(book, "予約台帳", "来店枠と受付履歴を管理")
+  System_Ext(notice, "通知サービス", "確認メールを配信")
+  Rel(staff, book, "予約を登録")
+  Rel(book, notice, "予約を通知")
+  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

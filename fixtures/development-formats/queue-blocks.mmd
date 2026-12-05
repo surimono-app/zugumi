@@ -1,0 +1,8 @@
+block-beta
+    columns 3
+    api["API"] q["キュー"] run["ワーカー"]
+    batch["バッチ"] space store[("保存先")]
+    api --> q
+    batch --> q
+    q --> run
+    run --> store

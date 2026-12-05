@@ -1,0 +1,83 @@
+{
+  "description": "RC24の条件名に必要な列幅、作者空行、遠隔メッセージと適用しない構造を確認する8原稿。",
+  "cases": [
+    {
+      "id": "seq-lane-middle-both",
+      "title": "中央の両側活性と列間の余白",
+      "type": "sequenceDiagram",
+      "purpose": "中央の条件名に必要な幅を確保し、隣接する参加者の順序を保つ。",
+      "check": "A4/A5と固定組版で原文・作者改行・参加者順・矢印の始終点・条件枠の所属を照合し、条件文字と背景が活性区間・メッセージ・枠に接触しないことを実測する。",
+      "anchors": ["check", "reserve", "repair", "complete"]
+    },
+    {
+      "id": "seq-lane-right-both",
+      "title": "右寄りの両側活性",
+      "type": "sequenceDiagram",
+      "purpose": "A4では右寄りの条件区間へ余白を配分する。A5では遠隔返信の文字を途中の参加者線に重ねないため、既存配置と可読性診断を保持する。",
+      "check": "A4の条件行と罫の非接触、A5の既存文字サイズと診断、両紙の遠隔メッセージと参加者線の接触相手を照合する。",
+      "anchors": ["check", "reserve", "repair", "complete"],
+      "expectedWarnings": {
+        "A5": ["native-label-readability"]
+      }
+    },
+    {
+      "id": "seq-lane-left-both",
+      "title": "左寄りの両側活性",
+      "type": "sequenceDiagram",
+      "purpose": "左寄りの条件枠と長い返信を持つ境界例。遠隔メッセージの文字が新たな参加者線に重ならないよう列配分を採用せず、既存の可読性診断を保持する。",
+      "check": "A4/A5と固定組版で原文、文字、参加者、遠隔メッセージの始終点と参加者線の接触相手、活性区間、条件枠の所属を保持する。条件名の注意は残す。",
+      "anchors": ["check", "reserve", "repair", "complete"],
+      "expectedWarnings": {
+        "A4": ["native-label-readability"],
+        "A5": ["native-label-readability"]
+      }
+    },
+    {
+      "id": "seq-lane-authored-blank",
+      "title": "作者の空行と条件枠のタブ",
+      "type": "sequenceDiagram",
+      "purpose": "作者の3行と中間の空行を保持し、タブ右の余白を使って次のメッセージと接触しない位置に置く。",
+      "check": "A4/A5と固定組版で原文・作者改行・参加者順・矢印の始終点・条件枠の所属を照合し、条件文字と背景が活性区間・メッセージ・枠に接触しないことを実測する。",
+      "anchors": ["check", "reserve", "repair", "complete"]
+    },
+    {
+      "id": "seq-lane-nested-control",
+      "title": "入れ子の条件枠の保護",
+      "type": "sequenceDiagram",
+      "purpose": "親子の枠の所属と境界を保持する。安全を確認できない幅変更は適用しない。",
+      "check": "A4/A5と固定組版で原文・作者改行・参加者順・矢印の始終点・条件枠の所属を照合し、条件文字と背景が活性区間・メッセージ・枠に接触しないことを実測する。",
+      "anchors": ["check", "reserve", "repair", "complete"]
+    },
+    {
+      "id": "seq-lane-remote-control",
+      "title": "遠隔メッセージの必要幅",
+      "type": "sequenceDiagram",
+      "purpose": "条件名の余白を増やす場合も遠隔メッセージの文字幅と矢頭の余白を保つ。 A5では遠隔メッセージの余白を守るため列配分を採用せず、既存の条件名の注意を残す。",
+      "check": "A4では条件文字と罫の非接触を確認する。A5では既存の文字サイズ、端点、条件名の可読性診断を保持し、新たな接触を増やさない。",
+      "anchors": ["check", "reserve", "repair", "complete"],
+      "expectedWarnings": {
+        "A5": ["native-label-readability"]
+      }
+    },
+    {
+      "id": "seq-lane-self-control",
+      "title": "自己メッセージを含む対照",
+      "type": "sequenceDiagram",
+      "purpose": "経路の意味を推測して横配置を変更せず、既存の自己メッセージを保持する。 条件名と罫の接触は残る対照であり、解消例には含めない。",
+      "check": "A4/A5と固定組版の既存幾何、自己メッセージ経路、参加者と活性区間、可読性診断を保持する。新しい列配分は適用しない。",
+      "anchors": ["check", "reserve", "repair", "complete"],
+      "expectedWarnings": {
+        "A4": ["native-label-readability"],
+        "A5": ["native-label-readability"]
+      }
+    },
+    {
+      "id": "seq-lane-japanese-control",
+      "title": "日本語条件と活性区間の空き",
+      "type": "sequenceDiagram",
+      "purpose": "日本語の条件名を活性区間から離し、文字の大きさを保ちながら読みやすい幅を確保する。",
+      "check": "A4/A5で条件の文字と約物、参加者順、送受信者、条件枠の所属と非接触を照合する。固定組版は元の配置を保つ。",
+      "anchors": ["check", "reserve", "repair", "complete"]
+    }
+  ]
+}

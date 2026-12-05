@@ -1,0 +1,17 @@
+classDiagram
+  direction TB
+  class Order {
+    +String number
+    +total() Money
+    +confirm()
+  }
+  class OrderLine {
+    +int quantity
+    +subtotal() Money
+  }
+  class Money {
+    +int amount
+    +String currency
+  }
+  Order "1" *-- "1..*" OrderLine : lines
+  OrderLine --> Money : unitPrice

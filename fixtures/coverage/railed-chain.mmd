@@ -1,0 +1,9 @@
+flowchart TB
+  subgraph cab["保管"]
+    direction TB
+    check["点検"]
+    hold["仮置"]
+    lock["施錠"]
+  end
+  check ---> hold
+  hold ==> lock

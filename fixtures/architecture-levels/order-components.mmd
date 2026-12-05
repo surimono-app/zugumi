@@ -1,0 +1,9 @@
+C4Component
+  Container_Boundary(api, "注文API") {
+    Component(entry, "受付処理", "Controller", "入力を検証")
+    Component(total, "金額計算", "Service", "税額を計算")
+    Component(save, "注文保存", "Repository", "伝票を登録")
+  }
+  Rel(entry, total, "合計を依頼")
+  Rel(total, save, "金額を渡す")
+  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

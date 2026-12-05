@@ -1,0 +1,10 @@
+stateDiagram-v2
+ direction RL
+ state "編集内容を確認中" as Review
+ state "公開の承認待ち" as Approval
+ state "公開済みの原稿" as Published
+ [*] --> Review
+ Review --> Approval : 内容の確認が完了
+ Approval --> Review : 修正箇所を差し戻す
+ Approval --> Published : 担当者が承認
+ Published --> [*]

@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant U as 注文内容を入力する利用者
+ participant A as 注文受付を担当するAPI
+ participant I as 在庫を確保するサービス
+ participant P as 決済の承認を行うサービス
+ participant D as 配送予定を決めるサービス
+ U->>A: 商品と配送先を確認して注文を送信
+ A->>I: 注文数量を仮押さえ
+ I-->>A: 在庫の確保結果
+ A->>P: 同じ取引番号で決済を承認
+ P-->>A: 承認した金額と取引番号
+ A->>D: 出荷可能日から配送予定を取得
+ D-->>A: 配送予定日時
+ A-->>U: 注文の確定結果と配送予定を表示

@@ -1,0 +1,9 @@
+flowchart BT
+  begin(["受付開始"])
+  check("確認する")
+  retry("再試行")
+  done(["受付完了"])
+  begin --> check
+  check -->|保留| retry
+  check -->|完了| done
+  retry --> begin

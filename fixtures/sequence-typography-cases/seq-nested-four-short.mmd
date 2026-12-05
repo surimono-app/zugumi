@@ -1,0 +1,16 @@
+sequenceDiagram
+participant P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+participant P3 as 在庫管理
+P0->>+P1: 開始
+loop 結果が確定するまで
+alt 対象が存在する
+P1->>P2: 検索
+P2-->>P1: 結果
+else 再調査が必要
+P1->>P3: 調査
+P3-->>P1: 報告
+end
+end
+P1-->>-P0: 完了

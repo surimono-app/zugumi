@@ -1,0 +1,24 @@
+flowchart LR
+  open(["受入"])
+  arrive["入港を確認"]
+  post["船名を記録"]
+  tag["番号を付ける"]
+  load["荷を数える"]
+  temp["品温を測る"]
+  count["数量を照合"]
+  note["伝票を起こす"]
+  mark["受領を記す"]
+  print["控えを印刷"]
+  move["台帳に転記"]
+  close(["完了"])
+  open --> arrive
+  arrive --> post
+  post --> tag
+  tag -.->|船別| load
+  load --> temp
+  temp --> count
+  count --> note
+  note --> mark
+  mark ==>|確認済み| print
+  print --> move
+  move --> close

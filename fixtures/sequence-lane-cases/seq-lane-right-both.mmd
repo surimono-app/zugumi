@@ -1,0 +1,20 @@
+sequenceDiagram
+participant P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+participant P3 as 在庫管理
+participant P4 as 決済処理
+participant P5 as 配送手配
+P0->>P3: check
+activate P3
+activate P4
+critical ReservationService is ready
+P3->>P4: reserve
+P4-->>P3: result
+option ReconciliationService is ready
+P3->>P4: repair
+P4-->>P3: result
+end
+deactivate P4
+deactivate P3
+P3-->>P0: complete

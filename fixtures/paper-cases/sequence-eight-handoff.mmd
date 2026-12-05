@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant A as 開発
+ participant B as 試験
+ participant C as 保安
+ participant D as 運用
+ participant E as 広報
+ participant F as 支援
+ participant G as 承認
+ participant H as 配布
+ A->>B: 検証を依頼
+ B->>C: 確認結果を提出
+ C->>D: 対策を連絡
+ D->>E: 作業時間を通知
+ E->>F: 案内内容を共有
+ F->>G: 問合せ対応を確認
+ G->>H: 配布を承認
+ H-->>A: 実施結果を報告

@@ -1,0 +1,7 @@
+stateDiagram-v2
+ direction BT
+ state "AuthenticationServiceAccountRegistration" as Auth
+ state "AccountTokenValidation" as Verify
+ [*] --> Auth
+ Auth --> Verify : validation complete
+ Verify --> [*]

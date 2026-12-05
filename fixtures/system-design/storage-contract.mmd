@@ -1,0 +1,13 @@
+classDiagram
+  direction TB
+  class BlobStore {
+    <<interface>>
+    +put(bytes) Key
+    +get(key) Bytes
+  }
+  class ImportService {
+    +run(file)
+  }
+  ImportService ..> BlobStore : uses
+  LocalStore ..|> BlobStore
+  ObjectStore ..|> BlobStore

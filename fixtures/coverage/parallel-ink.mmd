@@ -1,0 +1,10 @@
+flowchart TB
+  subgraph office["照会"]
+    direction TB
+    ask["照会元"]
+    desk["窓口"]
+    note["登録"]
+  end
+  ask ==>|至急| desk
+  ask -.->|通常| desk
+  desk --> note

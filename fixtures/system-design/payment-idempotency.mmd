@@ -1,0 +1,14 @@
+sequenceDiagram
+  autonumber
+  actor U as 購入画面
+  participant A as 注文受付
+  participant D as 保存先
+  U->>A: 注文と受付キー
+  A->>D: 注文とキーを一括保存
+  alt 新規のキー
+    D-->>A: 新規の注文番号
+  else 処理済み
+    A->>D: 前の結果を照会
+    D-->>A: 保存済みの注文番号
+  end
+  A-->>U: 注文番号

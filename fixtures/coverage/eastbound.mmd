@@ -1,0 +1,12 @@
+flowchart LR
+  subgraph gate["出札"]
+    direction LR
+    buy["購入"]
+    issue["発券"]
+  end
+  subgraph train["乗車"]
+    direction LR
+    board["乗車"]
+  end
+  buy --> issue
+  issue --> board

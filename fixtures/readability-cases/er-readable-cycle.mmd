@@ -1,0 +1,17 @@
+erDiagram
+ %% zugumi: orientation=auto
+ direction TB
+ ACCOUNT ||--o{ TRANSACTION : records
+ TRANSACTION ||--o{ RECONCILIATION : reconciles
+ ACCOUNT {
+  string accountIdentifier PK "取引を集約するために使用する口座の識別子"
+  string accountHolderName "入金先を確認する際に表示する口座名義人の名前"
+ }
+ TRANSACTION {
+  string transactionIdentifier PK "外部へ通知するための取引の識別子"
+  datetime submittedAt "依頼元から取引を受け付けた日時"
+ }
+ RECONCILIATION {
+  string reconciliationIdentifier PK "照合記録を再取得するための識別子"
+ }
+ RECONCILIATION ||--o{ ACCOUNT : returns

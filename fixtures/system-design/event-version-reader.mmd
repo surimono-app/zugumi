@@ -1,0 +1,10 @@
+classDiagram
+  direction TB
+  class Decoder {
+    <<interface>>
+    +decode(raw) Event
+  }
+  Reader ..> Decoder : selects
+  DecoderV1 ..|> Decoder
+  DecoderV2 ..|> Decoder
+  Decoder ..> Event : returns

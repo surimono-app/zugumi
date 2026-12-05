@@ -1,0 +1,11 @@
+flowchart TB
+  begin["受付"]
+  check{"審査内容を照合"}
+  ok("承認")
+  ng("保留")
+  done["記録"]
+  begin --> check
+  check -->|承認| ok
+  check -->|保留| ng
+  ok --> done
+  ng --> done

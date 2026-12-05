@@ -1,0 +1,1307 @@
+import {
+  fitC4Viewport,
+  positionC4BoundaryLabels,
+  positionC4RelationLabels,
+} from "./c4-boundaries";
+import { auditC4Geometry, type C4GeometryAudit } from "./c4-geometry";
+import { routeC4Relations } from "./c4-routes";
+import { assertC4RelationsPreserved, c4CompactSource } from "./c4-source";
+import { abortable } from "./cancel";
+import { centerClassLabels } from "./engines/class-labels";
+import { reflowClassChain } from "./engines/class-reflow";
+import { reflowErChain } from "./engines/er-reflow";
+import {
+  fitGanttLabels,
+  type GanttLabelPlan,
+  planGanttLabels,
+} from "./engines/gantt-labels";
+import { fitGitLabels } from "./engines/git-labels";
+import { fitJourneyLabels } from "./engines/journey-labels";
+import { officialParseError, withMermaidInstance } from "./engines/official";
+import { diagramId, normalizeSvg } from "./engines/svg";
+import { spaceTimelineSections } from "./engines/timeline-labels";
+import {
+  aborted,
+  type EngineDiagnostic,
+  EngineError,
+  type EngineTheme,
+  type MermaidInstance,
+} from "./engines/types";
+import { canvasMeasure } from "./layout/measure";
+import { readManuscriptOptions } from "./manuscript-options";
+import {
+  auditChartLabels,
+  prepareChartSource,
+  restoreChartLabels,
+} from "./native-chart-profiles";
+import {
+  erCommentCandidate,
+  erCommentReadability,
+  erRelationCandidate,
+} from "./native-er";
+import { protectErRelationshipLabels } from "./native-er-visibility";
+import {
+  inspectNativeLabelReadability,
+  type NativeLabelReadabilityAudit,
+} from "./native-label-readability";
+import {
+  type NativeDirection,
+  type NativeOrientation,
+  type NativeOrientationStatus,
+  nativeOrientationCandidate,
+  supportsNativeOrientation,
+} from "./native-orientation";
+import {
+  type NativePlacement,
+  nativeLabelGeometry,
+  nativePlacement,
+  preferNativeCandidate,
+  sequenceCaptionRefinementCanImprove,
+} from "./native-paper";
+import {
+  familyPaperConfig,
+  spaceGanttTicks,
+  timelineCandidate,
+} from "./native-profiles";
+import {
+  preserveSequenceFragmentText,
+  sequenceCandidate,
+  sequencePaperColumns,
+} from "./native-sequence";
+import {
+  restoreSequenceBlankLines,
+  sequenceBlankLineCandidate,
+} from "./native-sequence-blank-lines";
+import { reflowSequenceFragmentCaptions } from "./native-sequence-caption";
+import {
+  redistributeSequenceCaptionColumns,
+  redistributeSequenceMessageColumns,
+} from "./native-sequence-caption-columns";
+import {
+  sequenceCaptionsAvoidActivations,
+  sequenceCaptionsAvoidSequenceInk,
+} from "./native-sequence-caption-ink";
+import {
+  auditSequenceMessageLifelines,
+  type SequenceMessageLifelineAudit,
+  sequenceFragmentLayoutNeeded,
+  sequenceMessageLifelinesNotWorse,
+} from "./native-sequence-caption-messages";
+import { compactSequenceHeight } from "./native-sequence-height";
+import { clearSequenceMessageInk } from "./native-sequence-message-clearance";
+import { clearSequenceSelfMessageInk } from "./native-sequence-self-clearance";
+import {
+  stateIdentifierWidth,
+  stateLabelCandidate,
+  stateLayoutAlternativeEligible,
+} from "./native-state";
+import {
+  auditStateGeometry,
+  type StateGeometryAudit,
+  safeStateAlternative,
+} from "./native-state-geometry";
+import { protectStateLabelInk } from "./native-state-label-background";
+import { stateLabelsNeedRoom } from "./native-state-reading";
+import {
+  markNativePrint,
+  nativePaddingKey,
+  nativeThemeConfig,
+} from "./native-theme";
+import {
+  describeNativeTrial,
+  type NativeCandidateTrial,
+  type NativeTrialStrategy,
+} from "./native-trials";
+import { smallestSvgTextPt } from "./output";
+import { type PaperInput, resolvePaper } from "./paper";
+import { validFontName } from "./theme/validation";
+
+const diagramTypes = [
+  "flowchart",
+  "sequenceDiagram",
+  "classDiagram",
+  "stateDiagram-v2",
+  "erDiagram",
+  "architecture-beta",
+  "C4Context",
+  "C4Container",
+  "C4Component",
+  "C4Dynamic",
+  "C4Deployment",
+  "gitGraph",
+  "gantt",
+  "timeline",
+  "pie",
+  "journey",
+  "mindmap",
+  "requirementDiagram",
+  "quadrantChart",
+  "block-beta",
+  "xychart-beta",
+  "sankey-beta",
+  "packet-beta",
+  "kanban",
+  "radar-beta",
+  "treemap-beta",
+] as const;
+export type StandardDiagramType = (typeof diagramTypes)[number];
+export interface StandardDiagramRequest {
+  source: string;
+  mermaid?: MermaidInstance;
+  /** A registered face in the rendering document. No font bytes are redistributed here. */
+  fontFamily?: string;
+  /** With a paper area, also measure the final printed type. Auto may compare a
+   * bounded alternatives with tighter spacing or wrapped display labels.
+   * The returned SVG retains natural units. */
+  paper?: PaperInput;
+  paperFit?: "fixed" | "auto";
+  nativeOrientation?: NativeOrientation;
+  signal?: AbortSignal;
+}
+export type StandardDiagramResult =
+  | {
+      ok: true;
+      diagramType: StandardDiagramType;
+      smallestTextPt?: number;
+      paperLayout?: NativePlacement & {
+        profile: "standard" | "compact";
+        considered: number;
+        trials: NativeCandidateTrial[];
+        overlappingLabels: number | null;
+        outsideLabels: number;
+        overfullLabels: number;
+        extraCommentLines?: number;
+        readability?: NativeLabelReadabilityAudit;
+        c4Geometry?: C4GeometryAudit;
+        stateLayout?: "dagre";
+        stateGeometry?: Omit<StateGeometryAudit, "signature">;
+        orientationPolicy?: NativeOrientation;
+        orientationStatus?: NativeOrientationStatus;
+        sourceDirection?: NativeDirection;
+        selectedDirection?: NativeDirection;
+      };
+      svg: string;
+      viewBox: [number, number, number, number];
+    }
+  | { ok: false; diagnostics: EngineDiagnostic[] };
+
+/** The declaration selects a renderer. Parsing the rest belongs to the host's Mermaid. */
+export function standardDiagramType(source: string) {
+  // Only read the preamble, never scan the body for another diagram keyword.
+  const header =
+    /^(?:\s|%%[^\r\n]*(?:\r\n?|\n|$))*([A-Za-z][\w-]*)(?=[\s;]|$)/u.exec(
+      source,
+    );
+  return canonicalType(header?.[1]);
+}
+function canonicalType(token: string | undefined) {
+  if (token === "graph") return "flowchart";
+  if (token === "classDiagram-v2") return "classDiagram";
+  if (
+    token === "xychart" ||
+    token === "sankey" ||
+    token === "packet" ||
+    token === "treemap"
+  )
+    return `${token}-beta` as const;
+  return diagramTypes.find((type) => type === token);
+}
+
+/** A shared native Mermaid print profile for the live editor and its specimen sheets. */
+export function standardDiagramConfig(family?: string, compact = false) {
+  if (family !== undefined && !validFontName(family))
+    throw new EngineError(
+      "invalid-font",
+      "fontFamily",
+      "登録済みの書体名を一つ指定してください。",
+    );
+  const face = family ? { fontFamily: family } : {};
+  return {
+    startOnLoad: false,
+    securityLevel: "strict",
+    htmlLabels: false,
+    suppressErrorRendering: true,
+    theme: "base",
+    look: "classic",
+    ...face,
+    themeVariables: {
+      ...face,
+      fontSize: "16px",
+      primaryColor: "#f0f4ee",
+      primaryTextColor: "#1e322b",
+      primaryBorderColor: "#557260",
+      lineColor: "#3b5749",
+      secondaryColor: "#fff3dd",
+      tertiaryColor: "#e7edef",
+      actorBkg: "#e9f0e9",
+      actorBorder: "#567662",
+      noteBkgColor: "#fff4db",
+    },
+    ...(family && {
+      themeCSS: `text,tspan{font-family:${JSON.stringify(family)} !important;}`,
+    }),
+    flowchart: {
+      htmlLabels: false,
+      useMaxWidth: false,
+      look: "classic",
+      nodeSpacing: compact ? 19 : 26,
+      rankSpacing: compact ? 18 : 26,
+      padding: 6,
+      minNodeWidth: 36,
+      wrappingWidth: 80,
+    },
+    class: {
+      useMaxWidth: false,
+      htmlLabels: false,
+      ...(compact && {
+        rankSpacing: 28,
+        nodeSpacing: 25,
+        diagramPadding: 6,
+        padding: 4,
+        dividerMargin: 4,
+      }),
+    },
+    ...(compact && {
+      state: {
+        useMaxWidth: false,
+        rankSpacing: 26,
+        nodeSpacing: 26,
+        minNodeWidth: 78,
+        wrappingWidth: 110,
+        padding: 7,
+      },
+      er: {
+        useMaxWidth: false,
+        rankSpacing: 26,
+        nodeSpacing: 26,
+        entityPadding: 10,
+        diagramPadding: 8,
+      },
+    }),
+    sequence: {
+      useMaxWidth: false,
+      actorMargin: compact ? 14 : 26,
+      diagramMarginX: 14,
+      diagramMarginY: 12,
+      width: compact ? 84 : 112,
+      height: compact ? 38 : 45,
+      messageMargin: compact ? 20 : 27,
+      noteMargin: 11,
+      mirrorActors: false,
+      ...(family && {
+        actorFontFamily: family,
+        messageFontFamily: family,
+        noteFontFamily: family,
+      }),
+    },
+    architecture: {
+      useMaxWidth: false,
+      padding: 20,
+      iconSize: compact ? 44 : 52,
+      fontSize: 18,
+      nodeSeparation: compact ? 38 : 54,
+      randomize: false,
+      seed: 1,
+    },
+    c4: {
+      useMaxWidth: false,
+      diagramMarginX: 20,
+      diagramMarginY: 12,
+      c4ShapeMargin: compact ? 22 : 34,
+      c4ShapePadding: compact ? 10 : 13,
+      width: 155,
+      messageFontSize: 14,
+      ...(family &&
+        Object.fromEntries(
+          [
+            "person",
+            "external_person",
+            "system",
+            "external_system",
+            "system_db",
+            "external_system_db",
+            "system_queue",
+            "external_system_queue",
+            "boundary",
+            "message",
+          ].map((key) => [key + "FontFamily", family]),
+        )),
+    },
+    gitGraph: { useMaxWidth: false, rotateCommitLabel: false },
+  };
+}
+
+/** Produce a static SVG using standard Mermaid notation. It does not paginate or fold UML. */
+export async function renderStandardDiagram(
+  request: StandardDiagramRequest,
+): Promise<StandardDiagramResult> {
+  return drawStandardDiagram(request);
+}
+
+export async function drawStandardDiagram(
+  request: StandardDiagramRequest,
+  print?: EngineTheme,
+  paddingPx?: number,
+): Promise<StandardDiagramResult> {
+  try {
+    if (request?.signal?.aborted) throw aborted();
+    const source = request?.source;
+    if (typeof source !== "string" || source.length > 16384)
+      throw new EngineError(
+        "source-length",
+        "source",
+        "原稿は16,384文字以内で指定してください。",
+      );
+    const type = standardDiagramType(source);
+    if (!type)
+      throw new EngineError(
+        "unsupported-diagram-type",
+        "source",
+        "この図種は印刷用の静的SVGに対応していません。原稿先頭の図種を確認してください。",
+      );
+    if (type.startsWith("C4")) assertC4RelationsPreserved(source);
+    if (
+      /^\s*%%\{|^\s*---\s*$|^\s*(?:click|links?|href|callback)\s/im.test(source)
+    )
+      throw new EngineError(
+        "unsupported-directive",
+        "source",
+        "原稿内のMermaid初期化や外部リンクは静的な開発図では使用できません。",
+      );
+    if (request.fontFamily !== undefined && !validFontName(request.fontFamily))
+      throw new EngineError(
+        "invalid-font",
+        "fontFamily",
+        "登録済みの書体名を一つ指定してください。",
+      );
+    const checkedPaper =
+      request.paper === undefined ? undefined : resolvePaper(request.paper);
+    if (checkedPaper && !checkedPaper.ok)
+      return { ok: false, diagnostics: checkedPaper.diagnostics };
+    const paper = checkedPaper?.value;
+    if (
+      request.paperFit !== undefined &&
+      request.paperFit !== "fixed" &&
+      request.paperFit !== "auto"
+    )
+      throw new EngineError(
+        "request.invalid",
+        "paperFit",
+        "紙面の組版は auto または fixed を指定してください。",
+      );
+    // Only the paper-fit property applies to native families. Leave their
+    // Mermaid body and notation intact, including comments intended for print.
+    const hints = paper && readManuscriptOptions(source, paper);
+    const fit =
+      request.paperFit ??
+      (hints?.ok ? hints.value.options.paperFit : undefined) ??
+      "auto";
+    const orientation =
+      request.nativeOrientation ??
+      (hints?.ok ? hints.value.options.nativeOrientation : undefined) ??
+      "preserve";
+    if (!["auto", "preserve"].includes(orientation))
+      throw new EngineError(
+        "request.invalid",
+        "nativeOrientation",
+        "向きの比較は auto または preserve を指定してください。",
+      );
+    if (orientation === "auto" && !supportsNativeOrientation(type))
+      throw new EngineError(
+        "native-orientation-unsupported",
+        "nativeOrientation",
+        "向きの自動比較はクラス図・状態図・ER図で使用できます。この図種は元の配置を使用してください。",
+      );
+    const directionCandidate = nativeOrientationCandidate(source, type);
+    const actor =
+      type === "sequenceDiagram" &&
+      /^\s*(?:(?:create\s+)?actor\s|(?:create\s+)?participant\s+[^\n]*@\{[^\n}]*?type\s*:\s*["']?actor\b)/im.test(
+        source,
+      );
+    const api = request.mermaid;
+    if (!api?.initialize || !api.parse || !api.render)
+      throw new EngineError(
+        "engine-unavailable",
+        "mermaid",
+        "描画に使うMermaidインスタンスを渡してください。",
+      );
+    const result = await abortable(
+      withMermaidInstance(api, async () => {
+        if (request.signal?.aborted) throw aborted();
+        const prior = api.mermaidAPI?.getSiteConfig?.();
+        const holder = document.createElement("div");
+        holder.style.cssText =
+          "position:fixed;left:-100000px;top:0;pointer-events:none";
+        document.body.append(holder);
+        // Several Mermaid families measure text in a temporary unlabelled SVG below
+        // body, outside its renderer container. Provide only that adjacent
+        // probe its registered face, including in fontless WebKit hosts.
+        let measureFace: HTMLStyleElement | undefined;
+        if (request.fontFamily) {
+          measureFace = document.createElement("style");
+          measureFace.id = diagramId();
+          measureFace.textContent = `#${measureFace.id} + svg:not([id]) > text {font-family:${JSON.stringify(request.fontFamily)} !important}`;
+          document.body.append(measureFace);
+        }
+        try {
+          let ganttPlan: GanttLabelPlan | undefined;
+          const trials: NativeCandidateTrial[] = [];
+          const stateAlternative =
+            !!print &&
+            type === "stateDiagram-v2" &&
+            fit !== "fixed" &&
+            stateLayoutAlternativeEligible(source);
+          const draw = async (
+            compact: boolean,
+            refine = false,
+            displaySource = source,
+            erProfile: "compact" | "readable" = "compact",
+            sequenceProfile: "standard" | "fragments" = "standard",
+            stateLayout?: "dagre",
+          ) => {
+            const strategy: NativeTrialStrategy = !compact
+              ? "standard"
+              : stateLayout
+                ? "state-layout"
+                : sequenceProfile === "fragments"
+                  ? "sequence-fragments"
+                  : erProfile === "readable"
+                    ? "er-readable"
+                    : displaySource !== source
+                      ? "direction"
+                      : refine
+                        ? "wrapped"
+                        : "compact";
+            const trialIndex = trials.length;
+            trials.push({ strategy, selected: false, rendered: false });
+            const config = standardDiagramConfig(request.fontFamily, compact);
+            if (print) {
+              const nativeTheme = nativeThemeConfig(print);
+              const profile = paper
+                ? familyPaperConfig(type, paper, print, compact, displaySource)
+                : {};
+              Object.assign(config, nativeTheme, profile);
+              // Family-specific plot variables and CSS supplement the print
+              // palette and registered fonts instead of replacing them.
+              config.themeVariables = {
+                ...nativeTheme.themeVariables,
+                ...Reflect.get(profile, "themeVariables"),
+              };
+              config.themeCSS = `${nativeTheme.themeCSS}\n${Reflect.get(profile, "themeCSS") ?? ""}`;
+              if (refine && type.startsWith("C4"))
+                Object.assign(config.c4, {
+                  width: 120,
+                  c4ShapeMargin: 20,
+                  diagramMarginX: 12,
+                  diagramMarginY: 8,
+                });
+              if (refine && type === "erDiagram")
+                Object.assign(config, {
+                  er: {
+                    ...config.er,
+                    entityPadding: 4,
+                    nodeSpacing: 12,
+                    rankSpacing: 20,
+                    diagramPadding: 2,
+                  },
+                });
+              if (refine && type === "stateDiagram-v2")
+                Object.assign(config, {
+                  state: {
+                    ...Reflect.get(config, "state"),
+                    ...(stateLayout && { layout: stateLayout }),
+                    minNodeWidth: 36,
+                    rankSpacing: 20,
+                    nodeSpacing: 20,
+                    padding: 4,
+                  },
+                });
+              if (type === "gantt" && compact && ganttPlan)
+                Object.assign(config, {
+                  gantt: {
+                    ...Reflect.get(config, "gantt"),
+                    ...ganttPlan.config,
+                  },
+                });
+              if (paddingPx !== undefined && type in nativePaddingKey) {
+                const [family, key] =
+                  nativePaddingKey[type as keyof typeof nativePaddingKey];
+                const existing = Reflect.get(config, family);
+                Object.assign(config, {
+                  [family]: { ...existing, [key]: paddingPx },
+                });
+              }
+              if (type === "timeline" && compact)
+                config.themeVariables.fontSize = `${Math.max(18.5, print.nodeSizePx * 1.55)}px`;
+              if (refine && type === "sequenceDiagram") {
+                const size = Math.max(print.edgeSizePx, print.nodeSizePx);
+                // The sequence renderer also consumes the root fontSize when
+                // measuring messages. Match it to the face actually painted.
+                Object.assign(config, { fontSize: size });
+                config.themeCSS = `${config.themeCSS ?? ""}\ntext.actor,text.actor tspan{font-size:${print.nodeSizePx}px !important}\n.messageText,.messageText tspan,.noteText,.noteText tspan,.labelText,.loopText,.sequenceNumber{font-size:${size}px !important}`;
+              }
+              Object.assign(config.sequence, {
+                actorFontFamily: print.nodeFont,
+                actorFontSize: print.nodeSizePx,
+                messageFontFamily: print.edgeFont,
+                messageFontSize: Math.max(print.edgeSizePx, print.nodeSizePx),
+                noteFontFamily: print.edgeFont,
+                noteFontSize: Math.max(print.edgeSizePx, print.nodeSizePx),
+              });
+            }
+            // Mermaid draws a stick figure and its name at fixed offsets. Leave
+            // room before the first message independently of horizontal density.
+            if (actor) config.sequence.height = 68;
+            if (request.signal?.aborted) throw aborted();
+            let renderSource = displaySource;
+            if (print && refine && type.startsWith("C4"))
+              renderSource = c4CompactSource(source, 2);
+            if (print && compact && type === "timeline")
+              renderSource = timelineCandidate(source);
+            if (print && refine && paper && type === "sequenceDiagram") {
+              const measure = canvasMeasure(document);
+              const measureText = (text: string) =>
+                measure(text, {
+                  family: print.nodeFont,
+                  size: Math.max(print.nodeSizePx, print.edgeSizePx),
+                });
+              const columns = sequencePaperColumns(
+                renderSource,
+                paper.widthPt / (0.75 * paper.plannedScale),
+                measureText,
+                sequenceProfile,
+              );
+              if (columns)
+                Object.assign(config.sequence, {
+                  width: columns.width,
+                  actorMargin: columns.actorMargin,
+                  diagramMarginX: columns.diagramMarginX,
+                  messageMargin: 12,
+                  boxMargin: Math.max(4, print.nodeSizePx / 3),
+                  wrapPadding: columns.wrapPadding,
+                });
+              renderSource = sequenceCandidate(
+                renderSource,
+                paper.widthPt / (0.75 * paper.plannedScale),
+                measureText,
+                sequenceProfile,
+              );
+            }
+            if (print && refine && paper && type === "erDiagram") {
+              const measure = canvasMeasure(document);
+              renderSource = erCommentCandidate(
+                renderSource,
+                paper.widthPt / (0.75 * paper.plannedScale),
+                (text) =>
+                  measure(text, {
+                    family: print.nodeFont,
+                    size: print.nodeSizePx,
+                  }),
+                erProfile,
+              );
+              renderSource = erRelationCandidate(
+                renderSource,
+                paper.widthPt / (0.75 * paper.plannedScale),
+                (text) =>
+                  measure(text, {
+                    family: print.nodeFont,
+                    size: print.nodeSizePx,
+                  }),
+              );
+            }
+            if (print && refine && paper && type === "stateDiagram-v2") {
+              const measure = canvasMeasure(document);
+              if (config.state)
+                Object.assign(config.state, {
+                  wrappingWidth: stateIdentifierWidth(renderSource, (text) =>
+                    measure(text, {
+                      family: print.nodeFont,
+                      size: Math.max(print.nodeSizePx, print.edgeSizePx),
+                    }),
+                  ),
+                });
+              renderSource = stateLabelCandidate(
+                renderSource,
+                paper.widthPt / (0.75 * paper.plannedScale),
+                (text) =>
+                  measure(text, {
+                    family: print.nodeFont,
+                    size: Math.max(print.nodeSizePx, print.edgeSizePx),
+                  }),
+                stateLayout,
+              );
+            }
+            if (refine && type === "sequenceDiagram") {
+              const actors =
+                renderSource.match(
+                  /^\s*(?:create\s+)?(?:participant|actor)\s+[^\n]+$/gmu,
+                ) ?? [];
+              const lines = Math.max(
+                1,
+                ...actors.map(
+                  (line) => 1 + (line.match(/<br\s*\/?\s*>/giu)?.length ?? 0),
+                ),
+              );
+              config.sequence.height = Math.max(
+                config.sequence.height,
+                lines * 20 + 12,
+              );
+            }
+            const chartPlan = prepareChartSource(type, renderSource);
+            renderSource = chartPlan.source;
+            if (type === "sequenceDiagram")
+              renderSource = sequenceBlankLineCandidate(renderSource, source);
+            api.initialize(config);
+            if (
+              !compact &&
+              (await api.parse(
+                chartPlan.labels.size ? renderSource : source,
+              )) === false
+            )
+              throw new Error("Mermaid原稿の構文を確認してください。");
+            if (request.signal?.aborted) throw aborted();
+            const drawing = await api.render(diagramId(), renderSource, holder);
+            if (request.signal?.aborted) throw aborted();
+            let geometry: ReturnType<typeof nativeLabelGeometry> | undefined;
+            let sequenceCaptionsClear: boolean | undefined;
+            let sequenceCaptionsInkClear: boolean | undefined;
+            let sequenceMessageLifelines:
+              | SequenceMessageLifelineAudit
+              | undefined;
+            let sequenceIdentifiersReflowed = false;
+            let sequenceColumnsReflowed = false;
+            let sequenceCaptionsCrowded = false;
+            const normalized = normalizeSvg(drawing.svg, {
+              nativeType: type,
+              measureNative: !!print,
+              background: print?.paper ?? "#ffffff",
+              configure: (svg) => {
+                restoreChartLabels(svg, chartPlan);
+                if (type === "sequenceDiagram")
+                  restoreSequenceBlankLines(svg, source);
+                if (print) {
+                  if (type === "gantt" && paper && fit !== "fixed") {
+                    if (!compact)
+                      ganttPlan = planGanttLabels(svg, paper, print);
+                    else if (ganttPlan) fitGanttLabels(svg, ganttPlan, print);
+                  }
+                  markNativePrint(svg, print);
+                  if (type === "stateDiagram-v2" && fit !== "fixed")
+                    protectStateLabelInk(svg, source, print.paper);
+                  auditChartLabels(svg, type, displaySource);
+                  if (type === "classDiagram") {
+                    if (refine && paper && fit !== "fixed")
+                      reflowClassChain(svg, paper);
+                    centerClassLabels(svg);
+                  }
+                  if (
+                    type === "erDiagram" &&
+                    refine &&
+                    paper &&
+                    fit !== "fixed" &&
+                    paddingPx === undefined
+                  )
+                    reflowErChain(svg, paper, source);
+                  if (type === "erDiagram" && paper && fit !== "fixed")
+                    protectErRelationshipLabels(svg, paper);
+                  if (type === "gitGraph") fitGitLabels(svg, print);
+                  if (type === "sequenceDiagram")
+                    preserveSequenceFragmentText(svg, source);
+                  if (
+                    type === "sequenceDiagram" &&
+                    compact &&
+                    paper &&
+                    fit !== "fixed"
+                  ) {
+                    if (paddingPx === undefined)
+                      sequenceColumnsReflowed =
+                        redistributeSequenceCaptionColumns(
+                          svg,
+                          source,
+                          paper.widthPt / (0.75 * paper.plannedScale),
+                          sequenceProfile === "fragments",
+                        );
+                    reflowSequenceFragmentCaptions(svg, source, print.paper);
+                    if (paddingPx === undefined) {
+                      redistributeSequenceMessageColumns(
+                        svg,
+                        source,
+                        paper.widthPt / (0.75 * paper.plannedScale),
+                      );
+                      compactSequenceHeight(svg, source, paper, {
+                        trimExcessiveCaptionSpace: true,
+                      });
+                    }
+                  }
+                  if (
+                    type === "sequenceDiagram" &&
+                    paper &&
+                    fit !== "fixed" &&
+                    paddingPx === undefined
+                  ) {
+                    if (!compact)
+                      redistributeSequenceMessageColumns(
+                        svg,
+                        source,
+                        paper.widthPt / (0.75 * paper.plannedScale),
+                      );
+                    clearSequenceMessageInk(svg, source);
+                    clearSequenceSelfMessageInk(svg, source);
+                  }
+                  if (type.startsWith("C4")) {
+                    positionC4BoundaryLabels(svg, refine);
+                    if (fit !== "fixed") routeC4Relations(svg);
+                    if (fit !== "fixed")
+                      positionC4RelationLabels(
+                        svg,
+                        150,
+                        paper ? paper.widthPt / paper.heightPt : undefined,
+                        source,
+                      );
+                    if (fit !== "fixed" && paddingPx === undefined)
+                      fitC4Viewport(svg);
+                  }
+                  if (type === "journey") fitJourneyLabels(svg, print);
+                  if (type === "timeline") {
+                    spaceTimelineSections(svg);
+                    // WebKit and Chromium otherwise rasterize the timeline text in PDF.
+                    for (const event of svg.querySelectorAll<SVGElement>(
+                      ".eventWrapper",
+                    )) {
+                      if (
+                        /^brightness\(1\.2\)$/u.test(
+                          getComputedStyle(event).filter,
+                        )
+                      )
+                        event.style.setProperty("filter", "none", "important");
+                    }
+                  }
+                } else if (request.fontFamily)
+                  for (const node of svg.querySelectorAll<SVGElement>(
+                    "text,tspan",
+                  ))
+                    node.style.setProperty(
+                      "font-family",
+                      JSON.stringify(request.fontFamily),
+                      "important",
+                    );
+                if (
+                  type === "gantt" &&
+                  print &&
+                  !/^\s*tickInterval\s+/imu.test(source)
+                )
+                  spaceGanttTicks(svg);
+              },
+              observe: (svg) => {
+                if (paper) {
+                  geometry = nativeLabelGeometry(svg, type);
+                  if (type === "sequenceDiagram") {
+                    sequenceCaptionsInkClear =
+                      sequenceCaptionsAvoidSequenceInk(svg);
+                    sequenceCaptionsClear = sequenceColumnsReflowed
+                      ? sequenceCaptionsInkClear
+                      : sequenceCaptionsAvoidActivations(svg);
+                    sequenceMessageLifelines =
+                      auditSequenceMessageLifelines(svg);
+                    sequenceIdentifiersReflowed = Boolean(
+                      svg.querySelector(
+                        '[data-zg-sequence-caption="identifier"]',
+                      ),
+                    );
+                    sequenceCaptionsCrowded =
+                      svg.getAttribute("data-zg-sequence-caption-density") ===
+                      "crowded";
+                    geometry.sequenceCaptionsCrowded = sequenceCaptionsCrowded;
+                  }
+                  if (type === "stateDiagram-v2" || type === "sequenceDiagram")
+                    geometry.readability = inspectNativeLabelReadability(
+                      svg,
+                      type,
+                      source,
+                    );
+                  if (stateAlternative)
+                    geometry.stateAudit = auditStateGeometry(svg);
+                  if (type.startsWith("C4"))
+                    geometry.c4Audit = auditC4Geometry(svg);
+                  if (type === "erDiagram") {
+                    const comments = erCommentReadability(svg);
+                    geometry.extraCommentLines = comments.extraLines;
+                    geometry.commentCount = comments.commentCount;
+                  }
+                }
+              },
+            });
+            const smallestTextPt = smallestSvgTextPt(normalized.svg, !!print);
+            const placement =
+              paper &&
+              nativePlacement(normalized.viewBox, smallestTextPt, paper);
+            if (paper && geometry && placement)
+              trials[trialIndex] = describeNativeTrial(
+                strategy,
+                normalized.viewBox,
+                { ...geometry, ...placement },
+                paper,
+              );
+            return {
+              ...normalized,
+              smallestTextPt,
+              geometry,
+              placement,
+              sequenceCaptionsClear,
+              sequenceCaptionsInkClear,
+              sequenceMessageLifelines,
+              sequenceIdentifiersReflowed,
+              sequenceColumnsReflowed,
+              sequenceCaptionsCrowded,
+              trialIndex,
+            };
+          };
+          const safeSequenceColumns = (
+            before: Awaited<ReturnType<typeof draw>>,
+            next: Awaited<ReturnType<typeof draw>>,
+          ) =>
+            !next.sequenceColumnsReflowed ||
+            (next.sequenceCaptionsClear === true &&
+              next.placement?.smallestTextPt !== undefined &&
+              before.placement?.smallestTextPt !== undefined &&
+              next.placement.smallestTextPt >=
+                before.placement.smallestTextPt - 0.0001);
+          const safeSequenceCaptionRefinement = (
+            before: Awaited<ReturnType<typeof draw>>,
+            next: Awaited<ReturnType<typeof draw>>,
+          ) =>
+            next.sequenceCaptionsInkClear === true &&
+            sequenceMessageLifelinesNotWorse(
+              before.sequenceMessageLifelines,
+              next.sequenceMessageLifelines,
+            );
+          const captionRefinementCanImprove = (
+            candidate: Awaited<ReturnType<typeof draw>>,
+            refined = false,
+          ) =>
+            // Mermaid also accepts inline init directives. Their effective
+            // font sizes are not bounded by this print profile.
+            source.includes("%%{") ||
+            !print ||
+            !paper ||
+            !candidate.geometry ||
+            !candidate.placement ||
+            sequenceCaptionRefinementCanImprove(
+              { ...candidate.geometry, ...candidate.placement },
+              // Native sequence text defaults to 16 px. Refined profiles set
+              // every sequence text role to the theme size before measuring.
+              Math.max(
+                refined ? 0 : 16,
+                print.nodeSizePx,
+                print.edgeSizePx,
+                print.headingSizePx,
+              ) *
+                0.75 *
+                paper.plannedScale,
+            );
+          let drawing = await draw(false);
+          const initialTextCount = drawing.geometry?.textCount ?? Infinity;
+          let considered = 1;
+          let profile: "standard" | "compact" = "standard";
+          let stateLayout: "dagre" | undefined;
+          let selectedDirection = directionCandidate?.original;
+          let orientationStatus: NativeOrientationStatus =
+            orientation === "preserve"
+              ? "preserved"
+              : !print
+                ? "print-only"
+                : fit === "fixed"
+                  ? "fixed"
+                  : source.length > 8192
+                    ? "source-limit"
+                    : !directionCandidate
+                      ? "ambiguous-source"
+                      : (drawing.geometry?.textCount ?? 0) > 96
+                        ? "label-limit"
+                        : "not-needed";
+          // A fitting page can still break a word or stack a caption vertically.
+          // Bound the second pass for dense inputs and keep the original when
+          // the optional upstream layout cannot produce a faithful alternative.
+          const compactLayoutNeeded = Boolean(
+            paper &&
+              drawing.placement &&
+              drawing.geometry &&
+              ((drawing.placement.scale < paper.plannedScale * 0.98 &&
+                (drawing.placement.smallestTextPt ?? Infinity) < 10.5) ||
+                (drawing.geometry.overlappingLabels ?? 0) > 0 ||
+                (drawing.geometry.overfullLabels ?? 0) > 0 ||
+                (drawing.geometry.readability?.complete &&
+                  (drawing.geometry.readability.wordSplits > 0 ||
+                    drawing.geometry.readability.stackedLabels > 0))),
+          );
+          // Additional caption-only trials must not introduce message/line
+          // contacts. Keep this reason for the following wrapped trial too.
+          let captionRefinementSearch = false;
+          if (
+            paper &&
+            drawing.placement &&
+            drawing.geometry &&
+            fit !== "fixed" &&
+            !["gitGraph", "quadrantChart", "block-beta"].includes(type) &&
+            drawing.geometry.textCount <= 96 &&
+            source.length <= 8192 &&
+            (compactLayoutNeeded ||
+              (drawing.sequenceCaptionsInkClear === false &&
+                captionRefinementCanImprove(drawing)))
+          ) {
+            captionRefinementSearch = !compactLayoutNeeded;
+            considered++;
+            try {
+              const candidate = await draw(true);
+              if (
+                candidate.geometry &&
+                candidate.placement &&
+                safeSequenceColumns(drawing, candidate) &&
+                (!captionRefinementSearch ||
+                  safeSequenceCaptionRefinement(drawing, candidate)) &&
+                preferNativeCandidate(
+                  { ...drawing.geometry, ...drawing.placement },
+                  { ...candidate.geometry, ...candidate.placement },
+                )
+              ) {
+                drawing = candidate;
+                profile = "compact";
+              }
+            } catch (error) {
+              if (request.signal?.aborted) throw error;
+            }
+          }
+          // Retain the established spacing-only candidate. A third class, state, sequence, ER or
+          // C4 candidate can reflow long labels or the row arrangement, under
+          // the same bounded geometry and text-preservation proof.
+          if (
+            print &&
+            paper &&
+            (type === "classDiagram" ||
+              type === "stateDiagram-v2" ||
+              type === "sequenceDiagram" ||
+              type === "erDiagram" ||
+              type.startsWith("C4")) &&
+            considered === 2 &&
+            drawing.geometry &&
+            drawing.placement &&
+            ((drawing.placement.smallestTextPt ?? Infinity) < 10.5 ||
+              (drawing.geometry.overlappingLabels ?? 0) > 0 ||
+              (drawing.geometry.readability?.complete &&
+                (drawing.geometry.readability.wordSplits > 0 ||
+                  drawing.geometry.readability.stackedLabels > 0)))
+          ) {
+            considered++;
+            try {
+              const wrapped = await draw(true, true);
+              if (
+                wrapped.geometry &&
+                wrapped.placement &&
+                safeSequenceColumns(drawing, wrapped) &&
+                (!captionRefinementSearch ||
+                  safeSequenceCaptionRefinement(drawing, wrapped)) &&
+                preferNativeCandidate(
+                  { ...drawing.geometry, ...drawing.placement },
+                  { ...wrapped.geometry, ...wrapped.placement },
+                )
+              ) {
+                drawing = wrapped;
+                profile = "compact";
+              }
+            } catch (error) {
+              if (request.signal?.aborted) throw error;
+            }
+          }
+          // Narrow columns can make nearby fragment captions wrap one glyph
+          // per row. A fourth bounded candidate gives short messages more
+          // horizontal space while keeping two measured glyphs in actor boxes.
+          // Preserve the established candidate unless the same ink audit wins.
+          const fragmentLayoutNeeded = Boolean(
+            paper &&
+              drawing.placement &&
+              sequenceFragmentLayoutNeeded({
+                scale: drawing.placement.scale,
+                plannedScale: paper.plannedScale,
+                captionsClear: drawing.sequenceCaptionsClear,
+                readability: drawing.geometry?.readability,
+              }),
+          );
+          if (
+            print &&
+            paper &&
+            type === "sequenceDiagram" &&
+            fit !== "fixed" &&
+            source.length <= 8192 &&
+            initialTextCount <= 96 &&
+            drawing.geometry &&
+            drawing.placement &&
+            (fragmentLayoutNeeded ||
+              ((drawing.sequenceCaptionsInkClear === false ||
+                drawing.sequenceCaptionsCrowded) &&
+                captionRefinementCanImprove(drawing, true)))
+          ) {
+            const measure = canvasMeasure(document);
+            const plan = sequencePaperColumns(
+              source,
+              paper.widthPt / (0.75 * paper.plannedScale),
+              (text) =>
+                measure(text, {
+                  family: print.nodeFont,
+                  size: Math.max(print.nodeSizePx, print.edgeSizePx),
+                }),
+              "fragments",
+            );
+            if (plan) {
+              considered++;
+              try {
+                const fragments = await draw(
+                  true,
+                  true,
+                  source,
+                  "compact",
+                  "fragments",
+                );
+                if (
+                  fragments.geometry &&
+                  fragments.placement &&
+                  safeSequenceColumns(drawing, fragments) &&
+                  // Preserve paper-fitting alternatives. A new trial solely
+                  // for caption borders/density must also preserve message ink.
+                  (fragmentLayoutNeeded ||
+                    safeSequenceCaptionRefinement(drawing, fragments)) &&
+                  // Preserve the activation clearance established by an
+                  // identifier reflow when comparing the next candidate.
+                  (!drawing.sequenceIdentifiersReflowed ||
+                    drawing.sequenceCaptionsClear !== true ||
+                    fragments.sequenceCaptionsClear === true) &&
+                  preferNativeCandidate(
+                    { ...drawing.geometry, ...drawing.placement },
+                    { ...fragments.geometry, ...fragments.placement },
+                  )
+                ) {
+                  drawing = fragments;
+                  profile = "compact";
+                }
+              } catch (error) {
+                if (request.signal?.aborted) throw error;
+              }
+            }
+          }
+          // Direction is an explicit permission, separate from fitting. Render
+          // one perpendicular root direction at most; all nested directions and
+          // relation statements remain byte-identical in the display copy.
+          if (
+            print &&
+            paper &&
+            fit !== "fixed" &&
+            orientation === "auto" &&
+            directionCandidate &&
+            drawing.geometry &&
+            drawing.placement &&
+            drawing.geometry.textCount <= 96 &&
+            (drawing.placement.scale < paper.plannedScale * 0.98 ||
+              (drawing.geometry.overlappingLabels ?? 0) > 0 ||
+              (drawing.geometry.overfullLabels ?? 0) > 0)
+          ) {
+            considered++;
+            orientationStatus = "compared";
+            try {
+              const rotated = await draw(true, true, directionCandidate.source);
+              if (
+                rotated.geometry &&
+                rotated.placement &&
+                preferNativeCandidate(
+                  { ...drawing.geometry, ...drawing.placement },
+                  { ...rotated.geometry, ...rotated.placement },
+                )
+              ) {
+                drawing = rotated;
+                profile = "compact";
+                selectedDirection = directionCandidate.selected;
+              }
+            } catch (error) {
+              if (request.signal?.aborted) throw error;
+              orientationStatus = "candidate-unavailable";
+            }
+          }
+          // Preserve the established compact/direction alternatives as a fallback.
+          // A final ER candidate spends spare width on attribute descriptions,
+          // using the direction already selected. Its tie-break never shrinks text.
+          if (
+            print &&
+            paper &&
+            type === "erDiagram" &&
+            fit !== "fixed" &&
+            source.length <= 8192 &&
+            initialTextCount <= 96 &&
+            drawing.geometry &&
+            drawing.placement &&
+            (drawing.geometry.commentCount ?? 0) > 0 &&
+            ((drawing.geometry.extraCommentLines ?? 0) > 0 ||
+              drawing.placement.scale < paper.plannedScale * 0.98)
+          ) {
+            try {
+              const displaySource =
+                directionCandidate &&
+                selectedDirection === directionCandidate.selected
+                  ? directionCandidate.source
+                  : source;
+              const measure = canvasMeasure(document);
+              const measureComment = (text: string) =>
+                measure(text, {
+                  family: print.nodeFont,
+                  size: print.nodeSizePx,
+                });
+              const width = paper.widthPt / (0.75 * paper.plannedScale);
+              const hasAlternative =
+                erCommentCandidate(
+                  displaySource,
+                  width,
+                  measureComment,
+                  "readable",
+                ) !==
+                erCommentCandidate(
+                  displaySource,
+                  width,
+                  measureComment,
+                  "compact",
+                );
+              if (hasAlternative) {
+                considered++;
+                const readable = await draw(
+                  true,
+                  true,
+                  displaySource,
+                  "readable",
+                );
+                if (
+                  readable.geometry &&
+                  readable.placement &&
+                  preferNativeCandidate(
+                    { ...drawing.geometry, ...drawing.placement },
+                    { ...readable.geometry, ...readable.placement },
+                  )
+                ) {
+                  drawing = readable;
+                  profile = "compact";
+                }
+              }
+            } catch (error) {
+              if (request.signal?.aborted) throw error;
+            }
+          }
+          // The current native state renderer may use ELK. Its spacing options
+          // differ from Dagre's. Compare one public Dagre layout for a bounded
+          // flat diagram when existing alternatives remain cramped or their
+          // matched labels still have broken words / narrow Japanese columns.
+          if (
+            print &&
+            paper &&
+            stateAlternative &&
+            initialTextCount <= 96 &&
+            drawing.geometry?.stateAudit?.complete &&
+            drawing.placement &&
+            (drawing.placement.scale < paper.plannedScale * 0.98 ||
+              stateLabelsNeedRoom(drawing.geometry.readability))
+          ) {
+            considered++;
+            try {
+              const displaySource =
+                directionCandidate &&
+                selectedDirection === directionCandidate.selected
+                  ? directionCandidate.source
+                  : source;
+              const candidate = await draw(
+                true,
+                true,
+                displaySource,
+                "compact",
+                "standard",
+                "dagre",
+              );
+              if (
+                candidate.geometry &&
+                candidate.placement &&
+                safeStateAlternative(
+                  drawing.geometry.stateAudit,
+                  candidate.geometry.stateAudit,
+                ) &&
+                preferNativeCandidate(
+                  { ...drawing.geometry, ...drawing.placement },
+                  { ...candidate.geometry, ...candidate.placement },
+                )
+              ) {
+                drawing = candidate;
+                profile = "compact";
+                stateLayout = "dagre";
+              }
+            } catch (error) {
+              if (request.signal?.aborted) throw error;
+            }
+          }
+          const { svg, viewBox, smallestTextPt, placement, geometry } = drawing;
+          return {
+            svg,
+            viewBox,
+            smallestTextPt,
+            ...(placement &&
+              geometry && {
+                paperLayout: {
+                  ...placement,
+                  considered,
+                  trials: trials.map((trial, index) => ({
+                    ...trial,
+                    selected: index === drawing.trialIndex,
+                  })),
+                  profile,
+                  ...(stateLayout && { stateLayout }),
+                  ...(geometry.stateAudit && {
+                    stateGeometry: {
+                      complete: geometry.stateAudit.complete,
+                      nodeOverlaps: geometry.stateAudit.nodeOverlaps,
+                      edgeCrossings: geometry.stateAudit.edgeCrossings,
+                      edgeNodeCrossings: geometry.stateAudit.edgeNodeCrossings,
+                    },
+                  }),
+                  overlappingLabels: geometry.overlappingLabels,
+                  outsideLabels: geometry.outsideLabels,
+                  overfullLabels: geometry.overfullLabels ?? 0,
+                  ...(geometry.readability && {
+                    readability: geometry.readability,
+                  }),
+                  ...(geometry.extraCommentLines !== undefined && {
+                    extraCommentLines: geometry.extraCommentLines,
+                  }),
+                  ...(geometry.c4Audit && { c4Geometry: geometry.c4Audit }),
+                  ...(supportsNativeOrientation(type) && {
+                    orientationPolicy: orientation,
+                    orientationStatus,
+                    sourceDirection: directionCandidate?.original,
+                    selectedDirection,
+                  }),
+                },
+              }),
+          };
+        } finally {
+          measureFace?.remove();
+          holder.remove();
+          if (prior) api.initialize(prior);
+        }
+      }),
+      request.signal,
+    );
+    return {
+      ok: true,
+      diagramType: type,
+      ...result,
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      diagnostics: [
+        (error instanceof EngineError ? error : officialParseError(error))
+          .diagnostic,
+      ],
+    };
+  }
+}

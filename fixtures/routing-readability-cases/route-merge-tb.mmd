@@ -1,0 +1,10 @@
+flowchart TB
+  api["API受付"]
+  batch["一括受付"]
+  online["即時検証"]
+  offline["予約検証"]
+  save["検証した二つの結果を保存"]
+  api --> online
+  batch --> offline
+  online -->|即時結果| save
+  offline -.->|予約結果| save

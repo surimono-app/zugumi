@@ -1,0 +1,11 @@
+classDiagram
+ direction TB
+ class DeliverySchedulePolicy {
+  <<interface>>
+  +calculateEstimatedDeliveryDate(orderIdentifier, warehouseIdentifier, destinationPostalCode) DeliverySchedule
+ }
+ class RegionalDeliverySchedulePolicy {
+  +String defaultWarehouseIdentifier
+  +calculateEstimatedDeliveryDate(orderIdentifier, warehouseIdentifier, destinationPostalCode) DeliverySchedule
+ }
+ DeliverySchedulePolicy <|.. RegionalDeliverySchedulePolicy : implements

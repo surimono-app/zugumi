@@ -1,0 +1,11 @@
+erDiagram
+ direction LR
+ ACCOUNT ||--o{ PAYMENT : records
+ PAYMENT }o..|| ACCOUNT : refers
+ ACCOUNT {
+  string id PK
+ }
+ PAYMENT {
+  string id PK
+  string accountId FK
+ }

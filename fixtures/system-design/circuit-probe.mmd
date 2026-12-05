@@ -1,0 +1,9 @@
+stateDiagram-v2
+  state "受付中" as Closed
+  state "遮断中" as Open
+  state "試験中" as Probe
+  [*] --> Closed
+  Closed --> Open: 閾値超過
+  Open --> Probe: 待機終了
+  Probe --> Closed: 試験成功
+  Probe --> Open: 試験失敗

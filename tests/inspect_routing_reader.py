@@ -1,0 +1,123 @@
+"""Check current/baseline paper switching and the routing reader at narrow widths."""
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+from playwright.sync_api import expect
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from browser_env import ROOT, browser_session, write_json
+from make_routing_reader import BASELINE_CORE, DIRECTIONS, REPORTED, manuscripts
+
+
+def check(browser, source, output, strict):
+    manifest = manuscripts()
+    expected = [case["id"] for case in manifest]
+    rows, comparisons = [], []
+    with browser_session(engine=browser, strict=strict) as (ctx, env, network):
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(source.resolve().as_uri())
+        data = json.loads(page.locator("#records").text_content())
+        page.wait_for_function("""[...document.fonts].some(f =>
+            f.family.replace(/^["']|["']$/g, '') === 'Zugumi Engineering Sans' && f.status === 'loaded')""")
+        assert list(data) == expected
+        assert page.locator("article").evaluate_all("cards => cards.map(card => card.id)") == expected
+        assert {id_ for id_, record in data.items() if record["baselineFigures"]} == set(REPORTED)
+        for case in manifest:
+            record = data[case["id"]]
+            assert record["type"] == "flowchart" and record["direction"] == case["direction"]
+            for paper, old in record["baselineFigures"].items():
+                assert old["coreSHA256"] == BASELINE_CORE and paper in ("A4", "A5")
+                assert old["sourceSHA256"] == sha256(case["sourcePath"].read_bytes()).hexdigest()
+                assert old["svgSHA256"] == sha256((source.parent / old["image"]).read_bytes()).hexdigest()
+        for width, font_size in [(1440, 16), (390, 16), (320, 32)]:
+            page.set_viewport_size({"width": width, "height": 900})
+            page.evaluate("size => document.documentElement.style.fontSize = size + 'px'", font_size)
+            for paper in ("A4", "A5"):
+                page.locator("#paper").select_option(paper)
+                expect(page.locator("#count")).to_contain_text(str(len(data)) + " 原稿を表示")
+                for id_, record in data.items():
+                    card = page.locator("#" + id_)
+                    result = record["papers"][paper]
+                    expect(card.locator(".measure")).to_contain_text(result["state"])
+                    image = card.locator(".art img")
+                    if result["image"]:
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("img => img.decode()")
+                        assert image.evaluate("img => img.naturalWidth > 0")
+                        assert image.get_attribute("src") == result["image"]
+                        expect(card.locator(".art p")).to_be_hidden()
+                    else:
+                        expect(image).to_be_hidden()
+                        expect(card.locator(".art p")).to_be_visible()
+                        expect(card.locator(".save")).to_be_hidden()
+                    assert "focusPaper=" + paper in card.locator(".compare").get_attribute("href")
+                overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+                for id_ in REPORTED:
+                    card = page.locator("#" + id_)
+                    old = data[id_]["baselineFigures"][paper]
+                    card.locator(".baseline summary").click()
+                    image = card.locator(".baseline-art img")
+                    image.scroll_into_view_if_needed()
+                    image.evaluate("img => img.decode()")
+                    assert image.get_attribute("src") == old["image"]
+                    assert image.evaluate("img => img.naturalWidth > 0")
+                    areas = card.evaluate("""card => {
+                        const current = card.querySelector('.art img').getBoundingClientRect();
+                        const before = card.querySelector('.baseline-art img').getBoundingClientRect();
+                        return {current: [current.width, current.height], before: [before.width, before.height]};
+                    }""")
+                    assert all(abs(a - b) < .1 for a, b in zip(areas['current'], areas['before'])), (id_, width, areas)
+                    expect(card.locator(".baseline-measure")).to_contain_text(paper + " ・ " + old["size"])
+                    overflow = max(overflow, page.evaluate("document.documentElement.scrollWidth - innerWidth"))
+                    comparisons.append({"id": id_, "paper": paper, "width": width, "image": old["image"], "displayAreas": areas})
+                    card.locator(".baseline summary").click()
+                missing = page.evaluate("""() => {
+                    const available = new Set(ZugumiEngineeringFont.codepoints);
+                    return [...new Set(document.body.innerText)].filter(c => c.trim() && !available.has(c.codePointAt(0)));
+                }""")
+                assert not missing, (paper, missing)
+                assert overflow <= 1, (width, font_size, paper, overflow)
+                rows.append({"width": width, "fontPx": font_size, "paper": paper, "horizontalOverflow": overflow, "missingGlyphs": missing})
+        for direction in DIRECTIONS:
+            page.locator("#type").select_option(direction)
+            count = sum(record["direction"] == direction for record in data.values())
+            expect(page.locator("article:visible")).to_have_count(count)
+            assert "direction=" + direction in page.url
+        selected = next(record for record in data.values() if record["direction"] == "RL")
+        page.locator("#search").fill(selected["title"])
+        expect(page.locator("article:visible")).to_have_count(sum(record["direction"] == "RL" and selected["title"] in record["search"] for record in data.values()))
+        assert page.locator("article:visible").count() > 0
+        page.locator("#search").fill("該当しない原稿XYZ")
+        expect(page.locator("#empty")).to_be_visible()
+        expect(page.locator("article:visible")).to_have_count(0)
+        page.locator("#search").fill("")
+        page.locator("#type").select_option("")
+        expect(page.locator("#empty")).to_be_hidden()
+        page.set_viewport_size({"width": 1440, "height": 1050})
+        page.evaluate("document.documentElement.style.fontSize = '16px'; scrollTo(0, 0)")
+        page.screenshot(path=output.with_suffix(".png"))
+        assert not errors and not network, (errors, network)
+        write_json(output, {
+            "browser": env, "strictEnvironment": strict, "cases": len(data),
+            "layout": rows, "search": True, "directionFilter": list(DIRECTIONS),
+            "baselineComparisons": comparisons, "pageErrors": errors, "externalRequests": network,
+            "pageSHA256": sha256(source.read_bytes()).hexdigest(),
+            "fontSHA256": sha256((ROOT / "evidence/rc10/systems/editor-font.js").read_bytes()).hexdigest(),
+            "measurementsSHA256": sha256((source.parent / "cases/current-chromium.json").read_bytes()).hexdigest(),
+        })
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browser", default="chromium", choices=["chromium", "webkit"])
+    parser.add_argument("--page", type=Path, default=ROOT / "evidence/rc16/index.html")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--strict-environment", action="store_true")
+    args = parser.parse_args()
+    check(args.browser, args.page, args.output, args.strict_environment)

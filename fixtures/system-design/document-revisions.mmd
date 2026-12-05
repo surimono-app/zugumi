@@ -1,0 +1,17 @@
+erDiagram
+  DOCUMENT ||--|{ REVISION : versions
+  REVISION ||--o{ ATTACHMENT : attaches
+  DOCUMENT {
+    int id PK
+    string title
+  }
+  REVISION {
+    int id PK
+    int document_id FK
+    int number
+  }
+  ATTACHMENT {
+    int id PK
+    int revision_id FK
+    string object_key
+  }

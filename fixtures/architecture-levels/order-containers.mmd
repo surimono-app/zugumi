@@ -1,0 +1,9 @@
+C4Container
+  System_Boundary(store, "受注システム") {
+    Container(web, "注文受付", "Rails", "注文内容を検証")
+    ContainerDb(db, "注文台帳", "PostgreSQL", "受注履歴を保存")
+  }
+  Container_Ext(shop, "店舗画面", "ブラウザー", "店頭で入力")
+  Rel(shop, web, "注文を送信")
+  Rel(web, db, "受注を記録")
+  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

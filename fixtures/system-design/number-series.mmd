@@ -1,0 +1,12 @@
+erDiagram
+  ORG ||--o{ SERIES : owns
+  SERIES ||--o{ ENTRY : issues
+  SERIES {
+    int id PK
+    int org_id FK
+    int next_no
+  }
+  ENTRY {
+    int series_id PK,FK
+    int number PK
+  }

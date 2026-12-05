@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph workshop["工房"]
+    direction TB
+    subgraph rack["検品台"]
+      direction TB
+      weigh["計量"]
+      mark["検印"]
+    end
+    pack["包装"]
+  end
+  subgraph dispatch["発送"]
+    direction TB
+    ship["発送"]
+  end
+  weigh --> mark
+  mark --> pack
+  pack --> ship

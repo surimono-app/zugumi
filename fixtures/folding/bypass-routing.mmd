@@ -1,0 +1,14 @@
+flowchart LR
+  N0{"申込"}
+  N1["要件確認"]
+  N2("見積り")
+  N3(["契約"])
+  N4(("受付を閉じる"))
+  N0 -.->|承認| N1
+  N1 -.-> N2
+  N2 ----> N3
+  N0 <--> N3
+  N1 -->|通常| N4
+  N3 ==>|臨時| N4
+  style N1 stroke:#9b352c,stroke-width:8px
+  style N3 stroke:#9b352c,stroke-width:16px

@@ -1,0 +1,72 @@
+# Diagram support and limitations
+
+Zugumi uses pinned upstream renderers and validates the results it can understand. Supporting a declaration does not guarantee that every construct, theme, font, or page size in that diagram family can be rendered successfully.
+
+## Rendering engines
+
+| Engine | Intended use | Compatibility boundary |
+| --- | --- | --- |
+| `print` | Printed pages and measured layout | Custom flowchart placement plus diagram-specific adaptations of Mermaid output |
+| `mermaid` | Official-layout reference | Mermaid 12.2.0 with Zugumi's static-output and acceptance checks |
+| `beautiful` | Alternative flowchart appearance | A verified subset of Beautiful Mermaid 1.1.3 flowcharts |
+
+The official instance is supplied by the host. The repository's comparison assets pin Mermaid 12.2.0. An untested replacement version can change parser behavior, SVG structure, geometry, or licenses; update the compatibility evidence before adopting one.
+
+## Supported declaration families
+
+| Purpose | Declarations |
+| --- | --- |
+| Process and dependencies | `flowchart`, with `graph` as an alias |
+| UML and data models | `sequenceDiagram`, `classDiagram`, `stateDiagram-v2`, `erDiagram` |
+| Architecture | `architecture-beta`, `C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`, `block-beta` |
+| Change, plans, and operations | `gitGraph`, `gantt`, `timeline`, `journey`, `requirementDiagram` |
+| Classification and quantities | `mindmap`, `pie`, `quadrantChart`, `xychart-beta`, `sankey-beta`, `radar-beta`, `treemap-beta` |
+| Protocols and work tracking | `packet-beta`, `kanban` |
+
+The `xychart`, `sankey`, `packet`, and `treemap` aliases are normalized to their supported declarations. `beautiful` is restricted to flowcharts; a different engine is used only when the caller explicitly allows an appropriate viewing fallback.
+
+Flowchart folding does not rearrange sequence participants, class inheritance, chart values, or other native diagram data. Asking those diagrams to use flowchart lanes produces a diagnostic. Orientation comparison is limited to class, state, and ER diagrams and must be explicitly enabled.
+
+## Preserve meaning before accepting a drawing
+
+Zugumi compares the structures and displayed text it can match to the source. Important controls include edge counts and endpoints, labels, arrowheads, line types, group membership, class or ER content, participant order, and explicitly authored breaks. Optional geometry transformations apply only to recognized source/SVG relationships and restore the previous drawing when validation fails.
+
+Beautiful Mermaid 1.1.3 can lose an edge in a source line such as `A --> B; B --> C`. Zugumi rejects that incompatible form instead of accepting an incomplete drawing. Separating those statements onto two lines is supported when the rest of the manuscript is within the verified subset.
+
+C4 has another upstream limitation: repeated relations with the same source and target can replace an earlier relation. Zugumi reports `c4-repeated-relation`. A sequence diagram or separate modeled components may represent the intended operations more accurately.
+
+## Input and output boundaries
+
+The static rendering path rejects source constructs that cannot be represented safely and faithfully in standalone SVG. These include initialization directives, click handlers, image or icon extensions, unsupported styled HTML or mathematics, and unsupported author style operations. The renderer does not execute arbitrary manuscript JavaScript.
+
+Supported source styles retain their precedence over the selected theme. Compound style targets that cannot be assigned unambiguously, unknown shapes in a restricted adapter, and missing SVG references receive diagnostics. Source-authored font overrides are not supported uniformly across non-flowchart families; use the theme's font roles for those diagrams.
+
+Static SVG output fixes the supported drawing styles and local marker references and keeps text as SVG text. The core does not bundle general-purpose Japanese font data into the result. See [font handling](api.md#fonts) before moving an SVG between machines.
+
+## Current limitations
+
+- No algorithm can guarantee that an arbitrary manuscript fits one A5 page at a readable size. Some requests return `paper.overflow` or a font-size diagnostic.
+- Geometry and readability audits are deliberately partial for unfamiliar structures. A missing or `null` measurement means unmeasured, not zero.
+- Some sequence labels can still contact lifelines or activation bars when there is no safe measured space. Existing control cases retain their prior layout rather than losing or moving semantic content incorrectly.
+- Some diagrams remain visually awkward despite passing the implemented checks. Inspect final SVG and PDF output when print quality matters.
+- Browser font metrics can change whether a borderline diagram fits. Linux Chromium and Linux WebKit are checked separately; neither establishes macOS WKWebView behavior.
+- A host's later scaling, pagination, or print conversion can invalidate otherwise correct physical dimensions. Verify the final host output.
+- The comparison UI, existing diagnostic text, and original release reports are mainly Japanese. The maintained public guides and new contribution workflow use English.
+
+The [RC27 receipt](../evidence/rc27/verification.json) records a known A4 ER browser difference and remaining sequence contacts. It is a baseline record, not a fresh test of later source. New release evidence must identify its own bundle, environment, and checks.
+
+## Responding to diagnostics
+
+| Diagnostic | Host response |
+| --- | --- |
+| `syntax-error`, `source-unsupported` | Show the original source and the reported location or unsupported construct |
+| `beautiful-incompatible` | Use supported syntax or explicitly allow a compatible viewing fallback |
+| `theme-unapplied` | Decide whether that property is mandatory or an acceptable viewing difference |
+| `font.source-unavailable` | Make the requested font available or ask the author to change it |
+| `paper.overflow`, `paper.below-minimum` | Widen the text area, change the manuscript, or use a supported pagination policy |
+| `paper-fold-unavailable` | Report the requested lanes, cause, and measured result; do not silently call the requested fold successful |
+| `native-label-readability` | Explain the remaining label issue and inspect the selected candidate |
+| `native-orientation-unsupported` | Preserve direction for that diagram family |
+| `aborted` | Discard the superseded result while retaining the original source |
+
+For the detailed historical matrix and examples, see [the original engine-support guide](../.docs/engine-support.md).

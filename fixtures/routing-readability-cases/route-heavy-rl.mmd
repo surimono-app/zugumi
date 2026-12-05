@@ -1,0 +1,11 @@
+flowchart RL
+  begin["検査受付"]
+  check["検査内容を確認"]
+  retry["再検査"]
+  done["完了"]
+  begin --> check
+  check -->|要確認| retry
+  check -->|合格| done
+  retry ==>|再投入| begin
+  style retry stroke:#6d3530,stroke-width:8px
+  style begin stroke:#6d3530,stroke-width:5px

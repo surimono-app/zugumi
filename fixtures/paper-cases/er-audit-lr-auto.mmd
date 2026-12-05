@@ -1,0 +1,17 @@
+erDiagram
+  %% zugumi: orientation=auto
+ direction LR
+ OPERATOR ||--o{ AUDIT_EVENT : executes
+ AUDIT_EVENT }o--|| DOCUMENT : targets
+ OPERATOR {
+  string operatorIdentifier PK
+  string organizationIdentifier FK
+ }
+ AUDIT_EVENT {
+  string auditEventIdentifier PK
+  datetime operationRecordedAt
+ }
+ DOCUMENT {
+  string documentIdentifier PK
+  int currentRevisionNumber
+ }

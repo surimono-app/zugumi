@@ -1,0 +1,73 @@
+{
+  "description": "RC19で短い条件区間と作者指定改行を確認する8原稿。",
+  "cases": [
+    {
+      "id": "seq-opt-two-short",
+      "title": "2参加者の短い照合と条件見出し",
+      "type": "sequenceDiagram",
+      "purpose": "参加者が少ない場合でも短い矢印の条件見出しを一文字の縦列にしない。",
+      "check": "A4/A5の原稿・参加者順・メッセージ端点と線種・活性区間・区間境界・実寸文字・固定組版をRC18と比較する。",
+      "anchors": ["追加の確認が必要", "照合", "結果"]
+    },
+    {
+      "id": "seq-opt-three-empty-lines",
+      "title": "3参加者の条件と明示した空行",
+      "type": "sequenceDiagram",
+      "purpose": "作者が指定した空行と注記の改行を保持し、条件名の幅を確保する。",
+      "check": "A4/A5の原稿・参加者順・メッセージ端点と線種・活性区間・区間境界・実寸文字・固定組版をRC18と比較する。",
+      "anchors": ["管理者の確認が必要", "承認", "そのまま保持"]
+    },
+    {
+      "id": "seq-nested-four-short",
+      "title": "4参加者の入れ子と短い返信",
+      "type": "sequenceDiagram",
+      "purpose": "loopとaltとelseを入れ子のまま保ち、各条件の読みやすさを比較する。",
+      "check": "A4/A5の原稿・参加者順・メッセージ端点と線種・活性区間・区間境界・実寸文字・固定組版をRC18と比較する。",
+      "anchors": ["結果が確定するまで", "対象が存在する", "再調査が必要"]
+    },
+    {
+      "id": "seq-critical-six-short",
+      "title": "6参加者の排他区間と例外",
+      "type": "sequenceDiagram",
+      "purpose": "criticalとoption、活性区間、成功と例外の返信を保持する。",
+      "check": "A4/A5の原稿・参加者順・メッセージ端点と線種・活性区間・区間境界・実寸文字・固定組版をRC18と比較する。",
+      "anchors": ["対象を更新できる", "競合が発生する", "接続が失われる"]
+    },
+    {
+      "id": "seq-authored-four-fragments",
+      "title": "4参加者の作者指定改行",
+      "type": "sequenceDiagram",
+      "purpose": "名前・条件・メッセージ・注記に指定した改行と空行を保持する。",
+      "check": "A4/A5の原稿・参加者順・メッセージ端点と線種・活性区間・区間境界・実寸文字・固定組版をRC18と比較する。",
+      "anchors": ["承認済み", "記録を", "結果を通知"]
+    },
+    {
+      "id": "seq-english-six-caption",
+      "title": "6参加者の英文条件と識別子",
+      "type": "sequenceDiagram",
+      "purpose": "英文の単語や識別子を欠落させず、作者のハイフンを保持する。",
+      "check": "A4/A5の原稿・参加者順・メッセージ端点と線種・活性区間・区間境界・実寸文字・固定組版をRC18と比較する。",
+      "anchors": [
+        "AuthenticationService",
+        "pre-approved records remain",
+        "complete"
+      ]
+    },
+    {
+      "id": "seq-par-break-five",
+      "title": "5参加者の並行区間と中止",
+      "type": "sequenceDiagram",
+      "purpose": "parとandとbreakの境界を保持し、線種と非同期矢印を変えない。",
+      "check": "A4/A5の原稿・参加者順・メッセージ端点と線種・活性区間・区間境界・実寸文字・固定組版をRC18と比較する。",
+      "anchors": ["在庫を照会する", "支払いを確認する", "処理を中止する"]
+    },
+    {
+      "id": "seq-note-eight-opt",
+      "title": "8参加者の短い条件区間と全体注記",
+      "type": "sequenceDiagram",
+      "purpose": "複数列の注記と自己メッセージの形を保持して幅を配分する。",
+      "check": "A4/A5の原稿・参加者順・メッセージ端点と線種・活性区間・区間境界・実寸文字・固定組版をRC18と比較する。",
+      "anchors": ["架空の検証用データ", "確認の継続が必要", "回答"]
+    }
+  ]
+}

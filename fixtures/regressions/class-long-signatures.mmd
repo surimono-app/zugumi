@@ -1,0 +1,10 @@
+classDiagram
+class OrderApplicationService {
++submitOrderWithIdempotencyKey(customerIdentifier, shippingAddress) OrderConfirmation
++retryPaymentAfterNetworkTimeout(paymentTransactionIdentifier) PaymentResult
+}
+class OrderRepository {
++findOutstandingOrdersByCustomerIdentifier(customerIdentifier) Order[]
++saveOrderWithOptimisticLock(order, expectedRevision) void
+}
+OrderApplicationService --> OrderRepository : 依存して保存する

@@ -1,0 +1,13 @@
+flowchart TB
+  subgraph counter["受付"]
+    direction TB
+    open["申請を受ける"]
+    sign["決裁"]
+  end
+  subgraph vault["保管"]
+    direction TB
+    store["原本を収める"]
+  end
+  open --> sign
+  sign --> store
+  style sign font-size:30px

@@ -1,0 +1,17 @@
+sequenceDiagram
+participant P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+participant P3 as 在庫管理
+participant P4 as 決済処理
+participant P5 as 配送手配
+P0->>P1: check
+opt AuthenticationService is ready
+P1->>P2: verify
+P2-->>P1: result
+end
+loop pre-approved records remain
+P1->>P3: update
+P3-->>P1: saved
+end
+P1-->>P0: complete

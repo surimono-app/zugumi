@@ -1,0 +1,12 @@
+flowchart TB
+  begin["受付"]
+  review["確認と再試行の窓口"]
+  done["受付済み"]
+  worker["通知処理"]
+  sent["送信済み"]
+  begin --> review
+  review -->|再読| review
+  review -.->|再照会| review
+  review --> done
+  review --> worker
+  worker --> sent

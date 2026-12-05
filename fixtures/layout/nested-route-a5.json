@@ -1,0 +1,311 @@
+{
+  "options": {
+    "paperWidth": 445.98425196850394,
+    "paperHeight": 680.3149606299213,
+    "node": {
+      "family": "Noto Serif CJK JP",
+      "size": 12.3334
+    },
+    "edge": {
+      "family": "Noto Sans CJK JP",
+      "size": 10.6667
+    },
+    "heading": {
+      "family": "Noto Serif CJK JP",
+      "size": 13.3334
+    },
+    "strokeWidth": 0.933334,
+    "paddingX": 7.333333333333333,
+    "paddingY": 5.133333333333333,
+    "edgePadding": 2.6666666666666665,
+    "ink": "#372a25",
+    "stroke": "#7b493a",
+    "paper": "#ffffff",
+    "headerFill": "#edddd3",
+    "accent": "#863e29",
+    "headerStyle": "outline",
+    "edgeFinish": "round",
+    "nodeFill": "#fcf0e6"
+  },
+  "graph": {
+    "direction": "LR",
+    "nodes": [
+      {
+        "id": "N0",
+        "parent": "D",
+        "shape": "stadium",
+        "label": {
+          "lines": ["海辺", "を取", "材"],
+          "width": 24.65631103515625,
+          "height": 45.880247999999995,
+          "lineHeight": 15.293415999999999,
+          "font": {
+            "family": "Noto Serif CJK JP",
+            "size": 12.3334
+          }
+        },
+        "paint": {
+          "fill": "#fcf0e6",
+          "stroke": "#7b493a",
+          "color": "#372a25",
+          "strokeWidth": 0.933334
+        },
+        "width": 63.10511413590402,
+        "height": 56.14691466666666
+      },
+      {
+        "id": "N1",
+        "parent": "D",
+        "shape": "circle",
+        "label": {
+          "lines": ["写真", "を選", "ぶ"],
+          "width": 24.65631103515625,
+          "height": 45.880247999999995,
+          "lineHeight": 15.293415999999999,
+          "font": {
+            "family": "Noto Serif CJK JP",
+            "size": 12.3334
+          }
+        },
+        "paint": {
+          "fill": "#fcf0e6",
+          "stroke": "#7b493a",
+          "color": "#372a25",
+          "strokeWidth": 0.933334
+        },
+        "width": 68.54759369900601,
+        "height": 68.54759369900601
+      },
+      {
+        "id": "N2",
+        "parent": "F",
+        "shape": "diamond",
+        "label": {
+          "lines": ["原稿", "に組", "む"],
+          "width": 24.65631103515625,
+          "height": 45.880247999999995,
+          "lineHeight": 15.293415999999999,
+          "font": {
+            "family": "Noto Serif CJK JP",
+            "size": 12.3334
+          }
+        },
+        "paint": {
+          "fill": "#fcf0e6",
+          "stroke": "#9b352c",
+          "color": "#372a25",
+          "strokeWidth": 12
+        },
+        "width": 102.64595540364583,
+        "height": 136.29382933333332
+      },
+      {
+        "id": "N5",
+        "shape": "stadium",
+        "label": {
+          "lines": ["地図", "を公", "開"],
+          "width": 24.65631103515625,
+          "height": 45.880247999999995,
+          "lineHeight": 15.293415999999999,
+          "font": {
+            "family": "Noto Serif CJK JP",
+            "size": 12.3334
+          }
+        },
+        "paint": {
+          "fill": "#fcf0e6",
+          "stroke": "#9b352c",
+          "color": "#372a25",
+          "strokeWidth": 5
+        },
+        "width": 68.10511413590402,
+        "height": 61.14691466666666
+      },
+      {
+        "id": "N3",
+        "parent": "P",
+        "shape": "rect",
+        "label": {
+          "lines": ["校", "正"],
+          "width": 12.328155517578125,
+          "height": 30.586831999999998,
+          "lineHeight": 15.293415999999999,
+          "font": {
+            "family": "Noto Serif CJK JP",
+            "size": 12.3334
+          }
+        },
+        "paint": {
+          "fill": "#fcf0e6",
+          "stroke": "#7b493a",
+          "color": "#372a25",
+          "strokeWidth": 0.933334
+        },
+        "width": 34.533519999999996,
+        "height": 40.85349866666667
+      },
+      {
+        "id": "N4",
+        "parent": "P",
+        "shape": "rounded",
+        "label": {
+          "lines": ["配", "布"],
+          "width": 12.328155517578125,
+          "height": 30.586831999999998,
+          "lineHeight": 15.293415999999999,
+          "font": {
+            "family": "Noto Serif CJK JP",
+            "size": 12.3334
+          }
+        },
+        "paint": {
+          "fill": "#fcf0e6",
+          "stroke": "#9b352c",
+          "color": "#372a25",
+          "strokeWidth": 2.5
+        },
+        "width": 34.533519999999996,
+        "height": 43.35349866666667
+      }
+    ],
+    "groups": [
+      {
+        "id": "F",
+        "direction": "LR",
+        "label": {
+          "lines": ["編集部"],
+          "width": 39.98423767089844,
+          "height": 16.533416,
+          "lineHeight": 16.533416,
+          "font": {
+            "family": "Noto Serif CJK JP",
+            "size": 13.3334
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#7b493a",
+          "color": "#372a25",
+          "strokeWidth": 0.933334
+        }
+      },
+      {
+        "id": "D",
+        "parent": "F",
+        "direction": "LR",
+        "label": {
+          "lines": ["取材"],
+          "width": 26.656158447265625,
+          "height": 16.533416,
+          "lineHeight": 16.533416,
+          "font": {
+            "family": "Noto Serif CJK JP",
+            "size": 13.3334
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#7b493a",
+          "color": "#372a25",
+          "strokeWidth": 0.933334
+        }
+      },
+      {
+        "id": "P",
+        "direction": "LR",
+        "label": {
+          "lines": ["出版"],
+          "width": 26.656158447265625,
+          "height": 16.533416,
+          "lineHeight": 16.533416,
+          "font": {
+            "family": "Noto Serif CJK JP",
+            "size": 13.3334
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#7b493a",
+          "color": "#372a25",
+          "strokeWidth": 0.933334
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "L_N0_N1_0",
+        "start": "N0",
+        "end": "N1",
+        "stroke": "normal",
+        "arrowStart": "arrow_point",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_N1_N2_0",
+        "start": "N1",
+        "end": "N2",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "none",
+        "minLength": 1,
+        "label": {
+          "lines": ["条", "件", "付", "き"],
+          "width": 10.656356811523438,
+          "height": 52.906832,
+          "lineHeight": 13.226708,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 10.6667
+          }
+        }
+      },
+      {
+        "id": "L_N0_N2_0",
+        "start": "N0",
+        "end": "N2",
+        "stroke": "normal",
+        "arrowStart": "arrow_point",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_N2_N3_0",
+        "start": "N2",
+        "end": "N3",
+        "stroke": "normal",
+        "arrowStart": "arrow_circle",
+        "arrowEnd": "arrow_circle",
+        "minLength": 1
+      },
+      {
+        "id": "L_N3_N4_0",
+        "start": "N3",
+        "end": "N4",
+        "stroke": "dotted",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_N1_N5_0",
+        "start": "N1",
+        "end": "N5",
+        "stroke": "normal",
+        "arrowStart": "arrow_circle",
+        "arrowEnd": "arrow_circle",
+        "minLength": 1,
+        "label": {
+          "lines": ["臨", "時"],
+          "width": 10.656356811523438,
+          "height": 26.453416,
+          "lineHeight": 13.226708,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 10.6667
+          }
+        }
+      }
+    ]
+  }
+}

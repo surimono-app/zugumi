@@ -1,0 +1,2836 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "reading-shelf",
+      "title": "開館前の書架確認",
+      "purpose": "一つの枠に独立した三つの確認項目を置く。すべてが同じ終端段になる。",
+      "tags": ["単独段", "独立", "複数終点"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "shelf",
+          "label": "開館準備",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "light",
+          "label": "照明",
+          "parent": "shelf",
+          "shape": "rect"
+        },
+        {
+          "id": "sign",
+          "label": "案内札",
+          "parent": "shelf",
+          "shape": "rect"
+        },
+        {
+          "id": "desk",
+          "label": "返却台",
+          "parent": "shelf",
+          "shape": "rect"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "archive-handoff",
+      "title": "資料を引き渡す",
+      "purpose": "最初の枠の最後の箱から次の枠に出る。両方の下枠と最後の箱との距離を測る。",
+      "tags": ["枠間接続", "途中の枠", "終点"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "desk",
+          "label": "受付",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "vault",
+          "label": "収蔵",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "take",
+          "label": "資料を受領",
+          "parent": "desk",
+          "shape": "rect"
+        },
+        {
+          "id": "stamp",
+          "label": "受領印",
+          "parent": "desk",
+          "shape": "rect"
+        },
+        {
+          "id": "mark",
+          "label": "棚番号",
+          "parent": "vault",
+          "shape": "rect"
+        },
+        {
+          "id": "store",
+          "label": "収蔵",
+          "parent": "vault",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "take",
+          "end": "stamp",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "stamp",
+          "end": "mark",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "mark",
+          "end": "store",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "ticket-paths",
+      "title": "入場券の照合",
+      "purpose": "早く終わる分岐と、二工程先で終わる分岐が同居する。中間段の打切りも残す。",
+      "tags": ["不揃いの終点", "分岐", "複数終点"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "gate",
+          "label": "入口",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "read",
+          "label": "券を読む",
+          "parent": "gate",
+          "shape": "rect"
+        },
+        {
+          "id": "valid",
+          "label": "有効？",
+          "parent": "gate",
+          "shape": "diamond"
+        },
+        {
+          "id": "pass",
+          "label": "入場",
+          "parent": "gate",
+          "shape": "stadium"
+        },
+        {
+          "id": "check",
+          "label": "窓口へ",
+          "parent": "gate",
+          "shape": "rect"
+        },
+        {
+          "id": "print",
+          "label": "再発行",
+          "parent": "gate",
+          "shape": "rounded"
+        }
+      ],
+      "edges": [
+        {
+          "start": "read",
+          "end": "valid",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "valid",
+          "end": "pass",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "はい"
+        },
+        {
+          "start": "valid",
+          "end": "check",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "いいえ"
+        },
+        {
+          "start": "check",
+          "end": "print",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "parallel-desks",
+      "title": "返却と予約",
+      "purpose": "長さの異なる二つの独立した枠が同じ図に並ぶ。",
+      "tags": ["非連結", "並列グループ", "途中の終点"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "returns",
+          "label": "返却係",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "holds",
+          "label": "予約係",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "take",
+          "label": "受領",
+          "parent": "returns",
+          "shape": "rect"
+        },
+        {
+          "id": "shelve",
+          "label": "戻す",
+          "parent": "returns",
+          "shape": "rect"
+        },
+        {
+          "id": "query",
+          "label": "照会",
+          "parent": "holds",
+          "shape": "rect"
+        },
+        {
+          "id": "notify",
+          "label": "連絡",
+          "parent": "holds",
+          "shape": "rect"
+        },
+        {
+          "id": "hold",
+          "label": "取置",
+          "parent": "holds",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "take",
+          "end": "shelve",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "query",
+          "end": "notify",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "notify",
+          "end": "hold",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "nested-ledger",
+      "title": "収蔵庫の台帳",
+      "purpose": "外枠に内枠だけがある。最後の箱と内枠、内枠と外枠の距離を個別に測る。",
+      "tags": ["二重枠", "入れ子だけ", "終点"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "outer",
+          "label": "収蔵庫",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "inner",
+          "label": "台帳係",
+          "direction": "TB",
+          "parent": "outer"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "scan",
+          "label": "照合",
+          "parent": "inner",
+          "shape": "rect"
+        },
+        {
+          "id": "seal",
+          "label": "封印",
+          "parent": "inner",
+          "shape": "rounded"
+        }
+      ],
+      "edges": [
+        {
+          "start": "scan",
+          "end": "seal",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "three-envelopes",
+      "title": "地域資料の保管",
+      "purpose": "三重のグループに一つの工程を置き、枠ごとの余白の重なりを確認する。",
+      "tags": ["三重枠", "独立", "単一ノード"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "town",
+          "label": "地域資料",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "year",
+          "label": "今年度",
+          "direction": "TB",
+          "parent": "town"
+        },
+        {
+          "id": "box",
+          "label": "保存箱",
+          "direction": "TB",
+          "parent": "year"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "card",
+          "label": "目録札",
+          "parent": "box",
+          "shape": "rect"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "nested-outlet",
+      "title": "工房から出荷する",
+      "purpose": "内枠の出口が親枠の通常工程を経て別枠へ抜ける。",
+      "tags": ["内枠出口", "途中の枠", "混在する子"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "workshop",
+          "label": "工房",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "rack",
+          "label": "検品台",
+          "direction": "TB",
+          "parent": "workshop"
+        },
+        {
+          "id": "dispatch",
+          "label": "発送",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "weigh",
+          "label": "計量",
+          "parent": "rack",
+          "shape": "rect"
+        },
+        {
+          "id": "mark",
+          "label": "検印",
+          "parent": "rack",
+          "shape": "rect"
+        },
+        {
+          "id": "pack",
+          "label": "包装",
+          "parent": "workshop",
+          "shape": "rect"
+        },
+        {
+          "id": "ship",
+          "label": "発送",
+          "parent": "dispatch",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "weigh",
+          "end": "mark",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "mark",
+          "end": "pack",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "pack",
+          "end": "ship",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "outside-ledger",
+      "title": "持出しを申請する",
+      "purpose": "箱を持つ枠の前後に外部工程がある。入口・出口の線が枠を通る。",
+      "tags": ["外部入口", "外部出口", "縦幹線"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "lending",
+          "label": "貸出係",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "申請",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "read",
+          "label": "確認",
+          "parent": "lending",
+          "shape": "rect"
+        },
+        {
+          "id": "lend",
+          "label": "貸出",
+          "parent": "lending",
+          "shape": "rect"
+        },
+        {
+          "id": "exit",
+          "label": "受取",
+          "parent": null,
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "start",
+          "end": "read",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "read",
+          "end": "lend",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "lend",
+          "end": "exit",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "reverse-review",
+      "title": "下から読む再点検票",
+      "purpose": "下から上に読む枠で、最後の箱と見出しの下罫に空きがあるかを確認する。",
+      "tags": ["逆縦", "BT", "見出し側"],
+      "direction": "BT",
+      "groups": [
+        {
+          "id": "desk",
+          "label": "再点検",
+          "direction": "BT",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "open",
+          "label": "受理",
+          "parent": "desk",
+          "shape": "rect"
+        },
+        {
+          "id": "verify",
+          "label": "確認",
+          "parent": "desk",
+          "shape": "rect"
+        },
+        {
+          "id": "close",
+          "label": "完了",
+          "parent": "desk",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "open",
+          "end": "verify",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "verify",
+          "end": "close",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "eastbound",
+      "title": "左から読む出札",
+      "purpose": "横方向の2つの枠をつなぐ。各枠の右側の余白を測る。",
+      "tags": ["横", "LR", "途中の枠"],
+      "direction": "LR",
+      "groups": [
+        {
+          "id": "gate",
+          "label": "出札",
+          "direction": "LR",
+          "parent": null
+        },
+        {
+          "id": "train",
+          "label": "乗車",
+          "direction": "LR",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "buy",
+          "label": "購入",
+          "parent": "gate",
+          "shape": "rect"
+        },
+        {
+          "id": "issue",
+          "label": "発券",
+          "parent": "gate",
+          "shape": "rect"
+        },
+        {
+          "id": "board",
+          "label": "乗車",
+          "parent": "train",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "buy",
+          "end": "issue",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "issue",
+          "end": "board",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "westbound",
+      "title": "右から読む返本",
+      "purpose": "右から左へ進む二つの枠に、それぞれ出口と終点がある。",
+      "tags": ["逆横", "RL", "途中の枠"],
+      "direction": "RL",
+      "groups": [
+        {
+          "id": "ship",
+          "label": "配送",
+          "direction": "RL",
+          "parent": null
+        },
+        {
+          "id": "shop",
+          "label": "店頭",
+          "direction": "RL",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "box",
+          "label": "梱包",
+          "parent": "ship",
+          "shape": "rect"
+        },
+        {
+          "id": "send",
+          "label": "返送",
+          "parent": "ship",
+          "shape": "rect"
+        },
+        {
+          "id": "read",
+          "label": "受領",
+          "parent": "shop",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "box",
+          "end": "send",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "send",
+          "end": "read",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "mixed-directions",
+      "title": "聞き取りと掲載",
+      "purpose": "縦に進む原稿の途中に、右から左へ読む小工程を置く。",
+      "tags": ["局所方向", "逆横", "混在する子"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "listen",
+          "label": "聞き取り",
+          "direction": "RL",
+          "parent": null
+        },
+        {
+          "id": "edit",
+          "label": "編集",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "ask",
+          "label": "質問",
+          "parent": "listen",
+          "shape": "rect"
+        },
+        {
+          "id": "note",
+          "label": "記録",
+          "parent": "listen",
+          "shape": "rect"
+        },
+        {
+          "id": "type",
+          "label": "入力",
+          "parent": "edit",
+          "shape": "rect"
+        },
+        {
+          "id": "show",
+          "label": "掲載",
+          "parent": "edit",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "ask",
+          "end": "note",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "note",
+          "end": "type",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "type",
+          "end": "show",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "repair-loop",
+      "title": "貸出機の再点検",
+      "purpose": "合格・再整備の分岐で前工程へ一度戻る。条件と破線を保つ。",
+      "tags": ["循環", "戻り辺", "破線", "分岐"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "repair",
+          "label": "点検室",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "fix",
+          "label": "整備",
+          "parent": "repair",
+          "shape": "rect"
+        },
+        {
+          "id": "trial",
+          "label": "作動？",
+          "parent": "repair",
+          "shape": "diamond"
+        },
+        {
+          "id": "ship",
+          "label": "引渡",
+          "parent": "repair",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "fix",
+          "end": "trial",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "trial",
+          "end": "fix",
+          "stroke": "dotted",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "再整備"
+        },
+        {
+          "start": "trial",
+          "end": "ship",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "正常"
+        }
+      ],
+      "returns": [["trial", "fix"]]
+    },
+    {
+      "id": "checking-loop",
+      "title": "標本の再観察",
+      "purpose": "検査ノードに自己ループがある。ループの一周と通常の出口は別の接続になる。",
+      "tags": ["自己ループ", "出口", "条件文"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "lab",
+          "label": "観察室",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "slide",
+          "label": "標本",
+          "parent": "lab",
+          "shape": "rect"
+        },
+        {
+          "id": "lens",
+          "label": "観察",
+          "parent": "lab",
+          "shape": "circle"
+        },
+        {
+          "id": "log",
+          "label": "記録",
+          "parent": "lab",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "slide",
+          "end": "lens",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "lens",
+          "end": "lens",
+          "stroke": "dotted",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "再読"
+        },
+        {
+          "start": "lens",
+          "end": "log",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "loop-only",
+      "title": "風向の巡回観測",
+      "purpose": "全ての工程が循環し、グラフ理論上の終点が一つもない。",
+      "tags": ["終点なし", "循環", "外側の線"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "watch",
+          "label": "巡回班",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "pole",
+          "label": "風向",
+          "parent": "watch",
+          "shape": "rect"
+        },
+        {
+          "id": "time",
+          "label": "時刻",
+          "parent": "watch",
+          "shape": "rect"
+        },
+        {
+          "id": "board",
+          "label": "掲示",
+          "parent": "watch",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "pole",
+          "end": "time",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "time",
+          "end": "board",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "board",
+          "end": "pole",
+          "stroke": "dotted",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "次回"
+        }
+      ],
+      "returns": [["board", "pole"]]
+    },
+    {
+      "id": "two-way-handover",
+      "title": "編集部と校閲部",
+      "purpose": "別の枠への引き渡しと訂正依頼が逆向きに走る。",
+      "tags": ["枠間循環", "相互参照", "破線"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "edit",
+          "label": "編集",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "proof",
+          "label": "校閲",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "draft",
+          "label": "起稿",
+          "parent": "edit",
+          "shape": "rect"
+        },
+        {
+          "id": "send",
+          "label": "提出",
+          "parent": "edit",
+          "shape": "rect"
+        },
+        {
+          "id": "check",
+          "label": "照合",
+          "parent": "proof",
+          "shape": "rect"
+        },
+        {
+          "id": "pass",
+          "label": "採用",
+          "parent": "proof",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "draft",
+          "end": "send",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "send",
+          "end": "check",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "check",
+          "end": "draft",
+          "stroke": "dotted",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "訂正"
+        },
+        {
+          "start": "check",
+          "end": "pass",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "確認済"
+        }
+      ],
+      "returns": [["check", "draft"]]
+    },
+    {
+      "id": "parallel-ink",
+      "title": "契約案の照会",
+      "purpose": "同一始点・終点を結ぶ二本の線を、条件文と線種で区別する。",
+      "tags": ["多重辺", "同一端点", "条件文", "太線"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "office",
+          "label": "照会",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "ask",
+          "label": "照会元",
+          "parent": "office",
+          "shape": "rect"
+        },
+        {
+          "id": "desk",
+          "label": "窓口",
+          "parent": "office",
+          "shape": "rect"
+        },
+        {
+          "id": "note",
+          "label": "登録",
+          "parent": "office",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "ask",
+          "end": "desk",
+          "stroke": "thick",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "至急"
+        },
+        {
+          "start": "ask",
+          "end": "desk",
+          "stroke": "dotted",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "通常"
+        },
+        {
+          "start": "desk",
+          "end": "note",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "mark-ends",
+      "title": "設備の端子表",
+      "purpose": "両端矢印・丸端・交差端・矢印なしを同一の接続図に含める。",
+      "tags": ["両端記号", "丸端", "交差端", "矢頭なし"],
+      "direction": "TB",
+      "groups": [],
+      "nodes": [
+        {
+          "id": "meter",
+          "label": "計器",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "plug",
+          "label": "端子",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "cab",
+          "label": "配線",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "rack",
+          "label": "予備",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "cover",
+          "label": "外装",
+          "parent": null,
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "meter",
+          "end": "plug",
+          "stroke": "normal",
+          "arrowStart": "arrow_point",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "plug",
+          "end": "cab",
+          "stroke": "normal",
+          "arrowStart": "arrow_circle",
+          "arrowEnd": "arrow_circle",
+          "label": ""
+        },
+        {
+          "start": "cab",
+          "end": "rack",
+          "stroke": "normal",
+          "arrowStart": "arrow_cross",
+          "arrowEnd": "arrow_cross",
+          "label": ""
+        },
+        {
+          "start": "rack",
+          "end": "cover",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "none",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "merge-inventory",
+      "title": "三つの蔵書目録",
+      "purpose": "三つの独立した記録から一か所へ集約し、中央経路と両側の条件を追う。",
+      "tags": ["三方向合流", "枠間接続", "破線"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "input",
+          "label": "目録入力",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "index",
+          "label": "総目録",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "donor",
+          "label": "寄贈",
+          "parent": "input",
+          "shape": "rect"
+        },
+        {
+          "id": "shop",
+          "label": "購入",
+          "parent": "input",
+          "shape": "rect"
+        },
+        {
+          "id": "swap",
+          "label": "交換",
+          "parent": "input",
+          "shape": "rect"
+        },
+        {
+          "id": "join",
+          "label": "登録",
+          "parent": "index",
+          "shape": "rect"
+        },
+        {
+          "id": "put",
+          "label": "配架",
+          "parent": "index",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "donor",
+          "end": "join",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "shop",
+          "end": "join",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "swap",
+          "end": "join",
+          "stroke": "dotted",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "照合済"
+        },
+        {
+          "start": "join",
+          "end": "put",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "bold-frames",
+      "title": "印章の保管",
+      "purpose": "手書き指定で枠と最後の箱を太くする。罫の中心でなくインクの端から余白を測る。",
+      "tags": ["明示スタイル", "太枠", "太箱", "罫の内縁"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "office",
+          "label": "保管係",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "pick",
+          "label": "受領",
+          "parent": "office",
+          "shape": "rect"
+        },
+        {
+          "id": "seal",
+          "label": "押印",
+          "parent": "office",
+          "shape": "rect"
+        },
+        {
+          "id": "store",
+          "label": "格納",
+          "parent": "office",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "pick",
+          "end": "seal",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "seal",
+          "end": "store",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ],
+      "rules": {
+        "office": 4,
+        "store": 5
+      }
+    },
+    {
+      "id": "shape-sort",
+      "title": "返却物の仕分け",
+      "purpose": "開始・判断・検査・完了で5種類の箱を使い、矢先が各輪郭に接することを確かめる。",
+      "tags": ["菱形", "丸形", "角丸", "スタジアム", "矩形"],
+      "direction": "TB",
+      "groups": [],
+      "nodes": [
+        {
+          "id": "start",
+          "label": "受付",
+          "parent": null,
+          "shape": "stadium"
+        },
+        {
+          "id": "sort",
+          "label": "種別？",
+          "parent": null,
+          "shape": "diamond"
+        },
+        {
+          "id": "book",
+          "label": "本",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "disc",
+          "label": "盤",
+          "parent": null,
+          "shape": "circle"
+        },
+        {
+          "id": "store",
+          "label": "保管",
+          "parent": null,
+          "shape": "rounded"
+        }
+      ],
+      "edges": [
+        {
+          "start": "start",
+          "end": "sort",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "sort",
+          "end": "book",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "図書"
+        },
+        {
+          "start": "sort",
+          "end": "disc",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "音声"
+        },
+        {
+          "start": "book",
+          "end": "store",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "disc",
+          "end": "store",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "linebreak-notes",
+      "title": "写真資料の整理",
+      "purpose": "強制改行、英数字の整理番号、括弧を含む日本語の条件文を組む。",
+      "tags": ["長文", "強制改行", "英数字", "禁則"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "archive",
+          "label": "写真係",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "receive",
+          "label": "写真を受領",
+          "parent": "archive",
+          "shape": "rect"
+        },
+        {
+          "id": "note",
+          "label": "資料番号 A-17\nを台帳に記す",
+          "parent": "archive",
+          "shape": "rect"
+        },
+        {
+          "id": "verify",
+          "label": "確認済みの写真を収蔵庫へ移す",
+          "parent": "archive",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "receive",
+          "end": "note",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "note",
+          "end": "verify",
+          "stroke": "dotted",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "撮影日の記載（年月日）がある場合"
+        }
+      ]
+    },
+    {
+      "id": "unframed-chain",
+      "title": "観測値を報告する",
+      "purpose": "枠のない通常の直列図であり、枠用の白地を追加する対象がない。",
+      "tags": ["枠なし", "直列", "対照"],
+      "direction": "TB",
+      "groups": [],
+      "nodes": [
+        {
+          "id": "read",
+          "label": "計測",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "log",
+          "label": "記録",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "report",
+          "label": "報告",
+          "parent": null,
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "read",
+          "end": "log",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "log",
+          "end": "report",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "asymmetric-room",
+      "title": "閲覧室の振り分け",
+      "purpose": "小さい枝の横に長い枝と合流点を置く。迂回が別の箱に触れないことを調べる。",
+      "tags": ["障害物", "非対称", "分岐合流"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "desk",
+          "label": "配架係",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "inbox",
+          "label": "受取",
+          "parent": "desk",
+          "shape": "rect"
+        },
+        {
+          "id": "pick",
+          "label": "分類",
+          "parent": "desk",
+          "shape": "diamond"
+        },
+        {
+          "id": "fast",
+          "label": "新刊",
+          "parent": "desk",
+          "shape": "rect"
+        },
+        {
+          "id": "check",
+          "label": "年代を照合",
+          "parent": "desk",
+          "shape": "rect"
+        },
+        {
+          "id": "put",
+          "label": "旧刊",
+          "parent": "desk",
+          "shape": "rect"
+        },
+        {
+          "id": "post",
+          "label": "掲示",
+          "parent": "desk",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "inbox",
+          "end": "pick",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "pick",
+          "end": "fast",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "新"
+        },
+        {
+          "start": "pick",
+          "end": "check",
+          "stroke": "dotted",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "既刊"
+        },
+        {
+          "start": "check",
+          "end": "put",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "fast",
+          "end": "post",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "put",
+          "end": "post",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "siblings-at-exit",
+      "title": "製本と受渡し",
+      "purpose": "最後の段に並ぶ子グループの高さが揃わない。短い枠には独立の終点がある。",
+      "tags": ["兄弟枠", "途中の終点", "異なる高さ"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "atelier",
+          "label": "作業場",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "bind",
+          "label": "製本係",
+          "direction": "TB",
+          "parent": "atelier"
+        },
+        {
+          "id": "stock",
+          "label": "在庫係",
+          "direction": "TB",
+          "parent": "atelier"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "glue",
+          "label": "糊付け",
+          "parent": "bind",
+          "shape": "rect"
+        },
+        {
+          "id": "dry",
+          "label": "乾燥",
+          "parent": "bind",
+          "shape": "rect"
+        },
+        {
+          "id": "bindup",
+          "label": "製本",
+          "parent": "bind",
+          "shape": "rect"
+        },
+        {
+          "id": "pack",
+          "label": "梱包",
+          "parent": "stock",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "glue",
+          "end": "dry",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "dry",
+          "end": "bindup",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "railed-chain",
+      "title": "収蔵箱の受渡し",
+      "purpose": "長い接続と太い接続を経路に含め、矢印の方向と工程の順序を検査する。",
+      "tags": ["長い辺", "太線", "順序"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "cab",
+          "label": "保管",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "check",
+          "label": "点検",
+          "parent": "cab",
+          "shape": "rect"
+        },
+        {
+          "id": "hold",
+          "label": "仮置",
+          "parent": "cab",
+          "shape": "rect"
+        },
+        {
+          "id": "lock",
+          "label": "施錠",
+          "parent": "cab",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "check",
+          "end": "hold",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "",
+          "minLength": 2
+        },
+        {
+          "start": "hold",
+          "end": "lock",
+          "stroke": "thick",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "wide-terminal-rule",
+      "title": "太罫の確定欄",
+      "purpose": "終端箱に16 pxの太罫を指定する。罫の外縁に矢先が接し、矢頭が箱の下に隠れないかを調べる。",
+      "tags": ["太罫", "枠なし", "断裁端"],
+      "direction": "TB",
+      "groups": [],
+      "nodes": [
+        {
+          "id": "take",
+          "label": "受け付ける",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "close",
+          "label": "確定する",
+          "parent": null,
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "take",
+          "end": "close",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ],
+      "rules": {
+        "close": 16
+      }
+    },
+    {
+      "id": "mixed-type-siblings",
+      "title": "原本と写しを登録する",
+      "purpose": "内枠で並ぶ原本は12 px、写しは30 px。大きい工程に必要な空きと、親枠で12 pxの登録欄に必要な空きを別々に測る。",
+      "tags": ["入れ子", "並列の終端", "著者指定の文字サイズ"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "archive",
+          "label": "資料室",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "shelf",
+          "label": "整理台",
+          "direction": "TB",
+          "parent": "archive"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "original",
+          "label": "原本",
+          "parent": "shelf",
+          "shape": "rect"
+        },
+        {
+          "id": "duplicate",
+          "label": "写し",
+          "parent": "shelf",
+          "shape": "rect"
+        },
+        {
+          "id": "finish",
+          "label": "登録",
+          "parent": "archive",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "original",
+          "end": "finish",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "duplicate",
+          "end": "finish",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        }
+      ],
+      "fontSizes": {
+        "original": 12,
+        "duplicate": 30,
+        "finish": 12
+      }
+    },
+    {
+      "id": "large-type-handoff",
+      "title": "決裁欄を経て原本を保管する",
+      "purpose": "途中の枠で最後の決裁欄だけを30 pxに拡大する。次の枠に出る接続を保ち、決裁欄の実際の文字サイズを基準に下枠の空きを測る。",
+      "tags": ["途中の枠", "著者指定の文字サイズ", "実インク"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "counter",
+          "label": "受付",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "vault",
+          "label": "保管",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "open",
+          "label": "申請を受ける",
+          "parent": "counter",
+          "shape": "rect"
+        },
+        {
+          "id": "sign",
+          "label": "決裁",
+          "parent": "counter",
+          "shape": "rect"
+        },
+        {
+          "id": "store",
+          "label": "原本を収める",
+          "parent": "vault",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "open",
+          "end": "sign",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "sign",
+          "end": "store",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        }
+      ],
+      "fontSizes": {
+        "sign": 30
+      }
+    },
+    {
+      "id": "museum-seal-review",
+      "title": "所蔵印の照合",
+      "purpose": "二つの枠の間を越える判断から、本登録と再点検に分かれる。長い日本語の条件文二本を、A5の鮮明テーマでも罫・工程・互いのラベルに重ねず、原寸で収容する。",
+      "tags": ["長い条件文", "漢字・約物", "複数経路", "枠間接続"],
+      "direction": "TB",
+      "groups": [
+        {
+          "id": "accept",
+          "label": "寄託を受ける",
+          "direction": "TB",
+          "parent": null
+        },
+        {
+          "id": "file",
+          "label": "目録",
+          "direction": "TB",
+          "parent": null
+        }
+      ],
+      "nodes": [
+        {
+          "id": "receive",
+          "label": "台帳を開く",
+          "parent": "accept",
+          "shape": "rect"
+        },
+        {
+          "id": "match",
+          "label": "印は合う？",
+          "parent": "accept",
+          "shape": "diamond"
+        },
+        {
+          "id": "register",
+          "label": "登録する",
+          "parent": "file",
+          "shape": "rect"
+        },
+        {
+          "id": "shelve",
+          "label": "収蔵する",
+          "parent": "file",
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "receive",
+          "end": "match",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "match",
+          "end": "register",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "旧台帳の「所蔵印」（昭和四十年度受入分）と現物を照合できた場合に限る。"
+        },
+        {
+          "start": "match",
+          "end": "shelve",
+          "stroke": "dotted",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": "資料名には一致するが、押印位置・文字の向きが異なる場合は再点検"
+        },
+        {
+          "start": "register",
+          "end": "shelve",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "traveling-exhibition",
+      "title": "巡回写真展の貸出",
+      "purpose": "写真パネルの貸出依頼から返却までの22工程を組む。A4では全テーマで収まり、A5ではテーマにより収まる場合と高さ不足になる場合がある。",
+      "tags": ["紙面境界", "A4で収容", "A5はテーマ別", "22工程"],
+      "direction": "TB",
+      "nodes": [
+        {
+          "id": "p01",
+          "label": "貸出依頼を受ける",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p02",
+          "label": "会場名を確認する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p03",
+          "label": "展示期間を照合する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p04",
+          "label": "候補作を選ぶ",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p05",
+          "label": "貸出条件を確認する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p06",
+          "label": "使用許可を取る",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p07",
+          "label": "展示順を決める",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p08",
+          "label": "額装を点検する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p09",
+          "label": "状態を撮影する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p10",
+          "label": "縁を養生する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p11",
+          "label": "梱包票を付ける",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p12",
+          "label": "輸送箱を封じる",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p13",
+          "label": "受領者に引き渡す",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p14",
+          "label": "会場で開梱する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p15",
+          "label": "設置位置を測る",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p16",
+          "label": "パネルを掛ける",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p17",
+          "label": "照明を調整する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p18",
+          "label": "開場前に点検する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p19",
+          "label": "閉幕後に取り外す",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p20",
+          "label": "返送時に照合する",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p21",
+          "label": "収蔵庫へ戻す",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "p22",
+          "label": "貸出台帳を閉じる",
+          "parent": null,
+          "shape": "rect"
+        }
+      ],
+      "groups": [],
+      "edges": [
+        {
+          "start": "p01",
+          "end": "p02",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p02",
+          "end": "p03",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p03",
+          "end": "p04",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p04",
+          "end": "p05",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p05",
+          "end": "p06",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p06",
+          "end": "p07",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p07",
+          "end": "p08",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p08",
+          "end": "p09",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p09",
+          "end": "p10",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p10",
+          "end": "p11",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p11",
+          "end": "p12",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p12",
+          "end": "p13",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p13",
+          "end": "p14",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p14",
+          "end": "p15",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p15",
+          "end": "p16",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p16",
+          "end": "p17",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p17",
+          "end": "p18",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p18",
+          "end": "p19",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p19",
+          "end": "p20",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p20",
+          "end": "p21",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        },
+        {
+          "start": "p21",
+          "end": "p22",
+          "label": "",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point"
+        }
+      ],
+      "expectDiagnosticByPaper": {
+        "A5": "paper.overflow"
+      },
+      "expectFitByPaper": {
+        "A5": ["sumikei", "shoseki", "shiokaze"]
+      }
+    },
+    {
+      "id": "full-accession",
+      "title": "資料受入れの全工程",
+      "purpose": "長い工程表はA4・A5の本文高さを超える。校正は用紙不足を返し、閲覧では原寸SVGに全36工程が残る。",
+      "tags": ["紙面超過", "長図", "36工程"],
+      "direction": "TB",
+      "groups": [],
+      "nodes": [
+        {
+          "id": "s00",
+          "label": "搬入",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s01",
+          "label": "受領",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s02",
+          "label": "開梱",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s03",
+          "label": "点数確認",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s04",
+          "label": "仮番号付与",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s05",
+          "label": "依頼状確認",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s06",
+          "label": "管理者登録",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s07",
+          "label": "由来記録",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s08",
+          "label": "寸法測定",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s09",
+          "label": "重量測定",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s10",
+          "label": "材質確認",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s11",
+          "label": "破損点検",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s12",
+          "label": "状態記録",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s13",
+          "label": "表面撮影",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s14",
+          "label": "背面撮影",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s15",
+          "label": "側面撮影",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s16",
+          "label": "写真整理",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s17",
+          "label": "色調確認",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s18",
+          "label": "管理札作成",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s19",
+          "label": "管理札取付",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s20",
+          "label": "包装材選定",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s21",
+          "label": "中性紙裁断",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s22",
+          "label": "緩衝材設置",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s23",
+          "label": "内箱固定",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s24",
+          "label": "箱番号付与",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s25",
+          "label": "箱ラベル貼付",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s26",
+          "label": "収蔵棚選定",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s27",
+          "label": "段番号確認",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s28",
+          "label": "収架",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s29",
+          "label": "位置記録",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s30",
+          "label": "台帳照合",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s31",
+          "label": "照合印押印",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s32",
+          "label": "報告書作成",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s33",
+          "label": "受領書発行",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s34",
+          "label": "控え保管",
+          "parent": null,
+          "shape": "rect"
+        },
+        {
+          "id": "s35",
+          "label": "完了通知",
+          "parent": null,
+          "shape": "rect"
+        }
+      ],
+      "edges": [
+        {
+          "start": "s00",
+          "end": "s01",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s01",
+          "end": "s02",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s02",
+          "end": "s03",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s03",
+          "end": "s04",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s04",
+          "end": "s05",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s05",
+          "end": "s06",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s06",
+          "end": "s07",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s07",
+          "end": "s08",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s08",
+          "end": "s09",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s09",
+          "end": "s10",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s10",
+          "end": "s11",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s11",
+          "end": "s12",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s12",
+          "end": "s13",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s13",
+          "end": "s14",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s14",
+          "end": "s15",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s15",
+          "end": "s16",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s16",
+          "end": "s17",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s17",
+          "end": "s18",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s18",
+          "end": "s19",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s19",
+          "end": "s20",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s20",
+          "end": "s21",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s21",
+          "end": "s22",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s22",
+          "end": "s23",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s23",
+          "end": "s24",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s24",
+          "end": "s25",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s25",
+          "end": "s26",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s26",
+          "end": "s27",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s27",
+          "end": "s28",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s28",
+          "end": "s29",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s29",
+          "end": "s30",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s30",
+          "end": "s31",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s31",
+          "end": "s32",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s32",
+          "end": "s33",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s33",
+          "end": "s34",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        },
+        {
+          "start": "s34",
+          "end": "s35",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ],
+      "expectDiagnostic": "paper.overflow"
+    },
+    {
+      "id": "sequence-transfer",
+      "title": "引き渡しの時系列",
+      "purpose": "シーケンス図の参加者とメッセージ、応答の順序を読み取れる。",
+      "tags": ["やり取り", "時系列"],
+      "legacyDiagnostic": "source-unsupported",
+      "nativeType": "sequenceDiagram",
+      "anchors": ["受付", "記録係", "資料を渡す", "受領番号"]
+    },
+    {
+      "id": "state-checkout",
+      "title": "備品の貸出状態",
+      "purpose": "備品の状態と貸出・返却の遷移を保持する。",
+      "tags": ["工程", "状態遷移"],
+      "legacyDiagnostic": "source-unsupported",
+      "nativeType": "stateDiagram-v2",
+      "anchors": ["保管中", "貸出中", "出庫", "返却"]
+    },
+    {
+      "id": "gantt-exhibit",
+      "title": "展示替えの日程",
+      "purpose": "作業の依存関係と日程を用紙の幅で示す。潮風の校正では文字色と罫色の必須指定も確認する。",
+      "tags": ["予定", "ガント"],
+      "legacyDiagnostic": "source-unsupported",
+      "nativeType": "gantt",
+      "expectThemeDifferences": {
+        "shiokaze": ["colors.ink", "colors.rule"]
+      },
+      "anchors": ["展示替え", "箱詰め", "展示"]
+    },
+    {
+      "id": "group-endpoint",
+      "title": "部門そのものへの接続",
+      "purpose": "枠自体を接続先に指定した有効なフローチャートで、途中まで描いた図は返さない。",
+      "tags": ["対応外", "枠を端点"],
+      "expectDiagnostic": "unsupported-edge"
+    },
+    {
+      "id": "cylinder-store",
+      "title": "台帳データベース",
+      "purpose": "受付票から保存先の台帳へ矢線を引き、円筒形の上蓋に接続する。",
+      "tags": ["保存", "円筒"],
+      "legacyDiagnostic": "unsupported-shape",
+      "direction": "TB",
+      "groups": [],
+      "nodes": [
+        { "id": "form", "label": "受付票", "parent": null, "shape": "rect" },
+        { "id": "ledger", "label": "台帳", "parent": null, "shape": "cylinder" }
+      ],
+      "edges": [
+        {
+          "start": "form",
+          "end": "ledger",
+          "stroke": "normal",
+          "arrowStart": "none",
+          "arrowEnd": "arrow_point",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "unfinished-label",
+      "title": "閉じ忘れた工程名",
+      "purpose": "文字列と角括弧が閉じていない入力に、解析失敗の診断が返る。",
+      "tags": ["構文エラー", "原文保持"],
+      "expectDiagnostic": "syntax-error"
+    }
+  ]
+}

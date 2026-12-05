@@ -1,0 +1,19 @@
+flowchart BT
+  subgraph A["音声"]
+    direction LR
+    N0{"録音"}
+    N1["整音"]
+    N2("納品")
+  end
+  subgraph B["写真"]
+    direction LR
+    N3(["写真選定"])
+    N4(("色調整"))
+    N5{"配信"}
+  end
+  N0 --> N1
+  N1 x--x|条件付き| N2
+  N3 o--o N4
+  N4 o--o|記録| N5
+  style N3 stroke:#9b352c,stroke-width:12px
+  style N4 stroke:#9b352c,stroke-width:16px

@@ -1,0 +1,15 @@
+flowchart TD
+  subgraph accept["寄託を受ける"]
+    direction TB
+    receive["台帳を開く"]
+    match{"印は合う？"}
+  end
+  subgraph file["目録"]
+    direction TB
+    register["登録する"]
+    shelve["収蔵する"]
+  end
+  receive --> match
+  match -->|旧台帳の「所蔵印」（昭和四十年度受入分）と現物を照合できた場合に限る。| register
+  match -.->|資料名には一致するが、押印位置・文字の向きが異なる場合は再点検| shelve
+  register --> shelve

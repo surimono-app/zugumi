@@ -1,0 +1,503 @@
+{
+  "cases": [
+    {
+      "id": "request-path",
+      "title": "購入リクエストの境界",
+      "category": "architecture",
+      "type": "flowchart",
+      "purpose": "購入画面から注文確定までの同期呼び出しと、確定後の非同期通知を示す。",
+      "check": "注文を確定する処理が、メール配送の成否に依存していないか。",
+      "anchors": ["注文API", "発送通知"]
+    },
+    {
+      "id": "ports-adapters",
+      "title": "注文システムの依存方向",
+      "category": "architecture",
+      "type": "flowchart",
+      "purpose": "入力と出力の境界を分け、注文サービスが利用する契約と、契約を実装する部品を記録する。",
+      "check": "データベースや外部決済の実装を入れ替えたとき、変更が必要な依存先はどこか。",
+      "anchors": ["注文サービス", "決済契約"]
+    },
+    {
+      "id": "outbox-boundary",
+      "title": "通知を失わない保存境界",
+      "category": "architecture",
+      "type": "flowchart",
+      "purpose": "更新と送信予定を同じトランザクションで保存し、コミット後に配信する。",
+      "check": "ワーカーが送信後、配信済みを記録する前に停止した場合、受信側では何をキーに再送を見分けるか。",
+      "anchors": ["注文を更新", "配信済みに更新"]
+    },
+    {
+      "id": "read-model",
+      "title": "検索用の読み取りモデル",
+      "category": "architecture",
+      "type": "flowchart",
+      "purpose": "正本の更新から検索索引を作成し、照会時には索引を利用する。",
+      "check": "ユーザーが直前の更新を検索できるまで、どこに遅延が起こり得るか。",
+      "anchors": ["更新API", "検索索引"]
+    },
+    {
+      "id": "site-topology",
+      "title": "Web・DB・保管領域の物理配置",
+      "category": "architecture",
+      "type": "architecture-beta",
+      "purpose": "APIが受けた書類をDBへ登録し、原本はオブジェクト保管領域へ保存する構成を示す。",
+      "check": "公開する入口と、非公開ネットワークに置くAPI・DB・原本の保管先を区別できるか。",
+      "anchors": ["API", "Primary"]
+    },
+    {
+      "id": "booking-context",
+      "title": "予約サービスのシステム境界",
+      "category": "architecture",
+      "type": "C4Context",
+      "purpose": "予約担当者、予約システム、外部通知サービスの責任範囲をコンテキスト図に置く。",
+      "check": "画面の利用者と、本システムの外にある配信サービスが見分けられるか。",
+      "anchors": ["受付担当", "予約台帳"]
+    },
+    {
+      "id": "payment-idempotency",
+      "title": "二重送信と注文の再利用",
+      "category": "interaction",
+      "type": "sequenceDiagram",
+      "purpose": "同じ内容の購入リクエストを同じ受付キーで再送する例。注文とキーを一緒に確定し、同時に届いた再送には先行処理の確定後に同じ注文番号を返す。",
+      "check": "一意制約と注文保存が同じトランザクションに入り、応答を受け取れなかった画面が再送しても注文が一件だけになるか。",
+      "anchors": ["注文受付", "前の結果"]
+    },
+    {
+      "id": "cache-validator",
+      "title": "条件付き取得と再検証",
+      "category": "interaction",
+      "type": "sequenceDiagram",
+      "purpose": "APIが返したETagを次の一覧取得で送る。保存済みの版が有効なら304、更新があれば新しい本文とETagを返す。",
+      "check": "変更がない応答で本文を再送せず、変更された場合だけ本文と版を更新するか。",
+      "anchors": ["一覧画面", "If-None-Match"]
+    },
+    {
+      "id": "webhook-replay",
+      "title": "通知再送と受信側の重複排除",
+      "category": "interaction",
+      "type": "sequenceDiagram",
+      "purpose": "通知送信が再試行されても、受信側の処理結果が一度だけ反映される条件を示す。",
+      "check": "成功応答が送信側に届かなかった場合、イベントIDをどちらが記録するか。",
+      "anchors": ["配信元", "処理済み"]
+    },
+    {
+      "id": "parallel-quote",
+      "title": "見積の並列計算",
+      "category": "interaction",
+      "type": "sequenceDiagram",
+      "purpose": "見積APIが運賃計算と在庫照会を並行して呼び、両方の結果を集めて応答する。",
+      "check": "二つの応答が揃う前に合計金額を確定していないか。",
+      "anchors": ["見積API", "引当可能数"]
+    },
+    {
+      "id": "aggregate-order",
+      "title": "注文集約と金額の値",
+      "category": "domain",
+      "type": "classDiagram",
+      "purpose": "注文、明細、金額の関係と、合計を計算する責任を示す。",
+      "check": "ひとつの注文に必要な明細数と、金額を保持する単位が読み取れるか。",
+      "anchors": ["OrderLine", "Money"]
+    },
+    {
+      "id": "storage-contract",
+      "title": "保管契約の実装を差し替える",
+      "category": "domain",
+      "type": "classDiagram",
+      "purpose": "保存契約をアプリケーション層に置き、ローカルとクラウドの二実装を接続する。",
+      "check": "利用側の型が具体的な保存方式を参照せず、同じ契約を呼ぶか。",
+      "anchors": ["BlobStore", "ImportService"]
+    },
+    {
+      "id": "order-lifecycle",
+      "title": "注文の出荷と取消",
+      "category": "domain",
+      "type": "stateDiagram-v2",
+      "purpose": "未確定から受付済みを経て出荷または取消へ進む、注文状態の制約を示す。",
+      "check": "出荷後の注文に直接「取消」を適用する経路がないか。",
+      "anchors": ["受付済", "出荷済"]
+    },
+    {
+      "id": "job-retry",
+      "title": "ジョブの再試行と打ち切り",
+      "category": "domain",
+      "type": "stateDiagram-v2",
+      "purpose": "ジョブを取得し、失敗回数が上限に達した場合だけ隔離へ進める。",
+      "check": "待機からの再投入と、上限到達で停止する経路を区別できるか。",
+      "anchors": ["再試行待ち", "隔離"]
+    },
+    {
+      "id": "approval-revision",
+      "title": "承認と差し戻し",
+      "category": "domain",
+      "type": "stateDiagram-v2",
+      "purpose": "編集、審査、承認の順序と、修正依頼が出た場合の循環を示す。",
+      "check": "差し戻し後に再審査を経て承認されるか。",
+      "anchors": ["審査中", "再提出"]
+    },
+    {
+      "id": "tenant-membership",
+      "title": "テナント・利用者・所属",
+      "category": "data",
+      "type": "erDiagram",
+      "purpose": "組織と利用者の多対多を所属テーブルに分解し、所属ごとに権限を持たせる。",
+      "check": "利用者が複数組織で別の権限を持てるか。",
+      "anchors": ["TENANT", "MEMBERSHIP"]
+    },
+    {
+      "id": "stock-ledger",
+      "title": "在庫残数と入出庫履歴",
+      "category": "data",
+      "type": "erDiagram",
+      "purpose": "保管場所ごとの在庫口座と、そこへ計上された増減の証跡をモデル化する。",
+      "check": "在庫変更が必ず一つの口座に紐づき、増減の理由を辿れるか。",
+      "anchors": ["STOCK_ACCOUNT", "MOVEMENT"]
+    },
+    {
+      "id": "document-revisions",
+      "title": "文書の版と添付の関連",
+      "category": "data",
+      "type": "erDiagram",
+      "purpose": "同じ文書に複数の版を持たせ、添付を版単位で固定する。",
+      "check": "新しい版の添付を変更しても古い版の参照が保てるか。",
+      "anchors": ["REVISION", "ATTACHMENT"]
+    },
+    {
+      "id": "schema-expand",
+      "title": "列追加を段階的に展開",
+      "category": "data",
+      "type": "flowchart",
+      "purpose": "新旧の列を並行して更新する。補完後に件数と値を照合して読み取りを切り替え、旧版が停止してから旧列を削除する。",
+      "check": "旧コードの稼働中に旧列を削除していないか。",
+      "anchors": ["新列を追加", "旧列を削除"]
+    },
+    {
+      "id": "rebuild-index",
+      "title": "検索索引を無停止で交換",
+      "category": "data",
+      "type": "flowchart",
+      "purpose": "新索引を別名で作り、差分追従後に参照先を切り替える。",
+      "check": "切替直前の更新を取りこぼさず、検証に失敗した場合も旧索引を使えるか。",
+      "anchors": ["新索引を作成", "参照名を切替"]
+    },
+    {
+      "id": "pr-before",
+      "title": "PRの変更前・同期発送",
+      "category": "review",
+      "type": "flowchart",
+      "purpose": "改修前の購入APIでは、受付から配送会社の応答までを一回のリクエスト内で待つ。",
+      "check": "配送先の遅延が、購入完了の応答時間へ影響する経路を確認する。",
+      "anchors": ["注文を登録", "配送先の応答待ち"],
+      "prPair": ["pr-before", "pr-after"]
+    },
+    {
+      "id": "pr-after",
+      "title": "PRの変更後・発送を分離",
+      "category": "review",
+      "type": "flowchart",
+      "purpose": "変更後は通知予定を保存して応答し、別ワーカーで発送を進める。",
+      "check": "変更前の同期経路から外れた処理と、新しく必要になった再試行テストを確認する。",
+      "anchors": ["発送を依頼", "購入完了を返す"],
+      "prPair": ["pr-before", "pr-after"]
+    },
+    {
+      "id": "pr-alias-contract",
+      "title": "API互換期間の契約",
+      "category": "review",
+      "type": "flowchart",
+      "purpose": "旧名と新名で届く入力を同じ内部モデルへ変換し、段階的な移行中に返す形式を決める。",
+      "check": "名前が必須のAPIで、旧名のみ・新名のみ・両方・未指定の4通りをテストできるか。",
+      "anchors": ["旧名", "検証エラー"]
+    },
+    {
+      "id": "pr-test-scope",
+      "title": "変更範囲からテストを選ぶ",
+      "category": "review",
+      "type": "flowchart",
+      "purpose": "画面だけ、APIだけ、両方の変更に対応して、必要なテストを選ぶ。",
+      "check": "複数層を変更したときに契約テストが抜けない構成になっているか。",
+      "anchors": ["契約テスト", "画面テスト"]
+    },
+    {
+      "id": "hotfix-branches",
+      "title": "修正版を開発ブランチへ戻す",
+      "category": "review",
+      "type": "gitGraph",
+      "purpose": "本番向け緊急修正を先に公開し、並行開発する変更にも同じ修正を取り込む。",
+      "check": "公開タグに修正が含まれ、後続版で不具合が復活しないか。",
+      "anchors": ["patch", "v1.1"]
+    },
+    {
+      "id": "optimistic-edit",
+      "title": "同じ文書を同時編集",
+      "category": "review",
+      "type": "sequenceDiagram",
+      "purpose": "二つの画面が同じ版を読み、先の保存後に古い版の保存を拒否する。",
+      "check": "後から来た更新で先の編集が失われず、再取得を促す応答が届くか。",
+      "anchors": ["版7を更新", "競合応答"]
+    },
+    {
+      "id": "canary-release",
+      "title": "段階配信と中止判定",
+      "category": "operations",
+      "type": "flowchart",
+      "purpose": "限定した利用者に配信し、観測値を基に拡大するか旧版へ戻すか決める。",
+      "check": "中止後に新版へ戻る自動経路が残っていないか。",
+      "anchors": ["旧版へ戻す", "全体へ配信"]
+    },
+    {
+      "id": "incident-triage",
+      "title": "エラー増加の初動対応",
+      "category": "operations",
+      "type": "flowchart",
+      "purpose": "アラートから影響範囲の確認、一次対応、復旧後の追跡までを辿る。",
+      "check": "変更との因果を確認して復元を判断し、指標が回復しない場合は当番へ引き継げるか。",
+      "anchors": ["変更を戻す", "依存先を確認"]
+    },
+    {
+      "id": "restore-drill",
+      "title": "バックアップ復元の演習",
+      "category": "operations",
+      "type": "flowchart",
+      "purpose": "指定時刻を決め、隔離環境で基準バックアップと差分ログを復元する。整合性と所要時間を記録するまでを追う。",
+      "check": "指定時刻までの差分をすべて適用したことと、復元後の整合性を検証した結果が記録されるか。",
+      "anchors": ["隔離先作成", "差分再生"]
+    },
+    {
+      "id": "queue-pressure",
+      "title": "キュー滞留の切り分け",
+      "category": "operations",
+      "type": "flowchart",
+      "purpose": "滞留が増えたとき、流入増と依存先の遅延を区別して対処する。",
+      "check": "処理数を増やす判断が、依存先の過負荷を悪化させないか。",
+      "anchors": ["流入量を確認", "負荷を制限"]
+    },
+    {
+      "id": "failover-state",
+      "title": "待機系から復旧する状態",
+      "category": "operations",
+      "type": "stateDiagram-v2",
+      "purpose": "主系の異常検知から待機系昇格、旧主系の再同期までの状態を示す。",
+      "check": "独立した二つの書込先が同時に有効になる経路がないか。",
+      "anchors": ["待機系を昇格", "旧主系を再同期"]
+    },
+    {
+      "id": "invoice-context",
+      "title": "請求と入金消込の責任範囲",
+      "category": "architecture",
+      "type": "C4Context",
+      "purpose": "経理担当、請求台帳、銀行の明細サービスの境界を示す。銀行は着金を報告し、差額の扱いは自社で決める。",
+      "check": "金額が一致しない入金について、誰が承認し、どのシステムに結果を残すか。",
+      "anchors": ["経理担当", "請求台帳"]
+    },
+    {
+      "id": "telemetry-pipeline",
+      "title": "収集点から指標とトレースを分ける",
+      "category": "architecture",
+      "type": "architecture-beta",
+      "purpose": "リクエストを処理するAPIから観測データを収集し、時系列の指標とリクエスト単位のトレースを別の保管先に送る。",
+      "check": "二つの保管先が共有する収集点はどこか。片方だけで記録が途絶えたとき、最初に調べる経路を特定できるか。",
+      "anchors": ["Collector", "Traces"]
+    },
+    {
+      "id": "config-snapshot",
+      "title": "配布した設定を一括で切り替える",
+      "category": "architecture",
+      "type": "flowchart",
+      "purpose": "サーバーは新設定を一時領域で検証し、合格した版にまとめて切り替える。検証に失敗した場合は現行版で要求を受け続ける。",
+      "check": "新旧の設定値が混ざった状態で要求を処理する経路がないか。",
+      "anchors": ["参照先を交換", "現行版を維持"]
+    },
+    {
+      "id": "read-your-writes",
+      "title": "更新直後の照会先を選ぶ",
+      "category": "architecture",
+      "type": "flowchart",
+      "purpose": "更新成功時に画面へ返した版を、次の取得要求にも添える。副系がその版に追いつくまでは主系で読み取る。",
+      "check": "更新直後の利用者が古い表示へ戻る場合を、複製の待ち時間と読み取り先の両方から説明できるか。",
+      "anchors": ["副系で読む", "主系で読む"]
+    },
+    {
+      "id": "upload-finalize",
+      "title": "ファイル転送と登録確定を分ける",
+      "category": "interaction",
+      "type": "sequenceDiagram",
+      "purpose": "ファイル本体は保管庫へ直接送り、後続のAPIで登録を確定する。APIは払い出した転送先と事前に記録した期待サイズを使う。",
+      "check": "転送が中断されたとき、空または不完全なファイルが登録済みにならないか。",
+      "anchors": ["期限付きURL", "サイズを照合"]
+    },
+    {
+      "id": "stream-resume",
+      "title": "切断した購読を連番から再開",
+      "category": "interaction",
+      "type": "sequenceDiagram",
+      "purpose": "処理済みの連番を保存し、再接続時はその次から受け取る。イベントの効果と番号を同時に保存できる購読側を想定する。",
+      "check": "応答を受け取ってから保存する前に端末が止まった場合、どの番号から再開するか。",
+      "anchors": ["42番", "適用と位置保存"]
+    },
+    {
+      "id": "cursor-order",
+      "title": "同じ時刻の行をまたぐページ取得",
+      "category": "interaction",
+      "type": "sequenceDiagram",
+      "purpose": "更新されない作成時刻とIDを降順で並べる。次ページでは、前ページの末尾の二値より小さい組を取得する。",
+      "check": "二件の作成時刻が同じでも、IDによって次ページの先頭が一意に決まり、抜けや重複が起きないか。",
+      "anchors": ["時刻とIDで絞る", "次カーソル"]
+    },
+    {
+      "id": "deadline-budget",
+      "title": "残り時間で再試行を判断",
+      "category": "interaction",
+      "type": "flowchart",
+      "purpose": "再実行しても結果が変わらない照会を対象にする。呼出元の期限までに待機と次の要求を終えられる場合だけ再試行する。",
+      "check": "再試行のたびに締切を最初から数え直さず、元の要求の期限を守るか。",
+      "anchors": ["残り時間を渡す", "期限切れを返す"]
+    },
+    {
+      "id": "rounding-policy",
+      "title": "通貨の丸めを請求規則に閉じる",
+      "category": "domain",
+      "type": "classDiagram",
+      "purpose": "請求書が丸め契約を呼び、四捨五入と切り捨てを別の実装にする。端数処理のタイミングは請求書単位に固定する。",
+      "check": "通貨別の丸め規則を追加したとき、明細ごとに二重に丸める経路が生じないか。",
+      "anchors": ["RoundRule", "HalfUp"]
+    },
+    {
+      "id": "event-version-reader",
+      "title": "旧イベントを現在の型に読む",
+      "category": "domain",
+      "type": "classDiagram",
+      "purpose": "イベントに記録した版でデコーダーを選び、履歴の旧形式と現行形式を共通のイベント型へ戻す。",
+      "check": "現在の読み取り処理だけを更新した日にも、保存済みの旧イベントを読み直せるか。",
+      "anchors": ["DecoderV1", "Event"]
+    },
+    {
+      "id": "circuit-probe",
+      "title": "遮断後は試験要求だけを通す",
+      "category": "domain",
+      "type": "stateDiagram-v2",
+      "purpose": "依存先で失敗が続くと要求を遮断する。待機後は一つの試験要求を通し、成功した場合に通常受付へ戻す。",
+      "check": "試験中に別の要求まで一斉に通してしまわないよう、どの状態を共有する必要があるか。",
+      "anchors": ["遮断中", "試験失敗"]
+    },
+    {
+      "id": "hold-expiry",
+      "title": "在庫の仮押さえと期限切れ",
+      "category": "domain",
+      "type": "stateDiagram-v2",
+      "purpose": "仮押さえから販売確定または解放へ一度だけ進む。決済完了と期限切れが同時に届く場合も一方の遷移だけを確定する。",
+      "check": "解放と販売確定が同じ在庫について両方成立しないよう、更新時にどの状態を照合するか。",
+      "anchors": ["仮押さえ", "引当解放"]
+    },
+    {
+      "id": "number-series",
+      "title": "組織ごとに採番範囲を持つ",
+      "category": "data",
+      "type": "erDiagram",
+      "purpose": "組織に複数の採番範囲を設け、発行した番号は範囲IDとの組で一意にする。次回値の更新と発行記録の追加は同じ取引で確定する。",
+      "check": "別の範囲なら同じ番号を使え、同じ範囲内では同一番号の二重発行を防げるか。",
+      "anchors": ["SERIES", "ENTRY"]
+    },
+    {
+      "id": "rules-at-decision",
+      "title": "判定時に使った規則の版を残す",
+      "category": "data",
+      "type": "erDiagram",
+      "purpose": "各判定結果からその時点で採用した不変の規則版を参照する。後日規則を改訂しても、過去の採点条件を参照できる。",
+      "check": "規則の最新版だけを書き換えて、過去の点数の根拠を失う設計になっていないか。",
+      "anchors": ["VERSION", "RESULT"]
+    },
+    {
+      "id": "checkpoint-backfill",
+      "title": "再開位置と補完結果を一緒に保存",
+      "category": "data",
+      "type": "flowchart",
+      "purpose": "不変の主キー順で対象範囲の終端まで補完する。一回分の更新と最終IDを同じトランザクションで確定し、その確定位置から次回の処理を再開する。",
+      "check": "処理が中断された時点の進捗IDより前に、未確定の更新が取り残されないか。",
+      "anchors": ["進捗IDを更新", "一緒に確定"]
+    },
+    {
+      "id": "late-event",
+      "title": "遅着した売上を元の日に計上",
+      "category": "data",
+      "type": "flowchart",
+      "purpose": "受信時刻と売上の発生日を分ける。遅れて届いた通知でも発生日の集計を更新し、同じ取引の再送は一度だけ数える。",
+      "check": "前日の売上を翌日に受信した場合、前日分が増え、当日分や再送分がさらに加算されないか。",
+      "anchors": ["発生日を取得", "対象日を再集計"]
+    },
+    {
+      "id": "list-query-before",
+      "title": "PRの変更前・担当者を個別に取得",
+      "category": "review",
+      "type": "sequenceDiagram",
+      "purpose": "一覧を取得した後、各文書について担当者の問い合わせを一回ずつ行う。件数が増えると問い合わせ回数も増える。",
+      "check": "文書が0件、1件、50件なら、DBへの問い合わせは何回か。同じ担当者が複数行に出た場合も確かめる。",
+      "anchors": ["文書ごと", "担当者を照会"],
+      "prPair": ["list-query-before", "list-query-after"]
+    },
+    {
+      "id": "list-query-after",
+      "title": "PRの変更後・担当者をまとめて取得",
+      "category": "review",
+      "type": "sequenceDiagram",
+      "purpose": "文書一覧から重複しない担当者IDを集め、一回の追加問い合わせで対応表を取得する。文書の順番を保ち、担当者未設定の行も表示する。",
+      "check": "複数文書が同じ担当者を持つ場合と、担当者未設定の文書がある場合に、件数・順番・表示内容を維持するか。",
+      "anchors": ["IDで一括取得", "元の順で結合"],
+      "prPair": ["list-query-before", "list-query-after"]
+    },
+    {
+      "id": "flag-retirement",
+      "title": "機能フラグを外すPRの順序",
+      "category": "review",
+      "type": "flowchart",
+      "purpose": "全組織の有効化後に旧経路の利用を計測し、参照するコードを配備対象から除いた後でフラグ設定を削除する。",
+      "check": "旧プロセスがまだフラグを参照する間に設定を消していないか。旧版へのロールバックが必要な期間をどう扱うか。",
+      "anchors": ["全台を更新", "設定を削除"]
+    },
+    {
+      "id": "stacked-changes",
+      "title": "依存する二つのPRを順番に統合",
+      "category": "review",
+      "type": "gitGraph",
+      "purpose": "APIの契約変更を土台に画面の変更を作る。レビューを分け、APIの変更が統合された後で画面を統合する。",
+      "check": "画面の差分がAPIの変更を前提にすること、先に取り込むPRと後から取り込むPRを特定できるか。",
+      "anchors": ["contract", "screen"]
+    },
+    {
+      "id": "worker-drain",
+      "title": "停止時に受付を止めて処理を引き継ぐ",
+      "category": "operations",
+      "type": "flowchart",
+      "purpose": "ワーカーの入れ替え時に新規取得を停止する。処理が終わった分だけ成功を記録し、未完了分は取得期限を過ぎた後で別の担当が再開する。",
+      "check": "外部処理が済んだ直後に停止した場合も、再配信によって副作用が重複しないか。",
+      "anchors": ["新規取得を停止", "期限後に再配信"]
+    },
+    {
+      "id": "read-only-recovery",
+      "title": "書込み停止から段階的に復帰",
+      "category": "operations",
+      "type": "stateDiagram-v2",
+      "purpose": "保存先の障害中は更新リクエストを停止し、健全な複製への照会を維持する。主系の復旧後に書込みと読み戻しを試す。",
+      "check": "ヘルスチェックに応答が返っただけで書込みを再開せず、実際に保存した値を照合しているか。",
+      "anchors": ["照会のみ", "照合失敗"]
+    },
+    {
+      "id": "error-budget-alert",
+      "title": "短期と長期のエラー率を組み合わせる",
+      "category": "operations",
+      "type": "flowchart",
+      "purpose": "短期間と長期間の両方で失敗率が対応する閾値を超えたときだけ当番へ通知する。この例では一時的な揺れと、既に回復した障害をページ対象から外す。",
+      "check": "短期だけが急上昇した場合と長期だけが高止まりした場合に、意図どおり記録だけになるか。",
+      "anchors": ["直近五分", "当番に通知"]
+    },
+    {
+      "id": "fencing-token",
+      "title": "古い担当から届いた更新を拒む",
+      "category": "operations",
+      "type": "sequenceDiagram",
+      "purpose": "リースの期限切れ後に任命された担当は、より大きい世代番号を持つ。保存先は確定済みの最新世代より古い要求を拒否する。",
+      "check": "停止していた旧担当が遅れて復帰しても、新担当の確定済みの値が古い値に戻らないか。",
+      "anchors": ["世代8で更新", "古い世代を拒否"]
+    }
+  ]
+}

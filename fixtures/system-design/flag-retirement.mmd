@@ -1,0 +1,7 @@
+flowchart TB
+  enable[全組織で有効] --> watch[旧分岐を計測]
+  watch --> quiet{旧経路の利用}
+  quiet -->|あり| keep[利用箇所を調査]
+  quiet -->|なし| code[旧分岐を削除]
+  code --> deploy[全台を更新]
+  deploy --> remove[設定を削除]

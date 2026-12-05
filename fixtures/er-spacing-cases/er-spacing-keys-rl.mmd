@@ -1,0 +1,12 @@
+erDiagram
+ direction RL
+ ACCOUNT }|..o| LEDGER : creates
+ ACCOUNT }o..|| LEDGER : reviews
+ ACCOUNT {
+  string accountIdentifier PK, UK
+  string organizationIdentifier FK, UK
+ }
+ LEDGER {
+  string ledgerIdentifier PK, FK
+  datetime reconciledAt
+ }

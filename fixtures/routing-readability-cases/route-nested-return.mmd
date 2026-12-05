@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph input["受付窓口"]
+    begin["申請受付"]
+    verify["入力検証"]
+  end
+  subgraph reviewer["審査窓口"]
+    review["担当確認"]
+    retry["差し戻し"]
+    done["記録確定"]
+  end
+  begin --> verify
+  verify --> review
+  review -->|要確認| retry
+  review -->|承認| done
+  retry -.->|再受付| begin

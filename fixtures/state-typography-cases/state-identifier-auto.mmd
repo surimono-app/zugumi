@@ -1,0 +1,11 @@
+stateDiagram-v2
+%% zugumi: orientation=auto
+ direction LR
+ state "AuthenticationService" as Auth
+ state "TokenValidator" as Verify
+ state "認証結果を記録" as Save
+ [*] --> Auth
+ Auth --> Verify : token received
+ Verify --> Auth : invalid token
+ Verify --> Save : token verified
+ Save --> [*]

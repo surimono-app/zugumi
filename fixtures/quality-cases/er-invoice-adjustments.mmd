@@ -1,0 +1,20 @@
+erDiagram
+  ACCOUNT ||--o{ INVOICE : receives
+  INVOICE ||--|{ INVOICE_LINE : includes
+  INVOICE_LINE ||--o{ ADJUSTMENT : corrects
+  INVOICE {
+    int id PK
+    int account_id FK
+    date issued_on
+  }
+  INVOICE_LINE {
+    int id PK
+    int invoice_id FK
+    int amount
+  }
+  ADJUSTMENT {
+    int id PK
+    int invoice_line_id FK
+    int difference
+    string reason
+  }

@@ -1,0 +1,10 @@
+flowchart TB
+  alert[失敗率の通知] --> scope[影響範囲を確認]
+  scope --> latest{変更の影響を確認}
+  latest -->|あり| rollback[変更を戻す]
+  latest -->|なし| dep[依存先を確認]
+  rollback --> check[回復を計測]
+  dep --> check
+  check --> recovered{回復を確認}
+  recovered -->|確認済| report[時系列を記録]
+  recovered -->|継続中| escalate[当番へ引き継ぐ]

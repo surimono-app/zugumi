@@ -1,0 +1,16 @@
+sequenceDiagram
+participant P0 as 受付
+participant P1 as 認証
+participant P2 as 注文
+participant P3 as 在庫
+participant P4 as 決済
+participant P5 as 配送
+participant P6 as 通知
+participant P7 as 監査
+participant P8 as 運用
+participant P9 as 利用
+P0->>P1: 照合
+P1->>P2: 受付
+P2->>P3: 引当
+P3-->>P2: 結果
+P2->>P9: 注文番号を通知

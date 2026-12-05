@@ -1,0 +1,13 @@
+stateDiagram-v2
+%% zugumi: orientation=auto
+ direction LR
+ state "AuthenticationService" as Auth
+ state "AccountTokenValidation" as Verify
+ [*] --> Auth
+ Auth --> Verify : token received
+ Verify --> [*]
+ note right of Verify
+  認証結果を確認する
+ end note
+ classDef confirmed fill:#eff6ff,stroke:#234567,color:#142536
+ class Verify confirmed

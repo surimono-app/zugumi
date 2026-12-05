@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph F["編集部"]
+    N2["原稿に組む"]
+    subgraph D["取材"]
+      N0["海辺を取材"]
+      N1["写真を選ぶ"]
+    end
+  end
+  subgraph P["出版"]
+    N3["校正"]
+    N4["配布"]
+  end
+  N5["地図を公開"]
+  N0 --> N1
+  N1 ==> N2
+  N0 ---|再確認| N2
+  N2 <--> N3
+  N3 x--x N4
+  N1 o--o N5

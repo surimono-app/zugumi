@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "id": "release-window",
+      "title": "移行期間と切替日",
+      "type": "gantt",
+      "caption": "互換版を先に出し、移行確認後に旧経路を止める。",
+      "labels": ["互換版を配布", "段階切替", "新旧を照合", "旧経路を停止"]
+    },
+    {
+      "id": "incident-timeline",
+      "title": "注文遅延の対応時系列",
+      "type": "timeline",
+      "caption": "遅延の検知から復旧までの判断を時刻順に振り返る。",
+      "labels": ["遅延を検知", "投入量を制限", "滞留を解消", "通常運用へ復帰"]
+    },
+    {
+      "id": "pr-test-mix",
+      "title": "PRで追加したテストの構成",
+      "type": "pie",
+      "caption": "追加した16件のテストを単体・結合・受入の件数で比較する。",
+      "labels": ["単体", "結合", "受入"]
+    },
+    {
+      "id": "review-journey",
+      "title": "変更レビューにかかる負担",
+      "type": "journey",
+      "caption": "実装者と査読者が変更理由の理解から解決確認へ進む体験を示す。",
+      "labels": ["変更理由を記録", "差分を確認", "指摘を検討", "解決を確認"]
+    },
+    {
+      "id": "design-review-map",
+      "title": "設計レビューの確認範囲",
+      "type": "mindmap",
+      "caption": "保存時の整合性と運用上の回復を、設計レビューの二つの観点に分ける。",
+      "labels": ["設計レビュー", "一意制約", "同時更新", "復旧手順"]
+    },
+    {
+      "id": "recovery-requirements",
+      "title": "復元要件と検証手段",
+      "type": "requirementDiagram",
+      "caption": "監査用バックアップの要件と、それを検証する試験を結び付ける。",
+      "labels": ["RestoreTest", "Restore", "R1", "verifies"]
+    },
+    {
+      "id": "review-priorities",
+      "title": "PRで指摘する項目の優先度",
+      "type": "quadrantChart",
+      "caption": "変更の影響範囲と再発のしやすさにより、レビュー指摘の扱いを決める。",
+      "labels": ["即時修正", "まとめて修正", "権限判定", "監査記録"]
+    },
+    {
+      "id": "queue-blocks",
+      "title": "取り込み処理のブロック配置",
+      "type": "block-beta",
+      "caption": "APIとバッチの二つの入口が同じキューへ投入し、ワーカーが保存する。",
+      "labels": ["API", "キュー", "ワーカー", "バッチ", "保存先"]
+    }
+  ]
+}

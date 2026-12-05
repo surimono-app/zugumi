@@ -1,0 +1,10 @@
+flowchart TB
+  subgraph repair["点検室"]
+    direction TB
+    fix["整備"]
+    trial{"作動？"}
+    ship["引渡"]
+  end
+  fix --> trial
+  trial -.->|再整備| fix
+  trial -->|正常| ship

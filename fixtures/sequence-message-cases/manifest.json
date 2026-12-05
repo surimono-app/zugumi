@@ -1,0 +1,30 @@
+{
+  "description": "RC26の通常メッセージと中間ライフライン・活性区間の接触を確認する3原稿。水平移動で離せる例と、空き幅が足りない保持対照を含む。",
+  "cases": [
+    {
+      "id": "seq-message-middle-active",
+      "title": "中間の活性区間を横切るメッセージ",
+      "type": "sequenceDiagram",
+      "purpose": "送受信者の間にある活性区間から、メッセージ文字だけを水平に離す。",
+      "check": "矢印、参加者、活性区間、本文、文字寸法と縦位置を保ち、原稿の4メッセージを空き領域へ配置する。",
+      "anchors": ["inspect", "inspected", "persist", "persisted"]
+    },
+    {
+      "id": "seq-message-crossing-return",
+      "title": "逆方向の返信と終了印・非同期矢頭",
+      "type": "sequenceDiagram",
+      "purpose": "右から左へ戻る返信を含め、複数の途中参加者と活性区間を避けて文字を置く。",
+      "check": "送受信者、点線、終了印、非同期矢頭、順序を保ち、文字とすべての可視図形の間隔を確認する。",
+      "anchors": ["inspect", "authorize", "authorized", "canceled"]
+    },
+    {
+      "id": "seq-message-tight-control",
+      "title": "横へ離す空き幅がない保持対照",
+      "type": "sequenceDiagram",
+      "purpose": "途中の活性区間を避けるだけの幅がないメッセージは、原文や文字寸法を変えて無理に移動しない。",
+      "check": "接触が残る場合も文字・矢印を隠さず、変換前のラベル配置を保持する。解消例には含めない。",
+      "anchors": ["InventoryTransactionReady", "InventoryTransactionResult"],
+      "printNote": "空き幅不足により接触を保持する対照"
+    }
+  ]
+}

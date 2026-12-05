@@ -1,0 +1,324 @@
+"""Exercise the handoff on a small independent Git history, without browsers."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import package_oss_handoff as handoff
+
+
+class OssHandoffPackageTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="zugumi-handoff-test-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.repo = self.root / "repository"
+        self.repo.mkdir()
+        self.output = self.root / "deliveries"
+        self.git("init", "--quiet", "-b", "main")
+        self.core = b"export const version = '0.1.0-rc.28';\n"
+        self.module = b"export const render = () => 'fixture';\n"
+        self.files = {
+            ".gitignore": "dist/\nnode_modules/\n",
+            "LICENSE": "Fixture MIT license\n",
+            "THIRD-PARTY-NOTICES.md": "Fixture third-party notice\n",
+            "README.md": "The maintained project README\n",
+            "package.json": json.dumps({"name": "zugumi", "version": "0.1.0-rc.28"}),
+            "src/index.ts": "export const fixture = 'initial';\n",
+            "tests/fixture.test.ts": "// Maintained tests\n",
+            "scripts/example.sh": "#!/bin/sh\nexit 0\n",
+            "docs/guide.md": "Maintained guide\n",
+            ".docs/history.md": "Historical documentation remains available\n",
+            "fixtures/example.mmd": "sequenceDiagram\n",
+            "comparison/vendor/engine.js": "// Vendored engine\n",
+            "comparison/fonts/NotoSansJP.woff2": b"fictional font bytes",
+            "comparison/fonts/OFL.txt": "Fixture font license\n",
+            "licenses/source/archive.zip": b"fictional corresponding source archive",
+            "docs/Japanese name 日本語.md": "Unicode names and spaces are retained\n",
+            "evidence/bundle-contents.json": json.dumps({"files": {
+                "zugumi.js": {"sha256": hashlib.sha256(self.core).hexdigest(), "bytes": len(self.core)},
+                "index.js": {"sha256": hashlib.sha256(self.module).hexdigest(), "bytes": len(self.module)},
+            }}),
+            "evidence/rc27/development-chromium.json": '{"baseline":"chromium"}',
+            "evidence/rc27/development-webkit.json": '{"baseline":"webkit"}',
+            "evidence/rc10/systems/editor-font.js": "globalThis.ZugumiEngineeringFont = {};\n",
+            "engineering/index.html": '<script src="../evidence/rc10/systems/editor-font.js"></script>',
+            "evidence/rc27/old-figure.svg": "<svg/>\n",
+            "evidence/rc26/history.json": '{"old":true}',
+            "evidence/old-root.json": '{"old":true}',
+            "evidence/rc28/current.json": '{"current":true}',
+            "evidence/rc28/nested/current.svg": "<svg/>\n",
+        }
+        for name, data in self.files.items():
+            self.write(name, data)
+        (self.repo / "scripts/example.sh").chmod(0o755)
+        self.commit("Original baseline")
+        self.baseline = self.git("rev-parse", "HEAD").strip()
+        self.git("branch", "historical", self.baseline)
+        self.git("tag", "-a", "baseline", "-m", "Fixture baseline")
+        self.git("update-ref", "refs/remotes/archive/main", self.baseline)
+        self.git("symbolic-ref", "refs/remotes/archive/HEAD", "refs/remotes/archive/main")
+        self.write("src/index.ts", "export const fixture = 'current';\n")
+        self.commit("Current implementation")
+        self.head = self.git("rev-parse", "HEAD").strip()
+        self.tree = self.git("rev-parse", "HEAD^{tree}").strip()
+        self.write("dist/zugumi.js", self.core)
+        self.write("dist/index.js", self.module)
+        self.write("dist/types/index.d.ts", "export declare const render: () => string;\n")
+        self.write("untracked.scratch", "Fictional untracked content must not ship\n")
+
+    def git(self, *args, cwd=None):
+        command = [
+            "git", "-C", str(cwd or self.repo),
+            "-c", "user.name=Zugumi Package Fixture",
+            "-c", "user.email=fixture@example.invalid",
+            "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", *args,
+        ]
+        result = subprocess.run(command, check=True, capture_output=True)
+        return result.stdout.decode()
+
+    def write(self, name, data):
+        path = self.repo / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_bytes(data if isinstance(data, bytes) else data.encode())
+
+    def commit(self, message):
+        self.git("add", "--all")
+        self.git("commit", "--quiet", "-m", message)
+
+    def package(self, **kwargs):
+        return handoff.create_handoff(
+            self.output, repository=self.repo, baseline_commit=self.baseline, **kwargs
+        )
+
+    def artifacts(self):
+        return [self.output / f"zugumi-0.1.0-rc.28-{kind}.zip" for kind in ("full-history", "compact-source")]
+
+    def assert_checksums(self, archive):
+        names = archive.namelist()
+        self.assertEqual(names, sorted(set(names)))
+        self.assertIsNone(archive.testzip())
+        checksums = dict(
+            (name, digest)
+            for digest, name in (line.split("  ", 1) for line in archive.read("SHA256SUMS.txt").decode().splitlines())
+        )
+        self.assertEqual(set(checksums), set(names) - {"SHA256SUMS.txt"})
+        for name, digest in checksums.items():
+            self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), digest, name)
+        for info in archive.infolist():
+            self.assertEqual(info.date_time, (1980, 1, 1, 0, 0, 0))
+            self.assertEqual(info.create_system, 3)
+
+    def test_compact_membership_preserves_sources_licenses_modes_and_current_evidence(self):
+        index_before = (self.repo / ".git/index").read_bytes()
+        config_before = (self.repo / ".git/config").read_bytes()
+        result = self.package()
+        self.assertEqual((self.repo / ".git/index").read_bytes(), index_before)
+        self.assertEqual((self.repo / ".git/config").read_bytes(), config_before)
+        self.assertEqual(result["git"]["head"], self.head)
+        self.assertEqual(result["git"]["tree"], self.tree)
+        self.assertEqual(result["baseline"]["commit"], self.baseline)
+        with ZipFile(self.artifacts()[1]) as archive:
+            self.assert_checksums(archive)
+            names = set(archive.namelist())
+            omitted = {
+                "evidence/rc27/old-figure.svg", "evidence/rc26/history.json", "evidence/old-root.json"
+            }
+            for name in set(self.files) - omitted:
+                self.assertIn(name, names)
+            self.assertTrue(omitted.isdisjoint(names))
+            self.assertNotIn("untracked.scratch", names)
+            self.assertFalse(any(name.startswith(".git/") for name in names))
+            self.assertEqual(archive.read("src/index.ts"), b"export const fixture = 'current';\n")
+            self.assertEqual(archive.read("dist/zugumi.js"), self.core)
+            self.assertIn("dist/types/index.d.ts", names)
+            self.assertEqual(archive.read("README.md"), self.files["README.md"].encode())
+            self.assertEqual(archive.getinfo("scripts/example.sh").external_attr >> 16, 0o100755)
+            self.assertIn("evidence/rc10/systems/editor-font.js", names)
+            manifest = json.loads(archive.read("HANDOFF.json"))
+            self.assertEqual(manifest["historicalEvidence"]["omitted"]["files"], 3)
+            self.assertFalse(manifest["previousDistributionIncluded"])
+            self.assertIn(b"Historical evidence", archive.read("HANDOFF.md"))
+            self.assertEqual(manifest["files"]["src/index.ts"]["gitBlob"], self.git("rev-parse", "HEAD:src/index.ts").strip())
+            for name, row in manifest["files"].items():
+                self.assertEqual(row["sha256"], hashlib.sha256(archive.read(name)).hexdigest())
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.head)
+        self.assertEqual(self.git("status", "--porcelain", "--untracked-files=no"), "")
+
+    def test_full_bundle_restores_all_refs_head_tree_and_omitted_history(self):
+        self.package()
+        extracted = self.root / "full"
+        extracted.mkdir()
+        with ZipFile(self.artifacts()[0]) as archive:
+            self.assert_checksums(archive)
+            self.assertEqual(set(archive.namelist()), {"zugumi.git.bundle", "RESTORE.md", "MANIFEST.json", "SHA256SUMS.txt"})
+            manifest = json.loads(archive.read("MANIFEST.json"))
+            self.assertIn(b"git clone --mirror zugumi.git.bundle", archive.read("RESTORE.md"))
+            self.assertNotIn(b"push --mirror", archive.read("RESTORE.md"))
+            self.assertEqual(manifest["bundleSHA256"], hashlib.sha256(archive.read("zugumi.git.bundle")).hexdigest())
+            archive.extractall(extracted)
+        restored = self.root / "restored.git"
+        self.git("clone", "--mirror", str(extracted / "zugumi.git.bundle"), str(restored))
+        self.assertEqual(self.git("rev-parse", "HEAD", cwd=restored).strip(), self.head)
+        self.assertEqual(self.git("rev-parse", "HEAD^{tree}", cwd=restored).strip(), self.tree)
+        self.assertEqual(self.git("show-ref", cwd=restored), self.git("show-ref"))
+        self.assertEqual(self.git("show", "HEAD:evidence/rc26/history.json", cwd=restored), '{"old":true}')
+        self.git("fsck", "--full", cwd=restored)
+
+    def test_repeated_packaging_is_byte_identical(self):
+        first = self.package()
+        hashes = [hashlib.sha256(path.read_bytes()).hexdigest() for path in self.artifacts()]
+        second = self.package()
+        self.assertEqual(first, second)
+        self.assertEqual(hashes, [hashlib.sha256(path.read_bytes()).hexdigest() for path in self.artifacts()])
+
+    def test_restore_publish_commands_work_when_repository_has_no_tags(self):
+        self.git("tag", "--delete", "baseline")
+        self.package()
+        extracted = self.root / "untagged"
+        with ZipFile(self.artifacts()[0]) as archive:
+            archive.extractall(extracted)
+        restored = self.root / "untagged.git"
+        destination = self.root / "destination.git"
+        self.git("clone", "--mirror", str(extracted / "zugumi.git.bundle"), str(restored))
+        self.git("init", "--bare", "--quiet", str(destination))
+        self.git("remote", "set-url", "origin", str(destination), cwd=restored)
+        self.git("config", "--unset", "remote.origin.mirror", cwd=restored)
+        self.git("push", "origin", "--all", cwd=restored)
+        self.git("push", "origin", "--tags", cwd=restored)
+        self.assertEqual(
+            self.git("for-each-ref", "--format=%(refname) %(objectname)", "refs/heads", cwd=destination),
+            self.git("for-each-ref", "--format=%(refname) %(objectname)", "refs/heads"),
+        )
+        self.assertEqual(self.git("tag", "--list", cwd=destination), "")
+
+    def test_dirty_tracked_files_refuse_without_replacing_existing_archives(self):
+        self.output.mkdir()
+        for path in self.artifacts():
+            path.write_bytes(b"previous delivery")
+        for staged in (False, True):
+            with self.subTest(staged=staged):
+                self.write("src/index.ts", "uncommitted modification\n")
+                if staged:
+                    self.git("add", "src/index.ts")
+                with self.assertRaisesRegex(ValueError, "Tracked files are dirty"):
+                    self.package()
+                self.assertEqual([path.read_bytes() for path in self.artifacts()], [b"previous delivery"] * 2)
+                self.git("reset", "--hard", "HEAD")
+
+    def test_unaudited_dist_and_output_inside_repo_are_rejected(self):
+        self.write("dist/zugumi.js", b"different build")
+        with self.assertRaisesRegex(ValueError, "bundle audit"):
+            self.package()
+        with self.assertRaisesRegex(ValueError, "outside the source repository"):
+            handoff.create_handoff(self.repo / "output", repository=self.repo, baseline_commit=self.baseline)
+        self.assertFalse(self.output.exists())
+
+    def test_previous_core_identity_is_checked_before_copy(self):
+        previous = self.root / "previous-dist"
+        previous.mkdir()
+        (previous / "zugumi.js").write_bytes(b"fixture RC27 core")
+        (previous / "types").mkdir()
+        (previous / "types/index.d.ts").write_text("// Previous declarations\n")
+        with self.assertRaisesRegex(ValueError, "pinned RC27 core"):
+            self.package(previous_dist=previous)
+        self.assertFalse(self.output.exists())
+        pinned = hashlib.sha256(b"fixture RC27 core").hexdigest()
+        with patch.object(handoff, "RC27_CORE_SHA256", pinned):
+            self.package(previous_dist=previous)
+        with ZipFile(self.artifacts()[1]) as archive:
+            manifest = json.loads(archive.read("HANDOFF.json"))
+            self.assertTrue(manifest["previousDistributionIncluded"])
+            self.assertEqual(manifest["baseline"]["coreSHA256"], pinned)
+            self.assertEqual(archive.read("baselines/rc27/dist/zugumi.js"), b"fixture RC27 core")
+            self.assertIn("baselines/rc27/dist/types/index.d.ts", archive.namelist())
+
+    def test_linked_worktree_cannot_write_archives_into_shared_git_metadata(self):
+        worktree = self.root / "linked-worktree"
+        self.git("worktree", "add", "--detach", str(worktree))
+        with self.assertRaisesRegex(ValueError, "outside the source repository"):
+            handoff.create_handoff(
+                self.repo / ".git/deliveries", repository=worktree, baseline_commit=self.baseline
+            )
+        self.assertFalse((self.repo / ".git/deliveries").exists())
+
+    def test_failed_second_install_restores_both_previous_deliveries(self):
+        self.output.mkdir()
+        for path in self.artifacts():
+            path.write_bytes(b"previous delivery")
+        replace = os.replace
+        failed = False
+
+        def controlled(source, destination):
+            nonlocal failed
+            if str(destination).endswith("compact-source.zip") and not failed:
+                failed = True
+                raise OSError("controlled second archive installation failure")
+            return replace(source, destination)
+
+        with patch.object(handoff.os, "replace", side_effect=controlled):
+            with self.assertRaisesRegex(OSError, "controlled second archive"):
+                self.package()
+        self.assertTrue(failed)
+        self.assertEqual([path.read_bytes() for path in self.artifacts()], [b"previous delivery"] * 2)
+        self.assertEqual(set(self.output.iterdir()), set(self.artifacts()))
+
+    def test_recovery_failure_retains_the_previous_bytes_and_reports_their_location(self):
+        self.output.mkdir()
+        for path in self.artifacts():
+            path.write_bytes(b"previous delivery")
+        replace = os.replace
+        calls = 0
+
+        def controlled(source, destination):
+            nonlocal calls
+            calls += 1
+            if calls > 1:
+                raise OSError("persistent replacement failure")
+            return replace(source, destination)
+
+        with patch.object(handoff.os, "replace", side_effect=controlled):
+            with self.assertRaises(handoff.ArchiveRecoveryError) as raised:
+                self.package()
+        recovery = list(self.output.glob(".zugumi-handoff-*"))
+        self.assertEqual(len(recovery), 1)
+        self.assertIn(str(recovery[0]), str(raised.exception))
+        for path in self.artifacts():
+            self.assertEqual((recovery[0] / (path.name + ".previous")).read_bytes(), b"previous delivery")
+
+    def test_compact_symlinks_are_refused_before_a_misleading_checksum_guide_is_created(self):
+        (self.repo / "docs/license.link").symlink_to("../LICENSE")
+        self.commit("Add unsupported symbolic link")
+        with self.assertRaisesRegex(ValueError, "symlinks"):
+            self.package()
+        self.assertFalse(self.output.exists())
+
+    def test_concurrent_commit_prevents_publication(self):
+        create = handoff.write_archive
+        changed = False
+
+        def controlled(*args, **kwargs):
+            nonlocal changed
+            result = create(*args, **kwargs)
+            if not changed:
+                changed = True
+                self.write("src/index.ts", "externally committed during packaging\n")
+                self.commit("Concurrent external work")
+            return result
+
+        with patch.object(handoff, "write_archive", side_effect=controlled):
+            with self.assertRaisesRegex(ValueError, "changed during packaging"):
+                self.package()
+        self.assertFalse(any(path.exists() for path in self.artifacts()))
+
+
+if __name__ == "__main__":
+    unittest.main()

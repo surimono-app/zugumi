@@ -1,0 +1,65 @@
+{
+  "description": "RC23の並行ERにおける属性と罫線の空き、意味の保持、作者指定の対照。",
+  "cases": [
+    {
+      "id": "er-spacing-attributes-lr",
+      "title": "並行関係の属性を列の余白とともに読む",
+      "type": "erDiagram",
+      "purpose": "属性名を語の境目で折り、型・キーと列罫の間に空きを保つ。",
+      "check": "表・属性の所属と順序・型・キー・説明、関係名と多重度、接続先、作者の色と改行、実寸の文字下限・文字と罫線の空きを照合する。",
+      "anchors": ["ACCOUNT", "LEDGER"],
+      "expectA5Fit": true,
+      "expectReflow": true
+    },
+    {
+      "id": "er-spacing-attributes-rl",
+      "title": "逆向きの並行関係と長い属性名",
+      "type": "erDiagram",
+      "purpose": "右から左の接続と2本の関係名を保ちながら、同じ属性行を読みやすくする。",
+      "check": "表・属性の所属と順序・型・キー・説明、関係名と多重度、接続先、作者の色と改行、実寸の文字下限・文字と罫線の空きを照合する。",
+      "anchors": ["ACCOUNT", "LEDGER"],
+      "expectA5Fit": true,
+      "expectReflow": true
+    },
+    {
+      "id": "er-spacing-comments-lr",
+      "title": "説明付きの属性を同じ行内へまとめる",
+      "type": "erDiagram",
+      "purpose": "説明列を含む属性では、上下配置を候補として比較し、説明を別の属性へ混ぜない。",
+      "check": "表・属性の所属と順序・型・キー・説明、関係名と多重度、接続先、作者の色と改行、実寸の文字下限・文字と罫線の空きを照合する。",
+      "anchors": ["ACCOUNT", "LEDGER"],
+      "expectA5Fit": true,
+      "expectReflow": true
+    },
+    {
+      "id": "er-spacing-keys-rl",
+      "title": "複数キーと4種類の多重度を保つ",
+      "type": "erDiagram",
+      "purpose": "PK・FK・UKと区切りを残し、非識別関係や多重度を変えずに属性の列を整理する。",
+      "check": "表・属性の所属と順序・型・キー・説明、関係名と多重度、接続先、作者の色と改行、実寸の文字下限・文字と罫線の空きを照合する。",
+      "anchors": ["ACCOUNT", "LEDGER"],
+      "expectA5Fit": true,
+      "expectReflow": true
+    },
+    {
+      "id": "er-spacing-styled-lr",
+      "title": "作者の配色と太い罫線を保つ並行関係",
+      "type": "erDiagram",
+      "purpose": "作者指定の文字・面・罫線の色と4pxの表罫線を保持し、線の太さを差し引いた文字の空きを確保する。",
+      "check": "表・属性の所属と順序・型・キー・説明、関係名と多重度、接続先、作者の色と改行、実寸の文字下限・文字と罫線の空きを照合する。",
+      "anchors": ["ACCOUNT", "LEDGER"],
+      "expectA5Fit": true,
+      "expectReflow": true
+    },
+    {
+      "id": "er-spacing-authored-lr",
+      "title": "作者が改行した表題の保持",
+      "type": "erDiagram",
+      "purpose": "表題の明示改行がある構造では追加の表リフローを行わず、作者の行分けを保つ。",
+      "check": "表・属性の所属と順序・型・キー・説明、関係名と多重度、接続先、作者の色と改行、実寸の文字下限・文字と罫線の空きを照合する。",
+      "anchors": ["利用者", "口座", "照合用", "台帳"],
+      "expectA5Fit": true,
+      "expectReflow": false
+    }
+  ]
+}

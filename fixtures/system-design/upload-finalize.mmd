@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor U as 画面
+  participant A as API
+  participant S as 保管庫
+  U->>A: 転送先を要求
+  A-->>U: 期限付きURL
+  U->>S: 原本を転送
+  U->>A: 登録を確定
+  A->>S: サイズを照合
+  alt 一致
+    A-->>U: 登録済み
+  else 不一致
+    A-->>U: 登録を拒否
+  end

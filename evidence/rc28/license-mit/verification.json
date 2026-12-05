@@ -1,0 +1,44 @@
+{
+  "kind": "rc28-mit-license-amendment",
+  "version": "0.1.0-rc.28",
+  "license": "MIT",
+  "passed": true,
+  "baselineCommit": "fb852dd2fd31a23a678c028cd8baafbe7fcd3b28",
+  "coreSHA256": "679e1f4b15d93735463e7925969185b98b830296b52616674b7c1f8b7fbae683",
+  "licenseSHA256": "803d3b8dbd23fdeb68e98e699731b8710636c05b0c1bb570334389904bb90977",
+  "runtimeArchiveSHA256": "2456c9ece7bf279187d21d9490280d10c2b94594d1807af302f878006c45f653",
+  "consumerArchiveSHA256": "77da65d3e4aa3d3c648b78c592e0725d61d512bffa13279e860cd077b6563874",
+  "executablePayloadUnchanged": true,
+  "declarationsUnchanged": true,
+  "thirdPartyBundleUnchanged": true,
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "runtimePackageTests": 4,
+    "handoffPackageTests": 12,
+    "runtimeBrowsers": [
+      "chromium",
+      "webkit"
+    ],
+    "consumerTypeScript": [
+      "NodeNext",
+      "Bundler"
+    ],
+    "isolatedNodeImport": "passed"
+  },
+  "previousRenderingEvidence": "../verification.json",
+  "scope": "Only the leading project-license comment changed in compiled original-code JavaScript. Previous catalogue and PDF records remain measurements of the initial RC28 bundle; they were not rerun or relabeled for this amendment.",
+  "receiptsSHA256": {
+    "payload-comparison.json": "fc81bf717e96d9d50f52535cb9523f2afd71872a9a1210bfd05847e5a419c1c5",
+    "package-check.json": "49620f27f7c97518e6ca4bbc829da20175a97c17b9a3a1d232bd05eb7791114c",
+    "runtime-chromium.json": "808d329bdfe1063aac25d1f4fca6508ac3cddeb8550b2eca052eeb003b313b5b",
+    "runtime-webkit.json": "48748b8f5ff6e8ad0862692822ac14ac845ebca797a1d3da227b7d3cab5bdf4e"
+  },
+  "githubPublished": false,
+  "npmPublished": false,
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false,
+  "executionNotes": [
+    "The first Chromium package smoke attempt crashed while opening its local page; the explicit retry and WebKit run passed."
+  ]
+}

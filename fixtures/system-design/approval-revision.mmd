@@ -1,0 +1,11 @@
+stateDiagram-v2
+  state "編集中" as Edit
+  state "審査中" as Review
+  state "修正中" as Revising
+  state "承認済" as Approved
+  [*] --> Edit
+  Edit --> Review: 提出
+  Review --> Revising: 修正依頼
+  Revising --> Review: 再提出
+  Review --> Approved: 承認
+  Approved --> [*]

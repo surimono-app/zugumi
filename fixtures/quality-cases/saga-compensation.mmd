@@ -1,0 +1,10 @@
+flowchart TB
+  stock[在庫を確保] --> charge[決済を予約]
+  charge --> ship[発送を依頼]
+  ship -->|受付済み| done[注文を確定]
+  charge -->|失敗| release[在庫を解放]
+  ship -->|失敗| refund[決済を取消]
+  refund --> release
+  release --> cancel[取消を確定]
+  refund -->|一時障害| retry[補償を再予約]
+  retry --> refund

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+/coverage/
+.DS_Store
+
+# These files are part of this project's public development guide.
+!/AGENTS.md
+!/.docs/
+!/.docs/*.md
+
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/

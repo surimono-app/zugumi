@@ -1,0 +1,161 @@
+{
+  "description": "RC20の状態図。自然な語の境界で折り返す候補、逆方向、略語、区切り、遷移条件、作者改行、分割できない単語を確認する14原稿。",
+  "cases": [
+    {
+      "id": "state-fit-camel-lr",
+      "title": "LRで読む複合識別子",
+      "type": "stateDiagram-v2",
+      "purpose": "作者の方向と識別子を保ち、自然な単語境界だけで紙面に合わせる。",
+      "check": "原文・単語・遷移・形状・方向・固定組版・字級・A4/A5の紙面寸法を確認する。",
+      "anchors": [
+        "AuthenticationServiceAccountRegistration",
+        "AccountTokenValidation"
+      ]
+    },
+    {
+      "id": "state-fit-camel-rl",
+      "title": "RLで読む複合識別子",
+      "type": "stateDiagram-v2",
+      "purpose": "作者の方向と識別子を保ち、自然な単語境界だけで紙面に合わせる。",
+      "check": "原文・単語・遷移・形状・方向・固定組版・字級・A4/A5の紙面寸法を確認する。",
+      "anchors": [
+        "AuthenticationServiceAccountRegistration",
+        "AccountTokenValidation"
+      ]
+    },
+    {
+      "id": "state-fit-acronym-lr",
+      "title": "略語の境界を保つ状態名",
+      "type": "stateDiagram-v2",
+      "purpose": "作者の方向と識別子を保ち、自然な単語境界だけで紙面に合わせる。",
+      "check": "原文・単語・遷移・形状・方向・固定組版・字級・A4/A5の紙面寸法を確認する。",
+      "anchors": [
+        "HTTPRequestAuthenticationService",
+        "JSONResponseValidationService"
+      ]
+    },
+    {
+      "id": "state-fit-snake-rl",
+      "title": "アンダースコアを残す状態名",
+      "type": "stateDiagram-v2",
+      "purpose": "作者の方向と識別子を保ち、自然な単語境界だけで紙面に合わせる。",
+      "check": "原文・単語・遷移・形状・方向・固定組版・字級・A4/A5の紙面寸法を確認する。",
+      "anchors": [
+        "authentication_service_account_registration",
+        "account_token_validation"
+      ]
+    },
+    {
+      "id": "state-fit-edge-lr",
+      "title": "遷移条件の複合識別子",
+      "type": "stateDiagram-v2",
+      "purpose": "作者の方向と識別子を保ち、自然な単語境界だけで紙面に合わせる。",
+      "check": "原文・単語・遷移・形状・方向・固定組版・字級・A4/A5の紙面寸法を確認する。",
+      "anchors": [
+        "RequestValidationService",
+        "ResultRecordingService",
+        "AuthenticationResultAvailable"
+      ]
+    },
+    {
+      "id": "state-fit-authored-rl",
+      "title": "作者の改行を保つ対照",
+      "type": "stateDiagram-v2",
+      "purpose": "作者の方向と識別子を保ち、自然な単語境界だけで紙面に合わせる。",
+      "check": "原文・単語・遷移・形状・方向・固定組版・字級・A4/A5の紙面寸法を確認する。",
+      "anchors": [
+        "Authentication",
+        "ServiceAccountRegistration",
+        "AccountToken",
+        "Validation"
+      ]
+    },
+    {
+      "id": "state-fit-unbroken-lr",
+      "title": "分割できない単語の制約",
+      "type": "stateDiagram-v2",
+      "purpose": "作者の方向と識別子を保ち、自然な単語境界だけで紙面に合わせる。",
+      "check": "原文・単語・遷移・形状・方向・固定組版・字級・A4/A5の紙面寸法を確認する。",
+      "anchors": [
+        "AUTHENTICATIONSERVICEREGISTRATION",
+        "AUTHORIZATIONVALIDATIONSERVICE"
+      ],
+      "allowPaperOverflow": ["A5"]
+    },
+    {
+      "id": "state-fit-vertical-tb",
+      "title": "縦方向を保つ対照",
+      "type": "stateDiagram-v2",
+      "purpose": "作者の方向と識別子を保ち、自然な単語境界だけで紙面に合わせる。",
+      "check": "原文・単語・遷移・形状・方向・固定組版・字級・A4/A5の紙面寸法を確認する。",
+      "anchors": [
+        "AuthenticationServiceAccountRegistration",
+        "AccountTokenValidation"
+      ]
+    },
+    {
+      "id": "state-fit-japanese-audit-auto",
+      "title": "和文の保存工程へ横幅を戻す",
+      "type": "stateDiagram-v2",
+      "purpose": "縦向きを比較する際に和文へ横幅を戻し、短すぎる行の連続を避ける。",
+      "check": "原文・語句・遷移・字級・固定組版・A4/A5の紙面寸法を照合する。",
+      "anchors": ["AuthenticationService", "TokenValidator", "認証履歴を保存"],
+      "orientation": "auto",
+      "readableLabel": "認証履歴を保存"
+    },
+    {
+      "id": "state-fit-japanese-result-auto",
+      "title": "和文の記録工程へ横幅を戻す",
+      "type": "stateDiagram-v2",
+      "purpose": "縦向きを比較する際に和文へ横幅を戻し、短すぎる行の連続を避ける。",
+      "check": "原文・語句・遷移・字級・固定組版・A4/A5の紙面寸法を照合する。",
+      "anchors": ["AuthenticationService", "TokenValidator", "認証情報を記録"],
+      "orientation": "auto",
+      "readableLabel": "認証情報を記録"
+    },
+    {
+      "id": "state-fit-description-lr",
+      "title": "説明形式の状態名を自然に折る",
+      "type": "stateDiagram-v2",
+      "purpose": "状態名が一意に定まる平坦な原稿で、状態IDと遷移を保持した表示用の自然改行を比較する。",
+      "check": "原文・可視状態名・全ての状態IDと遷移・形状・方向・固定組版・文字下限・A4/A5の寸法を確認する。",
+      "anchors": [
+        "AuthenticationServiceAccountRegistration",
+        "AccountTokenValidation"
+      ]
+    },
+    {
+      "id": "state-fit-implicit-rl",
+      "title": "暗黙の状態IDを表示だけ折り返す",
+      "type": "stateDiagram-v2",
+      "purpose": "状態名が一意に定まる平坦な原稿で、状態IDと遷移を保持した表示用の自然改行を比較する。",
+      "check": "原文・可視状態名・全ての状態IDと遷移・形状・方向・固定組版・文字下限・A4/A5の寸法を確認する。",
+      "anchors": [
+        "AuthenticationServiceAccountRegistration",
+        "AccountTokenValidation"
+      ]
+    },
+    {
+      "id": "state-fit-declared-lr",
+      "title": "明示した状態IDを表示だけ折り返す",
+      "type": "stateDiagram-v2",
+      "purpose": "状態名が一意に定まる平坦な原稿で、状態IDと遷移を保持した表示用の自然改行を比較する。",
+      "check": "原文・可視状態名・全ての状態IDと遷移・形状・方向・固定組版・文字下限・A4/A5の寸法を確認する。",
+      "anchors": [
+        "AuthenticationServiceAccountRegistration",
+        "AccountTokenValidation"
+      ]
+    },
+    {
+      "id": "state-fit-mixed-declarations-rl",
+      "title": "宣言・説明・暗黙状態を混ぜた原稿",
+      "type": "stateDiagram-v2",
+      "purpose": "状態名が一意に定まる平坦な原稿で、状態IDと遷移を保持した表示用の自然改行を比較する。",
+      "check": "原文・可視状態名・全ての状態IDと遷移・形状・方向・固定組版・文字下限・A4/A5の寸法を確認する。",
+      "anchors": [
+        "AuthenticationServiceAccountRegistration",
+        "AccountTokenValidation"
+      ]
+    }
+  ]
+}

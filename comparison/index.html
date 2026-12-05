@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: blob: file:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>図組｜紙面比較</title><link rel="stylesheet" href="style.css">
+<script defer src="vendor/mermaid-12.2.0.min.js"></script><script defer src="../dist/beautiful-1.1.3.js"></script><script defer src="../dist/zugumi.js"></script><script defer src="catalog.js"></script><script defer src="font-data.js"></script><script defer src="fonts.js"></script><script defer src="font-controls.js"></script><script defer src="manuscript-drafts.js"></script><script defer src="editor.js"></script><script defer src="route-meter.js"></script><script defer src="paper-diagnostics.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="brand"><i aria-hidden="true"></i><b>図組</b><span>Zugumi</span></div><nav aria-label="開発資料"><a href="../evidence/rc27/index.html">自己返信と矢頭の読みやすさ</a><a href="../evidence/rc12/index.html">図種別の紙面見本</a><a href="../evidence/rc11/index.html">28工程の紙面校正</a><a href="../evidence/rc6/gallery.html">検証原稿集</a><a href="../evidence/rc3/gallery/index.html">テーマ見本帳</a><a href="../README.md">開発資料</a></nav></header>
+<main>
+<div class="heading"><div><h1>紙面比較</h1><p>同じ原稿を、A4判とA5判の本文領域で組みます。</p></div><small id="build-version"></small></div>
+<form id="controls">
+<label>原稿<select id="manuscript"></select></label>
+<label>描画方式<select id="engine"><option value="print">Zugumi 印刷向け</option><option value="mermaid">Mermaid 標準</option><option value="beautiful">Beautiful Mermaid（工程図）</option></select></label>
+<label>テーマ<select id="theme"><option value="sumikei">墨罫</option><option value="shoseki">書籍</option><option value="chohyo">帳票</option><option value="shiokaze">潮風出版（外部）</option></select></label>
+<label>方針<select id="mode"><option value="view">閲覧</option><option value="proof">校正</option></select></label>
+</form>
+<div class="tool-row">
+<button id="open-editor" class="disclosure" type="button" aria-controls="editor-panel" aria-expanded="false">原稿を編集</button>
+<button id="open-appearance" class="disclosure" type="button" aria-controls="appearance-panel" aria-expanded="false">線と箱を調整</button>
+<button id="open-height" class="disclosure" type="button" aria-controls="height-panel" aria-expanded="false">図の高さを調整</button>
+<label class="fold-choice" for="paper-fold">紙面の折り返し<select id="paper-fold" aria-describedby="fold-help"><option value="off">折り返しなし</option><option value="auto" selected>紙面に合わせて自動</option><option value="manual">行数・列数を指定</option><option value="linear">一本道だけを対象にする</option><option value="branches">分岐と合流も対象にする</option></select></label>
+<label id="fold-style-field" class="fold-choice">折り返した後の読み順<select id="fold-style"><option value="auto">自動</option><option value="snake">交互に読む（蛇行）</option><option value="return" selected>先頭に戻って同じ向きに読む</option></select></label>
+<label id="fold-lanes-field" class="fold-choice" hidden>行数・列数<select id="fold-lanes"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+<label id="fold-extra" class="fold-choice" hidden><input id="fold-elongated" type="checkbox" aria-describedby="fold-help">細長く偏る図も対象にする</label>
+<label class="fold-choice" for="paper-fit"><span id="fit-label">文字と改行</span><select id="paper-fit" aria-describedby="fit-help"><option value="auto" selected>紙面に合わせて調整</option><option value="fixed">指定寸法を維持</option></select></label>
+<label id="native-orientation-field" class="fold-choice" hidden>図の向き<select id="native-orientation"><option value="preserve" selected>原稿の向きを維持</option><option value="auto">縦横を比較して選ぶ</option></select></label>
+<label class="fold-choice" for="font-choice">図の書体<select id="font-choice"><option value="theme">テーマ指定</option><option value="serif">明朝体</option><option value="sans">ゴシック体</option><option value="file">手元の書体ファイル</option></select></label>
+<span id="pending" hidden>未反映の編集があります</span>
+</div>
+<section id="font-file-panel" class="tool-panel" aria-label="図に使う書体ファイル" hidden>
+<div class="panel-actions"><label>書体名（自動取得できない場合に入力）<input id="font-family" maxlength="160" placeholder="例　出版社明朝"></label>
+<button id="font-retry" type="button" hidden>入力した書体名で使う</button>
+<label>書体ファイル<input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2"></label>
+<label class="fold-choice"><input id="font-embed" type="checkbox" disabled>再配布できる書体を保存SVGに埋め込む</label></div>
+<p class="hint">ファイルはこのタブで使用します。埋め込まずにSVGを渡す場合、開く端末にも同じ書体が必要です。ファイル内の書体名を読み取れない場合は、正式な書体名を指定してください。</p><p class="hint"><a download href="../evidence/rc8/fonts/surimono-font-demo.woff2">試せる書体を保存（Noto Sans Mono CJK JP）</a>　<a href="../evidence/rc8/fonts/surimono-font-demo-OFL.txt">書体見本の利用条件</a></p><p id="font-status" role="status"></p></section>
+<div id="manuscript-option-field" hidden><label><input type="checkbox" id="manuscript-options" checked>原稿内の組版指定を使う</label><p class="hint" id="manuscript-option-summary"></p></div>
+<p id="fit-help" class="hint">紙面に合わせて調整すると、狭い本文では工程名の改行と文字寸法を検討します。校正後の工程名の大きさを各用紙の下で確認できます。</p>
+<p id="fold-help" class="hint" hidden></p>
+<section id="editor-panel" class="tool-panel" aria-labelledby="open-editor" hidden>
+<label for="draft">Mermaid原稿</label>
+<textarea id="draft" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="draft-help draft-state"></textarea>
+<div class="panel-actions">
+<button id="apply-draft" aria-keyshortcuts="Control+Enter Meta+Enter" class="action-primary" type="button">紙面に反映</button>
+<button id="revert-draft" type="button">反映済みに戻す</button>
+<button id="restore-sample" type="button">見本を読み込む</button>
+<button id="choose-file" type="button">原稿・設定を開く</button>
+<input id="import-file" type="file" accept=".mmd,.txt,.json,text/plain,application/json" hidden>
+<button id="download-draft" type="button">原稿を保存 (.mmd)</button>
+<button id="download-recipe" type="button">原稿と比較条件を保存</button>
+<button id="undo-import" type="button" hidden>読み込みを取り消す</button>
+<span id="draft-state" role="status"></span><p id="draft-storage" class="hint" hidden>このタブの再読み込みに備えて保存できませんでした。「原稿を保存」で下書きを残せます。</p>
+</div>
+<p id="draft-help" class="hint">図の宣言の直後に <code>%% zugumi: fold=branches lanes=4 style=return</code> と書くと4段を指定できます。Ctrl / ⌘ ＋ Enter で反映。下書きはタブを閉じるまで原稿ごとに保持します。.mmd は原文、.zugumi.json は反映済みの原文と比較条件を保存します。上限は16,384文字です（補助文字は2文字分）。</p>
+</section>
+<section id="appearance-panel" class="tool-panel" aria-labelledby="open-appearance" hidden>
+<div class="appearance-fields">
+<label>通常罫の太さ<select id="rule-pt"><option value="">テーマ標準</option><option value="0.5">0.5 pt</option><option value="0.8">0.8 pt</option><option value="1.1">1.1 pt</option></select></label>
+<label>箱の内側の余白<select id="padding-pt"><option value="">テーマ標準</option><option value="3">3 pt</option><option value="5">5 pt</option><option value="7">7 pt</option></select></label>
+<label>箱の面色<select id="node-fill"><option value="">テーマ標準</option><option value="#ffffff">白</option><option value="#eff1f3">淡い灰</option><option value="#e5efed">淡い青緑</option></select></label>
+<label>線端と折れ角<select id="edge-finish"><option value="">テーマ標準</option><option value="native">描画方式の標準</option><option value="round">丸</option><option value="bevel">面取り</option></select></label>
+</div>
+<div class="panel-actions"><button id="reset-appearance" type="button">すべてテーマ標準に戻す</button><span class="hint">原稿の色指定や意味を持つ破線・矢印は優先されます。</span></div>
+</section>
+<section id="height-panel" class="tool-panel" aria-labelledby="open-height" hidden>
+<form id="height-form">
+<p id="height-help">図に使える高さの上限を指定します。印刷向けの縦の工程は、指定した高さに合わせて段間を調整します。空欄で自動に戻ります。校正では選んだ文字条件を守り、収まらない場合は必要な寸法を表示します。</p>
+<div class="height-fields">
+<label>A4の上限（mm）<input id="height-a4" type="number" min="0.1" max="267" step="0.1" placeholder="自動（267）" aria-describedby="height-help"></label>
+<label>A5の上限（mm）<input id="height-a5" type="number" min="0.1" max="180" step="0.1" placeholder="自動（180）" aria-describedby="height-help"></label>
+</div><div class="panel-actions"><button id="apply-height" type="submit">高さを反映</button><button id="reset-height" type="button">自動に戻す</button></div>
+</form></section>
+<p class="live" role="status" id="status"></p>
+<fieldset class="view-choice"><legend>見本の表示</legend><label><input type="radio" name="art-view" value="figure">図を読む</label><label><input type="radio" name="art-view" value="paper">紙面全体</label></fieldset>
+<label class="phone-scale"><input type="checkbox" id="same-scale"> A4・A5を同じ縮尺で比べる</label>
+<div id="papers"></div>
+<details id="source-panel"><summary>原稿と描画条件</summary><div class="detail-grid"><pre id="source"></pre><div><h3>配置</h3><p>四辺15 mm、予定倍率100%。横に並ぶ紙面は同じ縮尺です。スマートフォンで縦に並ぶときは各用紙を画面幅に合わせます。「同じ縮尺で比べる」で切り替えられます。全体を紙枠に収めるための追加縮小があれば各紙面の下に表示します。</p><h3>書体と代替</h3><p>テーマの書体、明朝体、ゴシック体、手元の書体を選べます。見本用の日本語書体は同梱しています。選択した方式が原稿を扱えない場合、この比較では診断を表示します。</p></div></div></details>
+</main><template id="sheet-template"><section class="column"><div class="sheet-heading"><h2>用紙</h2><span class="area-spec"></span><button class="inspect-svg" type="button" hidden aria-haspopup="dialog">図だけを拡大</button></div><aside class="proof-help" aria-label="組版結果と参考見本" hidden><h3 class="proof-headline">校正結果は未生成</h3><p class="proof-reason"></p><button class="show-view" type="button">この原稿を閲覧モードで表示</button><div class="reference-slot"></div></aside><!-- biome-ignore lint/a11y/noNoninteractiveTabindex: tall figures can be read with the arrow keys. -->
+<section class="figure-stage" tabindex="0" aria-label="図幅に合わせた表示"><img alt=""></section><div class="stage"><article class="paper"><div class="running"><span>自然観察通信</span><em></em></div><div class="paper-body"><div class="drawing"></div></div><div class="folio"><span></span><i></i></div></article></div><div class="sheet-info"><p class="dimensions"></p><p class="font-info"></p><div class="diagnostics"></div><a class="save" href="#papers" hidden>単独SVGを保存</a></div></section></template>
+<dialog id="loupe" aria-labelledby="loupe-title">
+<div class="loupe-tools"><h2 id="loupe-title">図を拡大</h2><label for="zoom-level">表示倍率</label><select id="zoom-level"><option value="width">図幅に合わせる</option><option value="fit">図全体を表示</option><option value="100">原寸（100%）</option><option value="150">150%</option><option value="200">200%</option><option value="300">300%</option></select><button id="close-loupe" type="button" autofocus>閉じる</button></div>
+<div id="route-controls" hidden><label for="route-edge">計測する接続線</label><select id="route-edge"></select><output id="route-readout" for="route-edge" aria-live="polite"><span id="route-endpoints"></span><span id="route-values"></span></output></div>
+<!-- biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard panning is necessary when the enlarged SVG extends beyond the screen. -->
+<section id="loupe-stage" tabindex="0" aria-label="拡大した図。はみ出す部分はスクロールできます"><div id="loupe-canvas"><img id="loupe-image" alt=""><svg id="route-overlay" aria-hidden="true" hidden><defs><mask id="route-mask" maskUnits="userSpaceOnUse"><rect id="route-mask-paper" fill="white"></rect><g id="route-mask-labels" fill="black"></g></mask></defs><path id="route-highlight" mask="url(#route-mask)"></path></svg></div></section>
+<div class="loupe-info"><span id="loupe-info"></span><a id="loupe-save" href="#papers">単独SVGを保存</a></div>
+</dialog>
+</body></html>

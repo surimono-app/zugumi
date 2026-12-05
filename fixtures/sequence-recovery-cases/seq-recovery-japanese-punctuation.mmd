@@ -1,0 +1,20 @@
+sequenceDiagram
+participant P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+participant P3 as 在庫管理
+participant P4 as 決済処理
+participant P5 as 配送手配
+P0->>P1: check
+activate P1
+activate P2
+critical 「予約済み」の注文を確認する
+P1->>P2: reserve
+P2-->>P1: result
+option 再処理（必要な場合）を実行する
+P1->>P2: repair
+P2-->>P1: result
+end
+deactivate P2
+deactivate P1
+P1-->>P0: complete

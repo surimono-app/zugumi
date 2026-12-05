@@ -1,0 +1,4 @@
+flowchart TD
+    entry(受付) --> kind{資料はそろった？}
+    kind -->|はい| desk[原稿を校正する]
+    kind -.->|再提出をお願いする| returnDesk[受付へ差し戻す]

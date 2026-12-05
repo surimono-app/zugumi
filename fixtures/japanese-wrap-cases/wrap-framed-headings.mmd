@@ -1,0 +1,11 @@
+flowchart TB
+  %% zugumi: fit=auto
+  subgraph intake["受領記録と担当者への通知内容を確認する受付処理"]
+    direction LR
+    n0["01 原本確認"] --> n1["02 入力検証"] --> n2["03 受領確認"]
+  end
+  subgraph notice["配信結果と監査記録を照合する通知処理"]
+    direction LR
+    n3["04 通知準備"] --> n4["05 結果照合"] --> n5["06 監査記録"]
+  end
+  n2 --> n3

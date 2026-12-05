@@ -1,0 +1,11 @@
+flowchart RL
+  begin["申請を照合"]
+  decision{"条件を確認"}
+  retry["再調査する"]
+  approve["承認する"]
+  finish["記録する"]
+  begin --> decision
+  decision -->|適合| approve
+  decision -->|再調査| retry
+  approve --> finish
+  retry --> begin

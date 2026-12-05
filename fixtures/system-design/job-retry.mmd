@@ -1,0 +1,14 @@
+stateDiagram-v2
+  state "待機" as Queued
+  state "処理中" as Running
+  state "再試行待ち" as Backoff
+  state "完了" as Done
+  state "隔離" as Dead
+  [*] --> Queued
+  Queued --> Running: 取得
+  Running --> Backoff: 再試行可能
+  Backoff --> Queued: 時間経過
+  Running --> Dead: 上限到達
+  Running --> Done: 成功
+  Done --> [*]
+  Dead --> [*]

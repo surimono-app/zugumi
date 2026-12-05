@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph returns["返却係"]
+    direction TB
+    take["受領"]
+    shelve["戻す"]
+  end
+  subgraph holds["予約係"]
+    direction TB
+    query["照会"]
+    notify["連絡"]
+    hold["取置"]
+  end
+  take --> shelve
+  query --> notify
+  notify --> hold

@@ -1,0 +1,7 @@
+flowchart TB
+  audit[既存の取引を照合して差分を確認] --> review{差異の原因を説明できる}
+  review -->|説明できる| pilot[一部の組織に新版を適用]
+  review -->|追加の調査が必要| inspect[対象期間と更新履歴を再調査]
+  inspect --> audit
+  pilot --> observe[問い合わせと失敗率を継続観測]
+  observe --> final[すべての組織へ切替を確定]

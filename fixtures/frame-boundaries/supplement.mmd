@@ -1,0 +1,17 @@
+flowchart BT
+  subgraph PU["出版"]
+    subgraph ED["編集"]
+      direction RL
+      subgraph PK["校正"]
+        A["初校を確認"] --> B["再校を確認"]
+      end
+      C["版を確定"]
+    end
+  end
+  subgraph AR["保存"]
+    D["原紙を登録"] --> E["台帳を更新"]
+  end
+  B o--o C
+  C ==>|校了の記録| D
+  style ED stroke:#324c44,stroke-width:5px
+  style PU stroke:#324c44,stroke-width:3px

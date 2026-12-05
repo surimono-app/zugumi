@@ -1,0 +1,14 @@
+stateDiagram-v2
+ direction LR
+ state "申請内容を確認中" as Review
+ state Check <<choice>>
+ state "公開の承認待ち" as Approval
+ state "追加情報を受付" as Correction
+ state "公開を完了した状態" as Published
+ [*] --> Review
+ Review --> Check : 確認結果
+ Check --> Approval : 問題が見つからない
+ Check --> Correction : 追加情報が必要
+ Correction --> Review : 再確認を依頼
+ Approval --> Published : 担当者が承認
+ Published --> [*]

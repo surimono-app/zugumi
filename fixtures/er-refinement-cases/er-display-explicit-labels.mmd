@@ -1,0 +1,9 @@
+erDiagram
+ direction LR
+ ACCOUNT ||--o{ PAYMENT : records
+ ACCOUNT["利用者<br/>口座"] {
+  string id PK
+ }
+ PAYMENT["受付<br/>支払い"] {
+  string id PK
+ }

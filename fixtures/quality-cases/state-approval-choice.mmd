@@ -1,0 +1,15 @@
+stateDiagram-v2
+  state "編集中" as draft
+  state "担当者審査" as review
+  state decision <<choice>>
+  state "管理者審査" as manager
+  state "承認済み" as approved
+  [*] --> draft
+  draft --> review: 提出
+  review --> decision: 審査を通過
+  decision --> approved: 基準額以下
+  decision --> manager: 基準額超過
+  manager --> approved: 承認
+  review --> draft: 修正依頼
+  manager --> draft: 再検討
+  approved --> [*]

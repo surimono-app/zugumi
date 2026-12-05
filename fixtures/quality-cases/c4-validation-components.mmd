@@ -1,0 +1,11 @@
+C4Component
+  Container_Boundary(app, "更新API") {
+    Component(entry, "受付処理", "Controller", "変更要求を受理")
+    Component(rules, "入力規則", "Validator", "値を照合")
+    Component(policy, "権限判定", "Policy", "操作を許可")
+    Component(save, "変更保存", "Repository", "版を更新")
+  }
+  Rel(entry, rules, "入力を確認")
+  Rel(entry, policy, "権限を確認")
+  Rel(entry, save, "更新を依頼")
+  UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")

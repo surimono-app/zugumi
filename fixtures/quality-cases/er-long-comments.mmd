@@ -1,0 +1,15 @@
+erDiagram
+ORDER ||--|{ ORDER_ITEM : "一つ以上の注文明細を保持する"
+ORDER }o--|| CUSTOMER : "購入した利用者を参照する"
+ORDER {
+ string orderIdentifier PK "外部に通知する注文識別子"
+ string paymentTransactionIdentifier "外部決済サービスの取引識別子"
+ datetime expectedDeliveryScheduledAt "配送予定日時"
+}
+ORDER_ITEM {
+ string orderItemIdentifier PK "注文明細識別子"
+ string productIdentifier FK "購入した商品識別子"
+}
+CUSTOMER {
+ string customerIdentifier PK "購入者識別子"
+}

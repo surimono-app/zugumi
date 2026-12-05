@@ -1,0 +1,9 @@
+flowchart TD
+  subgraph shore["現地の観測"]
+    gauge["潮位を測る"] --> photo["目盛りを撮る"]
+    photo --> stamp["時刻を記す"]
+  end
+  subgraph review["港の記録"]
+    tide["潮汐表を照合"] --> file["日報に記す"]
+  end
+  stamp -. 現地の計測時刻と予報の満潮時刻が異なる場合 .-> tide

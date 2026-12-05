@@ -1,0 +1,11 @@
+stateDiagram-v2
+%% zugumi: orientation=auto
+ direction LR
+ state "受付" as Auth
+ state "確認" as Verify
+ state "保存" as Save
+ [*] --> Auth
+ Auth --> Verify : AuthenticationResultAvailable
+ Verify --> Auth : ReauthenticationRequired
+ Verify --> Save : AuthorizationResultRecorded
+ Save --> [*]

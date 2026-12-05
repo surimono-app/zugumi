@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph intake["受入窓口"]
+    get(["受領"])
+    note["依頼を記す"]
+  end
+  subgraph archive["保存部"]
+    subgraph studio["撮影室"]
+      shoot["全体を撮影"]
+      back["裏面を撮影"]
+    end
+    subgraph list["登録係"]
+      tag["番号を確認"]
+      attach["画像を登録"]
+    end
+  end
+  done(["保管完了"])
+  get --> note
+  note --> shoot
+  note -.->|原票| tag
+  shoot --> back
+  back --> attach
+  tag --> attach
+  attach --> done

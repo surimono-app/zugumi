@@ -1,0 +1,16 @@
+classDiagram
+ direction RL
+ class InvoiceRecord {
+  +String invoiceNumber
+  +Integer amountInYen
+ }
+ class AdjustmentRecord {
+  +String correctionReason
+  +Integer differenceInYen
+ }
+ class AccountingEntry {
+  +String accountingPeriod
+  +postToLedger() Boolean
+ }
+ InvoiceRecord "1" o-- "0..*" AdjustmentRecord : corrections
+ AdjustmentRecord "1" --> "1" AccountingEntry : posts

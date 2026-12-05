@@ -1,0 +1,10 @@
+C4Container
+ Person(user, "文書を閲覧する担当者", "所属組織の文書だけを参照する")
+ System_Boundary(domain, "組織別の文書管理") {
+  Container(api, "文書照会API", "Ruby / Rails", "利用者と対象文書を照合する")
+  Container(auth, "権限判定サービス", "Policy Engine", "組織と役割から許可を決める")
+  ContainerDb(audit, "操作監査台帳", "SQL", "実行者と対象と結果を保存する")
+ }
+ Rel(user, api, "認証済みの利用者として対象文書の内容を要求する", "HTTPS / JSON")
+ Rel(api, auth, "要求された文書に対する閲覧権限を照会する", "HTTP / Policy API")
+ Rel(api, audit, "照会の実行者と対象文書と判定結果を記録する", "SQL / Transaction")

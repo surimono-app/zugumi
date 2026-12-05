@@ -1,0 +1,7 @@
+flowchart TB
+  lag[滞留時間増加] --> rate[流入量を確認]
+  rate --> downstream{依存先の遅延}
+  downstream -->|通常| workers[ワーカーを増やす]
+  downstream -->|増加| limit[負荷を制限]
+  workers --> measure[滞留時間を再計測]
+  limit --> measure

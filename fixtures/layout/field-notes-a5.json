@@ -1,0 +1,932 @@
+{
+  "source": "fixtures/field-notes.mmd",
+  "sourceSha256": "1813300ed9c00dbee61c056e4c7324c6a40453756338ba716dd8f722a695f2e0",
+  "upstream": "mermaid@12.2.0",
+  "environment": {
+    "engine": "chromium",
+    "chromium": "158.0.8127.0",
+    "fonts": {
+      "Noto Sans CJK JP": {
+        "family": "Noto Sans CJK JP",
+        "index": 0,
+        "postScriptName": "NotoSansCJKjp-Regular",
+        "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+        "filename": "NotoSansCJK-Regular.ttc"
+      },
+      "Noto Serif CJK JP": {
+        "family": "Noto Serif CJK JP",
+        "index": 0,
+        "postScriptName": "NotoSerifCJKjp-Regular",
+        "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+        "filename": "NotoSerifCJK-Regular.ttc"
+      }
+    },
+    "playwrightPython": "1.62.0",
+    "pillowPython": "13.0.0"
+  },
+  "options": {
+    "paperWidth": 445.98425196850394,
+    "paperHeight": 680.3149606299213,
+    "node": {
+      "family": "Noto Sans CJK JP",
+      "size": 12
+    },
+    "edge": {
+      "family": "Noto Sans CJK JP",
+      "size": 10
+    },
+    "heading": {
+      "family": "Noto Sans CJK JP",
+      "size": 12
+    },
+    "strokeWidth": 0.666667,
+    "paddingX": 6,
+    "paddingY": 4.199999999999999,
+    "edgePadding": 2.6666666666666665,
+    "ink": "#202326",
+    "stroke": "#303437",
+    "paper": "#ffffff",
+    "headerFill": "#e2e4e5",
+    "accent": "#404b51",
+    "headerStyle": "band",
+    "edgeFinish": "native",
+    "nodeFill": "#ffffff"
+  },
+  "measured": {
+    "direction": "TB",
+    "nodes": [
+      {
+        "id": "invite",
+        "parent": "gather",
+        "shape": "rounded",
+        "label": {
+          "lines": ["観察記録を募る"],
+          "width": 84.00064086914062,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 96.00064086914062,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "collect",
+        "parent": "gather",
+        "shape": "rect",
+        "label": {
+          "lines": ["届いた記録を整理する"],
+          "width": 120.00091552734375,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 132.00091552734375,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "subject",
+        "parent": "gather",
+        "shape": "diamond",
+        "label": {
+          "lines": ["観察した場所は？"],
+          "width": 96.000732421875,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 216.00146484375,
+        "height": 46.559999999999995
+      },
+      {
+        "id": "coast",
+        "parent": "gather",
+        "shape": "rect",
+        "label": {
+          "lines": ["海辺の記録を選ぶ"],
+          "width": 96.000732421875,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 108.000732421875,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "woods",
+        "parent": "gather",
+        "shape": "rect",
+        "label": {
+          "lines": ["林の記録を選ぶ"],
+          "width": 84.00064086914062,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 96.00064086914062,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "archive",
+        "parent": "gather",
+        "shape": "rounded",
+        "label": {
+          "lines": ["過去の通信を開く"],
+          "width": 96.000732421875,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 108.000732421875,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "excerpt",
+        "parent": "gather",
+        "shape": "rect",
+        "label": {
+          "lines": ["季節の比較記事を探す"],
+          "width": 120.00091552734375,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 132.00091552734375,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "outline",
+        "parent": "publish",
+        "shape": "rect",
+        "label": {
+          "lines": ["特集の構成を", "決める"],
+          "width": 72.00054931640625,
+          "height": 29.759999999999998,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 84.00054931640625,
+        "height": 38.16
+      },
+      {
+        "id": "layout",
+        "parent": "publish",
+        "shape": "rect",
+        "label": {
+          "lines": ["誌面を組む"],
+          "width": 60.000457763671875,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 72.00045776367188,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "proof",
+        "parent": "publish",
+        "shape": "rect",
+        "label": {
+          "lines": ["図と本文を校正する"],
+          "width": 108.00082397460938,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 120.00082397460938,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "cover",
+        "parent": "publish",
+        "shape": "rect",
+        "label": {
+          "lines": ["表紙を添える"],
+          "width": 72.00054931640625,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 84.00054931640625,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "bind",
+        "parent": "publish",
+        "shape": "rect",
+        "label": {
+          "lines": ["冊子を綴じる"],
+          "width": 72.00054931640625,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 84.00054931640625,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "deliver",
+        "parent": "publish",
+        "shape": "rect",
+        "label": {
+          "lines": ["観察会で配る"],
+          "width": 72.00054931640625,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 84.00054931640625,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "record",
+        "parent": "publish",
+        "shape": "rounded",
+        "label": {
+          "lines": ["配布部数を記録する"],
+          "width": 108.00082397460938,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        },
+        "width": 120.00082397460938,
+        "height": 23.279999999999998
+      }
+    ],
+    "groups": [
+      {
+        "id": "publish",
+        "direction": "TB",
+        "label": {
+          "lines": ["編集と配布"],
+          "width": 60.000457763671875,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        }
+      },
+      {
+        "id": "gather",
+        "direction": "TB",
+        "label": {
+          "lines": ["取材と資料集め"],
+          "width": 84.00064086914062,
+          "height": 14.879999999999999,
+          "lineHeight": 14.879999999999999,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 12
+          }
+        },
+        "paint": {
+          "fill": "#ffffff",
+          "stroke": "#303437",
+          "color": "#202326",
+          "strokeWidth": 0.666667
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "L_invite_collect_0",
+        "start": "invite",
+        "end": "collect",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_collect_subject_0",
+        "start": "collect",
+        "end": "subject",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_subject_coast_0",
+        "start": "subject",
+        "end": "coast",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1,
+        "label": {
+          "lines": ["海辺"],
+          "width": 19.999969482421875,
+          "height": 12.4,
+          "lineHeight": 12.4,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 10
+          }
+        }
+      },
+      {
+        "id": "L_subject_woods_0",
+        "start": "subject",
+        "end": "woods",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1,
+        "label": {
+          "lines": ["林"],
+          "width": 9.999984741210938,
+          "height": 12.4,
+          "lineHeight": 12.4,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 10
+          }
+        }
+      },
+      {
+        "id": "L_archive_excerpt_0",
+        "start": "archive",
+        "end": "excerpt",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_coast_outline_0",
+        "start": "coast",
+        "end": "outline",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_woods_outline_0",
+        "start": "woods",
+        "end": "outline",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_excerpt_outline_0",
+        "start": "excerpt",
+        "end": "outline",
+        "stroke": "dotted",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1,
+        "label": {
+          "lines": ["比較できる過去", "記事がある場合"],
+          "width": 69.99989318847656,
+          "height": 24.8,
+          "lineHeight": 12.4,
+          "font": {
+            "family": "Noto Sans CJK JP",
+            "size": 10
+          }
+        }
+      },
+      {
+        "id": "L_outline_layout_0",
+        "start": "outline",
+        "end": "layout",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_layout_proof_0",
+        "start": "layout",
+        "end": "proof",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_proof_cover_0",
+        "start": "proof",
+        "end": "cover",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_cover_bind_0",
+        "start": "cover",
+        "end": "bind",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_bind_deliver_0",
+        "start": "bind",
+        "end": "deliver",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      },
+      {
+        "id": "L_deliver_record_0",
+        "start": "deliver",
+        "end": "record",
+        "stroke": "normal",
+        "arrowStart": "none",
+        "arrowEnd": "arrow_point",
+        "minLength": 1
+      }
+    ]
+  },
+  "positions": {
+    "width": 445.98419189453125,
+    "height": 680.31484056625,
+    "nodes": [
+      {
+        "id": "invite",
+        "x": 105.27134063720703,
+        "y": 42.4133335,
+        "width": 96.00064086914062,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "collect",
+        "x": 87.27120330810547,
+        "y": 85.21770132939642,
+        "width": 132.00091552734375,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "subject",
+        "x": 45.270928649902345,
+        "y": 128.02206915879282,
+        "width": 216.00146484375,
+        "height": 46.559999999999995
+      },
+      {
+        "id": "archive",
+        "x": 284.43241638183594,
+        "y": 139.66206915879283,
+        "width": 108.000732421875,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "coast",
+        "x": 41.55095153808594,
+        "y": 218.23977032152257,
+        "width": 108.000732421875,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "woods",
+        "x": 162.99168395996094,
+        "y": 218.23977032152257,
+        "width": 96.00064086914062,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "excerpt",
+        "x": 272.43232482910156,
+        "y": 218.23977032152257,
+        "width": 132.00091552734375,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "outline",
+        "x": 168.99172973632812,
+        "y": 362.66196658987167,
+        "width": 84.00054931640625,
+        "height": 38.16
+      },
+      {
+        "id": "layout",
+        "x": 174.9917755126953,
+        "y": 420.3463344192681,
+        "width": 72.00045776367188,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "proof",
+        "x": 150.99159240722656,
+        "y": 463.1507022486645,
+        "width": 120.00082397460938,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "cover",
+        "x": 168.99172973632812,
+        "y": 505.9550700780609,
+        "width": 84.00054931640625,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "bind",
+        "x": 168.99172973632812,
+        "y": 548.7594379074574,
+        "width": 84.00054931640625,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "deliver",
+        "x": 168.99172973632812,
+        "y": 591.5638057368537,
+        "width": 84.00054931640625,
+        "height": 23.279999999999998
+      },
+      {
+        "id": "record",
+        "x": 150.99159240722656,
+        "y": 634.3681735662501,
+        "width": 120.00082397460938,
+        "height": 23.279999999999998
+      }
+    ],
+    "groups": [
+      {
+        "id": "gather",
+        "x": 7,
+        "y": 7,
+        "width": 431.98419189453125,
+        "height": 250.1864373215226,
+        "headingBox": {
+          "x": 12.1333335,
+          "y": 12.1333335,
+          "width": 96.00064086914062,
+          "height": 23.279999999999998
+        }
+      },
+      {
+        "id": "publish",
+        "x": 98.98469677539063,
+        "y": 326.34863308987167,
+        "width": 224.01461523828124,
+        "height": 346.96620747637843,
+        "headingBox": {
+          "x": 104.11803027539064,
+          "y": 331.48196658987166,
+          "width": 72.00045776367188,
+          "height": 23.279999999999998
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "L_invite_collect_0",
+        "points": [
+          {
+            "x": 153.27166107177734,
+            "y": 65.6933335
+          },
+          {
+            "x": 153.27166107177734,
+            "y": 85.21770132939642
+          }
+        ]
+      },
+      {
+        "id": "L_collect_subject_0",
+        "points": [
+          {
+            "x": 153.27166107177734,
+            "y": 108.49770132939642
+          },
+          {
+            "x": 153.27166107177734,
+            "y": 128.02206915879282
+          }
+        ]
+      },
+      {
+        "id": "L_subject_coast_0",
+        "points": [
+          {
+            "x": 95.55131774902344,
+            "y": 162.1402128637373
+          },
+          {
+            "x": 95.55131774902344,
+            "y": 218.23977032152257
+          }
+        ],
+        "labelBox": {
+          "x": 82.88466634114583,
+          "y": 187.544253073491,
+          "width": 25.333302815755207,
+          "height": 17.733333333333334
+        }
+      },
+      {
+        "id": "L_subject_woods_0",
+        "points": [
+          {
+            "x": 210.99200439453125,
+            "y": 162.1402128637373
+          },
+          {
+            "x": 210.99200439453125,
+            "y": 218.23977032152257
+          }
+        ],
+        "labelBox": {
+          "x": 203.32534535725912,
+          "y": 187.544253073491,
+          "width": 15.33331807454427,
+          "height": 17.733333333333334
+        }
+      },
+      {
+        "id": "L_archive_excerpt_0",
+        "points": [
+          {
+            "x": 338.43278259277344,
+            "y": 162.9420691587928
+          },
+          {
+            "x": 338.43278259277344,
+            "y": 218.23977032152257
+          }
+        ]
+      },
+      {
+        "id": "L_coast_outline_0",
+        "points": [
+          {
+            "x": 95.55131774902344,
+            "y": 241.51977032152254
+          },
+          {
+            "x": 95.55131774902344,
+            "y": 295.6531041548559
+          },
+          {
+            "x": 184.95183410644532,
+            "y": 295.6531041548559
+          },
+          {
+            "x": 184.95183410644532,
+            "y": 362.66196658987167
+          }
+        ]
+      },
+      {
+        "id": "L_woods_outline_0",
+        "points": [
+          {
+            "x": 210.99200439453125,
+            "y": 241.51977032152254
+          },
+          {
+            "x": 210.99200439453125,
+            "y": 362.66196658987167
+          }
+        ]
+      },
+      {
+        "id": "L_excerpt_outline_0",
+        "points": [
+          {
+            "x": 338.43278259277344,
+            "y": 241.51977032152254
+          },
+          {
+            "x": 338.43278259277344,
+            "y": 295.6531041548559
+          },
+          {
+            "x": 237.0321746826172,
+            "y": 295.6531041548559
+          },
+          {
+            "x": 237.0321746826172,
+            "y": 362.66196658987167
+          }
+        ],
+        "labelBox": {
+          "x": 300.76616933186847,
+          "y": 261.51977082152257,
+          "width": 75.33322652180989,
+          "height": 30.133333333333333
+        }
+      },
+      {
+        "id": "L_outline_layout_0",
+        "points": [
+          {
+            "x": 210.99200439453125,
+            "y": 400.82196658987164
+          },
+          {
+            "x": 210.99200439453125,
+            "y": 420.3463344192681
+          }
+        ]
+      },
+      {
+        "id": "L_layout_proof_0",
+        "points": [
+          {
+            "x": 210.99200439453125,
+            "y": 443.62633441926806
+          },
+          {
+            "x": 210.99200439453125,
+            "y": 463.1507022486645
+          }
+        ]
+      },
+      {
+        "id": "L_proof_cover_0",
+        "points": [
+          {
+            "x": 210.99200439453125,
+            "y": 486.4307022486645
+          },
+          {
+            "x": 210.99200439453125,
+            "y": 505.9550700780609
+          }
+        ]
+      },
+      {
+        "id": "L_cover_bind_0",
+        "points": [
+          {
+            "x": 210.99200439453125,
+            "y": 529.2350700780609
+          },
+          {
+            "x": 210.99200439453125,
+            "y": 548.7594379074574
+          }
+        ]
+      },
+      {
+        "id": "L_bind_deliver_0",
+        "points": [
+          {
+            "x": 210.99200439453125,
+            "y": 572.0394379074573
+          },
+          {
+            "x": 210.99200439453125,
+            "y": 591.5638057368537
+          }
+        ]
+      },
+      {
+        "id": "L_deliver_record_0",
+        "points": [
+          {
+            "x": 210.99200439453125,
+            "y": 614.8438057368537
+          },
+          {
+            "x": 210.99200439453125,
+            "y": 634.3681735662501
+          }
+        ]
+      }
+    ]
+  }
+}

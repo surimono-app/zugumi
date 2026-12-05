@@ -1,0 +1,68 @@
+{
+  "description": "RC25の日本語条件、並行区間、作者改行と自己メッセージを確認する6原稿。改善例と適用除外の対照を含む。",
+  "cases": [
+    {
+      "id": "seq-recovery-japanese-punctuation",
+      "title": "日本語のかぎ括弧と丸括弧を保つ条件名",
+      "type": "sequenceDiagram",
+      "purpose": "約物を含む日本語条件を、活性区間と条件枠から離して配置する。",
+      "check": "原文の文字と約物、参加者、送受信者を保ち、禁則と条件文字・背景の接触をA4/A5で照合する。",
+      "anchors": ["予約済み", "必要な場合", "reserve", "repair"]
+    },
+    {
+      "id": "seq-recovery-japanese-mixed",
+      "title": "英語識別子と日本語が混ざる条件名",
+      "type": "sequenceDiagram",
+      "purpose": "英語識別子と日本語を併記した条件名で、文字欠落や不自然な分断を避ける。",
+      "check": "APIRequestReadyとHTTPResponse2の文字連結、条件枠の所属、活性区間との空き、文字下限を照合する。",
+      "anchors": ["APIRequestReady", "HTTPResponse2", "reserve", "repair"]
+    },
+    {
+      "id": "seq-recovery-par-short",
+      "title": "短い日本語条件を持つ三つの並行区間",
+      "type": "sequenceDiagram",
+      "purpose": "短い日本語の条件でも中央の活性区間へ重ならない場所を探す。",
+      "check": "三つの条件と対応する処理の所属・順序を保ち、条件文字・背景と活性区間・枠・メッセージの非接触を確認する。",
+      "anchors": [
+        "注文を確認する",
+        "決済を確認する",
+        "配送を確認する",
+        "authorize"
+      ]
+    },
+    {
+      "id": "seq-height-self-markers",
+      "title": "自己返信の終了印と非同期矢頭",
+      "type": "sequenceDiagram",
+      "purpose": "自己メッセージの曲線・終了印・非同期矢頭を保ち、A5本文の高さに収める。",
+      "check": "曲線の制御点間の差、矢頭の形と向き、送受信者、イベント順、活性区間を比較する。",
+      "anchors": ["inspect", "inspected", "reserve", "complete"]
+    },
+    {
+      "id": "seq-height-authored-two-blanks",
+      "title": "作者が指定した二つの空行",
+      "type": "sequenceDiagram",
+      "purpose": "条件名に含まれる二つの空行を保護し、その外側の余白を詰める。",
+      "check": "OrderServiceとis activeの間の空行2行、全4表示行の順序と相対baseline、文字下限と本文寸法を確認する。",
+      "anchors": ["OrderService", "is active", "reserve", "complete"]
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "title": "内側の条件と分岐に作者行を持つ保持対照",
+      "type": "sequenceDiagram",
+      "purpose": "内側の条件と分岐にも作者改行があり、接触が残る構造では追加変換を採用しない。",
+      "check": "原文と作者行、イベントと条件枠の所属を保ち、既存の文字配置診断を残す。接触の解消例には含めない。",
+      "anchors": [
+        "OrderService",
+        "HTTPRequestReady",
+        "XMLParserReady",
+        "repair"
+      ],
+      "expectedWarnings": {
+        "A4": ["native-label-geometry"],
+        "A5": ["native-label-geometry"]
+      },
+      "printNote": "作者行の接触を残す対照"
+    }
+  ]
+}

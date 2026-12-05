@@ -1,0 +1,14 @@
+stateDiagram-v2
+ direction TB
+ state "公開の準備段階" as Preparing {
+ direction LR
+ state "原稿の確認中" as Review
+ state "配信の承認待ち" as Approval
+ [*] --> Review
+ Review --> Approval : 確認が完了
+ Approval --> [*]
+ }
+ state "公開が完了した状態" as Published
+ [*] --> Preparing
+ Preparing --> Published : 担当者が承認する
+ Published --> [*]

@@ -1,0 +1,11 @@
+erDiagram
+ direction RL
+ ACCOUNT }o--o{ LEDGER : reconciles
+ ACCOUNT {
+  string accountIdentifier PK
+  string organizationIdentifier FK
+ }
+ LEDGER {
+  string ledgerIdentifier PK
+  datetime reconciledAt
+ }

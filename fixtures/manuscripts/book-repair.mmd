@@ -1,0 +1,15 @@
+flowchart TD
+  subgraph desk["返却窓口"]
+    accept["返却を受ける"] --> inspect{"傷みの程度は？"}
+    inspect -->|軽い| patch["補修テープを貼る"]
+    inspect -->|大きい| bind["製本所へ依頼する"]
+  end
+  subgraph stock["書架の管理"]
+    subgraph register["台帳"]
+      record["補修日を記す"]
+    end
+    shelf["棚に戻す"]
+    record --> shelf
+  end
+  patch --> record
+  bind --> record

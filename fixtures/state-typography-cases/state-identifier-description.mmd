@@ -1,0 +1,11 @@
+stateDiagram-v2
+%% zugumi: orientation=auto
+ direction LR
+ Auth : AuthenticationService
+ Verify : TokenValidator
+ Save : AuditHistoryRecorder
+ [*] --> Auth
+ Auth --> Verify : token received
+ Verify --> Auth : invalid token
+ Verify --> Save : token verified
+ Save --> [*]

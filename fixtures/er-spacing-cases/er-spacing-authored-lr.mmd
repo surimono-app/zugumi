@@ -1,0 +1,12 @@
+erDiagram
+ direction LR
+ ACCOUNT ||--o{ LEDGER : creates
+ ACCOUNT }o..|| LEDGER : reviews
+ ACCOUNT["利用者<br/>口座"] {
+  string accountIdentifier PK
+  string organizationIdentifier FK
+ }
+ LEDGER["照合用<br/>台帳"] {
+  string ledgerIdentifier PK
+  datetime reconciledAt
+ }

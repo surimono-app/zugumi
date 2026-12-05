@@ -1,0 +1,22 @@
+sequenceDiagram
+participant P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+participant P3 as 在庫管理
+participant P4 as 決済処理
+participant P5 as 配送手配
+participant P6 as 通知配信
+participant P7 as 監査記録
+P0->>P1: 入力内容を確認
+activate P1
+loop 確認が完了するまで
+P1->>P2: 最新情報を照会
+alt 情報を取得できる
+P2-->>P1: 照会結果を返す
+else 再試行を待つ
+P2-->>P1: 待機時間を返す
+end
+end
+P1->>P7: 確認結果を保存
+deactivate P1
+P1-->>P0: 処理結果を返す

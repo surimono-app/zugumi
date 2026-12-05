@@ -1,0 +1,10 @@
+flowchart RL
+  begin["受付"]
+  save["受信内容と<br/>処理予定を<br/>保存"]
+  accepted["受付済み"]
+  worker["通知処理"]
+  sent["送信済み"]
+  begin --> save
+  save --> accepted
+  save -.->|通知予定| worker
+  worker --> sent

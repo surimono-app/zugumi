@@ -1,0 +1,8 @@
+flowchart TB
+  waiting[待機中] --> quota{取得枠あり}
+  quota -->|あり| run[対象を処理]
+  quota -->|なし| waiting
+  waiting -->|定期確認| waiting
+  run -->|成功| done[完了を記録]
+  run -->|一時的な失敗| delay[次回時刻を予約]
+  delay --> waiting

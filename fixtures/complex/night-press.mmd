@@ -1,0 +1,36 @@
+flowchart TB
+  subgraph press["夜間製版"]
+    open(["受稿"])
+    read["指示を読む"]
+    first{"入稿形式は？"}
+    pdf["PDFを検査"]
+    text["本文を展開"]
+    collect["内容を照合"]
+    draft["初校を作る"]
+    send["校正を依頼"]
+    choice{"訂正箇所は？"}
+    page["本文を修正"]
+    photo["図版を修正"]
+    merge["再校を出す"]
+    check["見当を確認"]
+    plate["版を作る"]
+    archive["控えを保存"]
+    exit(["引渡し"])
+  end
+  open --> read
+  read --> first
+  first -->|固定| pdf
+  first -.->|編集可| text
+  pdf --> collect
+  text --> collect
+  collect --> draft
+  draft --> send
+  send --> choice
+  choice -->|文字| page
+  choice -->|写真| photo
+  page --> merge
+  photo --> merge
+  merge --> check
+  check --> plate
+  plate --> archive
+  archive --> exit

@@ -1,0 +1,30 @@
+{
+  "description": "RC27の自己メッセージと活性区間の接触を確認する3原稿。同じ参加者の右側へ文字だけを離す例、終了印・非同期矢頭と条件の枝、空き幅不足の保持対照を含む。",
+  "cases": [
+    {
+      "id": "seq-self-active-short",
+      "title": "活性区間の隣へ離す自己メッセージ",
+      "type": "sequenceDiagram",
+      "purpose": "自己呼び出しと自己返信の文字を、同じ参加者の右側にある空き領域へ配置する。",
+      "check": "inspect・inspectedの原文、縦位置、文字寸法、自己曲線と矢頭、活性区間、条件枠への所属を保持する。隣の参加者を越えて配置しない。",
+      "anchors": ["inspect", "inspected", "reserve", "complete"]
+    },
+    {
+      "id": "seq-self-active-markers",
+      "title": "終了印・非同期矢頭と条件の枝を保つ自己返信",
+      "type": "sequenceDiagram",
+      "purpose": "自己返信の終了印と非同期矢頭を保ち、条件の枝ごとに同じ列内の空きへ文字を離す。",
+      "check": "cancel・canceled・retry・retriedを各イベントと枝へ対応させる。曲線d、終了印、矢頭、実線・破線、条件と順序を変えない。",
+      "anchors": ["cancel", "canceled", "retry", "retried"]
+    },
+    {
+      "id": "seq-self-tight-control",
+      "title": "自己メッセージの空き幅がない保持対照",
+      "type": "sequenceDiagram",
+      "purpose": "自己曲線側に長い文字を置く幅がないときは、隣の列へ逃がしたり文字を縮めたりせず既存配置を保つ。",
+      "check": "幅不足の自己ラベルは原文・文字寸法・座標を保持し、接触が解消した例として扱わない。",
+      "anchors": ["InventoryTransactionReady", "InventoryTransactionResult"],
+      "printNote": "自己曲線側の空き幅不足により接触を保持する対照"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+erDiagram
+ direction RL
+ ACCOUNT ||--o{ PAYMENT : records
+ ACCOUNT {
+  string accountIdentifier PK
+  string customerIdentifier FK
+ }
+ PAYMENT {
+  string paymentIdentifier PK
+  datetime receivedAt
+ }

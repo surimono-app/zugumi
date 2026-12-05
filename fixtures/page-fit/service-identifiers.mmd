@@ -1,0 +1,7 @@
+flowchart TB
+  %% zugumi: fold=auto style=return fit=auto
+  subgraph ledger["DistributedTransactionCheckpointService"]
+    request["PublishDistributedTransactionObservabilityCheckpoint"]
+    done["確認結果を記録"]
+    request -->|TransactionAlreadyAcknowledged| done
+  end

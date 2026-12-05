@@ -1,0 +1,11 @@
+flowchart TB
+  request[操作の要求] --> member[所属を確認]
+  request --> role[操作権限を確認]
+  request --> scope[公開範囲を確認]
+  member --> judge{すべて許可}
+  role --> judge
+  scope --> judge
+  judge -->|はい| execute[変更を実行]
+  judge -->|いいえ| deny[拒否を返す]
+  execute --> audit[監査記録]
+  deny --> audit

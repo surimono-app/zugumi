@@ -1,0 +1,6 @@
+flowchart TB
+  read[版を指定して照会] --> fresh{副系の版}
+  fresh -->|到達済| replica[副系で読む]
+  fresh -->|到達前| primary[主系で読む]
+  replica --> result[結果を表示]
+  primary --> result

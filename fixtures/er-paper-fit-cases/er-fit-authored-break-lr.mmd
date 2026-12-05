@@ -1,0 +1,17 @@
+erDiagram
+ direction LR
+ CUSTOMER ||--o{ PURCHASE : places
+ PURCHASE ||--|{ SHIPMENT : divides
+ SHIPMENT ||--o{ TRACKING_EVENT : records
+ CUSTOMER["Customer<br/>Account"] {
+  string customerIdentifier PK
+ }
+ PURCHASE {
+  string purchaseIdentifier PK
+ }
+ SHIPMENT {
+  string shipmentIdentifier PK
+ }
+ TRACKING_EVENT {
+  string trackingEventIdentifier PK
+ }

@@ -1,0 +1,26 @@
+sequenceDiagram
+participant P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+participant P3 as 在庫管理
+participant P4 as 決済処理
+participant P5 as 配送手配
+P0->>P1: check
+activate P1
+activate P2
+loop OrderService<br/><br/>is active
+P1->>P3: inspect
+P3-->>P1: inspected
+critical HTTPRequestReady is valid
+P1->>P2: reserve
+P2-->>P1: reserved
+option XMLParserReady is valid
+P1->>P2: repair
+P2-->>P1: repaired
+end
+P1->>P3: persist
+P3-->>P1: persisted
+end
+deactivate P2
+deactivate P1
+P1-->>P0: complete

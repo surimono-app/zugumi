@@ -1,0 +1,913 @@
+import { explicitLines } from "./layout/measure";
+import { sequenceHeightSelfCurve } from "./native-sequence-height";
+import {
+  clearSequenceMessageInk,
+  measureSequenceMessageInk,
+  type SequenceMessageBox,
+} from "./native-sequence-message-clearance";
+import {
+  clearSequenceSelfMessageInk,
+  sequenceMessageSource,
+  sequenceSelfMarkerMatches,
+} from "./native-sequence-self-clearance";
+
+const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const words = new Intl.Segmenter("ja", { granularity: "word" });
+const letters = new Intl.Segmenter("ja", { granularity: "grapheme" });
+
+/** Japanese paragraphs may use their natural word boundaries. Reserve room
+ * for roughly two readable rows, while Latin words and authored lines remain
+ * indivisible. The subsequent caption placement proves actual line fit. */
+export function sequenceCaptionColumnWidth(
+  original: string,
+  measure: (text: string) => number,
+) {
+  const label = `[${original}]`;
+  const explicit = explicitLines(label);
+  if (explicit.length > 1) return Math.max(...explicit.map(measure));
+  if (!japanese.test(original))
+    return Math.max(...label.split(/\s+/u).map(measure));
+  return Math.max(
+    ...[...words.segment(label)].map((part) => measure(part.segment)),
+    measure(label) / 2 +
+      Math.max(
+        ...[...letters.segment(label)].map((part) => measure(part.segment)),
+      ),
+  );
+}
+
+/** Reallocate measured gaps without changing participant order. Extra space is
+ * taken only from gaps above their proven minima; unavoidable growth is bounded
+ * by the caller's paper budget. */
+export function sequenceCaptionColumnPlan(
+  centers: number[],
+  minimum: number[],
+  required: number[],
+  maximumSpan: number,
+): number[] | undefined {
+  if (
+    centers.length < 2 ||
+    centers.length > 12 ||
+    minimum.length !== centers.length - 1 ||
+    required.length !== minimum.length ||
+    ![...centers, ...minimum, ...required, maximumSpan].every(
+      Number.isFinite,
+    ) ||
+    minimum.some((v) => v <= 0) ||
+    required.some((v) => v < 0)
+  )
+    return;
+  const old = centers.slice(1).map((x, i) => x - centers[i]);
+  if (old.some((v) => v <= 0) || !old.some((v, i) => required[i] > v + 0.1))
+    return;
+  const needed = minimum.map((v, i) => Math.max(v, required[i]));
+  const total = needed.reduce((a, b) => a + b, 0);
+  if (total > maximumSpan + 0.001) return;
+  const width = Math.max(
+    total,
+    Math.min(maximumSpan, centers[centers.length - 1] - centers[0]),
+  );
+  const spare = old.map((v, i) => Math.max(0, v - needed[i]));
+  const sum = spare.reduce((a, b) => a + b, 0);
+  const gaps = needed.map(
+    (v, i) => v + (sum ? ((width - total) * spare[i]) / sum : 0),
+  );
+  const result = [centers[0]];
+  for (const gap of gaps) result.push(result[result.length - 1] + gap);
+  return result;
+}
+
+const compact = (s: string) => s.replace(/[\s\u200b]/gu, "");
+const number = (e: Element, a: string) =>
+  e.hasAttribute(a) ? Number(e.getAttribute(a)) : NaN;
+const identity = (e: Element) =>
+  !e.hasAttribute("transform") && getComputedStyle(e).transform === "none";
+
+/** Known Mermaid actor/arrow/frame geometry only. Glyphs, actor boxes, activation
+ * widths and all time coordinates remain unchanged. Unknown constructs leave
+ * the complete SVG untouched, rather than guessing their horizontal meaning. */
+export function redistributeSequenceCaptionColumns(
+  svg: SVGSVGElement,
+  source: string,
+  paperWidthPx: number,
+  allowPaperShrink = false,
+): boolean {
+  return redistributeSequenceColumns(
+    svg,
+    source,
+    paperWidthPx,
+    allowPaperShrink,
+    "caption",
+  );
+}
+
+/** Translate a verified self curve rigidly. Its control points, terminal
+ * tangent and all time coordinates keep their original relative positions. */
+export function translateSequenceColumnSelfCurve(
+  path: string,
+  dx: number,
+): string | undefined {
+  if (!Number.isFinite(dx) || !sequenceHeightSelfCurve(path)) return;
+  if (dx === 0) return path;
+  const values = path
+    .match(/[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?/giu)
+    ?.map(Number);
+  if (values?.length !== 8) return;
+  const moved = values.map((value, index) => value + (index % 2 ? 0 : dx));
+  if (!moved.every(Number.isFinite)) return;
+  return `M ${moved[0]},${moved[1]} C ${moved[2]},${moved[3]} ${moved[4]},${moved[5]} ${moved[6]},${moved[7]}`;
+}
+
+const intersects = (a: SequenceMessageBox, b: SequenceMessageBox) =>
+  a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+/** Donate unused actor gaps to an obstructed message without growing the
+ * diagram. Accept only a measurable reduction in message/lifeline contacts,
+ * with no new text/ink contact and no change to appearance or time geometry. */
+export function redistributeSequenceMessageColumns(
+  svg: SVGSVGElement,
+  source: string,
+  paperWidthPx: number,
+): boolean {
+  let original: string | undefined;
+  let attributes: Attr[] = [];
+  try {
+    if (
+      source.length > 8192 ||
+      !Number.isFinite(paperWidthPx) ||
+      paperWidthPx <= 0 ||
+      !identity(svg) ||
+      !sequenceMessageSource(source)
+    )
+      return false;
+    const before = measureSequenceMessageInk(svg);
+    if (!before) return false;
+    const elements = [...before.ink.keys()];
+    const contactPairs = (
+      ink: Map<SVGGraphicsElement, SequenceMessageBox>,
+      markers: SequenceMessageBox[],
+    ) => {
+      const pairs = new Set<string>();
+      for (const [index, element] of elements.entries()) {
+        if (element.localName !== "text") continue;
+        const label = ink.get(element);
+        if (!label) throw Error("message column text was not measured");
+        for (const [otherIndex, other] of elements.entries()) {
+          if (index === otherIndex) continue;
+          const bounds = ink.get(other);
+          if (!bounds) throw Error("message column ink was not measured");
+          if (intersects(label, bounds)) pairs.add(`${index}:${otherIndex}`);
+        }
+        for (const [markerIndex, marker] of markers.entries())
+          if (intersects(label, marker))
+            pairs.add(`${index}:marker${markerIndex}`);
+      }
+      return pairs;
+    };
+    const contacts = (ink: Map<SVGGraphicsElement, SequenceMessageBox>) => {
+      let count = 0;
+      for (const [element, label] of ink) {
+        if (!element.matches("text.messageText")) continue;
+        if (
+          [...ink].some(
+            ([other, bounds]) =>
+              other.matches('line.actor-line,rect[class^="activation"]') &&
+              intersects(label, bounds),
+          )
+        )
+          count += 1;
+      }
+      return count;
+    };
+    const previousContacts = contacts(before.ink);
+    if (!previousContacts) return false;
+    const previousPairs = contactPairs(before.ink, before.markerInk);
+    original = svg.innerHTML;
+    attributes = [...svg.attributes].map((a) => a.cloneNode() as Attr);
+    if (
+      !redistributeSequenceColumns(svg, source, paperWidthPx, false, "message")
+    )
+      return false;
+    clearSequenceMessageInk(svg, source);
+    clearSequenceSelfMessageInk(svg, source);
+    const after = measureSequenceMessageInk(svg);
+    if (
+      !after ||
+      after.ink.size !== before.ink.size ||
+      after.markerInk.length !== before.markerInk.length ||
+      contacts(after.ink) >= previousContacts
+    )
+      throw Error("message column redistribution did not reduce contacts");
+    if (
+      [...contactPairs(after.ink, after.markerInk)].some(
+        (pair) => !previousPairs.has(pair),
+      )
+    )
+      throw Error("message column redistribution introduced an ink contact");
+    for (const [element, style] of before.styles) {
+      const stable = (value: string) =>
+        element.localName === "path" && element.hasAttribute("data-et")
+          ? value.split("|").slice(0, -1).join("|")
+          : value;
+      if (stable(after.appearance(element)) !== stable(style))
+        throw Error("message column appearance changed");
+    }
+    for (const [element, bounds] of before.ink) {
+      const moved = after.ink.get(element);
+      if (
+        !moved ||
+        Math.abs(moved.top - bounds.top) > 0.04 ||
+        Math.abs(moved.bottom - bounds.bottom) > 0.04 ||
+        (element.matches(
+          'text,rect.actor-top,rect[class^="activation"],path[data-et="message"]',
+        ) &&
+          Math.abs(moved.right - moved.left - (bounds.right - bounds.left)) >
+            0.04)
+      )
+        throw Error("message column time coordinates or rigid widths changed");
+    }
+    return true;
+  } catch {
+    if (original !== undefined) {
+      svg.innerHTML = original;
+      for (const attribute of [...svg.attributes])
+        svg.removeAttributeNode(attribute);
+      for (const attribute of attributes) svg.setAttributeNodeNS(attribute);
+    }
+    return false;
+  }
+}
+
+function redistributeSequenceColumns(
+  svg: SVGSVGElement,
+  source: string,
+  paperWidthPx: number,
+  allowPaperShrink: boolean,
+  purpose: "caption" | "message",
+): boolean {
+  const sourceMessages =
+    purpose === "message" ? sequenceMessageSource(source) : undefined;
+  if (purpose === "message" && !sourceMessages) return false;
+  if (
+    source.length > 8192 ||
+    !Number.isFinite(paperWidthPx) ||
+    paperWidthPx <= 0 ||
+    /(?:^\s*(?:actor|create|destroy|box|Note|autonumber)\b|%%\{|;|<(?!br\s*\/?\s*>)[^>]*>|&(?:#\w+|\w+);)/imu.test(
+      source,
+    )
+  )
+    return false;
+  if (
+    [
+      ...svg.querySelectorAll(
+        "foreignObject,use,image,svg,clipPath,mask,filter",
+      ),
+    ].some((e) => !e.closest("defs,marker"))
+  )
+    return false;
+  if (
+    purpose === "message" &&
+    [...svg.querySelectorAll("*")].some(
+      (element) =>
+        !element.closest("defs,marker,clipPath,mask") &&
+        !/^(?:g|text|tspan|rect|line|path|polygon|polyline|circle|ellipse|style|title|desc)$/u.test(
+          element.localName,
+        ),
+    )
+  )
+    return false;
+  const declarations = [
+    ...source.matchAll(/^[ \t]*participant\s+([^\s@;]+)[^\r\n]*$/gmu),
+  ].map((m) => m[1]);
+  const graphics = [
+    ...svg.querySelectorAll<SVGGraphicsElement>(
+      "g,text,tspan,rect,line,path,polygon,polyline,circle,ellipse",
+    ),
+  ].filter(
+    (e) =>
+      !e.closest("defs,marker,clipPath,mask") &&
+      !e.matches('[data-zg-role="paper"]'),
+  );
+  if (graphics.length > 1024 || graphics.some((e) => !identity(e)))
+    return false;
+  const actors = [
+    ...svg.querySelectorAll<SVGGElement>('g[data-et="participant"]'),
+  ]
+    .map((group) => {
+      const rect = group.querySelector<SVGRectElement>("rect.actor-top");
+      const id = group.getAttribute("data-id");
+      const line = [
+        ...svg.querySelectorAll<SVGLineElement>("line.actor-line"),
+      ].find((l) => l.getAttribute("data-id") === id);
+      return {
+        group,
+        rect,
+        id,
+        line,
+        x: rect ? number(rect, "x") + number(rect, "width") / 2 : NaN,
+        width: rect ? number(rect, "width") : NaN,
+      };
+    })
+    .sort((a, b) => a.x - b.x);
+  if (
+    actors.length < 2 ||
+    actors.length > 12 ||
+    actors.some(
+      (a) =>
+        !a.rect ||
+        !a.line ||
+        !a.id ||
+        ![a.x, a.width].every(Number.isFinite) ||
+        a.width <= 0 ||
+        Math.abs(number(a.line, "x1") - a.x) > 0.01 ||
+        number(a.line, "x1") !== number(a.line, "x2"),
+    ) ||
+    new Set(actors.map((a) => a.id)).size !== actors.length
+  )
+    return false;
+  if (
+    declarations.length !== actors.length ||
+    declarations.some((id, i) => id !== actors[i].id)
+  )
+    return false;
+  const actorIndex = (id: string | null) =>
+    actors.findIndex((a) => a.id === id);
+  const centers = actors.map((a) => a.x);
+  const minimum = actors
+    .slice(1)
+    .map((a, i) => (a.width + actors[i].width) / 2 + 4);
+  const required = minimum.map(() => 0);
+  const lines = [
+    ...svg.querySelectorAll<SVGGraphicsElement>(
+      purpose === "message" ? '[data-et="message"]' : 'line[data-et="message"]',
+    ),
+  ];
+  const messageText = [
+    ...svg.querySelectorAll<SVGTextElement>("text.messageText"),
+  ];
+  const messages = lines.map((line) => {
+    const from = actorIndex(line.getAttribute("data-from")),
+      to = actorIndex(line.getAttribute("data-to"));
+    const label = line.previousElementSibling;
+    return {
+      line,
+      from,
+      to,
+      label: label?.matches("text.messageText")
+        ? (label as SVGTextElement)
+        : undefined,
+    };
+  });
+  if (
+    lines.length > 128 ||
+    messageText.length !== messages.length ||
+    messages.some(
+      (m, index) =>
+        m.from < 0 ||
+        m.to < 0 ||
+        (m.from === m.to && purpose !== "message") ||
+        !m.label ||
+        (m.from !== m.to &&
+          (m.line.localName !== "line" ||
+            number(m.line, "y1") !== number(m.line, "y2") ||
+            Math.abs(number(m.line, "x1") - centers[m.from]) > 18 ||
+            Math.abs(number(m.line, "x2") - centers[m.to]) > 18)) ||
+        (m.from === m.to &&
+          (m.line.localName !== "path" ||
+            !sequenceHeightSelfCurve(m.line.getAttribute("d") ?? ""))) ||
+        (sourceMessages &&
+          (sourceMessages.messages[index]?.id !==
+            m.line.getAttribute("data-id") ||
+            sourceMessages.messages[index]?.from !== actors[m.from].id ||
+            sourceMessages.messages[index]?.to !== actors[m.to].id ||
+            compact(sourceMessages.messages[index]?.text ?? "") !==
+              compact(m.label.textContent ?? "") ||
+            !m.line.classList.contains(
+              `messageLine${sourceMessages.messages[index]?.arrow.startsWith("--") ? 1 : 0}`,
+            ))),
+    )
+  )
+    return false;
+  if (sourceMessages && sourceMessages.messages.length !== messages.length)
+    return false;
+  if (
+    sourceMessages &&
+    messages.some((message, index) => {
+      if (
+        message.line.getAttribute("marker-start") &&
+        message.line.getAttribute("marker-start") !== "none"
+      )
+        return true;
+      const end = message.line.getAttribute("marker-end");
+      let path: string | null = null;
+      if (end && end !== "none") {
+        const id = /^url\(#([^\s)]+)\)$/u.exec(end)?.[1];
+        const marker = [...svg.querySelectorAll("marker")].find(
+          (item) => item.id === id,
+        );
+        if (
+          marker?.children.length !== 1 ||
+          marker.firstElementChild?.localName !== "path"
+        )
+          return true;
+        path = marker.firstElementChild.getAttribute("d");
+      }
+      return !sequenceSelfMarkerMatches(
+        sourceMessages.messages[index].arrow,
+        path,
+      );
+    })
+  )
+    return false;
+  for (const m of messages) {
+    if (!m.label) return false;
+    const width = m.label.getBBox().width + 12;
+    if (Math.abs(m.to - m.from) === 1)
+      minimum[Math.min(m.from, m.to)] = Math.max(
+        minimum[Math.min(m.from, m.to)],
+        width,
+      );
+  }
+  const activations = [
+    ...svg.querySelectorAll<SVGRectElement>('rect[class^="activation"]'),
+  ].map((rect) => {
+    const center = number(rect, "x") + number(rect, "width") / 2;
+    const actor = actors
+      .map((a, i) => ({ i, d: Math.abs(a.x - center) }))
+      .sort((a, b) => a.d - b.d)[0];
+    return { rect, actor: actor.i, offset: center - centers[actor.i] };
+  });
+  if (
+    (sourceMessages && sourceMessages.activations !== activations.length) ||
+    activations.some(
+      (a) => Math.abs(a.offset) > 15 || !Number.isFinite(a.offset),
+    )
+  )
+    return false;
+  if (
+    sourceMessages &&
+    messages.some((message, index) => {
+      if (message.from !== message.to) return false;
+      const geometry = message.line as SVGGeometryElement;
+      const start = geometry.getPointAtLength(0),
+        end = geometry.getPointAtLength(geometry.getTotalLength());
+      const active = sourceMessages.messages[index].active;
+      return active === 0
+        ? Math.abs(start.x - centers[message.from]) > 0.04
+        : !activations.some(
+            (item) =>
+              item.actor === message.from &&
+              Math.abs(
+                number(item.rect, "x") + number(item.rect, "width") - start.x,
+              ) < 0.04 &&
+              Math.abs(
+                start.x -
+                  centers[message.from] -
+                  (active * number(item.rect, "width")) / 2,
+              ) < 0.04 &&
+              number(item.rect, "y") <= start.y &&
+              number(item.rect, "y") + number(item.rect, "height") >= end.y,
+          );
+    })
+  )
+    return false;
+  const originals = [
+    ...source.matchAll(
+      /^\s*(?:alt|else|opt|loop|par|and|critical|option|break)\s+([^\r\n]+)$/gmu,
+    ),
+  ].map((m) => ({
+    raw: m[1],
+    key: compact(`[${m[1].replace(/<br\s*\/?\s*>/giu, "")}]`),
+  }));
+  const frames = [
+    ...svg.querySelectorAll<SVGGElement>('g[data-et="control-structure"]'),
+  ].map((group) => {
+    const owned = (e: Element) =>
+      e.closest('g[data-et="control-structure"]') === group;
+    const borders = [
+      ...group.querySelectorAll<SVGLineElement>("line.loopLine"),
+    ].filter(owned);
+    const left = Math.min(...borders.map((l) => number(l, "x1"))),
+      right = Math.max(...borders.map((l) => number(l, "x2")));
+    const members = actors
+      .map((a, i) => ({ a, i }))
+      .filter(({ a }) => a.x > left && a.x < right)
+      .map(({ i }) => i);
+    const labels = [
+      ...group.querySelectorAll<SVGTextElement>(
+        "text.loopText,text.sectionTitle",
+      ),
+    ].filter(owned);
+    const tabs = [
+      ...group.querySelectorAll<SVGPolygonElement>("polygon.labelBox"),
+    ].filter(owned);
+    const tabLabels = [
+      ...group.querySelectorAll<SVGTextElement>("text.labelText"),
+    ].filter(owned);
+    const backgrounds = [
+      ...group.querySelectorAll<SVGRectElement>(
+        'rect[data-zg-sequence-caption-background="paper"]',
+      ),
+    ].filter(owned);
+    return {
+      group,
+      borders,
+      left,
+      right,
+      members,
+      labels,
+      tabs,
+      tabLabels,
+      backgrounds,
+    };
+  });
+  if (
+    (!frames.length && purpose === "caption") ||
+    frames.length > 32 ||
+    frames.some(
+      (f) =>
+        f.borders.length < 4 ||
+        (purpose === "caption"
+          ? f.members.length !== 2 || f.members[1] !== f.members[0] + 1
+          : !f.members.length ||
+            f.members.some(
+              (member, index) =>
+                index > 0 && member !== f.members[index - 1] + 1,
+            )) ||
+        f.tabs.length !== 1 ||
+        f.tabLabels.length !== 1 ||
+        f.borders.some(
+          (l) =>
+            ![number(l, "x1"), number(l, "x2")].every(
+              (v) =>
+                Math.abs(v - f.left) < 0.01 || Math.abs(v - f.right) < 0.01,
+            ),
+        ),
+    )
+  )
+    return false;
+  if (
+    sourceMessages &&
+    (sourceMessages.frames.length !== frames.length ||
+      new Set(frames.map((frame) => frame.group.getAttribute("data-id")))
+        .size !== frames.length ||
+      frames.some((frame) => {
+        const expected = sourceMessages.frames.find(
+          (item) => item.id === frame.group.getAttribute("data-id"),
+        );
+        return (
+          !expected ||
+          compact(frame.tabLabels[0].textContent ?? "") !== expected.kind ||
+          compact(
+            frame.labels.map((label) => label.textContent ?? "").join(""),
+          ) !==
+            compact(
+              expected.conditions
+                .map(
+                  (condition) =>
+                    `[${condition.replace(/<br\s*\/?\s*>/giu, "")}]`,
+                )
+                .join(""),
+            )
+        );
+      }))
+  )
+    return false;
+  const known = new Set<Element>();
+  for (const a of actors) {
+    if (!a.line || !a.rect) return false;
+    known.add(a.group);
+    known.add(a.line);
+    known.add(a.rect);
+    for (const e of a.group.querySelectorAll(
+      purpose === "message" ? "text,tspan" : "rect,text,tspan",
+    ))
+      known.add(e);
+  }
+  for (const m of messages) {
+    if (!m.label) return false;
+    known.add(m.line);
+    known.add(m.label);
+    for (const e of m.label.querySelectorAll("tspan")) known.add(e);
+  }
+  for (const a of activations) known.add(a.rect);
+  for (const f of frames) {
+    known.add(f.group);
+    for (const e of [
+      ...f.borders,
+      ...f.labels,
+      ...f.tabs,
+      ...f.tabLabels,
+      ...(purpose === "message" ? f.backgrounds : []),
+    ]) {
+      known.add(e);
+      for (const s of e.querySelectorAll("tspan")) known.add(s);
+    }
+  }
+  if (graphics.some((e) => e.tagName !== "g" && !known.has(e))) return false;
+  const canvas = svg.ownerDocument.createElement("canvas").getContext("2d");
+  if (!canvas) return false;
+  for (const f of purpose === "caption" ? frames : []) {
+    const groups: SVGTextElement[][] = [];
+    let pending: SVGTextElement[] = [];
+    for (const label of f.labels) {
+      if (label.textContent?.trim().startsWith("[")) pending = [];
+      pending.push(label);
+      if (label.textContent?.trim().endsWith("]")) {
+        groups.push(pending);
+        pending = [];
+      }
+    }
+    if (pending.length || !groups.length) return false;
+    for (const labels of groups) {
+      const matches = originals.filter(
+        (o) => o.key === compact(labels.map((l) => l.textContent).join("")),
+      );
+      if (
+        !matches.length ||
+        matches.some((m) => m.raw !== matches[0].raw) ||
+        !/^[\p{Script=Latin}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{N}\p{M}\p{P}\s]+$/u.test(
+          matches[0].raw.replace(/<br\s*\/?\s*>/giu, ""),
+        )
+      )
+        return false;
+      const style = getComputedStyle(labels[0]);
+      canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const explicit = explicitLines(`[${matches[0].raw}]`);
+      const textWidth = sequenceCaptionColumnWidth(
+        matches[0].raw,
+        (text) => canvas.measureText(text).width,
+      );
+      const i = f.members[0];
+      const left = Math.max(
+        8,
+        ...activations
+          .filter((a) => a.actor === i)
+          .map((a) => a.offset + number(a.rect, "width") / 2 + 3),
+      );
+      const right = Math.max(
+        8,
+        ...activations
+          .filter((a) => a.actor === i + 1)
+          .map((a) => -a.offset + number(a.rect, "width") / 2 + 3),
+      );
+      const besideTab =
+        explicit.length > 1 && labels[0].classList.contains("loopText")
+          ? f.tabs[0].getBBox().width - 8
+          : 0;
+      required[i] = Math.max(
+        required[i],
+        textWidth + left + right + 9 + besideTab,
+      );
+    }
+  }
+  if (purpose === "message") {
+    const measured = measureSequenceMessageInk(svg);
+    if (!measured) return false;
+    const occupied = actors.map((actor, index) => {
+      const bounds = [
+        measured.ink.get(actor.line as SVGLineElement),
+        ...activations
+          .filter((item) => item.actor === index)
+          .map((item) => measured.ink.get(item.rect)),
+      ];
+      if (bounds.some((box) => !box))
+        throw Error("unmeasured message column obstacle");
+      return {
+        left: Math.min(
+          ...bounds.map((box) => (box as SequenceMessageBox).left),
+        ),
+        right: Math.max(
+          ...bounds.map((box) => (box as SequenceMessageBox).right),
+        ),
+      };
+    });
+    for (const message of messages) {
+      if (message.from !== message.to || message.from >= centers.length - 1)
+        continue;
+      const curve = measured.ink.get(message.line);
+      if (!curve) return false;
+      minimum[message.from] = Math.max(
+        minimum[message.from],
+        curve.right -
+          centers[message.from] +
+          centers[message.from + 1] -
+          occupied[message.from + 1].left +
+          2.25,
+      );
+    }
+    for (const message of messages) {
+      const label = measured.ink.get(message.label as SVGTextElement);
+      if (!label) return false;
+      const touches = [...measured.ink].some(
+        ([element, bounds]) =>
+          element.matches('line.actor-line,rect[class^="activation"]') &&
+          intersects(label, bounds),
+      );
+      if (!touches) continue;
+      const width = label.right - label.left;
+      const low = Math.min(message.from, message.to),
+        high = Math.max(message.from, message.to);
+      if (message.from === message.to) {
+        if (low >= centers.length - 1) continue;
+        const curve = measured.ink.get(message.line);
+        if (!curve || width / 2 > curve.right - occupied[low].right - 2.25)
+          continue;
+        required[low] = Math.max(
+          required[low],
+          occupied[low].right -
+            centers[low] +
+            width +
+            4.75 +
+            centers[low + 1] -
+            occupied[low + 1].left,
+        );
+        continue;
+      }
+      const edge = measured.ink.get(message.line);
+      if (!edge) return false;
+      const candidates = Array.from({ length: high - low }, (_, offset) => {
+        const index = low + offset;
+        const left =
+          Math.max(
+            occupied[index].right + 2.25,
+            index === low ? edge.left + 4 : -Infinity,
+          ) - centers[index];
+        const right =
+          centers[index + 1] -
+          Math.min(
+            occupied[index + 1].left - 2.25,
+            index + 1 === high ? edge.right - 4 : Infinity,
+          );
+        const needed = left + width + right + 0.25;
+        return {
+          index,
+          needed,
+          growth: Math.max(0, needed - (centers[index + 1] - centers[index])),
+          distance: Math.abs(
+            (centers[index] + centers[index + 1]) / 2 -
+              (label.left + label.right) / 2,
+          ),
+        };
+      }).sort(
+        (a, b) =>
+          a.growth - b.growth || a.distance - b.distance || a.index - b.index,
+      );
+      const candidate = candidates[0];
+      if (candidate)
+        required[candidate.index] = Math.max(
+          required[candidate.index],
+          candidate.needed,
+        );
+    }
+  }
+  const viewport = svg.viewBox.baseVal;
+  const edges = viewport.width - (centers[centers.length - 1] - centers[0]);
+  const plan = sequenceCaptionColumnPlan(
+    centers,
+    minimum,
+    required,
+    purpose === "message"
+      ? centers[centers.length - 1] - centers[0]
+      : Math.max(viewport.width, paperWidthPx * (allowPaperShrink ? 1.12 : 1)) -
+          edges,
+  );
+  if (
+    !plan ||
+    messages.some(
+      (m) =>
+        !m.label ||
+        (m.from !== m.to &&
+          Math.abs(plan[m.to] - plan[m.from]) < m.label.getBBox().width + 12),
+    )
+  )
+    return false;
+  const delta = plan.map((x, i) => x - centers[i]);
+  if (
+    frames.some((f) => {
+      const left = f.left + delta[f.members[0]],
+        right = f.right + delta[f.members[f.members.length - 1]];
+      const members = plan
+        .map((x, i) => ({ x, i }))
+        .filter((p) => p.x > left && p.x < right)
+        .map((p) => p.i);
+      return (
+        members.length !== f.members.length ||
+        members.some((v, i) => v !== f.members[i])
+      );
+    })
+  )
+    return false;
+  // A distant message may pass intermediate lifelines. Reallocating columns
+  // must not move a previously clear label onto a different participant line.
+  for (const message of purpose === "caption" ? messages : []) {
+    if (!message.label) return false;
+    const box = message.label.getBBox();
+    const dx = (delta[message.from] + delta[message.to]) / 2;
+    for (const [index, actor] of actors.entries()) {
+      if (index === message.from || index === message.to || !actor.line)
+        continue;
+      const top = number(actor.line, "y1"),
+        bottom = number(actor.line, "y2");
+      if (box.y + box.height <= top || box.y >= bottom) continue;
+      const stroke =
+        Number.parseFloat(getComputedStyle(actor.line).strokeWidth) / 2;
+      if (!Number.isFinite(stroke)) return false;
+      const before =
+        box.x < actor.x + stroke && box.x + box.width > actor.x - stroke;
+      const after =
+        box.x + dx < plan[index] + stroke &&
+        box.x + box.width + dx > plan[index] - stroke;
+      if (after && !before) return false;
+    }
+  }
+  const change: { e: Element; a: string; v: string }[] = [];
+  const move = (e: Element, a: string, dx: number) => {
+    if (e.hasAttribute(a)) {
+      const n = number(e, a);
+      if (!Number.isFinite(n)) return false;
+      change.push({ e, a, v: String(n + dx) });
+    }
+    return true;
+  };
+  const moveText = (text: SVGTextElement, dx: number) =>
+    move(text, "x", dx) &&
+    [...text.querySelectorAll("tspan")].every((t) => move(t, "x", dx));
+  for (const a of actors) {
+    if (!a.rect || !a.line) return false;
+    const dx = delta[actorIndex(a.id)];
+    if (
+      !move(a.rect, "x", dx) ||
+      !move(a.line, "x1", dx) ||
+      !move(a.line, "x2", dx) ||
+      ![...a.group.querySelectorAll<SVGTextElement>("text")].every((t) =>
+        moveText(t, dx),
+      )
+    )
+      return false;
+  }
+  for (const a of activations)
+    if (!move(a.rect, "x", delta[a.actor])) return false;
+  for (const m of messages) {
+    if (
+      !m.label ||
+      !move(m.line, "x1", delta[m.from]) ||
+      !move(m.line, "x2", delta[m.to]) ||
+      !moveText(m.label, (delta[m.from] + delta[m.to]) / 2)
+    )
+      return false;
+    if (m.from === m.to) {
+      const path = translateSequenceColumnSelfCurve(
+        m.line.getAttribute("d") ?? "",
+        delta[m.from],
+      );
+      if (!path) return false;
+      change.push({ e: m.line, a: "d", v: path });
+    }
+  }
+  for (const f of frames) {
+    const dl = delta[f.members[0]],
+      dr = delta[f.members[f.members.length - 1]];
+    for (const line of f.borders)
+      for (const attr of ["x1", "x2"])
+        if (
+          !move(
+            line,
+            attr,
+            Math.abs(number(line, attr) - f.left) < 0.01 ? dl : dr,
+          )
+        )
+          return false;
+    for (const text of f.labels)
+      if (!moveText(text, (dl + dr) / 2)) return false;
+    if (purpose === "message")
+      for (const background of f.backgrounds)
+        if (!move(background, "x", (dl + dr) / 2)) return false;
+    for (const text of f.tabLabels) if (!moveText(text, dl)) return false;
+    const points = (f.tabs[0].getAttribute("points") ?? "")
+      .trim()
+      .split(/[\s,]+/u)
+      .map(Number);
+    if (
+      points.length < 6 ||
+      points.length % 2 ||
+      !points.every(Number.isFinite)
+    )
+      return false;
+    change.push({
+      e: f.tabs[0],
+      a: "points",
+      v: points.map((v, i) => (i % 2 ? v : v + dl)).join(" "),
+    });
+  }
+  for (const item of change) item.e.setAttribute(item.a, item.v);
+  svg.setAttribute(
+    "viewBox",
+    `${viewport.x} ${viewport.y} ${edges + plan[plan.length - 1] - plan[0]} ${viewport.height}`,
+  );
+  svg.setAttribute(
+    "data-zg-sequence-columns",
+    purpose === "caption" ? "caption-lanes" : "message-lanes",
+  );
+  return true;
+}

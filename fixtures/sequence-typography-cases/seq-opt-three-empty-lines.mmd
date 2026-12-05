@@ -1,0 +1,13 @@
+sequenceDiagram
+participant P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+P0->>P1: 受付
+
+opt 管理者の確認が必要
+P1->>P2: 確認
+P2-->>P1: 承認
+end
+
+Note over P0,P2: 原稿の改行を<br/><br/>そのまま保持
+P1-->>P0: 完了

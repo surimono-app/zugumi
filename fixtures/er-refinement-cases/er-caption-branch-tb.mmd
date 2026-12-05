@@ -1,0 +1,13 @@
+erDiagram
+ direction TB
+ ACCOUNT ||--o{ PAYMENT : "購入内容を受け付けて履歴として保存する"
+ ACCOUNT ||--o{ REFUND : "確定した内容を確認して返金を記録する"
+ ACCOUNT {
+  string id PK
+ }
+ PAYMENT {
+  string id PK
+ }
+ REFUND {
+  string id PK
+ }

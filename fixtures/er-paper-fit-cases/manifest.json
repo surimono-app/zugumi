@@ -1,0 +1,90 @@
+{
+  "description": "RC21のER幅優先配置と見送り条件を確認する9原稿。",
+  "cases": [
+    {
+      "id": "er-fit-audit-rl",
+      "title": "監査ERの逆向き配置",
+      "type": "erDiagram",
+      "purpose": "型・キーと属性名を同じ属性行内で上下に配置し、右から左の関係を保持する。",
+      "check": "原文、表と各属性行の型・名前・キー・説明、関係名・多重度・線種・端点、方向、文字下限、固定組版を照合する。",
+      "expectA5Fit": true,
+      "anchors": ["OPERATOR", "AUDIT_EVENT", "DOCUMENT"]
+    },
+    {
+      "id": "er-fit-fulfillment-rl",
+      "title": "配送ERの逆向き配置",
+      "type": "erDiagram",
+      "purpose": "4表の並びを反転せず、各属性の所属と多重度を保って幅を抑える。",
+      "check": "原文、表と各属性行の型・名前・キー・説明、関係名・多重度・線種・端点、方向、文字下限、固定組版を照合する。",
+      "expectA5Fit": true,
+      "anchors": ["CUSTOMER", "PURCHASE", "SHIPMENT", "TRACKING_EVENT"]
+    },
+    {
+      "id": "er-fit-multiple-keys-lr",
+      "title": "複数キーと非識別関係",
+      "type": "erDiagram",
+      "purpose": "キーを省略せず属性に対応付け、破線と両端の多重度を保つ。",
+      "check": "原文、表と各属性行の型・名前・キー・説明、関係名・多重度・線種・端点、方向、文字下限、固定組版を照合する。",
+      "expectA5Fit": true,
+      "anchors": ["CUSTOMER", "PURCHASE", "SHIPMENT", "TRACKING_EVENT"]
+    },
+    {
+      "id": "er-fit-comments-lr",
+      "title": "属性の説明を含む監査ER",
+      "type": "erDiagram",
+      "purpose": "型・キー・属性名・説明を元の属性行へ対応付ける。",
+      "check": "原文、表と各属性行の型・名前・キー・説明、関係名・多重度・線種・端点、方向、文字下限、固定組版を照合する。",
+      "expectA5Fit": true,
+      "anchors": ["OPERATOR", "AUDIT_EVENT", "DOCUMENT"]
+    },
+    {
+      "id": "er-fit-styled-lr",
+      "title": "作者の配色を保つ配送ER",
+      "type": "erDiagram",
+      "purpose": "作者が指定した面色、罫線色、文字色を保持する。",
+      "check": "原文、表と各属性行の型・名前・キー・説明、関係名・多重度・線種・端点、方向、文字下限、固定組版を照合する。",
+      "expectA5Fit": true,
+      "anchors": ["CUSTOMER", "PURCHASE", "SHIPMENT", "TRACKING_EVENT"]
+    },
+    {
+      "id": "er-fit-authored-break-lr",
+      "title": "作者が改行した表題",
+      "type": "erDiagram",
+      "purpose": "明示改行を含む表は新しい属性配置へ変更しない。",
+      "check": "原文、表と各属性行の型・名前・キー・説明、関係名・多重度・線種・端点、方向、文字下限、固定組版を照合する。",
+      "expectA5Fit": false,
+      "anchors": ["CustomerAccount", "PURCHASE", "SHIPMENT", "TRACKING_EVENT"],
+      "allowPaperOverflow": ["A4", "A5"]
+    },
+    {
+      "id": "er-fit-branch-lr",
+      "title": "分岐するERの保持",
+      "type": "erDiagram",
+      "purpose": "一直線の鎖ではない配置を新しい表再配置へ入れない。",
+      "check": "原文、表と各属性行の型・名前・キー・説明、関係名・多重度・線種・端点、方向、文字下限、固定組版を照合する。",
+      "expectA5Fit": false,
+      "anchors": ["OPERATOR", "AUDIT_EVENT", "DOCUMENT"],
+      "allowPaperOverflow": ["A5"]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "title": "循環するERの保持",
+      "type": "erDiagram",
+      "purpose": "循環する関係は既存経路と表配置を保持する。",
+      "check": "原文、表と各属性行の型・名前・キー・説明、関係名・多重度・線種・端点、方向、文字下限、固定組版を照合する。",
+      "expectA5Fit": false,
+      "anchors": ["OPERATOR", "AUDIT_EVENT", "DOCUMENT"],
+      "allowPaperOverflow": ["A4", "A5"]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "title": "分割できない長い属性名",
+      "type": "erDiagram",
+      "purpose": "自然な分割箇所のない属性を切断せず、用紙超過の診断を残す。",
+      "check": "原文、表と各属性行の型・名前・キー・説明、関係名・多重度・線種・端点、方向、文字下限、固定組版を照合する。",
+      "expectA5Fit": false,
+      "allowPaperOverflow": ["A4", "A5"],
+      "anchors": ["CUSTOMER", "PURCHASE", "SHIPMENT", "TRACKING_EVENT"]
+    }
+  ]
+}

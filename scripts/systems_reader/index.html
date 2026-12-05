@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>システム開発の図例 ｜ 図組</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="manuscripts.js"></script>
+<script defer src="proofs.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<header class="mast"><div><a class="brand" href="../../../comparison/index.html"><i aria-hidden="true"></i><span>図組</span> <small>Zugumi</small></a><nav aria-label="図組の画面"><a href="../../rc12/index.html">図種別の紙面見本</a><a href="sizes.html">印刷寸法</a><a href="../../../engineering/index.html">開発図を編集</a><a href="../../../comparison/index.html">紙面比較</a></nav></div></header>
+<main>
+<header class="intro"><h1>システム開発の図例</h1><p>設計やPRに貼る図を、Mermaid原稿とA4・A5の仕上がりで確認できます。</p></header>
+<div class="picker">
+<label for="category">用途<select id="category"></select></label>
+<label for="language">図の種類<select id="language"></select></label>
+<label for="example">原稿<select id="example"></select></label>
+</div>
+<section aria-labelledby="case-title" class="feature">
+<div class="case-heading"><div><p id="family"></p><h2 id="case-title">Web・DB・保管領域の物理配置</h2></div><a id="workbench" class="action" href="../../../comparison/index.html">図組でA4・A5を同時に組む</a><a href="../../../engineering/index.html?sample=site-topology" id="editor">この原稿を編集</a></div>
+<p id="purpose"></p>
+<div class="paper-options">
+<fieldset><legend>判型</legend><div class="switch"><label><input type="radio" name="paper" value="A4"><span>A4</span></label><label><input type="radio" name="paper" value="A5" checked><span>A5</span></label></div></fieldset>
+<label id="engine-label">保存見本の描画方式<select id="renderer"></select></label>
+</div>
+<div class="compare" id="view"><figure class="drawing"><div class="drawing-label"><span id="drawing-name"></span><a href="svg/site-topology-standard-a5.svg" id="open-svg">図を拡大</a></div><a href="svg/site-topology-standard-a5.svg" id="open-art" aria-label="単独SVGを開く"><img id="art" src="svg/site-topology-standard-a5.svg" alt="Web・DB・保管領域の物理配置"></a><figcaption id="metrics"></figcaption></figure>
+<aside class="review"><h3>レビューで確かめること</h3><p id="check"></p><div id="pair" hidden><h3>対になる原稿</h3><a href="index.html?sample=pr-after" id="pair-link">変更後の原稿</a></div><h3>紙面での読み方</h3><p id="fold-status"></p><p id="size-note"></p><p class="asset-links"><a href="svg/site-topology-standard-a5.svg" id="save-svg" download>この図をSVGで保存</a> <a href="development-a5.pdf" id="pdf">原寸PDFで開く</a></p></aside></div>
+<details id="paper-comparison" class="paper-compare">
+  <summary>A4・A5の紙面を同じ縮尺で比べる</summary>
+  <p class="measure-note">各用紙の四辺15 mmを余白とし、本文の先頭に図を置いています。図を選ぶと単独のSVGを開きます。</p>
+  <div class="physical-pair" id="physical-pair"></div>
+</details>
+<details class="source">
+  <summary>Mermaid原稿とPR用のMarkdown</summary>
+  <pre id="code"></pre>
+  <div class="source-actions">
+    <a href="sources/site-topology.mmd" id="save-source" download>この原稿を保存（.mmd）</a>
+    <button type="button" id="copy-pr">Markdownをコピー</button>
+  </div>
+  <p id="copy-result" role="status"></p>
+  <label id="manual-copy" hidden>選択したMarkdownをコピーしてください。<textarea id="markdown" readonly rows="8"></textarea></label>
+</details>
+<div class="pagination"><button type="button" id="previous">前の原稿</button><span id="position" aria-live="polite"></span><button type="button" id="next">次の原稿</button></div>
+</section>
+<section class="list" aria-labelledby="index-title"><div class="list-head"><h2 id="index-title">原稿一覧</h2><a href="manuscripts.zip" download>全原稿を保存（ZIP）</a></div><div id="shelf"></div></section>
+<footer><span id="edition">{{version}}</span><a href="development-a4.pdf">A4の原寸見本</a><a href="development-a5.pdf">A5の原寸見本</a><a href="measurements-chromium.json">Chromiumの計測</a><a href="measurements-webkit.json">WebKitの計測</a><a href="fonts-OFL.txt">図に含む書体の許諾</a></footer>
+</main></body></html>

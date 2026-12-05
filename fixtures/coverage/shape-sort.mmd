@@ -1,0 +1,11 @@
+flowchart TB
+  start(["受付"])
+  sort{"種別？"}
+  book["本"]
+  disc(("盤"))
+  store("保管")
+  start --> sort
+  sort -->|図書| book
+  sort -->|音声| disc
+  book --> store
+  disc --> store

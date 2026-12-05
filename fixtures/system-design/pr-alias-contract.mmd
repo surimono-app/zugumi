@@ -1,0 +1,9 @@
+flowchart TB
+  req[入力受付] --> check{指定された名前}
+  check -->|旧名| old[旧名から変換]
+  check -->|新名| fresh[新名を使用]
+  check -->|両方| err[検証エラー]
+  check -->|無指定| err
+  old --> model[共通モデル]
+  fresh --> model
+  model --> reply[公開形式で応答]
