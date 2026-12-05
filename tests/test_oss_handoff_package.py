@@ -49,7 +49,15 @@ class OssHandoffPackageTests(unittest.TestCase):
             }}),
             "evidence/rc27/development-chromium.json": '{"baseline":"chromium"}',
             "evidence/rc27/development-webkit.json": '{"baseline":"webkit"}',
+            "evidence/rc28/development-chromium.json": '{"baseline":"chromium"}',
+            "evidence/rc28/development-webkit.json": '{"baseline":"webkit"}',
+            "evidence/rc28/license-mit/payload-comparison.json": '{"passed":true}',
+            "evidence/elk-gwt-build.json": '{"workerRebuild":"not-complete"}',
+            "evidence/elk-wrapper-rebuild.json": '{"wrapperRebuild":"matched"}',
+            "evidence/rc8/fonts/surimono-font-demo.woff2": b"source test font",
+            "evidence/rc8/fonts/surimono-font-demo-OFL.txt": "Fixture demo font license\n",
             "evidence/rc10/systems/editor-font.js": "globalThis.ZugumiEngineeringFont = {};\n",
+            "evidence/rc10/systems/fonts-OFL.txt": "Fixture editor font license\n",
             "engineering/index.html": '<script src="../evidence/rc10/systems/editor-font.js"></script>',
             "evidence/rc27/old-figure.svg": "<svg/>\n",
             "evidence/rc26/history.json": '{"old":true}',
@@ -99,8 +107,8 @@ class OssHandoffPackageTests(unittest.TestCase):
             self.output, repository=self.repo, baseline_commit=self.baseline, **kwargs
         )
 
-    def artifacts(self):
-        return [self.output / f"zugumi-0.1.0-rc.28-{kind}.zip" for kind in ("full-history", "compact-source")]
+    def artifacts(self, version="0.1.0-rc.28"):
+        return [self.output / f"zugumi-{version}-{kind}.zip" for kind in ("full-history", "compact-source")]
 
     def assert_checksums(self, archive):
         names = archive.namelist()
@@ -180,25 +188,54 @@ class OssHandoffPackageTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(hashes, [hashlib.sha256(path.read_bytes()).hexdigest() for path in self.artifacts()])
 
-    def test_restore_publish_commands_work_when_repository_has_no_tags(self):
-        self.git("tag", "--delete", "baseline")
+    def test_restore_guide_separates_archival_and_public_repository_histories(self):
         self.package()
-        extracted = self.root / "untagged"
         with ZipFile(self.artifacts()[0]) as archive:
-            archive.extractall(extracted)
-        restored = self.root / "untagged.git"
-        destination = self.root / "destination.git"
-        self.git("clone", "--mirror", str(extracted / "zugumi.git.bundle"), str(restored))
-        self.git("init", "--bare", "--quiet", str(destination))
-        self.git("remote", "set-url", "origin", str(destination), cwd=restored)
-        self.git("config", "--unset", "remote.origin.mirror", cwd=restored)
-        self.git("push", "origin", "--all", cwd=restored)
-        self.git("push", "origin", "--tags", cwd=restored)
-        self.assertEqual(
-            self.git("for-each-ref", "--format=%(refname) %(objectname)", "refs/heads", cwd=destination),
-            self.git("for-each-ref", "--format=%(refname) %(objectname)", "refs/heads"),
-        )
-        self.assertEqual(self.git("tag", "--list", cwd=destination), "")
+            guide = archive.read("RESTORE.md").decode()
+        self.assertIn(f"git clone {handoff.GITHUB_URL} zugumi-public", guide)
+        self.assertIn("separate histories", guide)
+        self.assertIn("Do not force-push", guide)
+        self.assertNotIn("push origin --all", guide)
+        self.assertNotIn("push origin --tags", guide)
+
+    def test_current_evidence_follows_the_committed_version_for_rc_and_stable_releases(self):
+        for version, prefix in [
+            ("0.1.0-rc.29", "evidence/rc29/"),
+            ("0.1.0-rc.30", "evidence/rc30/"),
+            ("0.1.0", "evidence/0.1.0/"),
+        ]:
+            with self.subTest(version=version):
+                self.write("package.json", json.dumps({"name": "zugumi", "version": version}))
+                self.write(prefix + "current.json", '{"current":true}')
+                self.write(prefix[:-1] + "0/unrelated.json", '{"unrelated":true}')
+                self.commit("Advance release evidence")
+                self.package()
+                with ZipFile(self.artifacts(version)[1]) as archive:
+                    names = set(archive.namelist())
+                    self.assertIn(prefix + "current.json", names)
+                    self.assertNotIn(prefix[:-1] + "0/unrelated.json", names)
+                    self.assertNotIn("evidence/rc28/current.json", names)
+                    self.assertNotIn("evidence/rc28/nested/current.svg", names)
+                    for retained in (
+                        "evidence/bundle-contents.json",
+                        "evidence/rc27/development-chromium.json",
+                        "evidence/rc27/development-webkit.json",
+                        "evidence/rc28/development-chromium.json",
+                        "evidence/rc28/development-webkit.json",
+                        "evidence/rc28/license-mit/payload-comparison.json",
+                        "evidence/elk-gwt-build.json",
+                        "evidence/elk-wrapper-rebuild.json",
+                        "evidence/rc8/fonts/surimono-font-demo.woff2",
+                        "evidence/rc8/fonts/surimono-font-demo-OFL.txt",
+                        "evidence/rc10/systems/editor-font.js",
+                        "evidence/rc10/systems/fonts-OFL.txt",
+                    ):
+                        self.assertIn(retained, names)
+                    manifest = json.loads(archive.read("HANDOFF.json"))
+                    self.assertEqual(manifest["version"], version)
+                    self.assertEqual(manifest["historicalEvidence"]["includedPrefix"], prefix)
+                    self.assertIn(prefix, archive.read("HANDOFF.md").decode())
+                    self.assertNotIn(b"current RC28 evidence", archive.read("HANDOFF.md"))
 
     def test_dirty_tracked_files_refuse_without_replacing_existing_archives(self):
         self.output.mkdir()
@@ -240,6 +277,82 @@ class OssHandoffPackageTests(unittest.TestCase):
             self.assertEqual(manifest["baseline"]["coreSHA256"], pinned)
             self.assertEqual(archive.read("baselines/rc27/dist/zugumi.js"), b"fixture RC27 core")
             self.assertIn("baselines/rc27/dist/types/index.d.ts", archive.namelist())
+
+    def baseline_distribution(self, name, data):
+        directory = self.root / name
+        directory.mkdir()
+        (directory / "zugumi.js").write_bytes(data)
+        (directory / "types").mkdir()
+        (directory / "types/index.d.ts").write_text("// Verified comparison declarations\n")
+        return directory
+
+    def test_comparison_distribution_rejects_wrong_license_baseline_without_replacing_deliveries(self):
+        comparison = self.baseline_distribution("comparison-dist", b"RC28 before the MIT amendment")
+        self.output.mkdir()
+        for path in self.artifacts():
+            path.write_bytes(b"previous delivery")
+        with self.assertRaisesRegex(ValueError, "pinned MIT RC28 core"):
+            self.package(comparison_dist=comparison)
+        self.assertEqual([path.read_bytes() for path in self.artifacts()], [b"previous delivery"] * 2)
+        self.assertEqual(set(self.output.iterdir()), set(self.artifacts()))
+
+    def test_both_optional_baselines_have_distinct_paths_checksums_and_instructions(self):
+        previous_bytes, comparison_bytes = b"fixture RC27 core", b"fixture MIT RC28 core"
+        previous = self.baseline_distribution("previous-dist", previous_bytes)
+        comparison = self.baseline_distribution("comparison-dist", comparison_bytes)
+        rc27_hash = hashlib.sha256(previous_bytes).hexdigest()
+        rc28_hash = hashlib.sha256(comparison_bytes).hexdigest()
+        with patch.object(handoff, "RC27_CORE_SHA256", rc27_hash), patch.object(handoff, "RC28_MIT_CORE_SHA256", rc28_hash):
+            self.package(previous_dist=previous, comparison_dist=comparison)
+        with ZipFile(self.artifacts()[1]) as archive:
+            self.assert_checksums(archive)
+            manifest = json.loads(archive.read("HANDOFF.json"))
+            self.assertTrue(manifest["previousDistributionIncluded"])
+            self.assertTrue(manifest["comparisonDistributionIncluded"])
+            self.assertEqual(manifest["baseline"]["coreSHA256"], rc27_hash)
+            self.assertEqual(manifest["comparisonBaseline"]["coreSHA256"], rc28_hash)
+            self.assertEqual(manifest["comparisonBaseline"]["license"], "MIT")
+            for release, data, digest in [("rc27", previous_bytes, rc27_hash), ("rc28", comparison_bytes, rc28_hash)]:
+                name = f"baselines/{release}/dist/zugumi.js"
+                self.assertEqual(archive.read(name), data)
+                self.assertEqual(manifest["files"][name]["sha256"], digest)
+                self.assertIn(f"baselines/{release}/dist/types/index.d.ts", archive.namelist())
+                self.assertIn(f"baselines/{release}/dist", archive.read("HANDOFF.md").decode())
+            self.assertIn(b"--comparison-dist", archive.read("HANDOFF.md"))
+
+    def test_comparison_only_does_not_imply_an_included_rc27_distribution(self):
+        data = b"fixture MIT RC28 core"
+        comparison = self.baseline_distribution("comparison-dist", data)
+        with patch.object(handoff, "RC28_MIT_CORE_SHA256", hashlib.sha256(data).hexdigest()):
+            self.package(comparison_dist=comparison)
+        with ZipFile(self.artifacts()[1]) as archive:
+            manifest = json.loads(archive.read("HANDOFF.json"))
+            self.assertFalse(manifest["previousDistributionIncluded"])
+            self.assertTrue(manifest["comparisonDistributionIncluded"])
+            self.assertFalse(any(name.startswith("baselines/rc27/dist/") for name in archive.namelist()))
+
+    def test_baseline_mutation_after_validation_keeps_previous_deliveries_and_removes_staging(self):
+        for parameter, release, constant in [
+            ("previous_dist", "rc27", "RC27_CORE_SHA256"),
+            ("comparison_dist", "rc28", "RC28_MIT_CORE_SHA256"),
+        ]:
+            with self.subTest(parameter=parameter):
+                data = f"fixture {release} core".encode()
+                directory = self.baseline_distribution(release + "-changing", data)
+                self.output.mkdir(exist_ok=True)
+                for path in self.artifacts():
+                    path.write_bytes(b"previous delivery")
+                create = handoff.create_bundle
+
+                def changed(*args, **kwargs):
+                    (directory / "zugumi.js").write_bytes(b"mutated after validation")
+                    return create(*args, **kwargs)
+
+                with patch.object(handoff, constant, hashlib.sha256(data).hexdigest()), patch.object(handoff, "create_bundle", side_effect=changed):
+                    with self.assertRaisesRegex(ValueError, f"Input changed while packaging: baselines/{release}"):
+                        self.package(**{parameter: directory})
+                self.assertEqual([path.read_bytes() for path in self.artifacts()], [b"previous delivery"] * 2)
+                self.assertEqual(set(self.output.iterdir()), set(self.artifacts()))
 
     def test_linked_worktree_cannot_write_archives_into_shared_git_metadata(self):
         worktree = self.root / "linked-worktree"

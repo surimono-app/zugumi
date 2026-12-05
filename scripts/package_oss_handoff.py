@@ -21,12 +21,21 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 RC27_COMMIT = "6cc23193563f2645751d9479e31db99f5678013e"
 RC27_CORE_SHA256 = "46dee54dacdc7c08b9809104c1d0a89736cec49dab57f4db77772fe51e3362ef"
+RC28_MIT_CORE_SHA256 = "679e1f4b15d93735463e7925969185b98b830296b52616674b7c1f8b7fbae683"
 GITHUB_URL = "https://github.com/surimono-app/zugumi.git"
 RETAINED_EVIDENCE = {
     "evidence/bundle-contents.json",
     "evidence/rc27/development-chromium.json",
     "evidence/rc27/development-webkit.json",
+    "evidence/rc28/development-chromium.json",
+    "evidence/rc28/development-webkit.json",
+    "evidence/rc28/license-mit/payload-comparison.json",
+    "evidence/elk-gwt-build.json",
+    "evidence/elk-wrapper-rebuild.json",
+    "evidence/rc8/fonts/surimono-font-demo.woff2",
+    "evidence/rc8/fonts/surimono-font-demo-OFL.txt",
     "evidence/rc10/systems/editor-font.js",
+    "evidence/rc10/systems/fonts-OFL.txt",
 }
 CHUNK = 1024 * 1024
 STAMP = (1980, 1, 1, 0, 0, 0)
@@ -176,7 +185,14 @@ def snapshot(repo):
     }
 
 
-def tracked_entries(repo, head):
+def release_evidence_prefix(version):
+    """Keep the existing rcN evidence convention, including later candidates."""
+    candidate = re.search(r"(?:^|-)rc\.([0-9]+)(?:$|[.+-])", version)
+    release = "rc" + candidate[1] if candidate else version
+    return safe_name("evidence/" + release) + "/"
+
+
+def tracked_entries(repo, head, evidence_prefix):
     rows = git(repo, "ls-tree", "-r", "-l", "-z", head).stdout
     entries, omitted_count, omitted_bytes = [], 0, 0
     for row in rows.split(b"\0"):
@@ -188,7 +204,7 @@ def tracked_entries(repo, head):
         if kind != "blob" or mode not in ("100644", "100755"):
             raise ValueError(f"Unsupported tracked object (including symlinks or submodules): {name}")
         if name.startswith("evidence/") and not (
-            name.startswith("evidence/rc28/") or name in RETAINED_EVIDENCE
+            name.startswith(evidence_prefix) or name in RETAINED_EVIDENCE
         ):
             omitted_count += 1
             omitted_bytes += int(size)
@@ -232,6 +248,24 @@ def distribution_entries(repo, head):
             raise ValueError(f"Distribution size differs from the committed bundle audit: {name}")
         by_name[entry.name] = Entry(**{**entry.__dict__, "expected_sha256": record["sha256"]})
     return sorted(by_name.values(), key=lambda entry: entry.name)
+
+
+def baseline_distribution_entries(directory, release, expected_sha256, label):
+    """Pin the baseline core and retain that identity through archive writing."""
+    if directory is None:
+        return []
+    directory = Path(directory).resolve()
+    core = directory / "zugumi.js"
+    if not core.is_file() or core.is_symlink() or sha_file(core) != expected_sha256:
+        identity = "MIT RC28" if release == "rc28" else "RC27"
+        raise ValueError(f"The {label} distribution does not match the pinned {identity} core SHA-256.")
+    prefix = f"baselines/{release}/dist"
+    entries = file_entries(directory, prefix, f"{release}-build")
+    return [
+        Entry(**{**entry.__dict__, "expected_sha256": expected_sha256})
+        if entry.name == prefix + "/zugumi.js" else entry
+        for entry in entries
+    ]
 
 
 def create_bundle(repo, destination, state, staging):
@@ -345,39 +379,47 @@ advertised refs; `MANIFEST.json` records their exact object IDs. The ordinary
 working clone is convenient for development, while the mirror retains refs
 that a normal clone does not create as local branches.
 
-## Publish to the authorized public repository
+## Continue development in the public repository
 
-GitHub access must be available in your local Git credentials. These commands
-publish the saved branches and tags without forcing or deleting remote refs.
-The final command configures the working clone for subsequent development.
+This recovered development archive and the public repository have separate histories.
+The archive preserves the original RC27 lineage and historical evidence; the
+public repository provides the maintained open-source tree. Keep the recovered
+mirror as an archive and use a fresh public clone for ordinary contributions:
 
 ```sh
-git -C zugumi.git remote set-url origin {GITHUB_URL}
-git -C zugumi.git config --unset remote.origin.mirror
-git -C zugumi.git push origin --all
-git -C zugumi.git push origin --tags
-git -C zugumi remote set-url origin {GITHUB_URL}
+git clone {GITHUB_URL} zugumi-public
+cd zugumi-public
+bun install --frozen-lockfile
 ```
 
-If GitHub already contains unrelated commits, review and reconcile those commits
-before pushing. For continued work, check out the intended local branch after
-verifying the saved HEAD. The repository's README and docs/development.md explain
-the pinned build and validation tools.
+Do not force-push this archive's HEAD or mirror its refs over the public repository.
+To carry an intentional change from the recovered tree into the public clone,
+review its file diff against the public branch and commit that change there.
+Archive commit IDs prove the recovered history; they are not public commit IDs.
+README.md and docs/development.md explain the pinned build and validation tools.
 """
 
 
-def compact_guide(state, full_name, previous):
+def compact_guide(state, full_name, previous, comparison, evidence_prefix):
     baseline_note = (
-        "The verified RC27 distribution is included at `baselines/rc27/dist`; pass that path to `--previous-dist`."
+        "The verified RC27 distribution is included at `baselines/rc27/dist`; pass that path to this handoff packager's `--previous-dist`, or to the historical `scripts/reproduce_rc28.py` runner."
         if previous else
         "The RC27 distribution is not included. Rebuild it from the complete Git backup before running comparisons requiring `--previous-dist`."
+    )
+    comparison_note = (
+        "The MIT-amended RC28 comparison distribution is included at `baselines/rc28/dist`. Its core matches the pinned MIT RC28 SHA-256. Use `--previous-dist baselines/rc28/dist` with `scripts/reproduce_rc29.py`; `--comparison-dist baselines/rc28/dist` is the option for repackaging this handoff."
+        if comparison else
+        "The MIT-amended RC28 comparison distribution is not included. Obtain that exact build before running RC29 comparisons, then pass its directory to this packager's `--comparison-dist`. An initial RC28 build with the previous license is not the comparison baseline."
     )
     return f"""# Compact Zugumi source handoff
 
 This kit contains maintained tracked files from commit `{state['head']}`, its
-built `dist/` assets, current RC28 evidence, the committed bundle audit, and the
-two RC27 development catalogue records needed for release comparison. The font
-asset required by the retained engineering editor is also included. License
+built `dist/` assets, current evidence under `{evidence_prefix}`, the committed
+bundle audit, and the RC27 and RC28 development catalogue records needed for
+release comparison. The RC28 MIT amendment receipt binds the original catalogue
+measurements to the amended baseline. The font fixtures required by source tests
+and the retained engineering editor, their licenses, and the ELK rebuild
+provenance records are also included. License
 texts, third-party corresponding sources, vendored engines, fonts, manuscripts,
 tests, scripts and documentation are retained.
 
@@ -388,11 +430,18 @@ and every historical evidence file. This kit does not contain Git history.
 
 {baseline_note}
 
+{comparison_note}
+
 Run `sha256sum -c SHA256SUMS.txt` (or `shasum -a 256 -c SHA256SUMS.txt` on macOS)
 to verify every delivered entry. `HANDOFF.json` records the original Git tree,
 baseline commit, each file's hash and origin, and the evidence exclusion rule.
 The JS files in `dist/` were checked against the bundle audit committed at HEAD;
 the manifest also records generated declarations and other distribution files.
+
+The archival Git history and the public repository have separate histories.
+For ongoing public development, clone `{GITHUB_URL}` and review changes against
+its current branch. The full-history archive is for provenance and recovery;
+it must not be force-pushed over the public repository.
 
 Read README.md for use and docs/development.md for the pinned build and browser
 tools. Original code uses MIT; third-party components retain their own licenses
@@ -439,7 +488,7 @@ def publish(candidates, output, staging):
         raise
 
 
-def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, previous_dist=None):
+def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, previous_dist=None, comparison_dist=None):
     repository = Path(repository).resolve()
     top = Path(git(repository, "rev-parse", "--show-toplevel").stdout.decode().strip()).resolve()
     if top != repository:
@@ -462,21 +511,18 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
     version = committed_json(repository, state["head"], "package.json")["version"]
     if not isinstance(version, str) or not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z._+-]*", version):
         raise ValueError("Package version is not a safe archive name.")
-    tracked, omitted = tracked_entries(repository, state["head"])
+    evidence_prefix = release_evidence_prefix(version)
+    tracked, omitted = tracked_entries(repository, state["head"], evidence_prefix)
     names = {entry.name for entry in tracked}
     required = {"LICENSE", "THIRD-PARTY-NOTICES.md", "package.json", *RETAINED_EVIDENCE}
     if not required <= names:
         raise ValueError("Committed source is missing required handoff files: " + ", ".join(sorted(required - names)))
     generated = distribution_entries(repository, state["head"])
-    previous = []
-    if previous_dist is not None:
-        previous_dist = Path(previous_dist).resolve()
-        core = previous_dist / "zugumi.js"
-        if not core.is_file() or core.is_symlink() or sha_file(core) != RC27_CORE_SHA256:
-            raise ValueError("The previous distribution does not match the pinned RC27 core SHA-256.")
-        previous = file_entries(previous_dist, "baselines/rc27/dist", "rc27-build")
-        previous = [Entry(**{**entry.__dict__, "expected_sha256": RC27_CORE_SHA256})
-                    if entry.name == "baselines/rc27/dist/zugumi.js" else entry for entry in previous]
+    previous = baseline_distribution_entries(previous_dist, "rc27", RC27_CORE_SHA256, "previous")
+    comparison = baseline_distribution_entries(comparison_dist, "rc28", RC28_MIT_CORE_SHA256, "comparison")
+    comparison_baseline = {
+        "version": "0.1.0-rc.28", "license": "MIT", "coreSHA256": RC28_MIT_CORE_SHA256,
+    }
     full_name = f"zugumi-{version}-full-history.zip"
     compact_name = f"zugumi-{version}-compact-source.zip"
     output.mkdir(parents=True, exist_ok=True)
@@ -484,7 +530,10 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
         bundle = staging / "zugumi.git.bundle"
         create_bundle(repository, bundle, state, staging)
         bundle_sha = sha_file(bundle)
-        base = {"schema": 1, "version": version, "git": state, "baseline": baseline}
+        base = {
+            "schema": 1, "version": version, "git": state, "baseline": baseline,
+            "comparisonBaseline": comparison_baseline,
+        }
         full_path, compact_path = staging / full_name, staging / compact_name
         full = write_archive(repository, full_path, [
             Entry(bundle.name, 0o100644, bundle.stat().st_size, "git-bundle", path=bundle, expected_sha256=bundle_sha),
@@ -495,17 +544,18 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
             "companion": compact_name,
         })
         compact = write_archive(repository, compact_path, [
-            *tracked, *generated, *previous,
-            text_entry("HANDOFF.md", compact_guide(state, full_name, bool(previous))),
+            *tracked, *generated, *previous, *comparison,
+            text_entry("HANDOFF.md", compact_guide(state, full_name, bool(previous), bool(comparison), evidence_prefix)),
         ], "HANDOFF.json", {
             **base, "kind": "compact-source", "fullHistoryArchive": full_name,
             "bundleSHA256": bundle_sha,
             "historicalEvidence": {
-                "omitted": omitted, "includedPrefix": "evidence/rc28/",
+                "omitted": omitted, "includedPrefix": evidence_prefix,
                 "includedFiles": sorted(RETAINED_EVIDENCE),
                 "rule": "All other tracked evidence/ files are omitted; all tracked files outside evidence/ are retained.",
             },
             "previousDistributionIncluded": bool(previous),
+            "comparisonDistributionIncluded": bool(comparison),
         })
         if snapshot(repository) != state:
             raise ValueError("Repository HEAD, refs or tracked files changed during packaging.")
@@ -518,9 +568,13 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="Output directory outside the repository.")
     parser.add_argument("--repository", type=Path, default=ROOT)
     parser.add_argument("--previous-dist", type=Path, help="Optionally include the hash-verified RC27 distribution.")
+    parser.add_argument("--comparison-dist", type=Path, help="Optionally include the hash-verified MIT RC28 comparison distribution.")
     args = parser.parse_args()
     try:
-        result = create_handoff(args.output, repository=args.repository, previous_dist=args.previous_dist)
+        result = create_handoff(
+            args.output, repository=args.repository,
+            previous_dist=args.previous_dist, comparison_dist=args.comparison_dist,
+        )
     except (ValueError, OSError) as error:
         parser.exit(1, f"Handoff packaging failed: {error}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
