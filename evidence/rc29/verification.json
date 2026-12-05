@@ -1,0 +1,191 @@
+{
+  "kind": "rc29-final-verification",
+  "version": "0.1.0-rc.29",
+  "license": "MIT",
+  "passed": true,
+  "recordedAt": "2026-12-05T17:49:40.640421+00:00",
+  "sourceCommit": "5ef10691529546320ee8ab2d493b2c4430af3fda",
+  "coreSHA256": "6e990490a0202ba707c8e0cccbc3564d2bc5de5f97daca31db78cb9e88df5508",
+  "moduleSHA256": "c76c7d65faee65890f6c2aa8e49a618a6d8602d184fb76435bdec640d00a5088",
+  "baseline": {
+    "mitRC28CoreSHA256": "679e1f4b15d93735463e7925969185b98b830296b52616674b7c1f8b7fbae683",
+    "historicalCatalogueCoreSHA256": "881883361c9608c7f9d71d919b9d8f2f76df17b4501698371463f4fb334774fe",
+    "executableEquivalenceReceipt": "../rc28/license-mit/payload-comparison.json",
+    "executableEquivalenceReceiptSHA256": "fc81bf717e96d9d50f52535cb9523f2afd71872a9a1210bfd05847e5a419c1c5",
+    "note": "Retained RC28 catalogue measurements use the initial RC28 bundle. The MIT amendment changed only its leading original-code license comment; its executable payload equality is recorded separately."
+  },
+  "sourceChecks": {
+    "receipt": "source-checks.json",
+    "sha256": "02ad11a0a373b477e36817238106c448b154d3601d8508a2b008c56fbcf32949",
+    "bunTests": 734,
+    "pythonTests": 491,
+    "lint": {
+      "errors": 0,
+      "warnings": 24,
+      "information": 22
+    },
+    "typecheck": true,
+    "build": true,
+    "bundleAudit": true
+  },
+  "browserAcceptance": {
+    "receipt": "acceptance-retry-1/acceptance.json",
+    "sha256": "c02b765a9c6c219af917adf3a88262e377ee463779c7b00e8c8974be843be8b5",
+    "publicMirror": "acceptance.json",
+    "mirrorNote": "The mirror is byte-identical. Relative receipt paths resolve from acceptance-retry-1/. Complete raw evidence is retained in the handoff and shared reader.",
+    "completeAcceptance": true,
+    "passedStages": 18,
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "manuscriptsPerEngine": 360,
+    "catalogue": {
+      "chromium": {
+        "conditions": 720,
+        "regressions": 0,
+        "newCleanPasses": 4,
+        "retainedDiagnosticConditions": 24
+      },
+      "webkit": {
+        "conditions": 720,
+        "regressions": 0,
+        "newCleanPasses": 4,
+        "retainedDiagnosticConditions": 23
+      }
+    },
+    "sourceInputCount": 1250,
+    "focusedChecksPerEngine": {
+      "erConditions": 27,
+      "erDefensiveChecks": 4,
+      "flowchartConditions": 16,
+      "labelledParallelEdgeControls": 2,
+      "sequenceConditions": 40,
+      "requestIsolationAndCancellation": true
+    }
+  },
+  "proofs": {
+    "receipt": "proofs.json",
+    "sha256": "1a20db7cea2bbda263d743ea30d9722cd55641f95f73e03d4957cc8f66dfebb2",
+    "papers": {
+      "A5": {
+        "file": "proof-A5.pdf",
+        "sha256": "514e17c5c484b51df889517476d6953884cb9ab90b1b628409cbeef2d0b09a47",
+        "pageCount": 4,
+        "fontsEmbedded": true,
+        "unicodeMaps": true
+      },
+      "A4": {
+        "file": "proof-A4.pdf",
+        "sha256": "e5f6f6cb87123d4a947ad0d655f9ac041d6d55dcc0a8caec5a754ad4fe874db4",
+        "pageCount": 4,
+        "fontsEmbedded": true,
+        "unicodeMaps": true
+      }
+    },
+    "visualInspection": {
+      "openedRasterizedPages": [
+        {
+          "file": "proof-A4-1.png",
+          "sha256": "b7f4ec9e57f2925cabd2e0d3577f7361771e5fd3b50aaf07e5f18e990aca086e"
+        },
+        {
+          "file": "proof-A4-2.png",
+          "sha256": "887887bd7dfe9360755f3eb3c2470d11047feceaab7dc5623e248d4bb500747f"
+        },
+        {
+          "file": "proof-A4-3.png",
+          "sha256": "e4fc2b9997d1184b8ce5be12fb88cf86ec5546fa8f6866a1704dfa9c2031d4c4"
+        },
+        {
+          "file": "proof-A4-4.png",
+          "sha256": "7915104cf2feea07d2db0b52a9b0c089c70a83e9af6814c679ee60df2e075b16"
+        },
+        {
+          "file": "proof-A5-1.png",
+          "sha256": "41912301dd2eb3e8ac83f355b5d8dc45219086abdbba92b9f35976bfaa36f0f2"
+        },
+        {
+          "file": "proof-A5-2.png",
+          "sha256": "28f957df1d3dee7fe842635be76ab75b2e9d9acecca3e256d501838dd915e9b4"
+        },
+        {
+          "file": "proof-A5-3.png",
+          "sha256": "ec200ff6c45ea0b24ca03dde47f7d0d3e07b4006a27e17412c1dfe2129597992"
+        },
+        {
+          "file": "proof-A5-4.png",
+          "sha256": "1e72ed25ced622cbba4cf86cd61ddcedb5cd4f5844f4e287d91eb621606cd771"
+        }
+      ],
+      "result": "All eight final pages were opened and checked for clipping, missing glyphs, retained authored heading rows and drawing placement. The compact-flowchart specimen retains the two documented pre-existing contacts."
+    }
+  },
+  "consumerPackages": {
+    "zugumi-0.1.0-rc.29-runtime.zip": {
+      "bytes": 16761175,
+      "sha256": "fadbc704d33b51ab09b2bdae2aad2dadfc694503ab451c08d3c0e06f25dcdd34"
+    },
+    "zugumi-0.1.0-rc.29.tgz": {
+      "bytes": 15337573,
+      "sha256": "7c008326bc240052a1ee84f10fb65552195bea1f111a5e84565f27f5d8d85a5a"
+    }
+  },
+  "freshPublicClone": {
+    "receipt": "fresh-public-source-check.json",
+    "sha256": "e86f8a46747931a50bd09da84b3eb23805485bf76623323324708c55029b13e8",
+    "repository": "https://github.com/surimono-app/zugumi",
+    "testedCommit": "7c89360e1ae96559a5061a0a092780017265f939",
+    "passed": true,
+    "bunTests": {
+      "passed": 734,
+      "failed": 0
+    },
+    "dependencyInstall": {
+      "method": "bun install --frozen-lockfile using the existing Bun package cache",
+      "cacheDirectory": "/home/agent/.cache/.bun/install/cache",
+      "cacheExistedBeforeInstall": true,
+      "cacheEntriesBefore": 16,
+      "nodeModulesExistedBeforeInstall": false,
+      "workspaceNodeModulesReference": false,
+      "networkIsolationEnforced": false,
+      "lockfileSHA256Before": "50153c965940c2defd7dccba64e2708fdbb6675e7cb075dbf40961770ce447dd",
+      "lockfileSHA256After": "50153c965940c2defd7dccba64e2708fdbb6675e7cb075dbf40961770ce447dd",
+      "cacheEntriesAfter": 16,
+      "installedDirectVersions": {
+        "@biomejs/biome": "2.6.9",
+        "@types/bun": "1.3.14",
+        "beautiful-mermaid": "1.1.3",
+        "typescript": "7.0.2"
+      }
+    },
+    "matchingBuildSHA256": {
+      "zugumi.js": "6e990490a0202ba707c8e0cccbc3564d2bc5de5f97daca31db78cb9e88df5508",
+      "index.js": "c76c7d65faee65890f6c2aa8e49a618a6d8602d184fb76435bdec640d00a5088",
+      "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+      "surimono-bridge.js": "56d8f25acfec872cc9118f7f71b59d8d7b0f32483ff26217105c5ab8895bc97f"
+    },
+    "note": "The new clone installs dependencies from the existing Bun package cache. It does not reuse the working repository node_modules. Final evidence-only commits are checked separately for public-tree identity."
+  },
+  "rejectedAttempt": {
+    "receipt": "acceptance-final/acceptance.json",
+    "accepted": false,
+    "reason": "The first complete Chromium catalogue found reduced caption size in the labelled parallel-edge fixture. The fallback was restricted, and the final 18-stage acceptance above passed with the original 9 pt captions restored."
+  },
+  "limits": {
+    "retainedDiagnosticConditions": {
+      "chromium": 24,
+      "webkit": 23
+    },
+    "compactFlowchartInheritedContacts": 2,
+    "blankRowERWebKitControl": "Retains the upstream svg element not in render tree rejection; this shape is not newly supported.",
+    "blockedSequenceControls": "Blocked left-hand captions, self messages and already clean controls retain their previous output.",
+    "macOSWKWebViewChecked": false,
+    "physicalPrinterChecked": false,
+    "scope": "These results cover the recorded corpus and strict browser/font environment, not every possible Mermaid manuscript."
+  },
+  "history": {
+    "publicRepository": "https://github.com/surimono-app/zugumi",
+    "policy": "The public source repository begins at a source import and receives incremental commits. The full recovered history is retained separately in the full-history handoff."
+  }
+}
