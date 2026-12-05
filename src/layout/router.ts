@@ -309,6 +309,19 @@ export function route(
     return candidate;
   // Large manuscripts already receive two complete routing attempts above.
   if (edges.length > 96) return ordinary;
+  // Labelled parallel branches depend on the established candidate search for
+  // readable captions. A local routing gain can otherwise select a smaller
+  // type candidate even when the previous enlarged layout fits the page.
+  // Keep both original routing attempts, and skip only this new fallback.
+  const pairs = new Map<string, { count: number; labelled: boolean }>();
+  for (const edge of edges) {
+    const key = JSON.stringify([edge.start, edge.end]);
+    const pair = pairs.get(key) ?? { count: 0, labelled: false };
+    pair.count += 1;
+    pair.labelled ||= !!edge.label;
+    if (pair.count > 1 && pair.labelled) return ordinary;
+    pairs.set(key, pair);
+  }
   const near = Math.max(1, options.strokeWidth * 2);
   const tinyJogs = new Set<string>();
   const nodes = new Map(packed.nodes.map((node) => [node.id, node]));

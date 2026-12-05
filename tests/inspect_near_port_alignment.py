@@ -18,9 +18,11 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from browser_env import ROOT, browser_session, clean_consumer, render, write_json
 from inspect_fold_styles import signature, standalone_matches
+from inspect_native_refinements import EXTRA
 from verify_rc24 import canonical_svg_signature
 
 SOURCE = ROOT / "fixtures/rc29-flowchart-cases/near-coincident-branches.mmd"
+PARALLEL_SOURCE = ROOT / "fixtures/system-design/pr-alias-contract.mmd"
 NUMBER = re.compile(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?")
 
 
@@ -87,7 +89,8 @@ def run(args):
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "svg").mkdir(exist_ok=True)
     source = SOURCE.read_text()
-    rows, errors = {}, []
+    rows, controls, errors = {}, {}, []
+    parallel_source = PARALLEL_SOURCE.read_text()
     with browser_session(engine=args.browser, strict=True) as (ctx, environment, network):
         for phase, dist in (("before", args.previous_dist), ("after", args.dist)):
             with clean_consumer(ctx, dist=dist, with_beautiful=False) as page:
@@ -134,6 +137,28 @@ def run(args):
                                             image = args.output / f"{key}-{version}.png"
                                             page.locator("svg").screenshot(path=image)
                                             rows[key][version]["screenshot"] = image.name
+                for paper in ("A4", "A5"):
+                    result = render(page, parallel_source, theme="sumikei", paper=paper,
+                                    paperFit="auto", mode="view", allowFontFallback=True,
+                                    allowOverflow=True)
+                    assert result["ok"] and result["fits"] and result["source"] == parallel_source
+                    assert len(result["layout"]["nodes"]) == 7 and len(result["layout"]["edges"]) == 8
+                    standalone_matches(result)
+                    page.evaluate("svg => { document.body.innerHTML=svg; }", result["svg"])
+                    minimum = page.evaluate(EXTRA)["minPaintPt"]
+                    assert minimum >= 9 - .01, (paper, phase, "parallel captions lost 9 pt text", minimum)
+                    svg_path = args.output / "svg" / f"parallel-alias-{paper}-{phase}.svg"
+                    svg_path.write_text(result["svg"])
+                    row = {"signature": signature(result["layout"]), "minTextPt": minimum,
+                           "svgFile": svg_path.relative_to(args.output).as_posix(),
+                           "svgSHA256": digest(svg_path), "fits": result["fits"],
+                           "placement": result["placement"], "diagnostics": result["diagnostics"]}
+                    controls.setdefault(paper, {})[phase] = row
+                    if phase == "after":
+                        previous = controls[paper]["before"]
+                        assert row["signature"] == previous["signature"], (paper, "parallel semantics or typography changed")
+                        assert minimum >= previous["minTextPt"] - .01
+                        assert canonical_svg_signature((args.output / previous["svgFile"]).read_text()) == canonical_svg_signature(result["svg"]), (paper, "parallel branch drawing changed")
     improvements = [key for key, row in rows.items() if gain(row["before"], row["after"])]
     font_file = Path(subprocess.check_output(["fc-match", "-f", "%{file}", "Liberation Mono"], text=True))
     record = {"kind": "rc29-near-port-alignment", "browser": args.browser,
@@ -142,6 +167,8 @@ def run(args):
               "verifierSHA256": digest(Path(__file__)), "environment": environment,
               "additionalFonts": {"Liberation Mono": {"filename": font_file.name, "sha256": digest(font_file)}},
               "conditions": len(rows), "improvements": improvements, "records": rows,
+              "parallelControls": controls, "parallelSourceSHA256": digest(PARALLEL_SOURCE),
+              "parallelMeasurementSHA256": sha256(EXTRA.encode()).hexdigest(),
               "pageErrors": errors, "externalRequests": network,
               "passed": not errors and not network and bool(improvements)}
     write_json(args.output / f"near-port-{args.browser}.json", record)

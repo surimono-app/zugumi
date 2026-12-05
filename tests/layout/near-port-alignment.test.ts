@@ -91,6 +91,31 @@ const fixedGeometry = {
   RL: "063999bb999770e088078550d9e0b82ace5c8003daff260306544cd158949103",
 };
 
+for (const [order, expected] of [
+  ["first", "7a9e72995a5757955bd299493cfbb3b0518b3b5fa596bfca8c2270b9f0ee6d87"],
+  ["last", "70003c48f25da1acc509c3e8e756b29215006c92a43420fa85b44d48766a84ae"],
+] as const)
+  test(`label-${order} parallel edges retain the complete RC28 routing candidate`, () => {
+    const raw = manuscript();
+    const labelled = { ...raw.edges[3], id: "parallel", label: "Other" };
+    if (order === "first") raw.edges.unshift(labelled);
+    else raw.edges.push(labelled);
+    const measured = makeMeasuredGraph(
+      raw,
+      automatic,
+      (text, font) => text.length * font.size * 0.6,
+    );
+    const layout = placeGraph(measured, automatic);
+    expect(
+      layout.edges.find((edge) => edge.id === "e-1-2")?.points,
+    ).toHaveLength(4);
+    expect(
+      createHash("sha256")
+        .update(JSON.stringify(positions(layout)))
+        .digest("hex"),
+    ).toBe(expected);
+  });
+
 for (const direction of ["TB", "BT", "LR", "RL"] as const)
   test(`${direction}: fixed layout retains the complete RC28 geometry`, () => {
     const fixed: PaperLayoutOptions = {
