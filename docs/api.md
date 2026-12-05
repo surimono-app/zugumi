@@ -19,6 +19,8 @@ const result = await Zugumi.renderDiagram({
 
 `result.source` is the exact input string on both success and failure. Display-only changes and parsed `%% zugumi:` comments do not replace the saved manuscript.
 
+Each render captures its source, theme, paper, appearance, and font or policy arrays before asynchronous work begins. Editing the request object while that render waits for fonts or another Mermaid job affects later calls only. The original `AbortSignal` remains live: aborting its controller still cancels that render. A cancelled provider can finish its cleanup before the next job uses the same Mermaid instance, and a late provider rejection is handled.
+
 | Result | Important fields |
 | --- | --- |
 | `ok: false` | `source`, `diagnostics`; no SVG is returned |
@@ -101,7 +103,7 @@ const result = await Zugumi.renderDiagram({
 });
 ```
 
-Corresponding source-authored styles take precedence over the theme. If a mandatory theme property conflicts with the source, proof mode returns a diagnostic. A theme cannot erase semantic arrowheads, change a node's meaning, or remove significant dashed lines. See the original [full theme schema](../.docs/theme-contract.md) for every supported field.
+Corresponding source-authored styles take precedence over the theme. If a mandatory theme property conflicts with the source, proof mode returns a diagnostic. A theme cannot erase semantic arrowheads, change a node's meaning, or remove significant dashed lines. See the [theme schema](theme-schema.md) for every supported field.
 
 ## Fonts
 
@@ -164,7 +166,7 @@ Place `%% zugumi:` comments before the declaration or immediately after it, befo
 
 A conditional line can start with `[width<=125mm]` or `[height<=80mm]`. It uses the host's text area, includes the boundary value, and can override folding, fitting, font floor, or orientation. Theme and color options belong in unconditional lines.
 
-`readManuscriptOptions(source, paper)` returns the effective parsed options. Without `paper`, it returns common options and conditional rules. Duplicate keys, unknown keys, invalid values, and contradictory folding declarations are diagnosed. See the original [detailed manuscript guide](../.docs/manuscript-options.md) for precedence and rejection examples.
+`readManuscriptOptions(source, paper)` returns the effective parsed options. Without `paper`, it returns common options and conditional rules. Duplicate keys, unknown keys, invalid values, and contradictory folding declarations are diagnosed. See the [manuscript guide](manuscript-options.md) for precedence and rejection examples.
 
 ## Host integration
 

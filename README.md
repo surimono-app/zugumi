@@ -24,7 +24,7 @@ The project is a **v0.1 release candidate**. It runs offline after its JavaScrip
 
 The development toolchain is pinned to **Bun 1.3.14**. The first install needs registry access or a populated local package cache.
 
-The public repository contains the complete source, fixtures, pinned assets, licenses, and contributor tooling. Its initial import corresponds to the MIT-amended RC28 source at local commit `b3b91103c94f130c2408a3a75c9ea3d0aa958b7d`. The recovered development history and large historical rendering evidence remain available in the separate full-history handoff. GitHub uses a new publication history because this environment publishes through the GitHub API; the remote and recovered commit identifiers are different.
+The public repository contains the complete source, fixtures, pinned assets, licenses, and contributor tooling. Its initial import corresponds to the MIT-amended RC28 source at local commit `b3b91103c94f130c2408a3a75c9ea3d0aa958b7d`. The recovered development history and large historical rendering evidence remain available in the separate full-history handoff. The public Git history starts with this source import; the separate recovered history has different commit identifiers.
 
 ```sh
 git clone https://github.com/surimono-app/zugumi.git

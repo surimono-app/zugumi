@@ -26,7 +26,7 @@ python3 -m venv .venv
 python -m pip install -r requirements-dev.txt
 ```
 
-Python unit checks can be run with:
+The complete Python historical acceptance suite requires the full-history handoff: it reads immutable SVGs, PDFs, and measurements from earlier releases. A public source clone contains the normal source fixtures and can run individual self-contained tests, for example `python3 -m unittest discover -s tests -p test_runtime_package.py`. From the full handoff, run all Python checks with:
 
 ```sh
 python -m unittest discover -s tests -p 'test_*.py'
@@ -65,7 +65,7 @@ A test should measure the behavior it protects. For example, a message-clearance
 
 ## Evidence directories
 
-`evidence/` contains a large historical corpus of SVGs, images, PDFs, traces, and receipts. Its size reflects retained release evidence, not the browser runtime. Keep original release records intact and write current results into the new release's directory.
+The full-history handoff contains a large `evidence/` corpus of SVGs, images, PDFs, traces, and receipts. The public source repository retains only required source fixtures, provenance records, and selected release summaries. The archived corpus is not part of the browser runtime. Keep original release records intact and write current results into the new release's directory.
 
 A receipt should identify the source or bundle hashes, browser and fonts, inputs, executed checks, and remaining limitations. Reusing an old receipt as a baseline does not count as executing it again. A report containing `physicalPrinterChecked: false` must remain explicit about that boundary.
 
@@ -124,7 +124,7 @@ python scripts/check_archive.py /path/to/zugumi-0.1.0-rc.27.zip
 
 The verifier checks its manifest and patch identity. `--baseline-repo /path/to/repo` enables the matching baseline reconstruction; `--previous-candidate /path/to/previous.zip` checks the independent incremental patch. `--rebuild` additionally needs the pinned Bun toolchain and dependency cache and compares built assets with the archived distribution.
 
-For limited temporary storage, `--previous-temp-root /path/to/other-volume` places the previous-kit extraction on another volume. This is not a way to skip provenance checks. See [the original handoff guide](../.docs/handoff.md) and each release's acceptance report for matching inputs.
+For limited temporary storage, `--previous-temp-root /path/to/other-volume` places the previous-kit extraction on another volume. This is not a way to skip provenance checks. The original `.docs/handoff.md` and each release's acceptance report in the full-history handoff identify the matching inputs.
 
 ## macOS and host validation
 

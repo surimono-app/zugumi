@@ -1,25 +1,25 @@
-# Surimono での紙面配置と図全体の保存
+# Surimono page placement and complete-diagram export
 
-`dist/surimono-bridge.js` は、Markdown・Org から生成された 1 個の `.mermaid-block > .mermaid-source` に Zugumi を適用する。用紙に載せる SVG は Surimono の印刷座標で配置し、保存時は一般の SVG ビューアーで同じ実寸になる原図を返す。出力先を決めるのはホストである。
+`dist/surimono-bridge.js` applies Zugumi to one `.mermaid-block > .mermaid-source` produced from Markdown or Org. It places the SVG in Surimono's print coordinate system and returns the complete original drawing for export at the same physical size in an ordinary SVG viewer. The host chooses the output destination.
 
-このディレクトリの試験は Surimono `0cddd0c8be6eb8341fee6afac1696686b8a63d37` の実際の改ページ処理と保存索引を実行する。ここでホスト側のソースを修正する必要はない。Swift アプリに描画方式の選択を追加し、この橋を呼んだ場合の接続契約を示す。
+The integration tests use the real pagination code and diagram index from Surimono commit `0cddd0c8be6eb8341fee6afac1696686b8a63d37`. The pinned host sources do not need modification for these tests. Integrating the bridge into the Swift application still requires host code to select a rendering engine and call this contract. Linux browser results described here do not establish acceptance of the actual macOS application or a physical printer.
 
-原稿の行・列数や読み順は、Mermaidの宣言直後に `%% zugumi: lanes=4 style=return` と記載できる。ホストが `request` に指定した同じ項目を優先する。本文寸法と倍率はホストの実測値を使う。[原稿内の組版条件](../../.docs/manuscript-options.md)
+A manuscript can set its lane count and reading order immediately after the Mermaid declaration, for example `%% zugumi: lanes=4 style=return`. Explicit fields in the host's `request` take precedence. Page dimensions and placement scale come from the host's measurements. See [manuscript options](../../docs/api.md#manuscript-options).
 
-ホストが図の上下に設けたマージン、パディング、罫と、固定版の改ページに使う2 CSS pxを本文高さから引いて組む。本文の下端まで使う図でも、改ページ時に起きる追加縮小によって文字や罫が指定下限を割る事態を避ける。直前の見出しや最終CSSの影響は配置後の実寸で検査する。
+The bridge subtracts the block's vertical margins, padding, borders, and the pinned paginator's 2 CSS px allowance from the available body height. This prevents the paginator's additional scaling from reducing text or rules below their requested minimum when a drawing fills the body. The final placement measurement also accounts for a preceding heading and the final CSS.
 
-アプリを変更せずに紙面を試す場合は、[配置済みSVGとA4・A5のMarkdown原稿](../../evidence/rc7/folded-manuscripts.zip)を展開して対応する原稿を開く。[一括出力の手順](../../.docs/batch-export.md)で別の原稿からも作れる。この方式は選んだ紙面に対して固定した図を文書に挿入する。下記のブリッジは文書ごとの実際の印刷欄を使う。
+To try fixed-page artwork without modifying the application, the full-history handoff contains `evidence/rc7/folded-manuscripts.zip`, with placed SVGs and A4/A5 Markdown manuscripts. Its archived `.docs/batch-export.md` describes generating other manuscripts. That workflow inserts a drawing prepared for a selected page; the bridge below instead uses each document's actual print area. Historical evidence and design files are omitted from the lean public source checkout.
 
-## 呼び出しの順番
+## Call sequence
 
-1. 文書を印刷する際、Surimono が使用する同じ `WKContentWorld.world(name: "surimono")` に、既存の公式 Mermaid、`zugumi.js`、`surimono-bridge.js` をロードする。Beautiful 方式を使用する場合は `beautiful-1.1.3.js` もロードする。保存索引を使用する場合は、通常どおり `surimonoRenderedDiagrams` を初期化する。
-2. Zugumi の対象になる工程図や開発図に `renderBlock` を呼ぶ。本文の幅・高さは余白を引いたページ本文全体の印刷用 CSS px、`plannedScale` は予定倍率である。非対応・中断・書体の不一致などでは失敗理由と元の原稿が残る。Zugumi を選んだブロックを既存の Mermaid 描画でもう一度処理すると、校正が拒否した原稿を別エンジンで再描画してしまう。ホストの方式選択で各ブロックを一度だけ対象にする。
-3. ホストが通常どおり print メディアに切り替え、文書全体で一度 `DiagramScript.fitPages` を実行する。紙高だけを超える校正候補には `result.fits === false` と `paper.overflow` が付く。対象の幅、字形、意匠、最小文字・罫の条件は、この段階でも必須である。
-4. 各成功候補に `finishPlacement` を呼ぶ。校正では、実際の SVG 座標変換で文字・罫が下限を守り、用紙内に収まる場合に採用する。帯が欠落した場合や、配置を測れない場合、閲覧でも採用しない。失敗した図は索引から除いて原稿に戻す。ホストは返却された診断を印刷前に表示できる。
-5. `DiagramGeometry.anchors` は各帯を同じ原図へ対応づける。アプリが右クリックで保存する SVG は、文書上のどの帯から選んでも図全体になる。PDF 生成と PDFKit 上の実際の保存操作は macOS で検収する。
+1. Load the existing official Mermaid bundle, `zugumi.js`, and `surimono-bridge.js` in the same `WKContentWorld.world(name: "surimono")` that Surimono uses to prepare printing. Also load `beautiful-1.1.3.js` when selecting the Beautiful engine. Initialize `surimonoRenderedDiagrams` as usual when using the export index.
+2. Call `renderBlock` for each selected flowchart or development diagram. Pass the full page body's width and height after margins in print CSS px, and the intended scale in `plannedScale`. Unsupported input, cancellation, or a font mismatch retains the original source and reports the reason. A block assigned to Zugumi must not subsequently pass through ordinary Mermaid rendering: that would re-render an input rejected by proof mode with another engine. The host's engine selection must assign each block once.
+3. Switch to print media and call `DiagramScript.fitPages` once for the complete document. A proof candidate that exceeds only the page height has `result.fits === false` and a `paper.overflow` diagnostic. Width, glyph coverage, appearance, minimum text, and minimum rules remain required at this stage.
+4. Call `finishPlacement` for each successful candidate. Proof mode accepts it only if the actual SVG transformation keeps text and rules above their minima and within the page. Missing bands or unmeasurable placement are rejected in view mode as well. A rejected drawing is removed from the export index and restored to source text. The host can display the returned diagnostics before printing.
+5. `DiagramGeometry.anchors` maps every page band to the same complete original drawing. Saving from any band must return the entire SVG. PDF generation and the actual PDFKit save interaction require macOS acceptance.
 
 ```js
-// Surimono が用紙条件と描画対象を選択した後、同じ準備ワールドで実行する。
+// Run in the shared preparation world after the host chooses paper and engine.
 const attempt = await ZugumiSurimono.renderBlock(preElement, {
   widthPx: printedColumnWidth,
   heightPx: printedColumnHeight,
@@ -29,7 +29,7 @@ const attempt = await ZugumiSurimono.renderBlock(preElement, {
 if (attempt.ok) pendingDiagrams.push(attempt);
 else recordDiagnostics(attempt.source, attempt.diagnostics);
 
-// Swift が文書全体の fitPages を実行したあと、索引・PDFを作る前に呼ぶ。
+// Call after document-wide fitPages, before constructing the index or PDF.
 for (const drawing of pendingDiagrams) {
   const final = ZugumiSurimono.finishPlacement(drawing);
   if (!final.ok || final.diagnostics.length) {
@@ -38,18 +38,18 @@ for (const drawing of pendingDiagrams) {
 }
 ```
 
-`pendingDiagrams` と `recordDiagnostics` はホストが用意する。上のコードでは初回の描画結果を同じワールド内に保持する。引用やリスト内では、紙面幅を反映した状態で対象ブロックの内側を測り、左右パディングを引いた列幅で日本語を折り返す。ネイティブ側へ持ち出す結果には、生きた SVG ノードの代わりに必要な数値・診断・原文を選ぶ。TypeScript の型は `dist/types/surimono-bridge.d.ts` にある。
+The host supplies `pendingDiagrams` and `recordDiagnostics`. This example retains each initial rendering result in the same content world. Inside lists or quotations, measure the block after applying the print width and subtract its horizontal padding before wrapping Japanese text. When returning data to native code, select the required numbers, diagnostics, and source instead of serializing the live SVG node. The generated types are in `dist/types/surimono-bridge.d.ts`.
 
-## 紙面内での折り返し
+## Folding within the page
 
-長いフローチャートを1ページで読めるよう、ホストは図ごとに `request.paperFold` を指定できる。比較画面と同じ印刷向け方式を使う。紙面サイズの変更、リストや引用による段幅の減少、予定倍率を反映した本文領域で判定する。
+The host can set `request.paperFold` per drawing to make a long flowchart readable on one page. It uses the same print-oriented layout as the comparison workbench. The available body area reflects page size, the narrower column inside a list or quotation, and the planned scale.
 
-| 値 | 紙面に載せる図 |
+| Value | Placement behavior |
 | --- | --- |
-| `"off"`（既定） | 通常の配置を使用する。幅・高さの超過は従来の校正と改ページの条件で処理する。 |
-| `"auto"` | 本文幅・高さと実寸の改行を調べ、必要なときに行数・列数を選ぶ。読み順も比較するには `paperFoldStyle: "auto"` を併用する。閉じた分岐や入口と出口が各1本の循環区間を一つのまとまりとして扱う。 |
-| `"linear"` | 長い一本道が本文を超えたとき、縦の工程は隣の列、横の工程は次の行へ折り返す。 |
-| `"branches"` | 一本道に加え、分岐した経路が途中で合流する構造を対象にする。分岐から合流までを一つのまとまりとして配置する。 |
+| `"off"` (default) | Keep ordinary layout. Existing proof and pagination rules handle width or height overflow. |
+| `"auto"` | Measure body width, height, and text wrapping, then choose a row or column count when needed. Combine with `paperFoldStyle: "auto"` to compare reading orders. Closed branches and cyclic regions with one external entry and one external exit stay together. |
+| `"linear"` | Fold an overflowing straight sequence into adjacent columns for a vertical flow, or subsequent rows for a horizontal flow. |
+| `"branches"` | Also handle branches that merge again, keeping the region from the split to its merge together. |
 
 ```js
 const attempt = await ZugumiSurimono.renderBlock(preElement, {
@@ -60,53 +60,57 @@ const attempt = await ZugumiSurimono.renderBlock(preElement, {
 if (attempt.ok) {
   const fold = attempt.result.layout?.fold;
   if (fold) {
-    // axis は "rows" または "columns"。lanes は行数または列数。
+    // axis is "rows" or "columns"; lanes is the row or column count.
     showFoldSummary(fold.axis, fold.lanes, fold.style, fold.branchBlocks, fold.cycleBlocks);
   }
   pendingDiagrams.push(attempt);
 }
 ```
 
-`showFoldSummary` はホスト側の表示処理の例。実際に採用した読み順を `fold.style` から取得できる。`"snake"` は隣の列・行で読み進む向きを反転し、`"return"` は各列・行を同じ向きに読む。横の原稿なら次の行頭、縦の原稿なら次の列頭につなぐ。`BT` や `RL` でも原稿指定の向きに従う。
+`showFoldSummary` is an example host display function. Read the accepted order from `fold.style`. `"snake"` reverses direction in the adjacent row or column; `"return"` reads every row or column in the same direction. A horizontal manuscript returns to the start of the next row, and a vertical manuscript to the start of the next column. Authored `BT` and `RL` directions remain respected.
 
-手動で3段の行頭・列頭戻りを試す場合は `paperFold: "branches", paperFoldLanes: 3, paperFoldStyle: "return"` を指定する。通常配置がすでに収まっていても、指定段数を検討する。紙面寸法、外枠、循環の出入りや配線からその段数を採用できない場合は、元の配置と `paper-fold-unavailable` の理由を返す。校正の幅・高さ超過は別途診断する。
+To request exactly three return-style lanes, use `paperFold: "branches", paperFoldLanes: 3, paperFoldStyle: "return"`. The renderer considers this count even if ordinary layout already fits. If page dimensions, enclosing frames, cycle entry/exit, or routing prevent that count, it returns the original layout with a `paper-fold-unavailable` reason. Proof overflow diagnostics are reported separately.
 
-読み順の指定を省略すると、次の段の先頭に戻る。`paperFoldStyle: "snake"` で蛇行、`"auto"` で両方を比較する。`paperFoldWhen: "elongated"` は紙面に収まる細長い図も対象とする。修正・再校など入口と出口が各1本の閉路は、`auto` と手動の `branches` で同じ段にまとめられる。複数の外枠が同じ軸に並ぶ直列の工程も、枠と工程間の接続を保つ候補を検査する。
+When the reading order is omitted, folding returns to the start of the next lane. Use `paperFoldStyle: "snake"` for alternating directions or `"auto"` to compare both. `paperFoldWhen: "elongated"` also considers narrow, elongated diagrams that already fit. Both automatic folding and explicit `branches` can keep a revision/review cycle with one entry and one exit in a single lane. Sequential enclosing frames on the same axis are also considered while preserving frame membership and inter-stage connections.
 
-`paperFit: "auto"`（既定）は紙面に合わせて工程名の改行や文字寸法を検討する。`"fixed"` を指定するとテーマの文字寸法を維持する。`minFontSizePt` では自動調整で許容する工程名と見出しの下限を7〜12 ptで指定できる。実際の工程名の中央値と図中の最小文字は、印刷向けの結果の `layout.printFit.bodyPt` と `layout.printFit.smallestTextPt` で確認できる。
+`paperFit: "auto"` (the default) considers label wrapping and text size to fit the page. `"fixed"` keeps the theme's text sizes. `minFontSizePt` sets the permitted lower bound for automatically adjusted node labels and headings from 7 to 12 pt. Inspect the actual median node size and smallest text through `layout.printFit.bodyPt` and `layout.printFit.smallestTextPt` in a print-engine result.
 
-折り返しと改ページは別の段階で決まる。1ページに収まった候補も `fitPages` と `finishPlacement` を通す。高さだけが超過した校正候補は、これまでどおりホストが帯に分けて配置できる。`paperFold` を指定しただけで最終PDFの採用や帯数は確定しない。
+Folding and pagination are separate decisions. Even a candidate that fits one page must pass through `fitPages` and `finishPlacement`. A proof candidate exceeding only the page height can still be placed in bands by the host. Selecting `paperFold` does not itself decide final PDF acceptance or the number of bands.
 
-現行の `WebPaginator.prepareDOM` では、Mermaid の対象確認、`prepareMermaid` の実行、`DiagramScript.fitPages` の順に処理する。ホストで図の方式を選んだ後、印刷向けを選択したブロックを `renderBlock` に割り当て、対象の図が二重に描画されないようにする。通常の Mermaid のみで処理するブロックと、固定版の改ページ・保存索引は引き続き利用できる。
+The pinned `WebPaginator.prepareDOM` checks Mermaid targets, runs `prepareMermaid`, and then calls `DiagramScript.fitPages`. After choosing an engine, the host must assign print-engine blocks to `renderBlock` without rendering them twice. Blocks assigned to ordinary Mermaid can continue to use that engine, the pinned paginator, and the export index.
 
-この接続は、提供された Surimono ソース（`surimono-master-20261203-012720.zip`）の改ページ・保存索引・本文CSS・紙面CSSが上記の固定版と一致することを確認した。[実ファイル5件の照合結果](../../evidence/rc7/host-snapshot.json)
+Historical comparison of the supplied `surimono-master-20261203-012720.zip` confirmed that five relevant pagination, export-index, body-CSS, and page-CSS files match the pinned revision. The original comparison is `evidence/rc7/host-snapshot.json` in the full-history handoff. Exposing these choices in the Surimono application's settings still requires the host to pass its settings into this request.
 
-Surimonoアプリの設定画面で選択できるようにするには、ホスト側の設定値をこのリクエストへ渡す変更が必要である。
+## Physical dimensions and scaling
 
-## 実寸と縮小
+Ordinary CSS uses 1 pt = 96/72 px; Surimono's print coordinates use 1 pt = 1.25 px. A drawing intended to measure 100 pt therefore occupies 125 px in Surimono's body, or approximately 133.33 px under ordinary SVG/CSS conversion. The bridge preserves drawing coordinates and glyphs and converts only the outer page-placement dimensions. Every split band uses the same coordinate system.
 
-一般の CSS は 1 pt = 96/72 px、Surimono の印刷座標は 1 pt = 1.25 px を使用する。たとえば仕上がり 100 pt の図は、Surimono の本文では幅 125 px、単独 SVG の標準換算幅では約 133.33 px である。図の座標と字形を保ち、紙面側の外寸だけを変換する。分割後の各帯も同じ座標系を使う。
+The pinned host normally scales a drawing onto one page when the required scale is at least 70% of its original width. If that scale makes text or rules smaller than the allowed minimum, proof mode restores the original source and returns `paper.below-minimum`. View mode returns the scaled presentation with diagnostics. The same dimension checks apply when no safe cut can be found, when the 40-band limit is exceeded, or when the document's cloned-element budget is exceeded.
 
-ホストは、1ページに収めるための縮小が元の幅に対して 70% 以上なら通常は1ページへ縮める。縮小後に罫や文字が下限を割る場合、校正は元原稿に戻して `paper.below-minimum` を返す。閲覧は縮小した表示と診断を返す。安全な切れ目を求められない場合、上限40帯や文書の複製要素数を超えた場合にも、同じ寸法検査を通る。最終の PDF・プリンターで必要な余裕は、[仕上がり寸法の検査](../../.docs/verification.md) と [macOSでの検収](../../.docs/tickets.md) を参照。
+Use the [macOS acceptance procedure](../macos/README.md) and [development verification guide](../../docs/development.md) for the final PDF and printer checks. The archived physical-size procedure remains in `.docs/verification.md` in the full-history handoff.
 
-### ページ境界で端点記号を保つ
+### Keep endpoint markers together at page boundaries
 
-縦長の図を原寸で複数ページに分けるときは、矢印・丸・交差印の全体を同じページに載せる。接続線の途中では引き続き改ページできる。たとえば A5 に縦48工程を印刷した場合、1ページ目を「校正11」で終え、2ページ目に「第12工程の確認」へ入る矢印の先端を印刷する。
+When a tall drawing is split across pages at its original size, each arrowhead, circle, or cross must remain entirely on one page. A connection can still break along an ordinary segment. In the historical A5 example with 48 vertical stages, the first page ends with "校正11"; the arrowhead entering "第12工程の確認" is printed on the second page.
 
-ブリッジは、紙面を越える図に対して SVG の実際の端点、記号の大きさと基準点、線幅、座標変換から、どの向きにも対応できる改ページ禁止範囲を求める。印刷前の DOM にだけ不可視の矩形を加える。保存索引から取り出した原図にはこの矩形が入らない。印刷向け、Mermaid、Beautiful Mermaid の各出力と、両端に記号を持つ線を検査している。[旧版と新版のページ境界](../../evidence/rc9/host-font/page-marker-comparison.png)・[A5原寸PDF](../../evidence/rc9/host-font/surimono-font-a5.pdf)
+For overflowing SVGs, the bridge derives protected cut intervals from actual endpoints, marker sizes and reference points, stroke widths, and transformations. The calculation works in every direction. It adds invisible rectangles only to the print-preparation DOM; those rectangles are excluded from the original drawing recovered through the export index. Historical checks covered the print, Mermaid, and Beautiful engines and lines with markers at both ends. The full-history handoff preserves `evidence/rc9/host-font/page-marker-comparison.png` and `evidence/rc9/host-font/surimono-font-a5.pdf`.
 
-## 検証資材と出典
+## Verification material and provenance
 
-| 資材 | 目的 |
+The following evidence paths refer to the full-history handoff, not files included in the lean source checkout. They describe their original runs. Reusing a historical figure does not mean that the current renderer or actual macOS application has rerun that acceptance.
+
+| Archived material | What it records |
 | --- | --- |
-| [折り返したA5のPDF](../../evidence/rc7/surimono-folded-a5.pdf)・[インクの照合結果](../../evidence/rc7/surimono-folded-pdf.json) | 改ページ後の横長・分岐原稿を1ページずつ収録。保存索引から取り出した原図の箱・辺・矢頭を実寸でPDFの印刷インクと照合する |
-| [A5分割PDF](../../evidence/host-roundtrip/48-steps-a5.pdf)・[ページ別の画像](../../evidence/host-roundtrip/48-steps-a5.png) | 固定版が選んだ帯を通常の Chromium 印刷用座標に変換して作成する。各ページに含まれるラベルを抽出し、重複と欠落を検査する |
-| [仕上がりを測ったA5 PDF](../../evidence/host-roundtrip/48-steps-a5-press.pdf)・[寸法測定値](../../evidence/host-roundtrip-print.json) | 仕上がりに余裕を持たせた文字 7.55 pt・罫 0.51 pt で、5ページすべてが 7.5 pt・0.5 pt 以上になることをPDFの描画命令で確認する |
-| [分割境界の比較](../../evidence/host-roundtrip/ink-at-the-cut.png) | 同じ切れ目を原図・保護前・保護後で拡大し、Beautiful の節点を囲む上罫が消えないことを画素単位で確認する |
-| [ホスト配置の性能](../../evidence/host-roundtrip/performance.png)・[Chromium](../../evidence/host-roundtrip-performance-chromium.json)・[WebKit](../../evidence/host-roundtrip-performance-webkit.json) | 描画済み 14・48・120 工程図に対し、改ページ・配置検査・原図索引の処理時間を測る |
-| [保存した原図](../../evidence/host-roundtrip/48-steps-original.svg) | 固定版の保存索引から実際に返った、48工程と47辺ラベルを保つ単独SVG |
-| [upstream](upstream/) | 固定した改ページJS・保存索引のSwift・本文と紙面のCSS・MIT許諾原文。これらは開発用の試験入力で、配布用ブリッジには取り込まない |
-| [受入テスト](../../scripts/host_roundtrip.py) | SHA照合、校正拒否時の復元、異なる図の識別、両ブラウザーでの帯・索引・保存寸法を検査する |
+| `evidence/rc7/surimono-folded-a5.pdf` and `surimono-folded-pdf.json` | One page per folded horizontal or branched manuscript; physical-size comparison of exported boxes, connections, and arrowheads with printed PDF ink. |
+| `evidence/host-roundtrip/48-steps-a5.pdf` and `48-steps-a5.png` | Bands chosen by the pinned host and converted to ordinary Chromium print coordinates; page labels are checked for omissions and duplication. |
+| `evidence/host-roundtrip/48-steps-a5-press.pdf` and `evidence/host-roundtrip-print.json` | Five pages prepared with 7.55 pt text and 0.51 pt rules; PDF paint commands are checked against 7.5 pt and 0.5 pt minima. |
+| `evidence/host-roundtrip/ink-at-the-cut.png` | Original, unprotected, and protected artwork at the same split, including a pixel check that a Beautiful node's upper border remains visible. |
+| `evidence/host-roundtrip/performance.png` and `evidence/host-roundtrip-performance-{chromium,webkit}.json` | Pagination, placement verification, and original-diagram indexing time for already rendered 14-, 48-, and 120-stage drawings. |
+| `evidence/host-roundtrip/48-steps-original.svg` | The complete standalone SVG actually returned by the pinned index, preserving 48 stages and 47 edge labels. |
+
+The [pinned upstream files](upstream/) contain pagination JavaScript, Swift diagram-index code, body/page CSS, and the original MIT license. They are development inputs and are not bundled into the distributed bridge. The [round-trip acceptance script](../../scripts/host_roundtrip.py) checks their hashes, source restoration after proof rejection, independent diagram identity, and band/index/export dimensions in both browsers.
+
+After building and preparing the pinned browser environment described in the [development guide](../../docs/development.md), the historical commands are:
 
 ```sh
 python tests/inspect_surimono_folding.py --browser chromium --output evidence/rc7/surimono-fold-chromium.json
@@ -119,11 +123,11 @@ python scripts/host_roundtrip_performance.py --browser chromium --strict-environ
 python scripts/host_roundtrip_performance.py --browser webkit --strict-environment --report evidence/host-roundtrip-performance-webkit.json
 ```
 
-上流の固定版では、[WebPaginatorDOMPreparation.swift](https://github.com/phyten/surimono/blob/0cddd0c8be6eb8341fee6afac1696686b8a63d37/Packages/SurimonoKit/Sources/SurimonoRendering/WebPaginatorDOMPreparation.swift) がエンジンと改ページを、[DiagramGeometry.swift](https://github.com/phyten/surimono/blob/0cddd0c8be6eb8341fee6afac1696686b8a63d37/Packages/SurimonoKit/Sources/SurimonoRendering/DiagramGeometry.swift) が原図の索引を担当する。開発用に同梱した上流資材の著作権は 2026 phyten、許諾は [MIT](upstream/LICENSE)。
+In the pinned upstream revision, [WebPaginatorDOMPreparation.swift](https://github.com/phyten/surimono/blob/0cddd0c8be6eb8341fee6afac1696686b8a63d37/Packages/SurimonoKit/Sources/SurimonoRendering/WebPaginatorDOMPreparation.swift) owns preparation and pagination, while [DiagramGeometry.swift](https://github.com/phyten/surimono/blob/0cddd0c8be6eb8341fee6afac1696686b8a63d37/Packages/SurimonoKit/Sources/SurimonoRendering/DiagramGeometry.swift) owns the original-drawing index. The bundled upstream development inputs are copyright 2026 phyten under [MIT](upstream/LICENSE).
 
-### 印刷スタイルの書体を図にも指定する
+### Use the document's print font in diagrams
 
-本文に使う書体と図の書体を合わせるには、Surimono が読み込んだ TTF・OTF・WOFF・WOFF2 のバイト列を、図の計測と印刷に使う文書に登録する。以下は1書体を箱・線のラベル・枠見出しのすべてに使う例である。役割ごとに異なる書体を使う場合は、それぞれを登録して該当する配列に指定する。
+To match body and diagram fonts, register the TTF, OTF, WOFF, or WOFF2 bytes loaded by Surimono in the document used for diagram measurement and printing. This example uses one family for nodes, edge labels, and group headings. Register and assign separate families when these roles differ.
 
 ```js
 const face = await Zugumi.registerDiagramFont({
@@ -145,10 +149,10 @@ const result = await ZugumiSurimono.renderBlock(sourceElement, {
   heightPx: bodyHeightPx,
   request,
 });
-// 印刷・高さの確定とPDF出力が完了してから呼ぶ。
+// Dispose only after final placement and PDF generation have completed.
 face.dispose();
 ```
 
-`family` には他の端末で同じ書体を探せる正式なファミリー名を指定する。書体の読込と字形確認は別の段階で、対象の日本語を収録していない書体は校正で診断される。ホストが `availableFonts` で利用候補を確定する場合は、その配列にも登録名を含める。保存した通常のSVGは書体名を参照する。書体データの受け渡し・PDF埋め込み・SVGへの再配布の可否は、その書体のライセンスに従う。
+Replace the example family with the font's actual family name so another computer can resolve the same face. Loading a font and verifying its glyph coverage are separate steps; proof mode diagnoses missing Japanese characters. If the host restricts candidates through `availableFonts`, include the registered name there too. A normal exported SVG refers to the font by family name. Transferring font data, embedding it in PDFs, and redistributing it inside SVGs remain subject to that font's license.
 
-比較画面の「図の書体」では、テーマ指定、明朝体、ゴシック体、手元のファイルを選べる。テーマ指定では同名の端末書体が見本原稿の文字を描けるかを最初に調べ、欠ける場合は収録範囲を確認済みの同梱WOFFを使う。端末内のファイルはこのタブで読み込む。単独SVGにそのバイト列を含めるのは、利用者が埋め込みを選んだ場合に限る。比較条件ファイルは書体名と識別値を記録し、ファイル本体や埋め込みの選択を受け渡さない。
+The comparison workbench's diagram-font control offers theme fonts, Mincho, Gothic, and a local file. Theme mode first checks whether an installed face with the requested name can render the specimen; otherwise it uses a bundled WOFF with verified coverage. A local file is read in the current tab. Its bytes enter a standalone SVG only when the user chooses embedding. Comparison-setting files record font names and identifiers, not font bytes or the embedding choice.

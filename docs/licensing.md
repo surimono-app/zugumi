@@ -58,6 +58,6 @@ Historical audits inspected the pinned Mermaid distribution, nested packages, EL
 
 Development-only tools are separate from the shipped browser runtime. In particular, PDF inspection scripts may use PyMuPDF; adopting those tools as product or service functionality requires considering their own license. The pinned host app's store agreements and an actual macOS distribution are outside the scope of these repository license inventories.
 
-The original Japanese [commercial distribution audit](../.docs/commercial-license.md) remains as historical evidence. Statements that Zugumi's own license had not yet been chosen describe the earlier candidate; the current source includes the [MIT License](../LICENSE).
+The original Japanese commercial distribution audit remains as historical evidence at `.docs/commercial-license.md` in the full-history handoff. Statements that Zugumi's own license had not yet been chosen describe the earlier candidate; the current source includes the [MIT License](../LICENSE).
 
 The initial RC28 handoff used 0BSD. Its archived packages, Git commits, browser receipts, and printed evidence retain their original contents. The [RC28 MIT amendment](releases/rc28-mit.md) changes the current source and newly generated packages, without rewriting those earlier deliveries or presenting their original hashes as hashes of the amended bundles.

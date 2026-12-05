@@ -53,7 +53,7 @@ Static SVG output fixes the supported drawing styles and local marker references
 - A host's later scaling, pagination, or print conversion can invalidate otherwise correct physical dimensions. Verify the final host output.
 - The comparison UI, existing diagnostic text, and original release reports are mainly Japanese. The maintained public guides and new contribution workflow use English.
 
-The [RC27 receipt](../evidence/rc27/verification.json) records a known A4 ER browser difference and remaining sequence contacts. It is a baseline record, not a fresh test of later source. New release evidence must identify its own bundle, environment, and checks.
+The archived RC27 receipt (`evidence/rc27/verification.json` in the full-history handoff) records a known A4 ER browser difference and remaining sequence contacts. It is a baseline record, not a fresh test of later source. New release evidence must identify its own bundle, environment, and checks.
 
 ## Responding to diagnostics
 
@@ -69,4 +69,4 @@ The [RC27 receipt](../evidence/rc27/verification.json) records a known A4 ER bro
 | `native-orientation-unsupported` | Preserve direction for that diagram family |
 | `aborted` | Discard the superseded result while retaining the original source |
 
-For the detailed historical matrix and examples, see [the original engine-support guide](../.docs/engine-support.md).
+The full-history handoff retains the original detailed matrix and examples in `.docs/engine-support.md`; it describes the earlier release recorded there.

@@ -5,11 +5,11 @@ entries expose the same API and keep third-party rendering engines separate.
 Rendering requires a browser DOM; importing the module and using scalar helpers
 such as `paperPreset` does not.
 
-The designated GitHub repository has public visibility, but the connected
-integration rejected the initial RC28 write. The source and Git-history archives
-provide the implementation until a maintainer can push that history. No package
-has been published to an npm registry as part of this release, and `private: true`
-prevents an accidental publish.
+The public GitHub repository contains the buildable source and normal development
+fixtures. Its Git history starts with the RC28 MIT source import. Earlier commits
+and the large historical rendering evidence remain in the separate full-history
+handoff. No package has been published to an npm registry as part of this release;
+`private: true` prevents an accidental publish.
 
 ## Build an installable package
 
@@ -30,7 +30,7 @@ The package includes compiled JavaScript, TypeScript declarations, English
 guides, the original-code license, and the notices and corresponding sources
 for the optional bundled Beautiful engine. It excludes development fixtures,
 test output, historical evidence, source files, and dependencies installed in
-the repository. The large historical evidence corpus remains available in Git.
+the repository. The large historical evidence corpus remains in the separate recovered Git history.
 
 `npm pack` without `--ignore-scripts` runs the `prepack` build and therefore needs
 Bun on `PATH`. Building explicitly first makes it clear which output is being
