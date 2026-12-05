@@ -6,7 +6,13 @@ export function abortable<T>(
   signal?: AbortSignal,
 ): Promise<T> {
   if (!signal) return promise;
-  if (signal.aborted) return Promise.reject(aborted());
+  if (signal.aborted) {
+    // The provider was already started by the caller. Even when its result is
+    // discarded, observe a late failure so it cannot escape as an unhandled
+    // rejection in the embedding application.
+    void promise.catch(() => {});
+    return Promise.reject(aborted());
+  }
   return new Promise<T>((resolve, reject) => {
     const stop = () => reject(aborted());
     signal.addEventListener("abort", stop, { once: true });

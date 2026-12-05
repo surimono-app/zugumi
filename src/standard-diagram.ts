@@ -425,6 +425,15 @@ export async function drawStandardDiagram(
         "mermaid",
         "描画に使うMermaidインスタンスを渡してください。",
       );
+    request = {
+      source,
+      mermaid: api,
+      fontFamily: request.fontFamily,
+      paper,
+      paperFit: fit,
+      nativeOrientation: orientation,
+      signal: request.signal,
+    };
     const result = await abortable(
       withMermaidInstance(api, async () => {
         if (request.signal?.aborted) throw aborted();

@@ -4,6 +4,48 @@ import type { PaperLayoutOptions } from "./layout/types";
 import { type PaperInput, ptToCssPx } from "./paper";
 import type { FontMap, Mode, ResolvedTheme } from "./theme";
 import { validFontName } from "./theme/validation";
+
+/** Capture validated values before font loading yields to the host. Keep the
+ * provider, coverage callback and original signal live; they are services, not
+ * request data. Theme and paper are already independent validated objects. */
+export function snapshotRequest(
+  options: DiagramRequest,
+  paper: PaperInput,
+  theme: ResolvedTheme,
+): DiagramRequest {
+  return {
+    source: options.source,
+    useManuscriptOptions: options.useManuscriptOptions,
+    engine: options.engine,
+    mermaid: options.mermaid,
+    theme,
+    appearance:
+      options.appearance === undefined ? undefined : { ...options.appearance },
+    paper,
+    fillPaperHeight: options.fillPaperHeight,
+    paperFit: options.paperFit,
+    nativeOrientation: options.nativeOrientation,
+    minFontSizePt: options.minFontSizePt,
+    paperFold: options.paperFold,
+    paperFoldWhen: options.paperFoldWhen,
+    paperFoldStyle: options.paperFoldStyle,
+    paperFoldLanes: options.paperFoldLanes,
+    mode: options.mode,
+    signal: options.signal,
+    fallbacks: options.fallbacks?.slice(),
+    // Invalid inventories retain their existing font.inventory diagnostic.
+    availableFonts: Array.isArray(options.availableFonts)
+      ? options.availableFonts.slice()
+      : options.availableFonts,
+    additionalFonts: options.additionalFonts?.slice(),
+    checkGlyphs: options.checkGlyphs,
+    allowFontFallback: options.allowFontFallback,
+    allowThemeDifferences: options.allowThemeDifferences?.slice(),
+    allowOverflow: options.allowOverflow,
+    allowVerticalPagination: options.allowVerticalPagination,
+  };
+}
+
 export function settings(
   theme: ResolvedTheme,
   fonts: FontMap<string>,
@@ -76,6 +118,15 @@ export function invalidInput(
   if (typeof options.source !== "string" || !options.source.trim())
     return "source";
   if (!engines.has(engine)) return "engine";
+  if (
+    options.signal !== undefined &&
+    (!options.signal ||
+      typeof options.signal !== "object" ||
+      typeof options.signal.aborted !== "boolean" ||
+      typeof options.signal.addEventListener !== "function" ||
+      typeof options.signal.removeEventListener !== "function")
+  )
+    return "signal";
   if (
     options.additionalFonts !== undefined &&
     (!Array.isArray(options.additionalFonts) ||

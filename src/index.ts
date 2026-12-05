@@ -12,7 +12,7 @@ import { supportsNativeOrientation } from "./native-orientation";
 import { renderNativeWithFallbacks } from "./native-print";
 import { checkOutput } from "./output";
 import { type PaperInput, paperPreset, resolvePaper } from "./paper";
-import { invalidInput } from "./request";
+import { invalidInput, snapshotRequest } from "./request";
 import { standardDiagramType } from "./standard-diagram";
 import { type Diagnostic, resolveStyles } from "./theme";
 import { resolveRenderTheme } from "./theme/validation";
@@ -133,6 +133,7 @@ export async function renderDiagram(
   const choice = resolveRenderTheme(options.theme, options.appearance);
   if (!choice.ok) return failure(choice.diagnostics);
   const theme = choice.value;
+  options = snapshotRequest(options, paper, theme);
   try {
     const type = standardDiagramType(options.source);
     if (
