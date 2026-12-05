@@ -4,6 +4,10 @@ import {
   plainErCommentRecords,
   preparePlainErComment,
 } from "../native-er-comments";
+import {
+  authoredErTitleRows,
+  matchesAuthoredErTitle,
+} from "../native-er-title";
 import { knownErRelationshipPaint } from "../native-er-visibility";
 import type { PaperInput } from "../paper";
 import {
@@ -20,6 +24,7 @@ interface Cell {
   group: SVGGElement;
   text: SVGTextElement;
   data?: Prepared;
+  fixedTitle?: boolean;
 }
 interface Table {
   node: SVGGElement;
@@ -53,7 +58,11 @@ function pathGroup(group: SVGGElement, d: string) {
 function rectangle(x: number, y: number, width: number, height: number) {
   return `M${x},${y} H${x + width} V${y + height} H${x} Z`;
 }
-function cell(group: SVGGElement, originalComment?: string): Cell | undefined {
+function cell(
+  group: SVGGElement,
+  originalComment?: string,
+  titleRows?: string[],
+): Cell | undefined {
   const text = group.querySelector<SVGTextElement>(":scope > text");
   if (!text || group.querySelector("foreignObject")) return;
   const data = text.textContent?.trim()
@@ -62,21 +71,32 @@ function cell(group: SVGGElement, originalComment?: string): Cell | undefined {
         ? preparePlainErComment(text, originalComment)
         : undefined))
     : undefined;
-  if (text.textContent?.trim() && !data) return;
-  return { group, text, data };
+  const fixedTitle = matchesAuthoredErTitle(text, titleRows);
+  if (text.textContent?.trim() && !data && !fixedTitle) return;
+  return { group, text, data, fixedTitle };
 }
 function inspectTable(
   node: SVGGElement,
   svg: SVGSVGElement,
   comments?: Map<string, ErCommentRecord[]>,
+  titles?: Map<string, string[]>,
 ): Table | undefined {
   if (node.getAttribute("data-look") !== "classic") return;
   const outer = node.querySelector<SVGGElement>(":scope > g.outer-path");
   const titleGroup = node.querySelector<SVGGElement>(":scope > g.label.name");
   if (!outer || !titleGroup) return;
-  const title = cell(titleGroup),
+  const title = cell(
+      titleGroup,
+      undefined,
+      titles?.get(titleGroup.querySelector("text")?.textContent ?? ""),
+    ),
     box = nativeRootBox(outer, svg);
-  if (!title?.data || !box || !nativeRelativeMatrix(node, svg)) return;
+  if (
+    (!title?.data && !title?.fixedTitle) ||
+    !box ||
+    !nativeRelativeMatrix(node, svg)
+  )
+    return;
   const kinds = [
     "attribute-type",
     "attribute-name",
@@ -176,8 +196,13 @@ function reshape(table: Table, budget: number, pad = 6) {
     table.widths.reduce((a, b) => a + b, 0),
   );
   if (
-    !table.title.data ||
-    !wrapStyledNativeText(table.title.text, table.width - 4, table.title.data)
+    !table.title.fixedTitle &&
+    (!table.title.data ||
+      !wrapStyledNativeText(
+        table.title.text,
+        table.width - 4,
+        table.title.data,
+      ))
   )
     throw Error("ER title wrapping failed");
   table.width = Math.max(table.width, table.title.text.getBBox().width + pad);
@@ -256,7 +281,11 @@ function reshapeStacked(table: Table, budget: number, minimumPad = 3) {
   const pad = Math.max(minimumPad, stroke * 2 + 1),
     leading = 3;
   const word = (item: Cell) =>
-    item.data ? nativeLabelWordWidth(item.data) + 2 : 0;
+    item.data
+      ? nativeLabelWordWidth(item.data) + 2
+      : item.fixedTitle
+        ? item.text.getBBox().width
+        : 0;
   // Commas explicitly separate key roles. Keep each PK/FK/UK intact and keep
   // the original comma/space bytes when a compound key needs a second line.
   for (const row of table.rows) {
@@ -360,7 +389,8 @@ function reshapeStacked(table: Table, budget: number, minimumPad = 3) {
 /** Reflow a horizontal, aligned chain or two parallel relationships between
  * two plain ER tables. Native Mermaid
  * continues to parse the model and draw every relationship marker. Branches,
- * cycles, namespaces, authored multiline cells and unknown shapes stay native. */
+ * cycles, namespaces, authored multiline attribute cells and unknown shapes
+ * stay native. Matched plain multiline headings retain every authored row. */
 function reflowKnownErChain(
   svg: SVGSVGElement,
   paper: PaperInput,
@@ -386,7 +416,10 @@ function reflowKnownErChain(
     titles.every((title) => sourceComments.has(title))
       ? sourceComments
       : undefined;
-  const inspected = nodes.map((node) => inspectTable(node, svg, comments));
+  const authoredTitles = source ? authoredErTitleRows(source) : undefined;
+  const inspected = nodes.map((node) =>
+    inspectTable(node, svg, comments, authoredTitles),
+  );
   if (inspected.some((item) => !item)) return false;
   const tables = (inspected as Table[]).sort(
     (a, b) => middle(a.box) - middle(b.box),
