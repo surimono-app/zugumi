@@ -1,8 +1,67 @@
 import { expect, test } from "bun:test";
 import { sequenceCaptionRows } from "../src/native-sequence-caption";
-import { sequenceIdentifierRows } from "../src/native-sequence-identifier";
+import { sequenceCaptionColumnPlan } from "../src/native-sequence-caption-columns";
+import {
+  sequenceCaptionWordSplits,
+  sequenceIdentifierColumnWidth,
+  sequenceIdentifierRows,
+} from "../src/native-sequence-identifier";
 
 const measure = (text: string) => [...text].length * 6;
+
+test("natural identifier rows recover a lane that cannot hold the whole token", () => {
+  const original = "ReconciliationService is ready";
+  const previous = ["[ReconciliationServi", "ce is ready]"];
+  const width = sequenceIdentifierColumnWidth(original, previous, measure);
+  expect(width).toBeDefined();
+  if (width === undefined) throw Error("natural identifier width missing");
+  const rows = sequenceIdentifierRows(original, previous, width, measure, true);
+  expect(rows).toBeDefined();
+  expect(rows?.join("")).toBe(`[${original}]`);
+  expect(rows?.length).toBeLessThanOrEqual(previous.length + 1);
+  expect(sequenceCaptionWordSplits(`[${original}]`, rows ?? [])).toBe(0);
+  const centers = [42, 140, 238, 336, 434, 532];
+  const minimum = [88, 88, 88, 88, 88];
+  const whole = measure("[ReconciliationService") + 25;
+  expect(
+    sequenceCaptionColumnPlan(centers, minimum, [whole, 0, 0, 0, 0], 490),
+  ).toBeUndefined();
+  const plan = sequenceCaptionColumnPlan(
+    centers,
+    minimum,
+    [width + 25, 0, 0, 0, 0],
+    490,
+  );
+  expect(plan?.[0]).toBe(centers[0]);
+  expect(plan?.at(-1)).toBeCloseTo(centers.at(-1) ?? 0, 6);
+});
+
+test("natural lane sizing preserves authored lines and rejects opaque tokens", () => {
+  for (const original of [
+    "ReservationService<br/>is ready",
+    "ReservationService<br/><br/>is ready",
+    "reservationsservice is ready",
+    "RESERVATIONSERVICE is ready",
+    "<b>ReservationService</b> is ready",
+  ]) {
+    const label = `[${original}]`;
+    expect(
+      sequenceIdentifierColumnWidth(
+        original,
+        [label.slice(0, 15), label.slice(15)],
+        measure,
+      ),
+    ).toBeUndefined();
+  }
+  for (const invalid of [NaN, Infinity, -1, 0])
+    expect(
+      sequenceIdentifierColumnWidth(
+        "ReservationService is ready",
+        ["[ReservationSer", "vice is ready]"],
+        () => invalid,
+      ),
+    ).toBeUndefined();
+});
 
 test("条件の識別子を単語境界で折り、同じ行数でも途中分断を直す", () => {
   const rows = sequenceIdentifierRows(

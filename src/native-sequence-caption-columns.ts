@@ -1,5 +1,6 @@
 import { explicitLines } from "./layout/measure";
 import { sequenceHeightSelfCurve } from "./native-sequence-height";
+import { sequenceIdentifierColumnWidth } from "./native-sequence-identifier";
 import {
   clearSequenceMessageInk,
   measureSequenceMessageInk,
@@ -120,6 +121,23 @@ export function translateSequenceColumnSelfCurve(
 
 const intersects = (a: SequenceMessageBox, b: SequenceMessageBox) =>
   a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+function messageParticipantContacts(
+  ink: Map<SVGGraphicsElement, SequenceMessageBox>,
+) {
+  const entries = [...ink];
+  const pairs = new Set<string>();
+  for (const [index, [element, label]] of entries.entries()) {
+    if (!element.matches("text.messageText")) continue;
+    for (const [otherIndex, [other, bounds]] of entries.entries())
+      if (
+        other.matches('line.actor-line,rect[class^="activation"]') &&
+        intersects(label, bounds)
+      )
+        pairs.add(`${index}:${otherIndex}`);
+  }
+  return pairs;
+}
 
 /** Donate unused actor gaps to an obstructed message without growing the
  * diagram. Accept only a measurable reduction in message/lifeline contacts,
@@ -607,6 +625,14 @@ function redistributeSequenceColumns(
   if (graphics.some((e) => e.tagName !== "g" && !known.has(e))) return false;
   const canvas = svg.ownerDocument.createElement("canvas").getContext("2d");
   if (!canvas) return false;
+  const captionWidths: {
+    index: number;
+    original: string;
+    previous: string[];
+    font: string;
+    width: number;
+    clearance: number;
+  }[] = [];
   for (const f of purpose === "caption" ? frames : []) {
     const groups: SVGTextElement[][] = [];
     let pending: SVGTextElement[] = [];
@@ -659,6 +685,14 @@ function redistributeSequenceColumns(
         required[i],
         textWidth + left + right + 9 + besideTab,
       );
+      captionWidths.push({
+        index: i,
+        original: matches[0].raw,
+        previous: labels.map((label) => label.textContent ?? ""),
+        font: canvas.font,
+        width: textWidth,
+        clearance: left + right + 9 + besideTab,
+      });
     }
   }
   if (purpose === "message") {
@@ -763,15 +797,41 @@ function redistributeSequenceColumns(
   }
   const viewport = svg.viewBox.baseVal;
   const edges = viewport.width - (centers[centers.length - 1] - centers[0]);
-  const plan = sequenceCaptionColumnPlan(
-    centers,
-    minimum,
-    required,
+  const maximumSpan =
     purpose === "message"
       ? centers[centers.length - 1] - centers[0]
       : Math.max(viewport.width, paperWidthPx * (allowPaperShrink ? 1.12 : 1)) -
-          edges,
-  );
+        edges;
+  let plan = sequenceCaptionColumnPlan(centers, minimum, required, maximumSpan);
+  let naturalFallback = false;
+  // Keep the established whole-word layout whenever it fits. If it exceeds
+  // the paper budget, natural CamelCase boundaries may fit within the current
+  // width using donor space. Do not grow an already narrower candidate and
+  // prematurely displace a later whole-word layout. All actor, activation,
+  // message and frame guards still apply below; self loops stay unsupported.
+  if (!plan && purpose === "caption") {
+    const naturalRequired = required.map(() => 0);
+    for (const caption of captionWidths) {
+      canvas.font = caption.font;
+      const width =
+        sequenceIdentifierColumnWidth(
+          caption.original,
+          caption.previous,
+          (text) => canvas.measureText(text).width,
+        ) ?? caption.width;
+      naturalRequired[caption.index] = Math.max(
+        naturalRequired[caption.index],
+        width + caption.clearance,
+      );
+    }
+    plan = sequenceCaptionColumnPlan(
+      centers,
+      minimum,
+      naturalRequired,
+      Math.min(maximumSpan, centers[centers.length - 1] - centers[0]),
+    );
+    naturalFallback = !!plan;
+  }
   if (
     !plan ||
     messages.some(
@@ -900,6 +960,19 @@ function redistributeSequenceColumns(
       v: points.map((v, i) => (i % 2 ? v : v + dl)).join(" "),
     });
   }
+  // A smaller natural-word reservation can use more donor space than the
+  // established whole-word plan. Recheck real message glyphs against every
+  // lifeline and activation, including nested endpoint activations, before
+  // committing it. Unknown measurements or a new contact restore all geometry.
+  const previousInk = naturalFallback && measureSequenceMessageInk(svg);
+  if (naturalFallback && !previousInk) return false;
+  const previousContacts =
+    previousInk && messageParticipantContacts(previousInk.ink);
+  const restore = naturalFallback
+    ? change.map((item) => ({ ...item, old: item.e.getAttribute(item.a) }))
+    : [];
+  const oldViewport = svg.getAttribute("viewBox");
+  const oldColumns = svg.getAttribute("data-zg-sequence-columns");
   for (const item of change) item.e.setAttribute(item.a, item.v);
   svg.setAttribute(
     "viewBox",
@@ -909,5 +982,25 @@ function redistributeSequenceColumns(
     "data-zg-sequence-columns",
     purpose === "caption" ? "caption-lanes" : "message-lanes",
   );
+  if (previousContacts) {
+    const after = measureSequenceMessageInk(svg);
+    if (
+      !after ||
+      [...messageParticipantContacts(after.ink)].some(
+        (pair) => !previousContacts.has(pair),
+      )
+    ) {
+      for (const item of restore)
+        if (item.old === null) item.e.removeAttribute(item.a);
+        else item.e.setAttribute(item.a, item.old);
+      for (const [name, old] of [
+        ["viewBox", oldViewport],
+        ["data-zg-sequence-columns", oldColumns],
+      ] as const)
+        if (old === null) svg.removeAttribute(name);
+        else svg.setAttribute(name, old);
+      return false;
+    }
+  }
   return true;
 }

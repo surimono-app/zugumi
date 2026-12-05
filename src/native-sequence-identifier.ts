@@ -82,3 +82,45 @@ export function sequenceIdentifierRows(
   if (sequenceCaptionWordSplits(label, rows) !== 0) return;
   return rows;
 }
+
+/** Reserve a measured natural identifier lane only after a whole-word column
+ * plan fails. Every candidate uses the existing manuscript and readability
+ * checks, with the same one-extra-row limit. Authored lines are indivisible.
+ * The caption adapter remains responsible for actual vertical and ink fit. */
+export function sequenceIdentifierColumnWidth(
+  original: string,
+  previous: string[],
+  measure: (text: string) => number,
+): number | undefined {
+  if (original.length > 1024 || /<|[\r\n]/u.test(original)) return;
+  const measured = new Map<string, number>();
+  const widthOf = (text: string) => {
+    const cached = measured.get(text);
+    if (cached !== undefined) return cached;
+    const width = measure(text);
+    measured.set(text, width);
+    return width;
+  };
+  let high = Math.max(...`[${original}]`.split(/\s+/u).map(widthOf));
+  if (!Number.isFinite(high) || high <= 0) return;
+  let rows = sequenceIdentifierRows(original, previous, high, widthOf, true);
+  if (!rows) return;
+  let low = 0;
+  // A bounded search avoids enumerating every substring of long captions.
+  // Retain only successful, measured rows rather than trusting the estimate.
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const width = (low + high) / 2;
+    const candidate = sequenceIdentifierRows(
+      original,
+      previous,
+      width,
+      widthOf,
+      true,
+    );
+    if (candidate) {
+      rows = candidate;
+      high = width;
+    } else low = width;
+  }
+  return Math.max(...rows.map(widthOf));
+}
