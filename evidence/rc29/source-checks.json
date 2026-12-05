@@ -1,8 +1,8 @@
 {
   "kind": "rc29-source-checks",
   "version": "0.1.0-rc.29",
-  "sourceCommit": "277737bd50f1d19adb24d627d5837b5e3d2476cb",
-  "startedAt": "2026-12-05T17:23:07.583771+00:00",
+  "sourceCommit": "60297a5b8c5fc535b7932825bc70372f2bec7384",
+  "startedAt": "2026-12-05T17:34:07.131282+00:00",
   "passed": true,
   "commands": [
     {
@@ -13,10 +13,9 @@
         "lint"
       ],
       "exitCode": 0,
-      "seconds": 0.326,
+      "seconds": 0.304,
       "log": "source-logs/lint.log",
-      "logSHA256": "6b14c8ea2d010b94f9d6f986a10c9649c4c7c204fc3bcc07d28c4b294044e141",
-      "retainedFrom": "source-attempt-1/source-checks.json"
+      "logSHA256": "8844ed6bb36a3db6509a131ecd552d35d4c16779cacef1277dc082289851b533"
     },
     {
       "name": "typecheck",
@@ -26,10 +25,9 @@
         "typecheck"
       ],
       "exitCode": 0,
-      "seconds": 1.159,
+      "seconds": 0.963,
       "log": "source-logs/typecheck.log",
-      "logSHA256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "retainedFrom": "source-attempt-1/source-checks.json"
+      "logSHA256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
     },
     {
       "name": "bun-tests",
@@ -38,10 +36,9 @@
         "test"
       ],
       "exitCode": 0,
-      "seconds": 11.198,
+      "seconds": 12.9,
       "log": "source-logs/bun-tests.log",
-      "logSHA256": "3b9e2ffee3eec978531406cde1923298bb2f6fdf62292456af823a351f131d19",
-      "retainedFrom": "source-attempt-1/source-checks.json"
+      "logSHA256": "dfee22164776e31522a52d70b520a1bc77e341f4c558932daf572b36f365302b"
     },
     {
       "name": "build",
@@ -51,9 +48,9 @@
         "build"
       ],
       "exitCode": 0,
-      "seconds": 1.684,
+      "seconds": 1.607,
       "log": "source-logs/build.log",
-      "logSHA256": "fabcd5a675d6afcd0951ffab004f0471a1ddd2449706a79fef4a7005ab049a50"
+      "logSHA256": "177a43f449f4282f12ab5467e1a3c9d1a530e60087734d4c9e259f691e2842fd"
     },
     {
       "name": "bundle-audit",
@@ -62,7 +59,7 @@
         "tests/inspect_bundle.py"
       ],
       "exitCode": 0,
-      "seconds": 0.39,
+      "seconds": 0.526,
       "log": "source-logs/bundle-audit.log",
       "logSHA256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3"
     },
@@ -79,9 +76,9 @@
         "test_*.py"
       ],
       "exitCode": 0,
-      "seconds": 24.86,
+      "seconds": 26.014,
       "log": "source-logs/python-tests.log",
-      "logSHA256": "9e2fa6c63c0390ec695c09ab37e7cd6b0efd2aedab21dda3d17af583a833b9e1"
+      "logSHA256": "bebe85b2f31e5508a45e9dac0f33638596730c70a7fe28a3414bcbfa2557e789"
     },
     {
       "name": "sdk-package",
@@ -92,9 +89,9 @@
         "/tmp/zugumi-rc29-delivery"
       ],
       "exitCode": 0,
-      "seconds": 2.147,
+      "seconds": 2.201,
       "log": "source-logs/sdk-package.log",
-      "logSHA256": "a716f7fe48b69155498862af10d963a100ad5facbfef029dbdde033c00474748"
+      "logSHA256": "88a7e52892f6ca8d71c871797ffa9d9f9611a05047d8efe4034b2af76ccad97a"
     },
     {
       "name": "runtime-package",
@@ -104,9 +101,9 @@
         "/tmp/zugumi-rc29-delivery/zugumi-0.1.0-rc.29-runtime.zip"
       ],
       "exitCode": 0,
-      "seconds": 0.895,
+      "seconds": 0.756,
       "log": "source-logs/runtime-package.log",
-      "logSHA256": "bcf2816da0eb51263c0a414beba22425fc2f72b8253db9313c5c2b246253fba0"
+      "logSHA256": "6c8b60b75cd1ad2af0ea7aac1bd580d9b03dc94b510b3989f8017ea07969c0bf"
     },
     {
       "name": "diff-check",
@@ -116,21 +113,25 @@
         "--check"
       ],
       "exitCode": 0,
-      "seconds": 0.024,
+      "seconds": 0.051,
       "log": "source-logs/diff-check.log",
       "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
-  "preparationRetry": "The first Python run lacked the pinned browser executable override and the newly built bundle audit. Its failed record is retained at source-attempt-1/source-checks.json.",
-  "finishedAt": "2026-12-05T17:23:37.587317+00:00",
-  "coreSHA256": "d7ffaf94f27d1c8213d8b1393a746bcf5993b118899e483cf2a10550eadec30d",
-  "bunTests": 732,
-  "bunAssertions": 20264,
+  "earlierAttempts": [
+    "source-attempt-1/source-checks.json",
+    "source-attempt-2/source-checks.json",
+    "source-attempt-3/source-checks.json"
+  ],
+  "note": "The final run follows the labelled-parallel-edge correction found by the full catalogue. Earlier source checks and the rejected browser attempt remain separately identified.",
+  "finishedAt": "2026-12-05T17:34:52.486337+00:00",
+  "coreSHA256": "6e990490a0202ba707c8e0cccbc3564d2bc5de5f97daca31db78cb9e88df5508",
+  "bunTests": 734,
+  "bunAssertions": 20268,
+  "pythonTests": 491,
   "lint": {
     "errors": 0,
     "warnings": 24,
     "information": 22
-  },
-  "pythonTests": 491,
-  "documentationUpdatesDoNotChangeTestedSource": true
+  }
 }

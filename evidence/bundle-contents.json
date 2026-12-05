@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "d7ffaf94f27d1c8213d8b1393a746bcf5993b118899e483cf2a10550eadec30d",
-      "bytes": 423691,
+      "sha256": "6e990490a0202ba707c8e0cccbc3564d2bc5de5f97daca31db78cb9e88df5508",
+      "bytes": 423872,
       "buildInputs": [
         "src/browser.ts",
         "src/c4-boundaries.ts",
@@ -163,8 +163,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "4cebcd5d7e6183fdde8ad6a42a8b74fdcfef055d9b332894ff203b44d93e5c01",
-      "bytes": 423426,
+      "sha256": "c76c7d65faee65890f6c2aa8e49a618a6d8602d184fb76435bdec640d00a5088",
+      "bytes": 423607,
       "buildInputs": [
         "src/c4-boundaries.ts",
         "src/c4-geometry.ts",
