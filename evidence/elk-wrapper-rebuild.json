@@ -1,0 +1,20 @@
+{
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "offlineNpm": true,
+  "bundles": [
+    {
+      "version": "0.9.3",
+      "bytes": 1606238,
+      "sha256": "b0745abd7f23cd91690a1587e377edbe19fd7233c783300290936720546216d4",
+      "inputWorkerSHA256": "114c4f17aea4b297a2d3dd6c86bdfccb45e12040da964ea8f9766345fce4f538"
+    },
+    {
+      "version": "0.11.1",
+      "bytes": 1607470,
+      "sha256": "20dd2114d683ce758b3ce19bcc56e28a504a617b0d280f760407c37314631d0e",
+      "inputWorkerSHA256": "458fbe927f19d11d8d054e34b7587011b9a4d1ecbdfb688b60e491fbdfb2a8d7"
+    }
+  ],
+  "scope": "JavaScript wrappers assembled from the editable JS and the original published GWT worker."
+}
