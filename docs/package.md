@@ -87,8 +87,10 @@ scripts rather than relying on browser-specific `file:` module import rules:
 <script src="zugumi.js"></script>
 ```
 
-Copy the built files from `dist/` or use the recipient-facing runtime ZIP. This
-entry exposes `globalThis.Zugumi`. Load `beautiful-1.1.3.js` only when selecting
+From a source checkout, copy the SDK files from `dist/` and the pinned
+`comparison/vendor/mermaid-12.2.0.min.js` into the same delivery directory. The
+standard recipient-facing runtime ZIP already includes both. This entry
+exposes `globalThis.Zugumi`. Load `beautiful-1.1.3.js` only when selecting
 the Beautiful engine. Choose one SDK entry per browser world to avoid creating
 independent instances of the same rendering coordinator.
 

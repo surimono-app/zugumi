@@ -1,0 +1,136 @@
+{
+  "kind": "rc29-source-checks",
+  "version": "0.1.0-rc.29",
+  "sourceCommit": "277737bd50f1d19adb24d627d5837b5e3d2476cb",
+  "startedAt": "2026-12-05T17:23:07.583771+00:00",
+  "passed": true,
+  "commands": [
+    {
+      "name": "lint",
+      "command": [
+        "bun",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "seconds": 0.326,
+      "log": "source-logs/lint.log",
+      "logSHA256": "6b14c8ea2d010b94f9d6f986a10c9649c4c7c204fc3bcc07d28c4b294044e141",
+      "retainedFrom": "source-attempt-1/source-checks.json"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 1.159,
+      "log": "source-logs/typecheck.log",
+      "logSHA256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
+      "retainedFrom": "source-attempt-1/source-checks.json"
+    },
+    {
+      "name": "bun-tests",
+      "command": [
+        "bun",
+        "test"
+      ],
+      "exitCode": 0,
+      "seconds": 11.198,
+      "log": "source-logs/bun-tests.log",
+      "logSHA256": "3b9e2ffee3eec978531406cde1923298bb2f6fdf62292456af823a351f131d19",
+      "retainedFrom": "source-attempt-1/source-checks.json"
+    },
+    {
+      "name": "build",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "seconds": 1.684,
+      "log": "source-logs/build.log",
+      "logSHA256": "fabcd5a675d6afcd0951ffab004f0471a1ddd2449706a79fef4a7005ab049a50"
+    },
+    {
+      "name": "bundle-audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/inspect_bundle.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.39,
+      "log": "source-logs/bundle-audit.log",
+      "logSHA256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "seconds": 24.86,
+      "log": "source-logs/python-tests.log",
+      "logSHA256": "9e2fa6c63c0390ec695c09ab37e7cd6b0efd2aedab21dda3d17af583a833b9e1"
+    },
+    {
+      "name": "sdk-package",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/inspect_package.py",
+        "--output",
+        "/tmp/zugumi-rc29-delivery"
+      ],
+      "exitCode": 0,
+      "seconds": 2.147,
+      "log": "source-logs/sdk-package.log",
+      "logSHA256": "a716f7fe48b69155498862af10d963a100ad5facbfef029dbdde033c00474748"
+    },
+    {
+      "name": "runtime-package",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/package_runtime.py",
+        "/tmp/zugumi-rc29-delivery/zugumi-0.1.0-rc.29-runtime.zip"
+      ],
+      "exitCode": 0,
+      "seconds": 0.895,
+      "log": "source-logs/runtime-package.log",
+      "logSHA256": "bcf2816da0eb51263c0a414beba22425fc2f72b8253db9313c5c2b246253fba0"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 0.024,
+      "log": "source-logs/diff-check.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "preparationRetry": "The first Python run lacked the pinned browser executable override and the newly built bundle audit. Its failed record is retained at source-attempt-1/source-checks.json.",
+  "finishedAt": "2026-12-05T17:23:37.587317+00:00",
+  "coreSHA256": "d7ffaf94f27d1c8213d8b1393a746bcf5993b118899e483cf2a10550eadec30d",
+  "bunTests": 732,
+  "bunAssertions": 20264,
+  "lint": {
+    "errors": 0,
+    "warnings": 24,
+    "information": 22
+  },
+  "pythonTests": 491,
+  "documentationUpdatesDoNotChangeTestedSource": true
+}

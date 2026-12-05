@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "679e1f4b15d93735463e7925969185b98b830296b52616674b7c1f8b7fbae683",
-      "bytes": 419454,
+      "sha256": "d7ffaf94f27d1c8213d8b1393a746bcf5993b118899e483cf2a10550eadec30d",
+      "bytes": 423691,
       "buildInputs": [
         "src/browser.ts",
         "src/c4-boundaries.ts",
@@ -114,6 +114,7 @@
         "src/native-chart-profiles.ts",
         "src/native-er-clearance.ts",
         "src/native-er-comments.ts",
+        "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er.ts",
         "src/native-label-readability.ts",
@@ -162,8 +163,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "7487aa2d5ee0645133731d730f84d52f2233f276fe00a9bdf5868a0f85a4e056",
-      "bytes": 419189,
+      "sha256": "4cebcd5d7e6183fdde8ad6a42a8b74fdcfef055d9b332894ff203b44d93e5c01",
+      "bytes": 423426,
       "buildInputs": [
         "src/c4-boundaries.ts",
         "src/c4-geometry.ts",
@@ -239,6 +240,7 @@
         "src/native-chart-profiles.ts",
         "src/native-er-clearance.ts",
         "src/native-er-comments.ts",
+        "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er.ts",
         "src/native-label-readability.ts",
@@ -307,7 +309,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "ed078e95bcd0ef399401b8bff301fba64a738f696999fb2f67f3dad8617976a9",
+      "sha256": "56d8f25acfec872cc9118f7f71b59d8d7b0f32483ff26217105c5ab8895bc97f",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"
