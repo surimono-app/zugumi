@@ -115,6 +115,16 @@ at A4 and A5 in both browsers. `--only <stage-name>` is an explicitly partial
 run and cannot be reported as full acceptance. The pinned browser and font
 environment is required.
 
+These strict comparison commands target the recorded Linux environment. The
+connector comparison additionally needs the **Liberation Mono** regular font
+resolved by Fontconfig. The PDF generator embeds those original font bytes and
+reads their copyright notice from
+`/usr/share/doc/fonts-liberation/copyright`, the path supplied by the matching
+Debian/Ubuntu font package. It also uses Poppler's `pdffonts` utility. Install
+these inputs before the full run; merely installing Playwright does not supply
+the fonts, notices, or PDF inspection tools. The corresponding font identity is
+recorded in the focused comparison and checked again when generating proofs.
+
 The retained RC28 catalogue was measured before the MIT amendment. It remains
 unchanged. The runner verifies the separate byte comparison proving that the
 amendment only changed the original-code license banner and left executable
@@ -129,9 +139,11 @@ source tree without network access, credentials, or the full recovered history.
 
 ### Archived RC28 acceptance
 
-Build the current distribution and keep the actual RC27 `dist/` directory
-separately. The runner checks the baseline SHA-256 before executing and binds
-every stage to the current core bundle. It deliberately runs browser work in
+Run this section from the matching **RC28 source checkout restored from its
+handoff**, not from RC29. The archived runner intentionally rejects another
+package version. Build that RC28 distribution and keep the actual RC27 `dist/`
+directory separately. The runner checks the baseline SHA-256 before executing
+and binds every stage to that RC28 core bundle. It runs browser work in
 sequence so that parallel browser processes do not exhaust a small host.
 
 ```sh

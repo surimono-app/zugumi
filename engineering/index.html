@@ -10,7 +10,7 @@
 <script defer src="../comparison/catalog.js"></script><script defer src="../evidence/rc10/systems/editor-font.js"></script>
 <script defer src="../comparison/paper-diagnostics.js"></script><script defer src="editor.js"></script>
 </head><body>
-<header><div class="mast"><a class="brand" href="../evidence/rc19/index.html">図組 <small>Zugumi</small></a><nav><a href="../evidence/rc19/index.html">単語と条件見出しの見本帳</a><a href="../evidence/rc12/index.html">図種別の紙面見本</a><a href="../evidence/rc11/index.html">折り返しの検証</a></nav></div></header>
+<header><div class="mast"><a class="brand" href="../README.md">図組 <small>Zugumi</small></a><nav><a href="../examples/browser.html">English playground</a><a href="../docs/compatibility.md">Diagram support</a><a href="../docs/development.md#historical-archives">Archived evidence</a></nav></div></header>
 <main><h1>開発図を編集</h1>
 <form id="controls"><label>原稿<select id="sample"></select></label><label>描画方式<select id="engine"><option id="print-engine" value="print">図組 印刷向け</option><option value="standard">Mermaid 標準</option></select></label><label>紙面への調整<select id="fit"><option value="source">原稿指定／自動</option><option value="auto">自動で選ぶ</option><option value="fixed">指定寸法を維持</option></select></label><label id="orientation-field" hidden>図の向き<select id="orientation"><option value="source">原稿指定／維持</option><option value="preserve">原稿の向きを維持</option><option value="auto">縦横を比較して選ぶ</option></select></label><label>本文欄<select id="paper"><option>A4</option><option>A5</option></select></label></form>
 <div class="panels"><section class="source"><h2><label for="source">Mermaid原稿</label></h2><p id="purpose"></p><textarea id="source" spellcheck="false" autocapitalize="off" aria-describedby="status"></textarea>
@@ -20,5 +20,5 @@
 <p id="status" role="status">原稿を読み込んでいます。</p><p id="measures"></p>
 <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: The labelled scroll region supports keyboard panning at 150% zoom. -->
 <section class="scroller" aria-label="図の表示領域" tabindex="0"><div id="sheet"><img id="drawing" alt="" hidden></div></section>
-<div class="actions"><a id="svg" href="../evidence/rc10/systems/index.html" download hidden>紙面寸法のSVGを保存</a><button id="print" type="button" disabled>この紙面を印刷</button></div>
+<div class="actions"><a id="svg" download hidden>紙面寸法のSVGを保存</a><button id="print" type="button" disabled>この紙面を印刷</button></div>
 </section></div></main><style id="print-size"></style></body></html>
