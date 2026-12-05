@@ -182,7 +182,7 @@ export function terminalPoints(
   rule: number,
   balanced = true,
   sharedPorts?: ReadonlyMap<string, ReadonlySet<string>>,
-  alignBranches = false,
+  alignBranches: boolean | ReadonlySet<string> = false,
 ) {
   const starts = new Map<string, Term>(),
     ends = new Map<string, Term>();
@@ -276,7 +276,16 @@ export function terminalPoints(
     }
   }
   if (alignBranches)
-    alignPorts(ports, nodes, starts, ends, markerGap, rule, tracks);
+    alignPorts(
+      ports,
+      nodes,
+      starts,
+      ends,
+      markerGap,
+      rule,
+      tracks,
+      typeof alignBranches === "boolean" ? undefined : alignBranches,
+    );
   return { starts, ends };
 }
 
@@ -291,6 +300,7 @@ function alignPorts(
   gap: number,
   rule: number,
   tracks: ReadonlyMap<string, ReturnTrack>,
+  eligible?: ReadonlySet<string>,
 ) {
   interface Slot {
     side: Side;
@@ -353,6 +363,7 @@ function alignPorts(
     right: "left",
   } as const;
   for (const [id, from] of origins) {
+    if (eligible && !eligible.has(id)) continue;
     const to = destinations.get(id);
     if (!to || to.side !== opposite[from.side]) continue;
     const lo = Math.max(from.lo, to.lo),

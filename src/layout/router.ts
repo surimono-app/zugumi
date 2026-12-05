@@ -281,25 +281,79 @@ export function route(
     if (candidate && error instanceof PaperLayoutError) return candidate;
     throw error;
   }
-  if (candidate && quality) {
-    const before = routingQuality(ordinary);
+  const before = routingQuality(ordinary);
+  function acceptable(
+    trial: PlacedEdge[],
+    after: ReturnType<typeof routingQuality>,
+    departures?: ReadonlySet<string>,
+  ) {
     const previous = new Map(ordinary.map((edge) => [edge.id, edge]));
     // A return may need one extra corner to leave the reading-end face. Do
     // not trade away the simplicity of any ordinary connector to obtain it.
-    const bendsPreserved = candidate.every((edge) => {
+    const bendsPreserved = trial.every((edge) => {
       const old = previous.get(edge.id);
       return (
         old &&
-        edge.points.length <= old.points.length + (forward.has(edge.id) ? 1 : 0)
+        edge.points.length <=
+          old.points.length + (departures?.has(edge.id) ? 1 : 0)
       );
     });
-    if (
-      quality.crossings <= before.crossings &&
-      quality.contacts <= before.contacts &&
-      quality.shortApproaches <= before.shortApproaches &&
+    return (
+      after.crossings <= before.crossings &&
+      after.contacts <= before.contacts &&
+      after.shortApproaches <= before.shortApproaches &&
       bendsPreserved
+    );
+  }
+  if (candidate && quality && acceptable(candidate, quality, forward))
+    return candidate;
+  // Large manuscripts already receive two complete routing attempts above.
+  if (edges.length > 96) return ordinary;
+  const near = Math.max(1, options.strokeWidth * 2);
+  const tinyJogs = new Set<string>();
+  const nodes = new Map(packed.nodes.map((node) => [node.id, node]));
+  for (const edge of ordinary) {
+    if (
+      packed.tracks.has(edge.id) ||
+      edge.points.length < 4 ||
+      before.crowded.has(edge.id) ||
+      [edge.start, edge.end].some(
+        (id) =>
+          (nodes.get(id)?.paint.strokeWidth ?? 0) > options.strokeWidth + 0.001,
+      )
     )
-      return candidate;
+      continue;
+    const cross = horizontal(packed.directions.get(edge.id) ?? "TB")
+      ? "y"
+      : "x";
+    const distance = Math.abs(
+      edge.points[0][cross] - edge.points[edge.points.length - 1][cross],
+    );
+    if (distance > 0.001 && distance <= near) tinyJogs.add(edge.id);
+  }
+  // A broad alignment can alter unrelated routing choices. If it was
+  // rejected, retry only near-coincident ports on untouched connectors.
+  // Existing contacts stay put: straightening one can turn a corner contact
+  // into a crossing, even when the required movement is less than one pixel.
+  if (tinyJogs.size) {
+    try {
+      const trial = routeWithPorts(edges, packed, options, undefined, tinyJogs);
+      const after = routingQuality(trial);
+      if (
+        after.bends < before.bends &&
+        after.length <= before.length + 0.001 &&
+        acceptable(trial, after) &&
+        !geometryIssues({
+          ...packed,
+          direction: packed.directions.values().next().value ?? "TB",
+          markerSize: printMarkerSize(options.strokeWidth),
+          edges: trial,
+        }).length
+      )
+        return trial;
+    } catch (error) {
+      if (!(error instanceof PaperLayoutError)) throw error;
+    }
   }
   return ordinary;
 }
@@ -309,7 +363,10 @@ function routeWithPorts(
   packed: RoutingSpace,
   options: PaperLayoutOptions,
   forwardReturns?: ReadonlySet<string>,
-  alignBranches = options.balanceBranches,
+  alignBranches:
+    | boolean
+    | ReadonlySet<string>
+    | undefined = options.balanceBranches,
 ): PlacedEdge[] {
   const { width, height, directions } = packed;
   const balanced = packed.balanced ?? true;
