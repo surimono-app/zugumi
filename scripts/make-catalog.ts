@@ -1,4 +1,5 @@
 import { writeFile } from "node:fs/promises";
+import { releaseOverrides } from "./release-overrides";
 
 const root = new URL("../", import.meta.url);
 const list = [
@@ -198,6 +199,24 @@ for (const folder of [
         new URL(`fixtures/${folder}/${item.id}.mmd`, root),
       ).text(),
     });
+}
+const { version } = await Bun.file(new URL("package.json", root)).json();
+const release = /^\d+\.\d+\.\d+-rc\.(\d+)$/.exec(version);
+if (release) {
+  const metadata = Bun.file(
+    new URL(`fixtures/release-overrides/rc${release[1]}.json`, root),
+  );
+  if (await metadata.exists()) {
+    const changes = releaseOverrides(
+      version,
+      development.map((item) => item.id.slice(4)),
+      await metadata.json(),
+    );
+    for (const item of development) {
+      const caption = changes.get(item.id.slice(4))?.caption;
+      if (caption !== undefined) item.purpose = caption;
+    }
+  }
 }
 const { cases } = (await Bun.file(
   new URL("fixtures/coverage/manifest.json", root),

@@ -2,11 +2,40 @@
 
 import argparse
 from collections import Counter
+from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 
 from browser_env import ROOT, browser_session, clean_consumer, write_json
+
+
+def apply_release_overrides(rows, *, root=None, version=None):
+    """Update current expectations without changing historical manifests or sources."""
+    root = ROOT if root is None else Path(root)
+    version = version or json.loads((root / "package.json").read_text())["version"]
+    match = re.fullmatch(r"\d+\.\d+\.\d+-rc\.(\d+)", version)
+    path = root / "fixtures/release-overrides" / ("rc" + match[1] + ".json") if match else None
+    result = deepcopy(rows)
+    if path is None or not path.exists():
+        return result
+    overlay = json.loads(path.read_text())
+    if overlay.get("schemaVersion") != 1 or overlay.get("version") != version or not isinstance(overlay.get("cases"), dict):
+        raise ValueError("Release metadata must identify the current package version")
+    by_id = {row["id"]: row for row in result}
+    for identifier, values in overlay["cases"].items():
+        if identifier not in by_id or not isinstance(values, dict) or set(values) - {"caption", "expectedWarnings", "allowPaperOverflow"}:
+            raise ValueError("Release metadata may change only known manuscript expectations: " + identifier)
+        if "caption" in values and not isinstance(values["caption"], str):
+            raise ValueError("Release captions must be strings")
+        if "allowPaperOverflow" in values and (not isinstance(values["allowPaperOverflow"], list) or any(paper not in ("A4", "A5") for paper in values["allowPaperOverflow"])):
+            raise ValueError("Release overflow expectations must name A4 or A5")
+        warnings = values.get("expectedWarnings", {})
+        if not isinstance(warnings, dict) or any(paper not in ("A4", "A5") or not isinstance(codes, list) or any(not isinstance(code, str) for code in codes) for paper, codes in warnings.items()):
+            raise ValueError("Release warning expectations must contain paper-specific code lists")
+        by_id[identifier].update(deepcopy(values))
+    return result
 
 
 def documents():
@@ -32,7 +61,7 @@ def documents():
                     .as_posix(),
                 }
             )
-    return result
+    return apply_release_overrides(result)
 
 
 RENDER = """async a => {

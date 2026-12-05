@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-rc.29",
+  "cases": {
+    "er-fit-authored-break-lr": {
+      "caption": "Authored heading rows remain intact while the attribute layout fits both A4 and A5. Relationship endpoints, cardinalities, direction, and the accepted text-size floor are preserved.",
+      "allowPaperOverflow": []
+    },
+    "seq-lane-right-both": {
+      "caption": "Natural identifier boundaries clear the A5 condition captions without smaller type or new message contacts. The existing A4 drawing remains unchanged.",
+      "expectedWarnings": {}
+    },
+    "seq-lane-remote-control": {
+      "caption": "The A5 condition captions use natural identifier boundaries while retaining the width and arrowhead clearance required by remote messages. Both paper sizes preserve endpoints and text size without the earlier readability warning.",
+      "expectedWarnings": {}
+    }
+  }
+}
