@@ -267,6 +267,7 @@ describe("Request values belong to the call that submitted them", () => {
         "sequenceDiagram\nA->>B: Queued manuscript",
       ]);
       expect(renderer.configurations[0].fontFamily).toBe("Host Alpha");
+      if (result.ok) throw new Error("The test provider must reject its parse");
       expect(result.diagnostics[0].code).toBe("syntax-error");
     } finally {
       queue.resolve();
