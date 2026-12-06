@@ -110,7 +110,10 @@ For recognized class chains, automatic member wrapping reserves an explicit
 explicit-padding layout is not uniformly shrunk again to make it fit: a diagram
 that is still too tall reports the normal page overflow. The host's
 `paper.plannedScale` still applies to its physical dimensions. Default class
-padding and fixed layouts retain their existing behavior. The automatic ER
+padding and fixed layouts retain their existing behavior. With
+`nativeOrientation: "auto"`, a fitting direction can win at the same text
+size when both explicit-padding candidates pass the existing quality guards.
+The automatic ER
 cell-spacing repair is enabled only when no explicit padding is supplied;
 unsupported native structures keep their guarded result.
 

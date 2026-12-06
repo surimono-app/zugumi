@@ -109,6 +109,7 @@ import {
   nativePaddingKey,
   nativeThemeConfig,
 } from "./native-theme";
+import { protectTimelineTitle } from "./native-timeline-title";
 import {
   describeNativeTrial,
   type NativeCandidateTrial,
@@ -787,6 +788,8 @@ export async function drawStandardDiagram(
                   if (type === "journey") fitJourneyLabels(svg, print);
                   if (type === "timeline") {
                     spaceTimelineSections(svg);
+                    if (paper && fit !== "fixed" && paddingPx === undefined)
+                      protectTimelineTitle(svg, source, paper);
                     // WebKit and Chromium otherwise rasterize the timeline text in PDF.
                     for (const event of svg.querySelectorAll<SVGElement>(
                       ".eventWrapper",
@@ -1166,6 +1169,16 @@ export async function drawStandardDiagram(
                     ...rotated.placement,
                     smallestTextPt: comparisonTextPt(rotated),
                   },
+                  type === "classDiagram" &&
+                    paddingPx !== undefined &&
+                    hasExplicitClassPadding(drawing.svg) &&
+                    hasExplicitClassPadding(rotated.svg)
+                    ? {
+                        baseFits: drawing.placement.scale >= paper.plannedScale,
+                        candidateFits:
+                          rotated.placement.scale >= paper.plannedScale,
+                      }
+                    : undefined,
                 )
               ) {
                 drawing = rotated;

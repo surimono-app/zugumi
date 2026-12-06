@@ -116,6 +116,37 @@ const readable = {
   reasons: [],
 };
 
+test("an explicit fit tie-break preserves text size and every existing quality gate", () => {
+  const base = { ...clean, smallestTextPt: 9, readability: readable };
+  const fit = { baseFits: false, candidateFits: true };
+  expect(preferNativeCandidate(base, base)).toBe(false);
+  expect(preferNativeCandidate(base, base, fit)).toBe(true);
+  for (const limits of [
+    { baseFits: true, candidateFits: true },
+    { baseFits: false, candidateFits: false },
+    { baseFits: true, candidateFits: false },
+  ])
+    expect(preferNativeCandidate(base, base, limits)).toBe(false);
+  for (const change of [
+    { textKey: "missing" },
+    { textCount: 201 },
+    { outsideLabels: 1 },
+    { overfullLabels: 1 },
+    { overlappingLabels: 1 },
+    { overlappingLabels: null },
+    { smallestTextPt: 8.99 },
+    { smallestTextPt: undefined },
+    { smallestTextPt: Number.NaN },
+    { readability: { ...readable, wordSplits: 1 } },
+    { readability: { ...readable, stackedLabels: 1 } },
+    { readability: { ...readable, complete: false } },
+    { readability: { ...readable, signature: "different labels" } },
+  ])
+    expect(preferNativeCandidate(base, { ...base, ...change }, fit)).toBe(
+      false,
+    );
+});
+
 test("同じ文字寸法で不自然な単語分断や縦積みを解消する候補を採用する", () => {
   for (const issue of [{ wordSplits: 1 }, { stackedLabels: 1 }]) {
     const base = {

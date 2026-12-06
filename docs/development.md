@@ -104,6 +104,21 @@ python scripts/make_rc31_report.py \
   --output evidence/rc31 --pdf
 ```
 
+The additional timeline title comparison is separate from the 22-stage run.
+Use the same final distribution and repeat this command with `--browser webkit`
+and a different output directory for the second engine:
+
+```sh
+python tests/inspect_timeline_title_clearance.py \
+  --previous-dist /path/to/rc30/dist --dist dist \
+  --browser chromium --output evidence/rc31/my-timeline-chromium
+```
+
+This inspection reloads each standalone SVG, isolates the title and main axis
+into separate raster masks, and checks their painted contact. It also verifies
+that only the recognized axis's start changed, with fixed layouts, explicit
+padding, missing titles and uncertain geometry retained as controls.
+
 The compact handoff includes `baselines/rc30/dist` and `baselines/rc29/dist`.
 The original RC27 distribution remains separate for historical packaging
 checks. The public source retains the final RC30 catalogue records with their

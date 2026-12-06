@@ -210,6 +210,7 @@ export function nativeLabelGeometry(
 export function preferNativeCandidate(
   base: InkGeometry & Pick<NativePlacement, "smallestTextPt">,
   compact: InkGeometry & Pick<NativePlacement, "smallestTextPt">,
+  sameSizeFit?: { baseFits: boolean; candidateFits: boolean },
 ): boolean {
   const c4Fields = [
     "captionFrameContacts",
@@ -262,6 +263,14 @@ export function preferNativeCandidate(
     base.sequenceCaptionsCrowded === true &&
     comparableReading &&
     lessNarrowSequenceCaptions(baseReading, candidateReading);
+  // Explicit padding can forbid uniform fitting. Its caller may prefer an
+  // actually fitting layout at the same text size, after every quality gate.
+  // Ordinary candidates retain the existing comparison when this is absent.
+  const betterFit =
+    sameSizeFit?.baseFits === false &&
+    sameSizeFit.candidateFits === true &&
+    Number.isFinite(base.smallestTextPt) &&
+    Number.isFinite(compact.smallestTextPt);
   return (
     !!c4Safe &&
     readingSafe &&
@@ -287,7 +296,8 @@ export function preferNativeCandidate(
       (lessJapaneseWrapping &&
         compact.smallestTextPt >= base.smallestTextPt - 0.0001) ||
       (lessJapaneseConditionWrapping &&
-        compact.smallestTextPt >= base.smallestTextPt - 0.0001))
+        compact.smallestTextPt >= base.smallestTextPt - 0.0001) ||
+      (betterFit && compact.smallestTextPt >= base.smallestTextPt - 0.0001))
   );
 }
 
