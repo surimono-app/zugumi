@@ -25,9 +25,7 @@
     "seq-height-authored-branches": {
       "caption": "The A5 nested condition captions retain every authored line and blank row while clearing the earlier tab overlap and caption contacts at approximately 9 pt. A4 retains its existing 12 pt layout and geometry warning rather than selecting a smaller-text alternative. Fixed layout and explicit padding remain unchanged.",
       "expectedWarnings": {
-        "A4": [
-          "native-label-geometry"
-        ]
+        "A4": ["native-label-geometry"]
       }
     },
     "er-fit-branch-lr": {
