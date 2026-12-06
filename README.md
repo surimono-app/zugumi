@@ -6,7 +6,7 @@ Zugumi lays out diagrams for a real text area, such as an A4 or A5 page, while p
 
 The project is a **v0.1 release candidate**. It runs offline after its JavaScript assets and fonts are available. A host application does not need Node.js, Bun, a server, or a remote rendering service at runtime.
 
-[Host API](docs/api.md) · [Layout recipes](docs/layout-recipes.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC33 changes](docs/releases/rc33.md)
+[Host API](docs/api.md) · [Layout recipes](docs/layout-recipes.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC34 changes](docs/releases/rc34.md)
 
 ## What it does
 
@@ -113,7 +113,7 @@ Explicit host options take precedence over manuscript options. Page dimensions, 
 
 The source repository retains the development fixtures and license sources. The RC27 baseline includes 26 supported declaration families and 360 engineering manuscripts. Historical acceptance reports, original design documents, and large rendered artifacts remain in the full-history handoff. These earlier records describe their own releases only; they are not a claim that later source changes reran those checks.
 
-RC33 preserves larger A4 sequence text while creating space for long conditions and nested frames. It also fits a supported four-table ER branch and a bounded three-table cycle into A5 using complete attribute records with measured padding. See [the release notes](docs/releases/rc33.md) for behavior and retained limits, and [the source export guide](docs/public-source.md) for the public-tree policy. Earlier [RC32 changes](docs/releases/rc32.md), [RC31 changes](docs/releases/rc31.md), [RC30 changes](docs/releases/rc30.md), [RC29 changes](docs/releases/rc29.md), and [RC28 changes](docs/releases/rc28.md) remain documented separately.
+RC34 improves A5 sequence tab padding without reducing physical type, fits a bounded two-state horizontal chain by relocating its terminal markers, preserves every repeated call in supported C4Dynamic sources, and gives selected C4 captions more room while retaining their authored offsets. See [the release notes](docs/releases/rc34.md) for behavior and retained limits, and [the source export guide](docs/public-source.md) for the public-tree policy. Earlier [RC33 changes](docs/releases/rc33.md), [RC32 changes](docs/releases/rc32.md), [RC31 changes](docs/releases/rc31.md), [RC30 changes](docs/releases/rc30.md), [RC29 changes](docs/releases/rc29.md), and [RC28 changes](docs/releases/rc28.md) remain documented separately.
 
 Maintained guides and new contributions use English. Japanese layout fixtures remain in the source repository. Original Japanese design and release records remain unchanged in the historical handoff.
 

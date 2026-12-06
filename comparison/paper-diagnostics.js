@@ -64,6 +64,8 @@
     "er-readable": "表の説明幅を調整",
     "state-layout": "状態の配置を比較",
     "sequence-fragments": "区間と列幅を調整",
+    "sequence-tab-padding": "条件タブの余白を調整",
+    "c4-authored-captions": "指定位置を保って図形の間隔を調整",
   };
   function showReadability(host, layout) {
     const audit = layout?.readability;

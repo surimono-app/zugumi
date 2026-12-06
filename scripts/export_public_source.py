@@ -43,6 +43,8 @@ RETAINED_EVIDENCE = frozenset({
     "evidence/rc31/acceptance-1/development-webkit.json",
     "evidence/rc32/acceptance-2/development-chromium.json",
     "evidence/rc32/acceptance-2/development-webkit.json",
+    "evidence/rc33/acceptance-2/development-chromium.json",
+    "evidence/rc33/acceptance-2/development-webkit.json",
     "evidence/rc28/license-mit/verification.json",
     "evidence/rc28/license-mit/payload-comparison.json",
     "evidence/rc28/license-mit/package-check.json",

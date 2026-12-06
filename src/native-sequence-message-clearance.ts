@@ -335,6 +335,11 @@ export function measureSequenceMessageInk(
     if (graphics.length > 2048) return;
     const ink = new Map<SVGGraphicsElement, SequenceMessageBox>();
     const markerInk: SequenceMessageBox[] = [];
+    const markerOwners: {
+      element: SVGGraphicsElement;
+      end: "marker-start" | "marker-end";
+      box: SequenceMessageBox;
+    }[] = [];
     const styles = new Map<Element, string>();
     const appearance = (element: Element) => {
       const style = getComputedStyle(element);
@@ -527,11 +532,16 @@ export function measureSequenceMessageInk(
             bottom: y + markerRadius,
           });
         }
+        markerOwners.push({
+          element,
+          end: name as "marker-start" | "marker-end",
+          box: markerInk[markerInk.length - 1],
+        });
       }
       ink.set(element, bounds);
       styles.set(element, appearance(element));
     }
-    return { ...geometry, ink, markerInk, styles, appearance };
+    return { ...geometry, ink, markerInk, markerOwners, styles, appearance };
   } catch {
     return;
   }

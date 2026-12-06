@@ -1,9 +1,22 @@
 import {
+  type C4AuthoredCaptionPlan,
+  type C4AuthoredSnapshot,
+  c4AuthoredCandidateFits,
+  c4AuthoredCaptionPlan,
+  captureC4AuthoredCaptions,
+  sameC4AuthoredDrawing,
+} from "./c4-authored-captions";
+import {
   fitC4Viewport,
   positionC4BoundaryLabels,
   positionC4RelationLabels,
 } from "./c4-boundaries";
 import { auditC4Geometry, type C4GeometryAudit } from "./c4-geometry";
+import {
+  assertC4OccurrenceSvg,
+  prepareC4OccurrenceRoutes,
+} from "./c4-occurrence-routes";
+import { c4OccurrencePlan, renderC4Occurrences } from "./c4-occurrences";
 import { routeC4Relations } from "./c4-routes";
 import { assertC4RelationsPreserved, c4CompactSource } from "./c4-source";
 import { abortable } from "./cancel";
@@ -100,6 +113,11 @@ import {
 } from "./native-sequence-participants";
 import { clearSequenceSelfMessageInk } from "./native-sequence-self-clearance";
 import {
+  measureSequenceTabInsets,
+  preferSequenceTabCandidate,
+  type SequenceTabInsets,
+} from "./native-sequence-tabs";
+import {
   stateIdentifierWidth,
   stateLabelCandidate,
   stateLayoutAlternativeEligible,
@@ -111,6 +129,7 @@ import {
 } from "./native-state-geometry";
 import { protectStateLabelInk } from "./native-state-label-background";
 import { stateLabelsNeedRoom } from "./native-state-reading";
+import { compactStateTerminals } from "./native-state-terminals";
 import {
   markNativePrint,
   nativePaddingKey,
@@ -165,6 +184,8 @@ export interface StandardDiagramRequest {
    * The returned SVG retains natural units. */
   paper?: PaperInput;
   paperFit?: "fixed" | "auto";
+  /** Physical body floor for optional print candidates; absent keeps 8 pt. */
+  minFontSizePt?: number;
   nativeOrientation?: NativeOrientation;
   signal?: AbortSignal;
 }
@@ -369,7 +390,6 @@ export async function drawStandardDiagram(
         "source",
         "この図種は印刷用の静的SVGに対応していません。原稿先頭の図種を確認してください。",
       );
-    if (type.startsWith("C4")) assertC4RelationsPreserved(source);
     if (
       /^\s*%%\{|^\s*---\s*$|^\s*(?:click|links?|href|callback)\s/im.test(source)
     )
@@ -406,6 +426,12 @@ export async function drawStandardDiagram(
       request.paperFit ??
       (hints?.ok ? hints.value.options.paperFit : undefined) ??
       "auto";
+    const c4Occurrences =
+      print && paper && fit !== "fixed" && type === "C4Dynamic"
+        ? c4OccurrencePlan(source)
+        : undefined;
+    if (type.startsWith("C4") && !c4Occurrences)
+      assertC4RelationsPreserved(source);
     const orientation =
       request.nativeOrientation ??
       (hints?.ok ? hints.value.options.nativeOrientation : undefined) ??
@@ -441,6 +467,7 @@ export async function drawStandardDiagram(
       fontFamily: request.fontFamily,
       paper,
       paperFit: fit,
+      minFontSizePt: request.minFontSizePt,
       nativeOrientation: orientation,
       signal: request.signal,
     };
@@ -478,23 +505,30 @@ export async function drawStandardDiagram(
             sequenceProfile: "standard" | "fragments" = "standard",
             stateLayout?: "dagre",
             retainedSequenceTextSize?: number,
+            prepareSequenceTabs = false,
+            authoredC4?: C4AuthoredCaptionPlan,
           ) => {
-            const strategy: NativeTrialStrategy = !compact
-              ? "standard"
-              : stateLayout
-                ? "state-layout"
-                : sequenceProfile === "fragments"
-                  ? "sequence-fragments"
-                  : erProfile === "readable"
-                    ? "er-readable"
-                    : displaySource !== source
-                      ? "direction"
-                      : refine
-                        ? "wrapped"
-                        : "compact";
+            const strategy: NativeTrialStrategy = authoredC4
+              ? "c4-authored-captions"
+              : !compact
+                ? "standard"
+                : prepareSequenceTabs
+                  ? "sequence-tab-padding"
+                  : stateLayout
+                    ? "state-layout"
+                    : sequenceProfile === "fragments"
+                      ? "sequence-fragments"
+                      : erProfile === "readable"
+                        ? "er-readable"
+                        : displaySource !== source
+                          ? "direction"
+                          : refine
+                            ? "wrapped"
+                            : "compact";
             const trialIndex = trials.length;
             trials.push({ strategy, selected: false, rendered: false });
             const config = standardDiagramConfig(request.fontFamily, compact);
+            if (authoredC4) config.c4.c4ShapeMargin = authoredC4.marginPx;
             if (print) {
               const nativeTheme = nativeThemeConfig(print);
               const profile = paper
@@ -715,7 +749,15 @@ export async function drawStandardDiagram(
               }
             }
             if (request.signal?.aborted) throw aborted();
-            const drawing = await api.render(diagramId(), renderSource, holder);
+            const drawing = c4Occurrences
+              ? await renderC4Occurrences(
+                  api,
+                  diagramId(),
+                  renderSource,
+                  holder,
+                  c4Occurrences,
+                )
+              : await api.render(diagramId(), renderSource, holder);
             if (request.signal?.aborted) throw aborted();
             let geometry: ReturnType<typeof nativeLabelGeometry> | undefined;
             let sequenceCaptionsClear: boolean | undefined;
@@ -726,6 +768,9 @@ export async function drawStandardDiagram(
             let sequenceIdentifiersReflowed = false;
             let sequenceColumnsReflowed = false;
             let sequenceCaptionsCrowded = false;
+            let sequenceTabInsets: SequenceTabInsets | undefined;
+            let c4AuthoredNative: C4AuthoredSnapshot | undefined;
+            let c4AuthoredFinal: C4AuthoredSnapshot | undefined;
             const normalized = normalizeSvg(drawing.svg, {
               nativeType: type,
               measureNative: !!print,
@@ -741,6 +786,14 @@ export async function drawStandardDiagram(
                     else if (ganttPlan) fitGanttLabels(svg, ganttPlan, print);
                   }
                   markNativePrint(svg, print);
+                  if (
+                    type === "stateDiagram-v2" &&
+                    stateLayout === "dagre" &&
+                    paper &&
+                    fit !== "fixed" &&
+                    paddingPx === undefined
+                  )
+                    compactStateTerminals(svg, source, paper);
                   if (type === "stateDiagram-v2" && fit !== "fixed")
                     protectStateLabelInk(svg, source, print.paper);
                   auditChartLabels(svg, type, displaySource);
@@ -780,8 +833,12 @@ export async function drawStandardDiagram(
                     fit !== "fixed"
                   ) {
                     if (
-                      retainedSequenceTextSize &&
-                      !fitSequenceRetainedTextBoxes(svg, source)
+                      (retainedSequenceTextSize || prepareSequenceTabs) &&
+                      !fitSequenceRetainedTextBoxes(
+                        svg,
+                        source,
+                        prepareSequenceTabs ? "tabs" : "all",
+                      )
                     )
                       throw Error(
                         "Retained sequence text does not fit its native boxes.",
@@ -798,7 +855,7 @@ export async function drawStandardDiagram(
                       svg,
                       source,
                       print.paper,
-                      retainedSequenceTextSize ? 4 : 2,
+                      retainedSequenceTextSize || prepareSequenceTabs ? 4 : 2,
                     );
                     if (paddingPx === undefined) {
                       redistributeSequenceMessageColumns(
@@ -827,6 +884,26 @@ export async function drawStandardDiagram(
                     clearSequenceSelfMessageInk(svg, source);
                   }
                   if (type.startsWith("C4")) {
+                    if (authoredC4) {
+                      c4AuthoredNative = captureC4AuthoredCaptions(
+                        svg,
+                        authoredC4,
+                        true,
+                      );
+                      if (!c4AuthoredNative)
+                        throw Error(
+                          "The authored C4 candidate could not be bound to its source.",
+                        );
+                    }
+                    if (
+                      c4Occurrences &&
+                      !prepareC4OccurrenceRoutes(svg, c4Occurrences)
+                    )
+                      throw new EngineError(
+                        "c4-repeated-relation",
+                        "svg.relations",
+                        "C4 relation occurrence geometry could not be preserved.",
+                      );
                     positionC4BoundaryLabels(svg, refine);
                     if (fit !== "fixed") routeC4Relations(svg);
                     if (fit !== "fixed")
@@ -873,9 +950,18 @@ export async function drawStandardDiagram(
                   spaceGanttTicks(svg);
               },
               observe: (svg) => {
+                if (authoredC4) {
+                  c4AuthoredFinal = captureC4AuthoredCaptions(svg, authoredC4);
+                  if (!sameC4AuthoredDrawing(c4AuthoredNative, c4AuthoredFinal))
+                    throw Error(
+                      "The authored C4 caption or relationship geometry changed.",
+                    );
+                }
+                if (c4Occurrences) assertC4OccurrenceSvg(svg, c4Occurrences);
                 if (paper) {
                   geometry = nativeLabelGeometry(svg, type);
                   if (type === "sequenceDiagram") {
+                    sequenceTabInsets = measureSequenceTabInsets(svg, source);
                     sequenceCaptionsInkClear =
                       sequenceCaptionsAvoidSequenceInk(svg);
                     sequenceCaptionsClear = sequenceColumnsReflowed
@@ -933,6 +1019,8 @@ export async function drawStandardDiagram(
               sequenceIdentifiersReflowed,
               sequenceColumnsReflowed,
               sequenceCaptionsCrowded,
+              sequenceTabInsets,
+              c4AuthoredFinal,
               trialIndex,
             };
           };
@@ -1195,6 +1283,124 @@ export async function drawStandardDiagram(
                   )
                 ) {
                   drawing = fragments;
+                  profile = "compact";
+                }
+              } catch (error) {
+                if (request.signal?.aborted) throw error;
+              }
+            }
+          }
+          // Keep every established fragment candidate. A separate ordinary-type
+          // trial prepares only the keyword tabs; changing participant widths
+          // here can remove a safe A5 layout before its captions are measured.
+          if (
+            print &&
+            paper &&
+            type === "sequenceDiagram" &&
+            fit !== "fixed" &&
+            paddingPx === undefined &&
+            source.length <= 8192 &&
+            initialTextCount <= 96 &&
+            drawing.geometry &&
+            drawing.placement &&
+            drawing.sequenceTabInsets &&
+            drawing.placement.smallestTextPt !== undefined &&
+            drawing.placement.smallestTextPt <=
+              Math.max(
+                print.nodeSizePx,
+                print.edgeSizePx,
+                print.headingSizePx,
+              ) *
+                0.75 *
+                paper.plannedScale +
+                0.1 &&
+            drawing.sequenceTabInsets.minimumInsetPx *
+              drawing.placement.scale *
+              0.75 <
+              drawing.placement.smallestTextPt * 0.2
+          ) {
+            considered++;
+            try {
+              const padded = await draw(
+                true,
+                true,
+                source,
+                "compact",
+                "fragments",
+                undefined,
+                undefined,
+                true,
+              );
+              if (
+                padded.geometry &&
+                padded.placement &&
+                safeSequenceColumns(drawing, padded) &&
+                safeSequenceCaptionRefinement(drawing, padded) &&
+                preferSequenceTabCandidate(
+                  {
+                    ...drawing.geometry,
+                    ...drawing.placement,
+                    tabs: drawing.sequenceTabInsets,
+                  },
+                  {
+                    ...padded.geometry,
+                    ...padded.placement,
+                    tabs: padded.sequenceTabInsets,
+                  },
+                )
+              ) {
+                drawing = padded;
+                profile = "compact";
+              }
+            } catch (error) {
+              if (request.signal?.aborted) throw error;
+            }
+          }
+          // An authored caption keeps its native offset. Compare spare node
+          // spacing, and an unconfigured pair's row arrangement, as a separate
+          // trial. A failed or non-fitting alternative retains every prior one.
+          if (
+            print &&
+            paper &&
+            type === "C4Container" &&
+            fit !== "fixed" &&
+            paddingPx === undefined &&
+            drawing.geometry?.c4Audit?.complete &&
+            drawing.geometry.c4Audit.captionNodeContacts > 0 &&
+            drawing.placement
+          ) {
+            const plan = c4AuthoredCaptionPlan(source);
+            if (plan) {
+              considered++;
+              try {
+                const candidate = await draw(
+                  false,
+                  false,
+                  plan.displaySource,
+                  "compact",
+                  "standard",
+                  undefined,
+                  undefined,
+                  false,
+                  plan,
+                );
+                if (
+                  candidate.geometry &&
+                  candidate.placement &&
+                  candidate.c4AuthoredFinal &&
+                  c4AuthoredCandidateFits(
+                    drawing.placement.smallestTextPt,
+                    candidate.smallestTextPt,
+                    candidate.viewBox,
+                    paper,
+                    request.minFontSizePt,
+                  ) &&
+                  preferNativeCandidate(
+                    { ...drawing.geometry, ...drawing.placement },
+                    { ...candidate.geometry, ...candidate.placement },
+                  )
+                ) {
+                  drawing = candidate;
                   profile = "compact";
                 }
               } catch (error) {

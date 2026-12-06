@@ -1,6 +1,7 @@
 """Exercise the handoff on a small independent Git history, without browsers."""
 
 import hashlib
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
@@ -336,6 +337,18 @@ class OssHandoffPackageTests(unittest.TestCase):
             hashes[name] = handoff.sha_file(self.repo / name)
         return hashes
 
+    def rc33_catalogues(self, core=None):
+        hashes = {}
+        for engine in ("chromium", "webkit"):
+            name = f"evidence/rc33/acceptance-2/development-{engine}.json"
+            self.write(name, json.dumps({
+                "version": "0.1.0-rc.33", "coreSHA256": core or handoff.RC33_CORE_SHA256,
+                "strictEnvironment": True, "browser": {"engine": engine},
+                "cases": [{"id": "fictional", "minPt": 9}],
+            }))
+            hashes[name] = handoff.sha_file(self.repo / name)
+        return hashes
+
     def test_comparison_distribution_rejects_wrong_license_baseline_without_replacing_deliveries(self):
         comparison = self.baseline_distribution("comparison-dist", b"RC28 before the MIT amendment")
         self.output.mkdir()
@@ -453,7 +466,7 @@ class OssHandoffPackageTests(unittest.TestCase):
 
     def test_future_release_cannot_silently_package_an_outdated_comparison_distribution(self):
         comparison = self.baseline_distribution("outdated-dist", b"fixture old baseline")
-        self.write("package.json", json.dumps({"version": "0.1.0-rc.34"}))
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.35"}))
         self.commit("Unknown next comparison contract")
         with self.assertRaisesRegex(ValueError, "No comparison distribution is pinned"):
             self.package(comparison_dist=comparison)
@@ -822,6 +835,160 @@ class OssHandoffPackageTests(unittest.TestCase):
         directory = self.baseline_distribution("unrequested-rc31", b"fixture RC31")
         with self.assertRaisesRegex(ValueError, "No RC31 regression distribution is pinned"):
             self.package(rc31_regression_dist=directory)
+        self.assertFalse(self.output.exists())
+
+    def test_rc34_pins_and_stage_roles_match_the_acceptance_runner(self):
+        import reproduce_rc34 as runner
+
+        comparison = handoff.comparison_baseline_for(runner.VERSION)
+        self.assertEqual(comparison["version"], runner.BASELINE_VERSION)
+        self.assertEqual(comparison["coreSHA256"], runner.BASELINE_CORE)
+        self.assertEqual(comparison["catalogueSHA256"], {
+            f"evidence/rc33/acceptance-2/development-{engine}.json": checksum
+            for engine, checksum in runner.CATALOGUE_SHA256.items()
+        })
+        for baseline in (handoff.regression_baseline_for(runner.VERSION),
+                         handoff.rc30_regression_baseline_for(runner.VERSION),
+                         handoff.rc31_regression_baseline_for(runner.VERSION),
+                         handoff.rc32_regression_baseline_for(runner.VERSION)):
+            release = baseline["release"]
+            self.assertEqual(baseline["coreSHA256"], runner.HISTORICAL_CORES[release])
+            self.assertEqual(baseline["stages"], [
+                name for name, _, role in runner.FOCUSED_STAGES if role == release
+            ])
+            self.assertEqual(baseline["runner"], "scripts/reproduce_rc34.py")
+
+    def test_rc34_retains_six_baseline_roles_and_exact_final_rc33_catalogues(self):
+        releases = ("rc27", "rc29", "rc30", "rc31", "rc32", "rc33")
+        data = {release: f"fixture exact {release} core".encode() for release in releases}
+        directories = {release: self.baseline_distribution(release, value) for release, value in data.items()}
+        hashes = {release: hashlib.sha256(value).hexdigest() for release, value in data.items()}
+        catalogues = self.rc33_catalogues(hashes["rc33"])
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.34"}))
+        self.write("evidence/rc34/acceptance.json", '{"completeAcceptance":true}')
+        omitted = ("evidence/rc33/report.json", "evidence/rc33/acceptance-1/development-chromium.json")
+        for name in omitted:
+            self.write(name, '{"historical":true}')
+        self.commit("Prepare RC34 with distinct historical regression builds")
+        with ExitStack() as patches:
+            for release, checksum in hashes.items():
+                patches.enter_context(patch.object(handoff, release.upper() + "_CORE_SHA256", checksum))
+            patches.enter_context(patch.object(handoff, "RC33_CATALOGUE_SHA256", catalogues))
+            result = self.package(previous_dist=directories["rc27"], comparison_dist=directories["rc33"],
+                regression_dist=directories["rc29"], rc30_regression_dist=directories["rc30"],
+                rc31_regression_dist=directories["rc31"], rc32_regression_dist=directories["rc32"])
+        self.assertEqual(result["baseline"]["commit"], self.baseline)
+        for path in self.artifacts("0.1.0-rc.34"):
+            with ZipFile(path) as archive:
+                self.assert_checksums(archive)
+                name = "HANDOFF.json" if path.name.endswith("compact-source.zip") else "MANIFEST.json"
+                record = json.loads(archive.read(name))
+                for key, release in (("baseline", "rc27"), ("comparisonBaseline", "rc33"),
+                                     ("regressionBaseline", "rc29"), ("rc30RegressionBaseline", "rc30"),
+                                     ("rc31RegressionBaseline", "rc31"), ("rc32RegressionBaseline", "rc32")):
+                    self.assertEqual(record[key]["version"], "0.1.0-" + release.replace("rc", "rc."))
+                    self.assertEqual(record[key]["coreSHA256"], hashes[release])
+                    if key != "baseline":
+                        self.assertEqual(record[key]["runner"], "scripts/reproduce_rc34.py")
+                self.assertEqual(record["comparisonBaseline"]["catalogueSHA256"], catalogues)
+                self.assertEqual(record["regressionBaseline"]["stages"], ["class-authored-titles", "native-provider-errors"])
+                self.assertEqual(record["rc31RegressionBaseline"]["stages"], ["er-branch-fit"])
+                self.assertEqual(record["rc32RegressionBaseline"]["stages"], ["er-four-table-fit", "er-cycle-fit"])
+                if name == "HANDOFF.json":
+                    for flag in ("previous", "comparison", "regression", "rc30Regression", "rc31Regression", "rc32Regression"):
+                        self.assertTrue(record[flag + "DistributionIncluded"])
+                    for release, value in data.items():
+                        self.assertEqual(archive.read(f"baselines/{release}/dist/zugumi.js"), value)
+                    for catalogue, checksum in catalogues.items():
+                        self.assertEqual(hashlib.sha256(archive.read(catalogue)).hexdigest(), checksum)
+                    self.assertTrue(set(omitted).isdisjoint(archive.namelist()))
+                    guide = archive.read("HANDOFF.md").decode()
+                    for option, release in (("previous", "rc33"), ("comparison", "rc33"),
+                                            ("rc30-regression", "rc30"), ("rc31-regression", "rc31"),
+                                            ("rc32-regression", "rc32")):
+                        self.assertIn(f"--{option}-dist baselines/{release}/dist", guide)
+                    self.assertIn("Pass `--rc29-regression-dist baselines/rc29/dist` to `scripts/reproduce_rc34.py`", guide)
+                    self.assertIn("packager retains the older option name `--regression-dist baselines/rc29/dist`", guide)
+                    self.assertNotIn("Pass `--regression-dist baselines/rc29/dist` to `scripts/reproduce_rc34.py`", guide)
+                    self.assertIn("not new RC34 improvements over RC33", guide)
+
+    def test_rc34_omitted_controls_are_explicit_without_inventing_archive_entries(self):
+        catalogues = self.rc33_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.34"}))
+        self.commit("Prepare RC34 without bundled regression builds")
+        with patch.object(handoff, "RC33_CATALOGUE_SHA256", catalogues):
+            self.package()
+        with ZipFile(self.artifacts("0.1.0-rc.34")[1]) as archive:
+            record = json.loads(archive.read("HANDOFF.json"))
+            for flag in ("previous", "comparison", "regression", "rc30Regression", "rc31Regression", "rc32Regression"):
+                self.assertFalse(record[flag + "DistributionIncluded"])
+            self.assertFalse(any(name.startswith("baselines/") for name in archive.namelist()))
+            guide = archive.read("HANDOFF.md").decode()
+            for release in ("RC29", "RC30", "RC31", "RC32"):
+                self.assertIn(release + " regression distribution is not included", guide)
+            self.assertIn("final RC33 comparison distribution is not included", guide)
+
+    def test_rc34_rejects_swapped_baselines_before_replacing_deliveries(self):
+        wrong = self.baseline_distribution("wrong-baseline", b"fixture another release core")
+        catalogues = self.rc33_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.34"}))
+        self.commit("Prepare RC34")
+        self.output.mkdir()
+        for path in self.artifacts("0.1.0-rc.34"):
+            path.write_bytes(b"previous delivery")
+        for parameter, release in (("comparison_dist", "RC33"), ("regression_dist", "RC29"),
+                                   ("rc30_regression_dist", "RC30"), ("rc31_regression_dist", "RC31"),
+                                   ("rc32_regression_dist", "RC32")):
+            with self.subTest(parameter=parameter), patch.object(handoff, "RC33_CATALOGUE_SHA256", catalogues):
+                with self.assertRaisesRegex(ValueError, "pinned " + release + " core"):
+                    self.package(**{parameter: wrong})
+        self.assertEqual([path.read_bytes() for path in self.artifacts("0.1.0-rc.34")], [b"previous delivery"] * 2)
+
+    def test_rc34_requires_original_rc33_catalogues_even_without_a_comparison_dist(self):
+        catalogues = self.rc33_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.34"}))
+        name = next(iter(catalogues))
+        record = json.loads((self.repo / name).read_text())
+        record["cases"][0]["minPt"] = 12
+        self.write(name, json.dumps(record))
+        self.commit("Changed RC33 historical measurement")
+        with patch.object(handoff, "RC33_CATALOGUE_SHA256", catalogues):
+            with self.assertRaisesRegex(ValueError, "comparison catalogue differs"):
+                self.package()
+        self.assertFalse(self.output.exists())
+        (self.repo / name).unlink()
+        self.commit("Missing RC33 comparison input")
+        with patch.object(handoff, "RC33_CATALOGUE_SHA256", catalogues):
+            with self.assertRaisesRegex(ValueError, "missing required handoff files"):
+                self.package()
+
+    def test_rc34_rc32_control_mutation_preserves_previous_deliveries(self):
+        data = b"fixture stable RC32 regression core"
+        directory = self.baseline_distribution("rc32-changing", data)
+        catalogues = self.rc33_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.34"}))
+        self.commit("Prepare RC34")
+        self.output.mkdir()
+        for path in self.artifacts("0.1.0-rc.34"):
+            path.write_bytes(b"previous delivery")
+        create = handoff.create_bundle
+
+        def changed(*args, **kwargs):
+            (directory / "zugumi.js").write_bytes(b"mutated after validation")
+            return create(*args, **kwargs)
+
+        with patch.object(handoff, "RC32_CORE_SHA256", hashlib.sha256(data).hexdigest()), \
+             patch.object(handoff, "RC33_CATALOGUE_SHA256", catalogues), \
+             patch.object(handoff, "create_bundle", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "Input changed while packaging: baselines/rc32"):
+                self.package(rc32_regression_dist=directory)
+        self.assertEqual([path.read_bytes() for path in self.artifacts("0.1.0-rc.34")], [b"previous delivery"] * 2)
+        self.assertEqual(set(self.output.iterdir()), set(self.artifacts("0.1.0-rc.34")))
+
+    def test_other_releases_cannot_accept_an_unpinned_rc32_regression_distribution(self):
+        directory = self.baseline_distribution("unrequested-rc32", b"fixture RC32")
+        with self.assertRaisesRegex(ValueError, "No RC32 regression distribution is pinned"):
+            self.package(rc32_regression_dist=directory)
         self.assertFalse(self.output.exists())
 
     def test_baseline_mutation_after_validation_keeps_previous_deliveries_and_removes_staging(self):

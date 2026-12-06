@@ -27,3 +27,28 @@ test("current catalogue metadata validates version and existing identities witho
     }),
   ).toThrow("known manuscript");
 });
+
+test("resolved refusals are release metadata with paper-specific diagnostics", () => {
+  const original = {
+    schemaVersion: 1,
+    version: "0.1.0-rc.34",
+    cases: { repeated: { expectedDiagnostics: {} } },
+  };
+  expect(
+    releaseOverrides("0.1.0-rc.34", ["repeated"], original).has("repeated"),
+  ).toBe(true);
+  for (const invalid of [
+    null,
+    [],
+    { A3: [] },
+    { A4: [false] },
+    { A4: "error" },
+  ]) {
+    expect(() =>
+      releaseOverrides("0.1.0-rc.34", ["repeated"], {
+        ...original,
+        cases: { repeated: { expectedDiagnostics: invalid } },
+      }),
+    ).toThrow("paper-specific code lists");
+  }
+});

@@ -173,6 +173,7 @@ async function renderNativePrint(
         fontFamily: fonts.node,
         paper,
         paperFit: auto ? "auto" : "fixed",
+        minFontSizePt: options.minFontSizePt,
         nativeOrientation: options.nativeOrientation,
         signal: options.signal,
       },

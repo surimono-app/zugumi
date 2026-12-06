@@ -816,7 +816,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-c4-reservation-dynamic",
       "name": "在庫仮押さえの呼出順",
       "diagramType": "C4Dynamic",
-      "purpose": "注文APIが在庫を仮押さえし、決済予約の成功後に在庫を確定する。",
+      "purpose": "The three calls retain their source order, labels, endpoints and arrowheads even when the first and third calls share a source and target. Distinct ports and measured captions keep the bounded dynamic diagram readable on A4 and A5. Authored row configuration is preserved; unsupported relation styles retain a source-preserving refusal.",
       "source": "C4Dynamic\n  Container(api, \"注文API\", \"Web\", \"注文を受理\")\n  Container(stock, \"在庫管理\", \"Service\", \"仮押さえを保持\")\n  Container(pay, \"決済窓口\", \"Adapter\", \"決済を予約\")\n  Rel(api, stock, \"在庫を仮押さえ\")\n  Rel(api, pay, \"決済を予約\")\n  Rel(api, stock, \"在庫を確定\")\n  UpdateLayoutConfig($c4ShapeInRow=\"1\", $c4BoundaryInRow=\"1\")\n"
     },
     {
@@ -1068,7 +1068,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-c4-author-position",
       "name": "作者指定の接続名位置を保持",
       "diagramType": "C4Container",
-      "purpose": "接続名の位置を原稿で指定した構成図を、その指定を保って配置する。",
+      "purpose": "A bounded spacing candidate keeps the authored caption offset and compares a one-column arrangement when no row layout was specified. Both A4 and A5 retain the complete labels, endpoint ownership, arrowheads and physical type while removing the measured caption/node contacts.",
       "source": "C4Container\n Container(api, \"受付API\", \"Web\", \"入力を受け付ける\")\n ContainerDb(db, \"受付台帳\", \"SQL\", \"要求を保存する\")\n Rel(api, db, \"受付内容を取引単位で保存する\", \"SQL\")\n UpdateRelStyle(api, db, $offsetX=\"12\", $offsetY=\"-24\")\n"
     },
     {
@@ -1957,7 +1957,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-c4-one-authored-caption",
       "name": "一つの接続名だけ位置を指定",
       "diagramType": "C4Container",
-      "purpose": "作者が明示した位置・色を保ち、位置を指定していない接続名を線と箱から離して配置する。",
+      "purpose": "The authored caption offset and explicit two-column layout remain intact. Additional space between the four nodes removes the measured A4 contact without reducing physical type. That candidate exceeds the A5 paper area, so A5 retains its preceding drawing and its reported caption/node contact.",
       "source": "C4Container\n  System_Boundary(search, \"文書検索システム\") {\n    ContainerDb(db, \"文書台帳\", \"SQL\", \"原本の情報を保持\")\n    Container(worker, \"索引作成\", \"Worker\", \"更新差分を反映\")\n    ContainerDb(index, \"検索索引\", \"Search\", \"検索用に整形\")\n    Container(api, \"照会API\", \"Web\", \"検索条件を受理\")\n  }\n  Rel(db, worker, \"更新差分\")\n  Rel(worker, index, \"索引を更新\")\n  Rel(api, index, \"検索を実行\")\n  UpdateLayoutConfig($c4ShapeInRow=\"2\", $c4BoundaryInRow=\"1\")\n\nUpdateRelStyle(db, worker, $offsetX=\"0\", $offsetY=\"-36\")\n"
     },
     {
@@ -2153,7 +2153,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-state-fit-unbroken-lr",
       "name": "分割できない単語の制約",
       "diagramType": "stateDiagram-v2",
-      "purpose": "作者の方向と識別子を保ち、自然な単語境界だけで紙面に合わせる。",
+      "purpose": "The two-state horizontal chain fits A5 without splitting its opaque labels. Initial and final markers move above and below the state row; state order, transition direction, complete text and the configured physical type floor remain intact. A4 and explicit layout controls retain their prior geometry.",
       "source": "stateDiagram-v2\n direction LR\n state \"AUTHENTICATIONSERVICEREGISTRATION\" as A\n state \"AUTHORIZATIONVALIDATIONSERVICE\" as B\n [*] --> A\n A --> B : accepted\n B --> [*]\n"
     },
     {
@@ -2384,7 +2384,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-clearance-critical-long-six",
       "name": "空き幅を超える長い条件名",
       "diagramType": "sequenceDiagram",
-      "purpose": "A4 retains its selected physical text size while natural participant-name boundaries create room for the complete condition token. The saved SVG clears condition and message contacts without shortening words. A5, fixed layout and explicit padding remain controls.",
+      "purpose": "A separate A5 candidate reserves measured space around the critical or loop keyword while preserving the selected physical text, complete conditions, source event order and authored rows. The prior candidate remains available; A4, fixed layout and explicit padding retain their established output.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\ncritical reservationreconciliationauthorisationservice is ready\nP1->>P2: reserve\nP2-->>P1: result\noption reservationreconciliationauthorisationservice is ready\nP1->>P2: repair\nP2-->>P1: result\nend\ndeactivate P1\nP1-->>P0: complete\n"
     },
     {
@@ -2552,7 +2552,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-identifier-unbroken-control",
       "name": "分割境界がない大文字の条件",
       "diagramType": "sequenceDiagram",
-      "purpose": "A4 preserves the complete uppercase condition token at 12 pt by wrapping participant headings at legal boundaries. Condition text, source event order and frame membership remain intact; A5 and explicit layout controls preserve their preceding geometry.",
+      "purpose": "A separate A5 candidate reserves measured space around the critical or loop keyword while preserving the selected physical text, complete conditions, source event order and authored rows. The prior candidate remains available; A4, fixed layout and explicit padding retain their established output.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\nactivate P2\ncritical RESERVATIONRECONCILIATIONAUTHSERVICE is ready\nP1->>P2: reserve\nP2-->>P1: result\noption RESERVATIONRECONCILIATIONAUTHSERVICE is ready\nP1->>P2: repair\nP2-->>P1: result\nend\ndeactivate P2\ndeactivate P1\nP1-->>P0: complete\n"
     },
     {
@@ -2685,7 +2685,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-height-authored-branches",
       "name": "内側の条件と分岐に作者行を持つ保持対照",
       "diagramType": "sequenceDiagram",
-      "purpose": "A4 retains 12 pt text while wrapped participant headings give nested conditions enough room. Every authored condition row, including blank rows, remains intact. The A5 result, fixed layout and explicit padding retain their established output.",
+      "purpose": "A separate A5 candidate reserves measured space around the critical or loop keyword while preserving the selected physical text, complete conditions, source event order and authored rows. The prior candidate remains available; A4, fixed layout and explicit padding retain their established output.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\nactivate P2\nloop OrderService<br/><br/>is active\nP1->>P3: inspect\nP3-->>P1: inspected\ncritical HTTPRequestReady<br/><br/>is valid\nP1->>P2: reserve\nP2-->>P1: reserved\noption XMLParserReady<br/>is valid\nP1->>P2: repair\nP2-->>P1: repaired\nend\nP1->>P3: persist\nP3-->>P1: persisted\nend\ndeactivate P2\ndeactivate P1\nP1-->>P0: complete\n"
     },
     {

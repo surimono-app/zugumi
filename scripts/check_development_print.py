@@ -25,15 +25,16 @@ def apply_release_overrides(rows, *, root=None, version=None):
         raise ValueError("Release metadata must identify the current package version")
     by_id = {row["id"]: row for row in result}
     for identifier, values in overlay["cases"].items():
-        if identifier not in by_id or not isinstance(values, dict) or set(values) - {"caption", "expectedWarnings", "allowPaperOverflow"}:
+        if identifier not in by_id or not isinstance(values, dict) or set(values) - {"caption", "expectedWarnings", "expectedDiagnostics", "allowPaperOverflow"}:
             raise ValueError("Release metadata may change only known manuscript expectations: " + identifier)
         if "caption" in values and not isinstance(values["caption"], str):
             raise ValueError("Release captions must be strings")
         if "allowPaperOverflow" in values and (not isinstance(values["allowPaperOverflow"], list) or any(paper not in ("A4", "A5") for paper in values["allowPaperOverflow"])):
             raise ValueError("Release overflow expectations must name A4 or A5")
-        warnings = values.get("expectedWarnings", {})
-        if not isinstance(warnings, dict) or any(paper not in ("A4", "A5") or not isinstance(codes, list) or any(not isinstance(code, str) for code in codes) for paper, codes in warnings.items()):
-            raise ValueError("Release warning expectations must contain paper-specific code lists")
+        for field in ("expectedWarnings", "expectedDiagnostics"):
+            diagnostics = values.get(field, {})
+            if not isinstance(diagnostics, dict) or any(paper not in ("A4", "A5") or not isinstance(codes, list) or any(not isinstance(code, str) for code in codes) for paper, codes in diagnostics.items()):
+                raise ValueError("Release diagnostic expectations must contain paper-specific code lists")
         by_id[identifier].update(deepcopy(values))
     return result
 

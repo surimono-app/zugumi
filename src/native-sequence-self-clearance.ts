@@ -25,6 +25,12 @@ interface SelfSourceFrame {
 export interface SequenceSelfSource {
   participants: string[];
   activations: number;
+  activationEvents: {
+    start: string;
+    end: string;
+    owner: string;
+    depth: number;
+  }[];
   messages: SelfSourceMessage[];
   frames: SelfSourceFrame[];
 }
@@ -65,6 +71,8 @@ export function sequenceMessageSource(
   const frames: SelfSourceFrame[] = [];
   const stack: { frame: SelfSourceFrame; branch: number }[] = [];
   const active = new Map<string, number>();
+  const activationEvents: SequenceSelfSource["activationEvents"] = [];
+  const activeStarts = new Map<string, { id: string; depth: number }[]>();
   const messages: (Omit<SelfSourceMessage, "frames"> & {
     membership: { frame: SelfSourceFrame; branch: number }[];
   })[] = [];
@@ -97,6 +105,20 @@ export function sequenceMessageSource(
     }
     const life = /^(activate|deactivate)\s+(\S+)$/u.exec(line);
     if (life) {
+      const starts = activeStarts.get(life[2]) ?? [];
+      if (life[1] === "activate") {
+        starts.push({ id, depth: starts.length });
+        activeStarts.set(life[2], starts);
+      } else {
+        const opening = starts.pop();
+        if (!opening) return;
+        activationEvents.push({
+          start: opening.id,
+          end: id,
+          owner: life[2],
+          depth: opening.depth,
+        });
+      }
       active.set(
         life[2],
         (active.get(life[2]) ?? 0) + (life[1] === "activate" ? 1 : -1),
@@ -136,6 +158,9 @@ export function sequenceMessageSource(
   return {
     participants: parsed.participants,
     activations: parsed.activations,
+    activationEvents: activationEvents.sort(
+      (a, b) => Number(a.start.slice(1)) - Number(b.start.slice(1)),
+    ),
     frames,
     messages: messages.map(({ membership, ...message }) => ({
       ...message,

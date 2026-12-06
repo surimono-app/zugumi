@@ -71,6 +71,10 @@
       "Flowchart folding is unavailable for this diagram family.",
     "native-height-unsupported":
       "Height filling is unavailable for this diagram family.",
+    "native-orientation-unsupported":
+      "Direction comparison is unavailable for this diagram family. Preserve the manuscript's direction.",
+    "c4-repeated-relation":
+      "This repeated C4 relationship is outside the verified print-layout subset. Keep the source and review the supported C4Dynamic forms.",
     "manuscript-option.invalid":
       "A Zugumi option in the manuscript is invalid.",
     "appearance.low-contrast":

@@ -82,7 +82,66 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC33 acceptance
+## Current RC34 acceptance
+
+Build the current distribution and retain the exact final RC33 `dist/` for the
+new sequence-tab, state-terminal, C4-occurrence and authored-caption comparisons. The older
+regression controls have separate roles: RC32 for four-table and cyclic ER
+layouts, RC31 for the ER branch, RC30 for padding and timeline title spacing,
+and RC29 for class headings and provider errors.
+
+```sh
+bun run check
+bun run build
+python tests/inspect_bundle.py
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc34.zip
+python scripts/reproduce_rc34.py \
+  --previous-dist /path/to/rc33/dist \
+  --rc32-regression-dist /path/to/rc32/dist \
+  --rc31-regression-dist /path/to/rc31/dist \
+  --rc30-regression-dist /path/to/rc30/dist \
+  --rc29-regression-dist /path/to/rc29/dist \
+  --runtime /tmp/zugumi-runtime-rc34.zip \
+  --output evidence/rc34/my-acceptance-run
+python scripts/make_rc34_report.py \
+  --evidence evidence/rc34/my-acceptance-run \
+  --output evidence/rc34/my-review --pdf
+```
+
+Complete acceptance requires 38 stages across Chromium and WebKit. Both
+catalogue comparisons use the same 360 source manuscripts on A4 and A5.
+Focused checks reopen saved SVGs and cover source meaning, protected settings,
+malformed geometry and rollback. C4 checks also verify provider restoration
+after errors, cancellation and queued requests.
+
+Choose a **new output directory for every attempt**. The runner freezes source,
+helpers, fixtures, consumers, distributions and runtime bytes, detects newly
+added inputs, and preserves failed logs. A partial `--only` or single-browser
+run cannot receive complete acceptance. An extracted compact kit can run the
+same checks without Git metadata.
+
+The compact handoff can include `baselines/rc33/dist` and the RC32, RC31, RC30,
+RC29 and original RC27 controls. A public clone needs the matching distributions
+for browser comparisons; ordinary source checks do not require them. The
+handoff packager retains its established `--regression-dist` option for RC29;
+the new RC34 runner names that role explicitly as `--rc29-regression-dist`.
+
+The report generator requires complete acceptance and revalidates the input,
+stage-receipt, manuscript and SVG hashes. It shows a refused C4 baseline as a
+diagnostic because there is no baseline SVG. Each current A4/A5 proof book has
+14 pages: seven specimens from each engine, printed by Chromium at their
+recorded dimensions with 15 mm margins. PDF text remains searchable and its
+Japanese font subsets are embedded. The pinned browser/font environment and
+Poppler's `pdffonts` utility are required. Digital PDFs do not establish actual
+macOS WKWebView or physical-printer acceptance.
+
+## Historical archives
+
+<a id="current-rc33-acceptance"></a>
+
+### Archived RC33 acceptance
+
+Use the matching **RC33 source checkout** for the following historical procedure.
 
 Build the current distribution and keep the exact final RC32 `dist/` as the
 comparison baseline. Retain RC31 for self-call, authored-row and three-table ER
@@ -132,8 +191,6 @@ checks selected SVGs and source manuscripts before printing. Both browser
 engines contribute drawings to each PDF; Chromium performs the print. The
 pinned browser/font environment and Poppler's `pdffonts` utility are required.
 Digital proofs do not establish actual macOS WKWebView or printer acceptance.
-
-## Historical archives
 
 ### Archived RC32 acceptance
 

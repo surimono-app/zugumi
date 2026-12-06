@@ -56,11 +56,13 @@ const number = (element: Element, name: string) =>
  * to their measured ink. Different SVG engines position multiline actor text
  * differently; moving its complete row union keeps the existing box and every
  * event in place. A keyword tab may grow around its text, retaining its bevel.
+ * The tab-only scope preserves participant geometry for a separate candidate.
  * The caller must still compare final captions, markers and paper bounds.
  * Unknown source/geometry and any write or measurement failure are atomic. */
 export function fitSequenceRetainedTextBoxes(
   svg: SVGSVGElement,
   source: string,
+  scope: "all" | "tabs" = "all",
 ): boolean {
   const original = svg.innerHTML;
   try {
@@ -192,6 +194,7 @@ export function fitSequenceRetainedTextBoxes(
           compact(aliases.get(id) ?? "")
       )
         return false;
+      if (scope === "tabs") continue;
       const rect = rectangles[0],
         measured = box(rect),
         content = ink(texts),
@@ -306,8 +309,11 @@ export function fitSequenceRetainedTextBoxes(
         return false;
       const notchWidth = right - bevelLeft,
         notchHeight = bottom - bevelTop;
+      // The tab-only candidate keeps the original narrow participant columns.
+      // Leave an extra native pixel for the final viewport's text measurements;
+      // admission still depends on the final, scaled inset and ink audit.
       const inset = Math.max(
-        3,
+        scope === "tabs" ? 4 : 3,
         Number.parseFloat(getComputedStyle(texts[0]).fontSize) * 0.25,
       );
       const width = Math.max(

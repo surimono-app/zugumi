@@ -270,6 +270,29 @@ class PublicSourceExportTests(unittest.TestCase):
             self.assertEqual((self.output / "source" / name).read_bytes(), data)
         self.assertEqual(record, exporter.verify_export(self.output))
 
+    def test_rc34_keeps_final_rc33_catalogues_and_excludes_failed_attempts_and_other_receipts(self):
+        self.write("package.json", b'{"version":"0.1.0-rc.34"}')
+        self.write("evidence/rc34/verification.json", b'{"current":true}')
+        expected = {
+            f"evidence/rc33/acceptance-2/development-{engine}.json":
+                json.dumps({"baseline": "final-rc33-" + engine}).encode()
+            for engine in ("chromium", "webkit")
+        }
+        for name, data in expected.items():
+            self.write(name, data)
+        for name in ("evidence/rc33/verification.json", "evidence/rc33/report.json",
+                     "evidence/rc33/acceptance-2/acceptance.json", "evidence/rc33/acceptance-1/development-chromium.json"):
+            self.write(name, b'{"unselected":true}')
+        self.commit("Advance to RC34 with exact final RC33 comparison inputs")
+        record = self.export()
+        historical = {name for name in record["files"] if name.startswith("evidence/rc33/")}
+        self.assertEqual(historical, set(expected))
+        self.assertIn("evidence/rc34/verification.json", record["files"])
+        self.assertEqual(record["selection"]["currentReleasePrefix"], "evidence/rc34/")
+        for name, data in expected.items():
+            self.assertEqual((self.output / "source" / name).read_bytes(), data)
+        self.assertEqual(record, exporter.verify_export(self.output))
+
     def test_source_destination_and_parent_alias_are_checked_before_writing(self):
         with self.assertRaisesRegex(ValueError, "outside"):
             self.export(self.repo / "export")

@@ -32,7 +32,10 @@ export interface MermaidInstance {
     element?: Element,
   ): Promise<{ svg: string }>;
   registerLayoutLoaders?: (loaders: LayoutRegistration[]) => void;
-  mermaidAPI?: { getSiteConfig?: () => object };
+  mermaidAPI?: {
+    getSiteConfig?: () => object;
+    getDiagramFromText?: (source: string) => Promise<unknown>;
+  };
 }
 export interface EngineRequest {
   engine: Engine;

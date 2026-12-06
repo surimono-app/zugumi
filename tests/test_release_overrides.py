@@ -12,6 +12,23 @@ from check_development_print import ROOT, apply_release_overrides
 
 
 class ReleaseOverrideTests(unittest.TestCase):
+    def test_resolved_refusal_keeps_the_historical_manifest_unchanged(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "fixtures/release-overrides/rc34.json"
+            path.parent.mkdir(parents=True)
+            original = [{"id": "repeated", "expectedDiagnostics": {"A5": ["c4-repeated-relation"]}}]
+            path.write_text(json.dumps({"schemaVersion": 1, "version": "0.1.0-rc.34",
+                                       "cases": {"repeated": {"expectedDiagnostics": {}}}}))
+            result = apply_release_overrides(original, root=root, version="0.1.0-rc.34")
+            self.assertEqual(result[0]["expectedDiagnostics"], {})
+            self.assertEqual(original[0]["expectedDiagnostics"], {"A5": ["c4-repeated-relation"]})
+            for invalid in (None, [], {"A3": []}, {"A4": [False]}, {"A4": "error"}):
+                path.write_text(json.dumps({"schemaVersion": 1, "version": "0.1.0-rc.34",
+                                           "cases": {"repeated": {"expectedDiagnostics": invalid}}}))
+                with self.assertRaises(ValueError):
+                    apply_release_overrides(original, root=root, version="0.1.0-rc.34")
+
     def test_rc29_updates_expectations_without_mutating_original_data_or_source_files(self):
         rows, paths = [], []
         for folder in ("er-paper-fit-cases", "sequence-lane-cases"):

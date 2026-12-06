@@ -1,4 +1,4 @@
-# Readable ER and sequence diagrams on A4 and A5
+# Readable diagrams on A4 and A5
 
 Start with automatic layout, the manuscript's direction, and the minimum text
 size you want to print. Inspect the returned dimensions and SVG before changing
@@ -25,7 +25,7 @@ the SVG at its returned size. [Paper contract](api.md#paper-and-physical-dimensi
 
 This TypeScript function runs in a browser application using the
 [built SDK package](package.md#es-module-entry). Pass the Mermaid 12.2.0 instance
-already loaded by the host and either manuscript below as a string. The font
+already loaded by the host and a manuscript below as a string. The font
 list uses installed faces; it does not download them.
 
 ```ts
@@ -187,6 +187,73 @@ Use explicit breaks where the wording should have a particular structure.
 Do not insert a break into every character to force a fit. The renderer retains
 a guarded result when it cannot make a safe adjustment.
 [Sequence spacing](sequence-message-columns.md)
+
+## Keep a short state chain horizontal
+
+This [fictional fixture](../fixtures/state-identifier-fit-cases/state-fit-unbroken-lr.mmd)
+has two long identifiers and an explicit reading direction:
+
+```text
+stateDiagram-v2
+  direction LR
+  state "AUTHENTICATIONSERVICEREGISTRATION" as A
+  state "AUTHORIZATIONVALIDATIONSERVICE" as B
+  [*] --> A
+  A --> B : accepted
+  B --> [*]
+```
+
+Use `paperFit: "auto"` and `nativeOrientation: "preserve"`. When a recognized
+two-state chain needs less width, an optional candidate places the initial
+symbol above the first state and the final symbol below the last state. The
+two named states and their connecting arrow remain horizontal. Changing `LR`
+to `RL` preserves the corresponding right-to-left order. The complete labels,
+authored text rows, arrowheads and endpoint owners remain associated with the
+same states.
+
+This placement exchanges width for height; it does not guarantee that the
+required type size fits A5. The preview helper above requests a 9 pt minimum,
+so inspect `fits`, physical dimensions and readability diagnostics before
+printing. Use A4 if the required type does not fit.
+
+Fixed layout and explicit padding retain their established paths. The optional
+placement requires one flat chain with two distinct state labels, exactly three
+transitions and no caption on the initial or final transition. Branches, cycles,
+nested states, notes, source styles and unrecognized SVG geometry keep the
+previous alternatives. [State terminal placement](state-terminal-layout.md)
+
+## Keep repeated C4 calls in their original order
+
+This [fictional fixture](../fixtures/c4-occurrence-cases/parallel-technology.mmd)
+calls the same service twice. The second call intentionally omits a technology:
+
+```text
+C4Dynamic
+  Container(api, "Order API", "Web", "Accept requests")
+  Container(stock, "Stock service", "Worker", "Keep reservations")
+  Rel(api, stock, "Reserve stock", "HTTP")
+  Rel(api, stock, "Commit stock")
+  UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
+```
+
+Use the print engine with a paper area and `paperFit: "auto"`. Each call keeps
+its own numbered caption and arrow; the second call does not inherit `HTTP`.
+Repeated connections use separate ports on the original node faces. The
+authored row counts remain intact. Keep `nativeOrientation: "preserve"` because
+C4 does not support automatic direction comparison.
+
+The supported subset has 2–8 rectangular `Container`, `Component` or `System`
+nodes, 2–12 plain `Rel` calls, and at most three calls for an ordered pair.
+Labels must be ordinary quoted text. Parallel ports require measured horizontal
+or vertical connections and enough space on the node faces. More general
+topologies can still need a larger paper area.
+
+Fixed layout, the official comparison engine, unsupported relation notation,
+style calls, boundaries or unfamiliar geometry retain the original source with
+`c4-repeated-relation`. Inspect that diagnostic rather than removing an earlier
+call to make the drawing render. The established native behavior remains
+available for diagrams whose endpoint pairs are unique.
+[Repeated C4 calls and limits](c4-occurrences.md)
 
 ## Choose the next setting from the result
 

@@ -76,7 +76,7 @@ export { builtinThemes, resolveTheme } from "./theme";
 export { browserGlyphCoverage } from "./theme/glyph-probe";
 export type { GlyphCoverage } from "./theme/glyphs";
 export { standardDiagramType as printDiagramType };
-export const version = "0.1.0-rc.33";
+export const version = "0.1.0-rc.34";
 
 export function surimonoPaper(
   bodyWidthPx: number,

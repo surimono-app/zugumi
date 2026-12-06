@@ -29,7 +29,12 @@ export function releaseOverrides(
       Array.isArray(changes) ||
       Object.keys(changes).some(
         (key) =>
-          !["caption", "expectedWarnings", "allowPaperOverflow"].includes(key),
+          ![
+            "caption",
+            "expectedWarnings",
+            "expectedDiagnostics",
+            "allowPaperOverflow",
+          ].includes(key),
       )
     )
       throw new Error(
@@ -45,21 +50,24 @@ export function releaseOverrides(
         ))
     )
       throw new Error("Release overflow expectations must name A4 or A5");
-    if (
-      changes.expectedWarnings !== undefined &&
-      (!changes.expectedWarnings ||
-        typeof changes.expectedWarnings !== "object" ||
-        Array.isArray(changes.expectedWarnings) ||
-        Object.entries(changes.expectedWarnings).some(
-          ([paper, codes]) =>
-            !["A4", "A5"].includes(paper) ||
-            !Array.isArray(codes) ||
-            codes.some((code) => typeof code !== "string"),
-        ))
-    )
-      throw new Error(
-        "Release warning expectations must contain paper-specific code lists",
-      );
+    for (const field of ["expectedWarnings", "expectedDiagnostics"]) {
+      const diagnostics = changes[field];
+      if (
+        diagnostics !== undefined &&
+        (!diagnostics ||
+          typeof diagnostics !== "object" ||
+          Array.isArray(diagnostics) ||
+          Object.entries(diagnostics).some(
+            ([paper, codes]) =>
+              !["A4", "A5"].includes(paper) ||
+              !Array.isArray(codes) ||
+              codes.some((code) => typeof code !== "string"),
+          ))
+      )
+        throw new Error(
+          "Release diagnostic expectations must contain paper-specific code lists",
+        );
+    }
     result.set(id, { caption: changes.caption as string | undefined });
   }
   return result;

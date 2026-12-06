@@ -48,6 +48,9 @@ test("自己イベントを原文の文番号・矢印・活性深さ・条件�
   const parsed = sequenceSelfMessageSource(source);
   expect(parsed?.participants).toEqual(["A", "B", "C"]);
   expect(parsed?.activations).toBe(1);
+  expect(parsed?.activationEvents).toEqual([
+    { start: "i1", end: "i10", owner: "B", depth: 0 },
+  ]);
   expect(parsed?.messages[1]).toEqual({
     id: "i3",
     from: "B",

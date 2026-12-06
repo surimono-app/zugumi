@@ -1,0 +1,6 @@
+C4Dynamic
+  System(api, "申請管理", "申請を保存")
+  Component(worker, "照合処理", "Worker", "結果を確認")
+  Rel(worker, api, "結果を照会", "HTTP")
+  Rel(worker, api, "結果を保存", "HTTP")
+  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

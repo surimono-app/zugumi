@@ -36,12 +36,15 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "0b99a61b840257b20966d8cbe95cfe7ad238dcd9270113808a56eeaefdfd4598",
-      "bytes": 468293,
+      "sha256": "bc9f30ba9a27162600997cba304b6e76cf78aa182bf240e839a4057f3beb83b0",
+      "bytes": 503331,
       "buildInputs": [
         "src/browser.ts",
+        "src/c4-authored-captions.ts",
         "src/c4-boundaries.ts",
         "src/c4-geometry.ts",
+        "src/c4-occurrence-routes.ts",
+        "src/c4-occurrences.ts",
         "src/c4-routes.ts",
         "src/c4-source.ts",
         "src/cancel.ts",
@@ -149,11 +152,13 @@
         "src/native-sequence-readability.ts",
         "src/native-sequence-reading.ts",
         "src/native-sequence-self-clearance.ts",
+        "src/native-sequence-tabs.ts",
         "src/native-sequence.ts",
         "src/native-state-geometry.ts",
         "src/native-state-label-background.ts",
         "src/native-state-labels.ts",
         "src/native-state-reading.ts",
+        "src/native-state-terminals.ts",
         "src/native-state.ts",
         "src/native-theme.ts",
         "src/native-timeline-title.ts",
@@ -177,11 +182,14 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "b0a688abdc32088ce5b928e6d3caae8b70d2aefed5248125f58fde7bf8fb16af",
-      "bytes": 468028,
+      "sha256": "5c629f4ec53f6ac0ce2917aac53614f4032bcd19b7d28ddb905c01322bad69b1",
+      "bytes": 503066,
       "buildInputs": [
+        "src/c4-authored-captions.ts",
         "src/c4-boundaries.ts",
         "src/c4-geometry.ts",
+        "src/c4-occurrence-routes.ts",
+        "src/c4-occurrences.ts",
         "src/c4-routes.ts",
         "src/c4-source.ts",
         "src/cancel.ts",
@@ -289,11 +297,13 @@
         "src/native-sequence-readability.ts",
         "src/native-sequence-reading.ts",
         "src/native-sequence-self-clearance.ts",
+        "src/native-sequence-tabs.ts",
         "src/native-sequence.ts",
         "src/native-state-geometry.ts",
         "src/native-state-label-background.ts",
         "src/native-state-labels.ts",
         "src/native-state-reading.ts",
+        "src/native-state-terminals.ts",
         "src/native-state.ts",
         "src/native-theme.ts",
         "src/native-timeline-title.ts",
@@ -337,7 +347,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "8c6faab3f5da891bdc92a646774bc5e60235cb4b9f64ed0d0c75742a398ac5ef",
+      "sha256": "aacc62dd2b04e8eb3639fa9bf3e7ebeb2b5e2295e0c678231395929965d1c10b",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"

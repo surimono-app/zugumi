@@ -33,7 +33,7 @@ Zugumi compares the structures and displayed text it can match to the source. Im
 
 Beautiful Mermaid 1.1.3 can lose an edge in a source line such as `A --> B; B --> C`. Zugumi rejects that incompatible form instead of accepting an incomplete drawing. Separating those statements onto two lines is supported when the rest of the manuscript is within the verified subset.
 
-C4 has another upstream limitation: repeated relations with the same source and target can replace an earlier relation. Zugumi reports `c4-repeated-relation`. A sequence diagram or separate modeled components may represent the intended operations more accurately.
+C4 has another upstream limitation: repeated relations with the same source and target can replace an earlier relation. The print engine preserves each occurrence in a bounded plain `C4Dynamic` source when it can verify all nodes, ordered captions, endpoints and routes. Fixed placement, unsupported shapes, relation styles, reverse pairs and other unrecognized forms still report `c4-repeated-relation`. The official-reference engine retains its existing refusal. See [C4 occurrence preservation](c4-occurrences.md) for the exact source contract and restoration checks.
 
 ## Input and output boundaries
 
@@ -50,7 +50,9 @@ Static SVG output fixes the supported drawing styles and local marker references
 - ER cell-spacing repair requires source-matched plain tables and recognized relationship paths. Authored comment breaks, unfamiliar table children, unsupported path geometry and heavy rules retain their protected layouts. An explicit class-padding layout can report page overflow when preserving that space requires more height.
 - ER branch fitting recognizes a plain three-table LR/RL star, or a four-table branch with one continuation and three horizontal ranks. The four-table form can use stacked datatype/key, name and comment lines within complete records. A separate three-table cycle adapter retains one measured lower return route. Other multilevel graphs, larger or unfamiliar cycles, unknown cardinality paint and fixed or explicit-padding layouts keep their established paths.
 - A supported sequence participant-wrap candidate preserves the selected physical type while creating condition space. Authored participant breaks, actor symbols and native directives retain their existing handling. Some sequence labels can still contact lifelines or activation bars when there is no safe measured space. Existing control cases retain their prior layout rather than losing or moving semantic content incorrectly.
-- Some existing A5 sequence frame tabs retain narrow but non-touching glyph spacing. Conservative bounding-box insets exclude the beveled corner and can be negative without a visible glyph/stroke contact. A padded alternative must retain the existing safe candidate and its physical type.
+- A separate sequence tab-padding candidate improves measured room while retaining the preceding candidate, physical type, source labels and participant geometry. Conservative bounding-box insets exclude the beveled corner; a negative value alone does not establish visible glyph/stroke contact. A candidate that cannot improve spacing under the semantic and geometry checks is not selected.
+- State terminal relocation is limited to a plain two-state LR/RL chain with initial, forward and final transitions. Branches, cycles, nested states, authored styles, fixed placement, explicit padding and unfamiliar marker geometry retain their existing paths. A candidate is also rejected if it reduces the previously selected physical text size, even when it would remove a word split. See [state terminal layout](state-terminal-layout.md).
+- A separate C4Container candidate can increase node spacing around an authored relation caption. The recognized four-node boundary keeps its explicit two-column layout; an unconfigured two-node pair may compare one column. The caption's native relative position, source labels, endpoint ownership, arrowheads and physical type must survive. Unknown styles or shapes, fixed placement, explicit padding and candidates that exceed the paper retain the preceding result. See [authored C4 captions](c4-authored-captions.md).
 - Some diagrams remain visually awkward despite passing the implemented checks. Inspect final SVG and PDF output when print quality matters.
 - Browser font metrics can change whether a borderline diagram fits. Linux Chromium and Linux WebKit are checked separately; neither establishes macOS WKWebView behavior.
 - A host's later scaling, pagination, or print conversion can invalidate otherwise correct physical dimensions. Verify the final host output.
@@ -71,6 +73,7 @@ The archived RC27 receipt (`evidence/rc27/verification.json` in the full-history
 | `paper-fold-unavailable` | Report the requested lanes, cause, and measured result; do not silently call the requested fold successful |
 | `native-label-readability` | Explain the remaining label issue and inspect the selected candidate |
 | `native-orientation-unsupported` | Preserve direction for that diagram family |
+| `c4-repeated-relation` | Preserve the source and report the unsupported repeated-call form; inspect the documented C4Dynamic subset before changing the manuscript |
 | `aborted` | Discard the superseded result while retaining the original source |
 
 The full-history handoff retains the original detailed matrix and examples in `.docs/engine-support.md`; it describes the earlier release recorded there.

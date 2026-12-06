@@ -10,7 +10,9 @@ export type NativeTrialStrategy =
   | "direction"
   | "er-readable"
   | "state-layout"
-  | "sequence-fragments";
+  | "sequence-fragments"
+  | "sequence-tab-padding"
+  | "c4-authored-captions";
 
 /** Measured alternatives for one manuscript and one paper. The hypothetical
  * fit text is a comparison value; the final output also enforces font and rule
