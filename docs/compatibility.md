@@ -48,6 +48,7 @@ Static SVG output fixes the supported drawing styles and local marker references
 - No algorithm can guarantee that an arbitrary manuscript fits one A5 page at a readable size. Some requests return `paper.overflow` or a font-size diagnostic.
 - Geometry and readability audits are deliberately partial for unfamiliar structures. A missing or `null` measurement means unmeasured, not zero.
 - ER cell-spacing repair requires source-matched plain tables and recognized relationship paths. Authored comment breaks, unfamiliar table children, unsupported path geometry and heavy rules retain their protected layouts. An explicit class-padding layout can report page overflow when preserving that space requires more height.
+- The ER branch fit adapter recognizes a three-table LR/RL star with two relationships and no comments. Cycles, multilevel branches, unfamiliar cardinality paint and fixed or explicit-padding layouts keep their established paths.
 - Some sequence labels can still contact lifelines or activation bars when there is no safe measured space. Existing control cases retain their prior layout rather than losing or moving semantic content incorrectly.
 - Some diagrams remain visually awkward despite passing the implemented checks. Inspect final SVG and PDF output when print quality matters.
 - Browser font metrics can change whether a borderline diagram fits. Linux Chromium and Linux WebKit are checked separately; neither establishes macOS WKWebView behavior.

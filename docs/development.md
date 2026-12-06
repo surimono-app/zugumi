@@ -82,68 +82,51 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC31 acceptance
+## Current RC32 acceptance
 
-Build the current distribution and retain the exact final RC30 `dist/` as the
-comparison baseline. Also retain the final RC29 `dist/` for the inherited RC30
-repair tests. These inputs have distinct roles: new padding and catalogue
-comparisons measure changes since RC30; the older tests still demonstrate the
-specific defects repaired in RC30. They must not be counted as new improvements.
+Build the current distribution and keep the exact final RC31 `dist/` as the
+comparison baseline. Retain RC30 for ER/class padding and timeline regressions,
+and RC29 for earlier sequence replies, class headings and provider errors.
+These separate defect controls must not be counted as new RC32 improvements.
 
 ```sh
 bun run build
 python tests/inspect_bundle.py
-python scripts/package_runtime.py /tmp/zugumi-runtime-rc31.zip
-python scripts/reproduce_rc31.py \
-  --previous-dist /path/to/rc30/dist \
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc32.zip
+python scripts/reproduce_rc32.py \
+  --previous-dist /path/to/rc31/dist \
+  --rc30-regression-dist /path/to/rc30/dist \
   --regression-dist /path/to/rc29/dist \
-  --runtime /tmp/zugumi-runtime-rc31.zip \
-  --output evidence/rc31/my-acceptance-run
-python scripts/make_rc31_report.py \
-  --evidence evidence/rc31/my-acceptance-run \
-  --output evidence/rc31 --pdf
+  --runtime /tmp/zugumi-runtime-rc32.zip \
+  --output evidence/rc32/my-acceptance-run
+python scripts/make_rc32_report.py \
+  --evidence evidence/rc32/my-acceptance-run \
+  --output evidence/rc32 --pdf
 ```
 
-The additional timeline title comparison is separate from the 22-stage run.
-Use the same final distribution and repeat this command with `--browser webkit`
-and a different output directory for the second engine:
+The complete run contains 28 stages. The timeline title comparison is now part
+of that run. New sequence and ER checks reopen saved SVGs and exercise fixed
+layouts, authored settings, malformed inputs and atomic rollback. The two
+catalogue comparisons retain the same 360 manuscripts and verify both paper
+sizes against the final RC31 records.
 
-```sh
-python tests/inspect_timeline_title_clearance.py \
-  --previous-dist /path/to/rc30/dist --dist dist \
-  --browser chromium --output evidence/rc31/my-timeline-chromium
-```
+The compact handoff includes `baselines/rc31/dist`, `baselines/rc30/dist`,
+`baselines/rc29/dist` and the original RC27 packaging baseline. A public clone
+needs these distributions for the browser comparisons; ordinary source checks
+do not require them.
 
-This inspection reloads each standalone SVG, isolates the title and main axis
-into separate raster masks, and checks their painted contact. It also verifies
-that only the recognized axis's start changed, with fixed layouts, explicit
-padding, missing titles and uncertain geometry retained as controls.
+Choose a **new acceptance directory for every attempt**. The runner freezes
+source files, helpers, fixtures, consumers, distribution and runtime bytes;
+adding an input during a run also invalidates that run. It preserves failed
+logs, binds the main output records to each completed stage, and distinguishes
+partial `--only <stage-name>` runs from complete acceptance. Git metadata is
+optional so an extracted compact source kit can use the same runner.
 
-The compact handoff includes `baselines/rc30/dist` and `baselines/rc29/dist`.
-The original RC27 distribution remains separate for historical packaging
-checks. The public source retains the final RC30 catalogue records with their
-original SHA-256 identities. A public clone needs the baseline distributions
-from the handoff for the browser comparisons; ordinary source checks do not.
-
-Choose a **new acceptance directory for every attempt**. The runner binds each
-stage to frozen source, tools, manuscripts, browser settings, distribution and
-runtime bytes. It preserves failed logs and stops when an input changes.
-Git metadata is optional. A `--only <stage-name>` run is explicitly partial
-and cannot receive `completeAcceptance: true`.
-
-The 22 serial stages cover ER cell clearance, explicit class padding and
-cross-family controls, the inherited sequence/class/provider regressions,
-request isolation and cancellation, ESM and playground consumers, the extracted
-runtime, and all 360 catalogue manuscripts at A4 and A5 in Chromium and Linux
-WebKit. Each stage records whether its baseline is RC30 or the RC29 defect
-control. Catalogue comparisons check source identity, missing text, geometry,
-diagnostics, page fit and measured text size against RC30.
-
-The proof generator uses the frozen browser measurements and exact saved SVGs.
-It checks source hashes and physical dimensions before presenting comparisons
-or printing the selected A4/A5 specimens. The matching browser/font environment
-and Poppler's `pdffonts` utility are required. Browser and digital PDF checks
-remain separate from actual macOS WKWebView and physical-printer acceptance.
+The report generator requires complete acceptance, revalidates its hashes and
+checks selected SVGs and source manuscripts before printing. Both browser
+engines contribute drawings to each PDF; Chromium performs the print. The
+pinned browser/font environment and Poppler's `pdffonts` utility are required.
+Digital proofs do not establish actual macOS WKWebView or printer acceptance.
 
 ## Historical archives
 
