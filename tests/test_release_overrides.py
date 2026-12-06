@@ -45,6 +45,28 @@ class ReleaseOverrideTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         apply_release_overrides([{"id": "known"}], root=root, version="0.1.0-rc.29")
 
+    def test_rc32_preserves_prior_fixes_and_only_retains_the_a4_authored_warning(self):
+        rows, paths = [], []
+        for folder in ("er-paper-fit-cases", "sequence-lane-cases", "sequence-recovery-cases"):
+            manifest = ROOT / "fixtures" / folder / "manifest.json"
+            paths.append(manifest)
+            for row in json.loads(manifest.read_text())["cases"]:
+                paths.append(manifest.parent / (row["id"] + ".mmd"))
+                rows.append({**row, "caption": row["purpose"]})
+        original = deepcopy(rows)
+        identities = {path: sha256(path.read_bytes()).hexdigest() for path in paths}
+        previous = {row["id"]: row for row in apply_release_overrides(rows, version="0.1.0-rc.30")}
+        current = {row["id"]: row for row in apply_release_overrides(rows, version="0.1.0-rc.32")}
+        for identifier in ("er-fit-authored-break-lr", "seq-lane-right-both", "seq-lane-remote-control", "seq-lane-left-both"):
+            self.assertEqual(current[identifier], previous[identifier])
+        self.assertEqual(current["seq-lane-self-control"]["expectedWarnings"], {})
+        self.assertEqual(current["seq-height-authored-branches"]["expectedWarnings"], {"A4": ["native-label-geometry"]})
+        self.assertEqual(current["er-fit-branch-lr"]["allowPaperOverflow"], [])
+        for identifier in ("seq-lane-self-control", "seq-height-authored-branches", "er-fit-branch-lr"):
+            self.assertNotEqual(current[identifier]["caption"], previous[identifier]["caption"])
+        self.assertEqual(rows, original)
+        self.assertEqual(identities, {path: sha256(path.read_bytes()).hexdigest() for path in paths})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-rc.32",
+  "cases": {
+    "er-fit-authored-break-lr": {
+      "caption": "Authored heading rows remain intact while the attribute layout fits both A4 and A5. Relationship endpoints, cardinalities, direction, and the accepted text-size floor are preserved.",
+      "allowPaperOverflow": []
+    },
+    "seq-lane-right-both": {
+      "caption": "Natural identifier boundaries clear the A5 condition captions without smaller type or new message contacts. The existing A4 drawing remains unchanged.",
+      "expectedWarnings": {}
+    },
+    "seq-lane-remote-control": {
+      "caption": "The A5 condition captions use natural identifier boundaries while retaining the width and arrowhead clearance required by remote messages. Both paper sizes preserve endpoints and text size without the earlier readability warning.",
+      "expectedWarnings": {}
+    },
+    "seq-lane-left-both": {
+      "caption": "Condition captions retain their words and physical text size while participant spacing and distant message labels are adjusted together. The final measured layout clears caption and message contacts on both A4 and A5.",
+      "expectedWarnings": {}
+    },
+    "seq-lane-self-control": {
+      "caption": "Source-bound self calls retain their curve shape, marker direction, participant attachment and timing while condition captions gain space. A4 and A5 now preserve complete words without caption contacts; A5 text reaches approximately 9 pt. Fixed layout and explicit padding remain unchanged.",
+      "expectedWarnings": {}
+    },
+    "seq-height-authored-branches": {
+      "caption": "The A5 nested condition captions retain every authored line and blank row while clearing the earlier tab overlap and caption contacts at approximately 9 pt. A4 retains its existing 12 pt layout and geometry warning rather than selecting a smaller-text alternative. Fixed layout and explicit padding remain unchanged.",
+      "expectedWarnings": {
+        "A4": [
+          "native-label-geometry"
+        ]
+      }
+    },
+    "er-fit-branch-lr": {
+      "caption": "The recognized three-table, two-leaf LR branch now fits A5 with measured cell padding. Table membership, attribute records, relationship labels, cardinalities, endpoint sides and leaf order are preserved. Fixed layout, explicit padding and unsupported branch shapes retain their existing behavior.",
+      "allowPaperOverflow": []
+    }
+  }
+}
