@@ -4,7 +4,9 @@ The left-hand critical frame must gain readable caption space while its distant
 check and reply keep their source, arrows, type and clear placement. Whole words
 may also use the recovered width when they fit without splitting. Inspect the
 final SVG in a pinned offline browser; fixed layout, explicit padding, authored
-rows, oversized opaque words, self loops and safe lanes remain exact controls.
+rows, oversized opaque words and safe lanes remain exact controls. RC32 permits
+the automatic self-message control to improve; its separate caption-space probe
+requires the improvement against RC31 while the invariants below remain active.
 """
 
 import argparse
@@ -248,7 +250,14 @@ def run(args):
                                 pair_checks(before, row, key, failures, fixed=fit == "fixed")
                                 if not set(map(tuple, row["messageInkContacts"])) <= set(map(tuple, before["messageInkContacts"])):
                                     failures.append([key, "new-message-ink-contact"])
-                                if not target and before["canonicalSHA256"] != row["canonicalSHA256"]:
+                                # RC32 deliberately improves these two retained
+                                # controls. Semantic, marker and contact checks
+                                # above still apply; fixed/padding variants stay
+                                # exact. The RC32 caption-space stage separately
+                                # verifies the positive self-message geometry.
+                                self_improvement = (case["id"] == "seq-lane-self-control"
+                                    and paper in ("A4", "A5") and suffix == "auto")
+                                if not (target or self_improvement) and before["canonicalSHA256"] != row["canonicalSHA256"]:
                                     failures.append([key, "protected-final-svg"])
                         print(args.browser, phase, case["id"], "captured", flush=True)
             positives = ["seq-lane-left-both-" + paper + "-auto" for paper in ("A4", "A5")]
