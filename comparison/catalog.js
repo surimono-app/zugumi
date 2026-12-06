@@ -2580,7 +2580,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-lane-left-both",
       "name": "左寄りの両側活性",
       "diagramType": "sequenceDiagram",
-      "purpose": "左寄りの条件枠と長い返信を持つ境界例。遠隔メッセージの文字が新たな参加者線に重ならないよう列配分を採用せず、既存の可読性診断を保持する。",
+      "purpose": "Condition captions retain their words and physical text size while participant spacing and distant message labels are adjusted together. The final measured layout clears caption and message contacts on both A4 and A5.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP5->>P0: check\nactivate P0\nactivate P1\ncritical ReservationService is ready\nP0->>P1: reserve\nP1-->>P0: result\noption ReconciliationService is ready\nP0->>P1: repair\nP1-->>P0: result\nend\ndeactivate P1\ndeactivate P0\nP0-->>P5: complete\n"
     },
     {

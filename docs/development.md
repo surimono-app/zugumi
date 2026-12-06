@@ -82,7 +82,56 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC29 acceptance
+## Current RC30 acceptance
+
+Build the current distribution and retain the exact final RC29 `dist/` as a
+separate baseline. The compact handoff includes it at `baselines/rc29/dist`.
+The public source retains both final RC29 catalogue records with their original
+SHA-256 identities. A public clone needs the baseline distribution from the
+handoff for browser comparisons; ordinary source checks do not require it.
+
+```sh
+bun run build
+python tests/inspect_bundle.py
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc30.zip
+python scripts/reproduce_rc30.py \
+  --previous-dist /path/to/rc29/dist \
+  --runtime /tmp/zugumi-runtime-rc30.zip \
+  --output evidence/rc30/my-acceptance-run
+python scripts/make_rc30_report.py \
+  --evidence evidence/rc30/my-acceptance-run \
+  --output evidence/rc30 --pdf
+```
+
+Choose a **new acceptance directory for every attempt**. The runner preserves
+failed logs and binds every stage to the frozen distribution, runtime archive,
+source, fixtures, tools, browser lock, and comparison consumer. An edit during
+acceptance stops the run. Git metadata is optional, so the compact archive can
+run these checks without its original repository.
+
+The 18 serial stages cover sequence captions with distant replies, class
+headings, provider error classification and fallback, request isolation and
+cancellation, ESM and playground consumers, the extracted runtime, and all 360
+catalogue manuscripts at A4 and A5 in Chromium and Linux WebKit. The catalogue
+comparison checks source identity, missing text, geometry, diagnostics, page
+fit, and measured text size against the retained final RC29 observations.
+A single-stage run with `--only <stage-name>` is explicitly partial and cannot
+receive `completeAcceptance: true`.
+
+Use the matching browser and font environment described above. The proof
+generator also requires Poppler's `pdffonts` utility. An accepted browser run
+and browser-printed PDF do not establish macOS host or physical-printer
+acceptance. Historical observations remain comparison inputs; they are not
+counted as newly executed measurements.
+
+The [offline exporter](public-source.md) produces and verifies the exact public
+source tree without network access, credentials, or the full recovered history.
+The handoff packager keeps the original RC27 history baseline separately from
+the RC29 comparison baseline used by this release.
+
+## Historical archives
+
+### Archived RC29 acceptance
 
 Build the current distribution and retain the actual MIT-amended RC28 `dist/`
 as a separate baseline. The compact handoff includes it at `baselines/rc28/dist`.
@@ -135,12 +184,11 @@ are never presented as freshly executed tests.
 The [offline exporter](public-source.md) can produce and verify the exact public
 source tree without network access, credentials, or the full recovered history.
 
-## Historical archives
 
 ### Archived RC28 acceptance
 
 Run this section from the matching **RC28 source checkout restored from its
-handoff**, not from RC29. The archived runner intentionally rejects another
+handoff**. The archived runner intentionally rejects another
 package version. Build that RC28 distribution and keep the actual RC27 `dist/`
 directory separately. The runner checks the baseline SHA-256 before executing
 and binds every stage to that RC28 core bundle. It runs browser work in
