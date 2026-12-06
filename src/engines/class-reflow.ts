@@ -114,6 +114,7 @@ interface ClassBox {
   height: number;
   x: number;
   y: number;
+  padding?: number;
 }
 interface Relation {
   path: SVGPathElement;
@@ -280,6 +281,8 @@ function reshapeClass(
   texts: Map<SVGTextElement, PreparedText>,
   headings: Map<SVGTextElement, Box>,
 ) {
+  const horizontalPadding = item.padding ?? 8;
+  const verticalPadding = item.padding ?? 4;
   const parts = item.sections.map((groups) =>
     groups.flatMap((group) =>
       [...group.querySelectorAll<SVGGElement>(":scope > g.label")].map(
@@ -289,9 +292,15 @@ function reshapeClass(
           if (!text)
             throw new Error("Class reflow needs plain styled text rows");
           if (headings.has(text)) {
-            if (text.getBBox().width > maximumWidth - 16 + 0.01)
+            if (
+              text.getBBox().width >
+              maximumWidth - 2 * horizontalPadding + 0.01
+            )
               throw new Error("Class reflow cannot shrink an authored heading");
-          } else if (!prepared || !wrapText(text, maximumWidth - 16, prepared))
+          } else if (
+            !prepared ||
+            !wrapText(text, maximumWidth - 2 * horizontalPadding, prepared)
+          )
             throw new Error("Class reflow needs plain styled text rows");
           return { group, label, box: text.getBBox() };
         },
@@ -299,11 +308,18 @@ function reshapeClass(
     ),
   );
   const widths = parts.flat().map((part) => part.box.width);
-  item.width = Math.max(48, ...widths.map((value) => value + 16));
+  item.width = Math.max(
+    48,
+    ...widths.map((value) => value + 2 * horizontalPadding),
+  );
   const heights = parts.map((section, i) =>
     Math.max(
       i === 0 ? 24 : 8,
-      section.reduce((sum, part) => sum + part.box.height + 6, 8),
+      item.padding === undefined
+        ? section.reduce((sum, part) => sum + part.box.height + 6, 8)
+        : section.reduce((sum, part) => sum + part.box.height, 0) +
+            Math.max(0, section.length - 1) * 6 +
+            2 * verticalPadding,
     ),
   );
   item.height = heights.reduce((a, b) => a + b, 0);
@@ -311,10 +327,12 @@ function reshapeClass(
     for (const group of groups) group.removeAttribute("transform");
   let top = -item.height / 2;
   for (const [i, section] of parts.entries()) {
-    let y = top + 4;
+    let y = top + verticalPadding;
     for (const { label, box } of section) {
       const x =
-        i === 0 ? -(box.width / 2) - box.x : -item.width / 2 + 8 - box.x;
+        i === 0
+          ? -(box.width / 2) - box.x
+          : -item.width / 2 + horizontalPadding - box.x;
       label.setAttribute("transform", `translate(${x},${y - box.y})`);
       y += box.height + 6;
     }
@@ -333,6 +351,8 @@ function reshapeClass(
       path.setAttribute("d", `M${x},${line} H${-x}`);
   }
   item.node.setAttribute("data-zg-class-reflow", "true");
+  if (item.padding !== undefined)
+    item.node.setAttribute("data-zg-class-padding", "explicit");
 }
 
 /** A bounded alternative for a plain, aligned class chain. It keeps the chain's
@@ -342,7 +362,10 @@ function reflowKnownClassChain(
   svg: SVGSVGElement,
   paper: PaperInput,
   authoredTitles?: Map<string, string[]>,
+  paddingPx?: number,
 ): boolean {
+  if (paddingPx !== undefined && (!Number.isFinite(paddingPx) || paddingPx < 0))
+    return false;
   if (svg.querySelector(".cluster,.clusters > g")) return false;
   const nodes = [...svg.querySelectorAll<SVGGElement>("g.node")];
   if (!nodes.length || nodes.length > 12) return false;
@@ -354,6 +377,26 @@ function reflowKnownClassChain(
       return false;
     const box = rootBox(outer, svg);
     if (!box || !relativeMatrix(node, svg)) return false;
+    let padding: number | undefined;
+    if (paddingPx !== undefined) {
+      const widths = [outer, ...rules].flatMap((group) =>
+        [...group.querySelectorAll<SVGPathElement>(":scope > path")].map(
+          (path) => {
+            const style = getComputedStyle(path);
+            return style.stroke === "none"
+              ? 0
+              : Number.parseFloat(style.strokeWidth);
+          },
+        ),
+      );
+      if (!widths.length || widths.some((width) => !Number.isFinite(width)))
+        return false;
+      // The explicit native class padding applies to both axes. Reserve it
+      // inside the painted rule, including source-authored thick borders.
+      // A further pixel covers glyph bearings and the fractional change in
+      // native text bounds when computed styles become standalone attributes.
+      padding = paddingPx + Math.max(...widths) / 2 + 1;
+    }
     const sections = [
       [".annotation-group", ".label-group"],
       [".members-group"],
@@ -379,6 +422,7 @@ function reflowKnownClassChain(
       height: box.height,
       x: 0,
       y: 0,
+      padding,
     });
   }
   const horizontal =
@@ -502,6 +546,7 @@ function reflowKnownClassChain(
   const headings = new Map<SVGTextElement, Box>();
   const columns: Array<{ used: number; preferred: number }> = [];
   for (const item of items) {
+    const padding = 2 * (item.padding ?? 8) + 1;
     let used = 48,
       preferred = 48;
     for (const text of item.node.querySelectorAll<SVGTextElement>("text")) {
@@ -520,27 +565,27 @@ function reflowKnownClassChain(
         if (
           ![box.x, box.y, box.width, box.height].every(Number.isFinite) ||
           !(box.width > 0 && box.height > 0) ||
-          box.width + 17 > maximumWidth
+          box.width + padding > maximumWidth
         )
           return false;
         headings.set(text, box);
-        used = Math.max(used, box.width + 17);
-        preferred = Math.max(preferred, box.width + 17);
+        used = Math.max(used, box.width + padding);
+        preferred = Math.max(preferred, box.width + padding);
         continue;
       }
       prepared.set(text, data);
       const lines = classSoftLines(
         data.original,
-        maximumWidth - 17,
+        maximumWidth - padding,
         data.measure,
       );
       if (!lines) return false;
       let offset = 0;
       for (const line of lines) {
-        used = Math.max(used, data.measure(line, offset) + 17);
+        used = Math.max(used, data.measure(line, offset) + padding);
         offset += line.length;
       }
-      preferred = Math.max(preferred, wordWidth(data) + 17);
+      preferred = Math.max(preferred, wordWidth(data) + padding);
     }
     columns.push({ used, preferred });
   }
@@ -624,16 +669,18 @@ export function reflowClassChain(
   svg: SVGSVGElement,
   paper: PaperInput,
   source?: string,
+  paddingPx?: number,
 ): boolean {
   const titles =
     source === undefined ? undefined : authoredClassTitleRows(source);
-  if (!titles?.size) return reflowKnownClassChain(svg, paper);
+  if (!titles?.size && paddingPx === undefined)
+    return reflowKnownClassChain(svg, paper);
   const markup = svg.innerHTML;
   const attributes = [...svg.attributes].map((attribute) =>
     attribute.cloneNode(),
   );
   try {
-    return reflowKnownClassChain(svg, paper, titles);
+    return reflowKnownClassChain(svg, paper, titles, paddingPx);
   } catch {
     svg.innerHTML = markup;
     for (const attribute of [...svg.attributes])

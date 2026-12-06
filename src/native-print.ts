@@ -2,6 +2,7 @@ import { abortable } from "./cancel";
 import type { DiagramRequest, DiagramResult } from "./contract";
 import type { Engine } from "./engines/types";
 import { resolveDiagramFonts } from "./fonts";
+import { hasExplicitClassPadding } from "./native-class-padding";
 import type { NativeLabelReadabilityAudit } from "./native-label-readability";
 import type {
   NativeDirection,
@@ -201,15 +202,22 @@ async function renderNativePrint(
       fonts = coverage.value.fonts;
       continue;
     }
-    const scale = auto
-      ? fitDrawing(
-          native,
-          paper,
-          theme,
-          options.minFontSizePt ?? 8,
-          options.allowVerticalPagination === true,
-        )
-      : 1;
+    // An explicit class-padding candidate already budgets both axes against
+    // the requested paper. Shrinking it afterwards would silently weaken the
+    // host's padding request; retain its geometry and report any overflow.
+    const explicitClassPadding =
+      native.diagramType === "classDiagram" &&
+      hasExplicitClassPadding(native.svg);
+    const scale =
+      auto && !explicitClassPadding
+        ? fitDrawing(
+            native,
+            paper,
+            theme,
+            options.minFontSizePt ?? 8,
+            options.allowVerticalPagination === true,
+          )
+        : 1;
     const resized = resizeNative(native, scale);
     const checked = checkOutput(
       { ok: true, engine, ...resized, diagnostics: [] },

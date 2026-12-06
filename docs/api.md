@@ -105,6 +105,15 @@ const result = await Zugumi.renderDiagram({
 
 Corresponding source-authored styles take precedence over the theme. If a mandatory theme property conflicts with the source, proof mode returns a diagnostic. A theme cannot erase semantic arrowheads, change a node's meaning, or remove significant dashed lines. See the [theme schema](theme-schema.md) for every supported field.
 
+For recognized class chains, automatic member wrapping reserves an explicit
+`appearance.paddingPt` inside the painted rules on both axes. The accepted
+explicit-padding layout is not uniformly shrunk again to make it fit: a diagram
+that is still too tall reports the normal page overflow. The host's
+`paper.plannedScale` still applies to its physical dimensions. Default class
+padding and fixed layouts retain their existing behavior. The automatic ER
+cell-spacing repair is enabled only when no explicit padding is supplied;
+unsupported native structures keep their guarded result.
+
 ## Fonts
 
 A font must be present in the rendering document and cover the required glyphs. The default themes prefer Japanese families such as Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, and Yu Gothic. An English-only host can supply its own candidate lists, as the README example does.

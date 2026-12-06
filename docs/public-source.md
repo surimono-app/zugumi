@@ -65,6 +65,7 @@ The following evidence exceptions are explicit:
 | `evidence/rc10/systems/editor-font.js` and `fonts-OFL.txt` | Keep the engineering editor's font data and notice together. |
 | `evidence/rc28/development-chromium.json`, `development-webkit.json` | Supply the unchanged RC28 catalogue baselines for later comparisons. |
 | `evidence/rc29/acceptance-retry-1/development-chromium.json`, `development-webkit.json` | Supply the exact final RC29 catalogue baselines for RC30 comparisons. Both identify the same MIT core bundle executed by the focused comparisons. |
+| `evidence/rc30/acceptance-1/development-chromium.json`, `development-webkit.json` | Supply the unchanged final RC30 catalogue observations for RC31 comparisons. The older RC29 bundle remains a separate defect control for inherited RC30 repair tests. |
 | `evidence/rc28/license-mit/verification.json`, `payload-comparison.json`, `package-check.json` | Preserve the original MIT-amendment identity and verification records. |
 
 For a package version ending in `-rc.N`, the exporter also considers these exact

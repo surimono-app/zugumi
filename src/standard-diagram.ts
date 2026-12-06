@@ -9,6 +9,7 @@ import { assertC4RelationsPreserved, c4CompactSource } from "./c4-source";
 import { abortable } from "./cancel";
 import { centerClassLabels } from "./engines/class-labels";
 import { reflowClassChain } from "./engines/class-reflow";
+import { padErTableCells } from "./engines/er-cell-padding";
 import { reflowErChain } from "./engines/er-reflow";
 import {
   fitGanttLabels,
@@ -34,6 +35,7 @@ import {
   prepareChartSource,
   restoreChartLabels,
 } from "./native-chart-profiles";
+import { hasExplicitClassPadding } from "./native-class-padding";
 import {
   erCommentCandidate,
   erCommentReadability,
@@ -710,6 +712,7 @@ export async function drawStandardDiagram(
                         svg,
                         paper,
                         paddingPx === undefined ? source : undefined,
+                        paddingPx,
                       );
                     centerClassLabels(svg);
                   }
@@ -720,7 +723,8 @@ export async function drawStandardDiagram(
                     fit !== "fixed" &&
                     paddingPx === undefined
                   )
-                    reflowErChain(svg, paper, source);
+                    if (!reflowErChain(svg, paper, source))
+                      padErTableCells(svg, source, paper);
                   if (type === "erDiagram" && paper && fit !== "fixed")
                     protectErRelationshipLabels(svg, paper);
                   if (type === "gitGraph") fitGitLabels(svg, print);
@@ -894,6 +898,20 @@ export async function drawStandardDiagram(
               before.sequenceMessageLifelines,
               next.sequenceMessageLifelines,
             );
+          // Explicit class padding forbids the later uniform fit. Compare its
+          // actual output type size while retaining the same text/ink guards;
+          // trial receipts still record the hypothetical fit size separately.
+          const comparisonTextPt = (
+            candidate: Awaited<ReturnType<typeof draw>>,
+          ) =>
+            type === "classDiagram" &&
+            paddingPx !== undefined &&
+            paper &&
+            hasExplicitClassPadding(candidate.svg)
+              ? candidate.smallestTextPt === undefined
+                ? undefined
+                : candidate.smallestTextPt * paper.plannedScale
+              : candidate.placement?.smallestTextPt;
           const captionRefinementCanImprove = (
             candidate: Awaited<ReturnType<typeof draw>>,
             refined = false,
@@ -1020,8 +1038,16 @@ export async function drawStandardDiagram(
                 (!captionRefinementSearch ||
                   safeSequenceCaptionRefinement(drawing, wrapped)) &&
                 preferNativeCandidate(
-                  { ...drawing.geometry, ...drawing.placement },
-                  { ...wrapped.geometry, ...wrapped.placement },
+                  {
+                    ...drawing.geometry,
+                    ...drawing.placement,
+                    smallestTextPt: comparisonTextPt(drawing),
+                  },
+                  {
+                    ...wrapped.geometry,
+                    ...wrapped.placement,
+                    smallestTextPt: comparisonTextPt(wrapped),
+                  },
                 )
               ) {
                 drawing = wrapped;
@@ -1130,8 +1156,16 @@ export async function drawStandardDiagram(
                 rotated.geometry &&
                 rotated.placement &&
                 preferNativeCandidate(
-                  { ...drawing.geometry, ...drawing.placement },
-                  { ...rotated.geometry, ...rotated.placement },
+                  {
+                    ...drawing.geometry,
+                    ...drawing.placement,
+                    smallestTextPt: comparisonTextPt(drawing),
+                  },
+                  {
+                    ...rotated.geometry,
+                    ...rotated.placement,
+                    smallestTextPt: comparisonTextPt(rotated),
+                  },
                 )
               ) {
                 drawing = rotated;

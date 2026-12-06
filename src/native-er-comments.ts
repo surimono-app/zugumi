@@ -7,9 +7,9 @@ export interface ErCommentRecord {
   comment: string;
 }
 
-/** The original two-table source is the authority for whether comment breaks
+/** The original source is the authority for whether comment breaks
  * were authored. Unknown declarations and markup cannot authorize joining. */
-export function plainErCommentRecords(source: string) {
+function readPlainErCommentRecords(source: string, maximum: number) {
   if (source.length > 8192) return;
   const records = new Map<string, ErCommentRecord[]>();
   let current: ErCommentRecord[] | undefined;
@@ -37,12 +37,23 @@ export function plainErCommentRecords(source: string) {
     }
     const opening = /^\s*([\p{L}_][\p{L}\p{N}_-]*)\s*\{\s*$/u.exec(line);
     if (opening) {
-      if (records.has(opening[1]) || records.size >= 2) return;
+      if (records.has(opening[1]) || records.size >= maximum) return;
       current = [];
       records.set(opening[1], current);
     } else if (/\{\s*$|^\s*\}\s*$/u.test(line)) return;
   }
-  return !current && records.size === 2 ? records : undefined;
+  return !current && records.size ? records : undefined;
+}
+
+export function plainErCommentRecords(source: string) {
+  const records = readPlainErCommentRecords(source, 2);
+  return records?.size === 2 ? records : undefined;
+}
+
+/** Source-bound plain cells for spacing within existing ER table widths.
+ * Explicit comment rows, aliases and unsupported table declarations stay native. */
+export function plainErCellRecords(source: string) {
+  return readPlainErCommentRecords(source, 12);
 }
 
 /** Prepare a display-only comment that exactly matches its original source.

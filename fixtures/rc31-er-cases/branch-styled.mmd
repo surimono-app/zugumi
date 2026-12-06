@@ -1,0 +1,17 @@
+erDiagram
+ %% zugumi: orientation=auto
+ direction RL
+ PURCHASE ||--o{ PAYMENT_ATTEMPT : requests
+ PURCHASE }o--|| CUSTOMER : belongs
+ PURCHASE {
+  string purchaseIdentifier PK "利用者に通知する注文の識別子"
+  string paymentRequestIdentifier "外部決済サービスへ渡す要求識別子"
+ }
+ PAYMENT_ATTEMPT {
+  string paymentAttemptIdentifier PK "決済を再照会するための受付番号"
+ }
+ CUSTOMER {
+  string customerIdentifier PK "購入を行った利用者の識別子"
+ }
+ style PURCHASE fill:#edf4f7,stroke:#35576b,stroke-width:2px,color:#16384e
+ style CUSTOMER fill:#fff6df,stroke:#6b5735,stroke-width:2px,color:#352916

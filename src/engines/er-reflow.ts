@@ -676,3 +676,11 @@ export function reflowErChain(
     return false;
   }
 }
+
+export type { Cell as ErCell, Table as ErTable };
+export {
+  inspectTable as inspectErTable,
+  pathGroup as paintErPathGroup,
+  rectangle as erRectangle,
+  tableRuleWidth as erTableRuleWidth,
+};

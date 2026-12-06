@@ -82,9 +82,60 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC30 acceptance
+## Current RC31 acceptance
 
-Build the current distribution and retain the exact final RC29 `dist/` as a
+Build the current distribution and retain the exact final RC30 `dist/` as the
+comparison baseline. Also retain the final RC29 `dist/` for the inherited RC30
+repair tests. These inputs have distinct roles: new padding and catalogue
+comparisons measure changes since RC30; the older tests still demonstrate the
+specific defects repaired in RC30. They must not be counted as new improvements.
+
+```sh
+bun run build
+python tests/inspect_bundle.py
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc31.zip
+python scripts/reproduce_rc31.py \
+  --previous-dist /path/to/rc30/dist \
+  --regression-dist /path/to/rc29/dist \
+  --runtime /tmp/zugumi-runtime-rc31.zip \
+  --output evidence/rc31/my-acceptance-run
+python scripts/make_rc31_report.py \
+  --evidence evidence/rc31/my-acceptance-run \
+  --output evidence/rc31 --pdf
+```
+
+The compact handoff includes `baselines/rc30/dist` and `baselines/rc29/dist`.
+The original RC27 distribution remains separate for historical packaging
+checks. The public source retains the final RC30 catalogue records with their
+original SHA-256 identities. A public clone needs the baseline distributions
+from the handoff for the browser comparisons; ordinary source checks do not.
+
+Choose a **new acceptance directory for every attempt**. The runner binds each
+stage to frozen source, tools, manuscripts, browser settings, distribution and
+runtime bytes. It preserves failed logs and stops when an input changes.
+Git metadata is optional. A `--only <stage-name>` run is explicitly partial
+and cannot receive `completeAcceptance: true`.
+
+The 22 serial stages cover ER cell clearance, explicit class padding and
+cross-family controls, the inherited sequence/class/provider regressions,
+request isolation and cancellation, ESM and playground consumers, the extracted
+runtime, and all 360 catalogue manuscripts at A4 and A5 in Chromium and Linux
+WebKit. Each stage records whether its baseline is RC30 or the RC29 defect
+control. Catalogue comparisons check source identity, missing text, geometry,
+diagnostics, page fit and measured text size against RC30.
+
+The proof generator uses the frozen browser measurements and exact saved SVGs.
+It checks source hashes and physical dimensions before presenting comparisons
+or printing the selected A4/A5 specimens. The matching browser/font environment
+and Poppler's `pdffonts` utility are required. Browser and digital PDF checks
+remain separate from actual macOS WKWebView and physical-printer acceptance.
+
+## Historical archives
+
+### Archived RC30 acceptance
+
+Run this section from the matching **RC30 source checkout**. Build that
+distribution and retain the exact final RC29 `dist/` as a
 separate baseline. The compact handoff includes it at `baselines/rc29/dist`.
 The public source retains both final RC29 catalogue records with their original
 SHA-256 identities. A public clone needs the baseline distribution from the
@@ -129,11 +180,10 @@ source tree without network access, credentials, or the full recovered history.
 The handoff packager keeps the original RC27 history baseline separately from
 the RC29 comparison baseline used by this release.
 
-## Historical archives
-
 ### Archived RC29 acceptance
 
-Build the current distribution and retain the actual MIT-amended RC28 `dist/`
+Run this section from the matching **RC29 source checkout**. Build that
+distribution and retain the actual MIT-amended RC28 `dist/`
 as a separate baseline. The compact handoff includes it at `baselines/rc28/dist`.
 A public clone needs this baseline from the handoff before running the focused
 before/after comparisons; its normal source checks do not need that archive.
