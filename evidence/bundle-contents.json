@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140",
-      "bytes": 444416,
+      "sha256": "0b99a61b840257b20966d8cbe95cfe7ad238dcd9270113808a56eeaefdfd4598",
+      "bytes": 468293,
       "buildInputs": [
         "src/browser.ts",
         "src/c4-boundaries.ts",
@@ -50,6 +50,9 @@
         "src/engines/class-reflow.ts",
         "src/engines/er-branch-reflow.ts",
         "src/engines/er-cell-padding.ts",
+        "src/engines/er-cycle-reflow.ts",
+        "src/engines/er-four-table-reflow.ts",
+        "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/git-labels.ts",
@@ -119,7 +122,10 @@
         "src/native-er-branch.ts",
         "src/native-er-clearance.ts",
         "src/native-er-comments.ts",
+        "src/native-er-cycle.ts",
+        "src/native-er-four-table.ts",
         "src/native-er-padding.ts",
+        "src/native-er-record-graph.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er.ts",
@@ -139,6 +145,7 @@
         "src/native-sequence-height.ts",
         "src/native-sequence-identifier.ts",
         "src/native-sequence-message-clearance.ts",
+        "src/native-sequence-participants.ts",
         "src/native-sequence-readability.ts",
         "src/native-sequence-reading.ts",
         "src/native-sequence-self-clearance.ts",
@@ -170,8 +177,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "5d24550425d27d3898ca2d317ac0d9f9cc16219281693462d17da5c606d7315d",
-      "bytes": 444151,
+      "sha256": "b0a688abdc32088ce5b928e6d3caae8b70d2aefed5248125f58fde7bf8fb16af",
+      "bytes": 468028,
       "buildInputs": [
         "src/c4-boundaries.ts",
         "src/c4-geometry.ts",
@@ -183,6 +190,9 @@
         "src/engines/class-reflow.ts",
         "src/engines/er-branch-reflow.ts",
         "src/engines/er-cell-padding.ts",
+        "src/engines/er-cycle-reflow.ts",
+        "src/engines/er-four-table-reflow.ts",
+        "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/git-labels.ts",
@@ -252,7 +262,10 @@
         "src/native-er-branch.ts",
         "src/native-er-clearance.ts",
         "src/native-er-comments.ts",
+        "src/native-er-cycle.ts",
+        "src/native-er-four-table.ts",
         "src/native-er-padding.ts",
+        "src/native-er-record-graph.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er.ts",
@@ -272,6 +285,7 @@
         "src/native-sequence-height.ts",
         "src/native-sequence-identifier.ts",
         "src/native-sequence-message-clearance.ts",
+        "src/native-sequence-participants.ts",
         "src/native-sequence-readability.ts",
         "src/native-sequence-reading.ts",
         "src/native-sequence-self-clearance.ts",
@@ -323,7 +337,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "acd28ed5c2f249cd2512bfc61b5994c9bfcf66a46284db7cd1addd761650d3e5",
+      "sha256": "8c6faab3f5da891bdc92a646774bc5e60235cb4b9f64ed0d0c75742a398ac5ef",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"

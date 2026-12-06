@@ -499,8 +499,26 @@ button[aria-expanded="true"],
 .fold-choice[hidden] {
   display: none;
 }
+.check-choice {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-height: 44px;
+  line-height: 1.5;
+}
+.fold-choice.check-choice {
+  flex-wrap: nowrap;
+}
+.check-choice > input[type="checkbox"] {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.1em 0 0;
+  accent-color: var(--green);
+}
 #fold-extra {
-  min-height: 2.5rem;
+  min-height: 44px;
   cursor: pointer;
 }
 #fold-elongated {

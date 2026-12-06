@@ -2335,7 +2335,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-er-fit-cycle-lr",
       "name": "循環するERの保持",
       "diagramType": "erDiagram",
-      "purpose": "循環する関係は既存経路と表配置を保持する。",
+      "purpose": "The recognized three-table LR cycle keeps all three relationships and a separate lower return route while complete attribute records fit the page. Entity membership, record order, full labels, cardinality markers and line styles remain source-bound. Fixed layout, explicit padding and unsupported cycles retain their established behavior.",
       "source": "erDiagram\n direction LR\n OPERATOR ||--o{ AUDIT_EVENT : executes\n AUDIT_EVENT }o--|| DOCUMENT : targets\n DOCUMENT ||--o{ OPERATOR : reassigns\n OPERATOR {\n  string operatorIdentifier PK\n  string organizationIdentifier FK\n }\n AUDIT_EVENT {\n  string auditEventIdentifier PK\n  datetime operationRecordedAt\n }\n DOCUMENT {\n  string documentIdentifier PK\n  int currentRevisionNumber\n }\n"
     },
     {
@@ -2384,7 +2384,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-clearance-critical-long-six",
       "name": "空き幅を超える長い条件名",
       "diagramType": "sequenceDiagram",
-      "purpose": "条件見出しと活性区間を重ねず、原文と参加者範囲・時系列を保持する。",
+      "purpose": "A4 retains its selected physical text size while natural participant-name boundaries create room for the complete condition token. The saved SVG clears condition and message contacts without shortening words. A5, fixed layout and explicit padding remain controls.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\ncritical reservationreconciliationauthorisationservice is ready\nP1->>P2: reserve\nP2-->>P1: result\noption reservationreconciliationauthorisationservice is ready\nP1->>P2: repair\nP2-->>P1: result\nend\ndeactivate P1\nP1-->>P0: complete\n"
     },
     {
@@ -2454,7 +2454,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-er-visible-foreign-branch-lr",
       "name": "他の表と関係がある分岐",
       "diagramType": "erDiagram",
-      "purpose": "分岐する関係を追加移動の対象にせず、別の表や関係を覆わないことを照合する。",
+      "purpose": "The recognized four-table horizontal branch and continuation can use stacked attribute records within the page width. Datatypes, full attribute names, keys, comments and all relationships remain associated with their source entities. Fixed layout and explicit padding retain their guarded paths.",
       "source": "erDiagram\n direction LR\n ACCOUNT ||--o{ LEDGER : records\n ACCOUNT ||--o{ ARCHIVE : records\n LEDGER }o--|| REVIEW : reviewed\n ACCOUNT {\n  string accountIdentifier PK\n  string organizationIdentifier FK\n }\n LEDGER {\n  string ledgerIdentifier PK\n  datetime reconciledAt\n }\n ARCHIVE {\n  string archiveIdentifier PK\n }\n REVIEW {\n  string reviewIdentifier PK\n }\n"
     },
     {
@@ -2552,7 +2552,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-identifier-unbroken-control",
       "name": "分割境界がない大文字の条件",
       "diagramType": "sequenceDiagram",
-      "purpose": "A5では長い大文字の条件を語全体のまま置き、A4では既存の文字寸法を保って可読性の制約を示す。",
+      "purpose": "A4 preserves the complete uppercase condition token at 12 pt by wrapping participant headings at legal boundaries. Condition text, source event order and frame membership remain intact; A5 and explicit layout controls preserve their preceding geometry.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\nactivate P2\ncritical RESERVATIONRECONCILIATIONAUTHSERVICE is ready\nP1->>P2: reserve\nP2-->>P1: result\noption RESERVATIONRECONCILIATIONAUTHSERVICE is ready\nP1->>P2: repair\nP2-->>P1: result\nend\ndeactivate P2\ndeactivate P1\nP1-->>P0: complete\n"
     },
     {
@@ -2685,7 +2685,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-height-authored-branches",
       "name": "内側の条件と分岐に作者行を持つ保持対照",
       "diagramType": "sequenceDiagram",
-      "purpose": "The A5 nested condition captions retain every authored line and blank row while clearing the earlier tab overlap and caption contacts at approximately 9 pt. A4 retains its existing 12 pt layout and geometry warning rather than selecting a smaller-text alternative. Fixed layout and explicit padding remain unchanged.",
+      "purpose": "A4 retains 12 pt text while wrapped participant headings give nested conditions enough room. Every authored condition row, including blank rows, remains intact. The A5 result, fixed layout and explicit padding retain their established output.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\nactivate P2\nloop OrderService<br/><br/>is active\nP1->>P3: inspect\nP3-->>P1: inspected\ncritical HTTPRequestReady<br/><br/>is valid\nP1->>P2: reserve\nP2-->>P1: reserved\noption XMLParserReady<br/>is valid\nP1->>P2: repair\nP2-->>P1: repaired\nend\nP1->>P3: persist\nP3-->>P1: persisted\nend\ndeactivate P2\ndeactivate P1\nP1-->>P0: complete\n"
     },
     {

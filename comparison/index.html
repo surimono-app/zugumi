@@ -21,7 +21,7 @@
 <label class="fold-choice" for="paper-fold">紙面の折り返し<select id="paper-fold" aria-describedby="fold-help"><option value="off">折り返しなし</option><option value="auto" selected>紙面に合わせて自動</option><option value="manual">行数・列数を指定</option><option value="linear">一本道だけを対象にする</option><option value="branches">分岐と合流も対象にする</option></select></label>
 <label id="fold-style-field" class="fold-choice">折り返した後の読み順<select id="fold-style"><option value="auto">自動</option><option value="snake">交互に読む（蛇行）</option><option value="return" selected>先頭に戻って同じ向きに読む</option></select></label>
 <label id="fold-lanes-field" class="fold-choice" hidden>行数・列数<select id="fold-lanes"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
-<label id="fold-extra" class="fold-choice" hidden><input id="fold-elongated" type="checkbox" aria-describedby="fold-help">細長く偏る図も対象にする</label>
+<label id="fold-extra" class="fold-choice check-choice" hidden><input id="fold-elongated" type="checkbox" aria-describedby="fold-help">細長く偏る図も対象にする</label>
 <label class="fold-choice" for="paper-fit"><span id="fit-label">文字と改行</span><select id="paper-fit" aria-describedby="fit-help"><option value="auto" selected>紙面に合わせて調整</option><option value="fixed">指定寸法を維持</option></select></label>
 <label id="native-orientation-field" class="fold-choice" hidden>図の向き<select id="native-orientation"><option value="preserve" selected>原稿の向きを維持</option><option value="auto">縦横を比較して選ぶ</option></select></label>
 <label class="fold-choice" for="font-choice">図の書体<select id="font-choice"><option value="theme">テーマ指定</option><option value="serif">明朝体</option><option value="sans">ゴシック体</option><option value="file">手元の書体ファイル</option></select></label>
@@ -31,9 +31,9 @@
 <div class="panel-actions"><label>書体名（自動取得できない場合に入力）<input id="font-family" maxlength="160" placeholder="例　出版社明朝"></label>
 <button id="font-retry" type="button" hidden>入力した書体名で使う</button>
 <label>書体ファイル<input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2"></label>
-<label class="fold-choice"><input id="font-embed" type="checkbox" disabled>再配布できる書体を保存SVGに埋め込む</label></div>
+<label class="fold-choice check-choice"><input id="font-embed" type="checkbox" disabled>再配布できる書体を保存SVGに埋め込む</label></div>
 <p class="hint">ファイルはこのタブで使用します。埋め込まずにSVGを渡す場合、開く端末にも同じ書体が必要です。ファイル内の書体名を読み取れない場合は、正式な書体名を指定してください。</p><p class="hint"><a download href="../evidence/rc8/fonts/surimono-font-demo.woff2">試せる書体を保存（Noto Sans Mono CJK JP）</a>　<a href="../evidence/rc8/fonts/surimono-font-demo-OFL.txt">書体見本の利用条件</a></p><p id="font-status" role="status"></p></section>
-<div id="manuscript-option-field" hidden><label><input type="checkbox" id="manuscript-options" checked>原稿内の組版指定を使う</label><p class="hint" id="manuscript-option-summary"></p></div>
+<div id="manuscript-option-field" hidden><label class="check-choice"><input type="checkbox" id="manuscript-options" checked>原稿内の組版指定を使う</label><p class="hint" id="manuscript-option-summary"></p></div>
 <p id="fit-help" class="hint">紙面に合わせて調整すると、狭い本文では工程名の改行と文字寸法を検討します。校正後の工程名の大きさを各用紙の下で確認できます。</p>
 <p id="fold-help" class="hint" hidden></p>
 <section id="editor-panel" class="tool-panel" aria-labelledby="open-editor" hidden>

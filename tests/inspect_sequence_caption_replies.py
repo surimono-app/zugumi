@@ -7,11 +7,14 @@ final SVG in a pinned offline browser; fixed layout, explicit padding, authored
 rows, oversized opaque words and safe lanes remain exact controls. RC32 permits
 the automatic self-message control to improve; its separate caption-space probe
 requires the improvement against RC31 while the invariants below remain active.
+RC33 also requires two A4 retained-type repairs to keep 12 pt text, complete
+words and clear ink; their A5/fixed/padding variants retain the older contracts.
 """
 
 import argparse
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -175,6 +178,38 @@ def message_contacts(row):
     return sorted(contacts)
 
 
+RETAINED_TYPE_REPAIRS = frozenset(("whole-word-reply-A4-auto", "opaque-token-control-A4-auto"))
+
+
+def verify_retained_type_repair(key, before, after, before_svg, after_svg):
+    """Replace two old geometry locks with stricter measurable A4 outcomes.
+
+    The opaque word needs additional horizontal space at 12 pt. It may use
+    the remaining A4 body width, but cannot trade away font size, source
+    meaning, markers, frame membership, or final ink clearance to obtain it.
+    """
+    if key not in RETAINED_TYPE_REPAIRS:
+        raise ValueError("Only the two retained-type A4 automatic conditions may change.")
+    assert after["sourcePreserved"], (key, "source")
+    for field in ("text", "actors", "messages", "fragments", "activations", "actorNames",
+                  "frameMembers", "semanticEvents", "semanticFrames", "blankRows"):
+        assert before[field] == after[field], (key, field)
+    measured = (before["minTextPt"], before["heightPt"], after["minTextPt"], after["widthPt"], after["heightPt"])
+    assert all(type(value) in (int, float) and math.isfinite(value) and value > 0 for value in measured), (key, "physical-measurement")
+    assert before["captionContactCount"] > 0 and before["savedAudit"]["wordSplits"] > 0, (key, "defect-control")
+    assert after["savedAudit"]["complete"] and after["savedAudit"] == after["native"]["readability"], (key, "saved-file-audit")
+    assert before["savedAudit"]["signature"] == after["savedAudit"]["signature"], (key, "source-label-signature")
+    assert after["savedAudit"]["wordSplits"] == 0 and after["savedAudit"]["stackedLabels"] == 0, (key, "complete-words")
+    assert all(after["native"][field] == 0 for field in ("overlappingLabels", "outsideLabels", "overfullLabels")), (key, "label-geometry")
+    assert after["captionContactCount"] == 0 and not after["allCaptionContacts"] and not after["messageInkContacts"], (key, "ink-clearance")
+    assert after["minTextPt"] >= max(12, before["minTextPt"]) - .01, (key, "retained-type")
+    assert after["fits"] and after["widthPt"] <= 180 * 72 / 25.4 + .01 and after["heightPt"] <= 267 * 72 / 25.4 + .01, (key, "A4-body-fit")
+    assert after["heightPt"] < before["heightPt"] - 1, (key, "vertical-recovery")
+    # This independently reads the saved SVGs, including marker definitions,
+    # actor-relative endpoints, activation spans and frame/event membership.
+    compare_sequence_semantics(before_svg, after_svg, key)
+
+
 def run(args):
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "svg").mkdir(exist_ok=True)
@@ -257,7 +292,13 @@ def run(args):
                                 # verifies the positive self-message geometry.
                                 self_improvement = (case["id"] == "seq-lane-self-control"
                                     and paper in ("A4", "A5") and suffix == "auto")
-                                if not (target or self_improvement) and before["canonicalSHA256"] != row["canonicalSHA256"]:
+                                if key in RETAINED_TYPE_REPAIRS:
+                                    try:
+                                        verify_retained_type_repair(key, before, row,
+                                            (args.output / before["svgFile"]).read_text(), svg)
+                                    except (AssertionError, ValueError) as error:
+                                        failures.append([key, "retained-type-repair", str(error)])
+                                if not (target or self_improvement or key in RETAINED_TYPE_REPAIRS) and before["canonicalSHA256"] != row["canonicalSHA256"]:
                                     failures.append([key, "protected-final-svg"])
                         print(args.browser, phase, case["id"], "captured", flush=True)
             positives = ["seq-lane-left-both-" + paper + "-auto" for paper in ("A4", "A5")]
