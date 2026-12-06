@@ -1,0 +1,16 @@
+erDiagram
+ direction LR
+ OPERATOR |o..o{ AUDIT_EVENT : executes
+ OPERATOR }o..o| DOCUMENT : targets
+ OPERATOR {
+  string operatorIdentifier PK, FK
+  string organizationIdentifier FK
+ }
+ AUDIT_EVENT {
+  string auditEventIdentifier PK
+  datetime operationRecordedAt
+ }
+ DOCUMENT {
+  string documentIdentifier PK
+  int currentRevisionNumber
+ }

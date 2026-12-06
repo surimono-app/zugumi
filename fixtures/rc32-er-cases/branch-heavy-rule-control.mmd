@@ -1,0 +1,18 @@
+erDiagram
+ direction LR
+ OPERATOR ||--o{ AUDIT_EVENT : executes
+ OPERATOR }o--|| DOCUMENT : targets
+ OPERATOR {
+  string operatorIdentifier PK
+  string organizationIdentifier FK
+ }
+ AUDIT_EVENT {
+  string auditEventIdentifier PK
+  datetime operationRecordedAt
+ }
+ DOCUMENT {
+  string documentIdentifier PK
+  int currentRevisionNumber
+ }
+ classDef heavy stroke-width:4px
+ class OPERATOR heavy

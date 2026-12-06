@@ -682,5 +682,6 @@ export {
   inspectTable as inspectErTable,
   pathGroup as paintErPathGroup,
   rectangle as erRectangle,
+  reshape as reshapeErTable,
   tableRuleWidth as erTableRuleWidth,
 };
