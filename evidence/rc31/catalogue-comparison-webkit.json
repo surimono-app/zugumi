@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "kind": "catalogue-regression-comparison",
+  "before": {
+    "version": "0.1.0-rc.30",
+    "coreSHA256": "d566c38989851120d051a3544757e7cde05324495ed7d88da371f61cc81b8aec",
+    "mode": "proof",
+    "theme": "sumikei",
+    "strictEnvironment": true
+  },
+  "after": {
+    "version": "0.1.0-rc.31",
+    "coreSHA256": "b4971b98c36e6949b4483c02de763eae2687c5648736b2b6ebe27e8560debb96",
+    "mode": "proof",
+    "theme": "sumikei",
+    "strictEnvironment": true
+  },
+  "tolerances": {
+    "minimumFontPt": 0.05,
+    "dimensionPt": 0.25
+  },
+  "scope": "Recorded outcomes, diagnostics and physical dimensions for unchanged sources in matching environments. Full SVG semantics and visual quality require separate checks.",
+  "addedIds": [],
+  "removedIds": [],
+  "validationErrors": [],
+  "regressions": [],
+  "heightImprovements": [],
+  "dimensionChanges": [
+    {
+      "id": "er-comment-direction",
+      "paper": "A4",
+      "before": {
+        "widthPt": 509.5078125,
+        "heightPt": 147.6328125,
+        "minPt": 9
+      },
+      "after": {
+        "widthPt": 509.5078125,
+        "heightPt": 169.8515625,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "er-comment-direction",
+      "paper": "A5",
+      "before": {
+        "widthPt": 334.4765625,
+        "heightPt": 199.51171875,
+        "minPt": 8.142
+      },
+      "after": {
+        "widthPt": 334.4765625,
+        "heightPt": 229.21875,
+        "minPt": 8.142
+      }
+    },
+    {
+      "id": "er-fit-branch-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "before": {
+        "widthPt": 348.140625,
+        "heightPt": 125.390625,
+        "minPt": 8
+      },
+      "after": {
+        "widthPt": 348.140625,
+        "heightPt": 205.79296875,
+        "minPt": 8
+      }
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A4",
+      "context": "overflow-inspection",
+      "before": {
+        "widthPt": 557.47265625,
+        "heightPt": 95.35546875,
+        "minPt": 7.999
+      },
+      "after": {
+        "widthPt": 557.47265625,
+        "heightPt": 158.02734375,
+        "minPt": 8
+      }
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "before": {
+        "widthPt": 557.47265625,
+        "heightPt": 95.35546875,
+        "minPt": 7.999
+      },
+      "after": {
+        "widthPt": 557.47265625,
+        "heightPt": 174.80859375,
+        "minPt": 8
+      }
+    },
+    {
+      "id": "er-long-comments",
+      "paper": "A5",
+      "before": {
+        "widthPt": 334.4765625,
+        "heightPt": 271.734375,
+        "minPt": 8.84
+      },
+      "after": {
+        "widthPt": 334.4765625,
+        "heightPt": 349.1015625,
+        "minPt": 8.84
+      }
+    },
+    {
+      "id": "er-readable-accounting",
+      "paper": "A4",
+      "before": {
+        "widthPt": 250.11328125,
+        "heightPt": 346.546875,
+        "minPt": 9
+      },
+      "after": {
+        "widthPt": 250.11328125,
+        "heightPt": 394.91015625,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "er-readable-accounting",
+      "paper": "A5",
+      "before": {
+        "widthPt": 250.11328125,
+        "heightPt": 346.546875,
+        "minPt": 9
+      },
+      "after": {
+        "widthPt": 250.11328125,
+        "heightPt": 394.91015625,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "er-readable-branch",
+      "paper": "A4",
+      "before": {
+        "widthPt": 509.5078125,
+        "heightPt": 147.6328125,
+        "minPt": 9
+      },
+      "after": {
+        "widthPt": 509.5078125,
+        "heightPt": 169.8515625,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "er-readable-branch",
+      "paper": "A5",
+      "before": {
+        "widthPt": 334.4765625,
+        "heightPt": 199.51171875,
+        "minPt": 8.142
+      },
+      "after": {
+        "widthPt": 334.4765625,
+        "heightPt": 229.21875,
+        "minPt": 8.142
+      }
+    },
+    {
+      "id": "er-readable-payment",
+      "paper": "A5",
+      "before": {
+        "widthPt": 268.37109375,
+        "heightPt": 107.71875,
+        "minPt": 9
+      },
+      "after": {
+        "widthPt": 268.37109375,
+        "heightPt": 123.0703125,
+        "minPt": 8.999
+      }
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A4",
+      "before": {
+        "widthPt": 510.234375,
+        "heightPt": 110.94140625,
+        "minPt": 8.016
+      },
+      "after": {
+        "widthPt": 510.234375,
+        "heightPt": 180.62109375,
+        "minPt": 8.016
+      }
+    }
+  ],
+  "newPasses": [],
+  "newSuccessfulDrawings": [],
+  "resolvedDiagnostics": [],
+  "retainedDiagnostics": [
+    {
+      "id": "c4-author-position",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-author-position",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-one-authored-caption",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-one-authored-caption",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-reservation-dynamic",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "c4-repeated-relation",
+          "path": "source.line7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-reservation-dynamic",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "c4-repeated-relation",
+          "path": "source.line7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-branch-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-branch-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A4",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A4",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-clearance-critical-long-six",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-identifier-unbroken-control",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sequence-orientation-unsupported",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-orientation-unsupported",
+          "path": "nativeOrientation",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sequence-orientation-unsupported",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-orientation-unsupported",
+          "path": "nativeOrientation",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "state-fit-unbroken-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "state-fit-unbroken-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        },
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "beforeDocuments": 360,
+    "afterDocuments": 360,
+    "sharedDocuments": 360,
+    "sharedConditions": 720,
+    "retainedDiagnosticConditions": 21
+  },
+  "comparable": true,
+  "passed": true,
+  "recordSHA256": {
+    "before": "1d50a9bac74ca37cfe7d73ea76bf69d249865633f31a97c9cc4431a3ce0968d7",
+    "after": "6241b36980ff8b7d566bfa6bc57ac736e68537115b4d7b58a3f43310367a6b60"
+  }
+}

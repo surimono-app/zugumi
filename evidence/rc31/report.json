@@ -1,0 +1,2415 @@
+{
+  "kind": "rc31-review",
+  "version": "0.1.0-rc.31",
+  "coreSHA256": "b4971b98c36e6949b4483c02de763eae2687c5648736b2b6ebe27e8560debb96",
+  "baselineVersion": "0.1.0-rc.30",
+  "baselineCoreSHA256": "d566c38989851120d051a3544757e7cde05324495ed7d88da371f61cc81b8aec",
+  "regressionBaselineVersion": "0.1.0-rc.29",
+  "regressionCoreSHA256": "6e990490a0202ba707c8e0cccbc3564d2bc5de5f97daca31db78cb9e88df5508",
+  "acceptanceSHA256": "6938dd42250c99bab62f9d3b310586c7f654e9d146b9e02e8db74ef9560881d0",
+  "acceptedStageCount": 22,
+  "inputsSHA256": {
+    "evidence/rc31/acceptance-1/logs/er-cell-padding-chromium.log": "2300254ef07abe887f02d026e823ab53faed9a39368be05768319e36886f3ce3",
+    "evidence/rc31/acceptance-1/logs/box-padding-chromium.log": "b9e1ce0d47d569ab5d3a048b23c07e68d94c7ddc8a4a15b9fe95aa294f7c5377",
+    "evidence/rc31/acceptance-1/logs/sequence-caption-replies-chromium.log": "aeb6d911d8a6b08c590b6abe41f60e334bb123ff8ac5d93f5cad42a3f5a89afb",
+    "evidence/rc31/acceptance-1/logs/class-authored-titles-chromium.log": "07daf6f493dd809396022e2e9bbccaa5dca01c6d36154a58a9135fec4f9caac7",
+    "evidence/rc31/acceptance-1/logs/native-provider-errors-chromium.log": "175b9a6104361ebe0f7574b681f630a45614841299ed103e512995510c4a1111",
+    "evidence/rc31/acceptance-1/logs/request-isolation-chromium.log": "90e52579d56d264148c074bc3e9e1c2cdfcb5b8f000167ba086b02cfa3e4e5e0",
+    "evidence/rc31/acceptance-1/logs/module-chromium.log": "859fae2eee592df2d0b3f9c300a4924145fde322352b576bb55e6624bf793457",
+    "evidence/rc31/acceptance-1/logs/example-chromium.log": "42e86a0525bc6f149666d49754b35291f7249914754bcf05eaa68a0e7e9a2b8d",
+    "evidence/rc31/acceptance-1/logs/runtime-chromium.log": "1a98f8d9877352e84fae540138c02c49764807f73e024dd09a78bc3ee211ab55",
+    "evidence/rc31/acceptance-1/logs/catalogue-chromium.log": "083f3035108edebc039f25e7714c67776f19b2940240231350b6684d67b71870",
+    "evidence/rc31/acceptance-1/logs/catalogue-comparison-chromium.log": "5b652c9892fc9c23cdb04a6bfbe191a6bab7a93606cd82949645f5331cbe0e30",
+    "evidence/rc31/acceptance-1/logs/er-cell-padding-webkit.log": "4f65a80e912ea3d9e42f8471e9abaecb82391ca14f8571652342c4988baea40f",
+    "evidence/rc31/acceptance-1/logs/box-padding-webkit.log": "2134e8ccd70053d4e8e9a795500c46b8068c9c88825a2d6d2e22dc34428bddb1",
+    "evidence/rc31/acceptance-1/logs/sequence-caption-replies-webkit.log": "99ad6e4a3f6510b986f122e110dcdb0ad0cd94dc84dc75c9efbd6c008c91d44f",
+    "evidence/rc31/acceptance-1/logs/class-authored-titles-webkit.log": "981883e62644d6bac03afef26bcfd5d59cab002851dd41c2a702a5c4261a5501",
+    "evidence/rc31/acceptance-1/logs/native-provider-errors-webkit.log": "8f3c1b74ccb5b4440c380daf9390bef920dd46decd36fa92d780988939dee4d3",
+    "evidence/rc31/acceptance-1/logs/request-isolation-webkit.log": "5bfdadada67c6d07b33e2be5019fa33a71a3f9cdc004c05451c3257b00895857",
+    "evidence/rc31/acceptance-1/logs/module-webkit.log": "08c29f00008bbc3452790ce32e1ffa56f338ff023e6e5e7fa9577dfd1c01187e",
+    "evidence/rc31/acceptance-1/logs/example-webkit.log": "9c8ca43cdef364c8a96e0a408f20d703c7af442fe2c1b2ecdde9df305d0cf201",
+    "evidence/rc31/acceptance-1/logs/runtime-webkit.log": "8de29490811411d7b2adca1378508099cc7191535b4a87b0a5243981c13eae6c",
+    "evidence/rc31/acceptance-1/logs/catalogue-webkit.log": "8f5641abf17b7008f55de9ee5ffb5478f2fa88a1aec03fff4e8499a730c2d478",
+    "evidence/rc31/acceptance-1/logs/catalogue-comparison-webkit.log": "5b652c9892fc9c23cdb04a6bfbe191a6bab7a93606cd82949645f5331cbe0e30",
+    "package.json": "574dffac5e67716ab9b4813eac951c6d7dbb5268bfe3fa0502f6bf75a8c2fd51",
+    "evidence/bundle-contents.json": "c8cf52bf208ab352af31358448fc70bb90246c07666cf2704a8d8476ea4320db",
+    "dist/zugumi.js": "b4971b98c36e6949b4483c02de763eae2687c5648736b2b6ebe27e8560debb96",
+    "dist/index.js": "58b1484a094e202bd6e88b474838c1ae8105084a8498050ea5697fe0072e6a40",
+    "evidence/rc30/acceptance-1/development-chromium.json": "2f2ba69ac118507c180d28f0d448c19dc13acc493664c2ebe69326af38c090b6",
+    "evidence/rc30/acceptance-1/development-webkit.json": "1d50a9bac74ca37cfe7d73ea76bf69d249865633f31a97c9cc4431a3ce0968d7",
+    "scripts/make_rc31_report.py": "2b13a9b9e02fafab68750dd72c7e9cbcef88bfc67610a337010981ab0b1b8d1f",
+    "evidence/rc31/acceptance-1/acceptance.json": "6938dd42250c99bab62f9d3b310586c7f654e9d146b9e02e8db74ef9560881d0",
+    "evidence/rc31/acceptance-1/catalogue-comparison-chromium.json": "be26988dd8b9108495c3cbf9edb4285a93092d19037d50c021865b62d18cd89c",
+    "evidence/rc31/acceptance-1/development-chromium.json": "340c0d6a8990cd634741763106aaec84236729c6a817d86e74b843c87d160903",
+    "evidence/rc31/acceptance-1/catalogue-comparison-webkit.json": "5c8c661cd2cb58428f0d30146cc136c5931b644b3b43887043d583546b930f3e",
+    "evidence/rc31/acceptance-1/development-webkit.json": "6241b36980ff8b7d566bfa6bc57ac736e68537115b4d7b58a3f43310367a6b60",
+    "evidence/rc31/acceptance-1/er-cell-padding/chromium/er-cell-padding-chromium.json": "b75948c9a252285ce075b27ffc7eccca14a14ece25b8b46acf2ac72b9a17ccc5",
+    "evidence/rc31/acceptance-1/box-padding/chromium/box-padding-chromium.json": "239d1c333c1a0e22d00278607b058bcebc34115cd8c2e15c555dd828914cbac2",
+    "evidence/rc31/acceptance-1/er-cell-padding/webkit/er-cell-padding-webkit.json": "c571e182afc7bebc003ad952d1678d7c612a5655484b6d903d8c6e6761066c00",
+    "evidence/rc31/acceptance-1/box-padding/webkit/box-padding-webkit.json": "c0e508c39a08225be1227dd582212f6254e3bb5708484f721b39db280212bb54",
+    "evidence/rc31/acceptance-1/er-cell-padding/chromium/svg/comment-branch-A4-before.svg": "42c4b63969160d7cdf18b02e875f3cea43c35da3992b398accb11505b5b6519a",
+    "evidence/rc31/acceptance-1/er-cell-padding/chromium/svg/comment-branch-A4-after.svg": "659d03f0ceb3da248094c3f9bcac8becf118629d388c45bf1371d4ad1ca295b2",
+    "evidence/rc31/acceptance-1/er-cell-padding/chromium/svg/comment-branch-A5-before.svg": "c4dbba1f867d832750e17df314d42145661b02d41cfaa813262972931aa82781",
+    "evidence/rc31/acceptance-1/er-cell-padding/chromium/svg/comment-branch-A5-after.svg": "87dcb3abe40af9d7eea06f0bb0d42848b9bae16ba38e73351734ffb5810caa4e",
+    "evidence/rc31/acceptance-1/er-cell-padding/webkit/svg/comment-branch-A4-before.svg": "f2edf663fffebe7d88b89ab7cad0a470ac6da9dabd36ac90dcad1cdeadbe8b06",
+    "evidence/rc31/acceptance-1/er-cell-padding/webkit/svg/comment-branch-A4-after.svg": "3f840c404238d9372b542da2431b4888ab6d6b5a22e36c90aa47ee512b30f07f",
+    "evidence/rc31/acceptance-1/er-cell-padding/webkit/svg/comment-branch-A5-before.svg": "eed91a24c418a06ad321ee462e117d3a288924cf0e4f458d5b842017ae4d2504",
+    "evidence/rc31/acceptance-1/er-cell-padding/webkit/svg/comment-branch-A5-after.svg": "5a0b49f73bda63dd0312fc07a61f224ac14357d4aa53f9bb273eb71c35b41c23",
+    "evidence/rc31/acceptance-1/er-cell-padding/chromium/svg/branch-styled-A4-before.svg": "709990997ed35b2568d0feb153037a3c3e3aaf2fd913e412c309e651170a49dd",
+    "evidence/rc31/acceptance-1/er-cell-padding/chromium/svg/branch-styled-A4-after.svg": "5e20bd27fba1b76101a8f0ed9ead8ecd0f18945c7daecc2c47f568abc0377303",
+    "evidence/rc31/acceptance-1/er-cell-padding/chromium/svg/branch-styled-A5-before.svg": "c2f2e7011385abf882e64196de377884bc11e4de915f08733ddad06eba2fb820",
+    "evidence/rc31/acceptance-1/er-cell-padding/chromium/svg/branch-styled-A5-after.svg": "e550b39a94a2bdb5f2a4f0e48e9eae024d972a18eb73b32999ab2f032b780d0c",
+    "evidence/rc31/acceptance-1/er-cell-padding/webkit/svg/branch-styled-A4-before.svg": "288240513d1a337f739c03fd2961feb70e3b31e14b8620cbf9015926802efca5",
+    "evidence/rc31/acceptance-1/er-cell-padding/webkit/svg/branch-styled-A4-after.svg": "5060654932b6ae196cd55edc953e68185680f06de3ac63df8e852f5cb2ce9b07",
+    "evidence/rc31/acceptance-1/er-cell-padding/webkit/svg/branch-styled-A5-before.svg": "75c926ffbe4a89fc0374c9e103cacabe6584693d1378d6b6d99315057ec6402c",
+    "evidence/rc31/acceptance-1/er-cell-padding/webkit/svg/branch-styled-A5-after.svg": "e25aec4db3d63d8fd65138a7ba6451df3058fbee15b07b1cf2a51bc5fe26744a",
+    "evidence/rc31/acceptance-1/box-padding/chromium/svg/class-explicit-10-A4-before.svg": "d7665a8bbae9a32162076d1af3e8d4d5557681ed7ce9569b9f99c79513fb2853",
+    "evidence/rc31/acceptance-1/box-padding/chromium/svg/class-explicit-10-A4-after.svg": "95503fe20c29f6a5326f0025d1766e6e2c6d31692b021f7664e7cced38e39e50",
+    "evidence/rc31/acceptance-1/box-padding/chromium/svg/class-explicit-10-A5-before.svg": "b25ca440574eb73092f2c60a7de7d864f9f5458d873353518d9be67b9bc91a46",
+    "evidence/rc31/acceptance-1/box-padding/chromium/svg/class-explicit-10-A5-after.svg": "e445237cbe505942dc2f6d7bff1400ce8e6255cbd8dbc25aa5bce5ad6fd07c7c",
+    "evidence/rc31/acceptance-1/box-padding/webkit/svg/class-explicit-10-A4-before.svg": "151e02b0c4e12778c6670023ecb704fdb809c36048c23aec33ad1974846dbcc0",
+    "evidence/rc31/acceptance-1/box-padding/webkit/svg/class-explicit-10-A4-after.svg": "5e1e051a774889bbec4153f10f0340f1e1374b3b83499184949c424a9fd35e42",
+    "evidence/rc31/acceptance-1/box-padding/webkit/svg/class-explicit-10-A5-before.svg": "64e73626bfe4716f2d231d0b7e9e9b0ac68c98e967ce1fd71b94dd639f221e85",
+    "evidence/rc31/acceptance-1/box-padding/webkit/svg/class-explicit-10-A5-after.svg": "6892c2aaba6d611c3180f8c825a0f66cd12ac311052e1e507ee826119b3b5a38",
+    "evidence/rc31/acceptance-1/box-padding/chromium/svg/class-default-A4-before.svg": "0a5e2b4d25bd79255c7c4565f12dc0a9aa682d51513c2c053dbd2d39b1fdab18",
+    "evidence/rc31/acceptance-1/box-padding/chromium/svg/class-default-A4-after.svg": "b571411022d40566dfff45789af1faf64f9c4fa6b31b9fcc719b69d24523174c",
+    "evidence/rc31/acceptance-1/box-padding/chromium/svg/class-default-A5-before.svg": "4ae37d7b592849c54c6b747cd907e3e190e317c2cf4782ef7beaced8623577e7",
+    "evidence/rc31/acceptance-1/box-padding/chromium/svg/class-default-A5-after.svg": "5d26b5063d6ae6ef04ba64dc859eac33261670ae8d58ca42b1d9a52c61f808ab",
+    "evidence/rc31/acceptance-1/box-padding/webkit/svg/class-default-A4-before.svg": "094d8a5b4459963459bfe0f4054be19fa50ba9099fbc6416e18d925f2ce1c0f7",
+    "evidence/rc31/acceptance-1/box-padding/webkit/svg/class-default-A4-after.svg": "1f6890073e10b62399f00d19cd323609cd0c8275dbc82cd8c784d0285d8dd8f7",
+    "evidence/rc31/acceptance-1/box-padding/webkit/svg/class-default-A5-before.svg": "695867fb3d0a0c3e6b07501be31adde0c4ec7d9f1e47c4d2b83bc3395e2dfcba",
+    "evidence/rc31/acceptance-1/box-padding/webkit/svg/class-default-A5-after.svg": "6c77f777b68007c6d6f7fe9bd3a26a9e54a24882052ff235fca1edf145afe8f9",
+    "evidence/rc31/proofs.json": "542f1005a57cff6289471dc421d7d1091ef607b4e5691a57a57c212e1836b368"
+  },
+  "acceptanceInputCount": 1299,
+  "acceptanceInputsSHA256": "6e7a0ce3c1be25bc91e8b40dc36146ecffbff60dee0510a19d899c10fee18eff",
+  "inputVerificationNote": "All locally addressable frozen source and build inputs were revalidated. Their full hash list remains in the acceptance receipt identified by acceptanceSHA256; it is not duplicated here.",
+  "generatorSHA256": "2b13a9b9e02fafab68750dd72c7e9cbcef88bfc67610a337010981ab0b1b8d1f",
+  "selected": [
+    {
+      "id": "er-comment-branch",
+      "title": "ER comments gain room inside their cells",
+      "note": "The branching ER manuscript keeps its text size, diagram width, relationships and markers. Cell clearance is measured from the text bounding box to the inside of the painted rule.",
+      "kind": "er",
+      "source": "figures/er-comment-branch.mmd",
+      "sourcePath": "fixtures/paper-cases/er-comment-direction.mmd",
+      "sourceSHA256": "e1cdc2f6065e2e114c1972b7737c3308fe1d634240a7db29ebda4a45f44ea3d1",
+      "requestOptions": {},
+      "optionsFile": "figures/er-comment-branch-options.json",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/er-comment-branch-chromium-A4-before.svg",
+              "rawSvgSHA256": "42c4b63969160d7cdf18b02e875f3cea43c35da3992b398accb11505b5b6519a",
+              "svgSHA256": "c6a7638edf81a9271548c6810ad212448622dfdc86e58cf42fe46587fbdae695",
+              "widthPt": 510.23622047244095,
+              "heightPt": 147.36984767041142,
+              "minPt": 8.985966182022079,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": -0.12915932185567172,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 0.44926685440210323,
+                  "right": 0.4453492546528597,
+                  "top": -0.12915932185567172,
+                  "bottom": 2.879259502338917
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            },
+            "after": {
+              "file": "figures/er-comment-branch-chromium-A4-after.svg",
+              "rawSvgSHA256": "659d03f0ceb3da248094c3f9bcac8becf118629d388c45bf1371d4ad1ca295b2",
+              "svgSHA256": "792c71746cc11cd8fbeef6c73ebe37a783909c80af99b43189283212ddea4800",
+              "widthPt": 510.23622047244095,
+              "heightPt": 169.599428144839,
+              "minPt": 8.985966182022077,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 2.0604669046158244,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 2.249919519410947,
+                  "right": 2.0604669046158244,
+                  "top": 2.2333673695257272,
+                  "bottom": 2.2463837499643007
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-comment-branch-chromium-A5-before.svg",
+              "rawSvgSHA256": "c4dbba1f867d832750e17df314d42145661b02d41cfaa813262972931aa82781",
+              "svgSHA256": "4de74857fbf283c2d2f76fd13c644418f6a4c02043d06c7c46c03d0948daa780",
+              "widthPt": 334.48818897637796,
+              "heightPt": 198.8322540627722,
+              "minPt": 8.11560220664376,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": -0.3835680402751015,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 0.40575565839250183,
+                  "right": 0.08688322002722282,
+                  "top": -0.3835680402751015,
+                  "bottom": 2.382489899568005
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            },
+            "after": {
+              "file": "figures/er-comment-branch-chromium-A5-after.svg",
+              "rawSvgSHA256": "87dcb3abe40af9d7eea06f0bb0d42848b9bae16ba38e73351734ffb5810caa4e",
+              "svgSHA256": "4f5c83629cb1e0281a470c7bd063e8be7107703bf80f6b0ea4e9baa5110d6598",
+              "widthPt": 334.48818897637796,
+              "heightPt": 228.6126810779593,
+              "minPt": 8.115602206643763,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 1.9679323825881059,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 2.2499138152527336,
+                  "right": 2.246244708059867,
+                  "top": 1.9679323825881059,
+                  "bottom": 2.028780613774019
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/er-comment-branch-webkit-A4-before.svg",
+              "rawSvgSHA256": "f2edf663fffebe7d88b89ab7cad0a470ac6da9dabd36ac90dcad1cdeadbe8b06",
+              "svgSHA256": "6552f4110c68c64a05f72cb05686c1588bec3f92975ec2e12c0b0246671ef2b1",
+              "widthPt": 509.5078125,
+              "heightPt": 147.6328125,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": -0.11250000000000002,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 0.44999999999999996,
+                  "right": 0.44999999999999996,
+                  "top": -0.11250000000000002,
+                  "bottom": 2.8875
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            },
+            "after": {
+              "file": "figures/er-comment-branch-webkit-A4-after.svg",
+              "rawSvgSHA256": "3f840c404238d9372b542da2431b4888ab6d6b5a22e36c90aa47ee512b30f07f",
+              "svgSHA256": "cd6b2db5d32e30a37ba7f303c219df2728fef0f7ff51963bc44e6342309eae35",
+              "widthPt": 509.5078125,
+              "heightPt": 169.85470962524414,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 2.2382380617894695,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 2.249953733690595,
+                  "right": 2.2532313323772177,
+                  "top": 2.2382380617894695,
+                  "bottom": 2.24995766752427
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-comment-branch-webkit-A5-before.svg",
+              "rawSvgSHA256": "eed91a24c418a06ad321ee462e117d3a288924cf0e4f458d5b842017ae4d2504",
+              "svgSHA256": "5edfac39e115785241c497044047f0428dec4c72c23633d9cad0506ee7d2288b",
+              "widthPt": 334.48818897637796,
+              "heightPt": 199.52038656573276,
+              "minPt": 8.141958389079848,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": -0.35619522747427823,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 0.4070802599705886,
+                  "right": 0.4176813084073182,
+                  "top": -0.35619522747427823,
+                  "bottom": 2.3894763176399403
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            },
+            "after": {
+              "file": "figures/er-comment-branch-webkit-A5-after.svg",
+              "rawSvgSHA256": "5a0b49f73bda63dd0312fc07a61f224ac14357d4aa53f9bb273eb71c35b41c23",
+              "svgSHA256": "e5560da9cb230a4c6ab64afd0bc05ea02f2f27927764068bc5dfbda91ba3bf1f",
+              "widthPt": 334.48818897637796,
+              "heightPt": 229.22628911552275,
+              "minPt": 8.141958389079848,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 1.9954940089908368,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 2.249921065670511,
+                  "right": 2.2528819311790804,
+                  "top": 1.9954940089908368,
+                  "bottom": 2.027299372642792
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "er-styled-branch",
+      "title": "Authored ER rules and colors remain intact",
+      "note": "A second branching manuscript retains its authored 2 px rules and colors while gaining cell space. Separate chain and stacked layouts remain protected controls in the full inspection.",
+      "kind": "er",
+      "source": "figures/er-styled-branch.mmd",
+      "sourcePath": "fixtures/rc31-er-cases/branch-styled.mmd",
+      "sourceSHA256": "8f6300301c0d5172b81943dd8a2fcdbba45d83465a58f9ee928d687e835569d5",
+      "requestOptions": {},
+      "optionsFile": "figures/er-styled-branch-options.json",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/er-styled-branch-chromium-A4-before.svg",
+              "rawSvgSHA256": "709990997ed35b2568d0feb153037a3c3e3aaf2fd913e412c309e651170a49dd",
+              "svgSHA256": "71eb2ee730bd904b61403c3b4c5bbb9ef51c85fa22fd326a685402b4a376a2ee",
+              "widthPt": 510.23622047244095,
+              "heightPt": 147.36984767041142,
+              "minPt": 8.985966182022079,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": -0.3912383186038184,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 0.18718785765394583,
+                  "right": 0.18327025790470228,
+                  "top": -0.3912383186038184,
+                  "bottom": 2.6171805055907598
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            },
+            "after": {
+              "file": "figures/er-styled-branch-chromium-A4-after.svg",
+              "rawSvgSHA256": "5e20bd27fba1b76101a8f0ed9ead8ecd0f18945c7daecc2c47f568abc0377303",
+              "svgSHA256": "86c2ef3457046d087466d4cd9a00e8b7d813907de0c3bffaed18e4cdfad7ce38",
+              "widthPt": 510.23622047244095,
+              "heightPt": 169.599428144839,
+              "minPt": 8.985966182022077,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 2.060466833204197,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 2.249919519410971,
+                  "right": 2.060466833204197,
+                  "top": 2.233366226939287,
+                  "bottom": 2.2463837499643007
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-styled-branch-chromium-A5-before.svg",
+              "rawSvgSHA256": "c2f2e7011385abf882e64196de377884bc11e4de915f08733ddad06eba2fb820",
+              "svgSHA256": "3d0b10628a9cca91bdef4c44796f88f02d4f51fce19fc161ba4935dd342f940f",
+              "widthPt": 334.48818897637796,
+              "heightPt": 270.249557609046,
+              "minPt": 8.115602206643763,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": -0.6202648605154706,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 0.16906915731453726,
+                  "right": -0.14981360021315165,
+                  "top": -0.6202648605154706,
+                  "bottom": 2.1457930793276088
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            },
+            "after": {
+              "file": "figures/er-styled-branch-chromium-A5-after.svg",
+              "rawSvgSHA256": "e550b39a94a2bdb5f2a4f0e48e9eae024d972a18eb73b32999ab2f032b780d0c",
+              "svgSHA256": "5983b105780abb1fb09f88fff9b395814e8ec6ae7c845aa37acf3a7595da6896",
+              "widthPt": 334.48818897637796,
+              "heightPt": 270.249557609046,
+              "minPt": 8.115602206643763,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 1.9679423147819348,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 2.2499205227083205,
+                  "right": 2.2462443210912806,
+                  "top": 1.9679423147819348,
+                  "bottom": 10.882446169201202
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/er-styled-branch-webkit-A4-before.svg",
+              "rawSvgSHA256": "288240513d1a337f739c03fd2961feb70e3b31e14b8620cbf9015926802efca5",
+              "svgSHA256": "2d3a14d324310f116f2f6d73f6e104bbbb25266b98c58d8697452de52b21d2aa",
+              "widthPt": 509.5078125,
+              "heightPt": 147.6328125,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": -0.375,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 0.1875,
+                  "right": 0.1875,
+                  "top": -0.375,
+                  "bottom": 2.625
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            },
+            "after": {
+              "file": "figures/er-styled-branch-webkit-A4-after.svg",
+              "rawSvgSHA256": "5060654932b6ae196cd55edc953e68185680f06de3ac63df8e852f5cb2ce9b07",
+              "svgSHA256": "11752b25f03d5f29c3b4ad526f64d7301ac94531553e44dfca872086febb2874",
+              "widthPt": 509.5078125,
+              "heightPt": 169.85470962524414,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 2.2382394922744533,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 2.2499537336906057,
+                  "right": 2.2532305456104655,
+                  "top": 2.2382394922744533,
+                  "bottom": 2.24995766752427
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-styled-branch-webkit-A5-before.svg",
+              "rawSvgSHA256": "75c926ffbe4a89fc0374c9e103cacabe6584693d1378d6b6d99315057ec6402c",
+              "svgSHA256": "387b25346b88180ccee7bb06023b707adfdefec3db8e35426a948918c70ba211",
+              "widthPt": 334.48818897637796,
+              "heightPt": 271.16537978630777,
+              "minPt": 8.141958389079848,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": -0.59366388713539,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 0.1696182534672083,
+                  "right": 0.18021939430896552,
+                  "top": -0.59366388713539,
+                  "bottom": 2.1520315908656635
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            },
+            "after": {
+              "file": "figures/er-styled-branch-webkit-A5-after.svg",
+              "rawSvgSHA256": "e25aec4db3d63d8fd65138a7ba6451df3058fbee15b07b1cf2a51bc5fe26744a",
+              "svgSHA256": "bb93e5896bd2798a624e778c01bc8510839a48740c0503243462792294a8bc77",
+              "widthPt": 334.48818897637796,
+              "heightPt": 271.16537978630777,
+              "minPt": 8.141958389079848,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 1.9954945913288804,
+                "inkMinimumPt": null,
+                "bboxBySidePt": {
+                  "left": 2.249921324487462,
+                  "right": 2.2528819311790804,
+                  "top": 1.9954945913288804,
+                  "bottom": 10.954140585139017
+                },
+                "inkBySidePt": null,
+                "kind": "ER attribute-cell SVG text bounding boxes",
+                "reopenedVerified": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "class-explicit-padding",
+      "title": "An explicit 10 pt class inset is preserved",
+      "note": "The host requests appearance.paddingPt = 10. A supported plain class chain reserves that clearance in its title, attribute and method compartments, preserving the physical type size.",
+      "kind": "box",
+      "source": "figures/class-explicit-padding.mmd",
+      "sourcePath": "fixtures/rc30-class-cases/plain-chain.mmd",
+      "sourceSHA256": "8b07f46f17db1e54b900ef8c23009f18010d891b2b0a6e9b915af2a22d873019",
+      "requestOptions": {
+        "appearance": {
+          "paddingPt": 10
+        }
+      },
+      "optionsFile": "figures/class-explicit-padding-options.json",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/class-explicit-padding-chromium-A4-before.svg",
+              "rawSvgSHA256": "d7665a8bbae9a32162076d1af3e8d4d5557681ed7ce9569b9f99c79513fb2853",
+              "svgSHA256": "0ffa1853fe55d16031cabcff7206706f95a9e55fabb1247486dad85bf99aef33",
+              "widthPt": 447.42283630371094,
+              "heightPt": 93.90024948120117,
+              "minPt": 8.9990968630907,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.817490727180399,
+                "inkMinimumPt": 4.930530147252279,
+                "bboxBySidePt": {
+                  "left": 5.624432539658635,
+                  "right": 5.614164306232228,
+                  "top": 4.817490727180399,
+                  "bottom": 4.930298243416064
+                },
+                "inkBySidePt": {
+                  "left": 5.62443572879029,
+                  "right": 5.525843776884559,
+                  "top": 7.818267489222942,
+                  "bottom": 4.930530147252279
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            },
+            "after": {
+              "file": "figures/class-explicit-padding-chromium-A4-after.svg",
+              "rawSvgSHA256": "95503fe20c29f6a5326f0025d1766e6e2c6d31692b021f7664e7cced38e39e50",
+              "svgSHA256": "5b857da4f53eb07c00265d7a48a842ba0e38f699df6da618df216daa94229aa3",
+              "widthPt": 471.3732147216797,
+              "heightPt": 133.65023803710938,
+              "minPt": 8.999542310216995,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 10.633245703791362,
+                "inkMinimumPt": 10.659352370100514,
+                "bboxBySidePt": {
+                  "left": 10.749454321839194,
+                  "right": 10.742828053050292,
+                  "top": 10.633245703791362,
+                  "bottom": 10.864813198164095
+                },
+                "inkBySidePt": {
+                  "left": 10.749454163342774,
+                  "right": 10.659352370100514,
+                  "top": 13.633850392137147,
+                  "bottom": 10.864977895584834
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/class-explicit-padding-chromium-A5-before.svg",
+              "rawSvgSHA256": "b25ca440574eb73092f2c60a7de7d864f9f5458d873353518d9be67b9bc91a46",
+              "svgSHA256": "836b79cd003d0eae29fb0f92e254741b3b205c528f7545b8d0c95f319d23d83f",
+              "widthPt": 299.3155975341797,
+              "heightPt": 142.50024032592773,
+              "minPt": 9.000000000000002,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.54978259500726,
+                "inkMinimumPt": 5.20003077993371,
+                "bboxBySidePt": {
+                  "left": 5.62500020585507,
+                  "right": 5.624156184335513,
+                  "top": 4.54978259500726,
+                  "bottom": 5.199970996235514
+                },
+                "inkBySidePt": {
+                  "left": 5.62499840466097,
+                  "right": 5.565913948130735,
+                  "top": 7.550037824855178,
+                  "bottom": 5.20003077993371
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            },
+            "after": {
+              "file": "figures/class-explicit-padding-chromium-A5-after.svg",
+              "rawSvgSHA256": "e445237cbe505942dc2f6d7bff1400ce8e6255cbd8dbc25aa5bce5ad6fd07c7c",
+              "svgSHA256": "9bf3cd6a3169ad472808fcbdfb8352075f1dd567821f4bebafc84e97197b1fd6",
+              "widthPt": 321.47657775878906,
+              "heightPt": 182.25024032592773,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 10.622473516032159,
+                "inkMinimumPt": 10.622534463482749,
+                "bboxBySidePt": {
+                  "left": 10.750000997164147,
+                  "right": 10.749088308619937,
+                  "top": 10.877276702146009,
+                  "bottom": 10.622473516032159
+                },
+                "inkBySidePt": {
+                  "left": 10.749999173278905,
+                  "right": 10.704439779343893,
+                  "top": 13.877537471425583,
+                  "bottom": 10.622534463482749
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/class-explicit-padding-webkit-A4-before.svg",
+              "rawSvgSHA256": "151e02b0c4e12778c6670023ecb704fdb809c36048c23aec33ad1974846dbcc0",
+              "svgSHA256": "9aee88d8e4b4de6f29c2187bfcedf39c7e6ba9636d32a5a3d09f04385a991118",
+              "widthPt": 446.34375,
+              "heightPt": 93.9609375,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.828130722045898,
+                "inkMinimumPt": 4.939451694488525,
+                "bboxBySidePt": {
+                  "left": 5.625,
+                  "right": 5.484375,
+                  "top": 4.828130722045898,
+                  "bottom": 4.933588027954102
+                },
+                "inkBySidePt": {
+                  "left": 5.625,
+                  "right": 5.237342834472656,
+                  "top": 7.8281301856040955,
+                  "bottom": 4.939451694488525
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            },
+            "after": {
+              "file": "figures/class-explicit-padding-webkit-A4-after.svg",
+              "rawSvgSHA256": "5e1e051a774889bbec4153f10f0340f1e1374b3b83499184949c424a9fd35e42",
+              "svgSHA256": "9beeecc7dc291b0159b583400f49ceb2e971e56ff4bbfb372d5b65c081a47c73",
+              "widthPt": 470.02734375,
+              "heightPt": 133.7109375,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 10.621095657348633,
+                "inkMinimumPt": 10.36952018737793,
+                "bboxBySidePt": {
+                  "left": 10.750001907348633,
+                  "right": 10.621095657348633,
+                  "top": 10.644521713256836,
+                  "bottom": 10.867183685302734
+                },
+                "inkBySidePt": {
+                  "left": 10.750001907348633,
+                  "right": 10.36952018737793,
+                  "top": 13.644526205956936,
+                  "bottom": 10.878901842981577
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/class-explicit-padding-webkit-A5-before.svg",
+              "rawSvgSHA256": "64e73626bfe4716f2d231d0b7e9e9b0ac68c98e967ce1fd71b94dd639f221e85",
+              "svgSHA256": "52f52cdd1fc29f83cfd66fe55540704160c29ab1e206be825e8fa5306e33d938",
+              "widthPt": 298.2421875,
+              "heightPt": 142.546875,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.552734375,
+                "inkMinimumPt": 5.211327016353607,
+                "bboxBySidePt": {
+                  "left": 5.625,
+                  "right": 5.5546875,
+                  "top": 4.552734375,
+                  "bottom": 5.203125
+                },
+                "inkBySidePt": {
+                  "left": 5.625,
+                  "right": 5.3031005859375,
+                  "top": 7.552731871604919,
+                  "bottom": 5.211327016353607
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            },
+            "after": {
+              "file": "figures/class-explicit-padding-webkit-A5-after.svg",
+              "rawSvgSHA256": "6892c2aaba6d611c3180f8c825a0f66cd12ac311052e1e507ee826119b3b5a38",
+              "svgSHA256": "7dd0c01564f031a44a932ba82cb2babaff10a681c9ef3baf6fe0a9d6a2659e5d",
+              "widthPt": 320.6718521118164,
+              "heightPt": 182.296875,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 10.621090452406193,
+                "inkMinimumPt": 10.443546438967795,
+                "bboxBySidePt": {
+                  "left": 10.74999854304697,
+                  "right": 10.749992820792365,
+                  "top": 10.873047044971017,
+                  "bottom": 10.621090452406193
+                },
+                "inkBySidePt": {
+                  "left": 10.749998210190997,
+                  "right": 10.443546438967795,
+                  "top": 13.884765332257366,
+                  "bottom": 10.629294322593484
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "class-default-control",
+      "title": "The healthy default class layout is unchanged",
+      "note": "The same manuscript without an explicit padding request is an unchanged control. Its geometry, text paint and diagnostics remain the same as RC30.",
+      "kind": "box",
+      "source": "figures/class-default-control.mmd",
+      "sourcePath": "fixtures/rc30-class-cases/plain-chain.mmd",
+      "sourceSHA256": "8b07f46f17db1e54b900ef8c23009f18010d891b2b0a6e9b915af2a22d873019",
+      "requestOptions": {},
+      "optionsFile": "figures/class-default-control-options.json",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/class-default-control-chromium-A4-before.svg",
+              "rawSvgSHA256": "0a5e2b4d25bd79255c7c4565f12dc0a9aa682d51513c2c053dbd2d39b1fdab18",
+              "svgSHA256": "2e3c102e7f41742ee267929219efbcd63d8abd5ef6c11de1ce89ea2124b78c07",
+              "widthPt": 447.4229278564453,
+              "heightPt": 93.90027236938477,
+              "minPt": 8.999096510977932,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.485838382614982,
+                "inkMinimumPt": 5.262186587412435,
+                "bboxBySidePt": {
+                  "left": 5.624433781940582,
+                  "right": 5.614201309284086,
+                  "top": 4.485838382614982,
+                  "bottom": 5.261952765391581
+                },
+                "inkBySidePt": {
+                  "left": 5.624435179738179,
+                  "right": 5.525898150036871,
+                  "top": 7.486615531776427,
+                  "bottom": 5.262186587412435
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            },
+            "after": {
+              "file": "figures/class-default-control-chromium-A4-after.svg",
+              "rawSvgSHA256": "b571411022d40566dfff45789af1faf64f9c4fa6b31b9fcc719b69d24523174c",
+              "svgSHA256": "7165f5413583990c8643b60bdae372ffa0eebcd79d0ed815f6fb5bf36314af1d",
+              "widthPt": 447.4229278564453,
+              "heightPt": 93.90027236938477,
+              "minPt": 8.999096510977932,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.485838382614982,
+                "inkMinimumPt": 5.262186587412435,
+                "bboxBySidePt": {
+                  "left": 5.624433781940582,
+                  "right": 5.614201309284086,
+                  "top": 4.485838382614982,
+                  "bottom": 5.261952765391581
+                },
+                "inkBySidePt": {
+                  "left": 5.624435179738179,
+                  "right": 5.525898150036871,
+                  "top": 7.486615531776427,
+                  "bottom": 5.262186587412435
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/class-default-control-chromium-A5-before.svg",
+              "rawSvgSHA256": "4ae37d7b592849c54c6b747cd907e3e190e317c2cf4782ef7beaced8623577e7",
+              "svgSHA256": "8c7a7126326858b3341684d13f3b1940f5c6eea98439f828ed0620f63b54243a",
+              "widthPt": 299.3156433105469,
+              "heightPt": 142.50027465820312,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.29457409036201,
+                "inkMinimumPt": 5.45526433055146,
+                "bboxBySidePt": {
+                  "left": 5.624999692930684,
+                  "right": 5.624157101827213,
+                  "top": 4.29457409036201,
+                  "bottom": 5.4551954121310615
+                },
+                "inkBySidePt": {
+                  "left": 5.624998876557843,
+                  "right": 5.56592447460129,
+                  "top": 7.2948226940601,
+                  "bottom": 5.45526433055146
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            },
+            "after": {
+              "file": "figures/class-default-control-chromium-A5-after.svg",
+              "rawSvgSHA256": "5d26b5063d6ae6ef04ba64dc859eac33261670ae8d58ca42b1d9a52c61f808ab",
+              "svgSHA256": "54e00a6072821511cb52aedc07734c1717489714cf49c0cd43348385e520d678",
+              "widthPt": 299.3156433105469,
+              "heightPt": 142.50027465820312,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.29457409036201,
+                "inkMinimumPt": 5.45526433055146,
+                "bboxBySidePt": {
+                  "left": 5.624999692930684,
+                  "right": 5.624157101827213,
+                  "top": 4.29457409036201,
+                  "bottom": 5.4551954121310615
+                },
+                "inkBySidePt": {
+                  "left": 5.624998876557843,
+                  "right": 5.56592447460129,
+                  "top": 7.2948226940601,
+                  "bottom": 5.45526433055146
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/class-default-control-webkit-A4-before.svg",
+              "rawSvgSHA256": "094d8a5b4459963459bfe0f4054be19fa50ba9099fbc6416e18d925f2ce1c0f7",
+              "svgSHA256": "9a3e49780316379b75d715fa57a99f30bade9d224d0e623ef1800042b5fa1e21",
+              "widthPt": 446.35546875,
+              "heightPt": 93.9609375,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.494140625,
+                "inkMinimumPt": 5.237342834472656,
+                "bboxBySidePt": {
+                  "left": 5.625,
+                  "right": 5.484375,
+                  "top": 4.494140625,
+                  "bottom": 5.267578125
+                },
+                "inkBySidePt": {
+                  "left": 5.625,
+                  "right": 5.237342834472656,
+                  "top": 7.494140803813934,
+                  "bottom": 5.273435533046722
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            },
+            "after": {
+              "file": "figures/class-default-control-webkit-A4-after.svg",
+              "rawSvgSHA256": "1f6890073e10b62399f00d19cd323609cd0c8275dbc82cd8c784d0285d8dd8f7",
+              "svgSHA256": "c6bf504d8a8b5e6af2d9bab661033c3140d0eb9a96925ec57480593b6ec83ddc",
+              "widthPt": 446.35546875,
+              "heightPt": 93.9609375,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.494140625,
+                "inkMinimumPt": 5.237342834472656,
+                "bboxBySidePt": {
+                  "left": 5.625,
+                  "right": 5.484375,
+                  "top": 4.494140625,
+                  "bottom": 5.267578125
+                },
+                "inkBySidePt": {
+                  "left": 5.625,
+                  "right": 5.237342834472656,
+                  "top": 7.494140803813934,
+                  "bottom": 5.273435533046722
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/class-default-control-webkit-A5-before.svg",
+              "rawSvgSHA256": "695867fb3d0a0c3e6b07501be31adde0c4ec7d9f1e47c4d2b83bc3395e2dfcba",
+              "svgSHA256": "3751125097740d0cae7213170bbc185d9a24ed3effdd1199ef7f1270b24cdf3e",
+              "widthPt": 298.265625,
+              "heightPt": 142.546875,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.30078125,
+                "inkMinimumPt": 5.3148193359375,
+                "bboxBySidePt": {
+                  "left": 5.625,
+                  "right": 5.56640625,
+                  "top": 4.30078125,
+                  "bottom": 5.4609375
+                },
+                "inkBySidePt": {
+                  "left": 5.625,
+                  "right": 5.3148193359375,
+                  "top": 7.3007771372795105,
+                  "bottom": 5.46328067779541
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            },
+            "after": {
+              "file": "figures/class-default-control-webkit-A5-after.svg",
+              "rawSvgSHA256": "6c77f777b68007c6d6f7fe9bd3a26a9e54a24882052ff235fca1edf145afe8f9",
+              "svgSHA256": "0b346df349ebf00d5f9207c9a6549688de1a1e8d75ccf172ed81413e171baec8",
+              "widthPt": 298.265625,
+              "heightPt": 142.546875,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "clearance": {
+                "bboxMinimumPt": 4.30078125,
+                "inkMinimumPt": 5.3148193359375,
+                "bboxBySidePt": {
+                  "left": 5.625,
+                  "right": 5.56640625,
+                  "top": 4.30078125,
+                  "bottom": 5.4609375
+                },
+                "inkBySidePt": {
+                  "left": 5.625,
+                  "right": 5.3148193359375,
+                  "top": 7.3007771372795105,
+                  "bottom": 5.46328067779541
+                },
+                "kind": "Class SVG text boxes and Canvas glyph bounds",
+                "reopenedVerified": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "selectedSvgCount": 32,
+  "focused": {
+    "chromium": {
+      "er": {
+        "comparisons": 53,
+        "directControls": 13,
+        "passed": true,
+        "overflows": [
+          {
+            "case": "authored-comment-control-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 369.7235921223958,
+              "heightPt": 196
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 369.7235921223958,
+                "message": "配置の幅は 130.4 mm、本文は 118.0 mmです。超過は 12.4 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "comment-branch-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 180.0 mmです。超過は 114.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "comment-branch-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 118.0 mmです。超過は 176.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-lr-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 180.0 mmです。超過は 114.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-lr-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 118.0 mmです。超過は 176.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-cycle-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 180.0 mmです。超過は 114.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-cycle-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 118.0 mmです。超過は 176.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-styled-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 180.0 mmです。超過は 114.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-styled-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 118.0 mmです。超過は 176.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "plain-branch-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 513.3884582519531,
+              "heightPt": 202.875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 513.3884582519531,
+                "message": "配置の幅は 181.1 mm、本文は 180.0 mmです。超過は 1.1 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "plain-branch-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 513.3884582519531,
+              "heightPt": 202.875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 513.3884582519531,
+                "message": "配置の幅は 181.1 mm、本文は 118.0 mmです。超過は 63.1 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "long-comments-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 557.7518463134766,
+              "heightPt": 276.1875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 557.7518463134766,
+                "message": "配置の幅は 196.8 mm、本文は 180.0 mmです。超過は 16.8 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "long-comments-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 557.7518463134766,
+              "heightPt": 276.1875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 557.7518463134766,
+                "message": "配置の幅は 196.8 mm、本文は 118.0 mmです。超過は 78.8 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "authored-comment-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 785.3168334960938,
+              "heightPt": 159.15000915527344
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 785.3168334960938,
+                "message": "配置の幅は 277.0 mm、本文は 180.0 mmです。超過は 97.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "authored-comment-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 785.3168334960938,
+              "heightPt": 159.15000915527344
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 785.3168334960938,
+                "message": "配置の幅は 277.0 mm、本文は 118.0 mmです。超過は 159.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "heavy-rule-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 180.0 mmです。超過は 114.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "heavy-rule-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 835.0330810546875,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 835.0330810546875,
+                "message": "配置の幅は 294.6 mm、本文は 118.0 mmです。超過は 176.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "unbroken-name-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 834.2500305175781,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 834.2500305175781,
+                "message": "配置の幅は 294.3 mm、本文は 180.0 mmです。超過は 114.3 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "unbroken-name-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 834.2500305175781,
+              "heightPt": 149.25
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 834.2500305175781,
+                "message": "配置の幅は 294.3 mm、本文は 118.0 mmです。超過は 176.3 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "chain-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 809.8116760253906,
+              "heightPt": 92.4375
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 809.8116760253906,
+                "message": "配置の幅は 285.7 mm、本文は 180.0 mmです。超過は 105.7 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "chain-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 809.8116760253906,
+              "heightPt": 92.4375
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 809.8116760253906,
+                "message": "配置の幅は 285.7 mm、本文は 118.0 mmです。超過は 167.7 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "stacked-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 1032.71044921875,
+              "heightPt": 65.625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 1032.71044921875,
+                "message": "配置の幅は 364.3 mm、本文は 180.0 mmです。超過は 184.3 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "stacked-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 1032.71044921875,
+              "heightPt": 65.625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 1032.71044921875,
+                "message": "配置の幅は 364.3 mm、本文は 118.0 mmです。超過は 246.3 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "parallel-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 627.8812866210938,
+              "heightPt": 92.4375
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 627.8812866210938,
+                "message": "配置の幅は 221.5 mm、本文は 180.0 mmです。超過は 41.5 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "parallel-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 627.8812866210938,
+              "heightPt": 92.4375
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 627.8812866210938,
+                "message": "配置の幅は 221.5 mm、本文は 118.0 mmです。超過は 103.5 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "comment-branch-A5-preserve",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 422.2516276041667,
+              "heightPt": 175.75655110677084
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 422.2516276041667,
+                "message": "配置の幅は 149.0 mm、本文は 118.0 mmです。超過は 31.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "comment-branch-A5-option-51",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 406.83359815622794,
+              "heightPt": 287.508595110833
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 406.83359815622794,
+                "message": "配置の幅は 143.5 mm、本文は 118.0 mmです。超過は 25.5 mmです。",
+                "engine": "print"
+              }
+            ]
+          }
+        ]
+      },
+      "box": {
+        "comparisons": 50,
+        "directControls": 14,
+        "passed": true,
+        "overflows": [
+          {
+            "case": "class-height-overflow-A4",
+            "beforeFits": true,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 137.43886184692383,
+              "heightPt": 912.0092468261719
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.heightPt",
+                "expected": 756.8503937007874,
+                "actual": 912.0092468261719,
+                "message": "配置の高さは 321.7 mm、本文は 267.0 mmです。超過は 54.7 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-height-overflow-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 137.43886184692383,
+              "heightPt": 912.0092468261719
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.heightPt",
+                "expected": 510.23622047244095,
+                "actual": 912.0092468261719,
+                "message": "配置の高さは 321.7 mm、本文は 180.0 mmです。超過は 141.7 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-height-auto-A5",
+            "beforeFits": true,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 137.43886184692383,
+              "heightPt": 912.0092468261719
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.heightPt",
+                "expected": 510.23622047244095,
+                "actual": 912.0092468261719,
+                "message": "配置の高さは 321.7 mm、本文は 180.0 mmです。超過は 141.7 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-fixed-A4",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 684.81298828125,
+              "heightPt": 112.5
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 684.81298828125,
+                "message": "配置の幅は 241.6 mm、本文は 180.0 mmです。超過は 61.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-fixed-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 684.81298828125,
+              "heightPt": 112.5
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 684.81298828125,
+                "message": "配置の幅は 241.6 mm、本文は 118.0 mmです。超過は 123.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-authored-explicit-A4",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 595.8997395833334,
+              "heightPt": 108.16666666666664
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 595.8997395833334,
+                "message": "配置の幅は 210.2 mm、本文は 180.0 mmです。超過は 30.2 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-authored-explicit-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 595.8997395833334,
+              "heightPt": 108.16666666666664
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 595.8997395833334,
+                "message": "配置の幅は 210.2 mm、本文は 118.0 mmです。超過は 92.2 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-large-body-A4",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 895.0170593261719,
+              "heightPt": 149.987548828125
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 895.0170593261719,
+                "message": "配置の幅は 315.7 mm、本文は 180.0 mmです。超過は 135.7 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-large-body-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 895.0170593261719,
+              "heightPt": 149.987548828125
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 895.0170593261719,
+                "message": "配置の幅は 315.7 mm、本文は 118.0 mmです。超過は 197.7 mmです。",
+                "engine": "print"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "webkit": {
+      "er": {
+        "comparisons": 53,
+        "directControls": 13,
+        "passed": true,
+        "overflows": [
+          {
+            "case": "authored-comment-control-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 368.65625,
+              "heightPt": 196.04166666666663
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 368.65625,
+                "message": "配置の幅は 130.1 mm、本文は 118.0 mmです。超過は 12.1 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "comment-branch-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 180.0 mmです。超過は 114.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "comment-branch-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 118.0 mmです。超過は 176.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-lr-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 180.0 mmです。超過は 114.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-lr-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 118.0 mmです。超過は 176.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-cycle-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 180.0 mmです。超過は 114.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-cycle-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 118.0 mmです。超過は 176.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-styled-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 180.0 mmです。超過は 114.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "branch-styled-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 118.0 mmです。超過は 176.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "plain-branch-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 492.9140625,
+              "heightPt": 202.9453125
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 492.9140625,
+                "message": "配置の幅は 173.9 mm、本文は 118.0 mmです。超過は 55.9 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "long-comments-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 556.546875,
+              "heightPt": 276.26953125
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 556.546875,
+                "message": "配置の幅は 196.3 mm、本文は 180.0 mmです。超過は 16.3 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "long-comments-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 556.546875,
+              "heightPt": 276.26953125
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 556.546875,
+                "message": "配置の幅は 196.3 mm、本文は 118.0 mmです。超過は 78.3 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "authored-comment-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 783.78515625,
+              "heightPt": 159.1875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 783.78515625,
+                "message": "配置の幅は 276.5 mm、本文は 180.0 mmです。超過は 96.5 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "authored-comment-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 783.78515625,
+              "heightPt": 159.1875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 783.78515625,
+                "message": "配置の幅は 276.5 mm、本文は 118.0 mmです。超過は 158.5 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "heavy-rule-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 180.0 mmです。超過は 114.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "heavy-rule-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 833.5078125,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 833.5078125,
+                "message": "配置の幅は 294.0 mm、本文は 118.0 mmです。超過は 176.0 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "unbroken-name-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 832.72265625,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 832.72265625,
+                "message": "配置の幅は 293.8 mm、本文は 180.0 mmです。超過は 113.8 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "unbroken-name-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 832.72265625,
+              "heightPt": 149.296875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 832.72265625,
+                "message": "配置の幅は 293.8 mm、本文は 118.0 mmです。超過は 175.8 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "chain-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 779.0390625,
+              "heightPt": 92.47265625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 779.0390625,
+                "message": "配置の幅は 274.8 mm、本文は 180.0 mmです。超過は 94.8 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "chain-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 779.0390625,
+              "heightPt": 92.47265625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 779.0390625,
+                "message": "配置の幅は 274.8 mm、本文は 118.0 mmです。超過は 156.8 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "stacked-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 991.828125,
+              "heightPt": 65.6484375
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 991.828125,
+                "message": "配置の幅は 349.9 mm、本文は 180.0 mmです。超過は 169.9 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "stacked-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 991.828125,
+              "heightPt": 65.6484375
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 991.828125,
+                "message": "配置の幅は 349.9 mm、本文は 118.0 mmです。超過は 231.9 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "parallel-control-A4-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 626.26171875,
+              "heightPt": 92.47265625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 626.26171875,
+                "message": "配置の幅は 220.9 mm、本文は 180.0 mmです。超過は 40.9 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "parallel-control-A5-fixed",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 626.26171875,
+              "heightPt": 92.47265625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 626.26171875,
+                "message": "配置の幅は 220.9 mm、本文は 118.0 mmです。超過は 102.9 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "comment-branch-A5-preserve",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 420.8958333333333,
+              "heightPt": 175.69256591796875
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 420.8958333333333,
+                "message": "配置の幅は 148.5 mm、本文は 118.0 mmです。超過は 30.5 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "comment-branch-A5-option-51",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 404.29485352573255,
+              "heightPt": 287.22215092537823
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 404.29485352573255,
+                "message": "配置の幅は 142.6 mm、本文は 118.0 mmです。超過は 24.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          }
+        ]
+      },
+      "box": {
+        "comparisons": 50,
+        "directControls": 14,
+        "passed": true,
+        "overflows": [
+          {
+            "case": "class-height-overflow-A4",
+            "beforeFits": true,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 137.17578506469727,
+              "heightPt": 912.9140625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.heightPt",
+                "expected": 756.8503937007874,
+                "actual": 912.9140625,
+                "message": "配置の高さは 322.1 mm、本文は 267.0 mmです。超過は 55.1 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-height-overflow-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 137.17578506469727,
+              "heightPt": 912.9140625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.heightPt",
+                "expected": 510.23622047244095,
+                "actual": 912.9140625,
+                "message": "配置の高さは 322.1 mm、本文は 180.0 mmです。超過は 142.1 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-height-auto-A5",
+            "beforeFits": true,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 137.17578506469727,
+              "heightPt": 912.9140625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.heightPt",
+                "expected": 510.23622047244095,
+                "actual": 912.9140625,
+                "message": "配置の高さは 322.1 mm、本文は 180.0 mmです。超過は 142.1 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-fixed-A4",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 682.8398895263672,
+              "heightPt": 112.53515625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 682.8398895263672,
+                "message": "配置の幅は 240.9 mm、本文は 180.0 mmです。超過は 60.9 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-fixed-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 682.8398895263672,
+              "heightPt": 112.53515625
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 682.8398895263672,
+                "message": "配置の幅は 240.9 mm、本文は 118.0 mmです。超過は 122.9 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-authored-explicit-A4",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 594.1458740234375,
+              "heightPt": 108.18489583333333
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 594.1458740234375,
+                "message": "配置の幅は 209.6 mm、本文は 180.0 mmです。超過は 29.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-authored-explicit-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 594.1458740234375,
+              "heightPt": 108.18489583333333
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 594.1458740234375,
+                "message": "配置の幅は 209.6 mm、本文は 118.0 mmです。超過は 91.6 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-large-body-A4",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 893.3671875,
+              "heightPt": 150.0380859375
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 510.23622047244095,
+                "actual": 893.3671875,
+                "message": "配置の幅は 315.2 mm、本文は 180.0 mmです。超過は 135.2 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          {
+            "case": "class-large-body-A5",
+            "beforeFits": false,
+            "afterFits": false,
+            "dimensions": {
+              "widthPt": 893.3671875,
+              "heightPt": 150.0380859375
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 893.3671875,
+                "message": "配置の幅は 315.2 mm、本文は 118.0 mmです。超過は 197.2 mmです。",
+                "engine": "print"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "proofPrintBrowser": "chromium",
+  "proofDrawingBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "summary": {
+    "chromium": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 0,
+      "retainedDiagnosticConditions": 22
+    },
+    "webkit": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 0,
+      "retainedDiagnosticConditions": 21
+    }
+  },
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false
+}

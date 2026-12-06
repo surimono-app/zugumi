@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "d566c38989851120d051a3544757e7cde05324495ed7d88da371f61cc81b8aec",
-      "bytes": 427745,
+      "sha256": "b4971b98c36e6949b4483c02de763eae2687c5648736b2b6ebe27e8560debb96",
+      "bytes": 437854,
       "buildInputs": [
         "src/browser.ts",
         "src/c4-boundaries.ts",
@@ -48,6 +48,7 @@
         "src/candidate.ts",
         "src/engines/class-labels.ts",
         "src/engines/class-reflow.ts",
+        "src/engines/er-cell-padding.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/git-labels.ts",
@@ -112,9 +113,11 @@
         "src/layout/types.ts",
         "src/manuscript-options.ts",
         "src/native-chart-profiles.ts",
+        "src/native-class-padding.ts",
         "src/native-class-title.ts",
         "src/native-er-clearance.ts",
         "src/native-er-comments.ts",
+        "src/native-er-padding.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er.ts",
@@ -144,6 +147,7 @@
         "src/native-state-reading.ts",
         "src/native-state.ts",
         "src/native-theme.ts",
+        "src/native-timeline-title.ts",
         "src/native-trials.ts",
         "src/output.ts",
         "src/paper/index.ts",
@@ -164,8 +168,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "789e1314db8cd43e337e9c50fc3dabcc8c393275fd60b11d7c1feec103a4817a",
-      "bytes": 427480,
+      "sha256": "58b1484a094e202bd6e88b474838c1ae8105084a8498050ea5697fe0072e6a40",
+      "bytes": 437589,
       "buildInputs": [
         "src/c4-boundaries.ts",
         "src/c4-geometry.ts",
@@ -175,6 +179,7 @@
         "src/candidate.ts",
         "src/engines/class-labels.ts",
         "src/engines/class-reflow.ts",
+        "src/engines/er-cell-padding.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/git-labels.ts",
@@ -239,9 +244,11 @@
         "src/layout/types.ts",
         "src/manuscript-options.ts",
         "src/native-chart-profiles.ts",
+        "src/native-class-padding.ts",
         "src/native-class-title.ts",
         "src/native-er-clearance.ts",
         "src/native-er-comments.ts",
+        "src/native-er-padding.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er.ts",
@@ -271,6 +278,7 @@
         "src/native-state-reading.ts",
         "src/native-state.ts",
         "src/native-theme.ts",
+        "src/native-timeline-title.ts",
         "src/native-trials.ts",
         "src/output.ts",
         "src/paper/index.ts",
@@ -311,7 +319,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "6d3a9d0766bb06a6321c44e0389b355a1623de5959451246782be3ba01f7a288",
+      "sha256": "433c975a3625069a4951187d7458a903f221af3bb3768278354eea226e040022",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"

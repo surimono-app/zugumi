@@ -2321,7 +2321,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-er-fit-authored-break-lr",
       "name": "作者が改行した表題",
       "diagramType": "erDiagram",
-      "purpose": "Authored heading rows remain intact while the attribute layout fits both A4 and A5. Relationship endpoints, cardinalities, direction, and the accepted text-size floor are preserved.",
+      "purpose": "明示改行を含む表は新しい属性配置へ変更しない。",
       "source": "erDiagram\n direction LR\n CUSTOMER ||--o{ PURCHASE : places\n PURCHASE ||--|{ SHIPMENT : divides\n SHIPMENT ||--o{ TRACKING_EVENT : records\n CUSTOMER[\"Customer<br/>Account\"] {\n  string customerIdentifier PK\n }\n PURCHASE {\n  string purchaseIdentifier PK\n }\n SHIPMENT {\n  string shipmentIdentifier PK\n }\n TRACKING_EVENT {\n  string trackingEventIdentifier PK\n }\n"
     },
     {
@@ -2573,14 +2573,14 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-lane-right-both",
       "name": "右寄りの両側活性",
       "diagramType": "sequenceDiagram",
-      "purpose": "Natural identifier boundaries clear the A5 condition captions without smaller type or new message contacts. The existing A4 drawing remains unchanged.",
+      "purpose": "A4では右寄りの条件区間へ余白を配分する。A5では遠隔返信の文字を途中の参加者線に重ねないため、既存配置と可読性診断を保持する。",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P3: check\nactivate P3\nactivate P4\ncritical ReservationService is ready\nP3->>P4: reserve\nP4-->>P3: result\noption ReconciliationService is ready\nP3->>P4: repair\nP4-->>P3: result\nend\ndeactivate P4\ndeactivate P3\nP3-->>P0: complete\n"
     },
     {
       "id": "dev-seq-lane-left-both",
       "name": "左寄りの両側活性",
       "diagramType": "sequenceDiagram",
-      "purpose": "Condition captions retain their words and physical text size while participant spacing and distant message labels are adjusted together. The final measured layout clears caption and message contacts on both A4 and A5.",
+      "purpose": "左寄りの条件枠と長い返信を持つ境界例。遠隔メッセージの文字が新たな参加者線に重ならないよう列配分を採用せず、既存の可読性診断を保持する。",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP5->>P0: check\nactivate P0\nactivate P1\ncritical ReservationService is ready\nP0->>P1: reserve\nP1-->>P0: result\noption ReconciliationService is ready\nP0->>P1: repair\nP1-->>P0: result\nend\ndeactivate P1\ndeactivate P0\nP0-->>P5: complete\n"
     },
     {
@@ -2601,7 +2601,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-lane-remote-control",
       "name": "遠隔メッセージの必要幅",
       "diagramType": "sequenceDiagram",
-      "purpose": "The A5 condition captions use natural identifier boundaries while retaining the width and arrowhead clearance required by remote messages. Both paper sizes preserve endpoints and text size without the earlier readability warning.",
+      "purpose": "条件名の余白を増やす場合も遠隔メッセージの文字幅と矢頭の余白を保つ。 A5では遠隔メッセージの余白を守るため列配分を採用せず、既存の条件名の注意を残す。",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\nactivate P2\ncritical ReservationService is ready\nP1->>P2: reserve\nP2-->>P1: result\noption ReconciliationService is ready\nP1->>P2: repair\nP2-->>P1: result\nend\ndeactivate P2\ndeactivate P1\nP1-->>P0: complete\nP2->>P5: delivery reconciliation authorised\n"
     },
     {
