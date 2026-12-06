@@ -2321,14 +2321,14 @@ globalThis.ZugumiCatalog = {
       "id": "dev-er-fit-authored-break-lr",
       "name": "作者が改行した表題",
       "diagramType": "erDiagram",
-      "purpose": "明示改行を含む表は新しい属性配置へ変更しない。",
+      "purpose": "Authored heading rows remain intact while the attribute layout fits both A4 and A5. Relationship endpoints, cardinalities, direction, and the accepted text-size floor are preserved.",
       "source": "erDiagram\n direction LR\n CUSTOMER ||--o{ PURCHASE : places\n PURCHASE ||--|{ SHIPMENT : divides\n SHIPMENT ||--o{ TRACKING_EVENT : records\n CUSTOMER[\"Customer<br/>Account\"] {\n  string customerIdentifier PK\n }\n PURCHASE {\n  string purchaseIdentifier PK\n }\n SHIPMENT {\n  string shipmentIdentifier PK\n }\n TRACKING_EVENT {\n  string trackingEventIdentifier PK\n }\n"
     },
     {
       "id": "dev-er-fit-branch-lr",
       "name": "分岐するERの保持",
       "diagramType": "erDiagram",
-      "purpose": "一直線の鎖ではない配置を新しい表再配置へ入れない。",
+      "purpose": "The recognized three-table, two-leaf LR branch now fits A5 with measured cell padding. Table membership, attribute records, relationship labels, cardinalities, endpoint sides and leaf order are preserved. Fixed layout, explicit padding and unsupported branch shapes retain their existing behavior.",
       "source": "erDiagram\n direction LR\n OPERATOR ||--o{ AUDIT_EVENT : executes\n OPERATOR }o--|| DOCUMENT : targets\n OPERATOR {\n  string operatorIdentifier PK\n  string organizationIdentifier FK\n }\n AUDIT_EVENT {\n  string auditEventIdentifier PK\n  datetime operationRecordedAt\n }\n DOCUMENT {\n  string documentIdentifier PK\n  int currentRevisionNumber\n }\n"
     },
     {
@@ -2573,14 +2573,14 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-lane-right-both",
       "name": "右寄りの両側活性",
       "diagramType": "sequenceDiagram",
-      "purpose": "A4では右寄りの条件区間へ余白を配分する。A5では遠隔返信の文字を途中の参加者線に重ねないため、既存配置と可読性診断を保持する。",
+      "purpose": "Natural identifier boundaries clear the A5 condition captions without smaller type or new message contacts. The existing A4 drawing remains unchanged.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P3: check\nactivate P3\nactivate P4\ncritical ReservationService is ready\nP3->>P4: reserve\nP4-->>P3: result\noption ReconciliationService is ready\nP3->>P4: repair\nP4-->>P3: result\nend\ndeactivate P4\ndeactivate P3\nP3-->>P0: complete\n"
     },
     {
       "id": "dev-seq-lane-left-both",
       "name": "左寄りの両側活性",
       "diagramType": "sequenceDiagram",
-      "purpose": "左寄りの条件枠と長い返信を持つ境界例。遠隔メッセージの文字が新たな参加者線に重ならないよう列配分を採用せず、既存の可読性診断を保持する。",
+      "purpose": "Condition captions retain their words and physical text size while participant spacing and distant message labels are adjusted together. The final measured layout clears caption and message contacts on both A4 and A5.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP5->>P0: check\nactivate P0\nactivate P1\ncritical ReservationService is ready\nP0->>P1: reserve\nP1-->>P0: result\noption ReconciliationService is ready\nP0->>P1: repair\nP1-->>P0: result\nend\ndeactivate P1\ndeactivate P0\nP0-->>P5: complete\n"
     },
     {
@@ -2601,14 +2601,14 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-lane-remote-control",
       "name": "遠隔メッセージの必要幅",
       "diagramType": "sequenceDiagram",
-      "purpose": "条件名の余白を増やす場合も遠隔メッセージの文字幅と矢頭の余白を保つ。 A5では遠隔メッセージの余白を守るため列配分を採用せず、既存の条件名の注意を残す。",
+      "purpose": "The A5 condition captions use natural identifier boundaries while retaining the width and arrowhead clearance required by remote messages. Both paper sizes preserve endpoints and text size without the earlier readability warning.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\nactivate P2\ncritical ReservationService is ready\nP1->>P2: reserve\nP2-->>P1: result\noption ReconciliationService is ready\nP1->>P2: repair\nP2-->>P1: result\nend\ndeactivate P2\ndeactivate P1\nP1-->>P0: complete\nP2->>P5: delivery reconciliation authorised\n"
     },
     {
       "id": "dev-seq-lane-self-control",
       "name": "自己メッセージを含む対照",
       "diagramType": "sequenceDiagram",
-      "purpose": "経路の意味を推測して横配置を変更せず、既存の自己メッセージを保持する。 条件名と罫の接触は残る対照であり、解消例には含めない。",
+      "purpose": "Source-bound self calls retain their curve shape, marker direction, participant attachment and timing while condition captions gain space. A4 and A5 now preserve complete words without caption contacts; A5 text reaches approximately 9 pt. Fixed layout and explicit padding remain unchanged.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\nactivate P2\ncritical ReservationService is ready\nP1->>P1: reserve\nP1->>P2: reserve\nP2-->>P1: result\noption ReconciliationService is ready\nP1->>P2: repair\nP2-->>P1: result\nend\ndeactivate P2\ndeactivate P1\nP1-->>P0: complete\n"
     },
     {
@@ -2685,7 +2685,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-height-authored-branches",
       "name": "内側の条件と分岐に作者行を持つ保持対照",
       "diagramType": "sequenceDiagram",
-      "purpose": "内側の条件と分岐にも作者改行があり、接触が残る構造では追加変換を採用しない。",
+      "purpose": "The A5 nested condition captions retain every authored line and blank row while clearing the earlier tab overlap and caption contacts at approximately 9 pt. A4 retains its existing 12 pt layout and geometry warning rather than selecting a smaller-text alternative. Fixed layout and explicit padding remain unchanged.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\nactivate P2\nloop OrderService<br/><br/>is active\nP1->>P3: inspect\nP3-->>P1: inspected\ncritical HTTPRequestReady<br/><br/>is valid\nP1->>P2: reserve\nP2-->>P1: reserved\noption XMLParserReady<br/>is valid\nP1->>P2: repair\nP2-->>P1: repaired\nend\nP1->>P3: persist\nP3-->>P1: persisted\nend\ndeactivate P2\ndeactivate P1\nP1-->>P0: complete\n"
     },
     {

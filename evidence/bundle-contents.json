@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "b4971b98c36e6949b4483c02de763eae2687c5648736b2b6ebe27e8560debb96",
-      "bytes": 437854,
+      "sha256": "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140",
+      "bytes": 444416,
       "buildInputs": [
         "src/browser.ts",
         "src/c4-boundaries.ts",
@@ -48,6 +48,7 @@
         "src/candidate.ts",
         "src/engines/class-labels.ts",
         "src/engines/class-reflow.ts",
+        "src/engines/er-branch-reflow.ts",
         "src/engines/er-cell-padding.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
@@ -115,6 +116,7 @@
         "src/native-chart-profiles.ts",
         "src/native-class-padding.ts",
         "src/native-class-title.ts",
+        "src/native-er-branch.ts",
         "src/native-er-clearance.ts",
         "src/native-er-comments.ts",
         "src/native-er-padding.ts",
@@ -168,8 +170,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "58b1484a094e202bd6e88b474838c1ae8105084a8498050ea5697fe0072e6a40",
-      "bytes": 437589,
+      "sha256": "5d24550425d27d3898ca2d317ac0d9f9cc16219281693462d17da5c606d7315d",
+      "bytes": 444151,
       "buildInputs": [
         "src/c4-boundaries.ts",
         "src/c4-geometry.ts",
@@ -179,6 +181,7 @@
         "src/candidate.ts",
         "src/engines/class-labels.ts",
         "src/engines/class-reflow.ts",
+        "src/engines/er-branch-reflow.ts",
         "src/engines/er-cell-padding.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
@@ -246,6 +249,7 @@
         "src/native-chart-profiles.ts",
         "src/native-class-padding.ts",
         "src/native-class-title.ts",
+        "src/native-er-branch.ts",
         "src/native-er-clearance.ts",
         "src/native-er-comments.ts",
         "src/native-er-padding.ts",
@@ -319,7 +323,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "433c975a3625069a4951187d7458a903f221af3bb3768278354eea226e040022",
+      "sha256": "acd28ed5c2f249cd2512bfc61b5994c9bfcf66a46284db7cd1addd761650d3e5",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"

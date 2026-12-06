@@ -1,0 +1,135 @@
+{
+  "kind": "rc32-source-checks",
+  "version": "0.1.0-rc.32",
+  "sourceCommit": "f20cb6de6c1d5f928a8b812c7bffcd7867f6a4cf",
+  "startedAt": "2026-12-06T07:28:39.082987+00:00",
+  "passed": true,
+  "commands": [
+    {
+      "name": "lint",
+      "command": [
+        "bun",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "seconds": 0.409,
+      "log": "source-logs/lint.log",
+      "logSHA256": "3a7e61f10e8d5a77428863c565cdec2778439e1cba4405b9a1498b2cdca0ac9a"
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 1.825,
+      "log": "source-logs/typecheck.log",
+      "logSHA256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+    },
+    {
+      "name": "bun-tests",
+      "command": [
+        "bun",
+        "test"
+      ],
+      "exitCode": 0,
+      "seconds": 14.016,
+      "log": "source-logs/bun-tests.log",
+      "logSHA256": "be860e4a70f6e38fe834c02c6b855f50d3b33f0311ddaab701abd31c1a61b689"
+    },
+    {
+      "name": "build",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "seconds": 2.067,
+      "log": "source-logs/build.log",
+      "logSHA256": "6af5f109370da255f17eccec1152b4eee9ce3cea9871383d751d5f1ae8daa938"
+    },
+    {
+      "name": "bundle-audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/inspect_bundle.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.573,
+      "log": "source-logs/bundle-audit.log",
+      "logSHA256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "seconds": 44.31,
+      "log": "source-logs/python-tests.log",
+      "logSHA256": "374152d03833b57eb1d19be40259974b171a8b2296f10ab6ff7d3e39460c8550"
+    },
+    {
+      "name": "sdk-package",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/inspect_package.py",
+        "--output",
+        "/workspace/scratch/08180096f77f/zugumi-rc32-delivery"
+      ],
+      "exitCode": 0,
+      "seconds": 3.704,
+      "log": "source-logs/sdk-package.log",
+      "logSHA256": "e37c49ca020d1cdd9bcb60beda82af434db3102faf510e9d56add66185b81c15"
+    },
+    {
+      "name": "runtime-package",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/package_runtime.py",
+        "/workspace/scratch/08180096f77f/zugumi-rc32-delivery/zugumi-0.1.0-rc.32-runtime.zip"
+      ],
+      "exitCode": 0,
+      "seconds": 1.146,
+      "log": "source-logs/runtime-package.log",
+      "logSHA256": "515a6773dd10e714ccf3a98f41e7880f7ba5db93b420cd8d0628a9b83192462e"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "seconds": 0.044,
+      "log": "source-logs/diff-check.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "earlierAttempts": [
+    "source-attempt-1/source-checks.json"
+  ],
+  "finishedAt": "2026-12-06T07:29:47.186200+00:00",
+  "coreSHA256": "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140",
+  "moduleSHA256": "5d24550425d27d3898ca2d317ac0d9f9cc16219281693462d17da5c606d7315d",
+  "bunTests": 761,
+  "bunAssertions": 20396,
+  "pythonTests": 620,
+  "lint": {
+    "errors": 0,
+    "warnings": 24,
+    "information": 22
+  }
+}

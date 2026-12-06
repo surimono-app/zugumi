@@ -1,0 +1,723 @@
+{
+  "kind": "rc32-review",
+  "version": "0.1.0-rc.32",
+  "coreSHA256": "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140",
+  "baselineVersion": "0.1.0-rc.31",
+  "baselineCoreSHA256": "b4971b98c36e6949b4483c02de763eae2687c5648736b2b6ebe27e8560debb96",
+  "rc30RegressionVersion": "0.1.0-rc.30",
+  "rc30RegressionCoreSHA256": "d566c38989851120d051a3544757e7cde05324495ed7d88da371f61cc81b8aec",
+  "regressionBaselineVersion": "0.1.0-rc.29",
+  "regressionCoreSHA256": "6e990490a0202ba707c8e0cccbc3564d2bc5de5f97daca31db78cb9e88df5508",
+  "acceptanceSHA256": "967d859a08b5689a9a7eea17817e4b9427fc1979f0070c0bf073b68e5095e187",
+  "acceptedStageCount": 28,
+  "inputsSHA256": {
+    "evidence/rc32/acceptance-2/logs/sequence-caption-space-chromium.log": "f800b94473d320cd24c44284e483c4f235071f6d05770e68a5f4f6e93f5a44ae",
+    "evidence/rc32/acceptance-2/sequence-caption-space/chromium/sequence-caption-space-chromium.json": "1d5dffeda49b2932c3a989c35dee72e60348459985924e7109ce30bc54d83f83",
+    "evidence/rc32/acceptance-2/logs/er-branch-fit-chromium.log": "2e46304c89634111ce775120c05c9de2afab237258cf39a01b7f192908c1b87f",
+    "evidence/rc32/acceptance-2/er-branch-fit/chromium/er-branch-fit-chromium.json": "6b56b414525aee5cb711e0e0beae67dce38d44079ff2ea60327b29d1fcb432d8",
+    "evidence/rc32/acceptance-2/logs/er-cell-padding-chromium.log": "2300254ef07abe887f02d026e823ab53faed9a39368be05768319e36886f3ce3",
+    "evidence/rc32/acceptance-2/er-cell-padding/chromium/er-cell-padding-chromium.json": "48abbc001d470ebdd5be4b378fe80052167712f621840eb1e1d0756ab0593f14",
+    "evidence/rc32/acceptance-2/logs/box-padding-chromium.log": "b9e1ce0d47d569ab5d3a048b23c07e68d94c7ddc8a4a15b9fe95aa294f7c5377",
+    "evidence/rc32/acceptance-2/box-padding/chromium/box-padding-chromium.json": "9f10501a304ce86bf09da9e89068fd81c906a824a199d3df8681a1d440cda499",
+    "evidence/rc32/acceptance-2/logs/timeline-title-clearance-chromium.log": "9fefe05fb027a42d52641f1964826a7526871b7d8adc0262197e79159dd311ff",
+    "evidence/rc32/acceptance-2/timeline-title-clearance/chromium/timeline-title-clearance-chromium.json": "87150a16ee483dc85ef23e0e2abbc60f9efceefdb4484b53fab6495c9fd86c4b",
+    "evidence/rc32/acceptance-2/logs/sequence-caption-replies-chromium.log": "aeb6d911d8a6b08c590b6abe41f60e334bb123ff8ac5d93f5cad42a3f5a89afb",
+    "evidence/rc32/acceptance-2/sequence-caption-replies/chromium/sequence-caption-replies-chromium.json": "5be5bd215f9b9dad3c4beb35cd7898fd54912e7e28bd421d7d0bf0a44b1f60ae",
+    "evidence/rc32/acceptance-2/logs/class-authored-titles-chromium.log": "07daf6f493dd809396022e2e9bbccaa5dca01c6d36154a58a9135fec4f9caac7",
+    "evidence/rc32/acceptance-2/class-authored-titles/chromium/class-authored-titles-chromium.json": "65c9e454a209b6f37280b1fc29f8cf18c1758eaab10e0af581792d4c8b0c7f99",
+    "evidence/rc32/acceptance-2/logs/native-provider-errors-chromium.log": "4b3f1fabe544c33cb47c7b77d5bfc49d28d2aaac6456a6f445612f24bfa2fbb6",
+    "evidence/rc32/acceptance-2/native-provider-errors/chromium/native-provider-errors-chromium.json": "6af265043d698eeae81add0000c0e160d1addb40615dfb112afe2abd80b9638a",
+    "evidence/rc32/acceptance-2/logs/request-isolation-chromium.log": "90e52579d56d264148c074bc3e9e1c2cdfcb5b8f000167ba086b02cfa3e4e5e0",
+    "evidence/rc32/acceptance-2/request-isolation/chromium/request-isolation-chromium.json": "65c2999dc0d5cc13a12da39257dfccb27fd25ec260c7fe7ace8c92f0d40a9949",
+    "evidence/rc32/acceptance-2/logs/module-chromium.log": "859fae2eee592df2d0b3f9c300a4924145fde322352b576bb55e6624bf793457",
+    "evidence/rc32/acceptance-2/module/module-chromium.json": "054839ba3b31b20858cde210c24bc3c95fa8c78663f0f5ef4a7fcb6c334ea2f6",
+    "evidence/rc32/acceptance-2/logs/example-chromium.log": "42e86a0525bc6f149666d49754b35291f7249914754bcf05eaa68a0e7e9a2b8d",
+    "evidence/rc32/acceptance-2/example/chromium/browser-example-chromium.json": "7091460ba7dc638defa203c283ff85472e6dd335dfcb7e8da144cb56253487c5",
+    "evidence/rc32/acceptance-2/logs/runtime-chromium.log": "3bbfb1c643840a63fdd5109f12a9aabc87ea661e5b4678a209c03f8a5299f5a0",
+    "evidence/rc32/acceptance-2/runtime-chromium.json": "a9738a13fc677ba931518d3767691bbf09d5cfbfdc3b33f5a5cad29fcb829a5f",
+    "evidence/rc32/acceptance-2/logs/catalogue-chromium.log": "3269a728124c457e21d019404a127cb40069004b4ac7d66eed1a97920918eb43",
+    "evidence/rc32/acceptance-2/development-chromium.json": "0853937c4d94cad5c1ab36c288289d795a83564f752074f66192e46e2f6b1441",
+    "evidence/rc32/acceptance-2/logs/catalogue-comparison-chromium.log": "0e1c0b42105ca4d9148e9b05ed6f278cd6731fc85292c65c73d5e8e263760755",
+    "evidence/rc32/acceptance-2/catalogue-comparison-chromium.json": "f6510e1e837cf784539d8da6887ac5551a46503309b0d48ec50dbb1dee934ab3",
+    "evidence/rc32/acceptance-2/logs/sequence-caption-space-webkit.log": "7eedbb04ce8564ad069b45ab25a6eed7464b3ab4b4a25d9adc80a42eb7062a2b",
+    "evidence/rc32/acceptance-2/sequence-caption-space/webkit/sequence-caption-space-webkit.json": "0c1c8b966c005b01919934d5d5f5ff4d9a5480f56858541332d7ef4df0dda164",
+    "evidence/rc32/acceptance-2/logs/er-branch-fit-webkit.log": "fcc05b4e57cf3892f0c24c8834e74204e897e68c6fa6169d1790c287d22f62b1",
+    "evidence/rc32/acceptance-2/er-branch-fit/webkit/er-branch-fit-webkit.json": "29d69f95344fc26fa1e7456c6f90ad15406f9b3a06d26184b06c51fc84884924",
+    "evidence/rc32/acceptance-2/logs/er-cell-padding-webkit.log": "51f73cbc63e9341717ee997af43213e4174c21af14fd6f5f54c2dfa82a3a2f52",
+    "evidence/rc32/acceptance-2/er-cell-padding/webkit/er-cell-padding-webkit.json": "a67e191bc84eff4044d7dd5e38d0c1ac43ef035b60d5b9973c16b0da840650ba",
+    "evidence/rc32/acceptance-2/logs/box-padding-webkit.log": "2134e8ccd70053d4e8e9a795500c46b8068c9c88825a2d6d2e22dc34428bddb1",
+    "evidence/rc32/acceptance-2/box-padding/webkit/box-padding-webkit.json": "8d5d31d41686a3e4ff2a985f2517152e10a92885bfa63fa747b28823f9e896fb",
+    "evidence/rc32/acceptance-2/logs/timeline-title-clearance-webkit.log": "86144a7473a6ab61c3c673a9aedeedce1b0ffc54d727b39a134e442db380a38a",
+    "evidence/rc32/acceptance-2/timeline-title-clearance/webkit/timeline-title-clearance-webkit.json": "9d4185053e5ef8560395f6bee4723c32265876bdda7dd5e5bb9fb2a3c72396ef",
+    "evidence/rc32/acceptance-2/logs/sequence-caption-replies-webkit.log": "99ad6e4a3f6510b986f122e110dcdb0ad0cd94dc84dc75c9efbd6c008c91d44f",
+    "evidence/rc32/acceptance-2/sequence-caption-replies/webkit/sequence-caption-replies-webkit.json": "d32eb6752e92038eab3add4e7af0d275cbb2d1e54d8a7d32cfe4199d2b1097d9",
+    "evidence/rc32/acceptance-2/logs/class-authored-titles-webkit.log": "981883e62644d6bac03afef26bcfd5d59cab002851dd41c2a702a5c4261a5501",
+    "evidence/rc32/acceptance-2/class-authored-titles/webkit/class-authored-titles-webkit.json": "ed1c1543e626f4ee73862cfcd95b2a04b11d2da17758c508d3a18c3c4cfaad23",
+    "evidence/rc32/acceptance-2/logs/native-provider-errors-webkit.log": "3634b4ab015762b44ad4cab7dbecc0b0d90ce7051c0520d63817da95656fa42a",
+    "evidence/rc32/acceptance-2/native-provider-errors/webkit/native-provider-errors-webkit.json": "fbecb965b50c6d01db8440cad18d9bd53fcf16f098909ac50c13e101d7effda1",
+    "evidence/rc32/acceptance-2/logs/request-isolation-webkit.log": "5bfdadada67c6d07b33e2be5019fa33a71a3f9cdc004c05451c3257b00895857",
+    "evidence/rc32/acceptance-2/request-isolation/webkit/request-isolation-webkit.json": "dd9334178652bf1cdfe9c4adfe449156cf2665bc1d86abe3e829c00ed1434f9b",
+    "evidence/rc32/acceptance-2/logs/module-webkit.log": "08c29f00008bbc3452790ce32e1ffa56f338ff023e6e5e7fa9577dfd1c01187e",
+    "evidence/rc32/acceptance-2/module/module-webkit.json": "da4d89740886d5846487439b858afcd970ebb406513e11bbb0849c71aa3b2057",
+    "evidence/rc32/acceptance-2/logs/example-webkit.log": "9c8ca43cdef364c8a96e0a408f20d703c7af442fe2c1b2ecdde9df305d0cf201",
+    "evidence/rc32/acceptance-2/example/webkit/browser-example-webkit.json": "fe06489366899b9995a80d5598eca3fc77271723ce0b569d73a94862f4d05741",
+    "evidence/rc32/acceptance-2/logs/runtime-webkit.log": "a02f169c8116c3e2cee13d841a0e9018ab70ad71790b72c1bf26b62f3b768f8e",
+    "evidence/rc32/acceptance-2/runtime-webkit.json": "8833f40219b5abd2fca519fa6a51a9a02e6e8e92943f73ee817b9c7abe1cab75",
+    "evidence/rc32/acceptance-2/logs/catalogue-webkit.log": "73259278ca6d1724baa77ef8e13069bb5825a9bfdd4ef017dbbe6206fad2ff19",
+    "evidence/rc32/acceptance-2/development-webkit.json": "5e1794d030ac5fee3d73bbbd9a2a14551d28be22286622213661653ff824cd8a",
+    "evidence/rc32/acceptance-2/logs/catalogue-comparison-webkit.log": "0e1c0b42105ca4d9148e9b05ed6f278cd6731fc85292c65c73d5e8e263760755",
+    "evidence/rc32/acceptance-2/catalogue-comparison-webkit.json": "f87ebd247a76a50b660e27e224acde96b8373fc9c26e5c225a8009e4d6af1ac4",
+    "evidence/rc32/report-attempt-1/make_rc32_report.py.original": "59c082aa4da97586871052bb075fd61204d6cd3f0465ef49cdc16a23a2d137dd",
+    "evidence/rc32/report-attempt-1/test_make_rc32_report.py.original": "fd5ea0eeb9ba41cf6401c1d4dd992169e031b1b3878388883d87f09cd65e85aa",
+    "evidence/rc32/report-postprocessing-tests.log": "c3d1979e1b9a4fd6a62eab269f228d47be0f6ccfcdc14cf99b44595c28e6e612",
+    "evidence/rc32/report-postprocessing-amendment.json": "8486d34b75bef1f08a5c3949412a8c5bf76479ecb634ad0a83dd098d9eb51f81",
+    "package.json": "6010ed6452f57bc21af372cd968a34deb548387efa5985890927a46fa545259b",
+    "evidence/bundle-contents.json": "db39d73b31b284ed6f3e1100583360c24af4b4a72afddf1d3788ac4d356b5fa6",
+    "dist/zugumi.js": "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140",
+    "dist/index.js": "5d24550425d27d3898ca2d317ac0d9f9cc16219281693462d17da5c606d7315d",
+    "evidence/rc31/acceptance-1/development-chromium.json": "340c0d6a8990cd634741763106aaec84236729c6a817d86e74b843c87d160903",
+    "evidence/rc31/acceptance-1/development-webkit.json": "6241b36980ff8b7d566bfa6bc57ac736e68537115b4d7b58a3f43310367a6b60",
+    "scripts/make_rc32_report.py": "7c65beb480b7d7c799054bd8d5b89af2bbfb1704708b5ae53f9b4ba940c60070",
+    "evidence/rc32/acceptance-2/acceptance.json": "967d859a08b5689a9a7eea17817e4b9427fc1979f0070c0bf073b68e5095e187",
+    "evidence/rc32/acceptance-2/er-branch-fit/chromium/svg/branch-lr-A4-before.svg": "5651992f7d62a6f95df64381963ebbc2d154007a1748c876f9fa20c4aa2bdeee",
+    "evidence/rc32/acceptance-2/er-branch-fit/chromium/svg/branch-lr-A4-after.svg": "d44befd8403b22bb5918ef6eb705da3ff98e0f24e6e905ffabe11c3c2cec26b3",
+    "evidence/rc32/acceptance-2/er-branch-fit/chromium/svg/branch-lr-A5-before.svg": "ee53f871af48b28ef4eed20977978c540b3cd608b82590f8e9139f1ac928d1ba",
+    "evidence/rc32/acceptance-2/er-branch-fit/chromium/svg/branch-lr-A5-after.svg": "40d423073756d7d767bcdc6d56c73d740db2422656e3734c1fd7940ccea1030e",
+    "evidence/rc32/acceptance-2/er-branch-fit/webkit/svg/branch-lr-A4-before.svg": "e8d8e713fbb94cabb836e52c5fbdf89bd5242c09add52dc79a4dfcae5f434351",
+    "evidence/rc32/acceptance-2/er-branch-fit/webkit/svg/branch-lr-A4-after.svg": "50c8e6091ded0bdad21f97dc33ed91427ee284a81b5704fda6f2f4d1a86b65bf",
+    "evidence/rc32/acceptance-2/er-branch-fit/webkit/svg/branch-lr-A5-before.svg": "a2d8445d3de21295f5477d7f2cb72b8e03206e5d575c69944481ca2134f2ead4",
+    "evidence/rc32/acceptance-2/er-branch-fit/webkit/svg/branch-lr-A5-after.svg": "3c65757d28e48b1269edadd2c2fef8e33eff814ae447d03b29876dff8a05f460",
+    "evidence/rc32/acceptance-2/sequence-caption-space/chromium/svg/seq-lane-self-control-A4-auto-before.svg": "98f1714bbb983bcacbcf2e1dc3af95cecef581b06288311a557d0d5177f57a65",
+    "evidence/rc32/acceptance-2/sequence-caption-space/chromium/svg/seq-lane-self-control-A4-auto-after.svg": "f83e4a2520b2001d89136c328d49bda52048e49f278869e047dfbd3b880b06b6",
+    "evidence/rc32/acceptance-2/sequence-caption-space/chromium/svg/seq-lane-self-control-A5-auto-before.svg": "8a96be936930bf9e570fe96a9b95fb7bc40164e5b08ce65e5c95a3f5300ee10d",
+    "evidence/rc32/acceptance-2/sequence-caption-space/chromium/svg/seq-lane-self-control-A5-auto-after.svg": "c920510c4b59d3b7c9b565daa6bc5e2d8e1863c2f2bd16ddc5d934334bc2960e",
+    "evidence/rc32/acceptance-2/sequence-caption-space/webkit/svg/seq-lane-self-control-A4-auto-before.svg": "0934d805ce209872386c52e6faeaca43bb92fcf5243fdbe86e67b165c8a0d398",
+    "evidence/rc32/acceptance-2/sequence-caption-space/webkit/svg/seq-lane-self-control-A4-auto-after.svg": "8b8ad05dcab7974afd0bd0afc166dd646c6b8f972640dc41dfcf176afe54d572",
+    "evidence/rc32/acceptance-2/sequence-caption-space/webkit/svg/seq-lane-self-control-A5-auto-before.svg": "07f4c3df5cd04a71611df98c5251451fa09d6b80a5f3ac8bf85fc0f6857e3060",
+    "evidence/rc32/acceptance-2/sequence-caption-space/webkit/svg/seq-lane-self-control-A5-auto-after.svg": "a86a73effcb9bcaf4bca8ccd97df640d9d0887cd82c8120fe3347d6e5dced4d1",
+    "evidence/rc32/acceptance-2/sequence-caption-space/chromium/svg/seq-height-authored-branches-A4-auto-before.svg": "eb55d3c7288719e9d46de6a143305ed6c17fe33be14a35901589c6128cd01e50",
+    "evidence/rc32/acceptance-2/sequence-caption-space/chromium/svg/seq-height-authored-branches-A4-auto-after.svg": "735b5a92b8ab796277d54e55c24769d4c3efc5d573cedec408426d9fe0d3c491",
+    "evidence/rc32/acceptance-2/sequence-caption-space/chromium/svg/seq-height-authored-branches-A5-auto-before.svg": "fd5872dafbb1b549d7c01aa26eeffdcf8f0b400ae533977b529b08bb4d8a7628",
+    "evidence/rc32/acceptance-2/sequence-caption-space/chromium/svg/seq-height-authored-branches-A5-auto-after.svg": "7a16af2ea0d3ed650be646ba9601ffb28fc0ebf8bf01c0559270214c334b34dc",
+    "evidence/rc32/acceptance-2/sequence-caption-space/webkit/svg/seq-height-authored-branches-A4-auto-before.svg": "b846b999d1c388d7d998ebbb2e04d268ef73b4a1d2cc2f6f9f13ce3851f9e390",
+    "evidence/rc32/acceptance-2/sequence-caption-space/webkit/svg/seq-height-authored-branches-A4-auto-after.svg": "5e2d1ade0c9a22827548d7e5b4cb5aecdaadded64ee2459673e750e326e9bfe0",
+    "evidence/rc32/acceptance-2/sequence-caption-space/webkit/svg/seq-height-authored-branches-A5-auto-before.svg": "c1cd83a8c183837e18e86d3dfc46c433a69729c5eded9cc106435273c760ed6b",
+    "evidence/rc32/acceptance-2/sequence-caption-space/webkit/svg/seq-height-authored-branches-A5-auto-after.svg": "2a4c1acebbc50db05317a51e1c32c8b445e000c757310a64fdf450a247082c71",
+    "evidence/rc32/proofs.json": "912766d808f752b8535c3de7472af73d3085e2c2891a13e5384154b79e597ea0"
+  },
+  "acceptanceInputCount": 1318,
+  "acceptanceInputsSHA256": "9d74f0584c801645ab224f8fee439a2694a6372c8b42ba1d1df76973627d501b",
+  "inputVerificationNote": "All frozen browser inputs and accepted outputs were revalidated. Only the report postprocessor and its existing unit-test file use the explicit old/new hash amendment; browser acceptance was not rerun.",
+  "postprocessingAmendment": {
+    "kind": "rc32-report-postprocessing-amendment",
+    "schema": 1,
+    "scope": "pdf-visible-character-accounting",
+    "reason": "Recognized U+200B blank-row placeholders may be omitted by PDF text extraction. Count only those marked placeholders as nonprinting, retain visible-character coverage, and preserve the complete browser acceptance unchanged.",
+    "acceptanceSHA256": "967d859a08b5689a9a7eea17817e4b9427fc1979f0070c0bf073b68e5095e187",
+    "acceptanceInputsSHA256": "9d74f0584c801645ab224f8fee439a2694a6372c8b42ba1d1df76973627d501b",
+    "coreSHA256": "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140",
+    "moduleSHA256": "5d24550425d27d3898ca2d317ac0d9f9cc16219281693462d17da5c606d7315d",
+    "runtimeArchiveSHA256": "6360f013354ba1416404f9d735afb5baf6a3265e90677cb5b51725da02803620",
+    "browserAcceptanceRerun": false,
+    "changes": {
+      "scripts/make_rc32_report.py": {
+        "beforeSHA256": "59c082aa4da97586871052bb075fd61204d6cd3f0465ef49cdc16a23a2d137dd",
+        "afterSHA256": "7c65beb480b7d7c799054bd8d5b89af2bbfb1704708b5ae53f9b4ba940c60070",
+        "beforeFile": "evidence/rc32/report-attempt-1/make_rc32_report.py.original"
+      },
+      "tests/test_make_rc32_report.py": {
+        "beforeSHA256": "fd5ea0eeb9ba41cf6401c1d4dd992169e031b1b3878388883d87f09cd65e85aa",
+        "afterSHA256": "559ef77bcc2964938f21427bc8cf6b452635facd18217396434a34f73001959f",
+        "beforeFile": "evidence/rc32/report-attempt-1/test_make_rc32_report.py.original"
+      }
+    },
+    "validation": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_make_rc32_report.py"
+      ],
+      "passed": true,
+      "exitCode": 0,
+      "testsRun": 38,
+      "log": "evidence/rc32/report-postprocessing-tests.log",
+      "logSHA256": "c3d1979e1b9a4fd6a62eab269f228d47be0f6ccfcdc14cf99b44595c28e6e612"
+    },
+    "file": "evidence/rc32/report-postprocessing-amendment.json",
+    "sha256": "8486d34b75bef1f08a5c3949412a8c5bf76479ecb634ad0a83dd098d9eb51f81"
+  },
+  "acceptedReportProducerSHA256": "59c082aa4da97586871052bb075fd61204d6cd3f0465ef49cdc16a23a2d137dd",
+  "generatorSHA256": "7c65beb480b7d7c799054bd8d5b89af2bbfb1704708b5ae53f9b4ba940c60070",
+  "selected": [
+    {
+      "id": "er-branch-lr",
+      "kind": "er",
+      "title": "A branching ER drawing fits the A5 text area",
+      "note": "A supported three-table, two-branch LR drawing wraps long attributes at word boundaries and reserves separate routes for both relationships. Table cells, keys, relation labels, cardinalities and the authored direction remain intact.",
+      "source": "figures/er-branch-lr.mmd",
+      "sourcePath": "fixtures/er-paper-fit-cases/er-fit-branch-lr.mmd",
+      "sourceSHA256": "06da075b6d4fa90306a4ff0ea19a29963a8a22aed89d7d9222a3d73c1e498696",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/er-branch-lr-chromium-A4-before.svg",
+              "rawSvgSHA256": "5651992f7d62a6f95df64381963ebbc2d154007a1748c876f9fa20c4aa2bdeee",
+              "svgSHA256": "411f520f703cfc12c86406033edb6e9f0e366b442f7e9499bf98f003276aff5b",
+              "widthPt": 510.23622047244095,
+              "heightPt": 201.62933459938697,
+              "minPt": 8.944374522941217,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "minimumCellInsetPt": 4.947680872270678,
+                "routeCrossings": 0,
+                "branchTables": 0
+              }
+            },
+            "after": {
+              "file": "figures/er-branch-lr-chromium-A4-after.svg",
+              "rawSvgSHA256": "d44befd8403b22bb5918ef6eb705da3ff98e0f24e6e905ffabe11c3c2cec26b3",
+              "svgSHA256": "f82b328db83c32553e93c25f6ec0d93c5a89000438ed55b50a2ee9fe1c178265",
+              "widthPt": 510.23622047244095,
+              "heightPt": 201.62933459938697,
+              "minPt": 8.944374522941217,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "minimumCellInsetPt": 4.947680872270678,
+                "routeCrossings": 0,
+                "branchTables": 0
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-branch-lr-chromium-A5-before.svg",
+              "rawSvgSHA256": "ee53f871af48b28ef4eed20977978c540b3cd608b82590f8e9139f1ac928d1ba",
+              "svgSHA256": "a87da2670a262d6908e85c07e179256be9f8af66f2a1f942a8e1be09380f3ee5",
+              "widthPt": 351.3452962239584,
+              "heightPt": 125.33333333333336,
+              "minPt": 7.999875488203319,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 334.48818897637796,
+                  "actual": 351.3452962239584,
+                  "message": "配置の幅は 123.9 mm、本文は 118.0 mmです。超過は 5.9 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "minimumCellInsetPt": 0.057978427038272023,
+                "routeCrossings": 0,
+                "branchTables": 0
+              }
+            },
+            "after": {
+              "file": "figures/er-branch-lr-chromium-A5-after.svg",
+              "rawSvgSHA256": "40d423073756d7d767bcdc6d56c73d740db2422656e3734c1fd7940ccea1030e",
+              "svgSHA256": "06ca9885a68dc1fe69fe109d7dc9bde815d14cd7d7c303946bf582d49e8cf57b",
+              "widthPt": 327.98455810546875,
+              "heightPt": 228.90037536621094,
+              "minPt": 8.999616631052884,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "minimumCellInsetPt": 2.5103803322594884,
+                "routeCrossings": 0,
+                "branchTables": 3
+              }
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/er-branch-lr-webkit-A4-before.svg",
+              "rawSvgSHA256": "e8d8e713fbb94cabb836e52c5fbdf89bd5242c09add52dc79a4dfcae5f434351",
+              "svgSHA256": "45a9b86658059831eb9fc30c75be3d372457e7899b8e4e786356cbb45ad4fb9c",
+              "widthPt": 492.9140625,
+              "heightPt": 202.9453125,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "minimumCellInsetPt": 5.043749999999999,
+                "routeCrossings": 0,
+                "branchTables": 0
+              }
+            },
+            "after": {
+              "file": "figures/er-branch-lr-webkit-A4-after.svg",
+              "rawSvgSHA256": "50c8e6091ded0bdad21f97dc33ed91427ee284a81b5704fda6f2f4d1a86b65bf",
+              "svgSHA256": "ec51915d697cd5453860f519689180604a74baf6879dc5386b71ade32cf59a41",
+              "widthPt": 492.9140625,
+              "heightPt": 202.9453125,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "minimumCellInsetPt": 5.043749999999999,
+                "routeCrossings": 0,
+                "branchTables": 0
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-branch-lr-webkit-A5-before.svg",
+              "rawSvgSHA256": "a2d8445d3de21295f5477d7f2cb72b8e03206e5d575c69944481ca2134f2ead4",
+              "svgSHA256": "24ed633d77d79554d13f629e333c9e36b27eb8678e8b0aed955a469353f7ebeb",
+              "widthPt": 348.1458333333333,
+              "heightPt": 205.8045450846354,
+              "minPt": 7.99954933213651,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 334.48818897637796,
+                  "actual": 348.1458333333333,
+                  "message": "配置の幅は 122.8 mm、本文は 118.0 mmです。超過は 4.8 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "minimumCellInsetPt": 2.091751893409711,
+                "routeCrossings": 0,
+                "branchTables": 0
+              }
+            },
+            "after": {
+              "file": "figures/er-branch-lr-webkit-A5-after.svg",
+              "rawSvgSHA256": "3c65757d28e48b1269edadd2c2fef8e33eff814ae447d03b29876dff8a05f460",
+              "svgSHA256": "c205c51274196d34eee0233a23c4962368f18340ba0c5b845cd6a3e30d1696db",
+              "widthPt": 323.7609329223633,
+              "heightPt": 228.9140625,
+              "minPt": 8.999804670530509,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "minimumCellInsetPt": 2.5007269748583294,
+                "routeCrossings": 0,
+                "branchTables": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sequence-self-caption",
+      "kind": "sequence",
+      "title": "Self calls leave room for readable conditions",
+      "note": "Verified self-call curves can move with their participant columns. Conditions use the recovered space without breaking words; the self-call shape, arrowhead, event order and activation membership remain protected.",
+      "source": "figures/sequence-self-caption.mmd",
+      "sourcePath": "fixtures/sequence-lane-cases/seq-lane-self-control.mmd",
+      "sourceSHA256": "a4dd69c897482f5f54e76b89a8527eaada3221b8d634c24a076fdb652723de6f",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/sequence-self-caption-chromium-A4-before.svg",
+              "rawSvgSHA256": "98f1714bbb983bcacbcf2e1dc3af95cecef581b06288311a557d0d5177f57a65",
+              "svgSHA256": "dbf0c022a7d44b02f612fcfc2d690ec928cfc3a7af6e7ba2a582ffaa7cb198fe",
+              "widthPt": 456,
+              "heightPt": 670.5,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 1,
+                "captionContacts": 7,
+                "messageContacts": 0
+              }
+            },
+            "after": {
+              "file": "figures/sequence-self-caption-chromium-A4-after.svg",
+              "rawSvgSHA256": "f83e4a2520b2001d89136c328d49bda52048e49f278869e047dfbd3b880b06b6",
+              "svgSHA256": "9a3687cedfd7abe9bce68612c635f02968beaa0e3d81dd612d6344c274adaa78",
+              "widthPt": 491.3222351074219,
+              "heightPt": 539.1399993896484,
+              "minPt": 11.999840036584414,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 0,
+                "messageContacts": 0
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/sequence-self-caption-chromium-A5-before.svg",
+              "rawSvgSHA256": "8a96be936930bf9e570fe96a9b95fb7bc40164e5b08ce65e5c95a3f5300ee10d",
+              "svgSHA256": "023c874f12663ff3c46db763eeb02390f839ccf312311cbbcf6aff0a66f3f7ca",
+              "widthPt": 334.48818897637796,
+              "heightPt": 491.8296726067136,
+              "minPt": 8.802016647174359,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 1,
+                "captionContacts": 6,
+                "messageContacts": 0
+              }
+            },
+            "after": {
+              "file": "figures/sequence-self-caption-chromium-A5-after.svg",
+              "rawSvgSHA256": "c920510c4b59d3b7c9b565daa6bc5e2d8e1863c2f2bd16ddc5d934334bc2960e",
+              "svgSHA256": "8903db47ad63b31acac51c3eb4e6c47fefd3b5f1f72b637d6c0e52632980c088",
+              "widthPt": 278.25123596191406,
+              "heightPt": 378,
+              "minPt": 8.999960022972807,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 0,
+                "messageContacts": 0
+              }
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/sequence-self-caption-webkit-A4-before.svg",
+              "rawSvgSHA256": "0934d805ce209872386c52e6faeaca43bb92fcf5243fdbe86e67b165c8a0d398",
+              "svgSHA256": "dc422bd40198f7d227882d356c2623d73563eb6ba1f85e76bcc3199596729dc8",
+              "widthPt": 456,
+              "heightPt": 652.5,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 1,
+                "captionContacts": 7,
+                "messageContacts": 0
+              }
+            },
+            "after": {
+              "file": "figures/sequence-self-caption-webkit-A4-after.svg",
+              "rawSvgSHA256": "8b8ad05dcab7974afd0bd0afc166dd646c6b8f972640dc41dfcf176afe54d572",
+              "svgSHA256": "40de2ad0fb0e4eb55681b0ba5bec78ffb2b1b4f3c351275ee4a3b357488af92b",
+              "widthPt": 491.3222351074219,
+              "heightPt": 539.1796875,
+              "minPt": 11.999953042448695,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 0,
+                "messageContacts": 0
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/sequence-self-caption-webkit-A5-before.svg",
+              "rawSvgSHA256": "07f4c3df5cd04a71611df98c5251451fa09d6b80a5f3ac8bf85fc0f6857e3060",
+              "svgSHA256": "0c7087f2eea80fcf8005e19a98669e39c9a506dd62a43df86312445fdb91019e",
+              "widthPt": 334.48818897637796,
+              "heightPt": 478.6261914629093,
+              "minPt": 8.802016647174359,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 1,
+                "captionContacts": 6,
+                "messageContacts": 0
+              }
+            },
+            "after": {
+              "file": "figures/sequence-self-caption-webkit-A5-after.svg",
+              "rawSvgSHA256": "a86a73effcb9bcaf4bca8ccd97df640d9d0887cd82c8120fe3347d6e5dced4d1",
+              "svgSHA256": "1e3514ef83a916d5b652e52bd4c1f31af75482e8779b000987f0b3c8755c7cd2",
+              "widthPt": 277.50123596191406,
+              "heightPt": 378,
+              "minPt": 8.99995991492727,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 0,
+                "messageContacts": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sequence-authored-branches",
+      "kind": "sequence",
+      "title": "Authored blank rows remain visible inside nested conditions",
+      "note": "The A5 comparison preserves author-specified blank rows while giving a nested condition room beside its frame tab. A4 retains its larger-type selection and its remaining diagnostic; the reader reports that limit explicitly.",
+      "source": "figures/sequence-authored-branches.mmd",
+      "sourcePath": "fixtures/sequence-recovery-cases/seq-height-authored-branches.mmd",
+      "sourceSHA256": "8b0545c83bb024887cfae1bc2763eaa56de6885d7b5bba1826e6715356e5996b",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/sequence-authored-branches-chromium-A4-before.svg",
+              "rawSvgSHA256": "eb55d3c7288719e9d46de6a143305ed6c17fe33be14a35901589c6128cd01e50",
+              "svgSHA256": "abc47b7f86691b55ef3817ef7ff7c2d3430e69abe615965b9953f51841a248f5",
+              "widthPt": 456.75,
+              "heightPt": 696.75,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-geometry",
+                  "path": "nativeLayout",
+                  "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 12,
+                "messageContacts": 0
+              }
+            },
+            "after": {
+              "file": "figures/sequence-authored-branches-chromium-A4-after.svg",
+              "rawSvgSHA256": "735b5a92b8ab796277d54e55c24769d4c3efc5d573cedec408426d9fe0d3c491",
+              "svgSHA256": "8f7f1c99a9fa5886b005cd0e6edd04e3120ad82690696306c307c4d500a7edaf",
+              "widthPt": 456.75,
+              "heightPt": 696.75,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-geometry",
+                  "path": "nativeLayout",
+                  "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 12,
+                "messageContacts": 0
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/sequence-authored-branches-chromium-A5-before.svg",
+              "rawSvgSHA256": "fd5872dafbb1b549d7c01aa26eeffdcf8f0b400ae533977b529b08bb4d8a7628",
+              "svgSHA256": "4cbf83653e2104f4ccb50f83b89931c998076dabd9fb6f286db32d813706f132",
+              "widthPt": 317.4921340942383,
+              "heightPt": 479.25,
+              "minPt": 8.999780051722087,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-geometry",
+                  "path": "nativeLayout",
+                  "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 14,
+                "messageContacts": 0
+              }
+            },
+            "after": {
+              "file": "figures/sequence-authored-branches-chromium-A5-after.svg",
+              "rawSvgSHA256": "7a16af2ea0d3ed650be646ba9601ffb28fc0ebf8bf01c0559270214c334b34dc",
+              "svgSHA256": "1a032469e34597f6f7ba61119b2b2dd07d1a58763a9f2387377df34952bc661d",
+              "widthPt": 289.80416107177734,
+              "heightPt": 479.25,
+              "minPt": 8.999652417357902,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 0,
+                "messageContacts": 0
+              }
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/sequence-authored-branches-webkit-A4-before.svg",
+              "rawSvgSHA256": "b846b999d1c388d7d998ebbb2e04d268ef73b4a1d2cc2f6f9f13ce3851f9e390",
+              "svgSHA256": "0d25f460eb58aa4da9a3a786d18273cc09c070578f2cf82c7100e3561e1f0064",
+              "widthPt": 456.75,
+              "heightPt": 696.75,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-geometry",
+                  "path": "nativeLayout",
+                  "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 12,
+                "messageContacts": 0
+              }
+            },
+            "after": {
+              "file": "figures/sequence-authored-branches-webkit-A4-after.svg",
+              "rawSvgSHA256": "5e2d1ade0c9a22827548d7e5b4cb5aecdaadded64ee2459673e750e326e9bfe0",
+              "svgSHA256": "d407a1b649ab8ef3d7bb58a66b41376e30622abb89d9c378800df43252581cf5",
+              "widthPt": 456.75,
+              "heightPt": 696.75,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-geometry",
+                  "path": "nativeLayout",
+                  "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 12,
+                "messageContacts": 0
+              }
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/sequence-authored-branches-webkit-A5-before.svg",
+              "rawSvgSHA256": "c1cd83a8c183837e18e86d3dfc46c433a69729c5eded9cc106435273c760ed6b",
+              "svgSHA256": "094fd83bc19205622c71c57da2405087e8eac9f2b43ace9ce9a8a7f6f3d060cb",
+              "widthPt": 317.4921340942383,
+              "heightPt": 479.25,
+              "minPt": 8.999780051722087,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-geometry",
+                  "path": "nativeLayout",
+                  "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                  "engine": "print"
+                }
+              ],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 14,
+                "messageContacts": 0
+              }
+            },
+            "after": {
+              "file": "figures/sequence-authored-branches-webkit-A5-after.svg",
+              "rawSvgSHA256": "2a4c1acebbc50db05317a51e1c32c8b445e000c757310a64fdf450a247082c71",
+              "svgSHA256": "cc5db579785f0a1b31f12d780dd2aa67058c85ffe35fc690f56f0f392cd3f24d",
+              "widthPt": 289.5545654296875,
+              "heightPt": 479.25,
+              "minPt": 8.999760964338156,
+              "fits": true,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "captionContacts": 0,
+                "messageContacts": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "selectedSvgCount": 24,
+  "focused": {
+    "chromium": {
+      "sequence": {
+        "comparisons": 32,
+        "directControls": 35,
+        "passed": true
+      },
+      "er": {
+        "comparisons": 53,
+        "directControls": 16,
+        "passed": true
+      }
+    },
+    "webkit": {
+      "sequence": {
+        "comparisons": 32,
+        "directControls": 35,
+        "passed": true
+      },
+      "er": {
+        "comparisons": 53,
+        "directControls": 16,
+        "passed": true
+      }
+    }
+  },
+  "summary": {
+    "chromium": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 4,
+      "retainedDiagnosticConditions": 18
+    },
+    "webkit": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 4,
+      "retainedDiagnosticConditions": 17
+    }
+  },
+  "proofPrintBrowser": "chromium",
+  "proofDrawingBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false
+}

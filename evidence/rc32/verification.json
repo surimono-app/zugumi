@@ -1,0 +1,629 @@
+{
+  "kind": "rc32-release-verification",
+  "version": "0.1.0-rc.32",
+  "passed": true,
+  "recordedAtUTC": "2026-12-06T08:02:36.271996+00:00",
+  "coreSHA256": "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140",
+  "moduleSHA256": "5d24550425d27d3898ca2d317ac0d9f9cc16219281693462d17da5c606d7315d",
+  "testedSourceCommit": "f20cb6de6c1d5f928a8b812c7bffcd7867f6a4cf",
+  "testedPublicCommit": "c323858b93cdad2978a938d6823001a9550b9180",
+  "baselineVersion": "0.1.0-rc.31",
+  "baselineCoreSHA256": "b4971b98c36e6949b4483c02de763eae2687c5648736b2b6ebe27e8560debb96",
+  "rc30RegressionVersion": "0.1.0-rc.30",
+  "rc30RegressionCoreSHA256": "d566c38989851120d051a3544757e7cde05324495ed7d88da371f61cc81b8aec",
+  "historicalRegressionVersion": "0.1.0-rc.29",
+  "historicalRegressionCoreSHA256": "6e990490a0202ba707c8e0cccbc3564d2bc5de5f97daca31db78cb9e88df5508",
+  "sourceChecks": {
+    "bunTests": 761,
+    "pythonTests": 620,
+    "lint": {
+      "errors": 0,
+      "warnings": 24,
+      "information": 22
+    },
+    "buildPassed": true,
+    "typecheckPassed": true
+  },
+  "reportPostprocessing": {
+    "passed": true,
+    "focusedTests": 38,
+    "independentPublicReproductionPassed": true,
+    "browserAcceptanceRerun": false,
+    "amendmentSHA256": "8486d34b75bef1f08a5c3949412a8c5bf76479ecb634ad0a83dd098d9eb51f81",
+    "acceptedProducerSHA256": "59c082aa4da97586871052bb075fd61204d6cd3f0465ef49cdc16a23a2d137dd",
+    "finalProducerSHA256": "7c65beb480b7d7c799054bd8d5b89af2bbfb1704708b5ae53f9b4ba940c60070",
+    "reason": "Only normalized SVG blank-row placeholders are excluded from printed character coverage; visible letters and symbols remain strict."
+  },
+  "completeAcceptance": {
+    "stages": 28,
+    "passed": true,
+    "inputCount": 1318,
+    "inputInventorySHA256": "9d74f0584c801645ab224f8fee439a2694a6372c8b42ba1d1df76973627d501b",
+    "outputRecords": 28
+  },
+  "catalogue": {
+    "chromium": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 4,
+      "retainedDiagnosticConditions": 18
+    },
+    "webkit": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 4,
+      "retainedDiagnosticConditions": 17
+    }
+  },
+  "focused": {
+    "chromium": {
+      "sequence": {
+        "comparisons": 32,
+        "directControls": 35,
+        "passed": true
+      },
+      "er": {
+        "comparisons": 53,
+        "directControls": 16,
+        "passed": true
+      }
+    },
+    "webkit": {
+      "sequence": {
+        "comparisons": 32,
+        "directControls": 35,
+        "passed": true
+      },
+      "er": {
+        "comparisons": 53,
+        "directControls": 16,
+        "passed": true
+      }
+    }
+  },
+  "selectedMeasurements": {
+    "er-branch-lr": {
+      "chromium": {
+        "A4": {
+          "before": {
+            "widthPt": 510.23622047244095,
+            "heightPt": 201.62933459938697,
+            "minPt": 8.944374522941217,
+            "fits": true,
+            "measurements": {
+              "minimumCellInsetPt": 4.947680872270678,
+              "routeCrossings": 0,
+              "branchTables": 0
+            },
+            "diagnostics": []
+          },
+          "after": {
+            "widthPt": 510.23622047244095,
+            "heightPt": 201.62933459938697,
+            "minPt": 8.944374522941217,
+            "fits": true,
+            "measurements": {
+              "minimumCellInsetPt": 4.947680872270678,
+              "routeCrossings": 0,
+              "branchTables": 0
+            },
+            "diagnostics": []
+          }
+        },
+        "A5": {
+          "before": {
+            "widthPt": 351.3452962239584,
+            "heightPt": 125.33333333333336,
+            "minPt": 7.999875488203319,
+            "fits": false,
+            "measurements": {
+              "minimumCellInsetPt": 0.057978427038272023,
+              "routeCrossings": 0,
+              "branchTables": 0
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 351.3452962239584,
+                "message": "配置の幅は 123.9 mm、本文は 118.0 mmです。超過は 5.9 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 327.98455810546875,
+            "heightPt": 228.90037536621094,
+            "minPt": 8.999616631052884,
+            "fits": true,
+            "measurements": {
+              "minimumCellInsetPt": 2.5103803322594884,
+              "routeCrossings": 0,
+              "branchTables": 3
+            },
+            "diagnostics": []
+          }
+        }
+      },
+      "webkit": {
+        "A4": {
+          "before": {
+            "widthPt": 492.9140625,
+            "heightPt": 202.9453125,
+            "minPt": 9,
+            "fits": true,
+            "measurements": {
+              "minimumCellInsetPt": 5.043749999999999,
+              "routeCrossings": 0,
+              "branchTables": 0
+            },
+            "diagnostics": []
+          },
+          "after": {
+            "widthPt": 492.9140625,
+            "heightPt": 202.9453125,
+            "minPt": 9,
+            "fits": true,
+            "measurements": {
+              "minimumCellInsetPt": 5.043749999999999,
+              "routeCrossings": 0,
+              "branchTables": 0
+            },
+            "diagnostics": []
+          }
+        },
+        "A5": {
+          "before": {
+            "widthPt": 348.1458333333333,
+            "heightPt": 205.8045450846354,
+            "minPt": 7.99954933213651,
+            "fits": false,
+            "measurements": {
+              "minimumCellInsetPt": 2.091751893409711,
+              "routeCrossings": 0,
+              "branchTables": 0
+            },
+            "diagnostics": [
+              {
+                "code": "paper.overflow",
+                "path": "paper.widthPt",
+                "expected": 334.48818897637796,
+                "actual": 348.1458333333333,
+                "message": "配置の幅は 122.8 mm、本文は 118.0 mmです。超過は 4.8 mmです。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 323.7609329223633,
+            "heightPt": 228.9140625,
+            "minPt": 8.999804670530509,
+            "fits": true,
+            "measurements": {
+              "minimumCellInsetPt": 2.5007269748583294,
+              "routeCrossings": 0,
+              "branchTables": 3
+            },
+            "diagnostics": []
+          }
+        }
+      }
+    },
+    "sequence-self-caption": {
+      "chromium": {
+        "A4": {
+          "before": {
+            "widthPt": 456,
+            "heightPt": 670.5,
+            "minPt": 12,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 1,
+              "captionContacts": 7,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-readability",
+                "path": "nativeLayout.readability",
+                "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 491.3222351074219,
+            "heightPt": 539.1399993896484,
+            "minPt": 11.999840036584414,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 0,
+              "messageContacts": 0
+            },
+            "diagnostics": []
+          }
+        },
+        "A5": {
+          "before": {
+            "widthPt": 334.48818897637796,
+            "heightPt": 491.8296726067136,
+            "minPt": 8.802016647174359,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 1,
+              "captionContacts": 6,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-readability",
+                "path": "nativeLayout.readability",
+                "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 278.25123596191406,
+            "heightPt": 378,
+            "minPt": 8.999960022972807,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 0,
+              "messageContacts": 0
+            },
+            "diagnostics": []
+          }
+        }
+      },
+      "webkit": {
+        "A4": {
+          "before": {
+            "widthPt": 456,
+            "heightPt": 652.5,
+            "minPt": 12,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 1,
+              "captionContacts": 7,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-readability",
+                "path": "nativeLayout.readability",
+                "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 491.3222351074219,
+            "heightPt": 539.1796875,
+            "minPt": 11.999953042448695,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 0,
+              "messageContacts": 0
+            },
+            "diagnostics": []
+          }
+        },
+        "A5": {
+          "before": {
+            "widthPt": 334.48818897637796,
+            "heightPt": 478.6261914629093,
+            "minPt": 8.802016647174359,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 1,
+              "captionContacts": 6,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-readability",
+                "path": "nativeLayout.readability",
+                "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 277.50123596191406,
+            "heightPt": 378,
+            "minPt": 8.99995991492727,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 0,
+              "messageContacts": 0
+            },
+            "diagnostics": []
+          }
+        }
+      }
+    },
+    "sequence-authored-branches": {
+      "chromium": {
+        "A4": {
+          "before": {
+            "widthPt": 456.75,
+            "heightPt": 696.75,
+            "minPt": 12,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 12,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-geometry",
+                "path": "nativeLayout",
+                "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 456.75,
+            "heightPt": 696.75,
+            "minPt": 12,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 12,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-geometry",
+                "path": "nativeLayout",
+                "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                "engine": "print"
+              }
+            ]
+          }
+        },
+        "A5": {
+          "before": {
+            "widthPt": 317.4921340942383,
+            "heightPt": 479.25,
+            "minPt": 8.999780051722087,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 14,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-geometry",
+                "path": "nativeLayout",
+                "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 289.80416107177734,
+            "heightPt": 479.25,
+            "minPt": 8.999652417357902,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 0,
+              "messageContacts": 0
+            },
+            "diagnostics": []
+          }
+        }
+      },
+      "webkit": {
+        "A4": {
+          "before": {
+            "widthPt": 456.75,
+            "heightPt": 696.75,
+            "minPt": 12,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 12,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-geometry",
+                "path": "nativeLayout",
+                "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 456.75,
+            "heightPt": 696.75,
+            "minPt": 12,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 12,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-geometry",
+                "path": "nativeLayout",
+                "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                "engine": "print"
+              }
+            ]
+          }
+        },
+        "A5": {
+          "before": {
+            "widthPt": 317.4921340942383,
+            "heightPt": 479.25,
+            "minPt": 8.999780051722087,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 14,
+              "messageContacts": 0
+            },
+            "diagnostics": [
+              {
+                "code": "native-label-geometry",
+                "path": "nativeLayout",
+                "message": "文字の外接枠に重なりが 1 件、図外の文字が 0 件あります。図を拡大してご確認ください。",
+                "engine": "print"
+              }
+            ]
+          },
+          "after": {
+            "widthPt": 289.5545654296875,
+            "heightPt": 479.25,
+            "minPt": 8.999760964338156,
+            "fits": true,
+            "measurements": {
+              "wordSplits": 0,
+              "captionContacts": 0,
+              "messageContacts": 0
+            },
+            "diagnostics": []
+          }
+        }
+      }
+    }
+  },
+  "sourceReproduction": {
+    "passed": true,
+    "coreByteIdentical": true,
+    "esmByteIdentical": true,
+    "publicSourceFiles": 1529,
+    "originalCodeLicense": "MIT"
+  },
+  "packages": {
+    "passed": true,
+    "runtime": "6360f013354ba1416404f9d735afb5baf6a3265e90677cb5b51725da02803620",
+    "sdk": "4d32f92fa606ddad72350be28c27d01a38bb2e99e17954e193cf379752c645f3",
+    "publishedToNpmRegistry": false
+  },
+  "digitalProofs": {
+    "passed": true,
+    "drawingBrowsers": [
+      "chromium",
+      "webkit"
+    ],
+    "printBrowser": "chromium",
+    "visuallyInspected": true,
+    "pagesByPaper": {
+      "A4": 6,
+      "A5": 6
+    },
+    "sourcePdfSHA256": {
+      "A4": "ecc7dc1bf02386b79f48e1ac88a55f8dc0e656c952e462f2e40a0e267f9a8a0d",
+      "A5": "02a1ab0555cba45f9f7c713468e009b3cbcf0dca52db529e72f20729aaa5b1f1"
+    }
+  },
+  "workbench": {
+    "passed": true,
+    "iframeWidths": [
+      344,
+      390
+    ],
+    "horizontalOverflow": false,
+    "headerOverlap": false,
+    "physicalUnitsUnchanged": true
+  },
+  "changes": [
+    "Fit recognized three-table LR/RL ER branches into A5 without shrinking text.",
+    "Recover readable sequence caption space around verified self calls.",
+    "Preserve authored blank rows while adjusting supported nested conditions.",
+    "Let the mobile header grow with navigation and enlarge viewing controls and explanations.",
+    "Bind all final acceptance output records and producer inputs before preparing review proofs."
+  ],
+  "limits": [
+    "ER cycles, multilevel graphs, unknown structures, unbreakable identifiers and explicit settings retain guarded behavior.",
+    "The A4 nested-branch sequence retains its 12 pt selection and one overlap diagnostic; A5 uses the improved candidate.",
+    "Other intentional refusals and retained visual limitations remain visible in the catalogue.",
+    "Linux browser measurements and Chromium-printed PDFs do not establish actual macOS WKWebView or physical-printer acceptance."
+  ],
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false,
+  "evidence": {
+    "source-checks.json": {
+      "sha256": "c7ff7b17525af459de88803927d1a5ce0410c858dbfbab09f3223ff59a512120",
+      "bytes": 3791
+    },
+    "acceptance-2/acceptance.json": {
+      "sha256": "967d859a08b5689a9a7eea17817e4b9427fc1979f0070c0bf073b68e5095e187",
+      "bytes": 174881
+    },
+    "report.json": {
+      "sha256": "4b834b27f13addb382f9fb6ff2527ebd75d0aa217e318a42315907b4b5e4dc5b",
+      "bytes": 40576
+    },
+    "proofs.json": {
+      "sha256": "912766d808f752b8535c3de7472af73d3085e2c2891a13e5384154b79e597ea0",
+      "bytes": 16472
+    },
+    "proof-visual-review.json": {
+      "sha256": "5ca6f00aba2dfd814721141abeab5567429cd4e4fca4ecf1fd906595bbb4cb7f",
+      "bytes": 7979
+    },
+    "independent-package-check.json": {
+      "sha256": "2fc394d3cfcd21b405f427ce5702f87a024746c72be04429049282b3fe16c2d8",
+      "bytes": 3485
+    },
+    "public-source-reproduction.json": {
+      "sha256": "02213488c1a5309a700db481dc72ac158a7d015fa44ad5aa9e2d8d3111152229",
+      "bytes": 6692
+    },
+    "catalogue-comparison-chromium.json": {
+      "sha256": "f6510e1e837cf784539d8da6887ac5551a46503309b0d48ec50dbb1dee934ab3",
+      "bytes": 13806
+    },
+    "catalogue-comparison-webkit.json": {
+      "sha256": "f87ebd247a76a50b660e27e224acde96b8373fc9c26e5c225a8009e4d6af1ac4",
+      "bytes": 13326
+    },
+    "workbench-spacing.json": {
+      "sha256": "0c565f65449fe42bfdc58bd6cbc4f2b2e194b1dd285c352ad8f1f893f5a5f126",
+      "bytes": 1452
+    },
+    "remaining-layout-limits.md": {
+      "sha256": "f3fa047e07a8bdf0087c593f8d2864fec940d3146f47eaecfe7dc7c94e7c4e39",
+      "bytes": 10658
+    },
+    "guide-spacing.json": {
+      "sha256": "5d7545f874e0a204644d2232461f53dd71d719e36484d041598024f1932bbaac",
+      "bytes": 1373
+    },
+    "guide-link-check.json": {
+      "sha256": "cf363914b9ba4f330cc5a37bb3afc619fc404b697e61324fa8d73525bdc213b4",
+      "bytes": 3062
+    },
+    "sdk-documentation-refresh.json": {
+      "sha256": "a532513b9590a48668200734b8cf47f48ef94ad68fc57966e2fa2a9108999bd4",
+      "bytes": 1957
+    },
+    "report-postprocessing-amendment.json": {
+      "sha256": "8486d34b75bef1f08a5c3949412a8c5bf76479ecb634ad0a83dd098d9eb51f81",
+      "bytes": 1862
+    },
+    "public-postprocessing-reproduction.json": {
+      "sha256": "afff5a808038f815717ff65b9fbd70a186475fde1b124333e00875f7773ddda7",
+      "bytes": 2436
+    },
+    "blank-row-investigation/receipt.json": {
+      "sha256": "b50931dc18b2f37197ed9b1cca56f2c0f16056271ec389ecb9a13ed995169fd4",
+      "bytes": 15630
+    }
+  }
+}

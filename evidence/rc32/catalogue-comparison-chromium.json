@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 1,
+  "kind": "catalogue-regression-comparison",
+  "before": {
+    "version": "0.1.0-rc.31",
+    "coreSHA256": "b4971b98c36e6949b4483c02de763eae2687c5648736b2b6ebe27e8560debb96",
+    "mode": "proof",
+    "theme": "sumikei",
+    "strictEnvironment": true
+  },
+  "after": {
+    "version": "0.1.0-rc.32",
+    "coreSHA256": "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140",
+    "mode": "proof",
+    "theme": "sumikei",
+    "strictEnvironment": true
+  },
+  "tolerances": {
+    "minimumFontPt": 0.05,
+    "dimensionPt": 0.25
+  },
+  "scope": "Recorded outcomes, diagnostics and physical dimensions for unchanged sources in matching environments. Full SVG semantics and visual quality require separate checks.",
+  "addedIds": [],
+  "removedIds": [],
+  "validationErrors": [],
+  "regressions": [],
+  "heightImprovements": [
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456,
+        "heightPt": 670.5,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 491.3203125,
+        "heightPt": 539.1328125,
+        "minPt": 12
+      },
+      "savedPt": 131.367188,
+      "savedMm": 46.343424,
+      "reductionPercent": 19.592
+    },
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A5",
+      "before": {
+        "widthPt": 334.4765625,
+        "heightPt": 491.82421875,
+        "minPt": 8.802
+      },
+      "after": {
+        "widthPt": 278.25,
+        "heightPt": 378,
+        "minPt": 9
+      },
+      "savedPt": 113.824219,
+      "savedMm": 40.154655,
+      "reductionPercent": 23.143
+    },
+    {
+      "id": "seq-height-authored-blank",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456.75,
+        "heightPt": 756.7734375,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 481.2890625,
+        "heightPt": 713.6953125,
+        "minPt": 12
+      },
+      "savedPt": 43.078125,
+      "savedMm": 15.197005,
+      "reductionPercent": 5.692
+    },
+    {
+      "id": "seq-height-authored-two-blanks",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456.75,
+        "heightPt": 756.7734375,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 481.2890625,
+        "heightPt": 731.6953125,
+        "minPt": 12
+      },
+      "savedPt": 25.078125,
+      "savedMm": 8.847005,
+      "reductionPercent": 3.314
+    },
+    {
+      "id": "seq-height-authored-blank",
+      "paper": "A5",
+      "before": {
+        "widthPt": 322.76953125,
+        "heightPt": 510.234375,
+        "minPt": 8.48
+      },
+      "after": {
+        "widthPt": 283.5,
+        "heightPt": 492,
+        "minPt": 9
+      },
+      "savedPt": 18.234375,
+      "savedMm": 6.432682,
+      "reductionPercent": 3.574
+    },
+    {
+      "id": "seq-self-active-short",
+      "paper": "A5",
+      "before": {
+        "widthPt": 317.484375,
+        "heightPt": 351.5625,
+        "minPt": 9
+      },
+      "after": {
+        "widthPt": 327.1875,
+        "heightPt": 339.515625,
+        "minPt": 9
+      },
+      "savedPt": 12.046875,
+      "savedMm": 4.24987,
+      "reductionPercent": 3.427
+    },
+    {
+      "id": "seq-height-authored-two-blanks",
+      "paper": "A5",
+      "before": {
+        "widthPt": 314.91796875,
+        "heightPt": 510.234375,
+        "minPt": 8.274
+      },
+      "after": {
+        "widthPt": 283.5,
+        "heightPt": 504.75,
+        "minPt": 9
+      },
+      "savedPt": 5.484375,
+      "savedMm": 1.934766,
+      "reductionPercent": 1.075
+    }
+  ],
+  "dimensionChanges": [
+    {
+      "id": "seq-height-authored-blank",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456.75,
+        "heightPt": 756.7734375,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 481.2890625,
+        "heightPt": 713.6953125,
+        "minPt": 12
+      }
+    },
+    {
+      "id": "seq-height-authored-blank",
+      "paper": "A5",
+      "before": {
+        "widthPt": 322.76953125,
+        "heightPt": 510.234375,
+        "minPt": 8.48
+      },
+      "after": {
+        "widthPt": 283.5,
+        "heightPt": 492,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A5",
+      "before": {
+        "widthPt": 317.484375,
+        "heightPt": 479.25,
+        "minPt": 9
+      },
+      "after": {
+        "widthPt": 289.79296875,
+        "heightPt": 479.25,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "seq-height-authored-two-blanks",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456.75,
+        "heightPt": 756.7734375,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 481.2890625,
+        "heightPt": 731.6953125,
+        "minPt": 12
+      }
+    },
+    {
+      "id": "seq-height-authored-two-blanks",
+      "paper": "A5",
+      "before": {
+        "widthPt": 314.91796875,
+        "heightPt": 510.234375,
+        "minPt": 8.274
+      },
+      "after": {
+        "widthPt": 283.5,
+        "heightPt": 504.75,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456,
+        "heightPt": 670.5,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 491.3203125,
+        "heightPt": 539.1328125,
+        "minPt": 12
+      }
+    },
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A5",
+      "before": {
+        "widthPt": 334.4765625,
+        "heightPt": 491.82421875,
+        "minPt": 8.802
+      },
+      "after": {
+        "widthPt": 278.25,
+        "heightPt": 378,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "seq-self-active-markers",
+      "paper": "A5",
+      "before": {
+        "widthPt": 334.4765625,
+        "heightPt": 510.17578125,
+        "minPt": 8.788
+      },
+      "after": {
+        "widthPt": 327.1875,
+        "heightPt": 510.15234375,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "seq-self-active-short",
+      "paper": "A5",
+      "before": {
+        "widthPt": 317.484375,
+        "heightPt": 351.5625,
+        "minPt": 9
+      },
+      "after": {
+        "widthPt": 327.1875,
+        "heightPt": 339.515625,
+        "minPt": 9
+      }
+    }
+  ],
+  "newPasses": [
+    {
+      "id": "er-fit-branch-lr",
+      "paper": "A5"
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A5"
+    },
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A4"
+    },
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A5"
+    }
+  ],
+  "newSuccessfulDrawings": [
+    {
+      "id": "er-fit-branch-lr",
+      "paper": "A5"
+    }
+  ],
+  "resolvedDiagnostics": [
+    {
+      "id": "er-fit-branch-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-lane-self-control",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "retainedDiagnostics": [
+    {
+      "id": "c4-author-position",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-author-position",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-one-authored-caption",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-one-authored-caption",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-reservation-dynamic",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "c4-repeated-relation",
+          "path": "source.line7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-reservation-dynamic",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "c4-repeated-relation",
+          "path": "source.line7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A4",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A4",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A4",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-clearance-critical-long-six",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-identifier-unbroken-control",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sequence-orientation-unsupported",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-orientation-unsupported",
+          "path": "nativeOrientation",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sequence-orientation-unsupported",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-orientation-unsupported",
+          "path": "nativeOrientation",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "state-fit-unbroken-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "state-fit-unbroken-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        },
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "beforeDocuments": 360,
+    "afterDocuments": 360,
+    "sharedDocuments": 360,
+    "sharedConditions": 720,
+    "retainedDiagnosticConditions": 18
+  },
+  "comparable": true,
+  "passed": true,
+  "recordSHA256": {
+    "before": "340c0d6a8990cd634741763106aaec84236729c6a817d86e74b843c87d160903",
+    "after": "0853937c4d94cad5c1ab36c288289d795a83564f752074f66192e46e2f6b1441"
+  }
+}
