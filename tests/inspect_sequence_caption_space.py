@@ -1,10 +1,10 @@
-"""Measure readable caption space around source-bound sequence self calls.
+"""Measure caption space around self calls and authored nested frames.
 
 Compare the public rendering API with an immutable RC31 bundle, then reread
 the saved SVG in an independent browser document. Self-call curves and arrow
-markers must retain their meaning while nearby captions gain space. Explicit
-padding, fixed layout, already-safe captions and unsupported authored nested
-frames remain controls. Direct malformed-input and fault-injection checks prove
+markers must retain their meaning while nearby captions gain space. Authored
+lines and blank rows remain intact in nested frames. Explicit padding, fixed
+layout and unsupported crowded conditions remain controls. Direct input and fault checks prove
 that a rejected column plan leaves the entire SVG unchanged.
 """
 
@@ -41,6 +41,10 @@ REFUSALS = (
 )
 FAULTS = ("measurement-failure", "late-write-rollback", "late-curve-rollback",
           "late-mark-rollback", "late-existing-mark-rollback")
+NESTED_CHECKS = ("positive", "source-body", "source-endpoint", "source-frame",
+                 "wrong-frame-id", "unknown-shape", "transformed-root",
+                 "measurement-failure", "late-write-rollback", "late-mark-rollback",
+                 "late-existing-mark-rollback")
 
 DIRECT = r'''async ({input,originalSource,alteration}) => {
  const doc=new DOMParser().parseFromString(input,'image/svg+xml');
@@ -90,8 +94,23 @@ DIRECT = r'''async ({input,originalSource,alteration}) => {
  return{applied,trips,alteration,source,unchanged:before===after,idempotent,before,after,beforeGeometry,afterGeometry,beforeInk,afterInk};
 }'''
 
+# Use the untouched RC31 fixed drawing to exercise the adapter before any
+# automatic caption pass. The public fixed request is separately required to
+# stay byte-equivalent; direct adapter calls deliberately test its own contract.
+NESTED_DIRECT = DIRECT.replace(
+    "const self=events.find(e=>e.getAttribute('data-from')===e.getAttribute('data-to'));",
+    "const self=events[0];",
+).replace("P1->>P1: reserve", "P1->>P2: reserve").replace(
+    "P1->>P1: different", "P1->>P2: different"
+).replace(
+    "source.replace('P1->>P2: reserve','P1->>P2: reserve')",
+    "source.replace('P1->>P2: reserve','P1->>P3: reserve')",
+).replace("critical ReservationService", "critical HTTPRequestReady").replace(
+    "alt ReservationService", "alt HTTPRequestReady"
+)
 
-def verify_direct(row, label):
+
+def verify_direct(row, label, require_self=True):
     """Bind platform geometry to saved paint and permit horizontal moves only."""
     before, after = row["beforeGeometry"], row["afterGeometry"]
     left, old_nodes = validate_height_observation(before, row["before"], label + " before", numeric=row["applied"])
@@ -135,7 +154,8 @@ def verify_direct(row, label):
                 for descendant in node.iter():
                     if descendant.tag.endswith("}tspan"):
                         descendant.attrib.pop("x", None)
-    assert self_paths, (label, "self curve not observed")
+    if require_self:
+        assert self_paths, (label, "self curve not observed")
     for key in ("viewBox", "data-zg-sequence-columns"):
         left.attrib.pop(key, None)
         right.attrib.pop(key, None)
@@ -146,15 +166,22 @@ def verify_direct(row, label):
 def cases():
     path = ROOT / "fixtures/sequence-lane-cases/seq-lane-self-control.mmd"
     source = path.read_text()
-    result = [dict(id="seq-lane-self-control", source=source, sourcePath=path.relative_to(ROOT).as_posix(), improved=True)]
+    result = [dict(id="seq-lane-self-control", source=source, sourcePath=path.relative_to(ROOT).as_posix(), improved=True, repair="self-caption")]
     for name, arrow in (("self-dashed", "-->>"), ("self-cross", "--x"), ("self-async", "-)")):
         result.append(dict(id=name, source=source.replace("P1->>P1: reserve", "P1" + arrow + "P1: reserve"),
-                           sourcePath=path.relative_to(ROOT).as_posix(), replacements={"selfArrow": arrow}, improved=True))
+                           sourcePath=path.relative_to(ROOT).as_posix(), replacements={"selfArrow": arrow}, improved=True, repair="self-caption"))
     for folder, name in (("sequence-lane-cases", "seq-lane-middle-both"),
-                         ("sequence-recovery-cases", "seq-height-authored-branches"),
                          ("sequence-self-cases", "seq-self-tight-control")):
         path = ROOT / "fixtures" / folder / (name + ".mmd")
         result.append(dict(id=name, source=path.read_text(), sourcePath=path.relative_to(ROOT).as_posix(), improved=False))
+    for folder, name, papers, repair in (
+        ("sequence-recovery-cases", "seq-height-authored-branches", ["A5"], "nested-overlap"),
+        ("sequence-height-cases", "seq-height-authored-blank", ["A4", "A5"], "nested-spacing"),
+        ("sequence-recovery-cases", "seq-height-authored-two-blanks", ["A4", "A5"], "nested-spacing"),
+    ):
+        path = ROOT / "fixtures" / folder / (name + ".mmd")
+        result.append(dict(id=name, source=path.read_text(), sourcePath=path.relative_to(ROOT).as_posix(),
+                           improved=True, improvePapers=papers, repair=repair))
     return result
 
 
@@ -206,7 +233,8 @@ def run(args):
                             pair = records.setdefault(key, dict(source=case["source"], sourcePath=case["sourcePath"],
                                 replacements=case.get("replacements", {}), sourceSHA256=sha256(case["source"].encode()).hexdigest(),
                                 request=dict(mode="view", paper=paper, paperFit=fit, theme="sumikei", appearance=changes.get("appearance")),
-                                improved=case["improved"] and suffix == "auto"))
+                                repair=case.get("repair"),
+                                improved=case["improved"] and suffix == "auto" and paper in case.get("improvePapers", ["A4", "A5"])))
                             pair[phase] = row
                             if case["id"] in ("seq-lane-self-control", "seq-height-authored-branches") and suffix == "auto":
                                 png = args.output / (key + "-" + phase + ".png")
@@ -225,14 +253,33 @@ def run(args):
                 if not pair["improved"]:
                     continue
                 before, after = pair["before"], pair["after"]
-                if not (before["captionContactCount"] > 0 and after["captionContactCount"] == 0
-                        and before["savedAudit"]["wordSplits"] > 0 and after["savedAudit"]["wordSplits"] == 0
+                if not (after["captionContactCount"] == 0 and after["savedAudit"]["wordSplits"] == 0
                         and not after["messageInkContacts"] and after["fits"]
                         and after["minTextPt"] >= before["minTextPt"] - .01
                         and after["widthPt"] <= after["paperBounds"]["widthPt"] + .01
                         and after["heightPt"] <= after["paperBounds"]["heightPt"] + .01
-                        and after["heightPt"] < before["heightPt"] - 1):
-                    failures.append([key, "known-self-caption-repair"])
+                        and before["blankRows"] == after["blankRows"]):
+                    failures.append([key, "caption-space-quality"])
+                if pair["repair"] == "self-caption":
+                    if not (before["captionContactCount"] > 0 and before["savedAudit"]["wordSplits"] > 0
+                            and after["heightPt"] < before["heightPt"] - 1):
+                        failures.append([key, "known-self-caption-repair"])
+                elif pair["repair"] == "nested-overlap":
+                    if not (before["native"]["overlappingLabels"] > 0 and after["native"]["overlappingLabels"] == 0
+                            and before["captionContactCount"] > 0 and after["widthPt"] < before["widthPt"] - 1
+                            and after["heightPt"] <= before["heightPt"] + .01):
+                        failures.append([key, "known-nested-overlap-repair"])
+                elif pair["repair"] == "nested-spacing":
+                    if not (after["heightPt"] < before["heightPt"] - 1 and after["minTextPt"] >= 8.99):
+                        failures.append([key, "known-authored-spacing-repair"])
+                if pair["repair"].startswith("nested-"):
+                    for condition in re.findall(r"^\s*(?:alt|else|opt|loop|par|and|critical|option|break)\s+([^\r\n]+)$", pair["source"], re.M):
+                        if not re.search(r"<br\b", condition, re.I):
+                            continue
+                        expected = [line.strip() for line in re.split(r"<br\s*/?\s*>", condition, flags=re.I)]
+                        actual = [detail["lines"] for detail in after["savedAudit"]["details"] if detail["label"] == condition]
+                        if actual != [expected]:
+                            failures.append([key, "authored-lines", condition, expected, actual])
             pair = records["seq-lane-self-control-A4-auto"]
             input_svg = (args.output / pair["before"]["svgFile"]).read_text()
             for alteration in ("positive", *REFUSALS):
@@ -245,6 +292,20 @@ def run(args):
                         assert row["trips"] > 0, (alteration, "injection not exercised")
                 except Exception as error:
                     failures.append(["direct", alteration, str(error)])
+            pair = records["seq-height-authored-branches-A5-fixed"]
+            input_svg = (args.output / pair["before"]["svgFile"]).read_text()
+            for alteration in NESTED_CHECKS:
+                label = "nested-" + alteration
+                try:
+                    row = saved_page.evaluate(NESTED_DIRECT, dict(input=input_svg, originalSource=pair["source"], alteration=alteration))
+                    row.update(inputCase="seq-height-authored-branches-A5-fixed", inputSVGFile=pair["before"]["svgFile"])
+                    direct[label] = row
+                    verify_direct(row, label, require_self=False)
+                    assert row["applied"] == (alteration == "positive"), (label, "unexpected adoption")
+                    if alteration in FAULTS:
+                        assert row["trips"] > 0, (label, "injection not exercised")
+                except Exception as error:
+                    failures.append(["direct", label, str(error)])
     if network or errors:
         failures.append(["environment", network, errors])
     if hashes != {phase: sha256((dist / "zugumi.js").read_bytes()).hexdigest() for phase, dist in bundles.items()}:
@@ -262,7 +323,7 @@ def run(args):
         modulesSHA256={path: sha256((ROOT / path).read_bytes()).hexdigest() for path in modules},
         cases=records, direct=direct, externalRequests=network, pageErrors=errors, failures=failures))
     assert not failures, failures
-    print(args.browser, len(records), "self-call caption comparisons and", len(direct), "direct checks passed", flush=True)
+    print(args.browser, len(records), "caption-space comparisons and", len(direct), "direct checks passed", flush=True)
 
 
 if __name__ == "__main__":

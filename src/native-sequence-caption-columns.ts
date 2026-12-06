@@ -418,11 +418,25 @@ function redistributeSequenceColumns(
     Boolean(
       parsedMessages?.messages.some((message) => message.from === message.to),
     );
+  // Authored nested headings need a complete adjacent lane even when an
+  // enclosing frame spans more than two participants. Only source-bound
+  // frames may use that wider membership; their order remains unchanged.
+  const captionNested =
+    purpose === "caption" &&
+    Boolean(
+      parsedMessages?.messages.some((message) => message.frames.length > 1) &&
+        parsedMessages.frames.some((frame) =>
+          frame.conditions.some(
+            (condition) => explicitLines(condition).length > 1,
+          ),
+        ),
+    );
+  const boundCaption = captionSelf || captionNested;
   const sourceMessages =
-    purpose === "message" || repairDistantMessages || captionSelf
+    purpose === "message" || repairDistantMessages || boundCaption
       ? parsedMessages
       : undefined;
-  if (captionSelf && !identity(svg)) return false;
+  if (boundCaption && !identity(svg)) return false;
   if ((purpose === "message" || repairDistantMessages) && !sourceMessages)
     return false;
   if (
@@ -443,7 +457,7 @@ function redistributeSequenceColumns(
   )
     return false;
   if (
-    (purpose === "message" || captionSelf) &&
+    (purpose === "message" || boundCaption) &&
     [...svg.querySelectorAll("*")].some(
       (element) =>
         !element.closest("defs,marker,clipPath,mask") &&
@@ -516,7 +530,7 @@ function redistributeSequenceColumns(
   const required = minimum.map(() => 0);
   const lines = [
     ...svg.querySelectorAll<SVGGraphicsElement>(
-      purpose === "message" || captionSelf
+      purpose === "message" || boundCaption
         ? '[data-et="message"]'
         : 'line[data-et="message"]',
     ),
@@ -706,9 +720,10 @@ function redistributeSequenceColumns(
     frames.some(
       (f) =>
         f.borders.length < 4 ||
-        (purpose === "caption"
+        (purpose === "caption" && !captionNested
           ? f.members.length !== 2 || f.members[1] !== f.members[0] + 1
           : !f.members.length ||
+            (purpose === "caption" && f.members.length < 2) ||
             f.members.some(
               (member, index) =>
                 index > 0 && member !== f.members[index - 1] + 1,
@@ -759,7 +774,7 @@ function redistributeSequenceColumns(
     known.add(a.line);
     known.add(a.rect);
     for (const e of a.group.querySelectorAll(
-      purpose === "message" || captionSelf ? "text,tspan" : "rect,text,tspan",
+      purpose === "message" || boundCaption ? "text,tspan" : "rect,text,tspan",
     ))
       known.add(e);
   }
@@ -1131,7 +1146,7 @@ function redistributeSequenceColumns(
   // lifeline and activation, including nested endpoint activations, before
   // committing them. Unknown measurements or a new contact restore geometry.
   const verifyContacts =
-    (naturalFallback || captionSelf) && !repairDistantMessages;
+    (naturalFallback || boundCaption) && !repairDistantMessages;
   const previousInk = verifyContacts && measureSequenceMessageInk(svg);
   if (verifyContacts && !previousInk) return false;
   const previousContacts =
