@@ -208,8 +208,10 @@ class OssHandoffPackageTests(unittest.TestCase):
                 self.write("package.json", json.dumps({"name": "zugumi", "version": version}))
                 self.write(prefix + "current.json", '{"current":true}')
                 self.write(prefix[:-1] + "0/unrelated.json", '{"unrelated":true}')
+                catalogues = self.rc29_catalogues() if version == "0.1.0-rc.30" else {}
                 self.commit("Advance release evidence")
-                self.package()
+                with patch.object(handoff, "RC29_CATALOGUE_SHA256", catalogues):
+                    self.package()
                 with ZipFile(self.artifacts(version)[1]) as archive:
                     names = set(archive.namelist())
                     self.assertIn(prefix + "current.json", names)
@@ -286,6 +288,18 @@ class OssHandoffPackageTests(unittest.TestCase):
         (directory / "types/index.d.ts").write_text("// Verified comparison declarations\n")
         return directory
 
+    def rc29_catalogues(self, core=None):
+        hashes = {}
+        for engine in ("chromium", "webkit"):
+            name = f"evidence/rc29/acceptance-retry-1/development-{engine}.json"
+            self.write(name, json.dumps({
+                "version": "0.1.0-rc.29", "coreSHA256": core or handoff.RC29_CORE_SHA256,
+                "strictEnvironment": True, "browser": {"engine": engine},
+                "cases": [{"id": "fictional", "minPt": 9}],
+            }))
+            hashes[name] = handoff.sha_file(self.repo / name)
+        return hashes
+
     def test_comparison_distribution_rejects_wrong_license_baseline_without_replacing_deliveries(self):
         comparison = self.baseline_distribution("comparison-dist", b"RC28 before the MIT amendment")
         self.output.mkdir()
@@ -330,6 +344,84 @@ class OssHandoffPackageTests(unittest.TestCase):
             self.assertFalse(manifest["previousDistributionIncluded"])
             self.assertTrue(manifest["comparisonDistributionIncluded"])
             self.assertFalse(any(name.startswith("baselines/rc27/dist/") for name in archive.namelist()))
+
+    def test_rc30_delivers_the_exact_rc29_comparison_without_changing_the_rc27_history_baseline(self):
+        previous_bytes, comparison_bytes = b"fixture RC27 core", b"fixture final RC29 core"
+        previous = self.baseline_distribution("rc27-dist", previous_bytes)
+        comparison = self.baseline_distribution("rc29-dist", comparison_bytes)
+        rc27_hash = hashlib.sha256(previous_bytes).hexdigest()
+        rc29_hash = hashlib.sha256(comparison_bytes).hexdigest()
+        catalogues = self.rc29_catalogues(rc29_hash)
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.30"}))
+        self.write("evidence/rc30/current.json", '{"current":true}')
+        self.commit("Prepare RC30 with final RC29 comparison inputs")
+        with patch.object(handoff, "RC27_CORE_SHA256", rc27_hash), \
+             patch.object(handoff, "RC29_CORE_SHA256", rc29_hash), \
+             patch.object(handoff, "RC29_CATALOGUE_SHA256", catalogues):
+            result = self.package(previous_dist=previous, comparison_dist=comparison)
+        self.assertEqual(result["baseline"]["commit"], self.baseline)
+        self.assertEqual(result["baseline"]["version"], "0.1.0-rc.27")
+        for path in self.artifacts("0.1.0-rc.30"):
+            with ZipFile(path) as archive:
+                self.assert_checksums(archive)
+                manifest_name = "HANDOFF.json" if path.name.endswith("compact-source.zip") else "MANIFEST.json"
+                manifest = json.loads(archive.read(manifest_name))
+                self.assertEqual(manifest["comparisonBaseline"]["version"], "0.1.0-rc.29")
+                self.assertEqual(manifest["comparisonBaseline"]["coreSHA256"], rc29_hash)
+                self.assertEqual(manifest["comparisonBaseline"]["catalogueSHA256"], catalogues)
+                self.assertEqual(manifest["comparisonBaseline"]["distributionPath"], "baselines/rc29/dist")
+                if manifest_name == "HANDOFF.json":
+                    self.assertEqual(archive.read("baselines/rc27/dist/zugumi.js"), previous_bytes)
+                    self.assertEqual(archive.read("baselines/rc29/dist/zugumi.js"), comparison_bytes)
+                    self.assertIn("baselines/rc29/dist/types/index.d.ts", archive.namelist())
+                    self.assertNotIn("baselines/rc28/dist/zugumi.js", archive.namelist())
+                    for name, expected in catalogues.items():
+                        self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), expected)
+                    self.assertEqual(archive.read("evidence/rc28/license-mit/payload-comparison.json"), b'{"passed":true}')
+                    guide = archive.read("HANDOFF.md").decode()
+                    self.assertIn("--previous-dist baselines/rc29/dist", guide)
+                    self.assertIn("scripts/reproduce_rc30.py", guide)
+                    self.assertIn("--comparison-dist baselines/rc29/dist", guide)
+                    self.assertIn("separate histories", guide)
+
+    def test_rc30_rejects_an_older_comparison_core_before_replacing_existing_deliveries(self):
+        comparison = self.baseline_distribution("old-rc28-dist", b"fixture MIT RC28 core")
+        catalogues = self.rc29_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.30"}))
+        self.commit("Prepare RC30")
+        self.output.mkdir()
+        for path in self.artifacts("0.1.0-rc.30"):
+            path.write_bytes(b"previous delivery")
+        with patch.object(handoff, "RC29_CATALOGUE_SHA256", catalogues):
+            with self.assertRaisesRegex(ValueError, "pinned RC29 core"):
+                self.package(comparison_dist=comparison)
+        self.assertEqual([path.read_bytes() for path in self.artifacts("0.1.0-rc.30")], [b"previous delivery"] * 2)
+
+    def test_rc30_requires_exact_committed_catalogue_bytes_even_without_a_comparison_dist(self):
+        catalogues = self.rc29_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.30"}))
+        name = next(iter(catalogues))
+        record = json.loads((self.repo / name).read_text())
+        record["cases"][0]["minPt"] = 12
+        self.write(name, json.dumps(record))
+        self.commit("Changed historical measurement")
+        with patch.object(handoff, "RC29_CATALOGUE_SHA256", catalogues):
+            with self.assertRaisesRegex(ValueError, "comparison catalogue differs"):
+                self.package()
+        self.assertFalse(self.output.exists())
+        (self.repo / name).unlink()
+        self.commit("Missing historical comparison input")
+        with patch.object(handoff, "RC29_CATALOGUE_SHA256", catalogues):
+            with self.assertRaisesRegex(ValueError, "missing required handoff files"):
+                self.package()
+
+    def test_future_release_cannot_silently_package_an_outdated_comparison_distribution(self):
+        comparison = self.baseline_distribution("outdated-dist", b"fixture old baseline")
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.31"}))
+        self.commit("Unknown next comparison contract")
+        with self.assertRaisesRegex(ValueError, "No comparison distribution is pinned"):
+            self.package(comparison_dist=comparison)
+        self.assertFalse(self.output.exists())
 
     def test_baseline_mutation_after_validation_keeps_previous_deliveries_and_removes_staging(self):
         for parameter, release, constant in [

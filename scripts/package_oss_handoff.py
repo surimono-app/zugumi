@@ -22,6 +22,11 @@ ROOT = Path(__file__).resolve().parents[1]
 RC27_COMMIT = "6cc23193563f2645751d9479e31db99f5678013e"
 RC27_CORE_SHA256 = "46dee54dacdc7c08b9809104c1d0a89736cec49dab57f4db77772fe51e3362ef"
 RC28_MIT_CORE_SHA256 = "679e1f4b15d93735463e7925969185b98b830296b52616674b7c1f8b7fbae683"
+RC29_CORE_SHA256 = "6e990490a0202ba707c8e0cccbc3564d2bc5de5f97daca31db78cb9e88df5508"
+RC29_CATALOGUE_SHA256 = {
+    "evidence/rc29/acceptance-retry-1/development-chromium.json": "55aa2e0c2d3048d518e0024afb980b2e98c121632785b78d8d24cb6564d2672b",
+    "evidence/rc29/acceptance-retry-1/development-webkit.json": "ca3977a54adfd3ce65f72867c508274e515cd3a050f4110b9b1f63e3a2013677",
+}
 GITHUB_URL = "https://github.com/surimono-app/zugumi.git"
 RETAINED_EVIDENCE = {
     "evidence/bundle-contents.json",
@@ -192,7 +197,26 @@ def release_evidence_prefix(version):
     return safe_name("evidence/" + release) + "/"
 
 
-def tracked_entries(repo, head, evidence_prefix):
+def comparison_baseline_for(version):
+    """Select a known comparison build without guessing a future release's pin."""
+    release = release_evidence_prefix(version)
+    if release == "evidence/rc30/":
+        return {
+            "version": "0.1.0-rc.29", "release": "rc29", "license": "MIT",
+            "coreSHA256": RC29_CORE_SHA256, "runner": "scripts/reproduce_rc30.py",
+            "distributionPath": "baselines/rc29/dist",
+            "catalogueSHA256": dict(RC29_CATALOGUE_SHA256),
+        }
+    if release in ("evidence/rc28/", "evidence/rc29/"):
+        return {
+            "version": "0.1.0-rc.28", "release": "rc28", "license": "MIT",
+            "coreSHA256": RC28_MIT_CORE_SHA256, "runner": "scripts/reproduce_rc29.py",
+            "distributionPath": "baselines/rc28/dist", "catalogueSHA256": {},
+        }
+    return None
+
+
+def tracked_entries(repo, head, evidence_prefix, retained_evidence=RETAINED_EVIDENCE):
     rows = git(repo, "ls-tree", "-r", "-l", "-z", head).stdout
     entries, omitted_count, omitted_bytes = [], 0, 0
     for row in rows.split(b"\0"):
@@ -204,7 +228,7 @@ def tracked_entries(repo, head, evidence_prefix):
         if kind != "blob" or mode not in ("100644", "100755"):
             raise ValueError(f"Unsupported tracked object (including symlinks or submodules): {name}")
         if name.startswith("evidence/") and not (
-            name.startswith(evidence_prefix) or name in RETAINED_EVIDENCE
+            name.startswith(evidence_prefix) or name in retained_evidence
         ):
             omitted_count += 1
             omitted_bytes += int(size)
@@ -257,7 +281,7 @@ def baseline_distribution_entries(directory, release, expected_sha256, label):
     directory = Path(directory).resolve()
     core = directory / "zugumi.js"
     if not core.is_file() or core.is_symlink() or sha_file(core) != expected_sha256:
-        identity = "MIT RC28" if release == "rc28" else "RC27"
+        identity = "MIT RC28" if release == "rc28" else release.upper()
         raise ValueError(f"The {label} distribution does not match the pinned {identity} core SHA-256.")
     prefix = f"baselines/{release}/dist"
     entries = file_entries(directory, prefix, f"{release}-build")
@@ -266,6 +290,24 @@ def baseline_distribution_entries(directory, release, expected_sha256, label):
         if entry.name == prefix + "/zugumi.js" else entry
         for entry in entries
     ]
+
+
+def verify_comparison_catalogues(repo, head, comparison):
+    if comparison is None:
+        return
+    for name, expected in comparison["catalogueSHA256"].items():
+        data = git(repo, "show", f"{head}:{name}").stdout
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError("The committed comparison catalogue differs from its pinned SHA-256: " + name)
+        record = json.loads(data)
+        engine = Path(name).stem.removeprefix("development-")
+        if (
+            record.get("version") != comparison["version"]
+            or record.get("coreSHA256") != comparison["coreSHA256"]
+            or record.get("strictEnvironment") is not True
+            or record.get("browser", {}).get("engine") != engine
+        ):
+            raise ValueError("The committed comparison catalogue has a different release identity: " + name)
 
 
 def create_bundle(repo, destination, state, staging):
@@ -400,24 +442,35 @@ README.md and docs/development.md explain the pinned build and validation tools.
 """
 
 
-def compact_guide(state, full_name, previous, comparison, evidence_prefix):
+def compact_guide(state, full_name, previous, comparison, evidence_prefix, comparison_baseline):
     baseline_note = (
         "The verified RC27 distribution is included at `baselines/rc27/dist`; pass that path to this handoff packager's `--previous-dist`, or to the historical `scripts/reproduce_rc28.py` runner."
         if previous else
         "The RC27 distribution is not included. Rebuild it from the complete Git backup before running comparisons requiring `--previous-dist`."
     )
-    comparison_note = (
-        "The MIT-amended RC28 comparison distribution is included at `baselines/rc28/dist`. Its core matches the pinned MIT RC28 SHA-256. Use `--previous-dist baselines/rc28/dist` with `scripts/reproduce_rc29.py`; `--comparison-dist baselines/rc28/dist` is the option for repackaging this handoff."
-        if comparison else
-        "The MIT-amended RC28 comparison distribution is not included. Obtain that exact build before running RC29 comparisons, then pass its directory to this packager's `--comparison-dist`. An initial RC28 build with the previous license is not the comparison baseline."
-    )
+    if comparison_baseline is None:
+        comparison_note = "No comparison distribution is pinned for this release. Add an explicit release/core identity before supplying `--comparison-dist`; the packager does not infer a future baseline from an older build."
+    else:
+        release = comparison_baseline["release"].upper()
+        label = "MIT-amended RC28" if release == "RC28" else "final " + release
+        path = comparison_baseline["distributionPath"]
+        runner = comparison_baseline["runner"]
+        comparison_note = (
+            f"The {label} comparison distribution is included at `{path}`. Its core matches the pinned {release} SHA-256. Use `--previous-dist {path}` with `{runner}`; `--comparison-dist {path}` is the option for repackaging this handoff."
+            if comparison else
+            f"The {label} comparison distribution is not included. Obtain that exact build before running `{runner}`, then pass its directory to this packager's `--comparison-dist`."
+        )
+        if release == "RC28":
+            comparison_note += " The original pre-amendment RC28 build has a different core identity."
+        else:
+            comparison_note += " The retained final RC29 catalogue measurements identify this same core bundle."
     return f"""# Compact Zugumi source handoff
 
 This kit contains maintained tracked files from commit `{state['head']}`, its
 built `dist/` assets, current evidence under `{evidence_prefix}`, the committed
-bundle audit, and the RC27 and RC28 development catalogue records needed for
-release comparison. The RC28 MIT amendment receipt binds the original catalogue
-measurements to the amended baseline. The font fixtures required by source tests
+bundle audit, the retained RC27/RC28 development catalogue records, and any exact
+catalogue baseline pinned for this release. The RC28 MIT amendment receipt stays
+with the historical RC28 measurements. The font fixtures required by source tests
 and the retained engineering editor, their licenses, and the ELK rebuild
 provenance records are also included. License
 texts, third-party corresponding sources, vendored engines, fonts, manuscripts,
@@ -512,17 +565,23 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
     if not isinstance(version, str) or not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z._+-]*", version):
         raise ValueError("Package version is not a safe archive name.")
     evidence_prefix = release_evidence_prefix(version)
-    tracked, omitted = tracked_entries(repository, state["head"], evidence_prefix)
+    comparison_baseline = comparison_baseline_for(version)
+    if comparison_dist is not None and comparison_baseline is None:
+        raise ValueError("No comparison distribution is pinned for package version " + version)
+    retained_evidence = RETAINED_EVIDENCE | set(
+        comparison_baseline["catalogueSHA256"] if comparison_baseline else ()
+    )
+    tracked, omitted = tracked_entries(repository, state["head"], evidence_prefix, retained_evidence)
     names = {entry.name for entry in tracked}
-    required = {"LICENSE", "THIRD-PARTY-NOTICES.md", "package.json", *RETAINED_EVIDENCE}
+    required = {"LICENSE", "THIRD-PARTY-NOTICES.md", "package.json", *retained_evidence}
     if not required <= names:
         raise ValueError("Committed source is missing required handoff files: " + ", ".join(sorted(required - names)))
+    verify_comparison_catalogues(repository, state["head"], comparison_baseline)
     generated = distribution_entries(repository, state["head"])
     previous = baseline_distribution_entries(previous_dist, "rc27", RC27_CORE_SHA256, "previous")
-    comparison = baseline_distribution_entries(comparison_dist, "rc28", RC28_MIT_CORE_SHA256, "comparison")
-    comparison_baseline = {
-        "version": "0.1.0-rc.28", "license": "MIT", "coreSHA256": RC28_MIT_CORE_SHA256,
-    }
+    comparison = baseline_distribution_entries(
+        comparison_dist, comparison_baseline["release"], comparison_baseline["coreSHA256"], "comparison",
+    ) if comparison_baseline else []
     full_name = f"zugumi-{version}-full-history.zip"
     compact_name = f"zugumi-{version}-compact-source.zip"
     output.mkdir(parents=True, exist_ok=True)
@@ -545,13 +604,15 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
         })
         compact = write_archive(repository, compact_path, [
             *tracked, *generated, *previous, *comparison,
-            text_entry("HANDOFF.md", compact_guide(state, full_name, bool(previous), bool(comparison), evidence_prefix)),
+            text_entry("HANDOFF.md", compact_guide(
+                state, full_name, bool(previous), bool(comparison), evidence_prefix, comparison_baseline,
+            )),
         ], "HANDOFF.json", {
             **base, "kind": "compact-source", "fullHistoryArchive": full_name,
             "bundleSHA256": bundle_sha,
             "historicalEvidence": {
                 "omitted": omitted, "includedPrefix": evidence_prefix,
-                "includedFiles": sorted(RETAINED_EVIDENCE),
+                "includedFiles": sorted(retained_evidence),
                 "rule": "All other tracked evidence/ files are omitted; all tracked files outside evidence/ are retained.",
             },
             "previousDistributionIncluded": bool(previous),
@@ -568,7 +629,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="Output directory outside the repository.")
     parser.add_argument("--repository", type=Path, default=ROOT)
     parser.add_argument("--previous-dist", type=Path, help="Optionally include the hash-verified RC27 distribution.")
-    parser.add_argument("--comparison-dist", type=Path, help="Optionally include the hash-verified MIT RC28 comparison distribution.")
+    parser.add_argument("--comparison-dist", type=Path, help="Include the exact pinned comparison distribution: final RC29 for an RC30 kit, or MIT RC28 for an RC28/RC29 kit.")
     args = parser.parse_args()
     try:
         result = create_handoff(

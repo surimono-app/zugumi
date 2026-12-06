@@ -53,6 +53,8 @@ class PublicSourceExportTests(unittest.TestCase):
             "evidence/rc10/systems/fonts-OFL.txt": b"Fixture editor font copyright and OFL\n",
             "evidence/rc28/development-chromium.json": b'{"baseline":"chromium"}\n',
             "evidence/rc28/development-webkit.json": b'{"baseline":"webkit"}\n',
+            "evidence/rc29/acceptance-retry-1/development-chromium.json": b'{"baseline":"final-rc29-chromium"}\n',
+            "evidence/rc29/acceptance-retry-1/development-webkit.json": b'{"baseline":"final-rc29-webkit"}\n',
             "evidence/rc28/license-mit/verification.json": b'{"license":"MIT"}\n',
             "evidence/elk-gwt-build.json": b'{"worker":"incomplete"}\n',
             "evidence/elk-wrapper-rebuild.json": b'{"wrappers":"matched"}\n',
@@ -149,6 +151,28 @@ class PublicSourceExportTests(unittest.TestCase):
         self.assertEqual(record["version"], "0.1.0-rc.29")
         self.assertNotIn("evidence/rc30/verification.json", record["files"])
         self.assertIn("evidence/rc29/verification.json", record["files"])
+
+    def test_rc30_keeps_only_the_exact_final_rc29_catalogues_as_historical_baselines(self):
+        self.write("package.json", b'{"version":"0.1.0-rc.30"}')
+        self.write("evidence/rc30/verification.json", b'{"current":true}')
+        for name in (
+            "evidence/rc29/acceptance-retry-1/acceptance.json",
+            "evidence/rc29/acceptance-retry-1/site-check.json",
+            "evidence/rc29/failed-attempt/development-chromium.json",
+        ):
+            self.write(name, b'{"unselected":true}')
+        self.commit("Advance to RC30 with retained comparison inputs")
+        record = self.export()
+        historical = {name for name in record["files"] if name.startswith("evidence/rc29/")}
+        expected = {
+            "evidence/rc29/acceptance-retry-1/development-chromium.json",
+            "evidence/rc29/acceptance-retry-1/development-webkit.json",
+        }
+        self.assertEqual(historical, expected)
+        self.assertIn("evidence/rc30/verification.json", record["files"])
+        for name in expected:
+            self.assertEqual((self.output / "source" / name).read_bytes(), self.files[name])
+        self.assertEqual(record, exporter.verify_export(self.output))
 
     def test_existing_files_directories_and_symlinks_are_never_overwritten(self):
         for kind in ("file", "directory", "symlink"):
