@@ -661,13 +661,19 @@ export async function drawStandardDiagram(
             if (type === "sequenceDiagram")
               renderSource = sequenceBlankLineCandidate(renderSource, source);
             api.initialize(config);
-            if (
-              !compact &&
-              (await api.parse(
-                chartPlan.labels.size ? renderSource : source,
-              )) === false
-            )
-              throw new Error("Mermaid原稿の構文を確認してください。");
+            if (!compact) {
+              try {
+                if (
+                  (await api.parse(
+                    chartPlan.labels.size ? renderSource : source,
+                  )) === false
+                )
+                  throw new Error("Mermaid原稿の構文を確認してください。");
+              } catch (error) {
+                if (request.signal?.aborted) throw aborted();
+                throw officialParseError(error);
+              }
+            }
             if (request.signal?.aborted) throw aborted();
             const drawing = await api.render(diagramId(), renderSource, holder);
             if (request.signal?.aborted) throw aborted();
@@ -1308,8 +1314,13 @@ export async function drawStandardDiagram(
     return {
       ok: false,
       diagnostics: [
-        (error instanceof EngineError ? error : officialParseError(error))
-          .diagnostic,
+        error instanceof EngineError
+          ? error.diagnostic
+          : {
+              code: "engine-error",
+              path: "engine",
+              message: error instanceof Error ? error.message : String(error),
+            },
       ],
     };
   }

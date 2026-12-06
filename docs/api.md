@@ -148,6 +148,13 @@ Proof mode uses the requested engine. It rejects unsupported source, an unpreser
 
 Viewing mode can try the engines in `fallbacks`, in order, for the whole diagram. It does not splice different engines into one drawing. `allowThemeDifferences` identifies which adapter-specific appearance differences are acceptable. `allowOverflow` permits an oversized result while keeping `fits: false`. These permissions do not authorize silent deletion of labels or relationships.
 
+For native diagrams, a parser rejection produces `syntax-error` (or a more
+specific source-limit diagnostic). A provider initialization or drawing failure
+produces `engine-error`; it does not establish that the manuscript is invalid.
+Viewing mode may then try an explicitly allowed fallback. Proof mode retains
+the requested engine, and syntax errors, source limits, and cancellation still
+stop substitution.
+
 `allowVerticalPagination: true` allows a height-overflowing diagram to be returned, including in proof mode, when the host will split it into pages. Width, type size, rules, and other checks still apply. `fits` remains false; the host must verify every final slice and retain the complete original SVG.
 
 ## Manuscript options

@@ -60,6 +60,7 @@ The archived RC27 receipt (`evidence/rc27/verification.json` in the full-history
 | Diagnostic | Host response |
 | --- | --- |
 | `syntax-error`, `source-unsupported` | Show the original source and the reported location or unsupported construct |
+| `engine-error` | Check the host's renderer initialization and drawing runtime; viewing mode may use an explicitly permitted engine fallback |
 | `beautiful-incompatible` | Use supported syntax or explicitly allow a compatible viewing fallback |
 | `theme-unapplied` | Decide whether that property is mandatory or an acceptable viewing difference |
 | `font.source-unavailable` | Make the requested font available or ask the author to change it |
