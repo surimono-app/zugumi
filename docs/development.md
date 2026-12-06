@@ -101,7 +101,7 @@ python scripts/reproduce_rc32.py \
   --output evidence/rc32/my-acceptance-run
 python scripts/make_rc32_report.py \
   --evidence evidence/rc32/my-acceptance-run \
-  --output evidence/rc32 --pdf
+  --output evidence/rc32/my-review --pdf
 ```
 
 The complete run contains 28 stages. The timeline title comparison is now part
@@ -115,7 +115,9 @@ The compact handoff includes `baselines/rc31/dist`, `baselines/rc30/dist`,
 needs these distributions for the browser comparisons; ordinary source checks
 do not require them.
 
-Choose a **new acceptance directory for every attempt**. The runner freezes
+Choose **new acceptance and review directories for every attempt**. The report
+generator refuses to overwrite an earlier reader or proof book, including the
+verified `evidence/rc32/` files supplied in a release checkout. The runner freezes
 source files, helpers, fixtures, consumers, distribution and runtime bytes;
 adding an input during a run also invalidates that run. It preserves failed
 logs, binds the main output records to each completed stage, and distinguishes
