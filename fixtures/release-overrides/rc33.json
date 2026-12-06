@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-rc.33",
+  "cases": {
+    "er-fit-authored-break-lr": {
+      "caption": "Authored heading rows remain intact while the attribute layout fits both A4 and A5. Relationship endpoints, cardinalities, direction, and the accepted text-size floor are preserved.",
+      "allowPaperOverflow": []
+    },
+    "seq-lane-right-both": {
+      "caption": "Natural identifier boundaries clear the A5 condition captions without smaller type or new message contacts. The existing A4 drawing remains unchanged.",
+      "expectedWarnings": {}
+    },
+    "seq-lane-remote-control": {
+      "caption": "The A5 condition captions use natural identifier boundaries while retaining the width and arrowhead clearance required by remote messages. Both paper sizes preserve endpoints and text size without the earlier readability warning.",
+      "expectedWarnings": {}
+    },
+    "seq-lane-left-both": {
+      "caption": "Condition captions retain their words and physical text size while participant spacing and distant message labels are adjusted together. The final measured layout clears caption and message contacts on both A4 and A5.",
+      "expectedWarnings": {}
+    },
+    "seq-lane-self-control": {
+      "caption": "Source-bound self calls retain their curve shape, marker direction, participant attachment and timing while condition captions gain space. A4 and A5 now preserve complete words without caption contacts; A5 text reaches approximately 9 pt. Fixed layout and explicit padding remain unchanged.",
+      "expectedWarnings": {}
+    },
+    "seq-height-authored-branches": {
+      "caption": "A4 retains 12 pt text while wrapped participant headings give nested conditions enough room. Every authored condition row, including blank rows, remains intact. The A5 result, fixed layout and explicit padding retain their established output.",
+      "expectedWarnings": {}
+    },
+    "er-fit-branch-lr": {
+      "caption": "The recognized three-table, two-leaf LR branch now fits A5 with measured cell padding. Table membership, attribute records, relationship labels, cardinalities, endpoint sides and leaf order are preserved. Fixed layout, explicit padding and unsupported branch shapes retain their existing behavior.",
+      "allowPaperOverflow": []
+    },
+    "seq-clearance-critical-long-six": {
+      "caption": "A4 retains its selected physical text size while natural participant-name boundaries create room for the complete condition token. The saved SVG clears condition and message contacts without shortening words. A5, fixed layout and explicit padding remain controls.",
+      "expectedWarnings": {}
+    },
+    "seq-identifier-unbroken-control": {
+      "caption": "A4 preserves the complete uppercase condition token at 12 pt by wrapping participant headings at legal boundaries. Condition text, source event order and frame membership remain intact; A5 and explicit layout controls preserve their preceding geometry.",
+      "expectedWarnings": {}
+    },
+    "er-visible-foreign-branch-lr": {
+      "caption": "The recognized four-table horizontal branch and continuation can use stacked attribute records within the page width. Datatypes, full attribute names, keys, comments and all relationships remain associated with their source entities. Fixed layout and explicit padding retain their guarded paths.",
+      "allowPaperOverflow": []
+    },
+    "er-fit-cycle-lr": {
+      "caption": "The recognized three-table LR cycle keeps all three relationships and a separate lower return route while complete attribute records fit the page. Entity membership, record order, full labels, cardinality markers and line styles remain source-bound. Fixed layout, explicit padding and unsupported cycles retain their established behavior.",
+      "allowPaperOverflow": []
+    }
+  }
+}

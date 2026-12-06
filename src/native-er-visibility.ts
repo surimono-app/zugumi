@@ -657,3 +657,6 @@ export function protectErRelationshipLabels(
     return 0;
   }
 }
+
+// Shared by the bounded four-table adapter to reserve actual marker ink.
+export { markerBounds as erRelationshipMarkerBounds };

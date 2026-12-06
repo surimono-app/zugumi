@@ -11,6 +11,8 @@ import { centerClassLabels } from "./engines/class-labels";
 import { reflowClassChain } from "./engines/class-reflow";
 import { reflowErBranch } from "./engines/er-branch-reflow";
 import { padErTableCells } from "./engines/er-cell-padding";
+import { reflowErCycle } from "./engines/er-cycle-reflow";
+import { reflowErFourTable } from "./engines/er-four-table-reflow";
 import { reflowErChain } from "./engines/er-reflow";
 import {
   fitGanttLabels,
@@ -92,6 +94,10 @@ import {
 } from "./native-sequence-caption-messages";
 import { compactSequenceHeight } from "./native-sequence-height";
 import { clearSequenceMessageInk } from "./native-sequence-message-clearance";
+import {
+  fitSequenceRetainedTextBoxes,
+  sequenceParticipantTextSize,
+} from "./native-sequence-participants";
 import { clearSequenceSelfMessageInk } from "./native-sequence-self-clearance";
 import {
   stateIdentifierWidth,
@@ -471,6 +477,7 @@ export async function drawStandardDiagram(
             erProfile: "compact" | "readable" = "compact",
             sequenceProfile: "standard" | "fragments" = "standard",
             stateLayout?: "dagre",
+            retainedSequenceTextSize?: number,
           ) => {
             const strategy: NativeTrialStrategy = !compact
               ? "standard"
@@ -547,19 +554,38 @@ export async function drawStandardDiagram(
               if (type === "timeline" && compact)
                 config.themeVariables.fontSize = `${Math.max(18.5, print.nodeSizePx * 1.55)}px`;
               if (refine && type === "sequenceDiagram") {
-                const size = Math.max(print.edgeSizePx, print.nodeSizePx);
+                const size = Math.max(
+                  print.edgeSizePx,
+                  print.nodeSizePx,
+                  retainedSequenceTextSize ?? 0,
+                );
+                const actorSize = Math.max(
+                  print.nodeSizePx,
+                  retainedSequenceTextSize ?? 0,
+                );
                 // The sequence renderer also consumes the root fontSize when
                 // measuring messages. Match it to the face actually painted.
                 Object.assign(config, { fontSize: size });
-                config.themeCSS = `${config.themeCSS ?? ""}\ntext.actor,text.actor tspan{font-size:${print.nodeSizePx}px !important}\n.messageText,.messageText tspan,.noteText,.noteText tspan,.labelText,.loopText,.sequenceNumber{font-size:${size}px !important}`;
+                config.themeCSS = `${config.themeCSS ?? ""}\ntext.actor,text.actor tspan{font-size:${actorSize}px !important}\n.messageText,.messageText tspan,.noteText,.noteText tspan,.labelText,.loopText,.sequenceNumber{font-size:${size}px !important}`;
               }
               Object.assign(config.sequence, {
                 actorFontFamily: print.nodeFont,
-                actorFontSize: print.nodeSizePx,
+                actorFontSize: Math.max(
+                  print.nodeSizePx,
+                  retainedSequenceTextSize ?? 0,
+                ),
                 messageFontFamily: print.edgeFont,
-                messageFontSize: Math.max(print.edgeSizePx, print.nodeSizePx),
+                messageFontSize: Math.max(
+                  print.edgeSizePx,
+                  print.nodeSizePx,
+                  retainedSequenceTextSize ?? 0,
+                ),
                 noteFontFamily: print.edgeFont,
-                noteFontSize: Math.max(print.edgeSizePx, print.nodeSizePx),
+                noteFontSize: Math.max(
+                  print.edgeSizePx,
+                  print.nodeSizePx,
+                  retainedSequenceTextSize ?? 0,
+                ),
               });
             }
             // Mermaid draws a stick figure and its name at fixed offsets. Leave
@@ -576,7 +602,11 @@ export async function drawStandardDiagram(
               const measureText = (text: string) =>
                 measure(text, {
                   family: print.nodeFont,
-                  size: Math.max(print.nodeSizePx, print.edgeSizePx),
+                  size: Math.max(
+                    print.nodeSizePx,
+                    print.edgeSizePx,
+                    retainedSequenceTextSize ?? 0,
+                  ),
                 });
               const columns = sequencePaperColumns(
                 renderSource,
@@ -586,12 +616,15 @@ export async function drawStandardDiagram(
               );
               if (columns)
                 Object.assign(config.sequence, {
-                  width: columns.width,
+                  // Keep the measured two-glyph width while giving the larger
+                  // retained type four pixels of horizontal box padding.
+                  width: columns.width + (retainedSequenceTextSize ? 4 : 0),
                   actorMargin: columns.actorMargin,
                   diagramMarginX: columns.diagramMarginX,
                   messageMargin: 12,
                   boxMargin: Math.max(4, print.nodeSizePx / 3),
-                  wrapPadding: columns.wrapPadding,
+                  wrapPadding:
+                    columns.wrapPadding + (retainedSequenceTextSize ? 2 : 0),
                 });
               renderSource = sequenceCandidate(
                 renderSource,
@@ -658,6 +691,9 @@ export async function drawStandardDiagram(
               config.sequence.height = Math.max(
                 config.sequence.height,
                 lines * 20 + 12,
+                retainedSequenceTextSize
+                  ? retainedSequenceTextSize * (lines + 0.5) + 12
+                  : 0,
               );
             }
             const chartPlan = prepareChartSource(type, renderSource);
@@ -727,7 +763,9 @@ export async function drawStandardDiagram(
                   )
                     if (
                       !reflowErChain(svg, paper, source) &&
-                      !reflowErBranch(svg, paper, source)
+                      !reflowErBranch(svg, paper, source) &&
+                      !reflowErFourTable(svg, paper, source) &&
+                      !reflowErCycle(svg, paper, source)
                     )
                       padErTableCells(svg, source, paper);
                   if (type === "erDiagram" && paper && fit !== "fixed")
@@ -741,6 +779,13 @@ export async function drawStandardDiagram(
                     paper &&
                     fit !== "fixed"
                   ) {
+                    if (
+                      retainedSequenceTextSize &&
+                      !fitSequenceRetainedTextBoxes(svg, source)
+                    )
+                      throw Error(
+                        "Retained sequence text does not fit its native boxes.",
+                      );
                     if (paddingPx === undefined)
                       sequenceColumnsReflowed =
                         redistributeSequenceCaptionColumns(
@@ -749,7 +794,12 @@ export async function drawStandardDiagram(
                           paper.widthPt / (0.75 * paper.plannedScale),
                           sequenceProfile === "fragments",
                         );
-                    reflowSequenceFragmentCaptions(svg, source, print.paper);
+                    reflowSequenceFragmentCaptions(
+                      svg,
+                      source,
+                      print.paper,
+                      retainedSequenceTextSize ? 4 : 2,
+                    );
                     if (paddingPx === undefined) {
                       redistributeSequenceMessageColumns(
                         svg,
@@ -1106,17 +1156,30 @@ export async function drawStandardDiagram(
             if (plan) {
               considered++;
               try {
+                const retainedTextSize =
+                  paddingPx === undefined
+                    ? sequenceParticipantTextSize(
+                        source,
+                        drawing.placement.smallestTextPt,
+                        paper.plannedScale,
+                        print,
+                      )
+                    : undefined;
                 const fragments = await draw(
                   true,
                   true,
                   source,
                   "compact",
                   "fragments",
+                  undefined,
+                  retainedTextSize,
                 );
                 if (
                   fragments.geometry &&
                   fragments.placement &&
                   safeSequenceColumns(drawing, fragments) &&
+                  (!retainedTextSize ||
+                    safeSequenceCaptionRefinement(drawing, fragments)) &&
                   // Preserve paper-fitting alternatives. A new trial solely
                   // for caption borders/density must also preserve message ink.
                   (fragmentLayoutNeeded ||

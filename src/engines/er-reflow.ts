@@ -683,5 +683,6 @@ export {
   pathGroup as paintErPathGroup,
   rectangle as erRectangle,
   reshape as reshapeErTable,
+  reshapeStacked as reshapeErRecords,
   tableRuleWidth as erTableRuleWidth,
 };

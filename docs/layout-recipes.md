@@ -1,4 +1,4 @@
-# Readable ER and sequence diagrams on A5
+# Readable ER and sequence diagrams on A4 and A5
 
 Start with automatic layout, the manuscript's direction, and the minimum text
 size you want to print. Inspect the returned dimensions and SVG before changing
@@ -110,10 +110,39 @@ to `RL` gives the corresponding right-to-left manuscript.
 these spacing and wrapping changes. It does not freeze every box coordinate.
 The final dimensions depend on the loaded font and your page settings.
 
-This branch refinement covers plain three-table branches. Comments, authored
-heading breaks, cycles, deeper graphs and unfamiliar graphics keep their
-existing guarded layout paths. A long identifier with no permitted word break
-may still require a wider page. [Supported diagrams and limits](compatibility.md)
+The three-table refinement covers plain branches without comments. A separate
+bounded adapter supports four tables with one continuation, as described below.
+Other graph shapes and unfamiliar graphics keep their existing guarded paths.
+A long identifier with no permitted word break may still require a wider page.
+[Supported diagrams and limits](compatibility.md)
+
+## Keep a fourth ER table and its complete records
+
+A supported LR/RL branch can include one continuation: `ACCOUNT` connects to
+`LEDGER` and `ARCHIVE`, and `LEDGER` connects to `REVIEW`. When the original
+three-rank arrangement exceeds the paper width, automatic layout can put each
+attribute's datatype and keys, full name and optional comment on separate lines
+inside the same record boundary. It retains all three relationships and their
+cardinality markers.
+
+No special request option is needed. Keep `paperFit: "auto"` and inspect the
+returned `fits`, diagnostics, physical text size and saved SVG. Comments must be
+plain text, and the graph must match the recognized four-table shape. Authored
+comment breaks, heavier rules, explicit padding and unfamiliar graphics keep
+their prior paths. This does not extend fitting to arbitrary deeper graphs.
+
+## Keep a measured return route around an ER cycle
+
+A three-table cycle is supported when each table pair has one relationship and
+the pinned provider draws one return route below the tables. Automatic layout
+can use complete attribute records, preserving LR/RL direction and the return
+relationship's endpoint sides, cardinality symbols and label. It reserves
+height for that route instead of drawing it through another table.
+
+Use the same automatic fitting request. Larger cycles, additional edges,
+multiple detours, unfamiliar graphics and explicit padding remain protected.
+Check the final SVG and diagnostics; a cycle that cannot fit safely is still
+reported as a paper limit.
 
 ## Leave space for sequence conditions and self calls
 
@@ -147,6 +176,12 @@ a verified self call. Authored `<br/>` lines and the blank row in `<br/><br/>`
 remain intentional. Inspect those rows, activation bars and arrowheads in the
 returned SVG. A smaller screen preview can make good print spacing appear
 tight, so also check the reported physical type size and an enlarged view.
+
+When an A4 condition needs more room, a supported candidate can wrap plain
+participant names while retaining the selected physical type. The names remain
+inside padded boxes, and condition words and authored rows stay intact. The
+choice is measured against the current result; it is not a forced text-size
+reduction.
 
 Use explicit breaks where the wording should have a particular structure.
 Do not insert a break into every character to force a fit. The renderer retains

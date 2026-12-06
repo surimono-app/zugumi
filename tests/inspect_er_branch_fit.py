@@ -137,6 +137,8 @@ def run(args):
                         continue
                     row.update(page.evaluate(TABLES));row['padding']=page.evaluate(PADDING);row['branchRoutes']=page.evaluate(BRANCH_ROUTES)
                     row['branchTableCount']=page.locator('[data-zg-er-branch-reflow]').count()
+                    row['fourTableCount']=page.locator('[data-zg-er-four-table-reflow]').count()
+                    row['cycleTableCount']=page.locator('[data-zg-er-cycle-reflow]').count()
                     row['request']={k:v for k,v in request.items() if k!='source'}
                     row['actualSmallestTextPt']=actual_floor(row)
                     svg=row.pop('svg');path=args.output/'svg'/f'{key}-{phase}.svg';path.write_text(svg)
@@ -170,7 +172,33 @@ def run(args):
                             for field in ('edgeId','side','markerClass','definition','units','refX','refY'):
                                 assert same_geometry(a[field],b[field]),'marker definition '+field
                             assert same_geometry([p['paint'] for p in a['parts']],[p['paint'] for p in b['parts']]),'marker paint changed'
-                        protected=fit=='fixed' or spec['expectation']=='retain' or 'appearance' in extra or 'theme' in extra
+                        # RC33 recognizes this exact continuation topology. Keep
+                        # all historical source, paint, route and marker checks;
+                        # its dedicated RC32 comparison also checks record spacing.
+                        four_table = (name == 'multilevel-control' and fit == 'auto'
+                            and orientation == 'preserve' and not extra and row['fourTableCount'] == 4)
+                        if four_table:
+                            assert old['sourcePreserved'] and row['sourcePreserved'], 'four-table source changed'
+                            assert old['sourceFile'] == row['sourceFile'] == 'fixtures/er-visibility-cases/er-visible-foreign-branch-lr.mmd', 'unexpected continuation manuscript'
+                            assert old['sourceSHA256'] == row['sourceSHA256'], 'continuation source hash changed'
+                            assert old['native']['selectedDirection'] == row['native']['selectedDirection'] == 'LR', 'continuation direction changed'
+                            assert row['fits'] and not row['diagnostics'], 'continuation did not fit cleanly'
+                            assert actual_floor(row) >= actual_floor(old) - .01, 'continuation type became smaller'
+                            assert all(table['layout'] == 'stacked' for table in row['tables']), 'continuation records not recognized'
+                        # RC33 separately verifies this exact three-table cycle.
+                        # Preserve all semantic/paint/marker checks above and only
+                        # permit geometry changes after the dedicated adapter fits.
+                        cycle = (name == 'cycle-control' and fit == 'auto'
+                            and orientation == 'preserve' and not extra and row['cycleTableCount'] == 3)
+                        if cycle:
+                            assert old['sourcePreserved'] and row['sourcePreserved'], 'cycle source changed'
+                            assert old['sourceFile'] == row['sourceFile'] == 'fixtures/er-paper-fit-cases/er-fit-cycle-lr.mmd', 'unexpected cycle manuscript'
+                            assert old['sourceSHA256'] == row['sourceSHA256'], 'cycle source hash changed'
+                            assert old['native']['selectedDirection'] == row['native']['selectedDirection'] == 'LR', 'cycle direction changed'
+                            assert row['fits'] and not row['diagnostics'], 'cycle did not fit cleanly'
+                            assert actual_floor(row) >= actual_floor(old) - .01, 'cycle type became smaller'
+                            assert all(table['layout'] == 'stacked' for table in row['tables']), 'cycle records not recognized'
+                        protected=fit=='fixed' or (spec['expectation']=='retain' and not four_table and not cycle) or 'appearance' in extra or 'theme' in extra
                         if protected:
                             for field in ('tables','captions','routes','dimensions','fits'):
                                 assert same_geometry(old[field],row[field]),'protected geometry changed: '+field

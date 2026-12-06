@@ -175,7 +175,9 @@ def cases():
         path = ROOT / "fixtures" / folder / (name + ".mmd")
         result.append(dict(id=name, source=path.read_text(), sourcePath=path.relative_to(ROOT).as_posix(), improved=False))
     for folder, name, papers, repair in (
-        ("sequence-recovery-cases", "seq-height-authored-branches", ["A5"], "nested-overlap"),
+        # RC33 preserves the selected 12 pt A4 type while wrapping participant
+        # names, so both papers now clear the authored nested condition.
+        ("sequence-recovery-cases", "seq-height-authored-branches", ["A4", "A5"], "nested-overlap"),
         ("sequence-height-cases", "seq-height-authored-blank", ["A4", "A5"], "nested-spacing"),
         ("sequence-recovery-cases", "seq-height-authored-two-blanks", ["A4", "A5"], "nested-spacing"),
     ):

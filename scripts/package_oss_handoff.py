@@ -37,6 +37,11 @@ RC31_CATALOGUE_SHA256 = {
     "evidence/rc31/acceptance-1/development-chromium.json": "340c0d6a8990cd634741763106aaec84236729c6a817d86e74b843c87d160903",
     "evidence/rc31/acceptance-1/development-webkit.json": "6241b36980ff8b7d566bfa6bc57ac736e68537115b4d7b58a3f43310367a6b60",
 }
+RC32_CORE_SHA256 = "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140"
+RC32_CATALOGUE_SHA256 = {
+    "evidence/rc32/acceptance-2/development-chromium.json": "0853937c4d94cad5c1ab36c288289d795a83564f752074f66192e46e2f6b1441",
+    "evidence/rc32/acceptance-2/development-webkit.json": "5e1794d030ac5fee3d73bbbd9a2a14551d28be22286622213661653ff824cd8a",
+}
 GITHUB_URL = "https://github.com/surimono-app/zugumi.git"
 RETAINED_EVIDENCE = {
     "evidence/bundle-contents.json",
@@ -210,6 +215,13 @@ def release_evidence_prefix(version):
 def comparison_baseline_for(version):
     """Select a known comparison build without guessing a future release's pin."""
     release = release_evidence_prefix(version)
+    if release == "evidence/rc33/":
+        return {
+            "version": "0.1.0-rc.32", "release": "rc32", "license": "MIT",
+            "coreSHA256": RC32_CORE_SHA256, "runner": "scripts/reproduce_rc33.py",
+            "distributionPath": "baselines/rc32/dist",
+            "catalogueSHA256": dict(RC32_CATALOGUE_SHA256),
+        }
     if release == "evidence/rc32/":
         return {
             "version": "0.1.0-rc.31", "release": "rc31", "license": "MIT",
@@ -243,26 +255,40 @@ def comparison_baseline_for(version):
 def regression_baseline_for(version):
     """Keep inherited defect controls separate from the previous release."""
     release = release_evidence_prefix(version)
-    if release not in ("evidence/rc31/", "evidence/rc32/"):
+    if release not in ("evidence/rc31/", "evidence/rc32/", "evidence/rc33/"):
         return None
     return {
         "version": "0.1.0-rc.29", "release": "rc29", "license": "MIT",
         "role": "historical-regression", "coreSHA256": RC29_CORE_SHA256,
-        "runner": "scripts/reproduce_rc32.py" if release == "evidence/rc32/" else "scripts/reproduce_rc31.py",
+        "runner": "scripts/reproduce_" + release.split("/")[1] + ".py",
         "distributionPath": "baselines/rc29/dist",
         "stages": ["sequence-caption-replies", "class-authored-titles", "native-provider-errors"],
     }
 
 
 def rc30_regression_baseline_for(version):
-    """Retain RC31's original padding and timeline defect control in RC32."""
-    if release_evidence_prefix(version) != "evidence/rc32/":
+    """Retain the original padding and timeline defect control in later kits."""
+    release = release_evidence_prefix(version)
+    if release not in ("evidence/rc32/", "evidence/rc33/"):
         return None
     return {
         "version": "0.1.0-rc.30", "release": "rc30", "license": "MIT",
         "role": "historical-regression", "coreSHA256": RC30_CORE_SHA256,
-        "runner": "scripts/reproduce_rc32.py", "distributionPath": "baselines/rc30/dist",
+        "runner": "scripts/reproduce_" + release.split("/")[1] + ".py",
+        "distributionPath": "baselines/rc30/dist",
         "stages": ["er-cell-padding", "box-padding", "timeline-title-clearance"],
+    }
+
+
+def rc31_regression_baseline_for(version):
+    """Keep RC32's sequence and ER repairs bound to their original defect build."""
+    if release_evidence_prefix(version) != "evidence/rc33/":
+        return None
+    return {
+        "version": "0.1.0-rc.31", "release": "rc31", "license": "MIT",
+        "role": "historical-regression", "coreSHA256": RC31_CORE_SHA256,
+        "runner": "scripts/reproduce_rc33.py", "distributionPath": "baselines/rc31/dist",
+        "stages": ["sequence-caption-space", "er-branch-fit"],
     }
 
 
@@ -494,7 +520,8 @@ README.md and docs/development.md explain the pinned build and validation tools.
 
 def compact_guide(state, full_name, previous, comparison, evidence_prefix, comparison_baseline,
                   regression=False, regression_baseline=None,
-                  rc30_regression=False, rc30_regression_baseline=None):
+                  rc30_regression=False, rc30_regression_baseline=None,
+                  rc31_regression=False, rc31_regression_baseline=None):
     baseline_note = (
         "The verified RC27 distribution is included at `baselines/rc27/dist`; pass that path to this handoff packager's `--previous-dist`, or to the historical `scripts/reproduce_rc28.py` runner."
         if previous else
@@ -544,7 +571,20 @@ def compact_guide(state, full_name, previous, comparison, evidence_prefix, compa
         rc30_regression_note += (
             f" Pass `--rc30-regression-dist {path}` to `{runner}` and to this handoff packager."
             " ER cell padding, class padding and timeline title clearance retain RC30 as their original defect control."
-            " These inherited fixes are not new RC32 improvements over RC31."
+            f" These inherited fixes are not new {evidence_prefix.split('/')[1].upper()} improvements over {comparison_baseline['release'].upper()}."
+        )
+    if rc31_regression_baseline is not None:
+        path = rc31_regression_baseline["distributionPath"]
+        runner = rc31_regression_baseline["runner"]
+        rc31_note = (
+            f"The exact final RC31 regression distribution is included at `{path}`."
+            if rc31_regression else
+            "The exact final RC31 regression distribution is not included; obtain that pinned build separately."
+        )
+        rc30_regression_note += "\n\n" + rc31_note + (
+            f" Pass `--rc31-regression-dist {path}` to `{runner}` and to this handoff packager."
+            " Sequence caption space and ER branch paper fitting retain RC31 as their original defect control."
+            " These inherited fixes are not new RC33 improvements over RC32."
         )
     return f"""# Compact Zugumi source handoff
 
@@ -628,7 +668,8 @@ def publish(candidates, output, staging):
 
 
 def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, previous_dist=None,
-                   comparison_dist=None, regression_dist=None, rc30_regression_dist=None):
+                   comparison_dist=None, regression_dist=None, rc30_regression_dist=None,
+                   rc31_regression_dist=None):
     repository = Path(repository).resolve()
     top = Path(git(repository, "rev-parse", "--show-toplevel").stdout.decode().strip()).resolve()
     if top != repository:
@@ -655,12 +696,15 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
     comparison_baseline = comparison_baseline_for(version)
     regression_baseline = regression_baseline_for(version)
     rc30_regression_baseline = rc30_regression_baseline_for(version)
+    rc31_regression_baseline = rc31_regression_baseline_for(version)
     if comparison_dist is not None and comparison_baseline is None:
         raise ValueError("No comparison distribution is pinned for package version " + version)
     if regression_dist is not None and regression_baseline is None:
         raise ValueError("No historical regression distribution is pinned for package version " + version)
     if rc30_regression_dist is not None and rc30_regression_baseline is None:
         raise ValueError("No RC30 regression distribution is pinned for package version " + version)
+    if rc31_regression_dist is not None and rc31_regression_baseline is None:
+        raise ValueError("No RC31 regression distribution is pinned for package version " + version)
     retained_evidence = RETAINED_EVIDENCE | set(
         comparison_baseline["catalogueSHA256"] if comparison_baseline else ()
     )
@@ -682,6 +726,10 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
         rc30_regression_dist, rc30_regression_baseline["release"],
         rc30_regression_baseline["coreSHA256"], "RC30 regression",
     ) if rc30_regression_baseline else []
+    rc31_regression = baseline_distribution_entries(
+        rc31_regression_dist, rc31_regression_baseline["release"],
+        rc31_regression_baseline["coreSHA256"], "RC31 regression",
+    ) if rc31_regression_baseline else []
     full_name = f"zugumi-{version}-full-history.zip"
     compact_name = f"zugumi-{version}-compact-source.zip"
     output.mkdir(parents=True, exist_ok=True)
@@ -694,6 +742,7 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
             "comparisonBaseline": comparison_baseline,
             "regressionBaseline": regression_baseline,
             "rc30RegressionBaseline": rc30_regression_baseline,
+            **({"rc31RegressionBaseline": rc31_regression_baseline} if rc31_regression_baseline else {}),
         }
         full_path, compact_path = staging / full_name, staging / compact_name
         full = write_archive(repository, full_path, [
@@ -705,10 +754,11 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
             "companion": compact_name,
         })
         compact = write_archive(repository, compact_path, [
-            *tracked, *generated, *previous, *comparison, *regression, *rc30_regression,
+            *tracked, *generated, *previous, *comparison, *regression, *rc30_regression, *rc31_regression,
             text_entry("HANDOFF.md", compact_guide(
                 state, full_name, bool(previous), bool(comparison), evidence_prefix, comparison_baseline,
                 bool(regression), regression_baseline, bool(rc30_regression), rc30_regression_baseline,
+                bool(rc31_regression), rc31_regression_baseline,
             )),
         ], "HANDOFF.json", {
             **base, "kind": "compact-source", "fullHistoryArchive": full_name,
@@ -722,6 +772,7 @@ def create_handoff(output, *, repository=ROOT, baseline_commit=RC27_COMMIT, prev
             "comparisonDistributionIncluded": bool(comparison),
             "regressionDistributionIncluded": bool(regression),
             "rc30RegressionDistributionIncluded": bool(rc30_regression),
+            **({"rc31RegressionDistributionIncluded": bool(rc31_regression)} if rc31_regression_baseline else {}),
         })
         if snapshot(repository) != state:
             raise ValueError("Repository HEAD, refs or tracked files changed during packaging.")
@@ -734,15 +785,17 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="Output directory outside the repository.")
     parser.add_argument("--repository", type=Path, default=ROOT)
     parser.add_argument("--previous-dist", type=Path, help="Optionally include the hash-verified RC27 distribution.")
-    parser.add_argument("--comparison-dist", type=Path, help="Include the pinned previous release: final RC31 for RC32, final RC30 for RC31, final RC29 for RC30, or MIT RC28 for RC28/RC29.")
-    parser.add_argument("--regression-dist", type=Path, help="Optionally include final RC29 for the inherited fix contracts in an RC31 or RC32 kit.")
-    parser.add_argument("--rc30-regression-dist", type=Path, help="Optionally include final RC30 for RC32's retained padding and timeline fixes.")
+    parser.add_argument("--comparison-dist", type=Path, help="Include the pinned previous release: final RC32 for RC33, RC31 for RC32, RC30 for RC31, RC29 for RC30, or MIT RC28 for RC28/RC29.")
+    parser.add_argument("--regression-dist", type=Path, help="Optionally include final RC29 for inherited fix contracts in RC31, RC32 or RC33 kits.")
+    parser.add_argument("--rc30-regression-dist", type=Path, help="Optionally include final RC30 for retained padding and timeline fixes in RC32 or RC33.")
+    parser.add_argument("--rc31-regression-dist", type=Path, help="Optionally include final RC31 for RC33's inherited sequence-caption and ER-branch fixes.")
     args = parser.parse_args()
     try:
         result = create_handoff(
             args.output, repository=args.repository,
             previous_dist=args.previous_dist, comparison_dist=args.comparison_dist,
             regression_dist=args.regression_dist, rc30_regression_dist=args.rc30_regression_dist,
+            rc31_regression_dist=args.rc31_regression_dist,
         )
     except (ValueError, OSError) as error:
         parser.exit(1, f"Handoff packaging failed: {error}\n")

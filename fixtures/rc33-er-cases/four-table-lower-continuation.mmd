@@ -1,0 +1,19 @@
+erDiagram
+ direction LR
+ ACCOUNT ||--o{ LEDGER : records
+ ACCOUNT ||--o{ ARCHIVE : records
+ ARCHIVE }o--|| REVIEW : reviewed
+ ACCOUNT {
+  string accountIdentifier PK
+  string organizationIdentifier FK
+ }
+ LEDGER {
+  string ledgerIdentifier PK
+  datetime reconciledAt
+ }
+ ARCHIVE {
+  string archiveIdentifier PK
+ }
+ REVIEW {
+  string reviewIdentifier PK
+ }

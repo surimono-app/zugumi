@@ -94,7 +94,7 @@ export function erPathTokens(path: string): string[] | undefined {
     return;
   return tokens;
 }
-function absoluteControlPoints(path: string) {
+export function erAbsoluteControlPoints(path: string) {
   const tokens = erPathTokens(path);
   if (tokens?.[0] !== "M") return;
   const points: { x: number; y: number }[] = [];
@@ -130,7 +130,7 @@ export function erHorizontalEnds(
 ):
   | { start: { x: number; y: number }; end: { x: number; y: number } }
   | undefined {
-  const points = absoluteControlPoints(path);
+  const points = erAbsoluteControlPoints(path);
   if (!points) return;
   const start = points[0],
     end = points[points.length - 1],
@@ -153,7 +153,7 @@ export function erHorizontalEnds(
  * in both axes, with horizontal tangents at both table sides. The Bezier
  * convex hull then stays inside the rectangle between the two endpoints. */
 export function erMonotoneHorizontalEnds(path: string) {
-  const points = absoluteControlPoints(path);
+  const points = erAbsoluteControlPoints(path);
   if (!points) return;
   const start = points[0],
     end = points[points.length - 1],

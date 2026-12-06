@@ -270,7 +270,9 @@ export function reflowSequenceFragmentCaptions(
   svg: SVGSVGElement,
   source: string,
   paperColor?: string,
+  minimumTabClearance = 2,
 ) {
+  if (!Number.isFinite(minimumTabClearance) || minimumTabClearance < 2) return;
   const originals = [
     ...source.matchAll(
       /^\s*(?:alt|else|opt|loop|par|and|critical|option|break)\s+([^\r\n]+)$/gmu,
@@ -449,7 +451,9 @@ export function reflowSequenceFragmentCaptions(
               }),
           )
         : tabBox.y + tabBox.height;
-      const minimumTop = isHeader ? tabBottom + 2 : sectionTop;
+      const minimumTop = isHeader
+        ? tabBottom + minimumTabClearance
+        : sectionTop;
       const baseline = firstY + Math.max(0, minimumTop - boxes[0].y);
       const oldBottom = Math.max(...boxes.map((box) => box.y + box.height));
       if (
@@ -632,7 +636,7 @@ export function reflowSequenceFragmentCaptions(
                   firstBox.x < box.x + box.width &&
                   firstBox.x + firstBox.width > box.x,
               )
-              .map((box) => box.y + box.height + 2),
+              .map((box) => box.y + box.height + minimumTabClearance),
           );
           const shift = Math.max(0, tabTextBottom - firstBox.y);
           if (shift > 0)
@@ -642,6 +646,18 @@ export function reflowSequenceFragmentCaptions(
                 String(Number(text.getAttribute("y")) + shift),
               );
           proposalTop = tabTextBottom;
+        }
+        // WebKit can quantize a freshly placed glyph box slightly above its
+        // calculated boundary. Move the retained-type proposal inward and
+        // measure again; the admission tolerance and ink checks stay strict.
+        if (minimumTabClearance > 2 && replacements.length) {
+          const remainder = proposalTop - replacements[0].getBBox().y;
+          if (remainder > 0 && remainder < 0.125)
+            for (const text of replacements)
+              text.setAttribute(
+                "y",
+                String(Number(text.getAttribute("y")) + remainder + 1 / 32),
+              );
         }
         const fits = replacements.every((text, index) => {
           if (!proposal.rows[index]) return true;

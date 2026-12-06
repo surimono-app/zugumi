@@ -67,6 +67,7 @@ The following evidence exceptions are explicit:
 | `evidence/rc29/acceptance-retry-1/development-chromium.json`, `development-webkit.json` | Supply the exact final RC29 catalogue baselines for RC30 comparisons. Both identify the same MIT core bundle executed by the focused comparisons. |
 | `evidence/rc30/acceptance-1/development-chromium.json`, `development-webkit.json` | Supply the unchanged final RC30 catalogue observations for RC31 comparisons. The older RC29 bundle remains a separate defect control for inherited RC30 repair tests. |
 | `evidence/rc31/acceptance-1/development-chromium.json`, `development-webkit.json` | Supply the exact final RC31 catalogue observations for RC32 comparisons. RC30 remains the defect control for inherited padding and timeline fixes, while RC29 retains the earlier sequence, authored class-title and provider-error contracts. |
+| `evidence/rc32/acceptance-2/development-chromium.json`, `development-webkit.json` | Supply the exact final RC32 catalogue observations for RC33 comparisons. RC31 remains the defect control for inherited sequence-caption and ER-branch repairs; the earlier RC30 and RC29 regression roles remain separate. |
 | `evidence/rc28/license-mit/verification.json`, `payload-comparison.json`, `package-check.json` | Preserve the original MIT-amendment identity and verification records. |
 
 For a package version ending in `-rc.N`, the exporter also considers these exact

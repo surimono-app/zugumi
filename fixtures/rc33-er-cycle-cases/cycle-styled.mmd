@@ -1,0 +1,20 @@
+erDiagram
+ direction LR
+ OPERATOR ||--o{ AUDIT_EVENT : executes
+ AUDIT_EVENT }o--|| DOCUMENT : targets
+ DOCUMENT }|..o| OPERATOR : reassigns
+ OPERATOR {
+  string operatorIdentifier PK
+  string organizationIdentifier FK
+ }
+ AUDIT_EVENT {
+  string auditEventIdentifier PK, FK
+  datetime operationRecordedAt
+ }
+ DOCUMENT {
+  string documentIdentifier PK
+  int currentRevisionNumber
+ }
+
+ classDef accent fill:#eef4fa,stroke:#164b78,color:#18344e
+ class OPERATOR,DOCUMENT accent

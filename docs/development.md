@@ -82,9 +82,62 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC32 acceptance
+## Current RC33 acceptance
 
-Build the current distribution and keep the exact final RC31 `dist/` as the
+Build the current distribution and keep the exact final RC32 `dist/` as the
+comparison baseline. Retain RC31 for self-call, authored-row and three-table ER
+regressions, RC30 for ER/class padding and timeline regressions, and RC29 for
+earlier sequence replies, class headings and provider errors.
+These separate defect controls must not be counted as new RC33 improvements.
+
+```sh
+bun run build
+python tests/inspect_bundle.py
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc33.zip
+python scripts/reproduce_rc33.py \
+  --previous-dist /path/to/rc32/dist \
+  --rc31-regression-dist /path/to/rc31/dist \
+  --rc30-regression-dist /path/to/rc30/dist \
+  --regression-dist /path/to/rc29/dist \
+  --runtime /tmp/zugumi-runtime-rc33.zip \
+  --output evidence/rc33/my-acceptance-run
+python scripts/make_rc33_report.py \
+  --evidence evidence/rc33/my-acceptance-run \
+  --output evidence/rc33/my-review --pdf
+```
+
+The complete run contains 34 stages. New sequence participant-wrap,
+four-table ER and bounded cycle comparisons use the final RC32 distribution. Retained focused
+checks use their documented defect controls. The new probes reopen saved SVGs
+and exercise fixed layouts, authored settings, malformed inputs and atomic rollback. The two
+catalogue comparisons retain the same 360 manuscripts and verify both paper
+sizes against the final RC32 records.
+
+The compact handoff includes `baselines/rc32/dist`, `baselines/rc31/dist`,
+`baselines/rc30/dist`, `baselines/rc29/dist` and the original RC27 packaging baseline. A public clone
+needs these distributions for the browser comparisons; ordinary source checks
+do not require them.
+
+Choose **new acceptance and review directories for every attempt**. The report
+generator refuses to overwrite an earlier reader or proof book, including the
+verified `evidence/rc33/` files supplied in a release checkout. The runner freezes
+source files, helpers, fixtures, consumers, distribution and runtime bytes;
+adding an input during a run also invalidates that run. It preserves failed
+logs, binds the main output records to each completed stage, and distinguishes
+partial `--only <stage-name>` runs from complete acceptance. Git metadata is
+optional so an extracted compact source kit can use the same runner.
+
+The report generator requires complete acceptance, revalidates its hashes and
+checks selected SVGs and source manuscripts before printing. Both browser
+engines contribute drawings to each PDF; Chromium performs the print. The
+pinned browser/font environment and Poppler's `pdffonts` utility are required.
+Digital proofs do not establish actual macOS WKWebView or printer acceptance.
+
+## Historical archives
+
+### Archived RC32 acceptance
+
+Use the matching **RC32 source checkout**. Build that distribution and keep the exact final RC31 `dist/` as the
 comparison baseline. Retain RC30 for ER/class padding and timeline regressions,
 and RC29 for earlier sequence replies, class headings and provider errors.
 These separate defect controls must not be counted as new RC32 improvements.
@@ -105,13 +158,11 @@ python scripts/make_rc32_report.py \
 ```
 
 The complete run contains 28 stages. The timeline title comparison is now part
-of that run. New sequence and ER checks reopen saved SVGs and exercise fixed
-layouts, authored settings, malformed inputs and atomic rollback. The two
+of that run. New sequence and ER checks reopen saved SVGs and exercise fixed layouts, authored settings, malformed inputs and atomic rollback. The two
 catalogue comparisons retain the same 360 manuscripts and verify both paper
 sizes against the final RC31 records.
 
-The compact handoff includes `baselines/rc31/dist`, `baselines/rc30/dist`,
-`baselines/rc29/dist` and the original RC27 packaging baseline. A public clone
+The compact handoff includes `baselines/rc31/dist`, `baselines/rc30/dist`, `baselines/rc29/dist` and the original RC27 packaging baseline. A public clone
 needs these distributions for the browser comparisons; ordinary source checks
 do not require them.
 
@@ -130,7 +181,7 @@ engines contribute drawings to each PDF; Chromium performs the print. The
 pinned browser/font environment and Poppler's `pdffonts` utility are required.
 Digital proofs do not establish actual macOS WKWebView or printer acceptance.
 
-## Historical archives
+
 
 ### Archived RC30 acceptance
 

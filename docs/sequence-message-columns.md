@@ -20,6 +20,29 @@ This is a bounded adjustment, not a general sequence layout engine. It admits at
 
 A long message may still touch another element when the diagram has no safe donor width. Such drawings retain their original output. A successful adjustment proves fewer measured message contacts and no newly introduced text-to-ink contact; it does not certify that every pre-existing contact in an arbitrary drawing has disappeared.
 
+## Preserve larger type when participant names wrap
+
+The fragment candidate can wrap plain participant aliases to make space for a
+long condition. When the preceding result has larger physical type, the
+candidate measures and renders the participant, message and condition roles at
+a size that preserves that result after the planned placement scale. Actor
+boxes and frame tabs reserve space around the enlarged text.
+
+This candidate is separate from moving unused message-column space. It may
+change participant heading rows and the drawing's dimensions, but it must keep
+source text, participant order, event endpoints, activations, frame membership
+and authored condition rows. The completed drawing still passes the existing
+fit and text-to-ink checks. An exception keeps the preceding result.
+
+The additional type-preserving path requires 2–12 plain, uniquely declared
+participant aliases in a manuscript of at most 8,192 characters. It excludes
+actor symbols, creation/destruction, authored participant breaks, native
+initialization directives and explicit padding. Fixed layout retains its
+existing path. The focused check in
+`tests/inspect_sequence_participant_wrap.py` compares final RC32 with the
+current build on A4 and A5, including themes, planned scales and candidate
+failure controls.
+
 ## Regression evidence
 
 `tests/inspect_sequence_message_columns.py` compares complete RC27 and current SDK output in Chromium and WebKit. It uses browser geometry and parsed SVG attributes independently of the production planner. Its product conditions cover A4 and A5, ordinary messages, self replies, alternate arrowheads, nested and parallel frames, fixed layout, explicit padding and width-tight controls. Direct controls also cover altered source/event identities, unknown graphics and marker geometry, unsupported transforms, oversized input, measurement failure and failures during mutation. Protected controls must retain an identical canonical SVG, and failed direct passes must retain the exact complete SVG.

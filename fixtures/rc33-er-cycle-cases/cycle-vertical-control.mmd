@@ -1,0 +1,17 @@
+erDiagram
+ direction TB
+ OPERATOR ||--o{ AUDIT_EVENT : executes
+ AUDIT_EVENT }o--|| DOCUMENT : targets
+ DOCUMENT ||--o{ OPERATOR : reassigns
+ OPERATOR {
+  string operatorIdentifier PK
+  string organizationIdentifier FK
+ }
+ AUDIT_EVENT {
+  string auditEventIdentifier PK
+  datetime operationRecordedAt
+ }
+ DOCUMENT {
+  string documentIdentifier PK
+  int currentRevisionNumber
+ }
