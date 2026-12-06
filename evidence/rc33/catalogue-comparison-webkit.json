@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "kind": "catalogue-regression-comparison",
+  "before": {
+    "version": "0.1.0-rc.32",
+    "coreSHA256": "30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140",
+    "mode": "proof",
+    "theme": "sumikei",
+    "strictEnvironment": true
+  },
+  "after": {
+    "version": "0.1.0-rc.33",
+    "coreSHA256": "0b99a61b840257b20966d8cbe95cfe7ad238dcd9270113808a56eeaefdfd4598",
+    "mode": "proof",
+    "theme": "sumikei",
+    "strictEnvironment": true
+  },
+  "tolerances": {
+    "minimumFontPt": 0.05,
+    "dimensionPt": 0.25
+  },
+  "scope": "Recorded outcomes, diagnostics and physical dimensions for unchanged sources in matching environments. Full SVG semantics and visual quality require separate checks.",
+  "addedIds": [],
+  "removedIds": [],
+  "validationErrors": [],
+  "regressions": [],
+  "heightImprovements": [
+    {
+      "id": "seq-identifier-unbroken-control",
+      "paper": "A4",
+      "before": {
+        "widthPt": 439.921875,
+        "heightPt": 756.84375,
+        "minPt": 11.577
+      },
+      "after": {
+        "widthPt": 477.80859375,
+        "heightPt": 421.5,
+        "minPt": 12
+      },
+      "savedPt": 335.34375,
+      "savedMm": 118.301823,
+      "reductionPercent": 44.308
+    },
+    {
+      "id": "seq-clearance-critical-long-six",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456,
+        "heightPt": 748.5,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 480.4453125,
+        "heightPt": 421.5,
+        "minPt": 12
+      },
+      "savedPt": 327.0,
+      "savedMm": 115.358333,
+      "reductionPercent": 43.687
+    },
+    {
+      "id": "seq-caption-par-eight",
+      "paper": "A4",
+      "before": {
+        "widthPt": 510.234375,
+        "heightPt": 506.42578125,
+        "minPt": 10.154
+      },
+      "after": {
+        "widthPt": 428.23828125,
+        "heightPt": 423,
+        "minPt": 10.5
+      },
+      "savedPt": 83.425781,
+      "savedMm": 29.430762,
+      "reductionPercent": 16.473
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456.75,
+        "heightPt": 696.75,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 380.87109375,
+        "heightPt": 626.25,
+        "minPt": 12
+      },
+      "savedPt": 70.5,
+      "savedMm": 24.870833,
+      "reductionPercent": 10.118
+    },
+    {
+      "id": "seq-nested-eight",
+      "paper": "A4",
+      "before": {
+        "widthPt": 510.234375,
+        "heightPt": 370.40625,
+        "minPt": 9.132
+      },
+      "after": {
+        "widthPt": 471,
+        "heightPt": 366.75,
+        "minPt": 9.75
+      },
+      "savedPt": 3.65625,
+      "savedMm": 1.289844,
+      "reductionPercent": 0.987
+    }
+  ],
+  "dimensionChanges": [
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A4",
+      "before": {
+        "widthPt": 510.234375,
+        "heightPt": 180.62109375,
+        "minPt": 8.016
+      },
+      "after": {
+        "widthPt": 476.765625,
+        "heightPt": 183.7734375,
+        "minPt": 9
+      }
+    },
+    {
+      "id": "seq-caption-par-eight",
+      "paper": "A4",
+      "before": {
+        "widthPt": 510.234375,
+        "heightPt": 506.42578125,
+        "minPt": 10.154
+      },
+      "after": {
+        "widthPt": 428.23828125,
+        "heightPt": 423,
+        "minPt": 10.5
+      }
+    },
+    {
+      "id": "seq-clearance-critical-long-six",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456,
+        "heightPt": 748.5,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 480.4453125,
+        "heightPt": 421.5,
+        "minPt": 12
+      }
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A4",
+      "before": {
+        "widthPt": 456.75,
+        "heightPt": 696.75,
+        "minPt": 12
+      },
+      "after": {
+        "widthPt": 380.87109375,
+        "heightPt": 626.25,
+        "minPt": 12
+      }
+    },
+    {
+      "id": "seq-identifier-unbroken-control",
+      "paper": "A4",
+      "before": {
+        "widthPt": 439.921875,
+        "heightPt": 756.84375,
+        "minPt": 11.577
+      },
+      "after": {
+        "widthPt": 477.80859375,
+        "heightPt": 421.5,
+        "minPt": 12
+      }
+    },
+    {
+      "id": "seq-nested-eight",
+      "paper": "A4",
+      "before": {
+        "widthPt": 510.234375,
+        "heightPt": 370.40625,
+        "minPt": 9.132
+      },
+      "after": {
+        "widthPt": 471,
+        "heightPt": 366.75,
+        "minPt": 9.75
+      }
+    }
+  ],
+  "newPasses": [
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A4"
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A5"
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A5"
+    },
+    {
+      "id": "seq-clearance-critical-long-six",
+      "paper": "A4"
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A4"
+    },
+    {
+      "id": "seq-identifier-unbroken-control",
+      "paper": "A4"
+    }
+  ],
+  "newSuccessfulDrawings": [
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A4"
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A5"
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A5"
+    }
+  ],
+  "resolvedDiagnostics": [
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-cycle-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-visible-foreign-branch-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-clearance-critical-long-six",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-height-authored-branches",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "seq-identifier-unbroken-control",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "retainedDiagnostics": [
+    {
+      "id": "c4-author-position",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-author-position",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-one-authored-caption",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-one-authored-caption",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-label-geometry",
+          "path": "nativeLayout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-reservation-dynamic",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "c4-repeated-relation",
+          "path": "source.line7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "c4-reservation-dynamic",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "c4-repeated-relation",
+          "path": "source.line7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A4",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "er-fit-unbroken-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sequence-orientation-unsupported",
+      "paper": "A4",
+      "diagnostics": [
+        {
+          "code": "native-orientation-unsupported",
+          "path": "nativeOrientation",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sequence-orientation-unsupported",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "native-orientation-unsupported",
+          "path": "nativeOrientation",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "state-fit-unbroken-lr",
+      "paper": "A5",
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "state-fit-unbroken-lr",
+      "paper": "A5",
+      "context": "overflow-inspection",
+      "diagnostics": [
+        {
+          "code": "native-label-readability",
+          "path": "nativeLayout.readability",
+          "count": 1
+        },
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "beforeDocuments": 360,
+    "afterDocuments": 360,
+    "sharedDocuments": 360,
+    "sharedConditions": 720,
+    "retainedDiagnosticConditions": 11
+  },
+  "comparable": true,
+  "passed": true,
+  "recordSHA256": {
+    "before": "5e1794d030ac5fee3d73bbbd9a2a14551d28be22286622213661653ff824cd8a",
+    "after": "9a77d8a58f770567373e7155d847288dfebe4369431755361795e00a06c998a1"
+  }
+}
