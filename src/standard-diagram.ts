@@ -706,7 +706,11 @@ export async function drawStandardDiagram(
                   auditChartLabels(svg, type, displaySource);
                   if (type === "classDiagram") {
                     if (refine && paper && fit !== "fixed")
-                      reflowClassChain(svg, paper);
+                      reflowClassChain(
+                        svg,
+                        paper,
+                        paddingPx === undefined ? source : undefined,
+                      );
                     centerClassLabels(svg);
                   }
                   if (

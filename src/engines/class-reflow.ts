@@ -1,3 +1,8 @@
+import {
+  authoredClassTitleRows,
+  matchesAuthoredClassTitle,
+  nativeClassIdentifier,
+} from "../native-class-title";
 import type { PaperInput } from "../paper";
 
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
@@ -273,6 +278,7 @@ function reshapeClass(
   item: ClassBox,
   maximumWidth: number,
   texts: Map<SVGTextElement, PreparedText>,
+  headings: Map<SVGTextElement, Box>,
 ) {
   const parts = item.sections.map((groups) =>
     groups.flatMap((group) =>
@@ -280,11 +286,12 @@ function reshapeClass(
         (label) => {
           const text = label.querySelector<SVGTextElement>("text");
           const prepared = text && texts.get(text);
-          if (
-            !text ||
-            !prepared ||
-            !wrapText(text, maximumWidth - 16, prepared)
-          )
+          if (!text)
+            throw new Error("Class reflow needs plain styled text rows");
+          if (headings.has(text)) {
+            if (text.getBBox().width > maximumWidth - 16 + 0.01)
+              throw new Error("Class reflow cannot shrink an authored heading");
+          } else if (!prepared || !wrapText(text, maximumWidth - 16, prepared))
             throw new Error("Class reflow needs plain styled text rows");
           return { group, label, box: text.getBBox() };
         },
@@ -331,9 +338,10 @@ function reshapeClass(
 /** A bounded alternative for a plain, aligned class chain. It keeps the chain's
  * axis/order and all relationship markers. Branches, cycles, namespaces, notes,
  * curves and unknown SVG structures retain the renderer's native placement. */
-export function reflowClassChain(
+function reflowKnownClassChain(
   svg: SVGSVGElement,
   paper: PaperInput,
+  authoredTitles?: Map<string, string[]>,
 ): boolean {
   if (svg.querySelector(".cluster,.clusters > g")) return false;
   const nodes = [...svg.querySelectorAll<SVGGElement>("g.node")];
@@ -491,13 +499,35 @@ export function reflowClassChain(
     : Math.min(320, available);
   if (maximumWidth < 72) return false;
   const prepared = new Map<SVGTextElement, PreparedText>();
+  const headings = new Map<SVGTextElement, Box>();
   const columns: Array<{ used: number; preferred: number }> = [];
   for (const item of items) {
     let used = 48,
       preferred = 48;
     for (const text of item.node.querySelectorAll<SVGTextElement>("text")) {
       const data = prepareText(text);
-      if (!data) return false;
+      if (!data) {
+        const group = text.closest(".label-group");
+        const identifier = nativeClassIdentifier(item.node);
+        if (
+          group?.parentNode !== item.node ||
+          !identifier ||
+          !matchesAuthoredClassTitle(text, authoredTitles?.get(identifier)) ||
+          !relativeMatrix(text, svg)
+        )
+          return false;
+        const box = text.getBBox();
+        if (
+          ![box.x, box.y, box.width, box.height].every(Number.isFinite) ||
+          !(box.width > 0 && box.height > 0) ||
+          box.width + 17 > maximumWidth
+        )
+          return false;
+        headings.set(text, box);
+        used = Math.max(used, box.width + 17);
+        preferred = Math.max(preferred, box.width + 17);
+        continue;
+      }
       prepared.set(text, data);
       const lines = classSoftLines(
         data.original,
@@ -518,7 +548,7 @@ export function reflowClassChain(
     ? classColumnWidths(columnSpace, columns)
     : items.map(() => maximumWidth);
   for (const [index, item] of items.entries())
-    reshapeClass(item, widths[index], prepared);
+    reshapeClass(item, widths[index], prepared, headings);
   const cross =
     Math.max(...items.map((item) => (horizontal ? item.height : item.width))) /
       2 +
@@ -586,6 +616,32 @@ export function reflowClassChain(
     `${box.x - 8} ${box.y - 8} ${box.width + 16} ${box.height + 16}`,
   );
   return true;
+}
+
+/** Extend the existing class-chain candidate only for source-bound headings.
+ * A failed extension restores the complete native SVG for other candidates. */
+export function reflowClassChain(
+  svg: SVGSVGElement,
+  paper: PaperInput,
+  source?: string,
+): boolean {
+  const titles =
+    source === undefined ? undefined : authoredClassTitleRows(source);
+  if (!titles?.size) return reflowKnownClassChain(svg, paper);
+  const markup = svg.innerHTML;
+  const attributes = [...svg.attributes].map((attribute) =>
+    attribute.cloneNode(),
+  );
+  try {
+    return reflowKnownClassChain(svg, paper, titles);
+  } catch {
+    svg.innerHTML = markup;
+    for (const attribute of [...svg.attributes])
+      svg.removeAttributeNode(attribute);
+    for (const attribute of attributes)
+      svg.setAttributeNodeNS(attribute as Attr);
+    return false;
+  }
 }
 
 // Shared with the bounded ER table adapter; keep the original painted runs
