@@ -9,6 +9,7 @@ import { assertC4RelationsPreserved, c4CompactSource } from "./c4-source";
 import { abortable } from "./cancel";
 import { centerClassLabels } from "./engines/class-labels";
 import { reflowClassChain } from "./engines/class-reflow";
+import { reflowErBranch } from "./engines/er-branch-reflow";
 import { padErTableCells } from "./engines/er-cell-padding";
 import { reflowErChain } from "./engines/er-reflow";
 import {
@@ -724,7 +725,10 @@ export async function drawStandardDiagram(
                     fit !== "fixed" &&
                     paddingPx === undefined
                   )
-                    if (!reflowErChain(svg, paper, source))
+                    if (
+                      !reflowErChain(svg, paper, source) &&
+                      !reflowErBranch(svg, paper, source)
+                    )
                       padErTableCells(svg, source, paper);
                   if (type === "erDiagram" && paper && fit !== "fixed")
                     protectErRelationshipLabels(svg, paper);
