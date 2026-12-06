@@ -409,10 +409,20 @@ function redistributeSequenceColumns(
   purpose: "caption" | "message",
   repairDistantMessages = false,
 ): boolean {
+  const parsedMessages = sequenceMessageSource(source);
+  // A self call can share a caption lane when its source, marker and curve
+  // attachment are all recognized. Bind every event in that diagram so a
+  // rejected or mismatched self call cannot be mistaken for an ordinary line.
+  const captionSelf =
+    purpose === "caption" &&
+    Boolean(
+      parsedMessages?.messages.some((message) => message.from === message.to),
+    );
   const sourceMessages =
-    purpose === "message" || repairDistantMessages
-      ? sequenceMessageSource(source)
+    purpose === "message" || repairDistantMessages || captionSelf
+      ? parsedMessages
       : undefined;
+  if (captionSelf && !identity(svg)) return false;
   if ((purpose === "message" || repairDistantMessages) && !sourceMessages)
     return false;
   if (
@@ -433,7 +443,7 @@ function redistributeSequenceColumns(
   )
     return false;
   if (
-    purpose === "message" &&
+    (purpose === "message" || captionSelf) &&
     [...svg.querySelectorAll("*")].some(
       (element) =>
         !element.closest("defs,marker,clipPath,mask") &&
@@ -506,7 +516,9 @@ function redistributeSequenceColumns(
   const required = minimum.map(() => 0);
   const lines = [
     ...svg.querySelectorAll<SVGGraphicsElement>(
-      purpose === "message" ? '[data-et="message"]' : 'line[data-et="message"]',
+      purpose === "message" || captionSelf
+        ? '[data-et="message"]'
+        : 'line[data-et="message"]',
     ),
   ];
   const messageText = [
@@ -532,7 +544,7 @@ function redistributeSequenceColumns(
       (m, index) =>
         m.from < 0 ||
         m.to < 0 ||
-        (m.from === m.to && purpose !== "message") ||
+        (m.from === m.to && purpose !== "message" && !captionSelf) ||
         !m.label ||
         (m.from !== m.to &&
           (m.line.localName !== "line" ||
@@ -747,7 +759,7 @@ function redistributeSequenceColumns(
     known.add(a.line);
     known.add(a.rect);
     for (const e of a.group.querySelectorAll(
-      purpose === "message" ? "text,tspan" : "rect,text,tspan",
+      purpose === "message" || captionSelf ? "text,tspan" : "rect,text,tspan",
     ))
       known.add(e);
   }
@@ -844,7 +856,7 @@ function redistributeSequenceColumns(
       });
     }
   }
-  if (purpose === "message") {
+  if (purpose === "message" || captionSelf) {
     const measured = measureSequenceMessageInk(svg);
     if (!measured) return false;
     const occupied = actors.map((actor, index) => {
@@ -879,7 +891,7 @@ function redistributeSequenceColumns(
           2.25,
       );
     }
-    for (const message of messages) {
+    for (const message of purpose === "message" ? messages : []) {
       const label = measured.ink.get(message.label as SVGTextElement);
       if (!label) return false;
       const touches = [...measured.ink].some(
@@ -957,7 +969,7 @@ function redistributeSequenceColumns(
   // the paper budget, natural CamelCase boundaries may fit within the current
   // width using donor space. Do not grow an already narrower candidate and
   // prematurely displace a later whole-word layout. All actor, activation,
-  // message and frame guards still apply below; self loops stay unsupported.
+  // message and frame guards still apply below, including self-curve clearance.
   if (!plan && purpose === "caption") {
     const naturalRequired = required.map(() => 0);
     for (const caption of captionWidths) {
@@ -1114,16 +1126,17 @@ function redistributeSequenceColumns(
       v: points.map((v, i) => (i % 2 ? v : v + dl)).join(" "),
     });
   }
-  // A smaller natural-word reservation can use more donor space than the
-  // established whole-word plan. Recheck real message glyphs against every
+  // Natural-word and self-call caption plans can use donor space beyond the
+  // ordinary label width bounds. Recheck real message glyphs against every
   // lifeline and activation, including nested endpoint activations, before
-  // committing it. Unknown measurements or a new contact restore all geometry.
-  const previousInk =
-    naturalFallback && !repairDistantMessages && measureSequenceMessageInk(svg);
-  if (naturalFallback && !repairDistantMessages && !previousInk) return false;
+  // committing them. Unknown measurements or a new contact restore geometry.
+  const verifyContacts =
+    (naturalFallback || captionSelf) && !repairDistantMessages;
+  const previousInk = verifyContacts && measureSequenceMessageInk(svg);
+  if (verifyContacts && !previousInk) return false;
   const previousContacts =
     previousInk && messageParticipantContacts(previousInk.ink);
-  const restore = naturalFallback
+  const restore = verifyContacts
     ? change.map((item) => ({ ...item, old: item.e.getAttribute(item.a) }))
     : [];
   const oldViewport = svg.getAttribute("viewBox");
