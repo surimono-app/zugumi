@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlparse
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'scripts'), str(Path(__file__).resolve().parent)]
 from browser_env import ROOT, browser_session, clean_consumer, write_json
 from inspect_orientation_routes import MEASURE as BASE_MEASURE
-from inspect_er_paper_fit import TABLES, same_geometry, inspect_pair
+from inspect_er_paper_fit import TABLES, actual_floor, same_geometry, inspect_pair
 from inspect_er_visibility import PROBE, PROBE_PATH
 
 BASELINE = 'd566c38989851120d051a3544757e7cde05324495ed7d88da371f61cc81b8aec'
@@ -72,6 +72,28 @@ def manuscripts():
         'parallel-control': ('fixtures/er-spacing-cases/er-spacing-comments-lr.mmd', 'retain'),
     }
     return {name:dict(source=(ROOT/path).read_text(),sourceFile=path,expectation=expectation) for name,(path,expectation) in specs.items()}
+
+
+def orientation_comparison(before, after, key, fit, orientation, extra):
+    """Permit the observed RC32 authored-direction improvement in one control.
+
+    RC30 fits this plain A5 branch by rotating LR to TB. RC32 can keep LR at
+    the same physical type size. Only the direction expectation is adjusted;
+    recorded observations and all semantic, marker and cell checks stay intact.
+    """
+    if not (key == 'plain-branch-A5' and fit == 'auto' and orientation == 'auto'
+            and not extra and before['native']['selectedDirection'] != after['native']['selectedDirection']):
+        return before
+    assert before['sourcePreserved'] and after['sourcePreserved'], 'branch source changed'
+    assert before['sourceFile'] == after['sourceFile'] == 'fixtures/er-paper-fit-cases/er-fit-branch-lr.mmd', 'unexpected branch manuscript'
+    assert before['sourceSHA256'] == after['sourceSHA256'], 'branch manuscript hash changed'
+    assert before['native']['orientationPolicy'] == after['native']['orientationPolicy'] == 'auto', 'branch orientation policy changed'
+    assert before['native']['sourceDirection'] == after['native']['sourceDirection'] == 'LR', 'authored branch direction changed'
+    assert before['native']['selectedDirection'] == 'TB' and after['native']['selectedDirection'] == 'LR', 'unexpected branch direction transition'
+    assert before['fits'] and after['fits'], 'branch fit was not retained'
+    assert abs(before['native']['smallestTextPt'] - after['native']['smallestTextPt']) <= .01, 'branch type size changed'
+    assert abs(actual_floor(before) - actual_floor(after)) <= .01, 'measured branch type size changed'
+    return {**before, 'native': {**before['native'], 'selectedDirection': after['native']['selectedDirection']}}
 
 
 def direct_controls(page, output, source, baseline_svg):
@@ -177,7 +199,8 @@ def run(args):
                     if phase!='after':continue
                     old=records[key]['before']
                     try:
-                        inspect_pair(old,row,key,fixed=fit=='fixed')
+                        compared=orientation_comparison(old,row,key,fit,orientation,extra)
+                        inspect_pair(compared,row,key,fixed=fit=='fixed')
                         assert row['native']['smallestTextPt']>=old['native']['smallestTextPt']-.01,'text became smaller'
                         assert row['visibility']['idsUnique'] and row['visibility']['labelsMapped'],'relationship caption mapping'
                         assert not row['visibility']['unknown'],'unknown marker measurement'
