@@ -113,6 +113,51 @@ def baseline_for_stage(name, current_core):
     return {"role": "current-build", "version": VERSION, "coreSHA256": current_core}
 
 
+def artifact_paths_for_stage(name):
+    """Declare the receipt consumed by later reports for every required stage."""
+    kind, engine = name.rsplit("-", 1)
+    if engine not in ENGINES:
+        raise ValueError("Unknown acceptance stage: " + name)
+    if kind in (
+        "sequence-caption-space", "er-branch-fit", "er-cell-padding", "box-padding",
+        "timeline-title-clearance", "sequence-caption-replies", "class-authored-titles",
+        "native-provider-errors", "request-isolation",
+    ):
+        return (f"{kind}/{engine}/{kind}-{engine}.json",)
+    if kind == "module":
+        return (f"module/module-{engine}.json",)
+    if kind == "example":
+        return (f"example/{engine}/browser-example-{engine}.json",)
+    if kind == "runtime":
+        return (f"runtime-{engine}.json",)
+    if kind == "catalogue":
+        return (f"development-{engine}.json",)
+    if kind == "catalogue-comparison":
+        return (f"catalogue-comparison-{engine}.json",)
+    raise ValueError("Unknown acceptance stage: " + name)
+
+
+def capture_stage_artifacts(name, output):
+    identities = {}
+    for relative in artifact_paths_for_stage(name):
+        path = output / relative
+        if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(output):
+            raise ValueError("Stage did not produce its regular receipt: " + relative)
+        if not isinstance(json.loads(path.read_text()), dict):
+            raise ValueError("Stage receipt is not a JSON object: " + relative)
+        identities[relative] = digest(path)
+    return identities
+
+
+def unchanged_stage_artifacts(output, steps):
+    for step in steps:
+        if step["status"] != "passed":
+            continue
+        if capture_stage_artifacts(step["name"], output) != step.get("artifactsSHA256"):
+            return False
+    return True
+
+
 def bind_baselines(previous, rc30_regression, regression, engines, paths, identities):
     if digest(previous / "zugumi.js") != RC31_CORE:
         raise ValueError("The exact final RC31 browser distribution is required")
@@ -241,6 +286,8 @@ def main():
             active = None
             if not unchanged_inputs(paths, identities, source_names):
                 raise RuntimeError("Acceptance inputs changed; rebuild and start a new run")
+            if not unchanged_stage_artifacts(output, record["steps"]):
+                raise RuntimeError("An accepted stage receipt changed; start a new run")
             print("START", name, flush=True)
             log = logs / f"{name}.log"
             active = dict(
@@ -260,6 +307,9 @@ def main():
                 return result.returncode
             if not unchanged_inputs(paths, identities, source_names):
                 raise RuntimeError("Acceptance inputs changed during " + name)
+            if not unchanged_stage_artifacts(output, record["steps"]):
+                raise RuntimeError("An accepted stage receipt changed during " + name)
+            active["artifactsSHA256"] = capture_stage_artifacts(name, output)
             active["status"] = "passed"
             write_receipt(receipt, record)
             print("PASS", name, flush=True)

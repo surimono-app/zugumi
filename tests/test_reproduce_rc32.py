@@ -100,6 +100,15 @@ class ReproduceRc32Tests(unittest.TestCase):
             if command[0] == "git":
                 return execute(command, **kwargs)
             commands.append(command)
+            target = Path(command[command.index("--output") + 1])
+            if target.suffix != ".json":
+                engine = command[command.index("--browser") + 1]
+                producer = Path(command[1]).stem.removeprefix("inspect_").replace("_", "-")
+                if producer == "module-browser":
+                    producer = "module"
+                target /= producer + "-" + engine + ".json"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps({"fictionalProducer": Path(command[1]).name}))
             if action is not None:
                 return action(command, **kwargs)
             return subprocess.CompletedProcess(command, 0)
@@ -146,6 +155,68 @@ class ReproduceRc32Tests(unittest.TestCase):
         self.assertTrue(all(step["status"] == "passed" for step in record["steps"]))
         self.assertTrue(record["fullAcceptanceRequested"])
         self.assertTrue(record["completeAcceptance"])
+        paths = set()
+        for step in record["steps"]:
+            artifacts = step["artifactsSHA256"]
+            self.assertEqual(set(artifacts), set(runner.artifact_paths_for_stage(step["name"])))
+            self.assertTrue(paths.isdisjoint(artifacts))
+            paths.update(artifacts)
+        self.assertEqual(len(paths), 28)
+
+    def test_successful_exit_without_its_receipt_is_not_a_passed_stage(self):
+        output = self.root / "missing-receipt"
+        target = output / "sequence-caption-space/chromium/sequence-caption-space-chromium.json"
+
+        def remove_receipt(command, **kwargs):
+            target.unlink()
+            return subprocess.CompletedProcess(command, 0)
+
+        code, commands, record = self.run_fixture(action=remove_receipt, output=output)
+        self.assertEqual((code, len(commands)), (1, 1))
+        self.assertEqual(record["steps"][0]["status"], "failed")
+        self.assertIn("regular receipt", record["error"])
+        self.assertFalse(record["passed"])
+
+    def test_malformed_and_external_receipts_are_rejected(self):
+        for mode in ("malformed", "not-object", "external-symlink"):
+            with self.subTest(mode=mode):
+                output = self.root / mode
+                target = output / "sequence-caption-space/chromium/sequence-caption-space-chromium.json"
+
+                def change_receipt(command, **kwargs):
+                    if mode == "external-symlink":
+                        target.unlink()
+                        target.symlink_to(self.catalogue_paths["chromium"])
+                    else:
+                        target.write_text("invalid JSON" if mode == "malformed" else "[]")
+                    return subprocess.CompletedProcess(command, 0)
+
+                code, commands, record = self.run_fixture(action=change_receipt, output=output)
+                self.assertEqual((code, len(commands)), (1, 1))
+                self.assertFalse(record["passed"])
+                self.assertNotIn("artifactsSHA256", record["steps"][0])
+
+    def test_later_stage_cannot_replace_an_already_accepted_receipt(self):
+        output = self.root / "replaced-receipt"
+        target = output / "sequence-caption-space/chromium/sequence-caption-space-chromium.json"
+        calls = 0
+
+        def replace_receipt(command, **kwargs):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                target.write_text('{"measurements":"replaced after its stage"}')
+            return subprocess.CompletedProcess(command, 0)
+
+        code, commands, record = self.run_fixture(action=replace_receipt, output=output, browsers=())
+        self.assertEqual((code, len(commands)), (1, 2))
+        self.assertIn("accepted stage receipt changed", record["error"])
+        self.assertFalse(record["completeAcceptance"])
+        self.assertEqual([step["status"] for step in record["steps"]], ["passed", "failed"])
+        expected = sha256(json.dumps({"fictionalProducer": "inspect_sequence_caption_space.py"}).encode()).hexdigest()
+        self.assertEqual(record["steps"][0]["artifactsSHA256"], {
+            "sequence-caption-space/chromium/sequence-caption-space-chromium.json": expected,
+        })
 
     def test_focused_probes_use_real_previous_and_current_builds_without_quick_modes(self):
         code, commands, _ = self.run_fixture()
