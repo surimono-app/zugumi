@@ -126,6 +126,15 @@ label {
   gap: 6px;
   font-weight: 600;
 }
+#controls > label {
+  /* WebKit can count a native select's wider menu text as label overflow.
+     Keep that internal overflow local without clipping the page or artwork. */
+  overflow: clip;
+}
+#controls select:focus {
+  /* An inset ring remains visible without relying on overflow-clip-margin. */
+  outline-offset: -3px;
+}
 .view-choice label {
   display: inline-flex;
   align-items: center;

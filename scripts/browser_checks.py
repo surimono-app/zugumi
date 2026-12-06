@@ -4,6 +4,7 @@ import argparse
 from host_browser_checks import check_host_details
 from layout_browser_checks import check_print_details
 from pathlib import Path
+from time import monotonic
 from xml.etree import ElementTree as ET
 from browser_env import comparison_hashes
 from browser_env import (
@@ -318,9 +319,25 @@ def run(strict, browser):
                 page.locator("#status").inner_text(),
             )
             page.set_viewport_size({"width": 390, "height": 844})
-            page.wait_for_function(
-                "document.documentElement.scrollWidth<=innerWidth", timeout=3000
-            )
+            # Poll measured DOM state from the host. wait_for_function compiles
+            # its predicate in the page, which this page's CSP intentionally blocks.
+            deadline = monotonic() + 3
+            while True:
+                viewport = page.locator("html").evaluate(
+                    "root => ({scrollWidth: root.scrollWidth, innerWidth: window.innerWidth})"
+                )
+                if viewport["scrollWidth"] <= viewport["innerWidth"]:
+                    break
+                require(monotonic() < deadline, f"390 px viewport overflow: {viewport}")
+                page.wait_for_timeout(50)
+            return {
+                "viewport": viewport,
+                "status": page.locator("#status").inner_text(),
+                "downloads": [
+                    link.get_attribute("download")
+                    for link in page.locator("a.save:visible").all()
+                ],
+            }
 
         check("比較画面の切り替え、連続操作、390 px画面", ui)
         check("file://・オフラインで外部通信要求0件", lambda: require(not net, net))
