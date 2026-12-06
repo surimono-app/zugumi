@@ -226,7 +226,7 @@ def focused_records(evidence, core, inputs):
                                 str(path) + ": an ER refusal or rollback control failed")
             else:
                 direct = record.get("direct") or {}
-                require(record.get("targetOnly") is False and len(record["cases"]) == 46
+                require(record.get("targetOnly") is False and len(record["cases"]) == 50
                         and direct.get("passed") is True and direct.get("failures") == []
                         and len(direct.get("cases", [])) == 14
                         and all(row.get("passed") is True for row in direct["cases"]),

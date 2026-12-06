@@ -79,7 +79,7 @@ class Rc31ReportTests(unittest.TestCase):
                                                     "ink": {side: box+.5 for side in report.SIDES}}])
                             pair[phase] = row
                         record["cases"][key] = pair
-                count = 53 if kind == "er" else 46
+                count = 53 if kind == "er" else 50
                 for index in range(count-len(record["cases"])):
                     record["cases"][f"unchanged-control-{index}"] = {
                         "before": {"ok": True, "fits": True}, "after": {"ok": True, "fits": True},
