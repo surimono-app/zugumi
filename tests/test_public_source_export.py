@@ -174,6 +174,36 @@ class PublicSourceExportTests(unittest.TestCase):
             self.assertEqual((self.output / "source" / name).read_bytes(), self.files[name])
         self.assertEqual(record, exporter.verify_export(self.output))
 
+    def test_rc31_retains_final_rc30_catalogues_without_selecting_other_historical_receipts(self):
+        self.write("package.json", b'{"version":"0.1.0-rc.31"}')
+        self.write("evidence/rc31/verification.json", b'{"current":true}')
+        expected = {
+            f"evidence/rc30/acceptance-1/development-{engine}.json":
+                json.dumps({"baseline": "final-rc30-" + engine}).encode()
+            for engine in ("chromium", "webkit")
+        }
+        for name, data in expected.items():
+            self.write(name, data)
+        for name in (
+            "evidence/rc30/verification.json", "evidence/rc30/report.json",
+            "evidence/rc30/acceptance-1/acceptance.json",
+            "evidence/rc30/acceptance-1/site-check.json",
+            "evidence/rc30/failed-attempt/development-chromium.json",
+        ):
+            self.write(name, b'{"unselected":true}')
+        self.commit("Advance to RC31 while preserving exact comparison inputs")
+        record = self.export()
+        historical = {name for name in record["files"] if name.startswith("evidence/rc30/")}
+        self.assertEqual(historical, set(expected))
+        self.assertIn("evidence/rc31/verification.json", record["files"])
+        self.assertEqual(record["selection"]["currentReleasePrefix"], "evidence/rc31/")
+        for name, data in expected.items():
+            self.assertEqual((self.output / "source" / name).read_bytes(), data)
+        for engine in ("chromium", "webkit"):
+            name = f"evidence/rc29/acceptance-retry-1/development-{engine}.json"
+            self.assertEqual((self.output / "source" / name).read_bytes(), self.files[name])
+        self.assertEqual(record, exporter.verify_export(self.output))
+
     def test_existing_files_directories_and_symlinks_are_never_overwritten(self):
         for kind in ("file", "directory", "symlink"):
             path = self.root / kind
