@@ -204,6 +204,29 @@ class PublicSourceExportTests(unittest.TestCase):
             self.assertEqual((self.output / "source" / name).read_bytes(), self.files[name])
         self.assertEqual(record, exporter.verify_export(self.output))
 
+    def test_rc32_keeps_exact_rc31_catalogues_without_promoting_other_old_receipts(self):
+        self.write("package.json", b'{"version":"0.1.0-rc.32"}')
+        self.write("evidence/rc32/verification.json", b'{"current":true}')
+        expected = {
+            f"evidence/rc31/acceptance-1/development-{engine}.json":
+                json.dumps({"baseline": "final-rc31-" + engine}).encode()
+            for engine in ("chromium", "webkit")
+        }
+        for name, data in expected.items():
+            self.write(name, data)
+        for name in ("evidence/rc31/verification.json", "evidence/rc31/report.json",
+                     "evidence/rc31/acceptance-1/acceptance.json", "evidence/rc31/failed-attempt/development-chromium.json"):
+            self.write(name, b'{"unselected":true}')
+        self.commit("Advance to RC32 with exact RC31 catalogue inputs")
+        record = self.export()
+        historical = {name for name in record["files"] if name.startswith("evidence/rc31/")}
+        self.assertEqual(historical, set(expected))
+        self.assertIn("evidence/rc32/verification.json", record["files"])
+        self.assertEqual(record["selection"]["currentReleasePrefix"], "evidence/rc32/")
+        for name, data in expected.items():
+            self.assertEqual((self.output / "source" / name).read_bytes(), data)
+        self.assertEqual(record, exporter.verify_export(self.output))
+
     def test_existing_files_directories_and_symlinks_are_never_overwritten(self):
         for kind in ("file", "directory", "symlink"):
             path = self.root / kind

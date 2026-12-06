@@ -312,6 +312,18 @@ class OssHandoffPackageTests(unittest.TestCase):
             hashes[name] = handoff.sha_file(self.repo / name)
         return hashes
 
+    def rc31_catalogues(self, core=None):
+        hashes = {}
+        for engine in ("chromium", "webkit"):
+            name = f"evidence/rc31/acceptance-1/development-{engine}.json"
+            self.write(name, json.dumps({
+                "version": "0.1.0-rc.31", "coreSHA256": core or handoff.RC31_CORE_SHA256,
+                "strictEnvironment": True, "browser": {"engine": engine},
+                "cases": [{"id": "fictional", "minPt": 9}],
+            }))
+            hashes[name] = handoff.sha_file(self.repo / name)
+        return hashes
+
     def test_comparison_distribution_rejects_wrong_license_baseline_without_replacing_deliveries(self):
         comparison = self.baseline_distribution("comparison-dist", b"RC28 before the MIT amendment")
         self.output.mkdir()
@@ -429,7 +441,7 @@ class OssHandoffPackageTests(unittest.TestCase):
 
     def test_future_release_cannot_silently_package_an_outdated_comparison_distribution(self):
         comparison = self.baseline_distribution("outdated-dist", b"fixture old baseline")
-        self.write("package.json", json.dumps({"version": "0.1.0-rc.32"}))
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.33"}))
         self.commit("Unknown next comparison contract")
         with self.assertRaisesRegex(ValueError, "No comparison distribution is pinned"):
             self.package(comparison_dist=comparison)
@@ -556,6 +568,119 @@ class OssHandoffPackageTests(unittest.TestCase):
         regression = self.baseline_distribution("unrequested-regression", b"fixture older core")
         with self.assertRaisesRegex(ValueError, "No historical regression distribution is pinned"):
             self.package(regression_dist=regression)
+        self.assertFalse(self.output.exists())
+
+    def test_rc32_retains_four_independent_baseline_roles_and_original_catalogue_bytes(self):
+        data = {release: f"fixture {release} core".encode() for release in ("rc27", "rc29", "rc30", "rc31")}
+        directories = {release: self.baseline_distribution(release, value) for release, value in data.items()}
+        hashes = {release: hashlib.sha256(value).hexdigest() for release, value in data.items()}
+        catalogues = self.rc31_catalogues(hashes["rc31"])
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.32"}))
+        self.write("evidence/rc32/acceptance.json", '{"completeAcceptance":true}')
+        self.commit("Prepare RC32 with distinct inherited defect controls")
+        with patch.object(handoff, "RC27_CORE_SHA256", hashes["rc27"]), \
+             patch.object(handoff, "RC29_CORE_SHA256", hashes["rc29"]), \
+             patch.object(handoff, "RC30_CORE_SHA256", hashes["rc30"]), \
+             patch.object(handoff, "RC31_CORE_SHA256", hashes["rc31"]), \
+             patch.object(handoff, "RC31_CATALOGUE_SHA256", catalogues):
+            result = self.package(previous_dist=directories["rc27"], comparison_dist=directories["rc31"],
+                                  regression_dist=directories["rc29"], rc30_regression_dist=directories["rc30"])
+        self.assertEqual(result["baseline"]["commit"], self.baseline)
+        for path in self.artifacts("0.1.0-rc.32"):
+            with ZipFile(path) as archive:
+                self.assert_checksums(archive)
+                name = "HANDOFF.json" if path.name.endswith("compact-source.zip") else "MANIFEST.json"
+                record = json.loads(archive.read(name))
+                for key, release in (("baseline", "rc27"), ("comparisonBaseline", "rc31"),
+                                     ("regressionBaseline", "rc29"), ("rc30RegressionBaseline", "rc30")):
+                    self.assertEqual(record[key]["version"], "0.1.0-" + release.replace("rc", "rc."))
+                    self.assertEqual(record[key]["coreSHA256"], hashes[release])
+                self.assertEqual(record["comparisonBaseline"]["catalogueSHA256"], catalogues)
+                self.assertEqual(record["rc30RegressionBaseline"]["stages"],
+                                 ["er-cell-padding", "box-padding", "timeline-title-clearance"])
+                self.assertEqual(record["rc30RegressionBaseline"]["role"], "historical-regression")
+                if name == "HANDOFF.json":
+                    self.assertTrue(record["previousDistributionIncluded"])
+                    self.assertTrue(record["comparisonDistributionIncluded"])
+                    self.assertTrue(record["regressionDistributionIncluded"])
+                    self.assertTrue(record["rc30RegressionDistributionIncluded"])
+                    for release, value in data.items():
+                        self.assertEqual(archive.read(f"baselines/{release}/dist/zugumi.js"), value)
+                    for catalogue, checksum in catalogues.items():
+                        self.assertEqual(hashlib.sha256(archive.read(catalogue)).hexdigest(), checksum)
+                    guide = archive.read("HANDOFF.md").decode()
+                    self.assertIn("--previous-dist baselines/rc31/dist", guide)
+                    self.assertIn("--comparison-dist baselines/rc31/dist", guide)
+                    self.assertIn("--rc30-regression-dist baselines/rc30/dist", guide)
+                    self.assertIn("--regression-dist baselines/rc29/dist", guide)
+                    self.assertIn("scripts/reproduce_rc32.py", guide)
+                    self.assertIn("not new RC32 improvements over RC31", guide)
+
+    def test_rc32_omitted_rc30_control_is_explicit_and_does_not_invent_archive_entries(self):
+        catalogues = self.rc31_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.32"}))
+        self.commit("Prepare RC32 without bundled regression builds")
+        with patch.object(handoff, "RC31_CATALOGUE_SHA256", catalogues):
+            self.package()
+        with ZipFile(self.artifacts("0.1.0-rc.32")[1]) as archive:
+            record = json.loads(archive.read("HANDOFF.json"))
+            self.assertFalse(record["rc30RegressionDistributionIncluded"])
+            self.assertEqual(record["rc30RegressionBaseline"]["coreSHA256"], handoff.RC30_CORE_SHA256)
+            self.assertFalse(any(name.startswith("baselines/rc30/") for name in archive.namelist()))
+            self.assertIn(b"RC30 regression distribution is not included", archive.read("HANDOFF.md"))
+
+    def test_rc32_rejects_swapped_rc30_and_rc31_roles_before_replacing_a_delivery(self):
+        wrong = self.baseline_distribution("wrong-rc30-control", b"fixture RC31 release")
+        catalogues = self.rc31_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.32"}))
+        self.commit("Prepare RC32")
+        self.output.mkdir()
+        for path in self.artifacts("0.1.0-rc.32"):
+            path.write_bytes(b"previous delivery")
+        with patch.object(handoff, "RC31_CATALOGUE_SHA256", catalogues):
+            with self.assertRaisesRegex(ValueError, "RC30 regression.*pinned RC30 core"):
+                self.package(rc30_regression_dist=wrong)
+        self.assertEqual([path.read_bytes() for path in self.artifacts("0.1.0-rc.32")], [b"previous delivery"] * 2)
+
+    def test_rc32_requires_unchanged_rc31_catalogue_measurements(self):
+        catalogues = self.rc31_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.32"}))
+        name = next(iter(catalogues))
+        record = json.loads((self.repo / name).read_text())
+        record["cases"][0]["minPt"] = 12
+        self.write(name, json.dumps(record))
+        self.commit("Changed RC31 historical measurement")
+        with patch.object(handoff, "RC31_CATALOGUE_SHA256", catalogues):
+            with self.assertRaisesRegex(ValueError, "comparison catalogue differs"):
+                self.package()
+        self.assertFalse(self.output.exists())
+
+    def test_rc32_rc30_control_mutation_preserves_previous_deliveries(self):
+        data = b"fixture stable RC30 core"
+        directory = self.baseline_distribution("rc30-changing", data)
+        catalogues = self.rc31_catalogues()
+        self.write("package.json", json.dumps({"version": "0.1.0-rc.32"}))
+        self.commit("Prepare RC32")
+        self.output.mkdir()
+        for path in self.artifacts("0.1.0-rc.32"):
+            path.write_bytes(b"previous delivery")
+        create = handoff.create_bundle
+
+        def changed(*args, **kwargs):
+            (directory / "zugumi.js").write_bytes(b"mutated after validation")
+            return create(*args, **kwargs)
+
+        with patch.object(handoff, "RC30_CORE_SHA256", hashlib.sha256(data).hexdigest()), \
+             patch.object(handoff, "RC31_CATALOGUE_SHA256", catalogues), \
+             patch.object(handoff, "create_bundle", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "Input changed while packaging: baselines/rc30"):
+                self.package(rc30_regression_dist=directory)
+        self.assertEqual([path.read_bytes() for path in self.artifacts("0.1.0-rc.32")], [b"previous delivery"] * 2)
+
+    def test_other_releases_cannot_accept_an_unpinned_rc30_regression_distribution(self):
+        directory = self.baseline_distribution("unrequested-rc30", b"fixture RC30")
+        with self.assertRaisesRegex(ValueError, "No RC30 regression distribution is pinned"):
+            self.package(rc30_regression_dist=directory)
         self.assertFalse(self.output.exists())
 
     def test_baseline_mutation_after_validation_keeps_previous_deliveries_and_removes_staging(self):
