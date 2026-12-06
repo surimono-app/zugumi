@@ -1,0 +1,809 @@
+{
+  "kind": "rc30-review",
+  "version": "0.1.0-rc.30",
+  "coreSHA256": "d566c38989851120d051a3544757e7cde05324495ed7d88da371f61cc81b8aec",
+  "baselineCoreSHA256": "6e990490a0202ba707c8e0cccbc3564d2bc5de5f97daca31db78cb9e88df5508",
+  "inputsSHA256": {
+    "evidence/rc30/acceptance-1/acceptance.json": "f3c9e71551c59f1790d2f2c590b42ac338d58b0da213d446982d054066f68098",
+    "evidence/rc30/acceptance-1/catalogue-comparison-chromium.json": "21129a85bb19991599a034cac0dccfe7a856e6b5c46f1ac636766229635d72c0",
+    "evidence/rc29/acceptance-retry-1/development-chromium.json": "55aa2e0c2d3048d518e0024afb980b2e98c121632785b78d8d24cb6564d2672b",
+    "evidence/rc30/acceptance-1/development-chromium.json": "2f2ba69ac118507c180d28f0d448c19dc13acc493664c2ebe69326af38c090b6",
+    "evidence/rc30/acceptance-1/catalogue-comparison-webkit.json": "de5bae3f3daa143b4afb3ba93eeaaf5f206e5b776ce7b865a280b3a3e7e26ccf",
+    "evidence/rc29/acceptance-retry-1/development-webkit.json": "ca3977a54adfd3ce65f72867c508274e515cd3a050f4110b9b1f63e3a2013677",
+    "evidence/rc30/acceptance-1/development-webkit.json": "1d50a9bac74ca37cfe7d73ea76bf69d249865633f31a97c9cc4431a3ce0968d7",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/chromium/sequence-caption-replies-chromium.json": "bafd27edf1d4bc74e2fd9b982ec7a637e887d2959ae301a14da6fae63f629954",
+    "evidence/rc30/acceptance-1/class-authored-titles/chromium/class-authored-titles-chromium.json": "c3832124d4db34bb8230eef7b61f982a99fb5401e0d221b29d8ef15bab99a35c",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/webkit/sequence-caption-replies-webkit.json": "13e86c512edefa191324c3ca085d9fda376794913c089295f80a735666b170d3",
+    "evidence/rc30/acceptance-1/class-authored-titles/webkit/class-authored-titles-webkit.json": "622d00fcb7171f5484808ed65c8e52e23eb9c2c1f2ab78c4726c7288e31added",
+    "fixtures/sequence-lane-cases/seq-lane-left-both.mmd": "c816b4b6f000ac4570284ed6ddabc2873aa0d4937c967ceb7f74ee048df0557a",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/chromium/svg/seq-lane-left-both-A4-auto-before.svg": "149ab22b01c33dc7bf0e84d747dee08e139dbf7e2fb24fc5e5de00333e45dd84",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/chromium/svg/seq-lane-left-both-A4-auto-after.svg": "654b06adc81439abbc47586a4e26c316d6a40438b3ddf160e163423293271296",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/chromium/svg/seq-lane-left-both-A5-auto-before.svg": "04bab81302a241ca1058fe9546abccc8f0212831081781f211884889e2a90b69",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/chromium/svg/seq-lane-left-both-A5-auto-after.svg": "1b0f6657fd81b4039e97c7e06da5c54d4ea625cfae5010dbc6ae7d717f044f7d",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/webkit/svg/seq-lane-left-both-A4-auto-before.svg": "8ea74bfa92824304c19bab3f3b9019a15a97d5f5e782517d4225a3355029c15b",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/webkit/svg/seq-lane-left-both-A4-auto-after.svg": "6fed7878ff7d3225625c73e8a1b02c1fe7059d1a123e38fabda35d1ee17ffb67",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/webkit/svg/seq-lane-left-both-A5-auto-before.svg": "f5475648989d1ef16f7ea6a38655159ba786f6aa5dce5bea4929e1edc992aa56",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/webkit/svg/seq-lane-left-both-A5-auto-after.svg": "52b720db20735a77210958bdb202725d821bd9534fa79fa160703397aad41820",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/chromium/svg/whole-word-reply-A4-auto-before.svg": "cd26dc61f3b2e865a5f21b6779647658b7db623cafec2a9c3af1a69ad06959b0",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/chromium/svg/whole-word-reply-A4-auto-after.svg": "bfbc685e83f88d39e4d654fed232bdc7bac081d2c0900f874405a84c86b8b29d",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/chromium/svg/whole-word-reply-A5-auto-before.svg": "6a2c3c1183edee8fc05fb9c0996a888ce780b27ea030dcdca79451b32a56232f",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/chromium/svg/whole-word-reply-A5-auto-after.svg": "0fc8b6432211ad47f5c87e8ca25af36930a89148530813140146b3e4b0724eb8",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/webkit/svg/whole-word-reply-A4-auto-before.svg": "7935645eaef31d206e739e2840bffe2a381df8c455ba970b937f24cd2a86acff",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/webkit/svg/whole-word-reply-A4-auto-after.svg": "7c4c1ddfbb71f12111bfd1bc6b257b0af9b35c649898605a3fc3f9ea41d71506",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/webkit/svg/whole-word-reply-A5-auto-before.svg": "cee518735dc2ada1b688ef31098270170ac5f2c146591030f7af8407a132fa7f",
+    "evidence/rc30/acceptance-1/sequence-caption-replies/webkit/svg/whole-word-reply-A5-auto-after.svg": "51eb92725378ff99f79938075bca44351e9949c43850ddf18c2810ba50449c4f",
+    "fixtures/rc30-class-cases/authored-chain.mmd": "1b10fb3e8cfc282a330d8a6a68e711b4be6c5a99f04d1a741f5d354ed638102d",
+    "evidence/rc30/acceptance-1/class-authored-titles/chromium/authored-lr-A4-before-chromium.svg": "31c74126de0b566be302bbf5b4563aff1355b13fe5388f77e28f6d5610c36c1d",
+    "evidence/rc30/acceptance-1/class-authored-titles/chromium/authored-lr-A4-after-chromium.svg": "2b88918aa957d1cd18c03d2e94c2df779493160e26a969cf5e4ca7be73460b9f",
+    "evidence/rc30/acceptance-1/class-authored-titles/chromium/authored-lr-A5-before-chromium.svg": "38d859e41b7f91b9eb7553c876462fd6d91445ad2af795235ab67bc2f1c77e79",
+    "evidence/rc30/acceptance-1/class-authored-titles/chromium/authored-lr-A5-after-chromium.svg": "f32e29b97b95d04524a56957032b3e35e798469f84429b828f9d71e009b03d1e",
+    "evidence/rc30/acceptance-1/class-authored-titles/webkit/authored-lr-A4-before-webkit.svg": "0ddb6070a29fb51aa7cbac46cfe582664fe2678c638388a334cca5ea35f6fa1a",
+    "evidence/rc30/acceptance-1/class-authored-titles/webkit/authored-lr-A4-after-webkit.svg": "315b8d37713ffc3bdb08a07b63847583e22157ea1b6f0deedf08da216f7ec240",
+    "evidence/rc30/acceptance-1/class-authored-titles/webkit/authored-lr-A5-before-webkit.svg": "d48f3b404d340c2868585b8b4078177d6ad24b18f1bcd3c82c7882637775a336",
+    "evidence/rc30/acceptance-1/class-authored-titles/webkit/authored-lr-A5-after-webkit.svg": "5a75bc457a4a54a3efcdc2a717012cc80fbee130b1d81d022b58b7cc6e5bcfc4",
+    "fixtures/rc30-class-cases/japanese-chain.mmd": "451058b03b8f4621255c09a2e0740b8100978068d67f855b78d9eecce6f2c5ad",
+    "evidence/rc30/acceptance-1/class-authored-titles/chromium/authored-japanese-A4-before-chromium.svg": "a50ebd7bb8c224947a99bc6ffe9a80250460c5d29975eeb08e62e10b8c752407",
+    "evidence/rc30/acceptance-1/class-authored-titles/chromium/authored-japanese-A4-after-chromium.svg": "326cfdb471bc6f3f40e9f0af2a7d2f88841ea9f831e18dec2a250c0173375ff0",
+    "evidence/rc30/acceptance-1/class-authored-titles/chromium/authored-japanese-A5-before-chromium.svg": "9e9b5f009cff8f50cd6e163b25e1f7c9daf47c958f46d4ba879de8b9fb7b798f",
+    "evidence/rc30/acceptance-1/class-authored-titles/chromium/authored-japanese-A5-after-chromium.svg": "5561e3709e265b65be993d3c5b6844d0b179b56ea116531f8bc1f9b9466e2300",
+    "evidence/rc30/acceptance-1/class-authored-titles/webkit/authored-japanese-A4-before-webkit.svg": "89781cf9bb9af519f62567f12e2a08a034231d7b74adadd8bab7761d170721fe",
+    "evidence/rc30/acceptance-1/class-authored-titles/webkit/authored-japanese-A4-after-webkit.svg": "a7137262c25c68734afef930d11b552609be32c42c6fb52cfe91ce0284b0db85",
+    "evidence/rc30/acceptance-1/class-authored-titles/webkit/authored-japanese-A5-before-webkit.svg": "a996b58ffaac4403efb62bdd1b6d001dbdaba3aaada0a8692abb785c64e2c217",
+    "evidence/rc30/acceptance-1/class-authored-titles/webkit/authored-japanese-A5-after-webkit.svg": "ca171836e7c91ee0d0f3c5c026dbd93523480c9d5d58876da8f77a1a6f5e21be",
+    "evidence/rc30/proofs.json": "f22a66c5aac33527eec7f4cc642e81fde93a1e02b1015f148749ab56e70fe7b3"
+  },
+  "generatorSHA256": "a2816ca93a0fd1d24f38604cfdaf6b68409dd1a93379c0f3ee5d0a00e63abb7b",
+  "selected": [
+    {
+      "id": "sequence-left-caption",
+      "title": "Left-hand conditions clear their activations",
+      "note": "Unused participant spacing makes room for natural identifier rows. The distant check and reply move within their unchanged arrows. Both paper sizes keep their text size and diagram width.",
+      "source": "figures/sequence-left-caption.mmd",
+      "sourcePath": "fixtures/sequence-lane-cases/seq-lane-left-both.mmd",
+      "sourceSHA256": "c816b4b6f000ac4570284ed6ddabc2873aa0d4937c967ceb7f74ee048df0557a",
+      "replacements": {},
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/sequence-left-caption-chromium-A4-before.svg",
+              "rawSvgSHA256": "149ab22b01c33dc7bf0e84d747dee08e139dbf7e2fb24fc5e5de00333e45dd84",
+              "svgSHA256": "554860e310399c69592d9cb0ff7ff6d0dd8b5abace0562412afc988951b71063",
+              "widthPt": 451.5,
+              "heightPt": 604.5,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 7,
+              "wordSplits": 1,
+              "messageContacts": 0
+            },
+            "after": {
+              "file": "figures/sequence-left-caption-chromium-A4-after.svg",
+              "rawSvgSHA256": "654b06adc81439abbc47586a4e26c316d6a40438b3ddf160e163423293271296",
+              "svgSHA256": "47a8ef3ff8d795c21a8466d541247340513c6ce5db9ab341b916f2e2e2206edc",
+              "widthPt": 451.5,
+              "heightPt": 512.7421875,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [],
+              "captionContacts": 0,
+              "wordSplits": 0,
+              "messageContacts": 0
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/sequence-left-caption-chromium-A5-before.svg",
+              "rawSvgSHA256": "04bab81302a241ca1058fe9546abccc8f0212831081781f211884889e2a90b69",
+              "svgSHA256": "930e2db9283c07c221aaf0163d915119d33df878b4891800238fec2417f40fd9",
+              "widthPt": 334.48818897637796,
+              "heightPt": 447.83634603814056,
+              "minPt": 8.889741859585898,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 6,
+              "wordSplits": 1,
+              "messageContacts": 0
+            },
+            "after": {
+              "file": "figures/sequence-left-caption-chromium-A5-after.svg",
+              "rawSvgSHA256": "1b0f6657fd81b4039e97c7e06da5c54d4ea625cfae5010dbc6ae7d717f044f7d",
+              "svgSHA256": "5d119da3e6cd51d9797e47584c5f9000ca4ea19ec30444954e5337b53a012e65",
+              "widthPt": 334.48818897637796,
+              "heightPt": 379.85870588850815,
+              "minPt": 8.889741859585898,
+              "fits": true,
+              "diagnostics": [],
+              "captionContacts": 0,
+              "wordSplits": 0,
+              "messageContacts": 0
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/sequence-left-caption-webkit-A4-before.svg",
+              "rawSvgSHA256": "8ea74bfa92824304c19bab3f3b9019a15a97d5f5e782517d4225a3355029c15b",
+              "svgSHA256": "9a2ded089fca8c52ae668d1cb2a22f5d6a2644e64c95f663301eab9d47623ff4",
+              "widthPt": 451.5,
+              "heightPt": 586.5,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 7,
+              "wordSplits": 1,
+              "messageContacts": 0
+            },
+            "after": {
+              "file": "figures/sequence-left-caption-webkit-A4-after.svg",
+              "rawSvgSHA256": "6fed7878ff7d3225625c73e8a1b02c1fe7059d1a123e38fabda35d1ee17ffb67",
+              "svgSHA256": "69d6076cf48ed455594a56c9ceda930941213ad62b3dd0881dce80ec83fceec4",
+              "widthPt": 451.5,
+              "heightPt": 534.4921875,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [],
+              "captionContacts": 0,
+              "wordSplits": 0,
+              "messageContacts": 0
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/sequence-left-caption-webkit-A5-before.svg",
+              "rawSvgSHA256": "f5475648989d1ef16f7ea6a38655159ba786f6aa5dce5bea4929e1edc992aa56",
+              "svgSHA256": "c5c261942543b21402a8616d1bc2059bd3117774837cf44efbfef748d6fe335f",
+              "widthPt": 334.48818897637796,
+              "heightPt": 434.5012687367567,
+              "minPt": 8.889741859585898,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 1 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 6,
+              "wordSplits": 1,
+              "messageContacts": 0
+            },
+            "after": {
+              "file": "figures/sequence-left-caption-webkit-A5-after.svg",
+              "rawSvgSHA256": "52b720db20735a77210958bdb202725d821bd9534fa79fa160703397aad41820",
+              "svgSHA256": "0d4f884e3aded7d4c7ecd575b320628a2627ca844e26a8ae35664a2bd3bc5782",
+              "widthPt": 334.48818897637796,
+              "heightPt": 395.97192429434693,
+              "minPt": 8.889741859585898,
+              "fits": true,
+              "diagnostics": [],
+              "captionContacts": 0,
+              "wordSplits": 0,
+              "messageContacts": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sequence-whole-word",
+      "title": "Whole words use the recovered reply space",
+      "note": "On A5, the lowercase words fit without splitting and the distant messages remain clear. The A4 drawing is an unchanged control: its existing caption contacts and readability diagnostic remain visible.",
+      "source": "figures/sequence-whole-word.mmd",
+      "sourcePath": "fixtures/sequence-lane-cases/seq-lane-left-both.mmd",
+      "sourceSHA256": "f0ca228a76e531c01700661d6cbb7096d16c45b36aa4d835f4e52a655acd343d",
+      "replacements": {
+        "ReservationService": "reservationsservice",
+        "ReconciliationService": "reconciliationservice"
+      },
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/sequence-whole-word-chromium-A4-before.svg",
+              "rawSvgSHA256": "cd26dc61f3b2e865a5f21b6779647658b7db623cafec2a9c3af1a69ad06959b0",
+              "svgSHA256": "c25e6a6a50b3601dd26c4dae0ea0e48f46e72477c06a9f3e4be042635efe8076",
+              "widthPt": 451.5,
+              "heightPt": 604.5,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 2 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 9,
+              "wordSplits": 2,
+              "messageContacts": 0
+            },
+            "after": {
+              "file": "figures/sequence-whole-word-chromium-A4-after.svg",
+              "rawSvgSHA256": "bfbc685e83f88d39e4d654fed232bdc7bac081d2c0900f874405a84c86b8b29d",
+              "svgSHA256": "c39a1bba6a8604646f3ef5ab5311c86336f3b26786945fbe4de380f784c389fa",
+              "widthPt": 451.5,
+              "heightPt": 604.5,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 2 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 9,
+              "wordSplits": 2,
+              "messageContacts": 0
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/sequence-whole-word-chromium-A5-before.svg",
+              "rawSvgSHA256": "6a2c3c1183edee8fc05fb9c0996a888ce780b27ea030dcdca79451b32a56232f",
+              "svgSHA256": "079f3fba8cbeea16bd3334ef4ca71612f5d87a648ceb9fab078eb2af651eb6c0",
+              "widthPt": 334.48818897637796,
+              "heightPt": 447.83634603814056,
+              "minPt": 8.889741859585898,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 2 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 8,
+              "wordSplits": 2,
+              "messageContacts": 0
+            },
+            "after": {
+              "file": "figures/sequence-whole-word-chromium-A5-after.svg",
+              "rawSvgSHA256": "0fc8b6432211ad47f5c87e8ca25af36930a89148530813140146b3e4b0724eb8",
+              "svgSHA256": "8bc6c1f2b72a0b87943bf44008fcbb430b57c6c7ff545e4e3c07576d25f9437a",
+              "widthPt": 256.5013732910156,
+              "heightPt": 327,
+              "minPt": 8.99995181460831,
+              "fits": true,
+              "diagnostics": [],
+              "captionContacts": 0,
+              "wordSplits": 0,
+              "messageContacts": 0
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/sequence-whole-word-webkit-A4-before.svg",
+              "rawSvgSHA256": "7935645eaef31d206e739e2840bffe2a381df8c455ba970b937f24cd2a86acff",
+              "svgSHA256": "8e87042a628e905ac5d24b25249e43b75b1eabc233128bb9a5e0670a1519f286",
+              "widthPt": 451.5,
+              "heightPt": 604.5,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 2 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 9,
+              "wordSplits": 2,
+              "messageContacts": 0
+            },
+            "after": {
+              "file": "figures/sequence-whole-word-webkit-A4-after.svg",
+              "rawSvgSHA256": "7c4c1ddfbb71f12111bfd1bc6b257b0af9b35c649898605a3fc3f9ea41d71506",
+              "svgSHA256": "80c330e214fa62e198a942ebdd225ce94cdac9522d8f22411500ebfcf7cbcd82",
+              "widthPt": 451.5,
+              "heightPt": 604.5,
+              "minPt": 12,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 2 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 9,
+              "wordSplits": 2,
+              "messageContacts": 0
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/sequence-whole-word-webkit-A5-before.svg",
+              "rawSvgSHA256": "cee518735dc2ada1b688ef31098270170ac5f2c146591030f7af8407a132fa7f",
+              "svgSHA256": "85cc5ee4907a76e839ece7bda6b4edd1e461680a9660276727662c3cad10d33c",
+              "widthPt": 334.48818897637796,
+              "heightPt": 447.83634603814056,
+              "minPt": 8.889741859585898,
+              "fits": true,
+              "diagnostics": [
+                {
+                  "code": "native-label-readability",
+                  "path": "nativeLayout.readability",
+                  "message": "自動改行による単語の分断が 2 箇所、1文字ずつ3行以上続くラベルが 0 件あります。図を拡大して確認し、必要に応じて用紙を広げるか原稿で改行位置を指定してください。",
+                  "engine": "print"
+                }
+              ],
+              "captionContacts": 8,
+              "wordSplits": 2,
+              "messageContacts": 0
+            },
+            "after": {
+              "file": "figures/sequence-whole-word-webkit-A5-after.svg",
+              "rawSvgSHA256": "51eb92725378ff99f79938075bca44351e9949c43850ddf18c2810ba50449c4f",
+              "svgSHA256": "585326651654555a65cc93a6d0eb221309ae07deaf20b5b56e9cd93a1d9e07ea",
+              "widthPt": 255.75137329101562,
+              "heightPt": 327,
+              "minPt": 8.999951673302938,
+              "fits": true,
+              "diagnostics": [],
+              "captionContacts": 0,
+              "wordSplits": 0,
+              "messageContacts": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "class-authored-heading",
+      "title": "Class headings retain their authored rows",
+      "note": "The Access / Request heading keeps its exact two rows and painted spans. Long members use the existing bounded class-chain layout, preserving compartments, relationship endpoints and arrowheads.",
+      "source": "figures/class-authored-heading.mmd",
+      "sourcePath": "fixtures/rc30-class-cases/authored-chain.mmd",
+      "sourceSHA256": "1b10fb3e8cfc282a330d8a6a68e711b4be6c5a99f04d1a741f5d354ed638102d",
+      "replacements": {},
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/class-authored-heading-chromium-A4-before.svg",
+              "rawSvgSHA256": "31c74126de0b566be302bbf5b4563aff1355b13fe5388f77e28f6d5610c36c1d",
+              "svgSHA256": "11a2de5dea9dfc61f597e3f239c343a998cdda5d54a5d2bf89cebdacfc6390cd",
+              "widthPt": 558.5664062500001,
+              "heightPt": 74.53333536783856,
+              "minPt": 8,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 510.23622047244095,
+                  "actual": 558.5664062500001,
+                  "message": "配置の幅は 197.0 mm、本文は 180.0 mmです。超過は 17.0 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "Access",
+                  "Request"
+                ]
+              ]
+            },
+            "after": {
+              "file": "figures/class-authored-heading-chromium-A4-after.svg",
+              "rawSvgSHA256": "2b88918aa957d1cd18c03d2e94c2df779493160e26a969cf5e4ca7be73460b9f",
+              "svgSHA256": "5b8330c6f4b07f0026d6879bb40cb8be017bc762efa0c7db31e028528ffae1c9",
+              "widthPt": 447.42901611328125,
+              "heightPt": 93.90107345581055,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "Access",
+                  "Request"
+                ]
+              ]
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/class-authored-heading-chromium-A5-before.svg",
+              "rawSvgSHA256": "38d859e41b7f91b9eb7553c876462fd6d91445ad2af795235ab67bc2f1c77e79",
+              "svgSHA256": "906c8b6b255ce6c2d615ed8d08bbc1c1ec48fad3b2f9e704d37f6f3ea5567c85",
+              "widthPt": 558.5664062500001,
+              "heightPt": 74.53333536783856,
+              "minPt": 8,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 334.48818897637796,
+                  "actual": 558.5664062500001,
+                  "message": "配置の幅は 197.0 mm、本文は 118.0 mmです。超過は 79.0 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "Access",
+                  "Request"
+                ]
+              ]
+            },
+            "after": {
+              "file": "figures/class-authored-heading-chromium-A5-after.svg",
+              "rawSvgSHA256": "f32e29b97b95d04524a56957032b3e35e798469f84429b828f9d71e009b03d1e",
+              "svgSHA256": "9af9d64e02131e9687138e69b70b343cf299e3297043e8f08a9af751c65f3ae6",
+              "widthPt": 299.3185501098633,
+              "heightPt": 142.5010871887207,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "Access",
+                  "Request"
+                ]
+              ]
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/class-authored-heading-webkit-A4-before.svg",
+              "rawSvgSHA256": "0ddb6070a29fb51aa7cbac46cfe582664fe2678c638388a334cca5ea35f6fa1a",
+              "svgSHA256": "7391f23832d1b01bd91380b57dd273c6e0c4800048ca97981354ee4bd2c9400e",
+              "widthPt": 556.8125,
+              "heightPt": 74.55208333333333,
+              "minPt": 8,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 510.23622047244095,
+                  "actual": 556.8125,
+                  "message": "配置の幅は 196.4 mm、本文は 180.0 mmです。超過は 16.4 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "Access",
+                  "Request"
+                ]
+              ]
+            },
+            "after": {
+              "file": "figures/class-authored-heading-webkit-A4-after.svg",
+              "rawSvgSHA256": "315b8d37713ffc3bdb08a07b63847583e22157ea1b6f0deedf08da216f7ec240",
+              "svgSHA256": "308f1b925926c6bf706e2a16deee0b191b5a61ae375815ac43d42eccdd03236f",
+              "widthPt": 446.71875,
+              "heightPt": 93.90234375,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "Access",
+                  "Request"
+                ]
+              ]
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/class-authored-heading-webkit-A5-before.svg",
+              "rawSvgSHA256": "d48f3b404d340c2868585b8b4078177d6ad24b18f1bcd3c82c7882637775a336",
+              "svgSHA256": "a00e324fe1490fcb4b2959ddb848cd4e01c5fd505c0340e34cd631f867b2b8cc",
+              "widthPt": 556.8125,
+              "heightPt": 74.55208333333333,
+              "minPt": 8,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 334.48818897637796,
+                  "actual": 556.8125,
+                  "message": "配置の幅は 196.4 mm、本文は 118.0 mmです。超過は 78.4 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "Access",
+                  "Request"
+                ]
+              ]
+            },
+            "after": {
+              "file": "figures/class-authored-heading-webkit-A5-after.svg",
+              "rawSvgSHA256": "5a75bc457a4a54a3efcdc2a717012cc80fbee130b1d81d022b58b7cc6e5bcfc4",
+              "svgSHA256": "2d04f5e661d2e4224879aee22e76207db4a991e858229a2a35e8af3a9ede2606",
+              "widthPt": 298.4296875,
+              "heightPt": 142.51171875,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "Access",
+                  "Request"
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "class-japanese-heading",
+      "title": "Japanese class headings keep the same line breaks",
+      "note": "The same source-bound heading rule applies to Japanese text. Measured heading width is reserved before the surrounding class compartments are laid out.",
+      "source": "figures/class-japanese-heading.mmd",
+      "sourcePath": "fixtures/rc30-class-cases/japanese-chain.mmd",
+      "sourceSHA256": "451058b03b8f4621255c09a2e0740b8100978068d67f855b78d9eecce6f2c5ad",
+      "replacements": {},
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/class-japanese-heading-chromium-A4-before.svg",
+              "rawSvgSHA256": "a50ebd7bb8c224947a99bc6ffe9a80250460c5d29975eeb08e62e10b8c752407",
+              "svgSHA256": "2e8933db693960d8f98bf81fcfc784cefd8f81c4e0d51ed1bf7fb956b05813ff",
+              "widthPt": 553.5455729166667,
+              "heightPt": 74.53333536783856,
+              "minPt": 8,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 510.23622047244095,
+                  "actual": 553.5455729166667,
+                  "message": "配置の幅は 195.3 mm、本文は 180.0 mmです。超過は 15.3 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "利用者",
+                  "要求"
+                ]
+              ]
+            },
+            "after": {
+              "file": "figures/class-japanese-heading-chromium-A4-after.svg",
+              "rawSvgSHA256": "326cfdb471bc6f3f40e9f0af2a7d2f88841ea9f831e18dec2a250c0173375ff0",
+              "svgSHA256": "34deafeae3f7ef7acb8f7c58e39ba88a6b357bd50b218c0932c37bbeb72c24ff",
+              "widthPt": 447.42901611328125,
+              "heightPt": 93.90107345581055,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "利用者",
+                  "要求"
+                ]
+              ]
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/class-japanese-heading-chromium-A5-before.svg",
+              "rawSvgSHA256": "9e9b5f009cff8f50cd6e163b25e1f7c9daf47c958f46d4ba879de8b9fb7b798f",
+              "svgSHA256": "f0d401a6600a449ec1419d62b74a843b0bb23088043b0820a03f8b310cb4b5e9",
+              "widthPt": 553.5455729166667,
+              "heightPt": 74.53333536783856,
+              "minPt": 8,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 334.48818897637796,
+                  "actual": 553.5455729166667,
+                  "message": "配置の幅は 195.3 mm、本文は 118.0 mmです。超過は 77.3 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "利用者",
+                  "要求"
+                ]
+              ]
+            },
+            "after": {
+              "file": "figures/class-japanese-heading-chromium-A5-after.svg",
+              "rawSvgSHA256": "5561e3709e265b65be993d3c5b6844d0b179b56ea116531f8bc1f9b9466e2300",
+              "svgSHA256": "c185298f478e2e2010ef72310450a80c61d2c4256d75a960eb259c26a1c6900d",
+              "widthPt": 299.3185501098633,
+              "heightPt": 142.5010871887207,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "利用者",
+                  "要求"
+                ]
+              ]
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/class-japanese-heading-webkit-A4-before.svg",
+              "rawSvgSHA256": "89781cf9bb9af519f62567f12e2a08a034231d7b74adadd8bab7761d170721fe",
+              "svgSHA256": "505b817bbb19b2e692324f6f6e482b556cf4e1d8b29b9d99648f3ce5e2606a7e",
+              "widthPt": 552.7916666666666,
+              "heightPt": 74.55208333333333,
+              "minPt": 8,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 510.23622047244095,
+                  "actual": 552.7916666666666,
+                  "message": "配置の幅は 195.0 mm、本文は 180.0 mmです。超過は 15.0 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "利用者",
+                  "要求"
+                ]
+              ]
+            },
+            "after": {
+              "file": "figures/class-japanese-heading-webkit-A4-after.svg",
+              "rawSvgSHA256": "a7137262c25c68734afef930d11b552609be32c42c6fb52cfe91ce0284b0db85",
+              "svgSHA256": "38794c16cf7a02cb7366ee0cde9e6f7231f3f79787e60c04c49ef39a30cc475c",
+              "widthPt": 446.71875,
+              "heightPt": 93.90234375,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "利用者",
+                  "要求"
+                ]
+              ]
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/class-japanese-heading-webkit-A5-before.svg",
+              "rawSvgSHA256": "a996b58ffaac4403efb62bdd1b6d001dbdaba3aaada0a8692abb785c64e2c217",
+              "svgSHA256": "6839a939773e3e19a790ce5c2caff6f3c8f069b368689338d9a8f33f24f45221",
+              "widthPt": 552.7916666666666,
+              "heightPt": 74.55208333333333,
+              "minPt": 8,
+              "fits": false,
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "path": "paper.widthPt",
+                  "expected": 334.48818897637796,
+                  "actual": 552.7916666666666,
+                  "message": "配置の幅は 195.0 mm、本文は 118.0 mmです。超過は 77.0 mmです。",
+                  "engine": "print"
+                }
+              ],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "利用者",
+                  "要求"
+                ]
+              ]
+            },
+            "after": {
+              "file": "figures/class-japanese-heading-webkit-A5-after.svg",
+              "rawSvgSHA256": "ca171836e7c91ee0d0f3c5c026dbd93523480c9d5d58876da8f77a1a6f5e21be",
+              "svgSHA256": "33d8b9cbdff63fd553ad4f24f102968545c769f4e1346acfef540d43d171bfcb",
+              "widthPt": 298.4296875,
+              "heightPt": 142.51171875,
+              "minPt": 9,
+              "fits": true,
+              "diagnostics": [],
+              "nodeOverlaps": 0,
+              "classIntrusions": 0,
+              "authoredRows": [
+                [
+                  "利用者",
+                  "要求"
+                ]
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "selectedSvgCount": 32,
+  "proofBrowser": "chromium",
+  "summary": {
+    "chromium": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 2,
+      "retainedDiagnosticConditions": 22
+    },
+    "webkit": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 2,
+      "retainedDiagnosticConditions": 21
+    }
+  },
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false
+}
