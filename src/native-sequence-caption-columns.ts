@@ -93,13 +93,33 @@ export function redistributeSequenceCaptionColumns(
   paperWidthPx: number,
   allowPaperShrink = false,
 ): boolean {
-  return redistributeSequenceColumns(
-    svg,
-    source,
-    paperWidthPx,
-    allowPaperShrink,
-    "caption",
-  );
+  if (
+    source.length > 8192 ||
+    !Number.isFinite(paperWidthPx) ||
+    paperWidthPx <= 0
+  )
+    return false;
+  const original = svg.innerHTML;
+  const attributes = [...svg.attributes].map((a) => a.cloneNode() as Attr);
+  try {
+    if (
+      redistributeSequenceColumns(
+        svg,
+        source,
+        paperWidthPx,
+        allowPaperShrink,
+        "caption",
+      )
+    )
+      return true;
+    return retrySequenceCaptionColumns(svg, source, paperWidthPx);
+  } catch {
+    svg.innerHTML = original;
+    for (const attribute of [...svg.attributes])
+      svg.removeAttributeNode(attribute);
+    for (const attribute of attributes) svg.setAttributeNodeNS(attribute);
+    return false;
+  }
 }
 
 /** Translate a verified self curve rigidly. Its control points, terminal
@@ -137,6 +157,131 @@ function messageParticipantContacts(
         pairs.add(`${index}:${otherIndex}`);
   }
   return pairs;
+}
+
+function sequenceColumnTextContacts(
+  elements: SVGGraphicsElement[],
+  ink: Map<SVGGraphicsElement, SequenceMessageBox>,
+  markers: SequenceMessageBox[],
+) {
+  const pairs = new Set<string>();
+  for (const [index, element] of elements.entries()) {
+    if (element.localName !== "text") continue;
+    const label = ink.get(element);
+    if (!label) throw Error("caption column text was not measured");
+    for (const [otherIndex, other] of elements.entries()) {
+      if (index === otherIndex) continue;
+      const bounds = ink.get(other);
+      if (!bounds) throw Error("caption column ink was not measured");
+      if (intersects(label, bounds)) pairs.add(`${index}:${otherIndex}`);
+    }
+    for (const [markerIndex, marker] of markers.entries())
+      if (intersects(label, marker)) pairs.add(`${index}:marker${markerIndex}`);
+  }
+  return pairs;
+}
+
+/** A distant reply can block otherwise useful caption donation. Retry inside
+ * the existing outer width, moving only source-bound message labels along
+ * their arrows. Every glyph/ink pair is checked before accepting the combined
+ * change; the caller restores the entire SVG on any failed postcondition. */
+function retrySequenceCaptionColumns(
+  svg: SVGSVGElement,
+  source: string,
+  paperWidthPx: number,
+) {
+  const parsed = sequenceMessageSource(source);
+  if (
+    !parsed?.frames.length ||
+    /<br\b/iu.test(source) ||
+    parsed.messages.some((message) => message.from === message.to) ||
+    !parsed.messages.some(
+      (message) =>
+        Math.abs(
+          parsed.participants.indexOf(message.from) -
+            parsed.participants.indexOf(message.to),
+        ) > 1,
+    ) ||
+    !identity(svg)
+  )
+    return false;
+  const before = measureSequenceMessageInk(svg);
+  if (!before) return false;
+  const elements = [...before.ink.keys()];
+  const previousPairs = sequenceColumnTextContacts(
+    elements,
+    before.ink,
+    before.markerInk,
+  );
+  const captionPairs = (pairs: Set<string>) =>
+    [...pairs].filter((pair) =>
+      elements[Number(pair.split(":", 1)[0])].matches(
+        "text.loopText,text.sectionTitle",
+      ),
+    ).length;
+  const previousCaptionPairs = captionPairs(previousPairs);
+  if (!previousCaptionPairs) return false;
+  const viewport = svg.viewBox.baseVal;
+  const originalView = [
+    viewport.x,
+    viewport.y,
+    viewport.width,
+    viewport.height,
+  ];
+  if (
+    !redistributeSequenceColumns(
+      svg,
+      source,
+      paperWidthPx,
+      false,
+      "caption",
+      true,
+    )
+  )
+    return false;
+  if (!clearSequenceMessageInk(svg, source))
+    throw Error("caption donation could not clear its distant message");
+  const after = measureSequenceMessageInk(svg);
+  if (
+    !after ||
+    after.ink.size !== before.ink.size ||
+    after.markerInk.length !== before.markerInk.length ||
+    [...after.ink.keys()].some((element, index) => element !== elements[index])
+  )
+    throw Error("caption donation changed the measurable drawing");
+  const nextPairs = sequenceColumnTextContacts(
+    elements,
+    after.ink,
+    after.markerInk,
+  );
+  if (
+    [...nextPairs].some((pair) => !previousPairs.has(pair)) ||
+    captionPairs(nextPairs) >= previousCaptionPairs
+  )
+    throw Error("caption donation did not safely reduce caption contacts");
+  for (const [element, appearance] of before.styles)
+    if (after.appearance(element) !== appearance)
+      throw Error("caption donation changed appearance");
+  for (const [element, bounds] of before.ink) {
+    const moved = after.ink.get(element);
+    if (
+      !moved ||
+      Math.abs(moved.top - bounds.top) > 0.04 ||
+      Math.abs(moved.bottom - bounds.bottom) > 0.04 ||
+      (element.localName !== "line" &&
+        Math.abs(moved.right - moved.left - (bounds.right - bounds.left)) >
+          0.04)
+    )
+      throw Error("caption donation changed time coordinates or rigid widths");
+  }
+  const currentView = svg.viewBox.baseVal;
+  if (
+    [currentView.x, currentView.y, currentView.width, currentView.height].some(
+      (value, index) => Math.abs(value - originalView[index]) > 0.04,
+    )
+  )
+    throw Error("caption donation changed the outer view box");
+  return true;
 }
 
 /** Donate unused actor gaps to an obstructed message without growing the
@@ -262,10 +407,14 @@ function redistributeSequenceColumns(
   paperWidthPx: number,
   allowPaperShrink: boolean,
   purpose: "caption" | "message",
+  repairDistantMessages = false,
 ): boolean {
   const sourceMessages =
-    purpose === "message" ? sequenceMessageSource(source) : undefined;
-  if (purpose === "message" && !sourceMessages) return false;
+    purpose === "message" || repairDistantMessages
+      ? sequenceMessageSource(source)
+      : undefined;
+  if ((purpose === "message" || repairDistantMessages) && !sourceMessages)
+    return false;
   if (
     source.length > 8192 ||
     !Number.isFinite(paperWidthPx) ||
@@ -798,7 +947,7 @@ function redistributeSequenceColumns(
   const viewport = svg.viewBox.baseVal;
   const edges = viewport.width - (centers[centers.length - 1] - centers[0]);
   const maximumSpan =
-    purpose === "message"
+    purpose === "message" || repairDistantMessages
       ? centers[centers.length - 1] - centers[0]
       : Math.max(viewport.width, paperWidthPx * (allowPaperShrink ? 1.12 : 1)) -
         edges;
@@ -860,6 +1009,7 @@ function redistributeSequenceColumns(
     return false;
   // A distant message may pass intermediate lifelines. Reallocating columns
   // must not move a previously clear label onto a different participant line.
+  let needsDistantRepair = false;
   for (const message of purpose === "caption" ? messages : []) {
     if (!message.label) return false;
     const box = message.label.getBBox();
@@ -878,9 +1028,13 @@ function redistributeSequenceColumns(
       const after =
         box.x + dx < plan[index] + stroke &&
         box.x + box.width + dx > plan[index] - stroke;
-      if (after && !before) return false;
+      if (after && !before) {
+        if (!repairDistantMessages) return false;
+        needsDistantRepair = true;
+      }
     }
   }
+  if (repairDistantMessages && !needsDistantRepair) return false;
   const change: { e: Element; a: string; v: string }[] = [];
   const move = (e: Element, a: string, dx: number) => {
     if (e.hasAttribute(a)) {
@@ -964,8 +1118,9 @@ function redistributeSequenceColumns(
   // established whole-word plan. Recheck real message glyphs against every
   // lifeline and activation, including nested endpoint activations, before
   // committing it. Unknown measurements or a new contact restore all geometry.
-  const previousInk = naturalFallback && measureSequenceMessageInk(svg);
-  if (naturalFallback && !previousInk) return false;
+  const previousInk =
+    naturalFallback && !repairDistantMessages && measureSequenceMessageInk(svg);
+  if (naturalFallback && !repairDistantMessages && !previousInk) return false;
   const previousContacts =
     previousInk && messageParticipantContacts(previousInk.ink);
   const restore = naturalFallback
