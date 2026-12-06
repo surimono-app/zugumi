@@ -24,7 +24,8 @@ class AcceptanceIdentityTests(unittest.TestCase):
         self.root_patch.start()
         self.addCleanup(self.root_patch.stop)
         local = ['package.json', 'dist/zugumi.js', 'dist/index.js', 'scripts/reproduce_rc32.py',
-                 'scripts/make_rc32_report.py', 'tests/inspect_sequence_caption_space.py',
+                 'scripts/make_rc32_report.py', 'tests/test_make_rc32_report.py',
+                 'tests/inspect_sequence_caption_space.py',
                  'tests/inspect_er_branch_fit.py', 'src/index.ts']
         for name in local:
             self.write(name, name + '\n')
@@ -75,9 +76,32 @@ class AcceptanceIdentityTests(unittest.TestCase):
         path.write_text(content)
         return path
 
-    def check(self):
+    def check(self, amendment=None):
         (self.evidence/'acceptance.json').write_text(json.dumps(self.receipt))
-        return report.load_acceptance(self.evidence, self.core, {})
+        return report.load_acceptance(self.evidence, self.core, {}, amendment)
+
+    def amendment(self):
+        self.check()
+        changes = {}
+        for name in report.AMENDABLE_REPORT_INPUTS:
+            original = self.root/name
+            archived = self.write('evidence/rc32/report-attempt-1/' + Path(name).name + '.original', original.read_text())
+            original.write_text(original.read_text() + '# Reviewed PDF postprocessing correction\n')
+            changes[name] = dict(beforeSHA256=self.frozen[name], afterSHA256=report.digest(original),
+                                 beforeFile=archived.relative_to(self.root).as_posix())
+        log = self.write('evidence/rc32/report-amendment-tests.log', 'Ran 30 tests in 0.3s\n\nOK\n')
+        self.amendment_value = dict(kind='rc32-report-postprocessing-amendment', schema=1,
+            scope='pdf-visible-character-accounting', reason='Exclude the nonprinting blank-row sentinel only.',
+            acceptanceSHA256=report.digest(self.evidence/'acceptance.json'),
+            acceptanceInputsSHA256=report.acceptance_input_digest(self.frozen),
+            coreSHA256=self.core, moduleSHA256=self.frozen['dist/index.js'], runtimeArchiveSHA256='a'*64,
+            browserAcceptanceRerun=False, changes=changes,
+            validation=dict(command=report.AMENDMENT_TEST_COMMAND, passed=True, exitCode=0, testsRun=30,
+                            log=log.relative_to(self.root).as_posix(), logSHA256=report.digest(log)))
+        return self.save_amendment()
+
+    def save_amendment(self):
+        return self.write('evidence/rc32/report-amendment.json', json.dumps(self.amendment_value))
 
     def test_complete_acceptance_binds_all_three_baselines_and_outputs(self):
         self.assertTrue(self.check()['completeAcceptance'])
@@ -140,6 +164,129 @@ class AcceptanceIdentityTests(unittest.TestCase):
         self.receipt['stageBaselines'][name] = {'role': 'current-build'}
         with self.assertRaisesRegex(ValueError, 'wrong role'):
             self.check()
+
+    def test_explicit_amendment_binds_original_and_current_producers(self):
+        path = self.amendment()
+        original_receipt = (self.evidence/'acceptance.json').read_bytes()
+        result = self.check(path)
+        self.assertEqual((self.evidence/'acceptance.json').read_bytes(), original_receipt)
+        self.assertEqual(result['inputSHA256'], self.frozen)
+        self.assertEqual(result['reportPostprocessingAmendment']['sha256'], report.digest(path))
+        self.assertFalse(result['reportPostprocessingAmendment']['browserAcceptanceRerun'])
+
+    def test_changed_report_without_explicit_amendment_remains_rejected(self):
+        self.amendment()
+        with self.assertRaisesRegex(ValueError, 'accepted input changed'):
+            self.check()
+
+    def test_amendment_identity_and_scope_are_exact(self):
+        self.amendment()
+        original = deepcopy(self.amendment_value)
+        for key, value, error in (
+            ('scope', 'any-input', 'scope'),
+            ('browserAcceptanceRerun', True, 'scope'),
+            ('acceptanceSHA256', '0'*64, 'another acceptance'),
+            ('acceptanceInputsSHA256', '0'*64, 'another acceptance'),
+            ('coreSHA256', '0'*64, 'another runtime'),
+            ('moduleSHA256', '0'*64, 'another runtime'),
+            ('runtimeArchiveSHA256', '0'*64, 'another runtime'),
+        ):
+            with self.subTest(key=key):
+                self.amendment_value = deepcopy(original)
+                self.amendment_value[key] = value
+                with self.assertRaisesRegex(ValueError, error):
+                    self.check(self.save_amendment())
+
+    def test_amendment_cannot_add_or_omit_an_allowed_path(self):
+        self.amendment()
+        original = deepcopy(self.amendment_value)
+        for extra in (True, False):
+            with self.subTest(extra=extra):
+                self.amendment_value = deepcopy(original)
+                changes = self.amendment_value['changes']
+                if extra:
+                    changes['src/index.ts'] = deepcopy(next(iter(changes.values())))
+                else:
+                    del changes['tests/test_make_rc32_report.py']
+                with self.assertRaisesRegex(ValueError, 'two declared'):
+                    self.check(self.save_amendment())
+
+    def test_amendment_old_and_new_hashes_are_exact(self):
+        self.amendment()
+        original = deepcopy(self.amendment_value)
+        for key, error in (('beforeSHA256', 'old input hash'), ('afterSHA256', 'new input hash')):
+            with self.subTest(key=key):
+                self.amendment_value = deepcopy(original)
+                self.amendment_value['changes']['scripts/make_rc32_report.py'][key] = '0'*64
+                with self.assertRaisesRegex(ValueError, error):
+                    self.check(self.save_amendment())
+
+    def test_amendment_cannot_claim_an_unchanged_input(self):
+        self.amendment()
+        change = self.amendment_value['changes']['scripts/make_rc32_report.py']
+        change['afterSHA256'] = change['beforeSHA256']
+        with self.assertRaisesRegex(ValueError, 'specific changed old/new'):
+            self.check(self.save_amendment())
+
+    def test_amendment_requires_retained_original_bytes(self):
+        path = self.amendment()
+        before = self.amendment_value['changes']['scripts/make_rc32_report.py']['beforeFile']
+        (self.root/before).write_text('An unrelated producer')
+        with self.assertRaisesRegex(ValueError, 'Archived original'):
+            self.check(path)
+
+    def test_amendment_original_cannot_escape_repository(self):
+        self.amendment()
+        self.amendment_value['changes']['scripts/make_rc32_report.py']['beforeFile'] = '../outside.py'
+        with self.assertRaisesRegex(ValueError, 'leaves the evidence directory'):
+            self.check(self.save_amendment())
+
+    def test_amendment_requires_the_focused_test_command_and_success(self):
+        self.amendment()
+        original = deepcopy(self.amendment_value)
+        for key, value in (('command', ['echo', 'OK']), ('passed', False), ('exitCode', 1), ('testsRun', 0)):
+            with self.subTest(key=key):
+                self.amendment_value = deepcopy(original)
+                self.amendment_value['validation'][key] = value
+                with self.assertRaisesRegex(ValueError, 'successful focused'):
+                    self.check(self.save_amendment())
+
+    def test_amendment_test_log_hash_and_count_are_verified(self):
+        path = self.amendment()
+        log = self.root/self.amendment_value['validation']['log']
+        log.write_text('Ran 29 tests in 0.3s\n\nOK\n')
+        with self.assertRaisesRegex(ValueError, 'test log changed'):
+            self.check(path)
+        self.amendment_value['validation']['logSHA256'] = report.digest(log)
+        with self.assertRaisesRegex(ValueError, 'test result differs'):
+            self.check(self.save_amendment())
+
+    def test_amendment_never_relaxes_runtime_runner_or_probe_inputs(self):
+        path = self.amendment()
+        for name in ('src/index.ts', 'dist/zugumi.js', 'dist/index.js', 'scripts/reproduce_rc32.py',
+                     'tests/inspect_sequence_caption_space.py', 'tests/inspect_er_branch_fit.py'):
+            with self.subTest(name=name):
+                target = self.root/name
+                before = target.read_bytes()
+                target.write_text('Changed after browser acceptance')
+                try:
+                    with self.assertRaisesRegex(ValueError, 'accepted input changed'):
+                        self.check(path)
+                finally:
+                    target.write_bytes(before)
+
+    def test_amendment_never_relaxes_source_inventory(self):
+        path = self.amendment()
+        self.sources['fixtures/new.mmd'] = self.write('fixtures/new.mmd', 'flowchart LR\nA-->B')
+        with self.assertRaisesRegex(ValueError, 'inventory changed'):
+            self.check(path)
+
+    def test_amendment_never_relaxes_accepted_outputs(self):
+        path = self.amendment()
+        name = next(iter(self.receipt['steps'][0]['artifactsSHA256']))
+        (self.evidence/name).write_text('{"changed":true}')
+        with self.assertRaisesRegex(ValueError, 'accepted output changed'):
+            self.check(path)
 
 
 class FocusedRecordTests(unittest.TestCase):
@@ -230,6 +377,29 @@ class PhysicalMeasurementTests(unittest.TestCase):
                'reopenedPadding': {'complete': True, 'minimumClearancePt': {**sides,'left':1}}}
         with self.assertRaisesRegex(ValueError, 'reopening changed'):
             report.measurements(row, 'er', 'sample')
+
+
+class PrintedCharacterTests(unittest.TestCase):
+    def test_blank_row_placeholder_can_be_absent_from_pdf_extraction(self):
+        self.assertEqual(report.printed_characters('OrderService\n\u200b\nis active', 1),
+                         report.printed_characters('OrderService\nis active', 1))
+
+    def test_unrecognized_zero_width_space_still_counts(self):
+        self.assertEqual(report.printed_characters('A\u200bB') - report.printed_characters('AB'),
+                         {'\u200b': 1})
+        self.assertEqual(report.printed_characters('A\u200b\u200b\u200bB', 2) - report.printed_characters('AB', 2),
+                         {'\u200b': 1})
+
+    def test_visible_text_and_repeated_characters_still_require_full_coverage(self):
+        expected = report.printed_characters('確認: (AAB) → ready?')
+        for missing in ('確', ':', '(', 'A', '→', '?'):
+            with self.subTest(missing=missing):
+                delivered = '確認: (AAB) → ready?'.replace(missing, '', 1)
+                self.assertEqual(expected - report.printed_characters(delivered), {missing: 1})
+
+    def test_no_other_format_character_is_silently_removed(self):
+        self.assertEqual(report.printed_characters('a\u200c\u200d\ufeffb'),
+                         {'a': 1, '\u200c': 1, '\u200d': 1, '\ufeff': 1, 'b': 1})
 
 
 if __name__ == '__main__':

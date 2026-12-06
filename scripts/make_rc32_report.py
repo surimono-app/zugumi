@@ -14,6 +14,7 @@ import math
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
@@ -115,7 +116,73 @@ def required_stages():
     return [f'{name}-{engine}' for engine in ENGINES for name in STAGE_KINDS]
 
 
-def load_acceptance(evidence, core, inputs):
+AMENDABLE_REPORT_INPUTS = {
+    'scripts/make_rc32_report.py', 'tests/test_make_rc32_report.py',
+}
+AMENDMENT_TEST_COMMAND = [
+    'python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_make_rc32_report.py',
+]
+
+
+def acceptance_input_digest(frozen):
+    return sha256(json.dumps(frozen, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def load_postprocessing_amendment(path, evidence, receipt, inputs):
+    """Bind one reviewed PDF postprocessor change without changing browser facts.
+
+    This permits only the report producer and its existing unit-test file. The
+    runner, browser probes, fixtures, runtime and accepted artifacts retain their
+    original strict checks. An amendment is never inferred from a changed file.
+    """
+    path = Path(path).resolve()
+    require(path.is_relative_to(ROOT.resolve()), 'The amendment must be retained inside the repository')
+    value = read(path)
+    frozen = receipt['inputSHA256']
+    require(value.get('schema') == 1 and value.get('kind') == 'rc32-report-postprocessing-amendment'
+            and value.get('scope') == 'pdf-visible-character-accounting'
+            and isinstance(value.get('reason'), str) and bool(value['reason'].strip())
+            and value.get('browserAcceptanceRerun') is False,
+            'Invalid report postprocessing amendment scope')
+    require(value.get('acceptanceSHA256') == digest(evidence / 'acceptance.json')
+            and value.get('acceptanceInputsSHA256') == acceptance_input_digest(frozen),
+            'The amendment identifies another acceptance receipt or input inventory')
+    require(value.get('coreSHA256') == receipt['coreSHA256'] == frozen['dist/zugumi.js']
+            and value.get('moduleSHA256') == frozen['dist/index.js']
+            and value.get('runtimeArchiveSHA256') == receipt['runtimeArchiveSHA256'],
+            'The amendment identifies another runtime')
+    changes = value.get('changes')
+    require(isinstance(changes, dict) and set(changes) == AMENDABLE_REPORT_INPUTS,
+            'Only the two declared report postprocessing inputs may be amended')
+    for name, change in changes.items():
+        require(isinstance(change, dict) and set(change) == {'beforeSHA256', 'afterSHA256', 'beforeFile'},
+                'Invalid amendment change record: ' + name)
+        before, after = change['beforeSHA256'], change['afterSHA256']
+        require(all(isinstance(checksum, str) and re.fullmatch(r'[0-9a-f]{64}', checksum)
+                    for checksum in (before, after)) and before != after,
+                'The amendment requires a specific changed old/new hash pair: ' + name)
+        require(before == frozen.get(name), 'Amendment old input hash differs: ' + name)
+        original = within(ROOT, change['beforeFile'], 'amendment original input')
+        current = within(ROOT, name, 'amendment current input')
+        require(digest(original) == before, 'Archived original report input changed: ' + name)
+        require(digest(current) == after, 'Amendment new input hash differs: ' + name)
+        remember(original, inputs)
+    validation = value.get('validation', {})
+    require(isinstance(validation, dict) and validation.get('command') == AMENDMENT_TEST_COMMAND
+            and validation.get('passed') is True and validation.get('exitCode') == 0
+            and type(validation.get('testsRun')) is int and validation['testsRun'] > 0,
+            'A successful focused report test run is required for the amendment')
+    log = within(ROOT, validation.get('log'), 'amendment test log')
+    require(digest(log) == validation.get('logSHA256'), 'Amendment focused test log changed')
+    log_text = log.read_text()
+    require(re.search(r'(?m)^Ran ' + str(validation['testsRun']) + r' tests? in .+$', log_text)
+            and log_text.rstrip().endswith('\nOK'), 'Amendment focused test result differs')
+    remember(log, inputs)
+    remember(path, inputs)
+    return dict(value, file=os.path.relpath(path, ROOT), sha256=digest(path))
+
+
+def load_acceptance(evidence, core, inputs, amendment_path=None):
     path = evidence / 'acceptance.json'
     receipt = read(path)
     require(receipt.get('passed') is True and receipt.get('completeAcceptance') is True
@@ -167,15 +234,21 @@ def load_acceptance(evidence, core, inputs):
     require({name for name in frozen if name.startswith(source_folders)} == set(source_input_paths()),
             'The accepted source inventory changed')
     require(all(frozen[key] == value for key, value in external.items()), 'An external baseline identity differs')
+    amendment = (load_postprocessing_amendment(amendment_path, evidence, receipt, inputs)
+                 if amendment_path is not None else None)
+    amended = amendment['changes'] if amendment else {}
     for name, checksum in frozen.items():
         require(isinstance(checksum, str) and re.fullmatch(r'[0-9a-f]{64}', checksum), 'Invalid input hash: ' + name)
         if name in external:
             continue
         original = aliases.get(name) or within(ROOT, name, 'acceptance input')
-        require(digest(original) == checksum, 'An accepted input changed: ' + name)
+        expected_checksum = amended[name]['afterSHA256'] if name in amended else checksum
+        require(digest(original) == expected_checksum, 'An accepted input changed: ' + name)
         remember(original, inputs)
     require(receipt.get('runnerSHA256') == frozen['scripts/reproduce_rc32.py'], 'Runner identity differs')
     remember(path, inputs)
+    if amendment is not None:
+        return dict(receipt, reportPostprocessingAmendment=amendment)
     return receipt
 
 
@@ -349,7 +422,7 @@ def metric(row):
     return text
 
 
-def html(output, core, selected, comparisons, focused, evidence_relative, proofs=False):
+def html(output, core, selected, comparisons, focused, evidence_relative, proofs=False, amendment=None):
     cards = []
     for item in selected:
         sections = []
@@ -369,6 +442,18 @@ def html(output, core, selected, comparisons, focused, evidence_relative, proofs
     proof_description = (f'Each {len(selected)*2}-page PDF contains the current drawings from both engines, printed by Chromium at 100% inside 15 mm margins.' if proofs else 'PDF proofs were not generated for this reader.')
     playground = escape(os.path.relpath(ROOT / 'examples/browser.html', output))
     release_notes = escape(os.path.relpath(ROOT / 'docs/releases/rc32.md', output))
+    amended_reproduction = ''
+    if amendment:
+        retained_evidence = os.path.relpath((output / evidence_relative).resolve(), ROOT)
+        command = ('python scripts/make_rc32_report.py --evidence ' + shlex.quote(retained_evidence)
+                   + ' \\\n  --postprocessing-amendment ' + shlex.quote(amendment['file'])
+                   + ' \\\n  --output /tmp/zugumi-rc32-retained-review --pdf')
+        amendment_link = escape(os.path.relpath(ROOT / amendment['file'], output))
+        amended_reproduction = ('<h3>Regenerate the retained acceptance report</h3>'
+            '<p>This reader uses the completed browser run with an explicit PDF postprocessing correction. '
+            'The <a href="' + amendment_link + '">amendment receipt</a> binds the original and corrected '
+            'report producers, focused tests and unchanged browser outputs. Run this command from the '
+            'repository root to reuse that retained acceptance:</p><pre>' + escape(command) + '</pre>')
     body = f'''<main><p class="eyebrow">Zugumi · {VERSION} · MIT</p><h1>Readable branches and conditions.</h1><p class="intro">RC32 makes supported branching ER diagrams fit A5 with readable type, gives sequence conditions room around self calls, and preserves authored blank rows when adjusting nested conditions. The mobile comparison workbench also keeps navigation clear of its heading and uses larger controls and explanatory text.</p><nav class="actions"><a href="https://github.com/surimono-app/zugumi">Open the GitHub repository</a><a href="{playground}">Try the offline playground</a>{proof_links}<a href="{release_notes}">Release notes</a></nav><h2>Measured before and after</h2><p>Every manuscript includes both paper sizes and both browser engines. Previews resize to the column; measurements describe the delivered SVG in physical points. {proof_description}</p>{''.join(cards)}<h2>Focused verification</h2><div class="scroll"><table><thead><tr><th>Inspection</th><th>Before/after conditions</th><th>Direct safeguards</th></tr></thead><tbody>{focus}</tbody></table></div><p>The focused checks reopen saved SVGs, compare text and relationships with the source, preserve arrow markers and authored settings, and inject failures to verify complete rollback. A positive fit result is separate from a clean diagnostic result.</p><h2>Catalogue comparison against final RC31</h2><div class="scroll"><table><thead><tr><th>Browser</th><th>Unchanged manuscripts</th><th>Paper conditions</th><th>New regressions</th><th>New clean passes</th><th>Retained diagnostic conditions</th></tr></thead><tbody>{table}</tbody></table></div><p>The complete run contains 28 stages. New layout comparisons use final RC31. Retained ER/class padding and timeline repairs use RC30 as a defect control; older sequence replies, class headings and provider-error checks use RC29. Those historical controls are not counted as new RC32 improvements.</p><h2>Remaining limits</h2><p>ER cycles, multilevel graphs, unknown table structures, unbreakable identifiers, explicit padding and fixed layouts retain their guarded paths. Large authored sequence conditions can still exceed the safe area or retain contacts. The A4 nested-condition example above exposes its remaining diagnostic rather than hiding it.</p><p>These digital proofs do not establish native macOS WKWebView or physical-printer acceptance. A passing measured corpus does not prove that every possible drawing is collision-free.</p><h2>Reproduce the results</h2><pre>bun install --frozen-lockfile
 bun run check
 bun run build
@@ -378,13 +463,22 @@ python scripts/reproduce_rc32.py --previous-dist /path/to/rc31/dist \\
   --rc30-regression-dist /path/to/rc30/dist --regression-dist /path/to/rc29/dist \\
   --runtime /tmp/zugumi-runtime.zip --output /tmp/zugumi-rc32-acceptance
 python scripts/make_rc32_report.py --evidence /tmp/zugumi-rc32-acceptance \\
-  --output /tmp/zugumi-rc32-review --pdf</pre><p><a href="{escape(evidence_relative)}/acceptance.json">Complete browser run</a> · <a href="report.json">Selected drawings and frozen input hashes</a> · <a href="catalogue-comparison-chromium.json">Chromium catalogue</a> · <a href="catalogue-comparison-webkit.json">WebKit catalogue</a></p><p class="hash">Current core SHA-256<br><code>{core}</code></p><p class="footer">Original code: MIT. Bundled engines and fonts retain their own licenses. Japanese fonts are embedded in selected drawings.</p></main>'''
+  --output /tmp/zugumi-rc32-review --pdf</pre>{amended_reproduction}<p><a href="{escape(evidence_relative)}/acceptance.json">Complete browser run</a> · <a href="report.json">Selected drawings and frozen input hashes</a> · <a href="catalogue-comparison-chromium.json">Chromium catalogue</a> · <a href="catalogue-comparison-webkit.json">WebKit catalogue</a></p><p class="hash">Current core SHA-256<br><code>{core}</code></p><p class="footer">Original code: MIT. Bundled engines and fonts retain their own licenses. Japanese fonts are embedded in selected drawings.</p></main>'''
     page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zugumi RC32 — readable branches and conditions</title><style>' + font_css(re.sub('<[^>]+>', '', body)) + STYLE + '</style>' + body + '</html>'
     (output / 'index.html').write_text(page)
 
 
 def proof_jobs(selected, paper):
     return [(engine, item, item['browsers'][engine][paper]['after']) for engine in ENGINES for item in selected]
+
+
+def printed_characters(text, blank_placeholders=0):
+    """Count characters, allowing only the recognized blank-row placeholders."""
+    # U+200B keeps authored empty SVG rows measurable. PDF text extraction may
+    # omit that invisible placeholder; the surrounding row geometry is checked
+    # separately. Every visible letter, punctuation mark and symbol still counts.
+    return Counter(char for char in text if not char.isspace()) - Counter({'\u200b': blank_placeholders})
+
 
 def pdfs(output, core, selected):
     books = {}
@@ -429,10 +523,18 @@ def pdfs(output, core, selected):
                             require(bool(spans), "Printed drawing has no searchable text")
                             minimum = min(span["size"] for span in spans)
                             require(abs(minimum-row["minPt"]) < .3, "Printed type size differs from the measured SVG")
-                            expected = ''.join(''.join(text.itertext()) for text in ET.fromstring(svg).iter(XML + "text"))
-                            missing = Counter(c for c in expected if not c.isspace()) - Counter(c for c in one[0].get_text(clip=region) if not c.isspace())
+                            drawing = ET.fromstring(svg)
+                            expected = ''.join(''.join(text.itertext()) for text in drawing.iter(XML + "text"))
+                            placeholders = sum(1 for element in drawing.iter()
+                                if element.tag in (XML + 'text', XML + 'tspan') and not len(element)
+                                and element.get('data-zg-sequence-blank') == 'normalized'
+                                and element.text == '\u200b')
+                            extracted = one[0].get_text(clip=region)
+                            missing = printed_characters(expected, placeholders) - printed_characters(extracted, placeholders)
                             require(not missing, "Printed drawing is missing source characters: " + str(dict(missing)))
                             entry["minPrintedTextPt"] = minimum
+                            entry['blankRowPlaceholders'] = dict(recognized=placeholders,
+                                svgCount=expected.count('\u200b'), pdfExtractedCount=extracted.count('\u200b'))
                         else:
                             require("Recorded paper overflow" in one[0].get_text(), "The overflow proof page lost its diagnostic")
                         book.insert_pdf(one)
@@ -464,10 +566,12 @@ def main():
     parser.add_argument('--evidence', type=Path, required=True)
     parser.add_argument('--output', type=Path, default=ROOT / 'evidence/rc32')
     parser.add_argument('--pdf', action='store_true')
+    parser.add_argument('--postprocessing-amendment', type=Path,
+                        help='Explicitly bind a reviewed PDF postprocessor correction to an unchanged acceptance run')
     args = parser.parse_args()
     evidence, output = args.evidence.resolve(), args.output.resolve()
     core, inputs = digest(ROOT / 'dist/zugumi.js'), {}
-    acceptance = load_acceptance(evidence, core, inputs)
+    acceptance = load_acceptance(evidence, core, inputs, args.postprocessing_amendment)
     require(read(ROOT / 'package.json')['version'] == VERSION, 'Build RC32 before generating its report')
     comparisons = load_comparisons(evidence, core, inputs)
     records = focused_records(evidence, core, inputs)
@@ -486,7 +590,8 @@ def main():
     require(all(digest(ROOT / path) == checksum for path, checksum in inputs.items()),
             'Frozen source or evidence changed during report generation')
     require(digest(ROOT / 'dist/zugumi.js') == core, 'Build changed during report generation')
-    html(output, core, selected, comparisons, focused, os.path.relpath(evidence, output), args.pdf)
+    html(output, core, selected, comparisons, focused, os.path.relpath(evidence, output), args.pdf,
+         acceptance.get('reportPostprocessingAmendment'))
     write_json(output / 'report.json', dict(kind='rc32-review', version=VERSION, coreSHA256=core,
         baselineVersion=BASELINE_VERSION, baselineCoreSHA256=RC31_CORE,
         rc30RegressionVersion=RC30_REGRESSION_VERSION, rc30RegressionCoreSHA256=RC30_REGRESSION_CORE,
@@ -495,8 +600,12 @@ def main():
         inputsSHA256={name: checksum for name, checksum in inputs.items()
                      if name not in acceptance['inputSHA256'] or name in {'package.json', 'dist/zugumi.js', 'dist/index.js', 'scripts/make_rc32_report.py'}},
         acceptanceInputCount=len(acceptance['inputSHA256']),
-        acceptanceInputsSHA256=sha256(json.dumps(acceptance['inputSHA256'],sort_keys=True,separators=(',',':')).encode()).hexdigest(),
-        inputVerificationNote='All locally addressable frozen inputs were revalidated. Their complete hash map remains in the identified acceptance receipt.',
+        acceptanceInputsSHA256=acceptance_input_digest(acceptance['inputSHA256']),
+        inputVerificationNote=('All frozen browser inputs and accepted outputs were revalidated. Only the report postprocessor and its existing unit-test file use the explicit old/new hash amendment; browser acceptance was not rerun.'
+            if acceptance.get('reportPostprocessingAmendment') else
+            'All locally addressable frozen inputs were revalidated. Their complete hash map remains in the identified acceptance receipt.'),
+        postprocessingAmendment=acceptance.get('reportPostprocessingAmendment'),
+        acceptedReportProducerSHA256=acceptance['inputSHA256']['scripts/make_rc32_report.py'],
         generatorSHA256=digest(__file__), selected=selected, selectedSvgCount=len(selected)*len(ENGINES)*len(PAPERS)*2,
         focused=focused, summary={engine:dict(conditions=value['counts']['sharedConditions'],regressions=len(value['regressions']),newCleanPasses=len(value['newPasses']),retainedDiagnosticConditions=value['counts']['retainedDiagnosticConditions']) for engine,value in comparisons.items()},
         proofPrintBrowser='chromium' if args.pdf else None, proofDrawingBrowsers=list(ENGINES) if args.pdf else [],
