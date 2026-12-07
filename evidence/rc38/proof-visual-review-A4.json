@@ -1,0 +1,209 @@
+{
+  "kind": "rc38-proof-visual-review",
+  "version": "0.1.0-rc.38",
+  "paper": "A4",
+  "passed": true,
+  "coreSHA256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411",
+  "acceptanceSHA256": "1ade24db38addcc8a5a78c5c0135e5b95c26e87ef1e3c6a978772469adc043b3",
+  "reportSHA256": "30436bcab31dd074be968f517befe6559f7dae4b636b02967e0110516097df57",
+  "proofsSHA256": "f0d2fcffb7b98be06c7b1cff8bf5e3462c9e4bcd191d5fa8929e0fb3703b186c",
+  "pdfFile": "proof-A4.pdf",
+  "pdfSHA256": "d1752674adc843ab2eca6eaa7fe0e2192c31513e3643507819079126782e1520",
+  "method": "Regenerated all six original PDF pages with PyMuPDF at scale 1.1 and alpha=False; compared complete PNG bytes by SHA-256 with the final report rasters; opened all six page images individually and inspected a separate 3x original-PDF detail for each page.",
+  "scope": "The six final digital A4 pages print six accepted drawings. Review confirms complete visible content and records the unchanged loop-tab lower-outline limitation; it does not assert universal text/rule clearance, physical-printer acceptance, or native macOS WKWebView acceptance.",
+  "rasterBinding": {
+    "renderer": "PyMuPDF",
+    "scale": 1.1,
+    "alpha": false,
+    "pageCount": 6,
+    "allPageBytesIdentical": true,
+    "pages": [
+      {
+        "page": 1,
+        "image": "proof-A4-1.png",
+        "savedSHA256": "b6eeb413458e483b65e96dd2d3873dbe9e6b99e2fdc841c1034d58ee472a1a5d",
+        "regeneratedSHA256": "b6eeb413458e483b65e96dd2d3873dbe9e6b99e2fdc841c1034d58ee472a1a5d"
+      },
+      {
+        "page": 2,
+        "image": "proof-A4-2.png",
+        "savedSHA256": "73f543bd7ce55c73a7e680eeb9915a78782ac407271d71d06d256675200fc8dd",
+        "regeneratedSHA256": "73f543bd7ce55c73a7e680eeb9915a78782ac407271d71d06d256675200fc8dd"
+      },
+      {
+        "page": 3,
+        "image": "proof-A4-3.png",
+        "savedSHA256": "ca556bcca94dc84f49b89c1132654728f67cfee361fe5e16c9dabab926652884",
+        "regeneratedSHA256": "ca556bcca94dc84f49b89c1132654728f67cfee361fe5e16c9dabab926652884"
+      },
+      {
+        "page": 4,
+        "image": "proof-A4-4.png",
+        "savedSHA256": "2534b0151f80fb1c9053767c63eb391721c22803f3798ddf22385d4c0e60bde2",
+        "regeneratedSHA256": "2534b0151f80fb1c9053767c63eb391721c22803f3798ddf22385d4c0e60bde2"
+      },
+      {
+        "page": 5,
+        "image": "proof-A4-5.png",
+        "savedSHA256": "6186a42dcc642d2a357a0a44857a3a390e370e82f1c923f1ab07ff35f35f1464",
+        "regeneratedSHA256": "6186a42dcc642d2a357a0a44857a3a390e370e82f1c923f1ab07ff35f35f1464"
+      },
+      {
+        "page": 6,
+        "image": "proof-A4-6.png",
+        "savedSHA256": "3b2b8a5a3ecece72dfe402589acfc06990b5af0ac00dc1a55eb6d1bfffeb9174",
+        "regeneratedSHA256": "3b2b8a5a3ecece72dfe402589acfc06990b5af0ac00dc1a55eb6d1bfffeb9174"
+      }
+    ]
+  },
+  "openedEachPageIndividually": true,
+  "actualFinalPDFRasterBindingChecked": true,
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false,
+  "pages": [
+    {
+      "paper": "A4",
+      "page": 1,
+      "specimen": "self-benigara",
+      "drawingBrowser": "chromium",
+      "image": "proof-A4-1.png",
+      "imageSHA256": "b6eeb413458e483b65e96dd2d3873dbe9e6b99e2fdc841c1034d58ee472a1a5d",
+      "pdfSHA256": "d1752674adc843ab2eca6eaa7fe0e2192c31513e3643507819079126782e1520",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "92d67c6a9c9df92051c9dcb8b6fbef3553562c12effd9873deea07682e99f6b4",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "All six Japanese participant names are legible and complete, and the full drawing, header and footer remain inside the A4 page.",
+        "InventoryTransactionReady and InventoryTransactionResult each remain on one line. Their solid and dashed self-return curves and arrowheads are visible below the text, with visible separation from the adjacent activation bar.",
+        "The loop caption is readable on two rows; reserve and reserved remain inside the frame, while complete returns below it. The two activation bars and the brown benigara strokes remain distinct.",
+        "The small loop tab retains a lower-outline contact at the p descender in the enlarged PDF view. Its saved fragmentTabInsetPt is -1.9571266383952617, identical before and after RC38; zero measured message contacts does not establish clearance inside this tab."
+      ],
+      "widthPt": 494.09765625,
+      "heightPt": 421.5,
+      "minPrintedTextPt": 11.992500305175781
+    },
+    {
+      "paper": "A4",
+      "page": 2,
+      "specimen": "self-authored-frame",
+      "drawingBrowser": "chromium",
+      "image": "proof-A4-2.png",
+      "imageSHA256": "73f543bd7ce55c73a7e680eeb9915a78782ac407271d71d06d256675200fc8dd",
+      "pdfSHA256": "d1752674adc843ab2eca6eaa7fe0e2192c31513e3643507819079126782e1520",
+      "sourceSHA256": "4243204b8501f69a039de04214ba5d52209fa5387adb9b0fdb7266871d4a827d",
+      "svgSHA256": "a07e5caa7ceaf47bbd3c21c017845c22452fc43913accefd886209dc358e4eb2",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "All Japanese participant labels and both long InventoryTransaction identifiers are complete and legible, without page clipping.",
+        "The authored OrderService / is active caption remains on its two original rows. Both self-return curves, their arrowheads, and the reserve/reserved exchange remain inside the frame, with complete below the frame.",
+        "The long message rows remain visibly separate from the curved message strokes and adjacent activation bar at 3x PDF inspection.",
+        "The small loop tab retains contact between the p descender and its lower outline. The associated fragmentTabInsetPt is -1.9571266383952617 in both RC37 and RC38; the retained tab condition is separate from the zero message/caption contact counts."
+      ],
+      "widthPt": 494.09765625,
+      "heightPt": 404.25,
+      "minPrintedTextPt": 11.992500305175781
+    },
+    {
+      "paper": "A4",
+      "page": 3,
+      "specimen": "er-unbroken-auto",
+      "drawingBrowser": "chromium",
+      "image": "proof-A4-3.png",
+      "imageSHA256": "ca556bcca94dc84f49b89c1132654728f67cfee361fe5e16c9dabab926652884",
+      "pdfSHA256": "d1752674adc843ab2eca6eaa7fe0e2192c31513e3643507819079126782e1520",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "svgSHA256": "c9e8d71d1c58ee50330c690ecf453faa79d2cad8e0f4a87432e3d7953cc09544",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "PURCHASE, PAYMENT_ATTEMPT and CUSTOMER are completely visible in the right-to-left arrangement, and no outer rule or relationship is cut by the A4 page.",
+        "paymentattemptidentifier remains a complete single-line identifier. purchaseIdentifier, paymentRequestIdentifier and customerIdentifier wrap at their existing name boundaries without losing characters.",
+        "The three populated PK cells and all Japanese comments are legible. The PAYMENT_ATTEMPT comment occupies five complete rows inside its cell; the enlarged PDF shows visible clearance from horizontal and vertical rules.",
+        "The requests and belongs captions, crow-foot/circle/bar cardinality marks, and table attachments remain visible. The associated A4 audit records 2.249314 pt minimum vertical and 2.070595 pt minimum horizontal clearance; these A4 observations do not certify the separate narrow A5 or scale-0.8 conditions."
+      ],
+      "widthPt": 510.234375,
+      "heightPt": 237.73828125,
+      "minPrintedTextPt": 8.992500305175781
+    },
+    {
+      "paper": "A4",
+      "page": 4,
+      "specimen": "self-benigara",
+      "drawingBrowser": "webkit",
+      "image": "proof-A4-4.png",
+      "imageSHA256": "2534b0151f80fb1c9053767c63eb391721c22803f3798ddf22385d4c0e60bde2",
+      "pdfSHA256": "d1752674adc843ab2eca6eaa7fe0e2192c31513e3643507819079126782e1520",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "53a24884f21a9f2403883c56196d87d2c3868be756f44ccada3e763ef5a53720",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "All six Japanese participant names, both long InventoryTransaction identifiers and the short exchange labels are legible and remain inside the A4 page.",
+        "The solid and dashed self-return curves retain their arrowheads and visible separation from the message rows. The brown benigara strokes and two activation bars remain distinct.",
+        "The two-row loop caption, reserve/reserved exchange inside the frame, and complete below the frame are readable in the final WebKit-derived drawing.",
+        "The small loop tab retains a lower-outline contact at the p descender in the 3x PDF detail. Its saved fragmentTabInsetPt is -1.96875, unchanged from RC37; the zero message contact result does not mean all text has clear space inside its own tab."
+      ],
+      "widthPt": 494.0625,
+      "heightPt": 421.5,
+      "minPrintedTextPt": 12.0
+    },
+    {
+      "paper": "A4",
+      "page": 5,
+      "specimen": "self-authored-frame",
+      "drawingBrowser": "webkit",
+      "image": "proof-A4-5.png",
+      "imageSHA256": "6186a42dcc642d2a357a0a44857a3a390e370e82f1c923f1ab07ff35f35f1464",
+      "pdfSHA256": "d1752674adc843ab2eca6eaa7fe0e2192c31513e3643507819079126782e1520",
+      "sourceSHA256": "4243204b8501f69a039de04214ba5d52209fa5387adb9b0fdb7266871d4a827d",
+      "svgSHA256": "d195c2a24eebf4a2fe58a1617b831499aa4503732e5f13fb7bd5c69bd456728a",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "The complete Japanese participant names and long self-message identifiers are legible, with no clipping at the page boundaries.",
+        "The authored OrderService / is active caption remains on two rows. Self-return curves and reserve/reserved arrows stay within the frame and preserve their solid or dashed appearance; complete remains below it.",
+        "The long message rows remain separate from the curved strokes and the next activation bar in the enlarged final-PDF view.",
+        "The loop tab still places the p descender at its lower outline. Its fragmentTabInsetPt is -1.96875 both before and after RC38, so this page retains that existing tab-spacing limitation despite its zero measured message/caption contacts."
+      ],
+      "widthPt": 494.0625,
+      "heightPt": 404.25,
+      "minPrintedTextPt": 12.0
+    },
+    {
+      "paper": "A4",
+      "page": 6,
+      "specimen": "er-unbroken-auto",
+      "drawingBrowser": "webkit",
+      "image": "proof-A4-6.png",
+      "imageSHA256": "3b2b8a5a3ecece72dfe402589acfc06990b5af0ac00dc1a55eb6d1bfffeb9174",
+      "pdfSHA256": "d1752674adc843ab2eca6eaa7fe0e2192c31513e3643507819079126782e1520",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "svgSHA256": "26515e76e6d1f3a26e6d7469c8f1bc265b49fbeb179a812015e4ca7d4166e04c",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "All three complete tables and both relationships remain inside the A4 page in the selected right-to-left arrangement.",
+        "paymentattemptidentifier remains on one line. The other identifier rows, every populated PK cell and all Japanese comments are complete and readable, including the five-line PAYMENT_ATTEMPT comment.",
+        "The 3x PDF view shows visible space between cell text and the surrounding rules. The associated WebKit A4 audit records 2.238221 pt minimum vertical and 2.249937 pt minimum horizontal clearance; the much narrower A5 conditions require their own observations.",
+        "requests and belongs remain readable on their respective relationship paths, with circles, crow-foot marks and paired bars visible at the correct table ends. No drawing element is clipped by the paper."
+      ],
+      "widthPt": 508.72265625,
+      "heightPt": 237.78515625,
+      "minPrintedTextPt": 8.992500305175781
+    }
+  ]
+}

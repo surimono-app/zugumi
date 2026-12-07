@@ -1,0 +1,1090 @@
+{
+  "kind": "rc38-review",
+  "version": "0.1.0-rc.38",
+  "coreSHA256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411",
+  "baselineVersion": "0.1.0-rc.37",
+  "baselineCoreSHA256": "4b01cb99d6e0738f47608b875c6dd0ae2e92baf181a8d5e96d5b515d8155e017",
+  "acceptedStageCount": 60,
+  "acceptanceSHA256": "1ade24db38addcc8a5a78c5c0135e5b95c26e87ef1e3c6a978772469adc043b3",
+  "generatorSHA256": "6187e61d3104e7cfef1ba32c07a1be4e913c741e4a328961217c7edb06a33898",
+  "generatorDependencies": {
+    "scripts/release_proofs.py": "a27ade2e753741f2ab487fae8b5e7294ec49a7c5cc461b3a8566249966b50e6a",
+    "scripts/make_rc36_report.py": "4360b16976887d50c1e2ae5cd51e7c91e839c578e1ca6fdf19602b1e6f877620"
+  },
+  "selected": [
+    {
+      "id": "self-benigara",
+      "family": "sequence-self-label-variants",
+      "case": "self-tight-benigara-scale-100",
+      "source": "figures/self-benigara.mmd",
+      "theme": "benigara",
+      "scale": 1,
+      "title": "Self-message spacing respects the selected theme",
+      "note": "The comparison checks complete message text, markers, event order and activation ownership. Theme settings remain authoritative; a measured improvement is accepted only when source meaning and physical readability remain intact.",
+      "sourcePath": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/self-benigara-chromium-A4-before.svg",
+              "svgSHA256": "942a4cfc24bfcffd197adac2bd7a309b3de07df9691fe3210df8e02d84bfce67",
+              "rawSvgSHA256": "1564d97b717f5ddaae9c00df69132c641eae77763a0c9444b9bfccff82067583",
+              "fits": true,
+              "minPt": 11.999756530210867,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 494.10768127441406,
+              "heightPt": 421.5
+            },
+            "after": {
+              "file": "figures/self-benigara-chromium-A4-after.svg",
+              "svgSHA256": "92d67c6a9c9df92051c9dcb8b6fbef3553562c12effd9873deea07682e99f6b4",
+              "rawSvgSHA256": "0748d2e652f98ce9dc08846149bbc5c71ed823ed6a3eb513794a19da42588016",
+              "fits": true,
+              "minPt": 11.999756530210867,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 494.10768127441406,
+              "heightPt": 421.5
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/self-benigara-chromium-A5-before.svg",
+              "svgSHA256": "82f4a695663e10607b6589d904d54f7d271ce7b591474eac95929e470193f932",
+              "rawSvgSHA256": "e7436b1cf9e3d1d5666e5adfc108f4f60dd12dfe243f816b3bcf25cce3ed5ec7",
+              "fits": true,
+              "minPt": 9.250043307219814,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 4
+              },
+              "widthPt": 316.33616638183594,
+              "heightPt": 349.50016021728516
+            },
+            "after": {
+              "file": "figures/self-benigara-chromium-A5-after.svg",
+              "svgSHA256": "6419ee5ab5a104b05bfd470d1a89c281ed98eb5d042558734e8ca740c1f48740",
+              "rawSvgSHA256": "09254a0f9aa914831eea617cee4fd48fed3a7a8832a34f4c0aa32159fcfbe0e7",
+              "fits": true,
+              "minPt": 9.250043307219814,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 316.33616638183594,
+              "heightPt": 349.50016021728516
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/self-benigara-webkit-A4-before.svg",
+              "svgSHA256": "091eb3b28278caccd398c41b1d2e5fb48523bcff9471eeeee09897facb17b34b",
+              "rawSvgSHA256": "948d0e490a28bf7b92374098f86ddf691bf4d0f963e02151931054e11497957b",
+              "fits": true,
+              "minPt": 12,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 494.0625,
+              "heightPt": 421.5
+            },
+            "after": {
+              "file": "figures/self-benigara-webkit-A4-after.svg",
+              "svgSHA256": "53a24884f21a9f2403883c56196d87d2c3868be756f44ccada3e763ef5a53720",
+              "rawSvgSHA256": "ec79bcb021364243589d24dec4bb6b186ab572521a7fa30754b04ee36af78169",
+              "fits": true,
+              "minPt": 12,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 494.0625,
+              "heightPt": 421.5
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/self-benigara-webkit-A5-before.svg",
+              "svgSHA256": "a3d44d6c0c7aaa07e19b6eed35e4fb473fabfe7d1dac6378de2870cb0bf9309d",
+              "rawSvgSHA256": "df03a8536d873357a00f0741548ac25cae36c6186d534a57dbb8a814992422cd",
+              "fits": true,
+              "minPt": 9.250043299276456,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 4
+              },
+              "widthPt": 315.96116638183594,
+              "heightPt": 349.50016021728516
+            },
+            "after": {
+              "file": "figures/self-benigara-webkit-A5-after.svg",
+              "svgSHA256": "f53baceb953c00ffdcbda773e90f9cbc240456e772b748e8b95106afbb5bfb2a",
+              "rawSvgSHA256": "c6c09a88f201a4ca452157d2f0341144f81b5857a4ea26e17dca6cf5ae8c75de",
+              "fits": true,
+              "minPt": 9.250043299276456,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 315.96116638183594,
+              "heightPt": 349.50016021728516
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "self-authored-frame",
+      "family": "sequence-self-label-variants",
+      "case": "self-authored-frame-benigara-scale-100",
+      "source": "figures/self-authored-frame.mmd",
+      "theme": "benigara",
+      "scale": 1,
+      "title": "Authored frame captions keep their original participants",
+      "note": "The frame's authored caption rows and participant membership remain part of the source contract. A frame can adjust its unused horizontal gutter while the final saved drawing must retain the original message sequence and contain no new contact.",
+      "sourcePath": "fixtures/rc37-sequence-self-cases/self-authored-frame.mmd",
+      "sourceSHA256": "4243204b8501f69a039de04214ba5d52209fa5387adb9b0fdb7266871d4a827d",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/self-authored-frame-chromium-A4-before.svg",
+              "svgSHA256": "a42ebd308cb5b56f8dfc8b53b66c037dffb86712c332209ac28ccda4f4f7dd4d",
+              "rawSvgSHA256": "c45f69fd39e2297a8efece00ea689085dd75897bc10b22f5dd71cbc7aa117611",
+              "fits": true,
+              "minPt": 11.999756530210867,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 494.10768127441406,
+              "heightPt": 404.25
+            },
+            "after": {
+              "file": "figures/self-authored-frame-chromium-A4-after.svg",
+              "svgSHA256": "a07e5caa7ceaf47bbd3c21c017845c22452fc43913accefd886209dc358e4eb2",
+              "rawSvgSHA256": "534259e2c19bbf745df0b958742cdcf6c611088d945236180b96b2e498a91803",
+              "fits": true,
+              "minPt": 11.999756530210867,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 494.10768127441406,
+              "heightPt": 404.25
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/self-authored-frame-chromium-A5-before.svg",
+              "svgSHA256": "4351142d59bb12366f1a3a61d430e43a69fd0e90a44c189661555747b23303a4",
+              "rawSvgSHA256": "381b05c955fe99913190b4adb15651f6e06fc7ef47c3f8d9954f541ac99ea34b",
+              "fits": true,
+              "minPt": 9.250043307219814,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 4
+              },
+              "widthPt": 316.33616638183594,
+              "heightPt": 322.50016021728516
+            },
+            "after": {
+              "file": "figures/self-authored-frame-chromium-A5-after.svg",
+              "svgSHA256": "e815d398f8f47cce19e9ef7c61454b11bf845f59282fce23986390fe73e9e750",
+              "rawSvgSHA256": "5d4e81fb200c8948c02fa2444f44e416306e8e988024f4c5434148560a6c8559",
+              "fits": true,
+              "minPt": 9.250043307219814,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 316.33616638183594,
+              "heightPt": 322.50016021728516
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/self-authored-frame-webkit-A4-before.svg",
+              "svgSHA256": "6e1c2506c817bd0ff4ec0a134b6d2b14d98f92535eb0e5fa3f0dfbd59b021f4f",
+              "rawSvgSHA256": "d9cc8f0f7afcec14948d1c8bec93a3df74bf78882c8dd6d0ca1b39ced10bea5b",
+              "fits": true,
+              "minPt": 12,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 494.0625,
+              "heightPt": 404.25
+            },
+            "after": {
+              "file": "figures/self-authored-frame-webkit-A4-after.svg",
+              "svgSHA256": "d195c2a24eebf4a2fe58a1617b831499aa4503732e5f13fb7bd5c69bd456728a",
+              "rawSvgSHA256": "f559a5a5b3488092dd303641aa1e00f212b5537128576b62c610556b877b3ca2",
+              "fits": true,
+              "minPt": 12,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 494.0625,
+              "heightPt": 404.25
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/self-authored-frame-webkit-A5-before.svg",
+              "svgSHA256": "e0a068b8abd1d79d902097f355d22c46e51ce1a8992da5db1f90e0ede722b765",
+              "rawSvgSHA256": "36642576ddd9eb8cfe57b827cbc943a64e3e5b02d41ce2f341f58865a4941130",
+              "fits": true,
+              "minPt": 9.250043299276456,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 4
+              },
+              "widthPt": 315.96116638183594,
+              "heightPt": 322.50016021728516
+            },
+            "after": {
+              "file": "figures/self-authored-frame-webkit-A5-after.svg",
+              "svgSHA256": "eae237a04b8cfabd2983203ab08cbabf9448df5ba3c539564c7bd066d745093a",
+              "rawSvgSHA256": "25300158c285428116378d51f186971c75bd8671618429bbec31af784dc78db4",
+              "fits": true,
+              "minPt": 9.250043299276456,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0
+              },
+              "widthPt": 315.96116638183594,
+              "heightPt": 322.50016021728516
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "er-unbroken-auto",
+      "family": "er-identifier-clearance",
+      "case": "unbroken-auto",
+      "source": "figures/er-unbroken-auto.mmd",
+      "orientation": "auto",
+      "title": "Unbroken identifiers gain vertical cell clearance",
+      "note": "For exactly three plain tables with a descriptive comment on every attribute, a bounded fallback adjusts row heights and vertical text positions when complete identifiers leave insufficient horizontal room for full cell padding. Whole identifier rows, table widths and horizontal clearance are preserved. Other table counts and records without comments retain their existing candidates. Vertical clearance is reported separately from horizontal clearance.",
+      "sourcePath": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/er-unbroken-auto-chromium-A4-before.svg",
+              "svgSHA256": "eba2376b65c1fd110b534dc0e438815c97ba21c2d5a2e2132a1003d613c69e00",
+              "rawSvgSHA256": "59d3b126284fa301ae0ce95e1668a96cbee9cea1a3409f41c9e1589d13c03f8e",
+              "fits": true,
+              "minPt": 8.999756412741203,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.249314409105029,
+                "minimumHorizontalClearancePt": 2.0705953017694902,
+                "minimumCellClearancePt": {
+                  "left": 2.2498978373458094,
+                  "right": 2.0705953017694902,
+                  "top": 2.2493158395144466,
+                  "bottom": 2.249780543773685
+                },
+                "minimumTitleClearancePt": {
+                  "left": 56.32699500644976,
+                  "right": 56.32234331502699,
+                  "top": 2.249314409105029,
+                  "bottom": 2.249777504153668
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "RL"
+              },
+              "widthPt": 510.23622047244095,
+              "heightPt": 237.74880648876345
+            },
+            "after": {
+              "file": "figures/er-unbroken-auto-chromium-A4-after.svg",
+              "svgSHA256": "c9e8d71d1c58ee50330c690ecf453faa79d2cad8e0f4a87432e3d7953cc09544",
+              "rawSvgSHA256": "9991625136a4244f7f6062278739a92368098178c2256b77d8955eef6b4c2c57",
+              "fits": true,
+              "minPt": 8.999756412741203,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.249314409105029,
+                "minimumHorizontalClearancePt": 2.0705953017694902,
+                "minimumCellClearancePt": {
+                  "left": 2.2498978373458094,
+                  "right": 2.0705953017694902,
+                  "top": 2.2493158395144466,
+                  "bottom": 2.249780543773685
+                },
+                "minimumTitleClearancePt": {
+                  "left": 56.32699500644976,
+                  "right": 56.32234331502699,
+                  "top": 2.249314409105029,
+                  "bottom": 2.249777504153668
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "RL"
+              },
+              "widthPt": 510.23622047244095,
+              "heightPt": 237.74880648876345
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-unbroken-auto-chromium-A5-before.svg",
+              "svgSHA256": "3ed176709eb44a473bba24d30536649570473971b0d803cb7525d9732e7005b8",
+              "rawSvgSHA256": "d2659ff8ff7b8a7fcf65000eebc35e80ac00e8fffb312a8e9799afdbfb4f8c27",
+              "fits": true,
+              "minPt": 8.13276944029552,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": -0.36393043210802656,
+                "minimumHorizontalClearancePt": 0.13962766159755138,
+                "minimumCellClearancePt": {
+                  "left": 0.406606389185193,
+                  "right": 0.13962766159755138,
+                  "top": -0.3639304321080252,
+                  "bottom": 2.3922050938280646
+                },
+                "minimumTitleClearancePt": {
+                  "left": 42.72091473134669,
+                  "right": 42.44766430965873,
+                  "top": -0.36393043210802656,
+                  "bottom": 2.392206386427836
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "TB"
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 199.2528512872403
+            },
+            "after": {
+              "file": "figures/er-unbroken-auto-chromium-A5-after.svg",
+              "svgSHA256": "5056ce5f032c02a06742855dcb10152c5a6f86fddceea34a9bc6729998e08464",
+              "rawSvgSHA256": "71b71032332bc5f577f28e342353595fa230efbe4e43b5822f6928ce2f3f9d86",
+              "fits": true,
+              "minPt": 8.132769440295522,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 1.9880178589033577,
+                "minimumHorizontalClearancePt": 0.14093066208762955,
+                "minimumCellClearancePt": {
+                  "left": 0.4066140208963093,
+                  "right": 0.14093066208762955,
+                  "top": 1.9880185052153536,
+                  "bottom": 2.033082933775069
+                },
+                "minimumTitleClearancePt": {
+                  "left": 42.72171657236304,
+                  "right": 42.44988807889419,
+                  "top": 1.9880178589033577,
+                  "bottom": 2.033084226399093
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "TB"
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 221.4435293374403
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/er-unbroken-auto-webkit-A4-before.svg",
+              "svgSHA256": "14c918a822f2c0e6e882c10dc9095f44ea8f458f3bdf27dbbff47f00875f29e9",
+              "rawSvgSHA256": "8b9d376d75dad13743cc75c0604d91ecf8c64779a7104d71254a3ce199bf56b3",
+              "fits": true,
+              "minPt": 8.999999999999998,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.2382211487102777,
+                "minimumHorizontalClearancePt": 2.2499367320827948,
+                "minimumCellClearancePt": {
+                  "left": 2.2499367320827948,
+                  "right": 2.2532143060024876,
+                  "top": 2.2382222215659167,
+                  "bottom": 2.2499438844535864
+                },
+                "minimumTitleClearancePt": {
+                  "left": 55.97783667619154,
+                  "right": 56.08330267507909,
+                  "top": 2.2382211487102777,
+                  "bottom": 2.2499367320827948
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "RL"
+              },
+              "widthPt": 508.72265625,
+              "heightPt": 237.7913589477539
+            },
+            "after": {
+              "file": "figures/er-unbroken-auto-webkit-A4-after.svg",
+              "svgSHA256": "26515e76e6d1f3a26e6d7469c8f1bc265b49fbeb179a812015e4ca7d4166e04c",
+              "rawSvgSHA256": "843bcb6a00bd905ed4a1eb6d4c2b8b6de0a17655470a712bfa185dd9bd4c1e76",
+              "fits": true,
+              "minPt": 8.999999999999998,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.2382211487102777,
+                "minimumHorizontalClearancePt": 2.2499367320827948,
+                "minimumCellClearancePt": {
+                  "left": 2.2499367320827948,
+                  "right": 2.2532143060024876,
+                  "top": 2.2382222215659167,
+                  "bottom": 2.2499438844535864
+                },
+                "minimumTitleClearancePt": {
+                  "left": 55.97783667619154,
+                  "right": 56.08330267507909,
+                  "top": 2.2382211487102777,
+                  "bottom": 2.2499367320827948
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "RL"
+              },
+              "widthPt": 508.72265625,
+              "heightPt": 237.7913589477539
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-unbroken-auto-webkit-A5-before.svg",
+              "svgSHA256": "36d28ae33108d5726f8709191f6a1502c13632ef74764c2b04f63cfadb4e823e",
+              "rawSvgSHA256": "86e03f6143e4e940eaa9e1424d27bde8b356514271de6666637b7fa25f5b233f",
+              "fits": true,
+              "minPt": 8.159285006157358,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": -0.3357014663009179,
+                "minimumHorizontalClearancePt": 0.40794102234029883,
+                "minimumCellClearancePt": {
+                  "left": 0.40794102234029883,
+                  "right": 0.40794102234034146,
+                  "top": -0.3357014663009179,
+                  "bottom": 2.405152277548324
+                },
+                "minimumTitleClearancePt": {
+                  "left": 42.58840532448526,
+                  "right": 42.60965225273217,
+                  "top": -0.33570146630091524,
+                  "bottom": 2.415775741671747
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "TB"
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 199.94497892692902
+            },
+            "after": {
+              "file": "figures/er-unbroken-auto-webkit-A5-after.svg",
+              "svgSHA256": "c87850314bf7a727af945c26a95d70e4ed74e701d8f8e720f0f0bc0ac16722e7",
+              "rawSvgSHA256": "c7ca012ed686c70b81aced662218f4bb349c9531924b2b7cc5e4b4f6e49f8535",
+              "fits": true,
+              "minPt": 8.159285006157358,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.016200386230946,
+                "minimumHorizontalClearancePt": 0.4079137397822048,
+                "minimumCellClearancePt": {
+                  "left": 0.4079500512542633,
+                  "right": 0.4079137397822048,
+                  "top": 2.016200386230946,
+                  "bottom": 2.0374484331529126
+                },
+                "minimumTitleClearancePt": {
+                  "left": 42.589347928990875,
+                  "right": 42.61059532749371,
+                  "top": 2.016200710440517,
+                  "bottom": 2.048070511356466
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "TB"
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 222.0370871965838
+            }
+          }
+        }
+      }
+    }
+  ],
+  "filesSHA256": {
+    "catalogue-comparison-chromium.json": "d358943fc80577ca45831a12e64cfbf6a52a9d8dcc838db13aaab1a369d45296",
+    "catalogue-comparison-webkit.json": "4410b030cb36904b394de73868bb4b80ca0f63b22fc16db6d86f241d696b6212",
+    "figures/er-unbroken-auto-chromium-A4-after.svg": "c9e8d71d1c58ee50330c690ecf453faa79d2cad8e0f4a87432e3d7953cc09544",
+    "figures/er-unbroken-auto-chromium-A4-before.svg": "eba2376b65c1fd110b534dc0e438815c97ba21c2d5a2e2132a1003d613c69e00",
+    "figures/er-unbroken-auto-chromium-A5-after.svg": "5056ce5f032c02a06742855dcb10152c5a6f86fddceea34a9bc6729998e08464",
+    "figures/er-unbroken-auto-chromium-A5-before.svg": "3ed176709eb44a473bba24d30536649570473971b0d803cb7525d9732e7005b8",
+    "figures/er-unbroken-auto-webkit-A4-after.svg": "26515e76e6d1f3a26e6d7469c8f1bc265b49fbeb179a812015e4ca7d4166e04c",
+    "figures/er-unbroken-auto-webkit-A4-before.svg": "14c918a822f2c0e6e882c10dc9095f44ea8f458f3bdf27dbbff47f00875f29e9",
+    "figures/er-unbroken-auto-webkit-A5-after.svg": "c87850314bf7a727af945c26a95d70e4ed74e701d8f8e720f0f0bc0ac16722e7",
+    "figures/er-unbroken-auto-webkit-A5-before.svg": "36d28ae33108d5726f8709191f6a1502c13632ef74764c2b04f63cfadb4e823e",
+    "figures/er-unbroken-auto.mmd": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+    "figures/self-authored-frame-chromium-A4-after.svg": "a07e5caa7ceaf47bbd3c21c017845c22452fc43913accefd886209dc358e4eb2",
+    "figures/self-authored-frame-chromium-A4-before.svg": "a42ebd308cb5b56f8dfc8b53b66c037dffb86712c332209ac28ccda4f4f7dd4d",
+    "figures/self-authored-frame-chromium-A5-after.svg": "e815d398f8f47cce19e9ef7c61454b11bf845f59282fce23986390fe73e9e750",
+    "figures/self-authored-frame-chromium-A5-before.svg": "4351142d59bb12366f1a3a61d430e43a69fd0e90a44c189661555747b23303a4",
+    "figures/self-authored-frame-webkit-A4-after.svg": "d195c2a24eebf4a2fe58a1617b831499aa4503732e5f13fb7bd5c69bd456728a",
+    "figures/self-authored-frame-webkit-A4-before.svg": "6e1c2506c817bd0ff4ec0a134b6d2b14d98f92535eb0e5fa3f0dfbd59b021f4f",
+    "figures/self-authored-frame-webkit-A5-after.svg": "eae237a04b8cfabd2983203ab08cbabf9448df5ba3c539564c7bd066d745093a",
+    "figures/self-authored-frame-webkit-A5-before.svg": "e0a068b8abd1d79d902097f355d22c46e51ce1a8992da5db1f90e0ede722b765",
+    "figures/self-authored-frame.mmd": "4243204b8501f69a039de04214ba5d52209fa5387adb9b0fdb7266871d4a827d",
+    "figures/self-benigara-chromium-A4-after.svg": "92d67c6a9c9df92051c9dcb8b6fbef3553562c12effd9873deea07682e99f6b4",
+    "figures/self-benigara-chromium-A4-before.svg": "942a4cfc24bfcffd197adac2bd7a309b3de07df9691fe3210df8e02d84bfce67",
+    "figures/self-benigara-chromium-A5-after.svg": "6419ee5ab5a104b05bfd470d1a89c281ed98eb5d042558734e8ca740c1f48740",
+    "figures/self-benigara-chromium-A5-before.svg": "82f4a695663e10607b6589d904d54f7d271ce7b591474eac95929e470193f932",
+    "figures/self-benigara-webkit-A4-after.svg": "53a24884f21a9f2403883c56196d87d2c3868be756f44ccada3e763ef5a53720",
+    "figures/self-benigara-webkit-A4-before.svg": "091eb3b28278caccd398c41b1d2e5fb48523bcff9471eeeee09897facb17b34b",
+    "figures/self-benigara-webkit-A5-after.svg": "f53baceb953c00ffdcbda773e90f9cbc240456e772b748e8b95106afbb5bfb2a",
+    "figures/self-benigara-webkit-A5-before.svg": "a3d44d6c0c7aaa07e19b6eed35e4fb473fabfe7d1dac6378de2870cb0bf9309d",
+    "figures/self-benigara.mmd": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "index.html": "92ee029d572d654bf725429bf3ab2877f47c94d44e203af5ce3a8603dd60e159",
+    "proof-A4-1.png": "b6eeb413458e483b65e96dd2d3873dbe9e6b99e2fdc841c1034d58ee472a1a5d",
+    "proof-A4-2.png": "73f543bd7ce55c73a7e680eeb9915a78782ac407271d71d06d256675200fc8dd",
+    "proof-A4-3.png": "ca556bcca94dc84f49b89c1132654728f67cfee361fe5e16c9dabab926652884",
+    "proof-A4-4.png": "2534b0151f80fb1c9053767c63eb391721c22803f3798ddf22385d4c0e60bde2",
+    "proof-A4-5.png": "6186a42dcc642d2a357a0a44857a3a390e370e82f1c923f1ab07ff35f35f1464",
+    "proof-A4-6.png": "3b2b8a5a3ecece72dfe402589acfc06990b5af0ac00dc1a55eb6d1bfffeb9174",
+    "proof-A4.pdf": "d1752674adc843ab2eca6eaa7fe0e2192c31513e3643507819079126782e1520",
+    "proof-A5-1.png": "0ed4974d14bb0372e05fd8d96e0987f5c89c3bff85d07eba6b8f56e7a8118e7b",
+    "proof-A5-2.png": "31bf28bc6d9e7a4b98939f8ca1f99ecab37d183de357f17eba220fcd45fa8c07",
+    "proof-A5-3.png": "27f8f467e15cd2abf724e0c7a51aa2714b4b3e9e751e386218a0f2b142532996",
+    "proof-A5-4.png": "72a8ade4f17d2e2b47862dc69f8b40562e5f29bd825ea7798b2bc01404a938b3",
+    "proof-A5-5.png": "8178a63ed3d57457e1184cbbfdee428a1d88f8c087158d01f61f71fcf80f2403",
+    "proof-A5-6.png": "99aba7be10def41a0cb99a69c06ae1a9c282e3e7aefac9e007a911bbeccc8418",
+    "proof-A5.pdf": "b731c1ae03b3804ce036c5db196761b3428d505fcfe0f1898a329ccdc350da17",
+    "proofs.json": "f0d2fcffb7b98be06c7b1cff8bf5e3462c9e4bcd191d5fa8929e0fb3703b186c"
+  },
+  "summary": {
+    "chromium": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 0,
+      "retainedDiagnosticConditions": 4
+    },
+    "webkit": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 0,
+      "retainedDiagnosticConditions": 4
+    }
+  },
+  "proofs": {
+    "A4": {
+      "file": "proof-A4.pdf",
+      "sha256": "d1752674adc843ab2eca6eaa7fe0e2192c31513e3643507819079126782e1520",
+      "pageCount": 6,
+      "pages": [
+        {
+          "id": "self-benigara",
+          "drawingBrowser": "chromium",
+          "page": 1,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "92d67c6a9c9df92051c9dcb8b6fbef3553562c12effd9873deea07682e99f6b4",
+          "diagnostics": [],
+          "widthPt": 494.09765625,
+          "heightPt": 421.5,
+          "marginsMm": [
+            17.842838541666666,
+            14.998567708333333,
+            17.84697265625,
+            133.30452473958334
+          ],
+          "minPrintedTextPt": 11.992500305175781
+        },
+        {
+          "id": "self-authored-frame",
+          "drawingBrowser": "chromium",
+          "page": 2,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "4243204b8501f69a039de04214ba5d52209fa5387adb9b0fdb7266871d4a827d",
+          "svgSHA256": "a07e5caa7ceaf47bbd3c21c017845c22452fc43913accefd886209dc358e4eb2",
+          "diagnostics": [],
+          "widthPt": 494.09765625,
+          "heightPt": 404.25,
+          "marginsMm": [
+            17.842838541666666,
+            14.998567708333333,
+            17.84697265625,
+            139.38994140625
+          ],
+          "minPrintedTextPt": 11.992500305175781
+        },
+        {
+          "id": "er-unbroken-auto",
+          "drawingBrowser": "chromium",
+          "page": 3,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "c9e8d71d1c58ee50330c690ecf453faa79d2cad8e0f4a87432e3d7953cc09544",
+          "diagnostics": [],
+          "widthPt": 510.234375,
+          "heightPt": 237.73828125,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            14.998567708333333,
+            198.1315755208333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "self-benigara",
+          "drawingBrowser": "webkit",
+          "page": 4,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "53a24884f21a9f2403883c56196d87d2c3868be756f44ccada3e763ef5a53720",
+          "diagnostics": [],
+          "widthPt": 494.0625,
+          "heightPt": 421.5,
+          "marginsMm": [
+            17.851106770833333,
+            14.998567708333333,
+            17.851106770833333,
+            133.30452473958334
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "self-authored-frame",
+          "drawingBrowser": "webkit",
+          "page": 5,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "4243204b8501f69a039de04214ba5d52209fa5387adb9b0fdb7266871d4a827d",
+          "svgSHA256": "d195c2a24eebf4a2fe58a1617b831499aa4503732e5f13fb7bd5c69bd456728a",
+          "diagnostics": [],
+          "widthPt": 494.0625,
+          "heightPt": 404.25,
+          "marginsMm": [
+            17.851106770833333,
+            14.998567708333333,
+            17.851106770833333,
+            139.38994140625
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "er-unbroken-auto",
+          "drawingBrowser": "webkit",
+          "page": 6,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "26515e76e6d1f3a26e6d7469c8f1bc265b49fbeb179a812015e4ca7d4166e04c",
+          "diagnostics": [],
+          "widthPt": 508.72265625,
+          "heightPt": 237.78515625,
+          "marginsMm": [
+            15.263151041666665,
+            14.998567708333333,
+            15.267285156249999,
+            198.11503906250002
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        }
+      ],
+      "fonts": {
+        "embedded": true,
+        "subset": true,
+        "unicodeMaps": true,
+        "resources": [
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes      9  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     45  0",
+          "BAAAAA+NotoSerifCJKjp-Regular        Type 3            Custom           yes yes yes     56  0",
+          "CAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     96  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    106  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    108  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    113  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    118  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    121  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    176  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    179  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    183  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    187  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    189  0"
+        ]
+      }
+    },
+    "A5": {
+      "file": "proof-A5.pdf",
+      "sha256": "b731c1ae03b3804ce036c5db196761b3428d505fcfe0f1898a329ccdc350da17",
+      "pageCount": 6,
+      "pages": [
+        {
+          "id": "self-benigara",
+          "drawingBrowser": "chromium",
+          "page": 1,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "6419ee5ab5a104b05bfd470d1a89c281ed98eb5d042558734e8ca740c1f48740",
+          "diagnostics": [],
+          "widthPt": 316.3359375,
+          "heightPt": 349.5,
+          "marginsMm": [
+            18.19837239583333,
+            14.998567708333333,
+            18.202506510416665,
+            71.70208333333333
+          ],
+          "minPrintedTextPt": 9.247499465942383
+        },
+        {
+          "id": "self-authored-frame",
+          "drawingBrowser": "chromium",
+          "page": 2,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "4243204b8501f69a039de04214ba5d52209fa5387adb9b0fdb7266871d4a827d",
+          "svgSHA256": "e815d398f8f47cce19e9ef7c61454b11bf845f59282fce23986390fe73e9e750",
+          "diagnostics": [],
+          "widthPt": 316.3359375,
+          "heightPt": 322.5,
+          "marginsMm": [
+            18.19837239583333,
+            14.998567708333333,
+            18.202506510416665,
+            81.22708333333333
+          ],
+          "minPrintedTextPt": 9.247499465942383
+        },
+        {
+          "id": "er-unbroken-auto",
+          "drawingBrowser": "chromium",
+          "page": 3,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "5056ce5f032c02a06742855dcb10152c5a6f86fddceea34a9bc6729998e08464",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 221.4375,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            116.87968749999999
+          ],
+          "minPrintedTextPt": 8.130000114440918
+        },
+        {
+          "id": "self-benigara",
+          "drawingBrowser": "webkit",
+          "page": 4,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "f53baceb953c00ffdcbda773e90f9cbc240456e772b748e8b95106afbb5bfb2a",
+          "diagnostics": [],
+          "widthPt": 315.9609375,
+          "heightPt": 349.5,
+          "marginsMm": [
+            18.264518229166665,
+            14.998567708333333,
+            18.26865234375,
+            71.70208333333333
+          ],
+          "minPrintedTextPt": 9.247499465942383
+        },
+        {
+          "id": "self-authored-frame",
+          "drawingBrowser": "webkit",
+          "page": 5,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "4243204b8501f69a039de04214ba5d52209fa5387adb9b0fdb7266871d4a827d",
+          "svgSHA256": "eae237a04b8cfabd2983203ab08cbabf9448df5ba3c539564c7bd066d745093a",
+          "diagnostics": [],
+          "widthPt": 315.9609375,
+          "heightPt": 322.5,
+          "marginsMm": [
+            18.264518229166665,
+            14.998567708333333,
+            18.26865234375,
+            81.22708333333333
+          ],
+          "minPrintedTextPt": 9.247499465942383
+        },
+        {
+          "id": "er-unbroken-auto",
+          "drawingBrowser": "webkit",
+          "page": 6,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "c87850314bf7a727af945c26a95d70e4ed74e701d8f8e720f0f0bc0ac16722e7",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 222.03515625,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            116.66884765624998
+          ],
+          "minPrintedTextPt": 8.152499198913574
+        }
+      ],
+      "fonts": {
+        "embedded": true,
+        "subset": true,
+        "unicodeMaps": true,
+        "resources": [
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes      9  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     45  0",
+          "BAAAAA+NotoSerifCJKjp-Regular        Type 3            Custom           yes yes yes     56  0",
+          "CAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     96  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    106  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    108  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    113  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    118  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    120  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    175  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    180  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    182  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    186  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    188  0"
+        ]
+      }
+    }
+  },
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false
+}

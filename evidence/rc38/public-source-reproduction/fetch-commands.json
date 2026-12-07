@@ -1,0 +1,29 @@
+[
+  {
+    "command": [
+      "git",
+      "init",
+      "--bare",
+      "/workspace/scratch/a2b5f4464a58/work-logs/rc38-public-release.git"
+    ],
+    "exitCode": 0,
+    "log": "/workspace/scratch/a2b5f4464a58/work-logs/rc38-public-release-fetch/01-fetch.log",
+    "stdout": "Initialized empty Git repository in /workspace/scratch/a2b5f4464a58/work-logs/rc38-public-release.git/\n",
+    "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\n"
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/workspace/scratch/a2b5f4464a58/work-logs/rc38-public-release.git",
+      "fetch",
+      "--depth=2",
+      "https://github.com/surimono-app/zugumi.git",
+      "8f08d09c2c13a24e913a53e1e29c91297b4a4d0a"
+    ],
+    "exitCode": 0,
+    "log": "/workspace/scratch/a2b5f4464a58/work-logs/rc38-public-release-fetch/02-fetch.log",
+    "stdout": "",
+    "stderr": "From https://github.com/surimono-app/zugumi\n * branch            8f08d09c2c13a24e913a53e1e29c91297b4a4d0a -> FETCH_HEAD\n"
+  }
+]

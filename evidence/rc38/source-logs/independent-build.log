@@ -1,0 +1,5 @@
+$ bun run scripts/build.ts && tsc -p tsconfig.dist.json && bun run scripts/finalize-types.ts
+zugumi.js 528397 bytes
+index.js 528148 bytes
+beautiful-1.1.3.js 1573605 bytes
+surimono-bridge.js 7945 bytes
