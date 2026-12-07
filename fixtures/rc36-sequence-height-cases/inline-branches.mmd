@@ -1,0 +1,20 @@
+sequenceDiagram
+participant A as 受付
+participant B as 注文処理
+participant C as 保存
+participant D as 通知
+A->>+B: request
+par Persist order
+B->>+C: persist
+critical Transaction active
+C->>+C: validate
+C-->>-C: validated
+option Retry requested
+C->>C: retry
+end
+C-->>-B: persisted
+and Notify customer
+B->>+D: notify
+D-->>-B: notified
+end
+B-->>-A: reply

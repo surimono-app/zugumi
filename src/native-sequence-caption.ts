@@ -1,8 +1,11 @@
 import { breakLabel, explicitLines, wrappingMetrics } from "./layout/measure";
+import { planSequenceCaptionBorderShift } from "./native-sequence-caption-border";
 import { sequenceCaptionFramePlan } from "./native-sequence-caption-frame";
 import {
   protectSequenceCaptionInk,
   sequenceCaptionActivationBands,
+  sequenceCaptionsAvoidActivations,
+  sequenceCaptionsAvoidMessageMarkers,
   sequenceCaptionsAvoidSequenceInk,
 } from "./native-sequence-caption-ink";
 import { sequenceCaptionLanePlan } from "./native-sequence-caption-lane";
@@ -271,6 +274,7 @@ export function reflowSequenceFragmentCaptions(
   source: string,
   paperColor?: string,
   minimumTabClearance = 2,
+  repairBorder = false,
 ) {
   if (!Number.isFinite(minimumTabClearance) || minimumTabClearance < 2) return;
   const originals = [
@@ -390,6 +394,8 @@ export function reflowSequenceFragmentCaptions(
         baseline?: number;
         bottom?: number;
         strictInk?: boolean;
+        localActivations?: boolean;
+        borderRepair?: boolean;
       }[] = [];
       if (expandFrame && expansion)
         proposals.push({ ...expansion, apply: expandFrame });
@@ -560,6 +566,55 @@ export function reflowSequenceFragmentCaptions(
           else proposals.unshift(proposal);
         }
       }
+      // A single native heading can straddle its own top border while already
+      // occupying a safe horizontal lane beside the tab. Preserve that lane
+      // and move only far enough to clear the border, before trying a wider
+      // or differently wrapped condition. Actual SVG ink remains the gate.
+      if (repairBorder && inkContact && isHeader && texts.length === 1) {
+        const firstBox = boxes[0];
+        const borderBottom = Math.min(
+          oldBottom + step,
+          nextInkTop(svg, texts, oldBottom, true) - 6,
+        );
+        const shift = planSequenceCaptionBorderShift(
+          {
+            left: firstBox.x,
+            right: firstBox.x + firstBox.width,
+            top: firstBox.y,
+            bottom: firstBox.y + firstBox.height,
+          },
+          {
+            left,
+            right,
+            top: Math.min(...borders.map((b) => Number(b.getAttribute("y1")))),
+            bottom: Math.max(
+              ...borders.map((b) => Number(b.getAttribute("y2"))),
+            ),
+          },
+          {
+            left: tabBox.x,
+            right: tabBox.x + tabBox.width,
+            top: tabBox.y,
+            bottom: tabBox.y + tabBox.height,
+          },
+          borderBottom,
+        );
+        if (shift !== undefined)
+          proposals.unshift({
+            rows: previous,
+            left,
+            right,
+            center: Number(first.getAttribute("x")),
+            top: firstBox.y + shift,
+            baseline: firstY + shift,
+            bottom: borderBottom,
+            localActivations: true,
+            borderRepair: true,
+            requireInk: true,
+            identifier: true,
+            strictInk: true,
+          });
+      }
       // A preserved author line can use the horizontal strip beside the tab.
       // Its original rows (including empty rows) need not be pushed underneath
       // the tab and into the following message. Only the column adapter has
@@ -599,6 +654,12 @@ export function reflowSequenceFragmentCaptions(
             });
         }
       }
+      const priorBackgrounds = texts.flatMap((text) => {
+        const previous = text.previousElementSibling;
+        return previous?.hasAttribute("data-zg-sequence-caption-background")
+          ? [previous]
+          : [];
+      });
       for (const proposal of proposals) {
         const replacements = proposal.rows.map((row, index) => {
           const text = first.cloneNode(false) as SVGTextElement;
@@ -614,6 +675,8 @@ export function reflowSequenceFragmentCaptions(
             "data-zg-sequence-caption",
             proposal.identifier ? "identifier" : "under-tab",
           );
+          if (proposal.borderRepair)
+            text.setAttribute("data-zg-sequence-caption-border", "cleared");
           text.textContent = row || "\u200b";
           if (!row) text.setAttribute("data-zg-sequence-blank", "normalized");
           first.before(text);
@@ -674,34 +737,39 @@ export function reflowSequenceFragmentCaptions(
         // the established within-frame reflow before trying other layouts.
         const avoidsActivations =
           !proposal.requireInk ||
-          (bands !== undefined &&
-            replacements.every((text) => {
-              const rootMatrix = svg.getCTM();
-              const matrix = text.getCTM();
-              if (!rootMatrix || !matrix) return false;
-              const relative = rootMatrix.inverse().multiply(matrix);
-              if (
-                [
-                  relative.a - 1,
-                  relative.b,
-                  relative.c,
-                  relative.d - 1,
-                  relative.e,
-                  relative.f,
-                ].some(
-                  (value) =>
-                    !Number.isFinite(value) || Math.abs(value) > 0.0001,
+          (proposal.localActivations
+            ? sequenceCaptionsAvoidActivations(svg, replacements) === true
+            : bands !== undefined &&
+              replacements.every((text) => {
+                const rootMatrix = svg.getCTM();
+                const matrix = text.getCTM();
+                if (!rootMatrix || !matrix) return false;
+                const relative = rootMatrix.inverse().multiply(matrix);
+                if (
+                  [
+                    relative.a - 1,
+                    relative.b,
+                    relative.c,
+                    relative.d - 1,
+                    relative.e,
+                    relative.f,
+                  ].some(
+                    (value) =>
+                      !Number.isFinite(value) || Math.abs(value) > 0.0001,
+                  )
                 )
-              )
-                return false;
-              const box = text.getBBox();
-              return bands.every(
-                (band) => box.x >= band.right || box.x + box.width <= band.left,
-              );
-            }));
+                  return false;
+                const box = text.getBBox();
+                return bands.every(
+                  (band) =>
+                    box.x >= band.right || box.x + box.width <= band.left,
+                );
+              }));
         if (
           fits &&
           avoidsActivations &&
+          (!proposal.borderRepair ||
+            sequenceCaptionsAvoidMessageMarkers(svg, replacements)) &&
           (!proposal.strictInk ||
             sequenceCaptionsAvoidSequenceInk(svg, replacements, texts) ===
               true) &&
@@ -718,6 +786,7 @@ export function reflowSequenceFragmentCaptions(
               !frame.hasAttribute("data-zg-sequence-frame")))
         ) {
           for (const text of texts) text.remove();
+          for (const background of priorBackgrounds) background.remove();
           proposal.apply?.();
           if (
             inkContact &&

@@ -53,7 +53,13 @@ function planCells(table: ErTable, pad: number): CellPlan | undefined {
     : 0;
   const available =
     table.box.width - fixed[0] - fixed[1] - pad * (1 + Number(present[3]));
-  const largestName = Math.min(fullName, available - minComment);
+  // An unbroken identifier can occupy its whole natural width. Include the
+  // same measurement allowance used by minName; otherwise its lower bound
+  // exceeds this upper bound even when the table has ample comment space.
+  const largestName = Math.min(
+    Math.max(fullName, minName),
+    available - minComment,
+  );
   if (!(largestName >= minName)) return;
   const trials = new Set([minName, largestName]);
   for (let i = 1; i < 12; i++)

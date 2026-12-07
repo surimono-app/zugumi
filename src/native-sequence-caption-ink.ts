@@ -1,3 +1,5 @@
+import { measureSequenceMessageInk } from "./native-sequence-message-clearance";
+
 function strokeScale(matrix: DOMMatrix) {
   const sum = matrix.a ** 2 + matrix.b ** 2 + matrix.c ** 2 + matrix.d ** 2;
   const determinant = matrix.a * matrix.d - matrix.b * matrix.c;
@@ -154,7 +156,11 @@ export function sequenceCaptionsAvoidSequenceInk(
   );
   const replaced = new Set<Element>(replacing ?? []);
   for (const text of replacing ?? []) {
-    const background = text.previousElementSibling;
+    let background = text.previousElementSibling;
+    // Proposed rows are inserted immediately before the old first row. Walk
+    // only those known replacements to recover that row's own paper patch.
+    while (background && selected?.includes(background as SVGTextElement))
+      background = background.previousElementSibling;
     if (background?.hasAttribute("data-zg-sequence-caption-background"))
       replaced.add(background);
   }
@@ -399,4 +405,28 @@ export function protectSequenceCaptionInk(
     mask.text.before(background);
   }
   return true;
+}
+
+/** Marker ink can extend beyond a message path's own bounding box. New border
+ * repairs must prove that both their text and a one-pixel paper patch stay clear
+ * of those measured arrowheads; unknown marker geometry declines the repair. */
+export function sequenceCaptionsAvoidMessageMarkers(
+  svg: SVGSVGElement,
+  captions: SVGTextElement[],
+): boolean {
+  const measured = measureSequenceMessageInk(svg);
+  if (!measured || captions.length > 128) return false;
+  return captions.every((caption) => {
+    const box = measured.ink.get(caption);
+    return (
+      !!box &&
+      measured.markerInk.every(
+        (marker) =>
+          box.left - 1 >= marker.right ||
+          box.right + 1 <= marker.left ||
+          box.top - 1 >= marker.bottom ||
+          box.bottom + 1 <= marker.top,
+      )
+    );
+  });
 }

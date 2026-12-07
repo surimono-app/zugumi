@@ -101,11 +101,13 @@ import {
   sequenceCaptionsAvoidSequenceInk,
 } from "./native-sequence-caption-ink";
 import {
+  auditSequenceMessageInk,
   auditSequenceMessageLifelines,
   type SequenceMessageLifelineAudit,
   sequenceFragmentLayoutNeeded,
   sequenceMessageLifelinesNotWorse,
 } from "./native-sequence-caption-messages";
+import { repairSequenceFragmentCaptions } from "./native-sequence-caption-repair";
 import { compactSequenceHeight } from "./native-sequence-height";
 import { clearSequenceMessageInk } from "./native-sequence-message-clearance";
 import {
@@ -787,6 +789,8 @@ export async function drawStandardDiagram(
             let sequenceMessageLifelines:
               | SequenceMessageLifelineAudit
               | undefined;
+            let sequenceMessageInk: SequenceMessageLifelineAudit | undefined;
+            let sequenceCaptionRepairApplied = false;
             let sequenceIdentifiersReflowed = false;
             let sequenceColumnsReflowed = false;
             let sequenceCaptionsCrowded = false;
@@ -878,6 +882,7 @@ export async function drawStandardDiagram(
                       source,
                       print.paper,
                       retainedSequenceTextSize || prepareSequenceTabs ? 4 : 2,
+                      paddingPx === undefined,
                     );
                     if (paddingPx === undefined) {
                       redistributeSequenceMessageColumns(
@@ -896,14 +901,20 @@ export async function drawStandardDiagram(
                     fit !== "fixed" &&
                     paddingPx === undefined
                   ) {
-                    if (!compact)
+                    if (!compact) {
+                      // A standard-size drawing may still split a condition
+                      // word or touch its frame. Reflow the source-bound
+                      // caption before comparing any smaller-type candidate.
+                      repairSequenceFragmentCaptions(svg, source, print.paper);
                       redistributeSequenceMessageColumns(
                         svg,
                         source,
                         paper.widthPt / (0.75 * paper.plannedScale),
                       );
+                    }
                     clearSequenceMessageInk(svg, source);
                     clearSequenceSelfMessageInk(svg, source);
+                    if (!compact) compactSequenceHeight(svg, source, paper);
                   }
                   if (type.startsWith("C4")) {
                     if (authoredC4) {
@@ -998,6 +1009,14 @@ export async function drawStandardDiagram(
                       : sequenceCaptionsAvoidActivations(svg);
                     sequenceMessageLifelines =
                       auditSequenceMessageLifelines(svg);
+                    sequenceMessageInk = auditSequenceMessageInk(svg, source);
+                    sequenceCaptionRepairApplied =
+                      svg.hasAttribute("data-zg-sequence-caption-repair") ||
+                      Boolean(
+                        svg.querySelector(
+                          '[data-zg-sequence-caption-border="cleared"]',
+                        ),
+                      );
                     sequenceIdentifiersReflowed = Boolean(
                       svg.querySelector(
                         '[data-zg-sequence-caption="identifier"]',
@@ -1045,6 +1064,8 @@ export async function drawStandardDiagram(
               sequenceCaptionsClear,
               sequenceCaptionsInkClear,
               sequenceMessageLifelines,
+              sequenceMessageInk,
+              sequenceCaptionRepairApplied,
               sequenceIdentifiersReflowed,
               sequenceColumnsReflowed,
               sequenceCaptionsCrowded,
@@ -1071,6 +1092,18 @@ export async function drawStandardDiagram(
             sequenceMessageLifelinesNotWorse(
               before.sequenceMessageLifelines,
               next.sequenceMessageLifelines,
+            );
+          // A newly cleared caption may make a previously rejected native
+          // layout eligible. Its self-message and activation contacts must
+          // not increase when that layout replaces the preceding candidate.
+          const safeRepairedSequenceCandidate = (
+            before: Awaited<ReturnType<typeof draw>>,
+            next: Awaited<ReturnType<typeof draw>>,
+          ) =>
+            !next.sequenceCaptionRepairApplied ||
+            sequenceMessageLifelinesNotWorse(
+              before.sequenceMessageInk,
+              next.sequenceMessageInk,
             );
           // Explicit class padding forbids the later uniform fit. Compare its
           // actual output type size while retaining the same text/ink guards;
@@ -1168,6 +1201,7 @@ export async function drawStandardDiagram(
                 candidate.geometry &&
                 candidate.placement &&
                 safeSequenceColumns(drawing, candidate) &&
+                safeRepairedSequenceCandidate(drawing, candidate) &&
                 (!captionRefinementSearch ||
                   safeSequenceCaptionRefinement(drawing, candidate)) &&
                 preferNativeCandidate(
@@ -1209,6 +1243,7 @@ export async function drawStandardDiagram(
                 wrapped.geometry &&
                 wrapped.placement &&
                 safeSequenceColumns(drawing, wrapped) &&
+                safeRepairedSequenceCandidate(drawing, wrapped) &&
                 (!captionRefinementSearch ||
                   safeSequenceCaptionRefinement(drawing, wrapped)) &&
                 preferNativeCandidate(
@@ -1295,6 +1330,7 @@ export async function drawStandardDiagram(
                   fragments.geometry &&
                   fragments.placement &&
                   safeSequenceColumns(drawing, fragments) &&
+                  safeRepairedSequenceCandidate(drawing, fragments) &&
                   (!retainedTextSize ||
                     safeSequenceCaptionRefinement(drawing, fragments)) &&
                   // Preserve paper-fitting alternatives. A new trial solely
@@ -1364,6 +1400,7 @@ export async function drawStandardDiagram(
                 padded.geometry &&
                 padded.placement &&
                 safeSequenceColumns(drawing, padded) &&
+                safeRepairedSequenceCandidate(drawing, padded) &&
                 safeSequenceCaptionRefinement(drawing, padded) &&
                 preferSequenceTabCandidate(
                   {

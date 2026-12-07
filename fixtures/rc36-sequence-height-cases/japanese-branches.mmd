@@ -1,0 +1,20 @@
+sequenceDiagram
+participant A as 受付
+participant B as 注文処理
+participant C as 保存
+participant D as 通知
+A->>+B: request
+par 注文を保存する
+B->>+C: persist
+critical 取引が有効な間
+C->>+C: validate
+C-->>-C: validated
+option 再試行が必要な場合
+C->>C: retry
+end
+C-->>-B: persisted
+and 顧客に通知する
+B->>+D: notify
+D-->>-B: notified
+end
+B-->>-A: reply

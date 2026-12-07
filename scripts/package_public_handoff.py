@@ -1,8 +1,8 @@
-"""Package an immutable RC35 continuation from the maintained public history.
+"""Package an immutable continuation from the maintained public history.
 
 This command does not claim to recover the original pre-public Git history.
 It preserves the actual public refs and supplies source, audited assets, all
-six exact regression distributions, runtime and complete browser evidence.
+exact regression distributions, runtime and complete browser evidence.
 Run only after acceptance is complete and intended source changes are committed.
 """
 
@@ -26,8 +26,22 @@ EVIDENCE_PATH = "evidence/rc35/acceptance-final"
 CATALOGUE_PATH = "evidence/rc34/acceptance-5"
 
 
-def pinned_baselines():
+def pinned_baselines(release=release):
     return {"previous": release.BASELINE_CORE, **release.HISTORICAL_CORES}
+
+
+def release_paths(release=release):
+    name = release.VERSION.removeprefix("0.1.0-").replace("rc.", "rc", 1)
+    return "evidence/" + name + "/acceptance-final", getattr(release, "CATALOGUE_PATH", CATALOGUE_PATH)
+
+
+def release_module(version):
+    if version in ("rc35", "0.1.0-rc.35"):
+        return release
+    if version in ("rc36", "0.1.0-rc.36"):
+        import reproduce_rc36
+        return reproduce_rc36
+    raise ValueError("No continuation contract is registered for " + str(version))
 
 
 def frozen_entries(directory, prefix, origin):
@@ -37,10 +51,10 @@ def frozen_entries(directory, prefix, origin):
             for entry in entries]
 
 
-def baseline_entries(distributions, receipt):
-    require(set(distributions) == set(pinned_baselines()), "All six exact baseline distributions are required")
+def baseline_entries(distributions, receipt, release=release):
+    require(set(distributions) == set(pinned_baselines(release)), "All exact baseline distributions are required")
     entries, records = [], {}
-    for role, expected in pinned_baselines().items():
+    for role, expected in pinned_baselines(release).items():
         directory = regular_directory(distributions[role])
         hashes = inventory(directory)
         require(hashes.get("zugumi.js") == expected, "The exact pinned baseline is required: " + role)
@@ -49,7 +63,7 @@ def baseline_entries(distributions, receipt):
                   if name.startswith(prefix)}
         require({name: checksum for name, checksum in hashes.items() if name.endswith(".js")} == frozen,
                 "Baseline asset inventory differs from acceptance: " + role)
-        name = "rc34" if role == "previous" else role
+        name = "rc" + release.BASELINE_VERSION.rsplit(".", 1)[-1] if role == "previous" else role
         destination = "baselines/" + name + "/dist"
         entries.extend(frozen_entries(directory, destination, name + "-baseline"))
         records[name] = dict(version="0.1.0-rc." + name[2:], coreSHA256=expected,
@@ -104,19 +118,26 @@ inputs needed for another browser acceptance run.
 """
 
 
-def continuation_guide(state, history_name, runtime_name):
+def continuation_guide(state, history_name, runtime_name, release=release):
+    evidence_path, catalogue_path = release_paths(release)
+    name = release.VERSION.removeprefix("0.1.0-").replace("rc.", "rc", 1)
+    previous = "rc" + release.BASELINE_VERSION.rsplit(".", 1)[-1]
+    controls = "/".join((previous.upper(), *(role[2:] for role in release.HISTORICAL_CORES)))
+    baseline_arguments = "\n".join(
+        f"  --{role}-regression-dist baselines/{role}/dist " + chr(92)
+        for role in release.HISTORICAL_CORES)
     return f"""# Continue development from Zugumi {release.VERSION}
 
 This kit contains the maintained public source at `{state['head']}`, current
-audited JavaScript, type declarations, all six pinned RC34/33/32/31/30/29
-comparison distributions, the delivered runtime and complete saved RC35 browser
+audited JavaScript, type declarations, all {len(pinned_baselines(release))} pinned {controls}
+comparison distributions, the delivered runtime and complete saved {name.upper()} browser
 evidence. `PUBLIC-SOURCE.json` identifies the immutable source selection and Git
 tree; `HANDOFF.json` and `SHA256SUMS.txt` bind every delivered file.
 
 The companion `{history_name}` preserves the actual public repository history.
 It does not contain or claim to reconstruct the unavailable original recovered
 RC27 development history. Existing historical catalogues are comparison inputs,
-not new test execution. The saved RC35 acceptance is separate from any new run.
+not new test execution. The saved {name.upper()} acceptance is separate from any new run.
 
 ## Verify and reproduce
 
@@ -125,23 +146,19 @@ From this extracted directory, verify the checksums before using the files:
 ```sh
 sha256sum -c SHA256SUMS.txt
 bun install --frozen-lockfile
-python scripts/reproduce_rc35.py \\
-  --previous-dist baselines/rc34/dist \\
-  --rc33-regression-dist baselines/rc33/dist \\
-  --rc32-regression-dist baselines/rc32/dist \\
-  --rc31-regression-dist baselines/rc31/dist \\
-  --rc30-regression-dist baselines/rc30/dist \\
-  --rc29-regression-dist baselines/rc29/dist \\
+python scripts/reproduce_{name}.py \\
+  --previous-dist baselines/{previous}/dist \\
+{baseline_arguments}
   --runtime delivery/{runtime_name} \\
-  --output evidence/rc35/new-acceptance
+  --output evidence/{name}/new-acceptance
 ```
 
 On macOS, replace the checksum command with `shasum -a 256 -c SHA256SUMS.txt`.
 Install the versions and fonts in `scripts/browser-lock.json` as described in
 `docs/development.md`; browser dependencies are not included. Use normal Python
 execution with assertions enabled, and always choose a new output directory.
-The previous catalogues default to `{CATALOGUE_PATH}`. The retained final run
-is `{EVIDENCE_PATH}/acceptance.json`; it must not be overwritten.
+The previous catalogues default to `{catalogue_path}`. The retained final run
+is `{evidence_path}/acceptance.json`; it must not be overwritten.
 
 Changes to source require a new build, bundle audit, runtime archive and browser
 acceptance. Consult `docs/development.md` for those commands. Browser rendering
@@ -149,7 +166,9 @@ evidence does not establish macOS WKWebView or physical-printer acceptance.
 """
 
 
-def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distributions):
+def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distributions, release=release):
+    evidence_path, catalogue_path = release_paths(release)
+    release_name = release.VERSION.removeprefix("0.1.0-").replace("rc.", "rc", 1)
     repository = regular_directory(repository)
     output = Path(output).absolute()
     require(not output.exists() and not output.is_symlink(),
@@ -163,13 +182,13 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
                 "Delivery must be outside the source checkout, accepted evidence and baseline directories")
     state = archive_tools.snapshot(repository)
     package = archive_tools.committed_json(repository, state["head"], "package.json")
-    require(package.get("version") == release.VERSION, "This continuation packager is pinned to RC35")
+    require(package.get("version") == release.VERSION, "The continuation contract and source release differ")
     runtime = regular_file(Path(runtime).absolute())
-    receipt = verify_acceptance(acceptance, repository)
+    receipt = verify_acceptance(acceptance, repository, release=release)
     require(digest(runtime) == receipt["runtimeArchiveSHA256"], "Runtime differs from the accepted archive")
-    baseline_files, baselines = baseline_entries(distributions, receipt)
+    baseline_files, baselines = baseline_entries(distributions, receipt, release=release)
     distribution = current_distribution_entries(repository, state["head"], receipt)
-    evidence_files = frozen_entries(acceptance, EVIDENCE_PATH, "rc35-browser-evidence")
+    evidence_files = frozen_entries(acceptance, evidence_path, release_name + "-browser-evidence")
     evidence_sha = digest(acceptance / "acceptance.json")
     runtime_name = "zugumi-" + release.VERSION + "-runtime.zip"
     runtime_entry = archive_tools.Entry("delivery/" + runtime_name, 0o100644, runtime.stat().st_size,
@@ -182,7 +201,7 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
                                                       ref=state["head"])
         public_files = exported["files"]
         # Every tested local source must exist in the immutable public selection.
-        for name, path in local_inputs(repository).items():
+        for name, path in local_inputs(repository, release=release).items():
             if name.startswith("dist/"):
                 continue
             actual = path.relative_to(repository).as_posix()
@@ -190,9 +209,9 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
                     "Accepted source is absent from the committed public tree: " + actual)
         catalogues = {}
         for engine, expected in release.CATALOGUE_SHA256.items():
-            name = CATALOGUE_PATH + "/development-" + engine + ".json"
+            name = catalogue_path + "/development-" + engine + ".json"
             require(public_files.get(name, {}).get("sha256") == expected,
-                    "The final RC34 catalogue must be committed unchanged: " + engine)
+                    "The previous final catalogue must be committed unchanged: " + engine)
             catalogues[name] = expected
         source_files = [archive_tools.Entry(name, int(row["mode"], 8), row["bytes"], "public-git-source",
                                            oid=row["gitBlob"], expected_sha256=row["sha256"])
@@ -213,7 +232,7 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
             publicTree=exported["publicTree"], originalRecoveredHistoryIncluded=False,
             publicHistoryArchive=history_result, baselines=baselines, catalogueSHA256=catalogues,
             runtime=dict(path=runtime_entry.name, sha256=runtime_entry.expected_sha256, bytes=runtime_entry.size),
-            acceptance=dict(path=EVIDENCE_PATH + "/acceptance.json", sha256=evidence_sha,
+            acceptance=dict(path=evidence_path + "/acceptance.json", sha256=evidence_sha,
                             coreSHA256=receipt["coreSHA256"], completeAcceptance=True,
                             stages=len(receipt["steps"]), files=len(evidence_files),
                             sourceCommit=receipt.get("sourceCommit"),
@@ -223,12 +242,12 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
         continuation_result = archive_tools.write_archive(repository, continuation, [
             *source_files, *distribution, *baseline_files, *evidence_files, runtime_entry,
             archive_tools.text_entry("PUBLIC-SOURCE.json", archive_tools.json_bytes(exported)),
-            archive_tools.text_entry("HANDOFF.md", continuation_guide(state, history_name, runtime_name)),
+            archive_tools.text_entry("HANDOFF.md", continuation_guide(state, history_name, runtime_name, release=release)),
         ], "HANDOFF.json", manifest)
         require(archive_tools.snapshot(repository) == state, "Public Git state changed during packaging")
         require(digest(runtime) == runtime_entry.expected_sha256, "Runtime changed during packaging")
-        verify_acceptance(acceptance, repository)
-        final_baselines, _ = baseline_entries(distributions, receipt)
+        verify_acceptance(acceptance, repository, release=release)
+        final_baselines, _ = baseline_entries(distributions, receipt, release=release)
         final_distribution = current_distribution_entries(repository, state["head"], receipt)
         for initial, final in ((baseline_files, final_baselines), (distribution, final_distribution)):
             require({entry.name: entry.expected_sha256 for entry in initial}
@@ -258,17 +277,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New delivery directory outside the source checkout")
     parser.add_argument("--repository", type=Path, default=ROOT)
+    parser.add_argument("--release", choices=("rc35", "rc36"), help="Defaults to the source package version")
     parser.add_argument("--acceptance", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--previous-dist", type=Path, required=True)
-    for role in release.HISTORICAL_CORES:
-        parser.add_argument("--" + role + "-regression-dist", type=Path, required=True)
+    roles = ("rc34", "rc33", "rc32", "rc31", "rc30", "rc29")
+    for role in roles:
+        parser.add_argument("--" + role + "-regression-dist", type=Path)
     args = parser.parse_args()
-    distributions = {"previous": args.previous_dist,
-                     **{role: getattr(args, role + "_regression_dist") for role in release.HISTORICAL_CORES}}
     try:
+        selected = release_module(args.release or json.loads((args.repository / "package.json").read_text())["version"])
+        distributions = {"previous": args.previous_dist}
+        for role in roles:
+            value = getattr(args, role + "_regression_dist")
+            require((value is not None) == (role in selected.HISTORICAL_CORES),
+                    "Supply exactly the required regression distributions; mismatch: " + role)
+            if value is not None:
+                distributions[role] = value
         result = create_public_handoff(args.output, repository=args.repository, acceptance=args.acceptance,
-                                       runtime=args.runtime, distributions=distributions)
+                                       runtime=args.runtime, distributions=distributions, release=selected)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, "Public continuation packaging failed: " + str(error) + "\n")
     print(json.dumps(result, indent=2))

@@ -1,4 +1,4 @@
-"""Verify completed RC35 evidence without rerunning browsers or changing files.
+"""Verify completed release evidence without rerunning browsers or changing files.
 
 The release report and continuation package use the same reader. A successful
 receipt must identify the complete plan, the current source and audited assets,
@@ -13,17 +13,17 @@ import stat
 
 import reproduce_rc35 as release
 from package_oss_handoff import safe_name
-from rc35_receipts import validate_stage_receipt
 from reproduce_rc28 import ROOT, digest
 
 
-SOURCE_PATTERNS = (
+BASE_SOURCE_PATTERNS = (
     ("src", ("*.ts",)), ("tests", ("*.ts", "*.py")),
     ("scripts", ("*.ts", "*.py", "browser-lock.json")),
     ("fixtures", ("*.mmd", "*.json")),
     ("examples", ("*.html", "*.js", "*.css")),
     ("comparison", ("*.html", "*.js", "*.css", "*.json")),
-) + release.EXTRA_SOURCE_PATTERNS
+)
+SOURCE_PATTERNS = BASE_SOURCE_PATTERNS + release.EXTRA_SOURCE_PATTERNS
 REQUIRED_ASSETS = {"zugumi.js", "index.js", "beautiful-1.1.3.js", "surimono-bridge.js"}
 
 
@@ -64,10 +64,10 @@ def inventory(directory):
     return files
 
 
-def source_inputs(root):
+def source_inputs(root, release=release):
     root = regular_directory(root)
     paths = {}
-    for folder, patterns in SOURCE_PATTERNS:
+    for folder, patterns in BASE_SOURCE_PATTERNS + release.EXTRA_SOURCE_PATTERNS:
         for pattern in patterns:
             for path in (root / folder).rglob(pattern):
                 regular_file(path)
@@ -79,7 +79,7 @@ def source_inputs(root):
     return paths
 
 
-def local_inputs(root):
+def local_inputs(root, release=release):
     root = regular_directory(root)
     audit_path = regular_file(root / "evidence/bundle-contents.json")
     audited = json.loads(audit_path.read_text())["files"]
@@ -88,7 +88,7 @@ def local_inputs(root):
     paths = {
         "package.json": root / "package.json", "bundleAudit": audit_path,
         "hostMermaid": root / "comparison/vendor/mermaid-12.2.0.min.js",
-        **source_inputs(root),
+        **source_inputs(root, release=release),
     }
     for name, row in audited.items():
         require(isinstance(name, str) and Path(name).name == name and isinstance(row, dict),
@@ -101,21 +101,23 @@ def local_inputs(root):
     return {name: regular_file(path) for name, path in paths.items()}
 
 
-def expected_stages(root, evidence):
-    controls = {role: root / "baselines" / ("rc34" if role == "previous" else role) / "dist"
+def expected_stages(root, evidence, release=release):
+    previous = "rc" + release.BASELINE_VERSION.rsplit(".", 1)[-1]
+    controls = {role: root / "baselines" / (previous if role == "previous" else role) / "dist"
                 for role in ("previous", *release.HISTORICAL_CORES)}
     return list(release.stages(controls, evidence, release.ENGINES, root / "runtime.zip",
-                               root / "evidence/rc34/acceptance-5"))
+                               root / getattr(release, "CATALOGUE_PATH", "evidence/rc34/acceptance-5")))
 
 
-def verify_acceptance(evidence: Path, root: Path = ROOT) -> dict:
+def verify_acceptance(evidence: Path, root: Path = ROOT, *, release=release) -> dict:
     root, evidence = regular_directory(root), regular_directory(evidence)
     receipt_path = regular_file(evidence / "acceptance.json")
     receipt_sha = digest(receipt_path)
     receipt = json.loads(receipt_path.read_text())
     require(isinstance(receipt, dict), "Acceptance receipt must be an object")
+    release_name = release.VERSION.removeprefix("0.1.0-").replace("rc.", "rc", 1)
     for name, expected in (
-        ("kind", "rc35-browser-acceptance"), ("version", release.VERSION),
+        ("kind", release_name + "-browser-acceptance"), ("version", release.VERSION),
         ("baselineVersion", release.BASELINE_VERSION), ("baselineCoreSHA256", release.BASELINE_CORE),
         ("passed", True), ("completeAcceptance", True), ("fullAcceptanceRequested", True),
         ("status", "passed"), ("macosWKWebViewChecked", False), ("physicalPrinterChecked", False),
@@ -125,17 +127,17 @@ def verify_acceptance(evidence: Path, root: Path = ROOT) -> dict:
                 "Acceptance identity or completion differs: " + name)
     require(not receipt.get("error"), "Acceptance receipt records an error")
     require(json.loads((root / "package.json").read_text()).get("version") == release.VERSION,
-            "The source release version differs from RC35")
+            "The source release version differs from " + release_name.upper())
     identities = receipt.get("inputSHA256")
     require(isinstance(identities, dict) and identities, "Frozen acceptance inputs are missing")
     require(all(isinstance(name, str) and isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value)
                 for name, value in identities.items()), "Frozen input hashes are malformed")
-    local = local_inputs(root)
+    local = local_inputs(root, release=release)
     allowed = set(local) | {"runtimeArchive"}
     for engine, checksum in release.CATALOGUE_SHA256.items():
         key = "catalogueBaseline-" + engine
         allowed.add(key)
-        require(identities.get(key) == checksum, "Pinned RC34 catalogue differs: " + engine)
+        require(identities.get(key) == checksum, "Pinned previous catalogue differs: " + engine)
     for role, checksum in {"previous": release.BASELINE_CORE, **release.HISTORICAL_CORES}.items():
         prefix = "baseline-" + role + "/"
         require(identities.get(prefix + "zugumi.js") == checksum, "Pinned baseline differs: " + role)
@@ -152,13 +154,13 @@ def verify_acceptance(evidence: Path, root: Path = ROOT) -> dict:
     require(receipt.get("coreSHA256") == core, "Acceptance core differs from its frozen input")
     require(receipt.get("runtimeArchiveSHA256") == identities["runtimeArchive"],
             "Acceptance runtime differs from its frozen input")
-    for field, name in (("runnerSHA256", "scripts/reproduce_rc35.py"),
+    for field, name in (("runnerSHA256", "scripts/reproduce_" + release_name + ".py"),
                         ("executorSHA256", "scripts/frozen_acceptance.py")):
         require(receipt.get(field) == identities.get(name), "Acceptance producer differs: " + field)
-    stages = expected_stages(root, evidence)
+    stages = expected_stages(root, evidence, release=release)
     names = [stage.name for stage in stages]
     require(receipt.get("requiredStages") == names and receipt.get("selectedStages") == names,
-            "Acceptance does not contain the full ordered RC35 stage plan")
+            "Acceptance does not contain the full ordered " + release_name.upper() + " stage plan")
     steps = receipt.get("steps")
     require(isinstance(steps, list) and len(steps) == len(stages), "Acceptance stages are missing or truncated")
     baselines = {stage.name: release.stage_baseline(stage.baseline, core) for stage in stages}
@@ -183,12 +185,12 @@ def verify_acceptance(evidence: Path, root: Path = ROOT) -> dict:
                 "Stage log identity is missing: " + stage.name)
         require(stage.artifact in files and step.get("artifactsSHA256") == {stage.artifact: files[stage.artifact]},
                 "Stage receipt identity is missing: " + stage.name)
-        validate_stage_receipt(stage, evidence, identities, baselines[stage.name], release.VERSION, lock)
+        release.validate_stage_receipt(stage, evidence, identities, baselines[stage.name], release.VERSION, lock)
     observed = inventory(evidence)
     require(observed == {**recorded, "acceptance.json": receipt_sha},
             "Saved evidence inventory or bytes changed after acceptance")
     # Repeat local input reads after potentially large evidence scans.
-    require(set(local_inputs(root)) == set(local), "Source inventory changed during verification")
+    require(set(local_inputs(root, release=release)) == set(local), "Source inventory changed during verification")
     require(all(digest(path) == identities[name] for name, path in local.items()),
             "Acceptance inputs changed during verification")
     return receipt

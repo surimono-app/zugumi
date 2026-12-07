@@ -82,41 +82,42 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC35 acceptance
+## Current RC36 acceptance
 
-Build the current distribution and retain the exact final RC34 distribution
-for the new C4 paper and inline-activation comparisons. Earlier repairs retain
-their original RC33, RC32, RC31, RC30 and RC29 controls. The two final RC34
-catalogues identify the unchanged 360-manuscript comparison cohort.
+Build the current distribution and retain the exact final RC35 distribution
+for the new sequence-caption, page-height and ER-padding comparisons. Earlier
+repairs retain their original RC34, RC33, RC32, RC31, RC30 and RC29 controls. The
+two final RC35 catalogues identify the unchanged 360-manuscript cohort.
 
 ```sh
 bun run check
 bun run build
 python tests/inspect_bundle.py
-python scripts/package_runtime.py /tmp/zugumi-runtime-rc35.zip
-python scripts/reproduce_rc35.py \
-  --previous-dist /path/to/rc34/dist \
-  --previous-catalogue-dir evidence/rc34/acceptance-5 \
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc36.zip
+python scripts/reproduce_rc36.py \
+  --previous-dist /path/to/rc35/dist \
+  --previous-catalogue-dir evidence/rc35/acceptance-1 \
+  --rc34-regression-dist /path/to/rc34/dist \
   --rc33-regression-dist /path/to/rc33/dist \
   --rc32-regression-dist /path/to/rc32/dist \
   --rc31-regression-dist /path/to/rc31/dist \
   --rc30-regression-dist /path/to/rc30/dist \
   --rc29-regression-dist /path/to/rc29/dist \
-  --runtime /tmp/zugumi-runtime-rc35.zip \
-  --output evidence/rc35/my-acceptance-run
-python scripts/make_rc35_report.py \
-  --evidence evidence/rc35/my-acceptance-run \
-  --output evidence/rc35/my-review --pdf
+  --runtime /tmp/zugumi-runtime-rc36.zip \
+  --output evidence/rc36/my-acceptance-run
+python scripts/make_rc36_report.py \
+  --evidence evidence/rc36/my-acceptance-run \
+  --output evidence/rc36/my-review --pdf
 ```
 
-Complete acceptance requires **44 ordered stages** across Chromium and WebKit.
+Complete acceptance requires **50 ordered stages** across Chromium and WebKit.
 Both catalogue comparisons check A4 and A5 for every manuscript: 1,440 browser
-and paper conditions in total. The new focused stages check C4 authored
-captions, sequence activation shorthand and malformed request handling. The
-sequence inspection includes fixed layout, explicit padding, custom themes,
-host scales, nested self calls, parallel and exception branches, provider event
-identities and the final saved SVG. C4 checks include atomic candidate recovery,
-provider restoration, cancellation and queued requests.
+and paper conditions in total. The new focused stages check sequence
+caption clearance, page height and unbroken ER cell padding. Sequence controls
+include fixed layout, explicit padding, custom themes, host scales, authored
+blank rows, nested activations, frame membership and final saved SVG ink. ER
+controls include repeated application, rejected candidates and rollback after
+late measurement faults. All preceding provider and request controls remain.
 
 Choose a **new output directory for every attempt**. The runner freezes source,
 helpers, fixtures, consumers, distributions and runtime bytes. It detects new
@@ -138,21 +139,26 @@ the packager additionally verifies their actual supplied bytes.
 
 The comparison reader selects five manuscripts from each engine. Each proof
 book has ten pages. Chromium prints the accepted SVG at its recorded size with
-embedded Japanese font subsets and 15 mm margins. The nested branch control
-still exceeds A5 height and receives a diagnostic page, so the A5 book contains
-eight drawings and two diagnostic pages. No diagram is silently reduced to
-manufacture a fit. PDF generation requires the pinned browser/font environment
+embedded Japanese font subsets and 15 mm margins. Each page reports whether its exact
+drawing fits; remaining overflows receive a diagnostic page. No diagram is
+silently reduced to manufacture a fit. PDF generation requires the pinned browser/font environment
 and Poppler's `pdffonts` utility.
 
-The public-source continuation kit carries the exact RC34/RC33/RC32/RC31/RC30/
-RC29 distributions needed by this runner and the final RC34 catalogues. Its
+The public-source continuation kit carries the exact RC35/RC34/RC33/RC32/RC31/RC30/
+RC29 distributions needed by this runner and the final RC35 catalogues. Its
 public-history bundle preserves the actual public Git history. It does not
 claim to restore the separate original development-history archive. Ordinary
 source checks do not require these historical distributions.
 
 Digital proofs do not establish actual macOS WKWebView or physical-printer
-acceptance. See [the RC35 release notes](releases/rc35.md) for the behavior and
+acceptance. See [the RC36 release notes](releases/rc36.md) for the behavior and
 remaining limits.
+
+The maintained [current-source Python gate](python-source-checks.md) requires a
+clean public snapshot and the exact reviewed test selection. Its discovered
+counts grow with the source; the 47 historical exclusions remain individually
+locked. Regenerate the selection after changing Python tests or the release
+version, then commit the reviewed source before running that gate.
 
 ## Historical archives
 

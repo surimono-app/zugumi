@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "5833fc01519af2683ec8b809f08c17dea2cef0fa0fa60a4dbb08af6b6ab43bcd",
-      "bytes": 507886,
+      "sha256": "f96e3198ed80e4659a3d3c83762082eef2fec467379379f70e962525ce59be9b",
+      "bytes": 513683,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -141,11 +141,13 @@
         "src/native-profiles.ts",
         "src/native-sequence-activation.ts",
         "src/native-sequence-blank-lines.ts",
+        "src/native-sequence-caption-border.ts",
         "src/native-sequence-caption-columns.ts",
         "src/native-sequence-caption-frame.ts",
         "src/native-sequence-caption-ink.ts",
         "src/native-sequence-caption-lane.ts",
         "src/native-sequence-caption-messages.ts",
+        "src/native-sequence-caption-repair.ts",
         "src/native-sequence-caption.ts",
         "src/native-sequence-height.ts",
         "src/native-sequence-identifier.ts",
@@ -184,8 +186,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "13f41116926688c6e17fae15aa25f076c755e62e0692417b0091f999c29bc589",
-      "bytes": 507621,
+      "sha256": "84181b28e0584836716e8a1a27be2167ffa1e174f654984e2bb01cc353d44557",
+      "bytes": 513418,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -288,11 +290,13 @@
         "src/native-profiles.ts",
         "src/native-sequence-activation.ts",
         "src/native-sequence-blank-lines.ts",
+        "src/native-sequence-caption-border.ts",
         "src/native-sequence-caption-columns.ts",
         "src/native-sequence-caption-frame.ts",
         "src/native-sequence-caption-ink.ts",
         "src/native-sequence-caption-lane.ts",
         "src/native-sequence-caption-messages.ts",
+        "src/native-sequence-caption-repair.ts",
         "src/native-sequence-caption.ts",
         "src/native-sequence-height.ts",
         "src/native-sequence-identifier.ts",
@@ -351,7 +355,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "15d9d9bbd10670965b24d43a26db636f1ea761efb1a55049e79b5a569579da5d",
+      "sha256": "6b4b1604ff1ba523f6ebac3d6da9e541378557f07eab6314ab279eea2a839e95",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"

@@ -1,3 +1,5 @@
+import { sequenceMessageSource } from "./native-sequence-self-clearance";
+
 export interface SequenceMessageLifelineAudit {
   signature: string;
   contacts: string[];
@@ -51,9 +53,27 @@ export function auditSequenceMessageLifelines(
   }
 }
 
+/** Additional proof for a newly repaired caption candidate. Include a
+ * message's own lifelines and source-bound activation spans, which the
+ * established distant-lifeline audit intentionally leaves out. */
+export function auditSequenceMessageInk(
+  svg: SVGSVGElement,
+  source: string,
+): SequenceMessageLifelineAudit | undefined {
+  try {
+    return observeSequenceMessageLifelines(svg, source);
+  } catch {
+    return;
+  }
+}
+
 function observeSequenceMessageLifelines(
   svg: SVGSVGElement,
+  source?: string,
 ): SequenceMessageLifelineAudit | undefined {
+  const parsed =
+    source === undefined ? undefined : sequenceMessageSource(source);
+  if (source !== undefined && !parsed) return;
   const root = svg.getCTM();
   if (!root) return;
   const inverse = root.inverse();
@@ -113,12 +133,67 @@ function observeSequenceMessageLifelines(
     if (!id || !box || actors.has(id)) return;
     actors.set(id, box);
   }
+  if (
+    parsed &&
+    (parsed.participants.length !== actors.size ||
+      parsed.participants.some((id) => !actors.has(id)) ||
+      parsed.messages.length !== events.length)
+  )
+    return;
+  const activations: {
+    identity: (string | number)[];
+    box: NonNullable<ReturnType<typeof bounds>>;
+  }[] = [];
+  if (parsed) {
+    const painted = [
+      ...svg.querySelectorAll<SVGRectElement>('rect[class^="activation"]'),
+    ].map((element) => ({ element, box: bounds(element) }));
+    if (
+      painted.length !== parsed.activationEvents.length ||
+      painted.some(({ box }) => !box)
+    )
+      return;
+    painted.sort((a, b) => a.box!.top - b.box!.top);
+    for (const [index, { element, box }] of painted.entries()) {
+      const expected = parsed.activationEvents[index];
+      const actor = actors.get(expected.owner);
+      const native = element.getBBox(),
+        matrix = element.getCTM();
+      if (!actor || !box || !matrix) return;
+      const relative = inverse.multiply(matrix);
+      const width = native.width * relative.a;
+      const center = (box.left + box.right) / 2;
+      const owner = (actor.left + actor.right) / 2;
+      if (
+        element.getAttribute("class") !== `activation${expected.depth}` ||
+        !Number.isFinite(width) ||
+        width <= 0 ||
+        relative.a <= 0 ||
+        relative.d <= 0 ||
+        Math.abs(relative.b) > 0.000001 ||
+        Math.abs(relative.c) > 0.000001 ||
+        Math.abs(center - owner - (expected.depth * width) / 2) > 0.04 ||
+        box.bottom <= box.top
+      )
+        return;
+      activations.push({
+        identity: [
+          "activation",
+          expected.start,
+          expected.end,
+          expected.owner,
+          expected.depth,
+        ],
+        box,
+      });
+    }
+  }
   const messages: string[][] = [];
   const identities = new Set<string>();
   const seen = new Set<SVGTextElement>();
   const contacts = new Set<string>();
   const compact = (text: string) => text.replace(/[\s\u200b]/gu, "");
-  for (const event of events) {
+  for (const [index, event] of events.entries()) {
     const id = event.getAttribute("data-id"),
       from = event.getAttribute("data-from"),
       to = event.getAttribute("data-to");
@@ -145,32 +220,56 @@ function observeSequenceMessageLifelines(
       sibling = sibling.previousElementSibling;
     }
     if (!rows.length || rows.some((row) => seen.has(row))) return;
-    messages.push([
-      id,
-      from,
-      to,
-      compact(rows.map((row) => row.textContent ?? "").join("")),
-    ]);
+    const text = compact(rows.map((row) => row.textContent ?? "").join(""));
+    const expected = parsed?.messages[index];
+    if (
+      expected &&
+      (id !== expected.id ||
+        from !== expected.from ||
+        to !== expected.to ||
+        text !== compact(expected.text))
+    )
+      return;
+    messages.push([id, from, to, text]);
     for (const row of rows) {
       seen.add(row);
       if (!compact(row.textContent ?? "")) continue;
       const box = bounds(row);
       if (!box || box.right <= box.left || box.bottom <= box.top) return;
       for (const [actor, line] of actors) {
-        if (actor === from || actor === to) continue;
+        if (!parsed && (actor === from || actor === to)) continue;
         if (
           box.left < line.right - 0.01 &&
           box.right > line.left + 0.01 &&
           box.top < line.bottom - 0.01 &&
           box.bottom > line.top + 0.01
         )
-          contacts.add(JSON.stringify([id, actor]));
+          contacts.add(
+            JSON.stringify(parsed ? [id, "actor", actor] : [id, actor]),
+          );
+      }
+      for (const activation of activations) {
+        const occupied = activation.box;
+        if (
+          box.left < occupied.right - 0.01 &&
+          box.right > occupied.left + 0.01 &&
+          box.top < occupied.bottom - 0.01 &&
+          box.bottom > occupied.top + 0.01
+        )
+          contacts.add(JSON.stringify([id, ...activation.identity]));
       }
     }
   }
   if (seen.size !== labels.length) return;
   return {
-    signature: JSON.stringify({ actors: [...actors.keys()].sort(), messages }),
+    signature: JSON.stringify({
+      actors: [...actors.keys()].sort(),
+      messages,
+      ...(parsed && {
+        sourceEvents: parsed,
+        activations: activations.map(({ identity }) => identity),
+      }),
+    }),
     contacts: [...contacts].sort(),
   };
 }
