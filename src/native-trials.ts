@@ -38,6 +38,9 @@ export interface NativeCandidateTrial {
   wordSplits?: number;
   /** Labels with at least three unintended consecutive single-character rows. */
   stackedLabels?: number;
+  /** Optional caption repair was declined; this profile retains the original
+   * native SVG under its established normalization rules, without rerendering. */
+  sequenceCaptionRepairRejected?: boolean;
 }
 
 export function describeNativeTrial(

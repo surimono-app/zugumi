@@ -91,6 +91,7 @@ import {
   restoreSequenceBlankLines,
   sequenceBlankLineCandidate,
 } from "./native-sequence-blank-lines";
+import { retainSequenceCandidate } from "./native-sequence-candidate";
 import { reflowSequenceFragmentCaptions } from "./native-sequence-caption";
 import {
   redistributeSequenceCaptionColumns,
@@ -528,6 +529,12 @@ export async function drawStandardDiagram(
             retainedSequenceTextSize?: number,
             prepareSequenceTabs = false,
             authoredC4?: C4AuthoredCaptionPlan,
+            repairSequenceCaptions = true,
+            retainedSequenceRender?: {
+              svg: string;
+              key: string;
+              trialIndex: number;
+            },
           ) => {
             const strategy: NativeTrialStrategy = authoredC4
               ? "c4-authored-captions"
@@ -546,8 +553,19 @@ export async function drawStandardDiagram(
                           : refine
                             ? "wrapped"
                             : "compact";
-            const trialIndex = trials.length;
-            trials.push({ strategy, selected: false, rendered: false });
+            const trialIndex =
+              retainedSequenceRender?.trialIndex ?? trials.length;
+            if (retainedSequenceRender) {
+              if (
+                type !== "sequenceDiagram" ||
+                repairSequenceCaptions ||
+                trials[trialIndex]?.strategy !== strategy
+              )
+                throw Error(
+                  "The retained sequence render belongs to another profile.",
+                );
+              trials[trialIndex].sequenceCaptionRepairRejected = true;
+            } else trials.push({ strategy, selected: false, rendered: false });
             const config = standardDiagramConfig(request.fontFamily, compact);
             if (authoredC4) {
               config.c4.c4ShapeMargin = authoredC4.marginPx;
@@ -758,8 +776,19 @@ export async function drawStandardDiagram(
             renderSource = chartPlan.source;
             if (type === "sequenceDiagram")
               renderSource = sequenceBlankLineCandidate(renderSource, source);
-            api.initialize(config);
-            if (!compact) {
+            const sequenceRenderKey =
+              type === "sequenceDiagram"
+                ? JSON.stringify({ source, renderSource, config })
+                : undefined;
+            if (
+              retainedSequenceRender &&
+              retainedSequenceRender.key !== sequenceRenderKey
+            )
+              throw Error(
+                "The retained sequence render has different source or configuration.",
+              );
+            if (!retainedSequenceRender) api.initialize(config);
+            if (!compact && !retainedSequenceRender) {
               try {
                 if (
                   (await api.parse(
@@ -773,15 +802,17 @@ export async function drawStandardDiagram(
               }
             }
             if (request.signal?.aborted) throw aborted();
-            const drawing = c4Occurrences
-              ? await renderC4Occurrences(
-                  api,
-                  diagramId(),
-                  renderSource,
-                  holder,
-                  c4Occurrences,
-                )
-              : await api.render(diagramId(), renderSource, holder);
+            const drawing = retainedSequenceRender
+              ? { svg: retainedSequenceRender.svg }
+              : c4Occurrences
+                ? await renderC4Occurrences(
+                    api,
+                    diagramId(),
+                    renderSource,
+                    holder,
+                    c4Occurrences,
+                  )
+                : await api.render(diagramId(), renderSource, holder);
             if (request.signal?.aborted) throw aborted();
             let geometry: ReturnType<typeof nativeLabelGeometry> | undefined;
             let sequenceCaptionsClear: boolean | undefined;
@@ -882,7 +913,7 @@ export async function drawStandardDiagram(
                       source,
                       print.paper,
                       retainedSequenceTextSize || prepareSequenceTabs ? 4 : 2,
-                      paddingPx === undefined,
+                      paddingPx === undefined && repairSequenceCaptions,
                     );
                     if (paddingPx === undefined) {
                       redistributeSequenceMessageColumns(
@@ -905,7 +936,12 @@ export async function drawStandardDiagram(
                       // A standard-size drawing may still split a condition
                       // word or touch its frame. Reflow the source-bound
                       // caption before comparing any smaller-type candidate.
-                      repairSequenceFragmentCaptions(svg, source, print.paper);
+                      if (repairSequenceCaptions)
+                        repairSequenceFragmentCaptions(
+                          svg,
+                          source,
+                          print.paper,
+                        );
                       redistributeSequenceMessageColumns(
                         svg,
                         source,
@@ -914,7 +950,8 @@ export async function drawStandardDiagram(
                     }
                     clearSequenceMessageInk(svg, source);
                     clearSequenceSelfMessageInk(svg, source);
-                    if (!compact) compactSequenceHeight(svg, source, paper);
+                    if (!compact && repairSequenceCaptions)
+                      compactSequenceHeight(svg, source, paper);
                   }
                   if (type.startsWith("C4")) {
                     if (authoredC4) {
@@ -1050,12 +1087,17 @@ export async function drawStandardDiagram(
               paper &&
               nativePlacement(normalized.viewBox, smallestTextPt, paper);
             if (paper && geometry && placement)
-              trials[trialIndex] = describeNativeTrial(
-                strategy,
-                normalized.viewBox,
-                { ...geometry, ...placement },
-                paper,
-              );
+              trials[trialIndex] = {
+                ...describeNativeTrial(
+                  strategy,
+                  normalized.viewBox,
+                  { ...geometry, ...placement },
+                  paper,
+                ),
+                ...(retainedSequenceRender && {
+                  sequenceCaptionRepairRejected: true,
+                }),
+              };
             return {
               ...normalized,
               smallestTextPt,
@@ -1072,6 +1114,10 @@ export async function drawStandardDiagram(
               sequenceTabInsets,
               c4AuthoredFinal,
               trialIndex,
+              sequenceRender:
+                sequenceRenderKey === undefined
+                  ? undefined
+                  : { svg: drawing.svg, key: sequenceRenderKey, trialIndex },
             };
           };
           const safeSequenceColumns = (
@@ -1105,6 +1151,20 @@ export async function drawStandardDiagram(
               before.sequenceMessageInk,
               next.sequenceMessageInk,
             );
+          const drawSequenceCandidate = async (
+            before: Awaited<ReturnType<typeof draw>>,
+            ...arguments_: Parameters<typeof draw>
+          ) => {
+            const candidate = await draw(...arguments_);
+            return retainSequenceCandidate(before, candidate, () => {
+              if (!candidate.sequenceRender)
+                throw Error("The original sequence render is unavailable.");
+              const established: Parameters<typeof draw> = [...arguments_];
+              established[9] = false;
+              established[10] = candidate.sequenceRender;
+              return draw(...established);
+            });
+          };
           // Explicit class padding forbids the later uniform fit. Compare its
           // actual output type size while retaining the same text/ink guards;
           // trial receipts still record the hypothetical fit size separately.
@@ -1193,14 +1253,13 @@ export async function drawStandardDiagram(
               ((drawing.sequenceCaptionsInkClear === false ||
                 // Clearing a standard caption must not hide the spacing-only
                 // trial that previously retained larger physical type.
-                (drawing.sequenceCaptionRepairApplied &&
-                  drawing.placement.scale < paper.plannedScale * 0.98)) &&
+                drawing.sequenceCaptionRepairApplied) &&
                 captionRefinementCanImprove(drawing)))
           ) {
             captionRefinementSearch = !compactLayoutNeeded;
             considered++;
             try {
-              const candidate = await draw(true);
+              const candidate = await drawSequenceCandidate(drawing, true);
               if (
                 candidate.geometry &&
                 candidate.placement &&
@@ -1242,7 +1301,7 @@ export async function drawStandardDiagram(
           ) {
             considered++;
             try {
-              const wrapped = await draw(true, true);
+              const wrapped = await drawSequenceCandidate(drawing, true, true);
               if (
                 wrapped.geometry &&
                 wrapped.placement &&
@@ -1321,7 +1380,8 @@ export async function drawStandardDiagram(
                         print,
                       )
                     : undefined;
-                const fragments = await draw(
+                const fragments = await drawSequenceCandidate(
+                  drawing,
                   true,
                   true,
                   source,
@@ -1390,7 +1450,8 @@ export async function drawStandardDiagram(
           ) {
             considered++;
             try {
-              const padded = await draw(
+              const padded = await drawSequenceCandidate(
+                drawing,
                 true,
                 true,
                 source,
@@ -1660,7 +1721,9 @@ export async function drawStandardDiagram(
               geometry && {
                 paperLayout: {
                   ...placement,
-                  considered,
+                  // Recovery re-normalizes the same native render. Its trial
+                  // records the declined repair without another provider call.
+                  considered: trials.length,
                   trials: trials.map((trial, index) => ({
                     ...trial,
                     selected: index === drawing.trialIndex,

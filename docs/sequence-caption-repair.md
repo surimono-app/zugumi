@@ -49,6 +49,24 @@ participant lifelines and activation rectangles. This includes self-message
 endpoints. A condition improvement cannot justify introducing a new message/ink
 contact in another part of the diagram.
 
+Declining that optional repair does not discard an established native profile.
+If the additional audit cannot bind the source, or finds a new contact, the
+renderer normalizes the original, immutable SVG of the same compact, wrapped,
+fragment, or tab profile with the RC36 additions disabled. The source and native
+configuration must match exactly. It compares that fresh result under the existing
+paper, text, source and geometry rules. This retains useful layouts for sources
+such as `actor` or `Note`, and for narrow profiles with already recorded message
+contacts. It does not relabel the repaired SVG as safe or claim that those
+historical contacts have disappeared.
+
+Repairing the standard caption also preserves the ordinary compact search when
+the existing comparison can still improve physical type or readability. The
+type-improvement bound applies even when the standard drawing needs less than
+two percent uniform reduction. Recovery does not call Mermaid's renderer or
+parser again. Its trial records `sequenceCaptionRepairRejected: true`, while the
+trial list and `considered` continue to count actual native renders. Recovery
+does not skip the later wrapped profile or consume another native render slot.
+
 The implementation is in [the transactional adapter](../src/native-sequence-caption-repair.ts),
 [the border planner](../src/native-sequence-caption-border.ts), and
 [the existing condition adapter](../src/native-sequence-caption.ts).
@@ -62,6 +80,12 @@ fixed layout, explicit padding, built-in and custom themes, planned scales,
 source and frame identity mismatches, unsupported transforms, activation and
 marker obstacles, idempotence, and early or late measurement/write failures.
 The reopened SVG audit must agree with the renderer's reported readability.
+
+The [candidate-retention producer](../tests/inspect_sequence_candidate_retention.py)
+replays nine existing catalogue manuscripts on A4 and A5 against RC35. It checks
+that declining an optional repair preserves paper fit, physical type, source
+events, frame membership, retained contacts and complete trial accounting. The
+same manuscripts remain part of the unchanged full catalogue acceptance.
 
 The representative branch manuscript improves from two split words to zero on
 A4. Its A5 result fits the default body with larger physical text than RC35. These

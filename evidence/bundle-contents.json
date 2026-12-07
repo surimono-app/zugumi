@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "007d8b2abbcbf480fe9c4f246b5886d32c75512a1d0654db106a9eb62adf9b19",
-      "bytes": 513756,
+      "sha256": "3b8a685623ad9e2cae3b91ff49ed2460013e70b9ec5a58205dd64784b9d528b8",
+      "bytes": 514749,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -141,6 +141,7 @@
         "src/native-profiles.ts",
         "src/native-sequence-activation.ts",
         "src/native-sequence-blank-lines.ts",
+        "src/native-sequence-candidate.ts",
         "src/native-sequence-caption-border.ts",
         "src/native-sequence-caption-columns.ts",
         "src/native-sequence-caption-frame.ts",
@@ -186,8 +187,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "7ce0e1cbb78aa405a99ca9e6e24a06a923c977f33863189eee7f0305a2d70ed0",
-      "bytes": 513491,
+      "sha256": "c9c91d374fb9060a90158dd83728ddecca1761e9c1b482b8f2e69e2b3a85a089",
+      "bytes": 514484,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -290,6 +291,7 @@
         "src/native-profiles.ts",
         "src/native-sequence-activation.ts",
         "src/native-sequence-blank-lines.ts",
+        "src/native-sequence-candidate.ts",
         "src/native-sequence-caption-border.ts",
         "src/native-sequence-caption-columns.ts",
         "src/native-sequence-caption-frame.ts",
