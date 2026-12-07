@@ -1,0 +1,278 @@
+"""Package an immutable RC35 continuation from the maintained public history.
+
+This command does not claim to recover the original pre-public Git history.
+It preserves the actual public refs and supplies source, audited assets, all
+six exact regression distributions, runtime and complete browser evidence.
+Run only after acceptance is complete and intended source changes are committed.
+"""
+
+import argparse
+from dataclasses import replace
+import json
+import os
+from pathlib import Path
+import tempfile
+
+import export_public_source as public_source
+import package_oss_handoff as archive_tools
+import reproduce_rc35 as release
+from reproduce_rc28 import ROOT, digest
+from verify_frozen_acceptance import (
+    inventory, local_inputs, regular_directory, regular_file, require, verify_acceptance,
+)
+
+
+EVIDENCE_PATH = "evidence/rc35/acceptance-final"
+CATALOGUE_PATH = "evidence/rc34/acceptance-5"
+
+
+def pinned_baselines():
+    return {"previous": release.BASELINE_CORE, **release.HISTORICAL_CORES}
+
+
+def frozen_entries(directory, prefix, origin):
+    identities = inventory(directory)
+    entries = archive_tools.file_entries(directory, prefix, origin)
+    return [replace(entry, expected_sha256=identities[entry.path.relative_to(directory).as_posix()])
+            for entry in entries]
+
+
+def baseline_entries(distributions, receipt):
+    require(set(distributions) == set(pinned_baselines()), "All six exact baseline distributions are required")
+    entries, records = [], {}
+    for role, expected in pinned_baselines().items():
+        directory = regular_directory(distributions[role])
+        hashes = inventory(directory)
+        require(hashes.get("zugumi.js") == expected, "The exact pinned baseline is required: " + role)
+        prefix = "baseline-" + role + "/"
+        frozen = {name[len(prefix):]: checksum for name, checksum in receipt["inputSHA256"].items()
+                  if name.startswith(prefix)}
+        require({name: checksum for name, checksum in hashes.items() if name.endswith(".js")} == frozen,
+                "Baseline asset inventory differs from acceptance: " + role)
+        name = "rc34" if role == "previous" else role
+        destination = "baselines/" + name + "/dist"
+        entries.extend(frozen_entries(directory, destination, name + "-baseline"))
+        records[name] = dict(version="0.1.0-rc." + name[2:], coreSHA256=expected,
+                             distributionPath=destination, files=len(hashes))
+    return entries, records
+
+
+def current_distribution_entries(repository, head, receipt):
+    entries = archive_tools.distribution_entries(repository, head)
+    audited = archive_tools.committed_json(repository, head, "evidence/bundle-contents.json")["files"]
+    for entry in entries:
+        relative = entry.name.removeprefix("dist/")
+        require(relative in audited or (relative.startswith("types/") and relative.endswith(".d.ts")),
+                "Distribution contains an unaudited non-declaration file: " + relative)
+        if relative in audited:
+            require(audited[relative].get("sha256") == receipt["inputSHA256"].get(entry.name),
+                    "Distribution was not part of acceptance: " + relative)
+    # Type declarations have no browser execution claim; their delivered bytes
+    # are fixed here and included individually in the continuation manifest.
+    return [replace(entry, expected_sha256=digest(entry.path)) for entry in entries]
+
+
+def history_guide(state, continuation_name):
+    return f"""# Restore the maintained public Git history
+
+This archive contains every advertised ref and HEAD from the maintained public
+repository. The original recovered RC27 development-history archive was not
+available for this continuation and is not included or reconstructed here.
+The included Git history starts wherever the public repository actually starts.
+Local configuration, credentials, dependencies and uncommitted files are excluded.
+
+Expected HEAD: `{state['head']}`
+
+Expected HEAD tree: `{state['tree']}`
+
+From the extracted archive directory:
+
+```sh
+sha256sum -c SHA256SUMS.txt
+git clone --mirror zugumi.git.bundle zugumi.git
+git -C zugumi.git bundle verify ../zugumi.git.bundle
+git -C zugumi.git fsck --full
+git -C zugumi.git rev-parse HEAD^{{tree}}
+git clone zugumi.git zugumi
+git -C zugumi checkout --detach {state['head']}
+```
+
+On macOS, use `shasum -a 256 -c SHA256SUMS.txt`. Compare the tree output with
+the value above. `MANIFEST.json` records all preserved refs. The companion
+`{continuation_name}` contains the source snapshot, build and exact comparison
+inputs needed for another browser acceptance run.
+"""
+
+
+def continuation_guide(state, history_name, runtime_name):
+    return f"""# Continue development from Zugumi {release.VERSION}
+
+This kit contains the maintained public source at `{state['head']}`, current
+audited JavaScript, type declarations, all six pinned RC34/33/32/31/30/29
+comparison distributions, the delivered runtime and complete saved RC35 browser
+evidence. `PUBLIC-SOURCE.json` identifies the immutable source selection and Git
+tree; `HANDOFF.json` and `SHA256SUMS.txt` bind every delivered file.
+
+The companion `{history_name}` preserves the actual public repository history.
+It does not contain or claim to reconstruct the unavailable original recovered
+RC27 development history. Existing historical catalogues are comparison inputs,
+not new test execution. The saved RC35 acceptance is separate from any new run.
+
+## Verify and reproduce
+
+From this extracted directory, verify the checksums before using the files:
+
+```sh
+sha256sum -c SHA256SUMS.txt
+bun install --frozen-lockfile
+python scripts/reproduce_rc35.py \\
+  --previous-dist baselines/rc34/dist \\
+  --rc33-regression-dist baselines/rc33/dist \\
+  --rc32-regression-dist baselines/rc32/dist \\
+  --rc31-regression-dist baselines/rc31/dist \\
+  --rc30-regression-dist baselines/rc30/dist \\
+  --rc29-regression-dist baselines/rc29/dist \\
+  --runtime delivery/{runtime_name} \\
+  --output evidence/rc35/new-acceptance
+```
+
+On macOS, replace the checksum command with `shasum -a 256 -c SHA256SUMS.txt`.
+Install the versions and fonts in `scripts/browser-lock.json` as described in
+`docs/development.md`; browser dependencies are not included. Use normal Python
+execution with assertions enabled, and always choose a new output directory.
+The previous catalogues default to `{CATALOGUE_PATH}`. The retained final run
+is `{EVIDENCE_PATH}/acceptance.json`; it must not be overwritten.
+
+Changes to source require a new build, bundle audit, runtime archive and browser
+acceptance. Consult `docs/development.md` for those commands. Browser rendering
+evidence does not establish macOS WKWebView or physical-printer acceptance.
+"""
+
+
+def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distributions):
+    repository = regular_directory(repository)
+    output = Path(output).absolute()
+    require(not output.exists() and not output.is_symlink(),
+            "Choose a new delivery directory; previous handoffs are never overwritten")
+    parent = regular_directory(output.parent)
+    output = parent / output.name
+    acceptance = regular_directory(acceptance)
+    distributions = {role: regular_directory(path) for role, path in distributions.items()}
+    for directory in (repository, acceptance, *distributions.values()):
+        require(not output.is_relative_to(directory),
+                "Delivery must be outside the source checkout, accepted evidence and baseline directories")
+    state = archive_tools.snapshot(repository)
+    package = archive_tools.committed_json(repository, state["head"], "package.json")
+    require(package.get("version") == release.VERSION, "This continuation packager is pinned to RC35")
+    runtime = regular_file(Path(runtime).absolute())
+    receipt = verify_acceptance(acceptance, repository)
+    require(digest(runtime) == receipt["runtimeArchiveSHA256"], "Runtime differs from the accepted archive")
+    baseline_files, baselines = baseline_entries(distributions, receipt)
+    distribution = current_distribution_entries(repository, state["head"], receipt)
+    evidence_files = frozen_entries(acceptance, EVIDENCE_PATH, "rc35-browser-evidence")
+    evidence_sha = digest(acceptance / "acceptance.json")
+    runtime_name = "zugumi-" + release.VERSION + "-runtime.zip"
+    runtime_entry = archive_tools.Entry("delivery/" + runtime_name, 0o100644, runtime.stat().st_size,
+                                       "accepted-runtime", path=runtime, expected_sha256=digest(runtime))
+    history_name = "zugumi-" + release.VERSION + "-public-history.zip"
+    continuation_name = "zugumi-" + release.VERSION + "-continuation.zip"
+    with tempfile.TemporaryDirectory(prefix=".zugumi-public-handoff-", dir=parent) as temporary:
+        staging = Path(temporary)
+        exported = public_source.export_public_source(staging / "public-source", repository=repository,
+                                                      ref=state["head"])
+        public_files = exported["files"]
+        # Every tested local source must exist in the immutable public selection.
+        for name, path in local_inputs(repository).items():
+            if name.startswith("dist/"):
+                continue
+            actual = path.relative_to(repository).as_posix()
+            require(actual in public_files and public_files[actual]["sha256"] == receipt["inputSHA256"][name],
+                    "Accepted source is absent from the committed public tree: " + actual)
+        catalogues = {}
+        for engine, expected in release.CATALOGUE_SHA256.items():
+            name = CATALOGUE_PATH + "/development-" + engine + ".json"
+            require(public_files.get(name, {}).get("sha256") == expected,
+                    "The final RC34 catalogue must be committed unchanged: " + engine)
+            catalogues[name] = expected
+        source_files = [archive_tools.Entry(name, int(row["mode"], 8), row["bytes"], "public-git-source",
+                                           oid=row["gitBlob"], expected_sha256=row["sha256"])
+                        for name, row in public_files.items()]
+        bundle = staging / "zugumi.git.bundle"
+        archive_tools.create_bundle(repository, bundle, state, staging)
+        bundle_sha = digest(bundle)
+        history = dict(schema=1, kind="public-git-history", version=release.VERSION, git=state,
+                       originalRecoveredHistoryIncluded=False, bundleSHA256=bundle_sha)
+        history_archive = staging / history_name
+        history_result = archive_tools.write_archive(repository, history_archive, [
+            archive_tools.Entry(bundle.name, 0o100644, bundle.stat().st_size, "public-git-history",
+                                path=bundle, expected_sha256=bundle_sha),
+            archive_tools.text_entry("RESTORE.md", history_guide(state, continuation_name)),
+        ], "MANIFEST.json", history)
+        manifest = dict(
+            schema=1, kind="public-source-continuation", version=release.VERSION, git=state,
+            publicTree=exported["publicTree"], originalRecoveredHistoryIncluded=False,
+            publicHistoryArchive=history_result, baselines=baselines, catalogueSHA256=catalogues,
+            runtime=dict(path=runtime_entry.name, sha256=runtime_entry.expected_sha256, bytes=runtime_entry.size),
+            acceptance=dict(path=EVIDENCE_PATH + "/acceptance.json", sha256=evidence_sha,
+                            coreSHA256=receipt["coreSHA256"], completeAcceptance=True,
+                            stages=len(receipt["steps"]), files=len(evidence_files),
+                            sourceCommit=receipt.get("sourceCommit"),
+                            macosWKWebViewChecked=False, physicalPrinterChecked=False),
+        )
+        continuation = staging / continuation_name
+        continuation_result = archive_tools.write_archive(repository, continuation, [
+            *source_files, *distribution, *baseline_files, *evidence_files, runtime_entry,
+            archive_tools.text_entry("PUBLIC-SOURCE.json", archive_tools.json_bytes(exported)),
+            archive_tools.text_entry("HANDOFF.md", continuation_guide(state, history_name, runtime_name)),
+        ], "HANDOFF.json", manifest)
+        require(archive_tools.snapshot(repository) == state, "Public Git state changed during packaging")
+        require(digest(runtime) == runtime_entry.expected_sha256, "Runtime changed during packaging")
+        verify_acceptance(acceptance, repository)
+        final_baselines, _ = baseline_entries(distributions, receipt)
+        final_distribution = current_distribution_entries(repository, state["head"], receipt)
+        for initial, final in ((baseline_files, final_baselines), (distribution, final_distribution)):
+            require({entry.name: entry.expected_sha256 for entry in initial}
+                    == {entry.name: entry.expected_sha256 for entry in final},
+                    "Distribution inventory or bytes changed during packaging")
+        completed = staging / "completed"
+        completed.mkdir()
+        for path in (history_archive, continuation):
+            os.replace(path, completed / path.name)
+        result = dict(version=release.VERSION, git=state, publicTree=exported["publicTree"],
+                      originalRecoveredHistoryIncluded=False, archives=[history_result, continuation_result])
+        (completed / "DELIVERY.json").write_bytes(archive_tools.json_bytes(result))
+        (completed / "SHA256SUMS.txt").write_text("".join(
+            f"{digest(path)}  {path.name}\n" for path in sorted(completed.iterdir())
+        ))
+        # Reserve only after every input and generated archive has been verified.
+        output.mkdir()
+        try:
+            os.replace(completed, output)
+        except OSError:
+            output.rmdir()
+            raise
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="New delivery directory outside the source checkout")
+    parser.add_argument("--repository", type=Path, default=ROOT)
+    parser.add_argument("--acceptance", type=Path, required=True)
+    parser.add_argument("--runtime", type=Path, required=True)
+    parser.add_argument("--previous-dist", type=Path, required=True)
+    for role in release.HISTORICAL_CORES:
+        parser.add_argument("--" + role + "-regression-dist", type=Path, required=True)
+    args = parser.parse_args()
+    distributions = {"previous": args.previous_dist,
+                     **{role: getattr(args, role + "_regression_dist") for role in release.HISTORICAL_CORES}}
+    try:
+        result = create_public_handoff(args.output, repository=args.repository, acceptance=args.acceptance,
+                                       runtime=args.runtime, distributions=distributions)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, "Public continuation packaging failed: " + str(error) + "\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

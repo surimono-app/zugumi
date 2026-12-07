@@ -248,7 +248,7 @@ class Rc35ReceiptTests(unittest.TestCase):
             passed=True, coreSHA256="current-core", baselineCoreSHA256="previous-core",
             baselineVersion=runner.BASELINE_VERSION, browser=self.environment,
             strictEnvironment=True, cases={"A4": {}, "A5": {}},
-            controls={str(i): {} for i in range(31)}, failures=[], pageErrors=[], externalRequests=[],
+            controls={str(i): {} for i in range(35)}, failures=[], pageErrors=[], externalRequests=[],
         )
 
     def validate(self, data, family="c4-authored-paper", baseline="previous"):
@@ -258,6 +258,17 @@ class Rc35ReceiptTests(unittest.TestCase):
 
     def test_matching_positive_receipt_is_accepted(self):
         self.validate(self.data)
+
+    def test_request_validation_requires_new_controls_and_no_unhandled_rejections(self):
+        data = {**self.data, "controls": [{"passed": True}] * 20,
+                "accepted": [{"passed": True}] * 7, "unhandledRejections": []}
+        self.validate(data, "request-validation", "current")
+        for changes in ({"controls": [{"passed": True}] * 14},
+                        {"accepted": [{"passed": True}] * 4},
+                        {"unhandledRejections": ["observer cleanup failed"]},
+                        {"unhandledRejections": None}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.validate({**data, **changes}, "request-validation", "current")
 
     def test_empty_stale_and_wrong_baseline_receipts_are_rejected(self):
         for changes in ({"coreSHA256": "obsolete"}, {"baselineCoreSHA256": "different-baseline"},

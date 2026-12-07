@@ -20,7 +20,7 @@ MINIMUM_CASES = {
     "request-isolation": 4, "module": 6, "example": 13, "catalogue": 360,
 }
 MINIMUM_AUXILIARY = {
-    "c4-authored-paper": {"controls": 31},
+    "c4-authored-paper": {"controls": 35},
     "sequence-inline-activation": {"strictProofs": 2},
     "sequence-tab-padding": {"directControls": 23},
     "state-terminals": {"fixed": 3, "authoredPadding": 3, "customFloors": 6,
@@ -58,7 +58,8 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
     require(isinstance(data, dict) and bool(data), "receipt must contain positive execution evidence")
     require(data.get("partial") is not True and data.get("targetOnly") is not True,
             "a partial stage cannot receive acceptance")
-    for name in ("failures", "pageErrors", "externalRequests", "networkRequests", "validationErrors", "regressions"):
+    for name in ("failures", "pageErrors", "externalRequests", "networkRequests", "validationErrors", "regressions",
+                 "unhandledRejections"):
         if name in data:
             equal(data[name], [], name)
     if family not in WITHOUT_PASS_FLAG:
@@ -144,7 +145,8 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
     for name, minimum in MINIMUM_AUXILIARY.get(family, {}).items():
         collection(name, minimum)
     if family == "request-validation":
-        for name, minimum in (("controls", 14), ("accepted", 4)):
+        equal(data.get("unhandledRejections"), [], "unhandled promise rejections")
+        for name, minimum in (("controls", 20), ("accepted", 7)):
             rows = collection(name, minimum)
             require(isinstance(rows, list) and all(row.get("passed") is True for row in rows),
                     "request validation contains unsuccessful controls")

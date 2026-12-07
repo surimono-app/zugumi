@@ -16,7 +16,7 @@ from rc35_receipts import validate_stage_receipt
 from reproduce_rc28 import ROOT, acceptance_inputs, digest
 from reproduce_rc34 import (
     BASELINE_CORE as RC33_CORE, ENGINES, FOCUSED_STAGES as RC34_STAGES,
-    HISTORICAL_CORES as EARLIER_CORES, Stage, source_input_paths,
+    HISTORICAL_CORES as EARLIER_CORES, Stage, source_input_paths as historical_source_input_paths,
 )
 
 
@@ -32,6 +32,21 @@ NEW_FOCUSED_STAGES = (
     ("c4-authored-paper", "tests/inspect_c4_authored_paper.py", "previous"),
     ("sequence-inline-activation", "tests/inspect_sequence_inline_activation.py", "previous"),
 )
+SOURCE_ROOT_FILES = ("bun.lock", "tsconfig.json", "tsconfig.dist.json", "requirements-dev.txt", "biome.json")
+EXTRA_SOURCE_PATTERNS = (("integration", ("*.js", "*.ts")),)
+
+
+def source_input_paths():
+    paths = historical_source_input_paths()
+    for folder, patterns in EXTRA_SOURCE_PATTERNS:
+        for pattern in patterns:
+            for path in (ROOT / folder).rglob(pattern):
+                paths[path.relative_to(ROOT).as_posix()] = path
+    for name in SOURCE_ROOT_FILES:
+        path = ROOT / name
+        if path.exists() or path.is_symlink():
+            paths[name] = path
+    return paths
 
 
 def stage_baseline(role, current_core):
