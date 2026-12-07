@@ -78,6 +78,29 @@ def inspect_names(row, names):
         assert matches[0]['lines'] == [name], 'unbroken identifier was split: ' + name
 
 
+def inspect_vertical_clearance(before, after):
+    """A vertical-only repair must keep columns and text rows unchanged."""
+    assert after['verticallyPaddedTableCount'] == len(after['tables']), 'partial vertical repair'
+    assert after['padding']['complete'], 'incomplete physical cell measurement'
+    cell, title = after['padding']['minimumClearancePt'], after['padding']['minimumTitleClearancePt']
+    assert min(cell['top'], cell['bottom'], title['top'], title['bottom']) >= 1.48, 'insufficient vertical cell clearance'
+    old = before['padding']['minimumClearancePt']
+    assert cell['left'] >= old['left'] - .02 and cell['right'] >= old['right'] - .02, 'horizontal cell clearance worsened'
+    assert abs(after['dimensions']['widthPt'] - before['dimensions']['widthPt']) < .02, 'vertical repair changed width'
+    assert after['fits'] == before['fits'], 'vertical repair changed fit'
+    assert same_geometry(after['diagnostics'], before['diagnostics']), 'vertical repair changed diagnostics'
+    for previous, current in zip(before['tables'], after['tables']):
+        assert previous['name'] == current['name'], 'table order changed'
+        assert abs(previous['box']['x'] - current['box']['x']) < .02, 'table horizontal placement changed'
+        assert abs(previous['box']['width'] - current['box']['width']) < .02, 'table width changed'
+        assert previous['title']['lines'] == current['title']['lines'], 'heading rows changed'
+        for old_row, new_row in zip(previous['rows'], current['rows']):
+            for old_cell, new_cell in zip(old_row['cells'], new_row['cells']):
+                assert old_cell['lines'] == new_cell['lines'], 'cell text rows changed'
+                assert abs(old_cell['box']['x'] - new_cell['box']['x']) < .02, 'cell horizontal placement changed'
+                assert abs(old_cell['box']['width'] - new_cell['box']['width']) < .02, 'cell ink width changed'
+
+
 def inspect_comparison(before, after, condition, key, spec):
     fixed, extra, name = condition['fit'] == 'fixed', condition['extra'], condition['name']
     inspect_pair(before, after, key, fixed=fixed)
@@ -91,7 +114,10 @@ def inspect_comparison(before, after, condition, key, spec):
     # eight text rows and at most 2x vertical growth. Retain that complete
     # native output; the shorter single-word fixture exercises safe A5 work.
     retained_a5 = condition['paper'] == 'A5' and name in ('unbroken-auto', 'unbroken-lr', 'unbroken-tb') and not extra
-    protected = fixed or name == 'unbroken-limit' or retained_a5 or 'appearance' in extra or 'theme' in extra
+    vertical_repair = after.get('verticallyPaddedTableCount', 0) > 0
+    protected = fixed or name == 'unbroken-limit' or (retained_a5 and not vertical_repair) or 'appearance' in extra or 'theme' in extra
+    if vertical_repair:
+        inspect_vertical_clearance(before, after)
     if protected:
         for field in ('tables', 'captions', 'routes', 'dimensions', 'fits'):
             assert same_geometry(before[field], after[field]), 'protected geometry changed: ' + field
@@ -164,6 +190,7 @@ def run(args):
                     row['padding'] = page.evaluate(PADDING)
                     row['identifierBounds'] = page.evaluate(NAME_BOUNDS)
                     row['paddedTableCount'] = page.locator('[data-zg-er-cell-padding]').count()
+                    row['verticallyPaddedTableCount'] = page.locator('[data-zg-er-row-padding]').count()
                     row['request'] = {k: v for k, v in request.items() if k != 'source'}
                     svg = row.pop('svg')
                     path = args.output / 'svg' / f'{key}-{phase}.svg'

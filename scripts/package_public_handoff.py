@@ -25,7 +25,8 @@ from verify_frozen_acceptance import (
 
 EVIDENCE_PATH = "evidence/rc35/acceptance-final"
 CATALOGUE_PATH = "evidence/rc34/acceptance-5"
-RELEASE_MODULES = {"rc35": "reproduce_rc35", "rc36": "reproduce_rc36", "rc37": "reproduce_rc37"}
+RELEASE_MODULES = {"rc35": "reproduce_rc35", "rc36": "reproduce_rc36", "rc37": "reproduce_rc37",
+                   "rc38": "reproduce_rc38"}
 
 
 def pinned_baselines(release=release):

@@ -1,5 +1,6 @@
 import { explicitLines } from "./layout/measure";
 import { auditSequenceMessageInk } from "./native-sequence-caption-messages";
+import { sequenceFrameInkNotWorse } from "./native-sequence-frame-ink";
 import { sequenceHeightSelfCurve } from "./native-sequence-height";
 import { sequenceIdentifierColumnWidth } from "./native-sequence-identifier";
 import {
@@ -13,7 +14,11 @@ import {
   sequenceMessageSource,
   sequenceSelfMarkerMatches,
 } from "./native-sequence-self-clearance";
-import { sequenceSelfCurveForLabel } from "./native-sequence-self-label";
+import {
+  sequenceSelfCurveForLabel,
+  sequenceSelfFrameBounds,
+} from "./native-sequence-self-label";
+import { measureSequenceTabInsets } from "./native-sequence-tabs";
 
 const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const words = new Intl.Segmenter("ja", { granularity: "word" });
@@ -337,6 +342,12 @@ function redistributeMessageColumns(
     if (!before) return false;
     const sourceAudit = selfLabelSpace && auditSequenceMessageInk(svg, source);
     if (selfLabelSpace && !sourceAudit) return false;
+    const hasFrames =
+      selfLabelSpace && !!svg.querySelector('g[data-et="control-structure"]');
+    const frameAudit = hasFrames
+      ? measureSequenceTabInsets(svg, source)
+      : undefined;
+    if (hasFrames && !frameAudit?.ink) return false;
     if (selfLabelSpace) {
       const aliases = new Map(
         [
@@ -549,6 +560,21 @@ function redistributeMessageColumns(
       )
         throw Error(
           "self-label source binding or activation ownership changed",
+        );
+    }
+    if (frameAudit?.ink) {
+      if (!sequenceFrameInkNotWorse(svg, source, before, after))
+        throw Error("self-label redistribution worsened frame ink containment");
+      const finalFrames = measureSequenceTabInsets(svg, source);
+      if (
+        !finalFrames?.ink ||
+        finalFrames.ink.signature !== frameAudit.ink.signature ||
+        finalFrames.ink.contacts.some(
+          (contact) => !frameAudit.ink?.contacts.includes(contact),
+        )
+      )
+        throw Error(
+          "self-label redistribution changed frame membership or tab ink",
         );
     }
     if (
@@ -1175,6 +1201,44 @@ function redistributeSequenceColumns(
   if (purpose === "message" || captionSelf) {
     const measured = measureSequenceMessageInk(svg);
     if (!measured) return false;
+    if (allowSelfGrowth) {
+      // A frame tab follows its first enclosed participant. Preserve the
+      // measured gap to an arrowhead on the next participant when their
+      // vertical ink overlaps; donating that gap can hide the arrowhead.
+      for (const frame of frames) {
+        const first = frame.members[0];
+        for (const tab of [...frame.tabs, ...frame.tabLabels]) {
+          const box = measured.ink.get(tab);
+          if (!box) return false;
+          for (const marker of measured.markerOwners) {
+            const message = messages.find(
+              (item) => item.line === marker.element,
+            );
+            if (
+              !message ||
+              marker.end !== "marker-end" ||
+              message.from === message.to ||
+              message.to !== first + 1
+            )
+              continue;
+            const bounds = marker.box;
+            if (
+              box.top < bounds.bottom - 0.01 &&
+              box.bottom > bounds.top + 0.01 &&
+              box.right <= bounds.left + 0.01
+            )
+              minimum[first] = Math.max(
+                minimum[first],
+                box.right -
+                  centers[first] +
+                  centers[message.to] -
+                  bounds.left +
+                  0.25,
+              );
+          }
+        }
+      }
+    }
     const occupied = actors.map((actor, index) => {
       const bounds = [
         measured.ink.get(actor.line as SVGLineElement),
@@ -1320,10 +1384,19 @@ function redistributeSequenceColumns(
   )
     return false;
   const delta = plan.map((x, i) => x - centers[i]);
+  const frameBounds = frames.map((frame) =>
+    allowSelfGrowth
+      ? sequenceSelfFrameBounds(frame, centers, plan, frame.members)
+      : {
+          left: frame.left + delta[frame.members[0]],
+          right: frame.right + delta[frame.members[frame.members.length - 1]],
+        },
+  );
   if (
-    frames.some((f) => {
-      const left = f.left + delta[f.members[0]],
-        right = f.right + delta[f.members[f.members.length - 1]];
+    frames.some((f, index) => {
+      const bounds = frameBounds[index];
+      if (!bounds) return true;
+      const { left, right } = bounds;
       const members = plan
         .map((x, i) => ({ x, i }))
         .filter((p) => p.x > left && p.x < right)
@@ -1407,9 +1480,11 @@ function redistributeSequenceColumns(
       change.push({ e: m.line, a: "d", v: path });
     }
   }
-  for (const f of frames) {
-    const dl = delta[f.members[0]],
-      dr = delta[f.members[f.members.length - 1]];
+  for (const [index, f] of frames.entries()) {
+    const bounds = frameBounds[index];
+    if (!bounds) return false;
+    const dl = bounds.left - f.left,
+      dr = bounds.right - f.right;
     for (const line of f.borders)
       for (const attr of ["x1", "x2"])
         if (

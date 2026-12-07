@@ -21,8 +21,8 @@ an unavailable original development-history archive.
 The current distribution must match the committed build audit. Supply a complete
 frozen acceptance run, the runtime used by that run, and every distribution named
 by the registered release contract. Historical controls keep their own exact
-baseline versions. For RC37 this means the final RC36 build plus RC35 through
-RC29: eight distributions in total.
+baseline versions. For RC38 this means the final RC37 build plus RC36 through
+RC29: nine distributions in total.
 
 Each predecessor catalogue must exist in the selected Git commit at the path
 declared by the release contract. Its SHA-256, version, core, browser identity and
@@ -32,16 +32,17 @@ local file cannot replace a missing or different committed record.
 ## Create the archives
 
 Choose a new output directory outside the source, accepted evidence and baseline
-directories. Its parent must already exist. For example, from an accepted RC37
+directories. Its parent must already exist. For example, from an accepted RC38
 checkout with the comparison inputs at the paths shown:
 
 ```sh
 python3 scripts/package_public_handoff.py /path/to/new-delivery \
   --repository . \
-  --release rc37 \
-  --acceptance evidence/rc37/acceptance-final \
-  --runtime /path/to/zugumi-0.1.0-rc.37-runtime.zip \
-  --previous-dist /path/to/rc36/dist \
+  --release rc38 \
+  --acceptance evidence/rc38/acceptance-final \
+  --runtime /path/to/zugumi-0.1.0-rc.38-runtime.zip \
+  --previous-dist /path/to/rc37/dist \
+  --rc36-regression-dist /path/to/rc36/dist \
   --rc35-regression-dist /path/to/rc35/dist \
   --rc34-regression-dist /path/to/rc34/dist \
   --rc33-regression-dist /path/to/rc33/dist \

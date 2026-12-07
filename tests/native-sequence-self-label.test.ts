@@ -1,5 +1,61 @@
 import { expect, test } from "bun:test";
-import { sequenceSelfCurveForLabel } from "../src/native-sequence-self-label";
+import {
+  sequenceSelfCurveForLabel,
+  sequenceSelfFrameBounds,
+} from "../src/native-sequence-self-label";
+
+test("self-message columns retain the preceding passive participant outside the frame", () => {
+  const centers = [14.5, 103.1563, 218.3126, 275.9689, 333.6252, 391.2815];
+  const planned = [14.5, 89.2903, 263.9448, 306.3904, 348.836, 391.2815];
+  const frame = { left: 19.5452, right: 227.4237 };
+  const result = sequenceSelfFrameBounds(frame, centers, planned, [1, 2]);
+  expect(result).toBeDefined();
+  if (!result) throw Error("self-message frame plan missing");
+  expect(result.left).toBeCloseTo(planned[0] + 2.25, 6);
+  expect(result?.right).toBeCloseTo(frame.right + planned[2] - centers[2], 6);
+  expect(
+    planned.flatMap((x, i) => (x > result.left && x < result.right ? [i] : [])),
+  ).toEqual([1, 2]);
+});
+
+test("a frame's right gutter does not acquire the next passive participant", () => {
+  const frame = { left: 70, right: 285 };
+  const result = sequenceSelfFrameBounds(
+    frame,
+    [0, 100, 200, 300],
+    [0, 80, 250, 300],
+    [1, 2],
+  );
+  expect(result).toEqual({ left: 50, right: 297.75 });
+});
+
+test("self-message frame planning rejects ambiguous or reversed membership", () => {
+  for (const members of [[], [0], [1, 3], [2, 1], [1, 1], [1, NaN]])
+    expect(
+      sequenceSelfFrameBounds(
+        { left: 70, right: 285 },
+        [0, 100, 200, 300],
+        [0, 80, 250, 300],
+        members,
+      ),
+    ).toBeUndefined();
+  expect(
+    sequenceSelfFrameBounds(
+      { left: 70, right: 285 },
+      [0, 100, 200, 300],
+      [0, 250, 80, 300],
+      [1, 2],
+    ),
+  ).toBeUndefined();
+  expect(
+    sequenceSelfFrameBounds(
+      { left: 70, right: Infinity },
+      [0, 100, 200, 300],
+      [0, 80, 250, 300],
+      [1, 2],
+    ),
+  ).toBeUndefined();
+});
 
 test("a whole long label gets a wider self loop without moving either event endpoint", () => {
   const path = "M 151,251 C 211,241 211,281 151,271";

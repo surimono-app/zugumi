@@ -82,7 +82,63 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC37 acceptance
+## Current RC38 acceptance
+
+Build the current distribution and retain the exact final RC37 distribution for
+new sequence theme/scale and vertical ER identifier-clearance comparisons.
+Earlier repairs retain their RC36 through RC29 distributions; the catalogue
+comparison uses the two final RC37 records.
+
+```sh
+bun run check
+bun run build
+python tests/inspect_bundle.py
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc38.zip
+python scripts/reproduce_rc38.py \
+  --previous-dist /path/to/rc37/dist \
+  --rc36-regression-dist /path/to/rc36/dist \
+  --rc35-regression-dist /path/to/rc35/dist \
+  --rc34-regression-dist /path/to/rc34/dist \
+  --rc33-regression-dist /path/to/rc33/dist \
+  --rc32-regression-dist /path/to/rc32/dist \
+  --rc31-regression-dist /path/to/rc31/dist \
+  --rc30-regression-dist /path/to/rc30/dist \
+  --rc29-regression-dist /path/to/rc29/dist \
+  --runtime /tmp/zugumi-runtime-rc38.zip \
+  --output evidence/rc38/my-acceptance-run
+python scripts/make_rc38_report.py \
+  --evidence evidence/rc38/my-acceptance-run \
+  --output evidence/rc38/my-review --pdf
+```
+
+The complete plan has **60 ordered stages**. Every stage must complete with its
+positive, source-bound receipt. Both browsers check all 360 catalogue
+manuscripts on A4 and A5, for 1,440 browser/paper conditions. The new sequence
+comparison distinguishes improved contacts from retained theme/scale controls.
+The ER comparison measures top/bottom clearance independently of unchanged
+horizontal gutters and preserves the complete unbroken identifiers.
+
+Choose a new output directory for every attempt and run Python with assertions
+enabled. Source, distribution, runtime, fixtures, comparison inputs and every
+generated artifact are frozen and rechecked. The shared acceptance reader
+rejects partial, stale or incomplete results before reports or handoffs are
+created. Fixed layout, explicit padding, source membership, arrowheads,
+readable type and failed-transaction recovery remain part of the verification.
+
+The proof books print selected saved SVGs at their measured size. Embedded
+Japanese font subsets and 15 mm margins make the digital output inspectable;
+a diagram that exceeds its page remains a diagnostic. The current release
+notes describe the intended behavior and limits, while the acceptance and
+source-check receipts record which checks actually completed.
+
+See [RC38 changes](releases/rc38.md) and [public-source handoff](public-handoff.md).
+The same 47 historical Python exclusions remain explicitly recorded by the
+[current-source gate](python-source-checks.md). Native macOS WKWebView and
+physical-printer checks must be performed separately.
+
+## Archived RC37 acceptance
+
+Use the matching RC37 checkout for this historical procedure.
 
 Build the current distribution and retain the exact final RC36 distribution
 for the new self-message, single-table ER and standalone SVG language comparisons. Earlier

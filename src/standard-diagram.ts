@@ -24,7 +24,7 @@ import { abortable, isAbortSignal } from "./cancel";
 import { centerClassLabels } from "./engines/class-labels";
 import { reflowClassChain } from "./engines/class-reflow";
 import { reflowErBranch } from "./engines/er-branch-reflow";
-import { padErTableCells } from "./engines/er-cell-padding";
+import { padErTableCells, padErTableRows } from "./engines/er-cell-padding";
 import { reflowErCycle } from "./engines/er-cycle-reflow";
 import { reflowErFourTable } from "./engines/er-four-table-reflow";
 import { reflowErChain } from "./engines/er-reflow";
@@ -885,6 +885,8 @@ export async function drawStandardDiagram(
                         throw Error(
                           "The single ER table has no proven cell clearance.",
                         );
+                      if (!padded && erProfile !== "single-table")
+                        padErTableRows(svg, source, paper);
                     }
                   if (type === "erDiagram" && paper && fit !== "fixed")
                     protectErRelationshipLabels(svg, paper);

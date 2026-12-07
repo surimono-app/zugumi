@@ -55,10 +55,13 @@ type and usable cell insets. The `event-log` specimen checks the same behavior
 with distinct Japanese record descriptions, a primary key and a foreign key.
 Their A4 drawings remain on the previous standard layout.
 
-This adjustment deliberately excludes connected ER layouts. The existing
-`unbroken-name` A5 control keeps its previous geometry when its comment column
-cannot safely give up width. Very long indivisible fields can still exceed the
-paper body. Wider columns are not permission to change the requested direction,
+This width adjustment deliberately excludes connected ER layouts. Starting
+with RC38, the existing `unbroken-name` A5 control can separately gain vertical
+cell spacing while retaining its column widths and exact text rows. That
+fallback removes contacts with horizontal rules; it does not certify the
+remaining narrow horizontal gutters. It cannot satisfy this isolated-table
+candidate's requirement for measured clearance on all four sides. Very long
+indivisible fields can still exceed the paper body. Wider columns are not permission to change the requested direction,
 truncate an identifier, reduce the accepted text floor or remove an authored
 line break. See [ER cell spacing](er-unbroken-cell-padding.md) for those limits.
 
@@ -75,7 +78,10 @@ Every saved SVG is reopened. The inspector checks table and record association,
 complete cell text, per-character styles, selected direction, relationship
 identity in excluded controls, physical text size, measured cell clearance,
 comment rows, page fit and actual provider call counts. The two main fixtures
-must improve; the fixed and excluded cases must retain their preceding geometry.
+must improve; fixed layouts and other excluded controls retain their preceding
+geometry. The connected `unbroken-name` control has a specific RC38 exception:
+it must retain horizontal geometry and whole text rows, gain at least 1.5 pt
+of measured vertical clearance, and preserve fit, type size and diagnostics.
 Cell-clearance comparisons use the reopened standalone SVG. Live measurements
 are also recorded: inherited HTML language can select different localized font
 metrics from a standalone SVG, so identical live and reopened glyph bounds are

@@ -23,6 +23,12 @@ interface CellPlan {
   heights: number[];
   minimumHeight: number;
   pad: number;
+  horizontal?: {
+    title: number;
+    titleWidth: number;
+    rows: number[][];
+    widths: number[][];
+  };
 }
 
 function width(item: ErCell) {
@@ -117,6 +123,69 @@ function planCells(table: ErTable, pad: number): CellPlan | undefined {
   return best;
 }
 
+/** When whole identifiers leave no safe width for additional gutters, retain
+ * every existing text row and horizontal coordinate. Only the row heights and
+ * their surrounding vertical space may change. Column boundaries come from
+ * the drawn rules, rather than inferred text widths. */
+function planRows(
+  table: ErTable,
+  pad: number,
+  svg: SVGSVGElement,
+): CellPlan | undefined {
+  const outer = nativeRootBox(table.outer, svg);
+  const title = nativeRootBox(table.title.text, svg);
+  const known = (box: ReturnType<typeof nativeRootBox>) =>
+    box &&
+    [box.x, box.y, box.width, box.height].every(Number.isFinite) &&
+    box.width >= 0 &&
+    box.height >= 0;
+  if (!outer || !title || !known(outer) || !known(title)) return;
+  const present = table.widths.map((value, i) => value > 0 || i < 2);
+  const vertical = table.rules.map((rule) => nativeRootBox(rule, svg));
+  if (vertical.some((box) => !known(box))) return;
+  const cuts = [
+    outer.x,
+    ...vertical
+      .filter((box) => box && box.width < 0.1 && box.height > 1)
+      .map((box) => box?.x ?? NaN)
+      .sort((a, b) => a - b),
+    outer.x + outer.width,
+  ];
+  if (
+    cuts.length !== present.filter(Boolean).length + 1 ||
+    cuts.some(
+      (value, i) => !Number.isFinite(value) || (i > 0 && value <= cuts[i - 1]),
+    )
+  )
+    return;
+  let index = 0;
+  const widths = present.map((value) =>
+    value ? cuts[++index] - cuts[index - 1] : 0,
+  );
+  const boxes = table.rows.map((row) =>
+    row.map((item) => nativeRootBox(item.text, svg)),
+  );
+  if (boxes.some((row) => row.some((box) => !known(box)))) return;
+  const header = title.height + pad;
+  const heights = boxes.map(
+    (row) => Math.max(...row.map((box) => box?.height ?? NaN)) + pad,
+  );
+  const horizontal = {
+    title: title.x - outer.x,
+    titleWidth: title.width,
+    widths: boxes.map((row) => row.map((box) => box?.width ?? NaN)),
+    rows: boxes.map((row) => row.map((box) => (box?.x ?? NaN) - outer.x)),
+  };
+  return {
+    widths,
+    header,
+    heights,
+    minimumHeight: header + heights.reduce((sum, value) => sum + value, 0),
+    pad,
+    horizontal,
+  };
+}
+
 function applyCells(
   table: ErTable,
   plan: CellPlan,
@@ -144,7 +213,9 @@ function applyCells(
   };
   place(
     table.title,
-    original.x + (original.width - table.title.text.getBBox().width) / 2,
+    original.x +
+      (plan.horizontal?.title ??
+        (original.width - table.title.text.getBBox().width) / 2),
     top + plan.pad / 2,
   );
   paintErPathGroup(
@@ -155,7 +226,13 @@ function applyCells(
   for (const [index, row] of table.rows.entries()) {
     let x = original.x;
     for (const [column, item] of row.entries()) {
-      place(item, x + plan.pad / 2, y + plan.pad / 2);
+      place(
+        item,
+        plan.horizontal
+          ? original.x + plan.horizontal.rows[index][column]
+          : x + plan.pad / 2,
+        y + plan.pad / 2,
+      );
       x += plan.widths[column];
     }
     paintErPathGroup(
@@ -181,7 +258,10 @@ function applyCells(
     throw Error("ER divider ownership changed");
   for (const [index, rule] of table.rules.entries())
     paintErPathGroup(rule, rules[index]);
-  table.node.setAttribute("data-zg-er-cell-padding", "true");
+  table.node.setAttribute(
+    plan.horizontal ? "data-zg-er-row-padding" : "data-zg-er-cell-padding",
+    "true",
+  );
 }
 
 function verifyCells(
@@ -194,6 +274,13 @@ function verifyCells(
   const title = nativeRootBox(table.title.text, svg);
   const firstRow = nativeRootBox(table.fills[0], svg);
   if (!outer || !title || !firstRow) throw Error("ER cell bounds unavailable");
+  if (
+    plan.horizontal &&
+    (![title.x, title.width].every(Number.isFinite) ||
+      Math.abs(title.x - outer.x - plan.horizontal.title) > 0.05 ||
+      Math.abs(title.width - plan.horizontal.titleWidth) > 0.05)
+  )
+    throw Error("ER row padding changed horizontal heading placement");
   const minimum = 2.5 / outputScale + erTableRuleWidth(table) / 2;
   const clear = (gaps: number[]) =>
     gaps.every((gap) => Number.isFinite(gap) && gap >= minimum - 0.05);
@@ -212,13 +299,21 @@ function verifyCells(
         if (
           !ink ||
           !clear([
-            ink.x - x,
-            right - ink.x - ink.width,
+            ...(plan.horizontal ? [] : [ink.x - x, right - ink.x - ink.width]),
             ink.y - bounds.y,
             bounds.y + bounds.height - ink.y - ink.height,
           ])
         )
           throw Error("ER cell lost its measured clearance");
+        if (
+          plan.horizontal &&
+          ink &&
+          (![ink.x, ink.width].every(Number.isFinite) ||
+            Math.abs(ink.x - outer.x - plan.horizontal.rows[index][column]) >
+              0.05 ||
+            Math.abs(ink.width - plan.horizontal.widths[index][column]) > 0.05)
+        )
+          throw Error("ER row padding changed horizontal text placement");
       }
       x += plan.widths[column];
     }
@@ -229,16 +324,28 @@ function applyKnownCells(
   svg: SVGSVGElement,
   source: string,
   paper: PaperInput,
+  verticalOnly = false,
 ) {
   if (
     svg.querySelector(
-      ".cluster,.clusters > g,foreignObject,use,image,svg,[data-zg-er-reflow],[data-zg-er-cell-padding]",
+      ".cluster,.clusters > g,foreignObject,use,image,svg,[data-zg-er-reflow],[data-zg-er-cell-padding],[data-zg-er-row-padding]",
     )
   )
     return false;
   const records = plainErCellRecords(source);
   const nodes = [...svg.querySelectorAll<SVGGElement>("g.node")];
   if (!records || !nodes.length || nodes.length !== records.size) return false;
+  // The vertical-only fallback is verified for a three-table layout whose
+  // attributes all carry descriptive comments. Other topologies and plain
+  // records retain the established full-padding and dedicated fit candidates.
+  if (
+    verticalOnly &&
+    (records.size !== 3 ||
+      [...records.values()].some((rows) =>
+        rows.some((row) => !row.comment.trim()),
+      ))
+  )
+    return false;
   const names = nodes.map(
     (node) => node.querySelector(":scope > g.label.name")?.textContent ?? "",
   );
@@ -323,7 +430,13 @@ function applyKnownCells(
     paper.heightPt / (0.75 * viewport.height),
   );
   if (!(outputScale > 0)) return false;
-  const beforeWidth = svg.getBBox().width;
+  const before = svg.getBBox();
+  if (
+    ![before.x, before.y, before.width, before.height].every(Number.isFinite) ||
+    before.width <= 0 ||
+    before.height <= 0
+  )
+    return false;
   const inspected = tables as ErTable[];
   const plans: CellPlan[] = [];
   for (const table of inspected) {
@@ -331,7 +444,10 @@ function applyKnownCells(
     if (stroke > 3) return false;
     // Reserve 2.25 pt before final font rasterization. The delivered SVG can
     // round its scaled font metrics differently; retain at least 1.5 pt then.
-    const plan = planCells(table, 2 * (3 / outputScale + stroke / 2));
+    const pad = 2 * (3 / outputScale + stroke / 2);
+    const plan = verticalOnly
+      ? planRows(table, pad, svg)
+      : planCells(table, pad);
     if (!plan) return false;
     plans.push(plan);
   }
@@ -368,7 +484,12 @@ function applyKnownCells(
     `${viewport.x} ${viewport.y * scale} ${viewport.width} ${viewport.height * scale}`,
   );
   const after = svg.getBBox();
-  if (Math.abs(after.width - beforeWidth) > 0.1)
+  if (
+    ![after.x, after.y, after.width, after.height].every(Number.isFinite) ||
+    after.width <= 0 ||
+    after.height <= 0 ||
+    Math.abs(after.width - before.width) > 0.1
+  )
     throw Error("ER padding changed the width budget");
   return true;
 }
@@ -376,17 +497,18 @@ function applyKnownCells(
 /** Improve cell spacing only when the entire recognized drawing can retain
  * its width, type size, source-bound records, relationship paint and paper fit.
  * Optional trials restore the full previous SVG after any refusal or failure. */
-export function padErTableCells(
+function padKnownErCells(
   svg: SVGSVGElement,
   source: string,
   paper: PaperInput,
+  verticalOnly = false,
 ) {
   const original = svg.innerHTML;
   const attributes = [...svg.attributes].map(
     (attribute) => attribute.cloneNode() as Attr,
   );
   try {
-    if (applyKnownCells(svg, source, paper)) return true;
+    if (applyKnownCells(svg, source, paper, verticalOnly)) return true;
   } catch {
     // Restore below, including text already wrapped by a rejected width trial.
   }
@@ -395,4 +517,22 @@ export function padErTableCells(
     svg.removeAttributeNode(attribute);
   for (const attribute of attributes) svg.setAttributeNodeNS(attribute);
   return false;
+}
+
+export function padErTableCells(
+  svg: SVGSVGElement,
+  source: string,
+  paper: PaperInput,
+) {
+  return padKnownErCells(svg, source, paper);
+}
+
+/** A vertical-only fallback for three descriptive tables. Horizontal gutters
+ * are retained, not certified. Full cell padding remains preferred. */
+export function padErTableRows(
+  svg: SVGSVGElement,
+  source: string,
+  paper: PaperInput,
+) {
+  return padKnownErCells(svg, source, paper, true);
 }

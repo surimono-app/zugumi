@@ -15,7 +15,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'scripts'), str(Path(_
 from browser_env import ROOT, browser_session, clean_consumer, write_json
 from inspect_er_cell_padding import MEASURE as BASE_MEASURE, PADDING
 from inspect_er_paper_fit import TABLES, actual_floor, inspect_pair, same_geometry
-from inspect_er_unbroken_padding import inspect_visibility
+from inspect_er_unbroken_padding import inspect_visibility, inspect_vertical_clearance
 from inspect_er_visibility import PROBE
 
 BASELINE_CORE = '3b8a685623ad9e2cae3b91ff49ed2460013e70b9ec5a58205dd64784b9d528b8'
@@ -128,7 +128,11 @@ def compare(before, after, condition, key):
                  or (name == 'audit-table' and condition['paper'] == 'A4')
                  or 'appearance' in extra or condition['suffix'] == 'required-padding'
                  or 'failCandidate' in extra)
-    if protected:
+    vertical_repair = (name == 'unbroken-name' and not fixed and not extra
+                       and after.get('verticallyPaddedTableCount', 0) > 0)
+    if vertical_repair:
+        inspect_vertical_clearance(before, after)
+    if protected and not vertical_repair:
         for field in ('tables', 'captions', 'routes', 'dimensions', 'fits', 'commentRows'):
             assert same_geometry(before[field], after[field]), 'protected geometry changed: ' + field
         assert not improved, 'protected layout selected the new width candidate'
@@ -194,6 +198,7 @@ def run(args):
                     row['commentRowCount'] = comment_rows(row)
                     row['minTextPt'] = actual_floor(row)
                     row['paddedTableCount'] = page.locator('[data-zg-er-cell-padding]').count()
+                    row['verticallyPaddedTableCount'] = page.locator('[data-zg-er-row-padding]').count()
                     svg = row.pop('svg')
                     path = args.output / 'svg' / f'{key}-{phase}.svg'
                     path.write_text(svg)

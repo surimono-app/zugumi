@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "4b01cb99d6e0738f47608b875c6dd0ae2e92baf181a8d5e96d5b515d8155e017",
-      "bytes": 523021,
+      "sha256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411",
+      "bytes": 528561,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -151,6 +151,7 @@
         "src/native-sequence-caption-messages.ts",
         "src/native-sequence-caption-repair.ts",
         "src/native-sequence-caption.ts",
+        "src/native-sequence-frame-ink.ts",
         "src/native-sequence-height.ts",
         "src/native-sequence-identifier.ts",
         "src/native-sequence-message-clearance.ts",
@@ -189,8 +190,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "7154cf415483597bc9a63065117cd26d3b4a0dced920d4c039c748fdfbe84aeb",
-      "bytes": 522756,
+      "sha256": "3097c8390ec9a9305016d27ecfe283f3f35b14784c1f336c0c4d423dba9640a9",
+      "bytes": 528296,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -303,6 +304,7 @@
         "src/native-sequence-caption-messages.ts",
         "src/native-sequence-caption-repair.ts",
         "src/native-sequence-caption.ts",
+        "src/native-sequence-frame-ink.ts",
         "src/native-sequence-height.ts",
         "src/native-sequence-identifier.ts",
         "src/native-sequence-message-clearance.ts",
@@ -361,7 +363,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "58e3e5b5923394b654d2b366e665569bae394907d92063f5a984d221792d0ce1",
+      "sha256": "bb994158080324fef6768867b07803e5f7b073b7756d59e710d61284ba70ffd2",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"
