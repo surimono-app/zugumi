@@ -21,6 +21,30 @@ const result = await Zugumi.renderDiagram({
 
 Each render captures its source, theme, paper, appearance, and font or policy arrays before asynchronous work begins. Editing the request object while that render waits for fonts or another Mermaid job affects later calls only. The original `AbortSignal` remains live: aborting its controller still cancels that render. A cancelled provider can finish its cleanup before the next job uses the same Mermaid instance, and a late provider rejection is handled.
 
+The manuscript is read once, including when the host supplies an accessor.
+The direct native entry also validates the same captured options that it later
+queues. If `renderDiagram` cannot read the manuscript at all, it returns
+`request.invalid` at `source` with an empty source string.
+
+Array entries are read once into ordinary arrays before validation. Host array
+copy methods and iterators do not run. Missing or unreadable entries produce a
+diagnostic before provider work: `font.inventory` for `availableFonts`, or
+`request.invalid` for a font-addition or policy array. A readable accessor uses
+the value captured for that call, even if a later read would return another
+value.
+
+Cancellation listeners are registered before font, coverage or provider work
+starts. A signal whose listener registration fails returns `request.invalid`
+at `signal`; it cannot leave a hidden provider job running. Signals from another
+window remain supported. If host listener removal throws after work settles,
+the completed result is preserved and no unhandled rejection escapes.
+
+The lower-level `renderStandardDiagram` entry validates cancellation signals and
+the optional 7–12 pt body-size floor before it accesses the Mermaid provider.
+A malformed signal or a non-finite or out-of-range floor returns
+`request.invalid` at `signal` or `minFontSizePt`; it does not enqueue a hidden
+rendering job after reporting that error. Omit the option when it is not needed.
+
 | Result | Important fields |
 | --- | --- |
 | `ok: false` | `source`, `diagnostics`; no SVG is returned |

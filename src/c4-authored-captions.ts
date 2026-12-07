@@ -1,4 +1,5 @@
 import { c4Calls } from "./c4-source";
+import { assessNativeLabelLines } from "./native-label-readability";
 
 interface C4AuthoredNode {
   alias: string;
@@ -13,6 +14,8 @@ export interface C4AuthoredCaptionPlan {
   displaySource: string;
   columns: 1 | 2;
   marginPx: 42 | 60;
+  widthPx?: 120 | 132;
+  boundaryInsetPx?: 20;
   nodes: C4AuthoredNode[];
   boundary?: { alias: string; name: string };
   relations: { from: string; to: string; label: string; technology: string }[];
@@ -258,6 +261,105 @@ export function c4AuthoredCandidateFits(
   );
 }
 
+/** Keep the roomy native drawing first. If its two authored columns cannot
+ * fit, two bounded native widths can spend node width on the caption's gap.
+ * This never changes text size, source rows or the authored caption offset;
+ * the final source, ink and physical-fit checks still decide acceptance. */
+export function c4AuthoredCaptionCandidates(
+  source: string,
+): C4AuthoredCaptionPlan[] {
+  const ordinary = c4AuthoredCaptionPlan(source);
+  if (!ordinary) return [];
+  return ordinary.boundary && ordinary.columns === 2
+    ? [
+        ordinary,
+        { ...ordinary, widthPx: 132, boundaryInsetPx: 20 },
+        { ...ordinary, widthPx: 120, boundaryInsetPx: 20 },
+      ]
+    : [ordinary];
+}
+
+interface BoundaryExtent {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+/** The native shape margin is used for both inter-node clearance and the
+ * outer boundary. Keep the former, and reclaim only unused horizontal inset.
+ * No node, relation, caption or vertical boundary coordinate changes. */
+export function planC4AuthoredBoundary(
+  frame: BoundaryExtent,
+  children: BoundaryExtent[],
+): BoundaryExtent | undefined {
+  const valid = (box: BoundaryExtent) =>
+    Object.values(box).every(Number.isFinite) &&
+    box.left < box.right &&
+    box.top < box.bottom;
+  if (
+    !valid(frame) ||
+    children.length !== 4 ||
+    children.some(
+      (box) =>
+        !valid(box) ||
+        box.left < frame.left ||
+        box.right > frame.right ||
+        box.top < frame.top ||
+        box.bottom > frame.bottom,
+    )
+  )
+    return;
+  const left = Math.min(...children.map((box) => box.left)) - 20;
+  const right = Math.max(...children.map((box) => box.right)) + 20;
+  if (
+    left < frame.left ||
+    right > frame.right ||
+    right - left >= frame.right - frame.left - 1
+  )
+    return;
+  return { ...frame, left, right };
+}
+
+/** This operates only on a native candidate already bound to its source.
+ * The caller discards the whole candidate if any later source, boundary,
+ * caption, marker, paper or physical-type check fails. */
+export function compactC4AuthoredBoundary(
+  svg: SVGSVGElement,
+  plan: C4AuthoredCaptionPlan,
+) {
+  if (!plan.boundary || plan.columns !== 2 || plan.boundaryInsetPx !== 20)
+    return false;
+  const frames = [
+    ...svg.querySelectorAll<SVGRectElement>("g > rect[width]"),
+  ].filter((frame) => !frame.closest(".c4-shape,defs"));
+  const shapes = [...svg.querySelectorAll<SVGGraphicsElement>(".c4-shape")];
+  if (frames.length !== 1 || shapes.length !== 4) return false;
+  const frame = frames[0];
+  const matrix = frame.getScreenCTM();
+  if (!axis(matrix)) return false;
+  const inverse = matrix.inverse();
+  const bounds = (element: SVGGraphicsElement): BoundaryExtent => {
+    const box = element.getBoundingClientRect();
+    const start = new DOMPoint(box.left, box.top).matrixTransform(inverse);
+    const end = new DOMPoint(box.right, box.bottom).matrixTransform(inverse);
+    return { left: start.x, top: start.y, right: end.x, bottom: end.y };
+  };
+  if (
+    shapes.some(
+      (shape, i) =>
+        shape.getAttribute("data-zg-c4-authored-node") !==
+          plan.nodes[i].alias || !axis(shape.getScreenCTM()),
+    )
+  )
+    return false;
+  const next = planC4AuthoredBoundary(bounds(frame), shapes.map(bounds));
+  if (!next) return false;
+  frame.setAttribute("x", String(next.left));
+  frame.setAttribute("width", String(next.right - next.left));
+  return true;
+}
+
 export interface C4AuthoredSnapshot {
   signature: string;
   rows: string[][];
@@ -455,6 +557,31 @@ export function captureC4AuthoredCaptions(
           textKey(expected.description)
       )
         return;
+      if (plan.widthPx) {
+        // A narrower box must not exchange a caption collision for fractured
+        // technical words or vertically stacked single-character rows.
+        const fields = [
+          [".c4-name", expected.name],
+          [
+            ".c4-type",
+            `[Container${expected.technology ? `: ${expected.technology}` : ""}]`,
+          ],
+          [".c4-descr", expected.description],
+        ];
+        for (const [selector, original] of fields) {
+          if (!textKey(original)) continue;
+          const field = shape.querySelector(selector);
+          const text = field?.matches("text")
+            ? field
+            : field?.querySelector("text");
+          if (!text) return;
+          const rows = text.children.length
+            ? [...text.children].map((row) => row.textContent ?? "")
+            : [text.textContent ?? ""];
+          const reading = assessNativeLabelLines(original, rows);
+          if (!reading || reading.wordSplits || reading.stacked) return;
+        }
+      }
       const candidates = [
         ...shape.querySelectorAll<SVGGeometryElement>(
           db
@@ -546,6 +673,27 @@ export function captureC4AuthoredCaptions(
         )
       )
         return;
+      if (plan.widthPx) {
+        for (const [index, heading] of headings.entries()) {
+          const reading = assessNativeLabelLines(
+            index ? "[SYSTEM]" : plan.boundary.name,
+            heading.children.length
+              ? [...heading.children].map((row) => row.textContent ?? "")
+              : [heading.textContent ?? ""],
+          );
+          if (!reading || reading.wordSplits || reading.stacked) return;
+          if (!bind) {
+            const ink = bounds(heading);
+            if (
+              ink[0] < box[0] + 2 - 0.07 ||
+              ink[1] < box[1] + 2 - 0.07 ||
+              ink[2] > box[2] - 2 + 0.07 ||
+              ink[3] > box[3] - 2 + 0.07
+            )
+              return;
+          }
+        }
+      }
     }
     const links = [
       ...svg.querySelectorAll<SVGGeometryElement>(

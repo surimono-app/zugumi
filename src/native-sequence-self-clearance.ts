@@ -1,3 +1,4 @@
+import { sequenceAnalysisLines } from "./native-sequence-activation";
 import {
   sequenceHeightSelfCurve,
   sequenceHeightSource,
@@ -77,7 +78,7 @@ export function sequenceMessageSource(
     membership: { frame: SelfSourceFrame; branch: number }[];
   })[] = [];
   let event = 0;
-  for (const line of source.split(/\r?\n/u).map((row) => row.trim())) {
+  for (const line of sequenceAnalysisLines(source)) {
     if (
       !line ||
       line.startsWith("%%") ||

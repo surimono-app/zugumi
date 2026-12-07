@@ -1,0 +1,11 @@
+sequenceDiagram
+participant A as 受付
+participant B as 注文処理
+participant C as 保存
+A->>+B: request
+loop Order is active
+B->>+B: inspect
+B-->>-B: inspected
+end
+B->>C: persist
+B-->>-A: reply

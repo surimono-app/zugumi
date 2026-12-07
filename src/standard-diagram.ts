@@ -2,8 +2,9 @@ import {
   type C4AuthoredCaptionPlan,
   type C4AuthoredSnapshot,
   c4AuthoredCandidateFits,
-  c4AuthoredCaptionPlan,
+  c4AuthoredCaptionCandidates,
   captureC4AuthoredCaptions,
+  compactC4AuthoredBoundary,
   sameC4AuthoredDrawing,
 } from "./c4-authored-captions";
 import {
@@ -19,7 +20,7 @@ import {
 import { c4OccurrencePlan, renderC4Occurrences } from "./c4-occurrences";
 import { routeC4Relations } from "./c4-routes";
 import { assertC4RelationsPreserved, c4CompactSource } from "./c4-source";
-import { abortable } from "./cancel";
+import { abortable, isAbortSignal } from "./cancel";
 import { centerClassLabels } from "./engines/class-labels";
 import { reflowClassChain } from "./engines/class-reflow";
 import { reflowErBranch } from "./engines/er-branch-reflow";
@@ -143,6 +144,7 @@ import {
 } from "./native-trials";
 import { smallestSvgTextPt } from "./output";
 import { type PaperInput, resolvePaper } from "./paper";
+import { validFontSizeMinimum } from "./request";
 import { validFontName } from "./theme/validation";
 
 const diagramTypes = [
@@ -184,7 +186,7 @@ export interface StandardDiagramRequest {
    * The returned SVG retains natural units. */
   paper?: PaperInput;
   paperFit?: "fixed" | "auto";
-  /** Physical body floor for optional print candidates; absent keeps 8 pt. */
+  /** Physical body floor for optional print candidates (7–12 pt); absent keeps 8 pt. */
   minFontSizePt?: number;
   nativeOrientation?: NativeOrientation;
   signal?: AbortSignal;
@@ -375,7 +377,14 @@ export async function drawStandardDiagram(
   paddingPx?: number,
 ): Promise<StandardDiagramResult> {
   try {
-    if (request?.signal?.aborted) throw aborted();
+    const signal = request?.signal;
+    if (signal !== undefined && !isAbortSignal(signal))
+      throw new EngineError(
+        "request.invalid",
+        "signal",
+        "描画の中断条件にはAbortSignalを指定してください。",
+      );
+    if (signal?.aborted) throw aborted();
     const source = request?.source;
     if (typeof source !== "string" || source.length > 16384)
       throw new EngineError(
@@ -398,32 +407,42 @@ export async function drawStandardDiagram(
         "source",
         "原稿内のMermaid初期化や外部リンクは静的な開発図では使用できません。",
       );
-    if (request.fontFamily !== undefined && !validFontName(request.fontFamily))
+    const fontFamily = request.fontFamily;
+    if (fontFamily !== undefined && !validFontName(fontFamily))
       throw new EngineError(
         "invalid-font",
         "fontFamily",
         "登録済みの書体名を一つ指定してください。",
       );
+    const requestedPaper = request.paper;
     const checkedPaper =
-      request.paper === undefined ? undefined : resolvePaper(request.paper);
+      requestedPaper === undefined ? undefined : resolvePaper(requestedPaper);
     if (checkedPaper && !checkedPaper.ok)
       return { ok: false, diagnostics: checkedPaper.diagnostics };
     const paper = checkedPaper?.value;
+    const requestedFit = request.paperFit;
     if (
-      request.paperFit !== undefined &&
-      request.paperFit !== "fixed" &&
-      request.paperFit !== "auto"
+      requestedFit !== undefined &&
+      requestedFit !== "fixed" &&
+      requestedFit !== "auto"
     )
       throw new EngineError(
         "request.invalid",
         "paperFit",
         "紙面の組版は auto または fixed を指定してください。",
       );
+    const minFontSizePt = request.minFontSizePt;
+    if (minFontSizePt !== undefined && !validFontSizeMinimum(minFontSizePt))
+      throw new EngineError(
+        "request.invalid",
+        "minFontSizePt",
+        "本文の文字サイズ下限には7〜12 ptの有限値を指定してください。",
+      );
     // Only the paper-fit property applies to native families. Leave their
     // Mermaid body and notation intact, including comments intended for print.
     const hints = paper && readManuscriptOptions(source, paper);
     const fit =
-      request.paperFit ??
+      requestedFit ??
       (hints?.ok ? hints.value.options.paperFit : undefined) ??
       "auto";
     const c4Occurrences =
@@ -464,14 +483,14 @@ export async function drawStandardDiagram(
     request = {
       source,
       mermaid: api,
-      fontFamily: request.fontFamily,
+      fontFamily,
       paper,
       paperFit: fit,
-      minFontSizePt: request.minFontSizePt,
+      minFontSizePt,
       nativeOrientation: orientation,
-      signal: request.signal,
+      signal,
     };
-    const result = await abortable(
+    const queued = () =>
       withMermaidInstance(api, async () => {
         if (request.signal?.aborted) throw aborted();
         const prior = api.mermaidAPI?.getSiteConfig?.();
@@ -528,7 +547,10 @@ export async function drawStandardDiagram(
             const trialIndex = trials.length;
             trials.push({ strategy, selected: false, rendered: false });
             const config = standardDiagramConfig(request.fontFamily, compact);
-            if (authoredC4) config.c4.c4ShapeMargin = authoredC4.marginPx;
+            if (authoredC4) {
+              config.c4.c4ShapeMargin = authoredC4.marginPx;
+              if (authoredC4.widthPx) config.c4.width = authoredC4.widthPx;
+            }
             if (print) {
               const nativeTheme = nativeThemeConfig(print);
               const profile = paper
@@ -893,6 +915,13 @@ export async function drawStandardDiagram(
                       if (!c4AuthoredNative)
                         throw Error(
                           "The authored C4 candidate could not be bound to its source.",
+                        );
+                      if (
+                        authoredC4.boundaryInsetPx &&
+                        !compactC4AuthoredBoundary(svg, authoredC4)
+                      )
+                        throw Error(
+                          "The authored C4 boundary has no provably unused horizontal inset.",
                         );
                     }
                     if (
@@ -1369,8 +1398,10 @@ export async function drawStandardDiagram(
             drawing.geometry.c4Audit.captionNodeContacts > 0 &&
             drawing.placement
           ) {
-            const plan = c4AuthoredCaptionPlan(source);
-            if (plan) {
+            for (const plan of c4AuthoredCaptionCandidates(source)) {
+              const previousGeometry = drawing.geometry,
+                previousPlacement = drawing.placement;
+              if (!previousGeometry || !previousPlacement) break;
               considered++;
               try {
                 const candidate = await draw(
@@ -1389,19 +1420,20 @@ export async function drawStandardDiagram(
                   candidate.placement &&
                   candidate.c4AuthoredFinal &&
                   c4AuthoredCandidateFits(
-                    drawing.placement.smallestTextPt,
+                    previousPlacement.smallestTextPt,
                     candidate.smallestTextPt,
                     candidate.viewBox,
                     paper,
                     request.minFontSizePt,
                   ) &&
                   preferNativeCandidate(
-                    { ...drawing.geometry, ...drawing.placement },
+                    { ...previousGeometry, ...previousPlacement },
                     { ...candidate.geometry, ...candidate.placement },
                   )
                 ) {
                   drawing = candidate;
                   profile = "compact";
+                  if (!candidate.geometry.c4Audit?.captionNodeContacts) break;
                 }
               } catch (error) {
                 if (request.signal?.aborted) throw error;
@@ -1626,9 +1658,8 @@ export async function drawStandardDiagram(
           holder.remove();
           if (prior) api.initialize(prior);
         }
-      }),
-      request.signal,
-    );
+      });
+    const result = await abortable(queued, request.signal);
     return {
       ok: true,
       diagramType: type,

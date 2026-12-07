@@ -1,3 +1,4 @@
+import { sequenceAnalysisLines } from "./native-sequence-activation";
 import { sequenceCaptionsAvoidSequenceInk } from "./native-sequence-caption-ink";
 import type { PaperInput } from "./paper";
 
@@ -177,10 +178,9 @@ export function sequenceHeightSource(source: string):
     )
   )
     return;
-  const lines = source
-    .split(/\r?\n/u)
-    .map((line) => line.trim())
-    .filter((line) => line && !line.startsWith("%%"));
+  const lines = sequenceAnalysisLines(source).filter(
+    (line) => line && !line.startsWith("%%"),
+  );
   if (lines.shift() !== "sequenceDiagram" || lines.length > 512) return;
   const participants: string[] = [];
   const messages: { from: string; to: string }[] = [];

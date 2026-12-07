@@ -1,3 +1,4 @@
+import { sequenceAnalysisLines } from "./native-sequence-activation";
 import {
   sequenceHeightSelfCurve,
   sequenceHeightSource,
@@ -603,9 +604,11 @@ export function clearSequenceMessageInk(
       ...svg.querySelectorAll<SVGTextElement>("text.messageText"),
     ];
     const sourceLabels = [
-      ...source.matchAll(
-        /^\s*[A-Za-z_][\w-]*?\s*(?:-->>|->>|-->|->|--x|-x|--\)|-\))\s*[A-Za-z_][\w-]*\s*:\s*(\S.*)$/gmu,
-      ),
+      ...sequenceAnalysisLines(source)
+        .join("\n")
+        .matchAll(
+          /^\s*[A-Za-z_][\w-]*?\s*(?:-->>|->>|-->|->|--x|-x|--\)|-\))\s*[A-Za-z_][\w-]*\s*:\s*(\S.*)$/gmu,
+        ),
     ].map((match) => compact(match[1]));
     if (
       events.length !== parsed.messages.length ||

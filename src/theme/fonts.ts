@@ -1,3 +1,4 @@
+import { captureDenseArray } from "../array-validation";
 import {
   type Diagnostic,
   type FontMap,
@@ -20,10 +21,11 @@ export function resolveFonts(
   mode: Mode,
   allowFallback: boolean,
 ): Result<FontResolution> {
-  if (
-    !Array.isArray(availableFonts) ||
-    !availableFonts.every((f) => typeof f === "string" && validFontName(f))
-  ) {
+  const captured = captureDenseArray(
+    availableFonts,
+    (item) => typeof item === "string" && validFontName(item),
+  );
+  if (!captured) {
     return {
       ok: false,
       diagnostics: [
@@ -35,7 +37,8 @@ export function resolveFonts(
       ],
     };
   }
-  const inventory = new Map(availableFonts.map((f) => [f.toLowerCase(), f]));
+  const names = captured as string[];
+  const inventory = new Map(names.map((f) => [f.toLowerCase(), f]));
   const diagnostics: Diagnostic[] = [];
   const errors: Diagnostic[] = [];
   const fonts: FontMap<string> = { node: "", edge: "", group: "" };
@@ -47,8 +50,7 @@ export function resolveFonts(
       .find((name) => name !== undefined);
     // Unlisted families are replacements and are only eligible in viewing mode.
     const actual =
-      installed ??
-      (mode === "view" && allowFallback ? availableFonts[0] : undefined);
+      installed ?? (mode === "view" && allowFallback ? names[0] : undefined);
     const matches = actual?.toLowerCase() === preferred.toLowerCase();
     const required = theme.requiredProperties.includes(path);
     if (

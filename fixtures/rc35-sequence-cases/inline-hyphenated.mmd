@@ -1,0 +1,10 @@
+sequenceDiagram
+participant api-client as 受付
+participant order_service as 注文処理
+participant record-store as 記録
+api-client->>+order_service: request + keep - literal
+loop Validation remains active
+order_service->>record-store: save
+record-store-->>order_service: saved
+end
+order_service-->>-api-client: reply

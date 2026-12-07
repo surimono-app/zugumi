@@ -76,7 +76,7 @@ export { builtinThemes, resolveTheme } from "./theme";
 export { browserGlyphCoverage } from "./theme/glyph-probe";
 export type { GlyphCoverage } from "./theme/glyphs";
 export { standardDiagramType as printDiagramType };
-export const version = "0.1.0-rc.34";
+export const version = "0.1.0-rc.35";
 
 export function surimonoPaper(
   bodyWidthPx: number,
@@ -97,44 +97,64 @@ export function surimonoPaper(
 export async function renderDiagram(
   options: DiagramRequest,
 ): Promise<DiagramResult> {
-  const source = typeof options?.source === "string" ? options.source : "";
+  let source = "";
   const failure = (diagnostics: Diagnostic[]): DiagramResult => ({
     ok: false,
     source,
     diagnostics,
   });
-  const engine = options?.engine ?? "print",
-    mode = options?.mode ?? "proof";
-  const invalid = options ? invalidInput(options, engine, mode) : "request";
-  if (invalid)
-    return failure([
-      {
-        code: "request.invalid",
-        path: invalid,
-        message: "呼び出し条件を確認してください。",
-      },
-    ]);
-  if (options.signal?.aborted)
-    return failure([
-      { code: "aborted", path: "signal", message: "描画を中断しました。" },
-    ]);
-  const resolved = resolvePaper(
-    options.paper === undefined ? paperPreset("A4") : options.paper,
-  );
-  if (!resolved.ok) return failure(resolved.diagnostics);
-  const paper = resolved.value;
-  const manuscript = parseManuscriptOptions(
-    source,
-    options.useManuscriptOptions !== false,
-    paper,
-  );
-  if (!manuscript.ok) return failure(manuscript.diagnostics);
-  options = applyManuscriptOptions(options, manuscript.value);
-  const choice = resolveRenderTheme(options.theme, options.appearance);
-  if (!choice.ok) return failure(choice.diagnostics);
-  const theme = choice.value;
-  options = snapshotRequest(options, paper, theme);
   try {
+    let inputSource: unknown;
+    try {
+      inputSource = options?.source;
+    } catch {
+      throw new EngineError(
+        "request.invalid",
+        "source",
+        "描画する原稿を読み取れませんでした。",
+      );
+    }
+    source = typeof inputSource === "string" ? inputSource : "";
+    if (options) options = snapshotRequest(options, source);
+    const engine = options?.engine ?? "print",
+      mode = options?.mode ?? "proof";
+    const invalid = options ? invalidInput(options, engine, mode) : "request";
+    if (invalid)
+      return failure([
+        {
+          code: "request.invalid",
+          path: invalid,
+          message: "呼び出し条件を確認してください。",
+        },
+      ]);
+    if (options.signal?.aborted)
+      return failure([
+        { code: "aborted", path: "signal", message: "描画を中断しました。" },
+      ]);
+    const resolved = resolvePaper(
+      options.paper === undefined ? paperPreset("A4") : options.paper,
+    );
+    if (!resolved.ok) return failure(resolved.diagnostics);
+    const paper = resolved.value;
+    const manuscript = parseManuscriptOptions(
+      source,
+      options.useManuscriptOptions !== false,
+      paper,
+    );
+    if (!manuscript.ok) return failure(manuscript.diagnostics);
+    options = applyManuscriptOptions(options, manuscript.value);
+    const choice = resolveRenderTheme(options.theme, options.appearance);
+    if (!choice.ok) return failure(choice.diagnostics);
+    const theme = choice.value;
+    options = {
+      ...options,
+      paper,
+      theme,
+      appearance:
+        options.appearance === undefined
+          ? undefined
+          : { ...options.appearance },
+    };
     const type = standardDiagramType(options.source);
     if (
       options.nativeOrientation === "auto" &&
@@ -165,7 +185,7 @@ export async function renderDiagram(
     );
     if (!author.ok) return failure(author.diagnostics);
     const resolvedFonts = await abortable(
-      resolveDiagramFonts(options, theme, mode, author.value.styles),
+      () => resolveDiagramFonts(options, theme, mode, author.value.styles),
       options.signal,
     );
     if (!resolvedFonts.ok) return failure(resolvedFonts.diagnostics);

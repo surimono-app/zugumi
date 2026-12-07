@@ -138,3 +138,32 @@ test("unknown or changed event ownership retains the preceding candidate", () =>
     ),
   ).toBe(false);
 });
+
+test("tab-only improvements cannot change which lifelines a frame encloses", () => {
+  const candidate = (members: string[]) => ({
+    ...after,
+    tabs: {
+      ...after.tabs,
+      ink: {
+        ...after.tabs.ink,
+        signature: JSON.stringify({ frameMembers: [["i8", members]] }),
+      },
+    },
+  });
+  const preceding = {
+    ...candidate(["P0", "P1", "P2"]),
+    tabs: {
+      ...candidate(["P0", "P1", "P2"]).tabs,
+      minimumInsetPx: before.tabs.minimumInsetPx,
+    },
+  };
+  expect(
+    preferSequenceTabCandidate(preceding, candidate(["P0", "P1", "P2"])),
+  ).toBe(true);
+  expect(preferSequenceTabCandidate(preceding, candidate(["P1", "P2"]))).toBe(
+    false,
+  );
+  expect(
+    preferSequenceTabCandidate(preceding, candidate(["P0", "P1", "P2", "P3"])),
+  ).toBe(false);
+});

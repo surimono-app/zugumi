@@ -138,6 +138,49 @@ function measureTabEventContacts(
     actors.set(id, (box.left + box.right) / 2);
   }
   if (actors.size !== parsed.participants.length) return;
+  const frames = [
+    ...svg.querySelectorAll<SVGGElement>('g[data-et="control-structure"]'),
+  ];
+  if (
+    frames.length !== parsed.frames.length ||
+    new Set(frames.map((frame) => frame.getAttribute("data-id"))).size !==
+      frames.length
+  )
+    return;
+  const frameMembers: [string, string[]][] = [];
+  for (const frame of frames) {
+    const id = frame.getAttribute("data-id");
+    if (!id || !parsed.frames.some((expected) => expected.id === id)) return;
+    const borders = [
+      ...frame.querySelectorAll<SVGLineElement>("line.loopLine"),
+    ].filter(
+      (line) => line.closest('g[data-et="control-structure"]') === frame,
+    );
+    if (borders.length < 4) return;
+    const bounds = borders.map((line) =>
+      ink.has(line) ? raw(line) : undefined,
+    );
+    if (
+      bounds.some(
+        (box) =>
+          !box || (box.right - box.left > 0.04 && box.bottom - box.top > 0.04),
+      )
+    )
+      return;
+    const measuredBorders = bounds as SequenceMessageBox[];
+    const left = Math.min(...measuredBorders.map((box) => box.left)),
+      right = Math.max(...measuredBorders.map((box) => box.right));
+    if (right <= left) return;
+    // A tab-only native rerender can narrow a frame even when its events and
+    // text are unchanged. Preserve every visible lifeline enclosure, including
+    // a participant that has no message inside this source frame.
+    const members = parsed.participants.filter((participant) => {
+      const x = actors.get(participant) as number;
+      return x > left && x < right;
+    });
+    if (!members.length) return;
+    frameMembers.push([id, members]);
+  }
   const events = [
     ...svg.querySelectorAll<SVGGraphicsElement>('[data-et="message"]'),
   ];
@@ -322,6 +365,9 @@ function measureTabEventContacts(
   return {
     signature: JSON.stringify({
       messages: parsed.messages,
+      frameMembers: frameMembers.sort(([left], [right]) =>
+        left.localeCompare(right),
+      ),
       activations: activationKeys,
       markers: markerOwners.map((marker) => [
         eventKeys.get(marker.element),

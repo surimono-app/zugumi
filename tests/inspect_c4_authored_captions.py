@@ -225,7 +225,7 @@ def run(args):
                             if field != 'complete':
                                 check(row['native']['c4Geometry'][field] <= value, key, field)
                         if scale == 1:
-                            expected = name == 'c4-author-position' or paper == 'A4'
+                            expected = name == 'c4-author-position' or paper == 'A4' or getattr(args, 'allow_grouped_paper_fit', False)
                             check(row['selectedAuthored'] == expected, key, 'bounded-candidate-selection')
                             check((not row['diagnostics']) if expected else row['canonicalSHA256'] == before['canonicalSHA256'], key, 'improvement-or-protected-baseline')
                         if scale == .75:
@@ -299,6 +299,7 @@ def run(args):
     check(not network and not errors, 'environment', network, errors)
     write_json(args.output / ('c4-authored-captions-' + args.browser + '.json'), dict(
         environment=environment, beforeSHA256=before_hash,
+        allowGroupedPaperFit=getattr(args, 'allow_grouped_paper_fit', False),
         coreSHA256=sha256((args.dist / 'zugumi.js').read_bytes()).hexdigest(),
         cases=records, controls=controls, isolation=isolation, failures=failures,
         externalRequests=network, pageErrors=errors, inputsBefore=inputs_before, inputsAfter=inputs_after,
@@ -313,4 +314,6 @@ if __name__ == '__main__':
     parser.add_argument('--previous-dist', type=Path, required=True)
     parser.add_argument('--dist', type=Path, default=ROOT / 'dist')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--allow-grouped-paper-fit', action='store_true',
+                        help='Require the later A5 grouped-caption improvement; preserve the RC34 expectation by default')
     run(parser.parse_args())

@@ -152,7 +152,7 @@ async function renderNativePrint(
       },
     ]);
   const resolved = await abortable(
-    resolveDiagramFonts(options, theme, mode, []),
+    () => resolveDiagramFonts(options, theme, mode, []),
     options.signal,
   );
   if (!resolved.ok) return fail(resolved.diagnostics);
@@ -185,16 +185,17 @@ async function renderNativePrint(
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(
-      planSvgFonts({
-        svg: native.svg,
-        theme,
-        fonts,
-        sourceStyles: [],
-        availableFonts: resolved.value.inventory,
-        mode,
-        allowFallback: !retry && options.allowFontFallback === true,
-        checkGlyphs: options.checkGlyphs,
-      }),
+      () =>
+        planSvgFonts({
+          svg: native.svg,
+          theme,
+          fonts,
+          sourceStyles: [],
+          availableFonts: resolved.value.inventory,
+          mode,
+          allowFallback: !retry && options.allowFontFallback === true,
+          checkGlyphs: options.checkGlyphs,
+        }),
       options.signal,
     );
     if (!coverage.ok) return fail(coverage.diagnostics);

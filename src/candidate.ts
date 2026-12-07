@@ -101,16 +101,17 @@ export async function renderCandidate({
       return { ok: false, diagnostics };
     }
     const coverage = await abortable(
-      planSvgFonts({
-        svg: drawn.svg,
-        theme,
-        fonts,
-        sourceStyles,
-        availableFonts: input.inventory,
-        mode,
-        allowFallback: !retry && options.allowFontFallback === true,
-        checkGlyphs: options.checkGlyphs,
-      }),
+      () =>
+        planSvgFonts({
+          svg: drawn.svg,
+          theme,
+          fonts,
+          sourceStyles,
+          availableFonts: input.inventory,
+          mode,
+          allowFallback: !retry && options.allowFontFallback === true,
+          checkGlyphs: options.checkGlyphs,
+        }),
       options.signal,
     );
     if (options.signal?.aborted) throw aborted();

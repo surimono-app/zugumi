@@ -36,9 +36,10 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "bc9f30ba9a27162600997cba304b6e76cf78aa182bf240e839a4057f3beb83b0",
-      "bytes": 503331,
+      "sha256": "5833fc01519af2683ec8b809f08c17dea2cef0fa0fa60a4dbb08af6b6ab43bcd",
+      "bytes": 507886,
       "buildInputs": [
+        "src/array-validation.ts",
         "src/browser.ts",
         "src/c4-authored-captions.ts",
         "src/c4-boundaries.ts",
@@ -138,6 +139,7 @@
         "src/native-paper.ts",
         "src/native-print.ts",
         "src/native-profiles.ts",
+        "src/native-sequence-activation.ts",
         "src/native-sequence-blank-lines.ts",
         "src/native-sequence-caption-columns.ts",
         "src/native-sequence-caption-frame.ts",
@@ -182,9 +184,10 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "5c629f4ec53f6ac0ce2917aac53614f4032bcd19b7d28ddb905c01322bad69b1",
-      "bytes": 503066,
+      "sha256": "13f41116926688c6e17fae15aa25f076c755e62e0692417b0091f999c29bc589",
+      "bytes": 507621,
       "buildInputs": [
+        "src/array-validation.ts",
         "src/c4-authored-captions.ts",
         "src/c4-boundaries.ts",
         "src/c4-geometry.ts",
@@ -283,6 +286,7 @@
         "src/native-paper.ts",
         "src/native-print.ts",
         "src/native-profiles.ts",
+        "src/native-sequence-activation.ts",
         "src/native-sequence-blank-lines.ts",
         "src/native-sequence-caption-columns.ts",
         "src/native-sequence-caption-frame.ts",
@@ -347,7 +351,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "aacc62dd2b04e8eb3639fa9bf3e7ebeb2b5e2295e0c678231395929965d1c10b",
+      "sha256": "15d9d9bbd10670965b24d43a26db636f1ea761efb1a55049e79b5a569579da5d",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"

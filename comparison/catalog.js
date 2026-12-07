@@ -1957,7 +1957,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-c4-one-authored-caption",
       "name": "一つの接続名だけ位置を指定",
       "diagramType": "C4Container",
-      "purpose": "The authored caption offset and explicit two-column layout remain intact. Additional space between the four nodes removes the measured A4 contact without reducing physical type. That candidate exceeds the A5 paper area, so A5 retains its preceding drawing and its reported caption/node contact.",
+      "purpose": "The authored caption offset and explicit two-column layout remain intact. A bounded native-width candidate reclaims only unused outer boundary inset, clears the A5 caption/node contact and retains the physical type size. The clean A4 drawing remains unchanged; fixed layout, explicit padding and unmeasured boundary headings retain their preceding result.",
       "source": "C4Container\n  System_Boundary(search, \"文書検索システム\") {\n    ContainerDb(db, \"文書台帳\", \"SQL\", \"原本の情報を保持\")\n    Container(worker, \"索引作成\", \"Worker\", \"更新差分を反映\")\n    ContainerDb(index, \"検索索引\", \"Search\", \"検索用に整形\")\n    Container(api, \"照会API\", \"Web\", \"検索条件を受理\")\n  }\n  Rel(db, worker, \"更新差分\")\n  Rel(worker, index, \"索引を更新\")\n  Rel(api, index, \"検索を実行\")\n  UpdateLayoutConfig($c4ShapeInRow=\"2\", $c4BoundaryInRow=\"1\")\n\nUpdateRelStyle(db, worker, $offsetX=\"0\", $offsetY=\"-36\")\n"
     },
     {

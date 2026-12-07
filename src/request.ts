@@ -1,27 +1,47 @@
+import { captureDenseArray, denseArrayEvery } from "./array-validation";
+import { isAbortSignal } from "./cancel";
 import type { DiagramRequest } from "./contract";
-import type { Engine, EngineTheme } from "./engines/types";
+import { type Engine, EngineError, type EngineTheme } from "./engines/types";
 import type { PaperLayoutOptions } from "./layout/types";
 import { type PaperInput, ptToCssPx } from "./paper";
 import type { FontMap, Mode, ResolvedTheme } from "./theme";
 import { validFontName } from "./theme/validation";
 
-/** Capture validated values before font loading yields to the host. Keep the
- * provider, coverage callback and original signal live; they are services, not
- * request data. Theme and paper are already independent validated objects. */
+/** Read request fields and array slots before validation or font loading.
+ * Provider, coverage callback and signal remain live services. Theme, paper
+ * and appearance are independently validated before any asynchronous work. */
 export function snapshotRequest(
   options: DiagramRequest,
-  paper: PaperInput,
-  theme: ResolvedTheme,
+  source: string,
 ): DiagramRequest {
+  const array = <
+    K extends
+      | "fallbacks"
+      | "availableFonts"
+      | "additionalFonts"
+      | "allowThemeDifferences",
+  >(
+    key: K,
+  ): DiagramRequest[K] => {
+    const value = options[key];
+    if (value === undefined) return value;
+    const captured = captureDenseArray(value);
+    if (!captured)
+      throw new EngineError(
+        key === "availableFonts" ? "font.inventory" : "request.invalid",
+        key,
+        "呼び出し条件の配列には読み取れるすべての要素を指定してください。",
+      );
+    return captured as DiagramRequest[K];
+  };
   return {
-    source: options.source,
+    source,
     useManuscriptOptions: options.useManuscriptOptions,
     engine: options.engine,
     mermaid: options.mermaid,
-    theme,
-    appearance:
-      options.appearance === undefined ? undefined : { ...options.appearance },
-    paper,
+    theme: options.theme,
+    appearance: options.appearance,
+    paper: options.paper,
     fillPaperHeight: options.fillPaperHeight,
     paperFit: options.paperFit,
     nativeOrientation: options.nativeOrientation,
@@ -32,15 +52,12 @@ export function snapshotRequest(
     paperFoldLanes: options.paperFoldLanes,
     mode: options.mode,
     signal: options.signal,
-    fallbacks: options.fallbacks?.slice(),
-    // Invalid inventories retain their existing font.inventory diagnostic.
-    availableFonts: Array.isArray(options.availableFonts)
-      ? options.availableFonts.slice()
-      : options.availableFonts,
-    additionalFonts: options.additionalFonts?.slice(),
+    fallbacks: array("fallbacks"),
+    availableFonts: array("availableFonts"),
+    additionalFonts: array("additionalFonts"),
     checkGlyphs: options.checkGlyphs,
     allowFontFallback: options.allowFontFallback,
-    allowThemeDifferences: options.allowThemeDifferences?.slice(),
+    allowThemeDifferences: array("allowThemeDifferences"),
     allowOverflow: options.allowOverflow,
     allowVerticalPagination: options.allowVerticalPagination,
   };
@@ -110,6 +127,17 @@ export function settings(
   return { engine, layout };
 }
 const engines = new Set(["print", "mermaid", "beautiful"]);
+
+/** The same physical body-size contract applies to both public renderers. */
+export function validFontSizeMinimum(value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= 7 &&
+    value <= 12
+  );
+}
+
 export function invalidInput(
   options: DiagramRequest,
   engine: Engine,
@@ -118,21 +146,14 @@ export function invalidInput(
   if (typeof options.source !== "string" || !options.source.trim())
     return "source";
   if (!engines.has(engine)) return "engine";
-  if (
-    options.signal !== undefined &&
-    (!options.signal ||
-      typeof options.signal !== "object" ||
-      typeof options.signal.aborted !== "boolean" ||
-      typeof options.signal.addEventListener !== "function" ||
-      typeof options.signal.removeEventListener !== "function")
-  )
+  if (options.signal !== undefined && !isAbortSignal(options.signal))
     return "signal";
   if (
     options.additionalFonts !== undefined &&
-    (!Array.isArray(options.additionalFonts) ||
-      !options.additionalFonts.every(
-        (item) => typeof item === "string" && validFontName(item),
-      ))
+    !denseArrayEvery(
+      options.additionalFonts,
+      (item) => typeof item === "string" && validFontName(item),
+    )
   )
     return "additionalFonts";
   if (
@@ -173,16 +194,16 @@ export function invalidInput(
     return "paperFit";
   if (
     options.minFontSizePt !== undefined &&
-    (!Number.isFinite(options.minFontSizePt) ||
-      options.minFontSizePt < 7 ||
-      options.minFontSizePt > 12)
+    !validFontSizeMinimum(options.minFontSizePt)
   )
     return "minFontSizePt";
   if (mode !== "view" && mode !== "proof") return "mode";
   if (
     options.fallbacks !== undefined &&
-    (!Array.isArray(options.fallbacks) ||
-      !options.fallbacks.every((e) => engines.has(e)))
+    !denseArrayEvery(
+      options.fallbacks,
+      (item) => typeof item === "string" && engines.has(item),
+    )
   )
     return "fallbacks";
   for (const key of [
@@ -196,8 +217,10 @@ export function invalidInput(
       return key;
   if (
     options.allowThemeDifferences !== undefined &&
-    (!Array.isArray(options.allowThemeDifferences) ||
-      !options.allowThemeDifferences.every((v) => typeof v === "string"))
+    !denseArrayEvery(
+      options.allowThemeDifferences,
+      (item) => typeof item === "string",
+    )
   )
     return "allowThemeDifferences";
 }

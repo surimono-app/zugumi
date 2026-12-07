@@ -82,7 +82,83 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC34 acceptance
+## Current RC35 acceptance
+
+Build the current distribution and retain the exact final RC34 distribution
+for the new C4 paper and inline-activation comparisons. Earlier repairs retain
+their original RC33, RC32, RC31, RC30 and RC29 controls. The two final RC34
+catalogues identify the unchanged 360-manuscript comparison cohort.
+
+```sh
+bun run check
+bun run build
+python tests/inspect_bundle.py
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc35.zip
+python scripts/reproduce_rc35.py \
+  --previous-dist /path/to/rc34/dist \
+  --previous-catalogue-dir evidence/rc34/acceptance-5 \
+  --rc33-regression-dist /path/to/rc33/dist \
+  --rc32-regression-dist /path/to/rc32/dist \
+  --rc31-regression-dist /path/to/rc31/dist \
+  --rc30-regression-dist /path/to/rc30/dist \
+  --rc29-regression-dist /path/to/rc29/dist \
+  --runtime /tmp/zugumi-runtime-rc35.zip \
+  --output evidence/rc35/my-acceptance-run
+python scripts/make_rc35_report.py \
+  --evidence evidence/rc35/my-acceptance-run \
+  --output evidence/rc35/my-review --pdf
+```
+
+Complete acceptance requires **44 ordered stages** across Chromium and WebKit.
+Both catalogue comparisons check A4 and A5 for every manuscript: 1,440 browser
+and paper conditions in total. The new focused stages check C4 authored
+captions, sequence activation shorthand and malformed request handling. The
+sequence inspection includes fixed layout, explicit padding, custom themes,
+host scales, nested self calls, parallel and exception branches, provider event
+identities and the final saved SVG. C4 checks include atomic candidate recovery,
+provider restoration, cancellation and queued requests.
+
+Choose a **new output directory for every attempt**. The runner freezes source,
+helpers, fixtures, consumers, distributions and runtime bytes. It detects new
+inputs and hashes every generated file, including SVGs, screenshots, probes and
+logs. A process exit code is not enough: each stage receipt must contain its
+expected positive results and identify the exact current build, comparison
+baseline, browser and font files. Earlier output cannot change between stages.
+
+Run Python normally, without `-O`, `-OO` or a nonzero `PYTHONOPTIMIZE` value.
+The runner rejects optimization modes because focused producers use assertions
+for semantic checks. A partial `--only` or single-browser run can never acquire
+complete acceptance. Failed logs remain in their own attempt directory.
+
+The report and continuation packager use the same read-only acceptance
+validator. They recheck the complete stage plan, locally available source and
+build inputs, every stage receipt and the full generated file inventory.
+External baseline and runtime hashes remain bound to the acceptance record;
+the packager additionally verifies their actual supplied bytes.
+
+The comparison reader selects five manuscripts from each engine. Each proof
+book has ten pages. Chromium prints the accepted SVG at its recorded size with
+embedded Japanese font subsets and 15 mm margins. The nested branch control
+still exceeds A5 height and receives a diagnostic page, so the A5 book contains
+eight drawings and two diagnostic pages. No diagram is silently reduced to
+manufacture a fit. PDF generation requires the pinned browser/font environment
+and Poppler's `pdffonts` utility.
+
+The public-source continuation kit carries the exact RC34/RC33/RC32/RC31/RC30/
+RC29 distributions needed by this runner and the final RC34 catalogues. Its
+public-history bundle preserves the actual public Git history. It does not
+claim to restore the separate original development-history archive. Ordinary
+source checks do not require these historical distributions.
+
+Digital proofs do not establish actual macOS WKWebView or physical-printer
+acceptance. See [the RC35 release notes](releases/rc35.md) for the behavior and
+remaining limits.
+
+## Historical archives
+
+### Archived RC34 acceptance
+
+Use the matching **RC34 source checkout** for this historical procedure.
 
 Build the current distribution and retain the exact final RC33 `dist/` for the
 new sequence-tab, state-terminal, C4-occurrence and authored-caption comparisons. The older
@@ -134,8 +210,6 @@ recorded dimensions with 15 mm margins. PDF text remains searchable and its
 Japanese font subsets are embedded. The pinned browser/font environment and
 Poppler's `pdffonts` utility are required. Digital PDFs do not establish actual
 macOS WKWebView or physical-printer acceptance.
-
-## Historical archives
 
 <a id="current-rc33-acceptance"></a>
 

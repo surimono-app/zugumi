@@ -2,8 +2,8 @@
 
 Some C4 container diagrams place a relationship caption over a node even though
 the author explicitly set that caption's offset. Moving the caption would
-discard that instruction. The automatic print layout now compares one additional
-native drawing with more room between nodes. It keeps the supplied offset and
+discard that instruction. The automatic print layout compares a bounded set of
+native drawings with more room between nodes. It keeps the supplied offset and
 accepts the alternative only when the final drawing preserves the source,
 improves the measured geometry, and fits without reducing the preceding text
 size or falling below the requested physical floor.
@@ -13,12 +13,38 @@ The bounded improvement addresses two existing manuscripts:
 | Manuscript | Automatic result at the default scale |
 | --- | --- |
 | `fixtures/paper-cases/c4-author-position.mmd` | A4 and A5 compare one column and a 42 px native shape margin. The author-supplied offsets remain unchanged. |
-| `fixtures/c4-refinement-cases/c4-one-authored-caption.mmd` | A4 compares a 60 px native shape margin while retaining the explicit two-column layout. A5 keeps the preceding result and its geometry warning because the alternative would not fit at the retained text size. |
+| `fixtures/c4-refinement-cases/c4-one-authored-caption.mmd` | A4 keeps the roomy 60 px native shape margin and the explicit two-column layout. A5 may compare 132 px and 120 px native node widths with the same margin, reclaiming only unused horizontal padding of the enclosing boundary. |
 
 Fixed layout, explicit host padding, and an already clean drawing do not enter
 this comparison. The existing safe authored-caption and colour-with-auto-caption
 manuscripts remain unchanged. The original candidate stays available throughout
 the optional trial, including render errors, incomplete audits and cancellation.
+
+## Use the boundary's unused width before reducing type
+
+The native shape margin contributes both to the gap between the two columns and
+to the empty area around them. Increasing that single setting can clear a
+caption while making the outer boundary too wide for A5. The grouped
+alternatives retain the 60 px native margin and compare 132 px, then 120 px
+native node widths. Each alternative reduces the single `System_Boundary`'s
+unused left and right insets to 20 px. The original top and bottom boundary
+coordinates remain.
+
+The existing boundary-title placement moves the two headings into the resulting
+header area. Node positions, relationship endpoints and the authored caption
+anchor do not move after the native drawing. The final audit still requires
+complete source labels, two authored rows, all nodes inside the boundary,
+unchanged markers and an improved geometry result.
+
+Narrower native boxes may use additional text rows. Each node name, container
+type, technology and description is matched to the source and checked for
+unintended Latin or numeric word breaks and runs of at least three individual
+characters on separate rows. The boundary headings must also retain complete
+words and fit inside the final boundary with at least 2 px of inset. A candidate
+with those defects is rejected. Both paper dimensions must fit at the preceding
+physical text size; no additional
+uniform reduction is allowed. The preceding drawing remains selected whenever
+the source or geometry cannot be verified, or when the text or page checks fail.
 
 ## Supported source and native drawing
 
@@ -63,8 +89,10 @@ signature still match. Metadata alone does not establish preservation.
 Automatic captions may use the existing C4 clearance and leader logic, but the
 locked caption must retain the native position produced from the unchanged
 offset. A change to its anchor or style rejects the whole alternative and leaves
-the preceding candidate selected. The comparison itself does not move SVG
-elements or rewrite labels.
+the preceding candidate selected. The ordinary comparison does not move SVG
+elements or rewrite labels. The additional grouped candidate changes only the
+enclosing boundary's empty horizontal inset after rendering; its native node
+and relation coordinates and locked caption remain the final audit's reference.
 
 The paper check uses natural dimensions at the host's `plannedScale`. Both axes
 must fit without an extra uniform reduction. The candidate's smallest physical
@@ -91,12 +119,12 @@ a dangling symlink.
 ```sh
 bun test tests/c4-authored-captions.test.ts
 python tests/inspect_c4_authored_captions.py \
-  --browser chromium \
+  --browser chromium --allow-grouped-paper-fit \
   --previous-dist /path/to/rc33/dist \
   --dist dist \
   --output /path/to/new/chromium-evidence
 python tests/inspect_c4_authored_captions.py \
-  --browser webkit \
+  --browser webkit --allow-grouped-paper-fit \
   --previous-dist /path/to/rc33/dist \
   --dist dist \
   --output /path/to/new/webkit-evidence
@@ -126,7 +154,26 @@ artifact hashes, page errors and attempted external requests. It also states
 that these browser checks do not constitute macOS WKWebView or physical-printer
 acceptance.
 
-This work does not resolve every authored C4 overlap. The default-scale A5
-one-authored-caption warning remains an explicit limit. Other node families,
+The A5 boundary-width regression uses the exact final RC34 distribution as its
+comparison and records fresh evidence separately:
+
+```sh
+bun test tests/c4-authored-paper.test.ts
+python tests/inspect_c4_authored_paper.py \
+  --browser chromium --strict-environment \
+  --previous-dist /path/to/rc34/dist --dist dist \
+  --output /path/to/new/chromium-paper-evidence
+python tests/inspect_c4_authored_paper.py \
+  --browser webkit --strict-environment \
+  --previous-dist /path/to/rc34/dist --dist dist \
+  --output /path/to/new/webkit-paper-evidence
+```
+
+The earlier RC33 comparison retains its historical RC34 expectation by default.
+Use `--allow-grouped-paper-fit` with that older runner when checking the later A5
+improvement; the flag requires the A5 improvement instead of silently relaxing
+its geometry or paper checks.
+
+This work does not resolve every authored C4 overlap. Other node families,
 more complex boundaries, multiple authored caption styles, custom row settings
 and unsupported marker geometry continue through the preceding layout path.

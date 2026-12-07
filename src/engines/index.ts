@@ -89,7 +89,7 @@ async function single(req: EngineRequest, engine: Engine) {
 export async function renderEngine(req: EngineRequest): Promise<EngineResult> {
   try {
     if (req.signal?.aborted) throw aborted();
-    const result = await abortable(single(req, req.engine), req.signal);
+    const result = await abortable(() => single(req, req.engine), req.signal);
     return { ok: true, ...result };
   } catch (error) {
     return { ok: false, source: req.source, diagnostics: [diagnostic(error)] };

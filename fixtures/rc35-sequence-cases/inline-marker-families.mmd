@@ -1,0 +1,12 @@
+sequenceDiagram
+participant A as 受付
+participant B as 処理
+participant C as 記録
+A->+B: request
+loop Request remains active
+B--)+B: inspect
+B--)-B: inspected
+B-xC: canceled
+B--)C: record
+end
+B-->-A: reply
