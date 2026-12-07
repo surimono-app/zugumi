@@ -47,7 +47,7 @@ def run_frozen_acceptance(*, root, version, previous_version, previous_core,
     receipt = output / "acceptance.json"
     required_names = [stage.name for stage in required]
     record = dict(
-        kind=version.removeprefix("0.1.0-") + "-browser-acceptance",
+        kind=version.removeprefix("0.1.0-").replace("rc.", "rc", 1) + "-browser-acceptance",
         version=version, baselineVersion=previous_version,
         baselineCoreSHA256=previous_core,
         startedAt=datetime.now(timezone.utc).isoformat(),

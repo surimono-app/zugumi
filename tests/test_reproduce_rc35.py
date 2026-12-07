@@ -90,6 +90,7 @@ class FrozenAcceptanceTests(unittest.TestCase):
         self.assertEqual((code, executed), (0, ["first", "second"]))
         self.assertTrue(record["passed"])
         self.assertTrue(record["completeAcceptance"])
+        self.assertEqual(record["kind"], "rc35-browser-acceptance")
         self.assertFalse(record["physicalPrinterChecked"])
         self.assertFalse(record["macosWKWebViewChecked"])
         self.assertIn("drawings/first.svg", record["steps"][0]["filesSHA256"])
