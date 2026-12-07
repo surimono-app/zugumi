@@ -1,0 +1,45 @@
+{
+  "version": "0.1.0-rc.37",
+  "license": "MIT",
+  "coreSHA256": "4b01cb99d6e0738f47608b875c6dd0ae2e92baf181a8d5e96d5b515d8155e017",
+  "moduleSHA256": "7154cf415483597bc9a63065117cd26d3b4a0dced920d4c039c748fdfbe84aeb",
+  "archive": "zugumi-0.1.0-rc.37.tgz",
+  "archiveSHA256": "976b1240b4575039ccfa3eeb1618508e1bae07af01b85cdafa50da8b5ca8deec",
+  "bytes": 15461934,
+  "unpackedBytes": 18237929,
+  "files": 306,
+  "isolatedNodeImport": {
+    "version": "0.1.0-rc.37",
+    "exports": [
+      "browserGlyphCoverage",
+      "builtinThemes",
+      "inspectLayoutRoutes",
+      "inspectPlacement",
+      "localFontNames",
+      "mmToPt",
+      "paperPreset",
+      "printDiagramType",
+      "ptToMm",
+      "readManuscriptOptions",
+      "registerDiagramFont",
+      "renderDiagram",
+      "renderStandardDiagram",
+      "resolvePaper",
+      "resolveTheme",
+      "standardDiagramConfig",
+      "standardDiagramType",
+      "surimonoPaper",
+      "version"
+    ]
+  },
+  "typescript": [
+    "NodeNext",
+    "Bundler"
+  ],
+  "publishedToRegistry": false,
+  "passed": true,
+  "originalReceipt": "source-logs/package-check.raw.json",
+  "originalReceiptSHA256": "ed8176ad5261b22c17201c203fdfad704084c6497642a91ccfa2a8403408273c",
+  "executionLog": "source-logs/package-check.log",
+  "executionLogSHA256": "ed8176ad5261b22c17201c203fdfad704084c6497642a91ccfa2a8403408273c"
+}
