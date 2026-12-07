@@ -149,6 +149,42 @@ class PublicHandoffTests(unittest.TestCase):
         self.assertEqual((self.output / "DELIVERY.json").read_bytes(),
                          (self.root / "delivery-again/DELIVERY.json").read_bytes())
 
+    def test_pinned_predecessor_catalogues_ship_without_extending_the_source_selection(self):
+        # A release can pin a later successful attempt outside the historical
+        # source-export allowlist. Other records in that folder must stay out.
+        directory = "evidence/rc34/accepted-later"
+        for engine in release.ENGINES:
+            original = self.repo / packager.CATALOGUE_PATH / ("development-" + engine + ".json")
+            target = self.repo / directory / original.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(original.read_bytes())
+        (self.repo / directory / "unrelated.json").write_text('{"notAccepted":true}\n')
+        self.git("add", "--all")
+        self.git("commit", "--quiet", "-m", "Pin a later predecessor catalogue attempt")
+        self.head = self.git("rev-parse", "HEAD").strip()
+        with patch.object(packager, "CATALOGUE_PATH", directory):
+            result = self.package()
+            continuation = self.output / ("zugumi-" + release.VERSION + "-continuation.zip")
+            with ZipFile(continuation) as archive:
+                manifest = json.loads(archive.read("HANDOFF.json"))
+                public = json.loads(archive.read("PUBLIC-SOURCE.json"))
+                self.assertEqual(packager.public_source.tree_oid(public["files"]), result["publicTree"])
+                self.assertNotIn(directory + "/unrelated.json", archive.namelist())
+                self.assertNotIn("packagingAdapter", manifest)
+                for engine in release.ENGINES:
+                    name = directory + "/development-" + engine + ".json"
+                    self.assertNotIn(name, public["files"])
+                    row = manifest["catalogueInputs"][name]
+                    self.assertFalse(row["sourceSelectionMember"])
+                    self.assertEqual(row["sourceCommit"], self.head)
+                    self.assertEqual(row["gitBlob"], self.git("rev-parse", self.head + ":" + name).strip())
+                    self.assertEqual(sha256(archive.read(name)).hexdigest(), release.CATALOGUE_SHA256[engine])
+                restored = self.root / "restored-continuation"
+                archive.extractall(restored)
+            packager.verify_catalogue_inputs(restored, repository=self.repo, head=self.head,
+                receipt=self.fixture.receipt, public_files=public["files"],
+                records=manifest["catalogueInputs"], release=release)
+
     def test_existing_delivery_is_never_overwritten(self):
         self.output.mkdir()
         marker = self.output / "keep.txt"

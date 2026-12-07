@@ -96,6 +96,7 @@ import { reflowSequenceFragmentCaptions } from "./native-sequence-caption";
 import {
   redistributeSequenceCaptionColumns,
   redistributeSequenceMessageColumns,
+  redistributeSequenceSelfMessageColumns,
 } from "./native-sequence-caption-columns";
 import {
   sequenceCaptionsAvoidActivations,
@@ -523,7 +524,7 @@ export async function drawStandardDiagram(
             compact: boolean,
             refine = false,
             displaySource = source,
-            erProfile: "compact" | "readable" = "compact",
+            erProfile: "compact" | "readable" | "single-table" = "compact",
             sequenceProfile: "standard" | "fragments" = "standard",
             stateLayout?: "dagre",
             retainedSequenceTextSize?: number,
@@ -546,13 +547,15 @@ export async function drawStandardDiagram(
                     ? "state-layout"
                     : sequenceProfile === "fragments"
                       ? "sequence-fragments"
-                      : erProfile === "readable"
-                        ? "er-readable"
-                        : displaySource !== source
-                          ? "direction"
-                          : refine
-                            ? "wrapped"
-                            : "compact";
+                      : erProfile === "single-table"
+                        ? "er-single-table-width"
+                        : erProfile === "readable"
+                          ? "er-readable"
+                          : displaySource !== source
+                            ? "direction"
+                            : refine
+                              ? "wrapped"
+                              : "compact";
             const trialIndex =
               retainedSequenceRender?.trialIndex ?? trials.length;
             if (retainedSequenceRender) {
@@ -876,8 +879,13 @@ export async function drawStandardDiagram(
                       !reflowErBranch(svg, paper, source) &&
                       !reflowErFourTable(svg, paper, source) &&
                       !reflowErCycle(svg, paper, source)
-                    )
-                      padErTableCells(svg, source, paper);
+                    ) {
+                      const padded = padErTableCells(svg, source, paper);
+                      if (erProfile === "single-table" && !padded)
+                        throw Error(
+                          "The single ER table has no proven cell clearance.",
+                        );
+                    }
                   if (type === "erDiagram" && paper && fit !== "fixed")
                     protectErRelationshipLabels(svg, paper);
                   if (type === "gitGraph") fitGitLabels(svg, print);
@@ -950,6 +958,12 @@ export async function drawStandardDiagram(
                     }
                     clearSequenceMessageInk(svg, source);
                     clearSequenceSelfMessageInk(svg, source);
+                    if (paddingPx === undefined && repairSequenceCaptions)
+                      redistributeSequenceSelfMessageColumns(
+                        svg,
+                        source,
+                        paper.widthPt / (0.75 * paper.plannedScale),
+                      );
                     if (!compact && repairSequenceCaptions)
                       compactSequenceHeight(svg, source, paper);
                   }
@@ -1656,6 +1670,79 @@ export async function drawStandardDiagram(
                   )
                 ) {
                   drawing = readable;
+                  profile = "compact";
+                }
+              }
+            } catch (error) {
+              if (request.signal?.aborted) throw error;
+            }
+          }
+          // One unconnected plain table may spend unused body width on its
+          // comments. Keep every preceding candidate as a fallback, and adopt
+          // this additional render only for measured shorter, safer output.
+          if (
+            print &&
+            paper &&
+            type === "erDiagram" &&
+            fit !== "fixed" &&
+            paddingPx === undefined &&
+            trials.length < 5 &&
+            drawing.geometry &&
+            drawing.placement &&
+            (drawing.geometry.extraCommentLines ?? 0) > 0
+          ) {
+            try {
+              const displaySource =
+                directionCandidate &&
+                selectedDirection === directionCandidate.selected
+                  ? directionCandidate.source
+                  : source;
+              const measure = canvasMeasure(document);
+              const measureComment = (text: string) =>
+                measure(text, {
+                  family: print.nodeFont,
+                  size: print.nodeSizePx,
+                });
+              const width = paper.widthPt / (0.75 * paper.plannedScale);
+              const proposed = erCommentCandidate(
+                displaySource,
+                width,
+                measureComment,
+                "single-table",
+              );
+              if (
+                proposed !== displaySource &&
+                proposed !==
+                  erCommentCandidate(
+                    displaySource,
+                    width,
+                    measureComment,
+                    "readable",
+                  )
+              ) {
+                considered++;
+                const spacious = await draw(
+                  true,
+                  true,
+                  displaySource,
+                  "single-table",
+                );
+                if (
+                  spacious.geometry &&
+                  spacious.placement &&
+                  spacious.placement.scale >= paper.plannedScale - 0.0001 &&
+                  spacious.placement.heightPt <
+                    drawing.placement.heightPt - 0.5 &&
+                  (spacious.geometry.extraCommentLines ?? Infinity) <
+                    (drawing.geometry.extraCommentLines ?? 0) &&
+                  (spacious.placement.smallestTextPt ?? 0) >=
+                    (drawing.placement.smallestTextPt ?? Infinity) - 0.0001 &&
+                  preferNativeCandidate(
+                    { ...drawing.geometry, ...drawing.placement },
+                    { ...spacious.geometry, ...spacious.placement },
+                  )
+                ) {
+                  drawing = spacious;
                   profile = "compact";
                 }
               }

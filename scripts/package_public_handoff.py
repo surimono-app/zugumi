@@ -8,6 +8,7 @@ Run only after acceptance is complete and intended source changes are committed.
 
 import argparse
 from dataclasses import replace
+import importlib
 import json
 import os
 from pathlib import Path
@@ -24,6 +25,7 @@ from verify_frozen_acceptance import (
 
 EVIDENCE_PATH = "evidence/rc35/acceptance-final"
 CATALOGUE_PATH = "evidence/rc34/acceptance-5"
+RELEASE_MODULES = {"rc35": "reproduce_rc35", "rc36": "reproduce_rc36", "rc37": "reproduce_rc37"}
 
 
 def pinned_baselines(release=release):
@@ -36,12 +38,52 @@ def release_paths(release=release):
 
 
 def release_module(version):
-    if version in ("rc35", "0.1.0-rc.35"):
-        return release
-    if version in ("rc36", "0.1.0-rc.36"):
-        import reproduce_rc36
-        return reproduce_rc36
+    for name, module in RELEASE_MODULES.items():
+        if version in (name, "0.1.0-rc." + name[2:]):
+            return importlib.import_module(module)
     raise ValueError("No continuation contract is registered for " + str(version))
+
+
+def regression_roles():
+    """Expose only historical controls declared by registered release contracts."""
+    roles = {role for name in RELEASE_MODULES for role in release_module(name).HISTORICAL_CORES}
+    require(all(role.startswith("rc") and role[2:].isdigit() for role in roles),
+            "Registered regression roles must identify exact release candidates")
+    return tuple(sorted(roles, key=lambda role: int(role[2:]), reverse=True))
+
+
+def catalogue_entries(repository, head, receipt, public_files, release=release):
+    """Bind required comparison data to Git independently of the source allowlist."""
+    _, directory = release_paths(release)
+    records = public_source.committed_catalogues(repository, head, directory=directory,
+        version=release.BASELINE_VERSION, core_sha256=release.BASELINE_CORE,
+        sha256_by_engine=release.CATALOGUE_SHA256)
+    entries = []
+    for name, row in records.items():
+        require(receipt["inputSHA256"].get("catalogueBaseline-" + row["browser"]) == row["sha256"],
+                "The predecessor catalogue pin differs from acceptance: " + name)
+        selected = name in public_files
+        if selected:
+            require(all(public_files[name].get(key) == row[key] for key in ("mode", "gitBlob", "bytes", "sha256")),
+                    "The selected source catalogue differs from its committed Git blob: " + name)
+        else:
+            entries.append(archive_tools.Entry(name, int(row["mode"], 8), row["bytes"],
+                "pinned-predecessor-catalogue", oid=row["gitBlob"], expected_sha256=row["sha256"]))
+        row["sourceSelectionMember"] = selected
+    return entries, records
+
+
+def verify_catalogue_inputs(directory, *, repository, head, receipt, public_files, records, release=release):
+    """Rebind restored catalogue bytes to the public Git history and frozen pins."""
+    directory = regular_directory(directory)
+    _, expected = catalogue_entries(repository, head, receipt, public_files, release=release)
+    require(records == expected, "The restored catalogue provenance differs from its committed Git inputs")
+    for name, row in expected.items():
+        path = regular_file(directory / name)
+        require(path.stat().st_size == row["bytes"] and digest(path) == row["sha256"]
+                and bool(path.stat().st_mode & 0o111) == (row["mode"] == "100755"),
+                "The restored catalogue bytes or mode differ from their committed Git input: " + name)
+    return expected
 
 
 def frozen_entries(directory, prefix, origin):
@@ -133,6 +175,10 @@ audited JavaScript, type declarations, all {len(pinned_baselines(release))} pinn
 comparison distributions, the delivered runtime and complete saved {name.upper()} browser
 evidence. `PUBLIC-SOURCE.json` identifies the immutable source selection and Git
 tree; `HANDOFF.json` and `SHA256SUMS.txt` bind every delivered file.
+The two required predecessor catalogues retain their original paths. When the
+source-export policy excludes them, they are supplied as separate comparison
+inputs, not added to the selected source tree. `catalogueInputs` in `HANDOFF.json`
+binds their release, browser, Git blob, size, mode and acceptance SHA-256.
 
 The companion `{history_name}` preserves the actual public repository history.
 It does not contain or claim to reconstruct the unavailable original recovered
@@ -207,12 +253,9 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
             actual = path.relative_to(repository).as_posix()
             require(actual in public_files and public_files[actual]["sha256"] == receipt["inputSHA256"][name],
                     "Accepted source is absent from the committed public tree: " + actual)
-        catalogues = {}
-        for engine, expected in release.CATALOGUE_SHA256.items():
-            name = catalogue_path + "/development-" + engine + ".json"
-            require(public_files.get(name, {}).get("sha256") == expected,
-                    "The previous final catalogue must be committed unchanged: " + engine)
-            catalogues[name] = expected
+        catalogue_files, catalogue_inputs = catalogue_entries(
+            repository, state["head"], receipt, public_files, release=release)
+        catalogues = {name: row["sha256"] for name, row in catalogue_inputs.items()}
         source_files = [archive_tools.Entry(name, int(row["mode"], 8), row["bytes"], "public-git-source",
                                            oid=row["gitBlob"], expected_sha256=row["sha256"])
                         for name, row in public_files.items()]
@@ -231,6 +274,7 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
             schema=1, kind="public-source-continuation", version=release.VERSION, git=state,
             publicTree=exported["publicTree"], originalRecoveredHistoryIncluded=False,
             publicHistoryArchive=history_result, baselines=baselines, catalogueSHA256=catalogues,
+            catalogueInputs=catalogue_inputs,
             runtime=dict(path=runtime_entry.name, sha256=runtime_entry.expected_sha256, bytes=runtime_entry.size),
             acceptance=dict(path=evidence_path + "/acceptance.json", sha256=evidence_sha,
                             coreSHA256=receipt["coreSHA256"], completeAcceptance=True,
@@ -240,7 +284,7 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
         )
         continuation = staging / continuation_name
         continuation_result = archive_tools.write_archive(repository, continuation, [
-            *source_files, *distribution, *baseline_files, *evidence_files, runtime_entry,
+            *source_files, *distribution, *baseline_files, *catalogue_files, *evidence_files, runtime_entry,
             archive_tools.text_entry("PUBLIC-SOURCE.json", archive_tools.json_bytes(exported)),
             archive_tools.text_entry("HANDOFF.md", continuation_guide(state, history_name, runtime_name, release=release)),
         ], "HANDOFF.json", manifest)
@@ -277,11 +321,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New delivery directory outside the source checkout")
     parser.add_argument("--repository", type=Path, default=ROOT)
-    parser.add_argument("--release", choices=("rc35", "rc36"), help="Defaults to the source package version")
+    parser.add_argument("--release", choices=tuple(RELEASE_MODULES), help="Defaults to the source package version")
     parser.add_argument("--acceptance", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--previous-dist", type=Path, required=True)
-    roles = ("rc34", "rc33", "rc32", "rc31", "rc30", "rc29")
+    roles = regression_roles()
     for role in roles:
         parser.add_argument("--" + role + "-regression-dist", type=Path)
     args = parser.parse_args()

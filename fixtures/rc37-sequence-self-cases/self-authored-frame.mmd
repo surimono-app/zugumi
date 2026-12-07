@@ -1,0 +1,17 @@
+sequenceDiagram
+participant P0 as 受付窓口
+participant P1 as 認証基盤
+participant P2 as 注文受付
+participant P3 as 在庫管理
+participant P4 as 決済処理
+participant P5 as 配送手配
+P0->>+P1: check
+activate P2
+loop OrderService<br/>is active
+P1->>P1: InventoryTransactionReady
+P1-->>P1: InventoryTransactionResult
+P1->>P2: reserve
+P2-->>P1: reserved
+end
+deactivate P2
+P1-->>-P0: complete

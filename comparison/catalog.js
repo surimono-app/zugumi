@@ -1194,7 +1194,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-er-readable-audit-table",
       "name": "八属性の監査表を縦横から調整",
       "diagramType": "erDiagram",
-      "purpose": "長い説明を持つ八属性について、幅だけを縮めて表が縦長になりすぎることを避ける。",
+      "purpose": "An isolated table can use spare A5 width for complete comments. The bounded additional candidate reduces comment rows and height while keeping record order, identifiers, keys and the physical text floor; A4 retains the established layout.",
       "source": "erDiagram\n direction TB\n AUDIT {\n string attribute0 \"操作の前後で変更された内容を確認するための属性番号0の説明\"\n string attribute1 \"操作の前後で変更された内容を確認するための属性番号1の説明\"\n string attribute2 \"操作の前後で変更された内容を確認するための属性番号2の説明\"\n string attribute3 \"操作の前後で変更された内容を確認するための属性番号3の説明\"\n string attribute4 \"操作の前後で変更された内容を確認するための属性番号4の説明\"\n string attribute5 \"操作の前後で変更された内容を確認するための属性番号5の説明\"\n string attribute6 \"操作の前後で変更された内容を確認するための属性番号6の説明\"\n string attribute7 \"操作の前後で変更された内容を確認するための属性番号7の説明\"\n }\n"
     },
     {
@@ -2727,7 +2727,7 @@ globalThis.ZugumiCatalog = {
       "id": "dev-seq-self-tight-control",
       "name": "自己メッセージの空き幅がない保持対照",
       "diagramType": "sequenceDiagram",
-      "purpose": "自己曲線側に長い文字を置く幅がないときは、隣の列へ逃がしたり文字を縮めたりせず既存配置を保つ。",
+      "purpose": "Whole self-message identifiers gain a measured horizontal lane on A4 and A5. Participant order, event timing, arrowheads, activation ownership and frame membership remain intact while the standard-theme message contacts are cleared at the preceding physical type size.",
       "source": "sequenceDiagram\nparticipant P0 as 受付窓口\nparticipant P1 as 認証基盤\nparticipant P2 as 注文受付\nparticipant P3 as 在庫管理\nparticipant P4 as 決済処理\nparticipant P5 as 配送手配\nP0->>P1: check\nactivate P1\nactivate P2\nloop OrderService is active\nP1->>P1: InventoryTransactionReady\nP1-->>P1: InventoryTransactionResult\nP1->>P2: reserve\nP2-->>P1: reserved\nend\ndeactivate P2\ndeactivate P1\nP1-->>P0: complete\n"
     }
   ],

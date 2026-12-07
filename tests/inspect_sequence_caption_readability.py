@@ -184,7 +184,7 @@ def run(args):
                     controls[key] = row
             saved.close()
     failures += [["page-error", item] for item in errors] + [["external-request", item] for item in network]
-    receipt = dict(version="0.1.0-rc.36", kind="sequence-caption-readability", browser=args.browser,
+    receipt = dict(version=json.loads((ROOT / "package.json").read_text())["version"], kind="sequence-caption-readability", browser=args.browser,
         passed=not failures, coreSHA256=hashes["after"], beforeSHA256=hashes["before"],
         producerSHA256=sha256(Path(__file__).read_bytes()).hexdigest(), environment=environment,
         cases=cases, controls=controls, failures=failures, pageErrors=errors, externalRequests=network,

@@ -13,6 +13,7 @@ from PIL import Image, ImageChops
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from browser_env import browser_session, clean_consumer
+from verify_rc24 import canonical_svg_signature
 
 RC30_CORE = "d566c38989851120d051a3544757e7cde05324495ed7d88da371f61cc81b8aec"
 
@@ -79,6 +80,13 @@ def specimens(target_only=False):
     return rows
 
 
+def same_drawing_signature(before, after, *, omit_axis_start=False):
+    """Compare protected timeline geometry from the known Japanese consumer."""
+    field = "signatureExceptAxisStart" if omit_axis_start else "signature"
+    return (canonical_svg_signature(before[field], inherited_language="ja")
+            == canonical_svg_signature(after[field], inherited_language="ja"))
+
+
 def masks(page, output, key):
     images = {}
     for state in ("axis", "title"):
@@ -131,13 +139,13 @@ def run(args):
                             check(before[field] == row[field], field + " changed")
                         if spec.get("target"):
                             check(row["hasAxis"] and row["hasTitle"], "recognized title or vertical axis missing")
-                            check(row["signatureExceptAxisStart"] == before["signatureExceptAxisStart"], "geometry or paint beyond the upper axis endpoint changed")
+                            check(same_drawing_signature(before, row, omit_axis_start=True), "geometry or paint beyond the upper axis endpoint changed")
                             check(row["clearancePt"] is not None and row["clearancePt"] >= 1.8, "the upper axis endpoint lacks physical title clearance")
                             check(row.get("rasterContact", {}).get("darkPixelIntersectionCount") == 0, "title glyphs still intersect the axis")
                             if name == "multiple-events":
                                 check(before.get("rasterContact", {}).get("darkPixelIntersectionCount", 0) > 0, "the immutable baseline did not reproduce the defect")
                         if spec.get("unchanged"):
-                            check(row["signature"] == before["signature"], "protected control changed")
+                            check(same_drawing_signature(before, row), "protected control changed")
         if not args.target_only:
             with tempfile.TemporaryDirectory(prefix="zugumi-timeline-title-") as temporary:
                 helper = Path(temporary) / "probe.js"

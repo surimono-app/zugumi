@@ -390,9 +390,30 @@ def compare_sequence_semantics(before, after, label):
     return right
 
 
-def canonical_svg_signature(raw):
-    """Only generated ID spelling is normalized; all references stay bound."""
-    root=ET.fromstring(raw)
+def with_inherited_svg_language(root, inherited_language):
+    """Complete only a missing SVG root language from a known HTML host.
+
+    Explicit lang/xml:lang, including an empty value, and all descendant
+    declarations remain untouched. None requests strict attribute comparison.
+    This changes only the in-memory comparison tree, never the saved SVG.
+    """
+    if inherited_language is not None and not isinstance(inherited_language, str):
+        raise ValueError("The inherited SVG language must be a known string or None.")
+    if inherited_language is not None and "lang" not in root.attrib and "{http://www.w3.org/XML/1998/namespace}lang" not in root.attrib:
+        root.set("lang", inherited_language)
+    return root
+
+
+def canonical_svg_signature(raw, *, inherited_language="ja"):
+    """Compare browser drawings from the maintained HTML lang=ja consumers.
+
+    Generated ID spelling is normalized with its references. An absent root
+    language inherits the known consumer language, so saving that same language
+    explicitly does not masquerade as a layout change. Authored declarations
+    remain strict; callers outside that host may supply its actual language or
+    None. No geometry, appearance, text, or saved SVG bytes are rewritten.
+    """
+    root=with_inherited_svg_language(ET.fromstring(raw), inherited_language)
     ids={e.get('id'):'node-'+str(i) for i,e in enumerate(root.iter()) if e.get('id')}
     def replace(value):
         if not value:return value

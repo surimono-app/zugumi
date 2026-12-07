@@ -1,9 +1,11 @@
 import { explicitLines } from "./layout/measure";
+import { auditSequenceMessageInk } from "./native-sequence-caption-messages";
 import { sequenceHeightSelfCurve } from "./native-sequence-height";
 import { sequenceIdentifierColumnWidth } from "./native-sequence-identifier";
 import {
   clearSequenceMessageInk,
   measureSequenceMessageInk,
+  planSequenceMessageShift,
   type SequenceMessageBox,
 } from "./native-sequence-message-clearance";
 import {
@@ -11,6 +13,7 @@ import {
   sequenceMessageSource,
   sequenceSelfMarkerMatches,
 } from "./native-sequence-self-clearance";
+import { sequenceSelfCurveForLabel } from "./native-sequence-self-label";
 
 const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const words = new Intl.Segmenter("ja", { granularity: "word" });
@@ -292,6 +295,33 @@ export function redistributeSequenceMessageColumns(
   source: string,
   paperWidthPx: number,
 ): boolean {
+  return redistributeMessageColumns(svg, source, paperWidthPx, false);
+}
+
+/** Reserve an existing actor lane for a whole self-message label. Only unused
+ * horizontal actor-box padding is donated, with six native pixels preferred
+ * and a 3.25 pixel minimum only when the existing width needs that space.
+ * around its measured text. Event times, authored rows and frame membership
+ * stay fixed. The full operation is rolled back unless actual text/ink
+ * contacts decrease without introducing any new pair. */
+export function redistributeSequenceSelfMessageColumns(
+  svg: SVGSVGElement,
+  source: string,
+  paperWidthPx: number,
+): boolean {
+  return (
+    redistributeMessageColumns(svg, source, paperWidthPx, true, 6) ||
+    redistributeMessageColumns(svg, source, paperWidthPx, true, 3.25)
+  );
+}
+
+function redistributeMessageColumns(
+  svg: SVGSVGElement,
+  source: string,
+  paperWidthPx: number,
+  selfLabelSpace: boolean,
+  selfLabelPadding = 6,
+): boolean {
   let original: string | undefined;
   let attributes: Attr[] = [];
   try {
@@ -305,24 +335,85 @@ export function redistributeSequenceMessageColumns(
       return false;
     const before = measureSequenceMessageInk(svg);
     if (!before) return false;
+    const sourceAudit = selfLabelSpace && auditSequenceMessageInk(svg, source);
+    if (selfLabelSpace && !sourceAudit) return false;
+    if (selfLabelSpace) {
+      const aliases = new Map(
+        [
+          ...source.matchAll(
+            /^[ \t]*participant\s+([A-Za-z_][\w-]*)(?:[ \t]+as[ \t]+([^\r\n]+))?[ \t]*$/gmu,
+          ),
+        ].map((match) => [match[1], match[2] ?? match[1]]),
+      );
+      const participants = [
+        ...svg.querySelectorAll<SVGGElement>('g[data-et="participant"]'),
+      ];
+      if (
+        participants.length !== aliases.size ||
+        participants.some(
+          (group) =>
+            group.getAttribute("data-type") !== "participant" ||
+            compact(
+              [...group.querySelectorAll("text.actor")]
+                .map((text) => text.textContent ?? "")
+                .join(""),
+            ) !==
+              compact(aliases.get(group.getAttribute("data-id") ?? "") ?? "") ||
+            [...group.querySelectorAll("*")].some(
+              (element) => !element.matches("rect.actor-top,text.actor,tspan"),
+            ),
+        )
+      )
+        return false;
+    }
     const elements = [...before.ink.keys()];
+    const fixedText = (element: SVGGraphicsElement) => {
+      const clone = element.cloneNode(true) as SVGGraphicsElement;
+      for (const node of [clone, ...clone.querySelectorAll("tspan")])
+        node.removeAttribute("x");
+      return clone.outerHTML;
+    };
+    const textStructure = selfLabelSpace
+      ? new Map(
+          elements
+            .filter((element) => element.localName === "text")
+            .map((element) => [element, fixedText(element)]),
+        )
+      : undefined;
+    // An unchanged row boundary can differ by floating-point residue after
+    // an SVG viewport update. Keep the legacy comparison exact; the optional
+    // self-label plan uses the same 0.01 px contact threshold as its SVG audit.
+    const contact = selfLabelSpace
+      ? (a: SequenceMessageBox, b: SequenceMessageBox) =>
+          a.left < b.right - 0.01 &&
+          a.right > b.left + 0.01 &&
+          a.top < b.bottom - 0.01 &&
+          a.bottom > b.top + 0.01
+      : intersects;
     const contactPairs = (
       ink: Map<SVGGraphicsElement, SequenceMessageBox>,
       markers: SequenceMessageBox[],
     ) => {
       const pairs = new Set<string>();
       for (const [index, element] of elements.entries()) {
-        if (element.localName !== "text") continue;
+        if (
+          element.localName !== "text" &&
+          !(
+            selfLabelSpace &&
+            element.hasAttribute("data-zg-sequence-caption-background")
+          )
+        )
+          continue;
         const label = ink.get(element);
         if (!label) throw Error("message column text was not measured");
         for (const [otherIndex, other] of elements.entries()) {
           if (index === otherIndex) continue;
           const bounds = ink.get(other);
           if (!bounds) throw Error("message column ink was not measured");
-          if (intersects(label, bounds)) pairs.add(`${index}:${otherIndex}`);
+          if (contact(label, bounds)) pairs.add(`${index}:${otherIndex}`);
         }
         for (const [markerIndex, marker] of markers.entries())
-          if (intersects(label, marker))
+          if (contact(label, marker))
             pairs.add(`${index}:marker${markerIndex}`);
       }
       return pairs;
@@ -347,12 +438,98 @@ export function redistributeSequenceMessageColumns(
     const previousPairs = contactPairs(before.ink, before.markerInk);
     original = svg.innerHTML;
     attributes = [...svg.attributes].map((a) => a.cloneNode() as Attr);
+    const resizedActors = new Set<SVGGraphicsElement>();
+    const widenedCurves = new Set<SVGGraphicsElement>();
+    if (selfLabelSpace) {
+      const parsed = sequenceMessageSource(source);
+      if (!parsed) return false;
+      for (const event of svg.querySelectorAll<SVGPathElement>(
+        'path[data-et="message"]',
+      )) {
+        const expected = parsed.messages.find(
+          (message) => message.id === event.getAttribute("data-id"),
+        );
+        if (!expected || expected.from !== expected.to) continue;
+        const label = event.previousElementSibling;
+        if (!label?.matches("text.messageText"))
+          throw Error("missing self-message label");
+        const bounds = before.ink.get(label as SVGTextElement);
+        if (
+          !bounds ||
+          ![...before.ink].some(
+            ([other, ink]) =>
+              other.matches('line.actor-line,rect[class^="activation"]') &&
+              intersects(bounds, ink),
+          )
+        )
+          continue;
+        const path = event.getAttribute("d") ?? "";
+        const wider = sequenceSelfCurveForLabel(
+          path,
+          bounds.right - bounds.left,
+        );
+        if (!wider) throw Error("unknown self-message curve");
+        if (wider !== path) {
+          event.setAttribute("d", wider);
+          widenedCurves.add(event);
+        }
+      }
+      if (!widenedCurves.size) return false;
+      for (const group of svg.querySelectorAll<SVGGElement>(
+        'g[data-et="participant"]',
+      )) {
+        const rect = group.querySelector<SVGRectElement>("rect.actor-top");
+        const texts = [...group.querySelectorAll<SVGTextElement>("text.actor")];
+        if (
+          !rect ||
+          !texts.length ||
+          texts.some((text) => !before.ink.has(text))
+        )
+          throw Error("unmeasured participant padding");
+        const textBoxes = texts.map((text) => text.getBBox());
+        const left = Math.min(...textBoxes.map((box) => box.x));
+        const right = Math.max(...textBoxes.map((box) => box.x + box.width));
+        const oldWidth = number(rect, "width"),
+          center = number(rect, "x") + oldWidth / 2;
+        const stroke =
+          Number.parseFloat(getComputedStyle(rect).strokeWidth) / 2;
+        const width =
+          2 *
+          (Math.max(center - left, right - center) + selfLabelPadding + stroke);
+        if (
+          ![width, oldWidth, center, stroke].every(Number.isFinite) ||
+          stroke < 0 ||
+          width <= 0
+        )
+          throw Error("unknown participant padding");
+        if (
+          left < center - oldWidth / 2 + stroke - 0.04 ||
+          right > center + oldWidth / 2 - stroke + 0.04
+        )
+          throw Error("participant text was already outside its box");
+        if (width < oldWidth - 0.04) {
+          rect.setAttribute("x", String(center - width / 2));
+          rect.setAttribute("width", String(width));
+          resizedActors.add(rect);
+        }
+      }
+    }
     if (
-      !redistributeSequenceColumns(svg, source, paperWidthPx, false, "message")
+      !redistributeSequenceColumns(
+        svg,
+        source,
+        paperWidthPx,
+        false,
+        "message",
+        false,
+        selfLabelSpace,
+      )
     )
-      return false;
+      throw Error("no safe message column plan");
     clearSequenceMessageInk(svg, source);
     clearSequenceSelfMessageInk(svg, source);
+    if (selfLabelSpace && !clearShiftedSequenceConditions(svg))
+      throw Error("no clear condition lane after self-label redistribution");
     const after = measureSequenceMessageInk(svg);
     if (
       !after ||
@@ -361,6 +538,19 @@ export function redistributeSequenceMessageColumns(
       contacts(after.ink) >= previousContacts
     )
       throw Error("message column redistribution did not reduce contacts");
+    if (sourceAudit) {
+      const finalAudit = auditSequenceMessageInk(svg, source);
+      if (
+        !finalAudit ||
+        finalAudit.signature !== sourceAudit.signature ||
+        finalAudit.contacts.some(
+          (contact) => !sourceAudit.contacts.includes(contact),
+        )
+      )
+        throw Error(
+          "self-label source binding or activation ownership changed",
+        );
+    }
     if (
       [...contactPairs(after.ink, after.markerInk)].some(
         (pair) => !previousPairs.has(pair),
@@ -374,6 +564,14 @@ export function redistributeSequenceMessageColumns(
           : value;
       if (stable(after.appearance(element)) !== stable(style))
         throw Error("message column appearance changed");
+      if (
+        textStructure?.has(element as SVGGraphicsElement) &&
+        fixedText(element as SVGGraphicsElement) !==
+          textStructure.get(element as SVGGraphicsElement)
+      )
+        throw Error(
+          "self-label layout changed text beyond horizontal position",
+        );
     }
     for (const [element, bounds] of before.ink) {
       const moved = after.ink.get(element);
@@ -384,11 +582,16 @@ export function redistributeSequenceMessageColumns(
         (element.matches(
           'text,rect.actor-top,rect[class^="activation"],path[data-et="message"]',
         ) &&
+          !resizedActors.has(element) &&
+          !widenedCurves.has(element) &&
+          !(selfLabelSpace && element.localName === "text") &&
           Math.abs(moved.right - moved.left - (bounds.right - bounds.left)) >
             0.04)
       )
         throw Error("message column time coordinates or rigid widths changed");
     }
+    if (selfLabelSpace)
+      svg.setAttribute("data-zg-sequence-self-label", "whole-word-lane");
     return true;
   } catch {
     if (original !== undefined) {
@@ -401,6 +604,103 @@ export function redistributeSequenceMessageColumns(
   }
 }
 
+/** A donated gap can move a lifeline underneath an existing condition.
+ * Translate complete, unchanged condition rows and their existing paper
+ * patches together into a clear lane of the same source-bound frame. */
+function clearShiftedSequenceConditions(svg: SVGSVGElement): boolean {
+  for (const frame of svg.querySelectorAll<SVGGElement>(
+    'g[data-et="control-structure"]',
+  )) {
+    const own = (element: Element) =>
+      element.closest('g[data-et="control-structure"]') === frame;
+    const borders = [
+      ...frame.querySelectorAll<SVGLineElement>("line.loopLine"),
+    ].filter(own);
+    const left = Math.min(...borders.map((line) => number(line, "x1"))) + 3;
+    const right = Math.max(...borders.map((line) => number(line, "x2"))) - 3;
+    const conditions: SVGTextElement[][] = [];
+    let rows: SVGTextElement[] | undefined;
+    for (const row of [
+      ...frame.querySelectorAll<SVGTextElement>(
+        "text.loopText,text.sectionTitle",
+      ),
+    ].filter(own)) {
+      const text = compact(row.textContent ?? "");
+      if (text.startsWith("[")) {
+        if (rows) return false;
+        rows = [];
+      }
+      if (!rows) return false;
+      rows.push(row);
+      if (text.endsWith("]")) {
+        conditions.push(rows);
+        rows = undefined;
+      }
+    }
+    if (rows) return false;
+    for (const texts of conditions) {
+      const measured = measureSequenceMessageInk(svg);
+      if (!measured) return false;
+      const boxes = texts.map((text) => measured.ink.get(text));
+      if (boxes.some((box) => !box)) return false;
+      const patches = texts
+        .map((text) => text.previousElementSibling)
+        .filter(
+          (element): element is SVGRectElement =>
+            !!element?.matches(
+              'rect[data-zg-sequence-caption-background="paper"]',
+            ),
+        );
+      for (const patch of patches) {
+        const row = patch.nextElementSibling as SVGTextElement | null;
+        const background = measured.ink.get(patch);
+        const text = row && measured.ink.get(row);
+        if (
+          !row ||
+          !texts.includes(row) ||
+          !background ||
+          !text ||
+          background.left < text.left - 1.1 ||
+          background.right > text.right + 1.1 ||
+          background.top < text.top - 1.1 ||
+          background.bottom > text.bottom + 1.1
+        )
+          return false;
+      }
+      const content = [
+        ...boxes,
+        ...patches.map((patch) => measured.ink.get(patch)),
+      ] as SequenceMessageBox[];
+      const bounds = {
+        left: Math.min(...content.map((box) => box.left)),
+        right: Math.max(...content.map((box) => box.right)),
+        top: Math.min(...content.map((box) => box.top)),
+        bottom: Math.max(...content.map((box) => box.bottom)),
+      };
+      const excluded = new Set<SVGGraphicsElement>([...texts, ...patches]);
+      const obstacles = [...measured.ink]
+        .filter(([element]) => !excluded.has(element))
+        .map(([, box]) => box)
+        .concat(measured.markerInk);
+      if (!obstacles.some((box) => intersects(bounds, box))) continue;
+      const dx = planSequenceMessageShift(
+        bounds,
+        { left, right },
+        obstacles,
+        2.25,
+      );
+      if (dx === undefined) return false;
+      for (const element of [...texts, ...patches]) {
+        const x = number(element, "x");
+        if (!Number.isFinite(x) || element.hasAttribute("transform"))
+          return false;
+        element.setAttribute("x", String(x + dx));
+      }
+    }
+  }
+  return true;
+}
+
 function redistributeSequenceColumns(
   svg: SVGSVGElement,
   source: string,
@@ -408,6 +708,7 @@ function redistributeSequenceColumns(
   allowPaperShrink: boolean,
   purpose: "caption" | "message",
   repairDistantMessages = false,
+  allowSelfGrowth = false,
 ): boolean {
   const parsedMessages = sequenceMessageSource(source);
   // A self call can share a caption lane when its source, marker and curve
@@ -974,7 +1275,7 @@ function redistributeSequenceColumns(
   const viewport = svg.viewBox.baseVal;
   const edges = viewport.width - (centers[centers.length - 1] - centers[0]);
   const maximumSpan =
-    purpose === "message" || repairDistantMessages
+    (purpose === "message" && !allowSelfGrowth) || repairDistantMessages
       ? centers[centers.length - 1] - centers[0]
       : Math.max(viewport.width, paperWidthPx * (allowPaperShrink ? 1.12 : 1)) -
         edges;
@@ -1156,11 +1457,22 @@ function redistributeSequenceColumns(
     : [];
   const oldViewport = svg.getAttribute("viewBox");
   const oldColumns = svg.getAttribute("data-zg-sequence-columns");
+  const metricScale = allowSelfGrowth ? svg.getCTM()?.a : undefined;
+  if (allowSelfGrowth && (!metricScale || !Number.isFinite(metricScale)))
+    return false;
   for (const item of change) item.e.setAttribute(item.a, item.v);
+  const finalWidth = edges + plan[plan.length - 1] - plan[0];
+  const widthChanged = Math.abs(finalWidth - viewport.width) > 0.001;
   svg.setAttribute(
     "viewBox",
-    `${viewport.x} ${viewport.y} ${edges + plan[plan.length - 1] - plan[0]} ${viewport.height}`,
+    `${viewport.x} ${viewport.y} ${finalWidth} ${viewport.height}`,
   );
+  if (allowSelfGrowth && metricScale && widthChanged) {
+    // Keep native text measurement at the same pixel scale while spending
+    // unused paper width. The final normalizer supplies physical dimensions.
+    svg.setAttribute("width", String(finalWidth * metricScale));
+    svg.setAttribute("height", String(viewport.height * metricScale));
+  }
   svg.setAttribute(
     "data-zg-sequence-columns",
     purpose === "caption" ? "caption-lanes" : "message-lanes",

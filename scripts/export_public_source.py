@@ -102,6 +102,53 @@ def entries_at(repository, commit):
     return entries
 
 
+def committed_catalogues(repository, commit, *, directory, version, core_sha256, sha256_by_engine):
+    """Read two pinned predecessor catalogues without changing source selection.
+
+    Comparison data can be required even when the source-export policy excludes
+    its historical directory. Read only the specified immutable Git objects;
+    uncommitted local files cannot supply or replace these inputs.
+    """
+    candidate = re.fullmatch(r"0\.1\.0-rc\.([0-9]+)", version) if isinstance(version, str) else None
+    if not candidate or not isinstance(directory, str):
+        raise ValueError("A predecessor catalogue requires an explicit release and directory.")
+    safe_path(directory)
+    prefix = "evidence/rc" + candidate[1]
+    if directory != prefix and not directory.startswith(prefix + "/"):
+        raise ValueError("The catalogue directory must belong to the pinned predecessor release.")
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("Catalogue inputs require an immutable Git commit.")
+    if (not isinstance(core_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", core_sha256)
+            or not isinstance(sha256_by_engine, dict) or set(sha256_by_engine) != {"chromium", "webkit"}
+            or not all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value)
+                       for value in sha256_by_engine.values())):
+        raise ValueError("Both predecessor catalogue and core SHA-256 pins are required.")
+    resolved = git(repository, "rev-parse", "--verify", "--end-of-options", commit + "^{commit}").decode().strip()
+    if resolved != commit:
+        raise ValueError("Catalogue inputs must identify the exact selected Git commit.")
+    tracked = {entry.path: (entry, kind) for entry, kind in entries_at(repository, commit)}
+    records = {}
+    for engine, expected in sorted(sha256_by_engine.items()):
+        name = directory + "/development-" + engine + ".json"
+        if name not in tracked:
+            raise ValueError("The pinned catalogue is absent from the committed Git tree: " + name)
+        entry, kind = tracked[name]
+        if kind != "blob" or entry.mode not in ("100644", "100755"):
+            raise ValueError("The pinned catalogue must be a regular committed file: " + name)
+        data = git(repository, "cat-file", "blob", entry.oid)
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if len(data) != entry.size or blob != entry.oid or hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError("The committed catalogue differs from its pinned bytes: " + name)
+        record = json.loads(data)
+        if (not isinstance(record, dict) or record.get("version") != version
+                or record.get("coreSHA256") != core_sha256 or record.get("strictEnvironment") is not True
+                or not isinstance(record.get("browser"), dict) or record["browser"].get("engine") != engine):
+            raise ValueError("The committed catalogue has a different predecessor identity: " + name)
+        records[name] = dict(version=version, browser=engine, sourceCommit=commit,
+                             mode=entry.mode, gitBlob=entry.oid, bytes=entry.size, sha256=expected)
+    return records
+
+
 def select_entries(entries, version):
     release = re.search(r"-rc\.(\d+)$", version)
     prefix = f"evidence/rc{release[1]}/" if release else None

@@ -9,6 +9,7 @@ export type NativeTrialStrategy =
   | "wrapped"
   | "direction"
   | "er-readable"
+  | "er-single-table-width"
   | "state-layout"
   | "sequence-fragments"
   | "sequence-tab-padding"

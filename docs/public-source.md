@@ -68,6 +68,8 @@ The following evidence exceptions are explicit:
 | `evidence/rc30/acceptance-1/development-chromium.json`, `development-webkit.json` | Supply the unchanged final RC30 catalogue observations for RC31 comparisons. The older RC29 bundle remains a separate defect control for inherited RC30 repair tests. |
 | `evidence/rc31/acceptance-1/development-chromium.json`, `development-webkit.json` | Supply the exact final RC31 catalogue observations for RC32 comparisons. RC30 remains the defect control for inherited padding and timeline fixes, while RC29 retains the earlier sequence, authored class-title and provider-error contracts. |
 | `evidence/rc32/acceptance-2/development-chromium.json`, `development-webkit.json` | Supply the exact final RC32 catalogue observations for RC33 comparisons. RC31 remains the defect control for inherited sequence-caption and ER-branch repairs; the earlier RC30 and RC29 regression roles remain separate. |
+| `evidence/rc33/acceptance-2/development-chromium.json`, `development-webkit.json` | Preserve the final RC33 catalogue used by the RC34 comparison contract. |
+| `evidence/rc34/acceptance-5/development-chromium.json`, `development-webkit.json` | Preserve the final RC34 catalogue used by the RC35 comparison contract. |
 | `evidence/rc28/license-mit/verification.json`, `payload-comparison.json`, `package-check.json` | Preserve the original MIT-amendment identity and verification records. |
 
 For a package version ending in `-rc.N`, the exporter also considers these exact
@@ -91,6 +93,23 @@ Historical measurements retain their original bytes and release identity. Their
 presence does not mean that a new renderer has rerun those measurements. The
 complete historical Python acceptance suite still requires the corresponding
 archive inputs described in the [development guide](development.md).
+
+### Required comparison inputs outside the source selection
+
+A later release can require two predecessor catalogues that this source policy
+does not select. A source export alone does not promote an entire historical
+folder or guess which attempt succeeded. The maintained
+[public handoff packager](public-handoff.md) reads the exact predecessor paths
+and SHA-256 pins from the selected release contract and includes those two files
+as separate comparison inputs when needed.
+
+The callable `committed_catalogues` helper reads their immutable Git blobs and
+checks the release, core, browser, strict-environment flag, size and checksums.
+It does not change `RETAINED_EVIDENCE`, `PUBLIC-SOURCE.json`, or the selected
+`publicTree`. A continuation's `catalogueInputs` records whether each file was
+already in that source selection. Both comparison inputs remain covered by the
+continuation's complete file manifest and checksum list. Unrelated records,
+other attempts and local uncommitted files receive no exception.
 
 ## What verification guarantees
 

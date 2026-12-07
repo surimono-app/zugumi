@@ -1,4 +1,5 @@
 import { breakLabel, wrappingMetrics } from "./layout/measure";
+import { singleErTableCommentCandidate } from "./native-er-single-table";
 
 const entityStart =
   /^\s*([\p{L}_][\p{L}\p{N}_-]*)(?:\s*\[([^\]\r\n]+)\])?\s*\{\s*$/u;
@@ -121,8 +122,10 @@ export function erCommentCandidate(
   source: string,
   paperWidthPx: number,
   measure: (text: string) => number,
-  profile: "compact" | "readable" = "compact",
+  profile: "compact" | "readable" | "single-table" = "compact",
 ) {
+  if (profile === "single-table")
+    return singleErTableCommentCandidate(source, paperWidthPx, measure);
   // Identifier/type/key columns retain their natural width. Reserve a narrow
   // but readable comment column, never less than three Japanese characters at
   // the current type size; the candidate audit still rejects excessive height.

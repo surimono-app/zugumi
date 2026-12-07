@@ -6,10 +6,13 @@ Rendering requires a browser DOM; importing the module and using scalar helpers
 such as `paperPreset` does not.
 
 The public GitHub repository contains the buildable source and normal development
-fixtures. Its Git history starts with the RC28 MIT source import. Earlier commits
-and the large historical rendering evidence remain in the separate full-history
-handoff. No package has been published to an npm registry as part of this release;
-`private: true` prevents an accidental publish.
+fixtures. Its Git history starts with the RC28 MIT source import. The public-history
+download preserves that actual public history; it does not reconstruct the earlier
+original development history. The continuation and verification downloads retain
+the current accepted rendering evidence and identify their exact comparison inputs.
+See the [public-source handoff guide](public-handoff.md) for their contents and
+restoration checks. No package has been published to an npm registry as part of this
+release; `private: true` prevents an accidental publish.
 
 ## Build an installable package
 
@@ -23,14 +26,15 @@ This produces a `zugumi-<version>.tgz` archive. Install that file into your
 application with your package manager, for example:
 
 ```sh
-npm install /path/to/zugumi-0.1.0-rc.34.tgz
+npm install /path/to/zugumi-0.1.0-rc.37.tgz
 ```
 
 The package includes compiled JavaScript, TypeScript declarations, English
 guides, the original-code license, and the notices and corresponding sources
 for the optional bundled Beautiful engine. It excludes development fixtures,
 test output, historical evidence, source files, and dependencies installed in
-the repository. The large historical evidence corpus remains in the separate recovered Git history.
+the repository. Use the continuation or verification download when you need the
+accepted rendering records; the installable SDK does not contain that evidence.
 
 `npm pack` without `--ignore-scripts` runs the `prepack` build and therefore needs
 Bun on `PATH`. Building explicitly first makes it clear which output is being

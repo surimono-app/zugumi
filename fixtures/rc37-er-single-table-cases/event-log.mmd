@@ -1,0 +1,8 @@
+erDiagram
+ direction TB
+ EVENT_LOG {
+ uuid eventId PK "取り込み処理と照合報告書で共有する変更禁止の記録識別子"
+ datetime occurredAt "原本の時間帯で記録した発生日時を変換せずにそのまま保持する"
+ string action "操作履歴の照合に使用する正式な処理名称を省略せずに記録する"
+ string reviewer FK "今回の変更を承認した担当者の利用者情報を参照するための番号"
+ }

@@ -415,8 +415,10 @@ def verify_comparison_catalogues(repo, head, comparison):
 
 
 def create_bundle(repo, destination, state, staging):
+    # --all also expands linked-worktree pseudo-refs. Capture only the genuine
+    # refs in the reviewed snapshot, plus this checkout's own detached HEAD.
     git(repo, "-c", "pack.threads=1", "-c", "pack.windowMemory=32m",
-        "bundle", "create", str(destination), "--all", "HEAD")
+        "bundle", "create", str(destination), *sorted(state["refs"]), "HEAD")
     advertised = {}
     for line in git(repo, "bundle", "list-heads", str(destination)).stdout.decode().splitlines():
         oid, ref = line.split(" ", 1)

@@ -14,6 +14,7 @@ import {
 import { EngineError } from "./types";
 
 export const SVG_NS = "http://www.w3.org/2000/svg";
+const XML_NS = "http://www.w3.org/XML/1998/namespace";
 const supported = new Set(
   "svg g defs symbol use path rect line polyline polygon circle ellipse text tspan title desc marker style filter feDropShadow clipPath mask linearGradient radialGradient stop".split(
     " ",
@@ -150,6 +151,8 @@ function inspectAttributes(element: Element) {
       (["rect", "line", "g"].includes(element.localName) && name === "name") ||
       name.startsWith("xmlns") ||
       name === "xml:space" ||
+      (attr.localName === "lang" &&
+        (attr.namespaceURI === XML_NS || attr.namespaceURI === null)) ||
       name.startsWith("data-") ||
       name.startsWith("aria-")
     )
@@ -245,6 +248,26 @@ function rewriteLocal(value: string, ids: Map<string, string>, path: string) {
   );
 }
 
+// Localized OpenType glyphs can have different widths for the same font and
+// text. Carry the actual DOM language into the standalone file before reading
+// any geometry. Empty author declarations are meaningful and must survive.
+function freezeInheritedLanguage(svg: SVGSVGElement) {
+  if (svg.hasAttribute("lang") || svg.hasAttributeNS(XML_NS, "lang")) return;
+  let node: Node | null = svg.parentNode;
+  while (node) {
+    if (node instanceof Element) {
+      const language = node.hasAttributeNS(XML_NS, "lang")
+        ? node.getAttributeNS(XML_NS, "lang")
+        : node.getAttribute("lang");
+      if (language !== null) {
+        svg.setAttribute("lang", language);
+        return;
+      }
+    }
+    node = node instanceof ShadowRoot ? node.host : node.parentNode;
+  }
+}
+
 export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
   const div = document.createElement("div");
   div.style.cssText =
@@ -256,6 +279,7 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
   document.body.append(div);
   try {
     shadow.append(svg);
+    freezeInheritedLanguage(svg);
     for (const fo of svg.querySelectorAll<SVGForeignObjectElement>(
       "foreignObject",
     ))

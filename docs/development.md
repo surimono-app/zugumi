@@ -82,38 +82,39 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC36 acceptance
+## Current RC37 acceptance
 
-Build the current distribution and retain the exact final RC35 distribution
-for the new sequence-caption, page-height and ER-padding comparisons. Earlier
-repairs retain their original RC34, RC33, RC32, RC31, RC30 and RC29 controls. The
-two final RC35 catalogues identify the unchanged 360-manuscript cohort.
+Build the current distribution and retain the exact final RC36 distribution
+for the new self-message, single-table ER and standalone SVG language comparisons. Earlier
+repairs retain their original RC35, RC34, RC33, RC32, RC31, RC30 and RC29 controls. The
+two final RC36 catalogues identify the unchanged 360-manuscript cohort.
 
 ```sh
 bun run check
 bun run build
 python tests/inspect_bundle.py
-python scripts/package_runtime.py /tmp/zugumi-runtime-rc36.zip
-python scripts/reproduce_rc36.py \
-  --previous-dist /path/to/rc35/dist \
-  --previous-catalogue-dir evidence/rc35/acceptance-1 \
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc37.zip
+python scripts/reproduce_rc37.py \
+  --previous-dist /path/to/rc36/dist \
+  --previous-catalogue-dir evidence/rc36/acceptance-5 \
+  --rc35-regression-dist /path/to/rc35/dist \
   --rc34-regression-dist /path/to/rc34/dist \
   --rc33-regression-dist /path/to/rc33/dist \
   --rc32-regression-dist /path/to/rc32/dist \
   --rc31-regression-dist /path/to/rc31/dist \
   --rc30-regression-dist /path/to/rc30/dist \
   --rc29-regression-dist /path/to/rc29/dist \
-  --runtime /tmp/zugumi-runtime-rc36.zip \
-  --output evidence/rc36/my-acceptance-run
-python scripts/make_rc36_report.py \
-  --evidence evidence/rc36/my-acceptance-run \
-  --output evidence/rc36/my-review --pdf
+  --runtime /tmp/zugumi-runtime-rc37.zip \
+  --output evidence/rc37/my-acceptance-run
+python scripts/make_rc37_report.py \
+  --evidence evidence/rc37/my-acceptance-run \
+  --output evidence/rc37/my-review --pdf
 ```
 
-Complete acceptance requires **50 ordered stages** across Chromium and WebKit.
+Complete acceptance requires **56 ordered stages** across Chromium and WebKit.
 Both catalogue comparisons check A4 and A5 for every manuscript: 1,440 browser
 and paper conditions in total. The new focused stages check sequence
-caption clearance, page height and unbroken ER cell padding. Sequence controls
+self-message clearance, single-table width and saved SVG language. Sequence controls
 include fixed layout, explicit padding, custom themes, host scales, authored
 blank rows, nested activations, frame membership and final saved SVG ink. ER
 controls include repeated application, rejected candidates and rollback after
@@ -144,14 +145,14 @@ drawing fits; remaining overflows receive a diagnostic page. No diagram is
 silently reduced to manufacture a fit. PDF generation requires the pinned browser/font environment
 and Poppler's `pdffonts` utility.
 
-The public-source continuation kit carries the exact RC35/RC34/RC33/RC32/RC31/RC30/
-RC29 distributions needed by this runner and the final RC35 catalogues. Its
+The public-source continuation kit carries the exact RC36/RC35/RC34/RC33/RC32/RC31/RC30/
+RC29 distributions needed by this runner and the final RC36 catalogues. Its
 public-history bundle preserves the actual public Git history. It does not
 claim to restore the separate original development-history archive. Ordinary
 source checks do not require these historical distributions.
 
 Digital proofs do not establish actual macOS WKWebView or physical-printer
-acceptance. See [the RC36 release notes](releases/rc36.md) for the behavior and
+acceptance. See [the RC37 release notes](releases/rc37.md) for the behavior and
 remaining limits.
 
 The maintained [current-source Python gate](python-source-checks.md) requires a
