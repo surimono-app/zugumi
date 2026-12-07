@@ -1,0 +1,37 @@
+{
+  "kind": "rc36-independent-local-source-check",
+  "passed": true,
+  "sourceCommit": "c754b942146cce32951e871f682b68ef509442eb",
+  "sourceTree": "59283321916d8588be6e0a9f72be3f00dba67e6d",
+  "scope": "Clean committed local snapshot before remote publication; no fresh remote fetch is claimed.",
+  "build": {
+    "file": "/workspace/scratch/d277936a2e07/rc36-work/final-source-checks/independent-source-build-final.json",
+    "sha256": "740708d70dab8dbe730fe6adfce936185ee3f1b9dbce353cc7b7e971653ae37c",
+    "unitTests": 887,
+    "unitAssertions": 20932,
+    "distributionFileCount": 149,
+    "declarationCount": 145,
+    "matchesFrozenDistribution": true
+  },
+  "python": {
+    "passed": true,
+    "sourceCommit": "c754b942146cce32951e871f682b68ef509442eb",
+    "discoveredTests": 867,
+    "selectedTests": 820,
+    "testsRun": 820,
+    "successfulTests": 820,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "expectedFailures": [],
+    "unexpectedSuccesses": [],
+    "sourceAndDistributionUnchanged": true,
+    "sourceFiles": 1771,
+    "distributionFiles": 149,
+    "untrackedEvidenceFiles": [],
+    "file": "/workspace/scratch/d277936a2e07/rc36-work/final-source-checks/python-source-final.json",
+    "sha256": "5f1b3fce8526fa08f561ebfe299ee27e85df62d5ad85e299b9155392d57946ba",
+    "excludedHistoricalTestCount": 47
+  },
+  "trackedGitClean": true
+}
