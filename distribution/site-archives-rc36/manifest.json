@@ -1,0 +1,103 @@
+{
+  "kind": "zugumi-preserved-historical-site-downloads",
+  "schemaVersion": 1,
+  "sourceSiteCommit": "b764bf4481f6f0311cc8d3defafced432f4ac5a5",
+  "baseSourceCommit": "a144ec714d3f9abe5cf5fb851acd7f1c0b697d95",
+  "unchangedArchives": true,
+  "purpose": "Keep existing historical downloads available while reserving Site capacity for current on-page evidence. No archive member, original receipt or drawing is changed.",
+  "totalArchiveBytes": 21025236,
+  "privacyReview": {
+    "credentialSignaturesFound": false,
+    "personalHomePathsFound": false,
+    "containsExpectedSandboxRuntimeProvenancePaths": true,
+    "manuscripts": "Previously published fictional verification fixtures and deliberate negative controls",
+    "originalManifestMemberHashesMatched": true,
+    "pdfTextPagesAudited": 96
+  },
+  "archives": [
+    {
+      "originalFile": "evidence/rc29/browser-evidence.tar.xz",
+      "publicFile": "distribution/site-archives-rc36/evidence/rc29/browser-evidence.tar.xz",
+      "bytes": 2786484,
+      "sha256": "21df184e044c7df8e4e70cccacad28f186ac5ad0ee8e8fbd1dbeab327e877ed3",
+      "gitBlob": "f53c634048ab168f856ce5df1bc4f1f46ca2786e",
+      "memberCount": 2815,
+      "expandedBytes": 96021101,
+      "originalManifestFile": "evidence/rc29/browser-evidence-manifest.json",
+      "originalManifestSHA256": "578fab82663762cb16e9f87009a010f1925a46966dfdd4e51eab433714ab20a0",
+      "originalManifestExactMatch": true,
+      "pdfTextPagesAudited": 8,
+      "originalSiteURL": "https://zugumi-paper-routing.phyten.chatgpt.site/evidence/rc29/browser-evidence.tar.xz"
+    },
+    {
+      "originalFile": "evidence/rc30/browser-evidence.tar.xz",
+      "publicFile": "distribution/site-archives-rc36/evidence/rc30/browser-evidence.tar.xz",
+      "bytes": 2192524,
+      "sha256": "5e2d025f6576e9f915b9b9d2053f00cc7b0e3f22191613cb75df18ee18d818e5",
+      "gitBlob": "3f0d741fa5797f289c631af01653a53253d22306",
+      "memberCount": 2450,
+      "expandedBytes": 112358135,
+      "originalManifestFile": "evidence/rc30/browser-evidence-manifest.json",
+      "originalManifestSHA256": "a07678959e660f34d03df0dbfc2584ba21c04eb3671b75dd44cae16b483dce5a",
+      "originalManifestExactMatch": true,
+      "pdfTextPagesAudited": 8,
+      "originalSiteURL": "https://zugumi-paper-routing.phyten.chatgpt.site/evidence/rc30/browser-evidence.tar.xz"
+    },
+    {
+      "originalFile": "evidence/rc31/browser-evidence.tar.xz",
+      "publicFile": "distribution/site-archives-rc36/evidence/rc31/browser-evidence.tar.xz",
+      "bytes": 5652844,
+      "sha256": "9f8ac4c1dfbd3782cc0e1e4e28ad12286ff9e16f05a4ba782abda643d557bf20",
+      "gitBlob": "9aef5802ab69bfcc93d0581d9215071ddee24a6c",
+      "memberCount": 3903,
+      "expandedBytes": 263124524,
+      "originalManifestFile": "evidence/rc31/browser-evidence-manifest.json",
+      "originalManifestSHA256": "48e364fe57bda9cb6ac017b89d68cade6deb987b2beb3293f5c3c86d638d1217",
+      "originalManifestExactMatch": true,
+      "pdfTextPagesAudited": 16,
+      "originalSiteURL": "https://zugumi-paper-routing.phyten.chatgpt.site/evidence/rc31/browser-evidence.tar.xz"
+    },
+    {
+      "originalFile": "evidence/rc32/acceptance-evidence.tar.xz",
+      "publicFile": "distribution/site-archives-rc36/evidence/rc32/acceptance-evidence.tar.xz",
+      "bytes": 3952204,
+      "sha256": "0441f119b62c1d6440e35d0b2a9245768fd3166c874da1aa636c0f5d96bf86ee",
+      "gitBlob": "0d2d44f033b3f6257141836ba772bbbd98546c76",
+      "memberCount": 2678,
+      "expandedBytes": 175938482,
+      "originalManifestFile": "evidence/rc32/acceptance-evidence-manifest.json",
+      "originalManifestSHA256": "e66be03e5e300e2fbf4724c8129c4e00ad21f58bc854439638245e054e50e5ab",
+      "originalManifestExactMatch": true,
+      "pdfTextPagesAudited": 16,
+      "originalSiteURL": "https://zugumi-paper-routing.phyten.chatgpt.site/evidence/rc32/acceptance-evidence.tar.xz"
+    },
+    {
+      "originalFile": "evidence/rc33/acceptance-evidence.tar.xz",
+      "publicFile": "distribution/site-archives-rc36/evidence/rc33/acceptance-evidence.tar.xz",
+      "bytes": 2491732,
+      "sha256": "0c3bbb507578726edeae913fad32e9542e98d4f46e917aab0af6b1551927ecc4",
+      "gitBlob": "1d02047fb1549511a6dd27d53b124ad9a57e819c",
+      "memberCount": 215,
+      "expandedBytes": 180712026,
+      "originalManifestFile": "evidence/rc33/acceptance-evidence-manifest.json",
+      "originalManifestSHA256": "4bda6e596af10c4a2aad85d8d78878083042f7aa36d5322ffddbb7bfe801daae",
+      "originalManifestExactMatch": true,
+      "pdfTextPagesAudited": 20,
+      "originalSiteURL": "https://zugumi-paper-routing.phyten.chatgpt.site/evidence/rc33/acceptance-evidence.tar.xz"
+    },
+    {
+      "originalFile": "evidence/rc34/acceptance-evidence.tar.xz",
+      "publicFile": "distribution/site-archives-rc36/evidence/rc34/acceptance-evidence.tar.xz",
+      "bytes": 3949448,
+      "sha256": "cec4f110393fa212dc3606cd71870a3c3b99a40e1975b5f96452ed0fa5eac65c",
+      "gitBlob": "15877a25d92692185c167343a93e983d6993b119",
+      "memberCount": 279,
+      "expandedBytes": 135765805,
+      "originalManifestFile": "evidence/rc34/acceptance-evidence-manifest.json",
+      "originalManifestSHA256": "a8221db7a1315fe2b1d2095d66d405c9dfec0515ac7fadea207b5827b83085b9",
+      "originalManifestExactMatch": true,
+      "pdfTextPagesAudited": 28,
+      "originalSiteURL": "https://zugumi-paper-routing.phyten.chatgpt.site/evidence/rc34/acceptance-evidence.tar.xz"
+    }
+  ]
+}
