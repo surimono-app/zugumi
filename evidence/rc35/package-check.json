@@ -1,0 +1,48 @@
+{
+  "version": "0.1.0-rc.35",
+  "license": "MIT",
+  "coreSHA256": "5833fc01519af2683ec8b809f08c17dea2cef0fa0fa60a4dbb08af6b6ab43bcd",
+  "moduleSHA256": "13f41116926688c6e17fae15aa25f076c755e62e0692417b0091f999c29bc589",
+  "archive": "zugumi-0.1.0-rc.35.tgz",
+  "archiveSHA256": "236cf0785584b96d7cb6e8966ab6aee14b3b66109c6b1be0a48fa2f8171116fd",
+  "bytes": 15432871,
+  "unpackedBytes": 18149963,
+  "files": 291,
+  "isolatedNodeImport": {
+    "version": "0.1.0-rc.35",
+    "exports": [
+      "browserGlyphCoverage",
+      "builtinThemes",
+      "inspectLayoutRoutes",
+      "inspectPlacement",
+      "localFontNames",
+      "mmToPt",
+      "paperPreset",
+      "printDiagramType",
+      "ptToMm",
+      "readManuscriptOptions",
+      "registerDiagramFont",
+      "renderDiagram",
+      "renderStandardDiagram",
+      "resolvePaper",
+      "resolveTheme",
+      "standardDiagramConfig",
+      "standardDiagramType",
+      "surimonoPaper",
+      "version"
+    ]
+  },
+  "typescript": [
+    "NodeNext",
+    "Bundler"
+  ],
+  "publishedToRegistry": false,
+  "kind": "rc35-package-check",
+  "passed": true,
+  "exitCode": 0,
+  "producer": "tests/inspect_package.py",
+  "producerSHA256": "54f1602c85dda8227a79c61837e2ee8c0b580b7d1f01783ce50880e42003477d",
+  "originalReceiptSHA256": "386a56430d8052a1b1e3d54f4ecdbf8b88981b4c78b33de2facd1c55f879c6ac",
+  "log": "source-logs/package-consumer.log",
+  "logSHA256": "386a56430d8052a1b1e3d54f4ecdbf8b88981b4c78b33de2facd1c55f879c6ac"
+}

@@ -1,0 +1,74 @@
+{
+  "chromium-A5-margin-10.png": {
+    "bytes": 34338,
+    "sha256": "61d81639622482d59eb98c70793550a276311ff5af31216eb3886407dcfdd64e"
+  },
+  "host-margin-study.json": {
+    "bytes": 642203,
+    "sha256": "8e60a7aff921e961f7ccc599f45cc3d7f08932cfe3675ab82261fbe86b1352b4"
+  },
+  "inline-host-margins-chromium.json": {
+    "bytes": 275776,
+    "sha256": "70e65bcb1e546d5d8de8c9459e20a77dc96dff1469d58bf0cfada52029a86999"
+  },
+  "inline-host-margins-webkit.json": {
+    "bytes": 276357,
+    "sha256": "7c26bef9d2d634835a84dd64322201880f9f16d862a7dd616cb37012bd368ed1"
+  },
+  "svg/chromium-A4-margin-15-proof.svg": {
+    "bytes": 32025,
+    "sha256": "477e7ab39c683f2fb36d61280e06c996e6e19310e284467d9d51b2f983cc7fd6"
+  },
+  "svg/chromium-A4-margin-15-view.svg": {
+    "bytes": 32025,
+    "sha256": "1007e0fe69420754221f4305853230755e196d5477815065c00e5d645c1e633b"
+  },
+  "svg/chromium-A5-margin-10-proof.svg": {
+    "bytes": 32105,
+    "sha256": "493f0551242b2a39263d7f3acdd26a5dc2c81092afe76fa4e60538daae028cdd"
+  },
+  "svg/chromium-A5-margin-10-view.svg": {
+    "bytes": 32105,
+    "sha256": "362b3ac2c9d7985dfa61ae7d84037e59a93e3186c65ab91e0115f7fa81d1838f"
+  },
+  "svg/chromium-A5-margin-12-view.svg": {
+    "bytes": 32152,
+    "sha256": "48ff75e9becbc98dd349813124ad1c48228701c8bc81d7ef64c8391b192e33de"
+  },
+  "svg/chromium-A5-margin-15-view.svg": {
+    "bytes": 32123,
+    "sha256": "65e2985632304e2f1788d3c0a9e514824e84e5e670d54f078ec7dfdb1d3dd09a"
+  },
+  "svg/webkit-A4-margin-15-proof.svg": {
+    "bytes": 35140,
+    "sha256": "3abdbb4f6770187d1bf58207e286d94aaa1a29ae43e0bd8933796de60fab3a2a"
+  },
+  "svg/webkit-A4-margin-15-view.svg": {
+    "bytes": 35140,
+    "sha256": "7711e763aaf40502e7f805a36500ce8574316658c4f43ed2903dab5b55d4cd3f"
+  },
+  "svg/webkit-A5-margin-10-proof.svg": {
+    "bytes": 35099,
+    "sha256": "c3bbe7c5490e4171ccb1ee320ef6d622f10aca90543d746f2fa5a1dc6975106c"
+  },
+  "svg/webkit-A5-margin-10-view.svg": {
+    "bytes": 35099,
+    "sha256": "144339346af2dc83109ba6a71419866cdc710a77c89a086b28384b0acc8b7ae0"
+  },
+  "svg/webkit-A5-margin-12-view.svg": {
+    "bytes": 35146,
+    "sha256": "2f5c117db98ff4ffb71d36cc822a5f40b410c23e5c61b456ac005ba87f452c03"
+  },
+  "svg/webkit-A5-margin-15-view.svg": {
+    "bytes": 35117,
+    "sha256": "f69360ec52f993701279f3d94cdaa0435463f8be276120df15106d4bf284a90f"
+  },
+  "visual-review.json": {
+    "bytes": 1884,
+    "sha256": "3b3fbda0ce0c2eed4a434314b7bac5f82a4a1c4cb594f719279da0ab6d66ffcc"
+  },
+  "webkit-A5-margin-10.png": {
+    "bytes": 55849,
+    "sha256": "98232d89b79b2c56e40d0eeff7023e2e8e91666794cd36016bc36232b0be6eaa"
+  }
+}

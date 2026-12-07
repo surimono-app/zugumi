@@ -1,0 +1,321 @@
+{
+  "kind": "rc35-complete-proof-visual-review",
+  "version": "0.1.0-rc.35",
+  "passed": true,
+  "coreSHA256": "5833fc01519af2683ec8b809f08c17dea2cef0fa0fa60a4dbb08af6b6ab43bcd",
+  "acceptanceSHA256": "177c8bd1c85e6a2db7f05f910378e3fc6c4a963d23d1dc094d3a66e5e9c717bb",
+  "reportSHA256": "f3627176bb517062393d93c56706212f42f5a77dfdcb2cd5b0d69ed2d56b2715",
+  "scope": "Every final page raster individually opened. Checks cover complete visible content, physical-page placement, Japanese glyphs, diagram identity and honest display of retained diagnostics. This is not a zero-collision claim or a physical-printer check.",
+  "pages": [
+    {
+      "paper": "A4",
+      "page": 1,
+      "image": "proof-A4-1.png",
+      "imageSHA256": "4f07a6d5cc9c796c329c2ee3404ee24a35a7c543f661f15b46334aaac653753e",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "The complete Japanese system heading and all four C4 nodes are readable. Authored captions and arrowheads are visible without clipping.",
+        "The accepted clean A4 geometry is retained."
+      ],
+      "specimen": "c4-authored-group",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A4",
+      "page": 2,
+      "image": "proof-A4-2.png",
+      "imageSHA256": "648d5f1a20127795a72815207f80b0233aa68a07f99f07a2edfc629810845dd4",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "All six participant headings, the loop frame, activation bars and self-call endpoints are visible.",
+        "The labels and complete return message remain inside the page body."
+      ],
+      "specimen": "inline-active-short",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A4",
+      "page": 3,
+      "image": "proof-A4-3.png",
+      "imageSHA256": "66ba1d5418fca9a6d165e251f4a39b3eee95df632bb566243d01fc758722da70",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "Critical and retry sections, cancellation endpoint and self-return markers are visible.",
+        "The tall drawing reaches the lower body without clipping the completion arrow or footer."
+      ],
+      "specimen": "inline-active-markers",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A4",
+      "page": 4,
+      "image": "proof-A4-4.png",
+      "imageSHA256": "e6067a109c5c5f55b20a8eecaa106791043fa5f95533d51d6b475eb440fd619e",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "The loop still includes the original first participant. Long self-call captions remain complete.",
+        "Native activation/lifeline strokes remain behind the long caption spans in this retained control; this review does not certify zero visual intersections."
+      ],
+      "specimen": "inline-tight-control",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A4",
+      "page": 5,
+      "image": "proof-A4-5.png",
+      "imageSHA256": "0a3e2573063392281c88a471d319318f3a50e0f49a7f960220ac6ff00c918402",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "Parallel and exception frames, all four participants and the final reply remain visible at the recorded physical size.",
+        "The retained word breaks in Transaction and requested are visible. The footer correctly reports native-label-readability; paper fit is not reported as diagnostic-free."
+      ],
+      "specimen": "inline-branches",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A4",
+      "page": 6,
+      "image": "proof-A4-6.png",
+      "imageSHA256": "c5633c2a0758e9aa0669e14e4acc8ccea9a71ea3e57ab37823effd2e27d1c20e",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "The complete Japanese system heading and all four C4 nodes are readable. Authored captions and arrowheads are visible without clipping.",
+        "The accepted clean A4 geometry is retained."
+      ],
+      "specimen": "c4-authored-group",
+      "drawingBrowser": "webkit"
+    },
+    {
+      "paper": "A4",
+      "page": 7,
+      "image": "proof-A4-7.png",
+      "imageSHA256": "3fb4c2ba14920892e541f464ea4afb88de1ca3617e599338710b8726560c2103",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "All six participant headings, the loop frame, activation bars and self-call endpoints are visible.",
+        "The labels and complete return message remain inside the page body."
+      ],
+      "specimen": "inline-active-short",
+      "drawingBrowser": "webkit"
+    },
+    {
+      "paper": "A4",
+      "page": 8,
+      "image": "proof-A4-8.png",
+      "imageSHA256": "95c6697fc235441a5574307ea379536719df66d36d182a13d87c736091e90964",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "Critical and retry sections, cancellation endpoint and self-return markers are visible.",
+        "The tall drawing reaches the lower body without clipping the completion arrow or footer."
+      ],
+      "specimen": "inline-active-markers",
+      "drawingBrowser": "webkit"
+    },
+    {
+      "paper": "A4",
+      "page": 9,
+      "image": "proof-A4-9.png",
+      "imageSHA256": "144883c249d4f299d67c8d77c295dd6d62df97ff1608a9c87f72a85738ad2366",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "The loop still includes the original first participant. Long self-call captions remain complete.",
+        "Native activation/lifeline strokes remain behind the long caption spans in this retained control; this review does not certify zero visual intersections."
+      ],
+      "specimen": "inline-tight-control",
+      "drawingBrowser": "webkit"
+    },
+    {
+      "paper": "A4",
+      "page": 10,
+      "image": "proof-A4-10.png",
+      "imageSHA256": "8e0c25366b1d4e5a01300180c57e812efd469a4edc1f9a67e8e76506dc0e3d73",
+      "pdfSHA256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "passed": true,
+      "observations": [
+        "Parallel and exception frames, all four participants and the final reply remain visible at the recorded physical size.",
+        "The retained word breaks in Transaction and requested are visible. The footer correctly reports native-label-readability; paper fit is not reported as diagnostic-free."
+      ],
+      "specimen": "inline-branches",
+      "drawingBrowser": "webkit"
+    },
+    {
+      "paper": "A5",
+      "page": 1,
+      "image": "proof-A5-1.png",
+      "imageSHA256": "9b40a5ebe4a191a238645a7f4294b0c04d119930d329a28a19afc1cfb7cd478b",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "The C4 system boundary and its Japanese heading are fully visible. All four node labels remain legible.",
+        "The authored top relation caption clears the target node, and the central and lower captions remain distinct from their arrowheads and node borders."
+      ],
+      "specimen": "c4-authored-group",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A5",
+      "page": 2,
+      "image": "proof-A5-2.png",
+      "imageSHA256": "aa4e1ca819c31d7003d97b0c4c364c8b5ef2b70930aa85653fefbe0ef19070b7",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "The six Japanese participant headers and all message labels are complete.",
+        "The activation bars, loop frame, self-call and self-return arrows remain visible within the page."
+      ],
+      "specimen": "inline-active-short",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A5",
+      "page": 3,
+      "image": "proof-A5-3.png",
+      "imageSHA256": "bf694c8448ae41854720b5506140f834d08574c9ffbde877b3a1b0522df67cb8",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "The critical frame and retry section are fully shown with both activation bars and all message endpoints visible.",
+        "The full-height drawing fits on the page; the bottom completion arrow and lifelines are not clipped."
+      ],
+      "specimen": "inline-active-markers",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A5",
+      "page": 4,
+      "image": "proof-A5-4.png",
+      "imageSHA256": "7f3daa997235a3b72610e4c59f0dae2bc38584108cc5421283be7abd2d3203c8",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "The loop frame retains the leftmost participant and the order participant.",
+        "Both long InventoryTransaction message labels remain complete, and the self-loop arrows and completion message are visible."
+      ],
+      "specimen": "inline-tight-control",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A5",
+      "page": 5,
+      "image": "proof-A5-5.png",
+      "imageSHA256": "f1f57f7af06e79d136f9be9a61a88a93ac6458aad3aaf7f9f95e378612269b7f",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "This is an explicit paper.overflow diagnostic page, not a printed drawing.",
+        "The recorded 256.00 by 529.33 pt size, A5 body 334.49 by 510.24 pt, and 8.000 pt type floor are displayed legibly. No reduced or clipped specimen is presented."
+      ],
+      "specimen": "inline-branches",
+      "drawingBrowser": "chromium"
+    },
+    {
+      "paper": "A5",
+      "page": 6,
+      "image": "proof-A5-6.png",
+      "imageSHA256": "c97d18b4f24724cce2d2418f3eca43d7e6d2e059ea40d6160950fd6b3f33a8c8",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "The WebKit C4 system boundary and its Japanese heading are fully visible. All four node labels remain legible.",
+        "The authored top relation caption clears the target node; the lower search caption is separated from its route and both endpoint nodes."
+      ],
+      "specimen": "c4-authored-group",
+      "drawingBrowser": "webkit"
+    },
+    {
+      "paper": "A5",
+      "page": 7,
+      "image": "proof-A5-7.png",
+      "imageSHA256": "934ecab5f3e13db6271e903407595be5d18f985e22acb98bab22d4480d26dcbc",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "The six Japanese participant headers and all message labels are complete.",
+        "The activation bars, loop frame, self-call and self-return arrows remain visible within the page."
+      ],
+      "specimen": "inline-active-short",
+      "drawingBrowser": "webkit"
+    },
+    {
+      "paper": "A5",
+      "page": 8,
+      "image": "proof-A5-8.png",
+      "imageSHA256": "44eb1d42b6121f94226bcac3082ec4fab8693a40a9cbaa446cb98bff8c33af7d",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "The critical frame and retry section are fully shown with both activation bars and all message endpoints visible.",
+        "The full-height WebKit drawing fits on the page; the bottom completion arrow and lifelines are not clipped."
+      ],
+      "specimen": "inline-active-markers",
+      "drawingBrowser": "webkit"
+    },
+    {
+      "paper": "A5",
+      "page": 9,
+      "image": "proof-A5-9.png",
+      "imageSHA256": "6e485961d9fa93d8df538e007683d63b5eb2f79916033ecc31dca3b046456629",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "The loop frame retains the leftmost participant and the order participant.",
+        "Both long InventoryTransaction message labels remain complete, and the self-loop arrows and completion message are visible."
+      ],
+      "specimen": "inline-tight-control",
+      "drawingBrowser": "webkit"
+    },
+    {
+      "paper": "A5",
+      "page": 10,
+      "image": "proof-A5-10.png",
+      "imageSHA256": "9e686bccee2863652f85980f018b3b70d5bc161c577a0bb9b05cc3d1cfe073e0",
+      "pdfSHA256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "passed": true,
+      "observations": [
+        "This is an explicit WebKit paper.overflow diagnostic page, not a printed drawing.",
+        "The recorded 256.00 by 529.33 pt size, A5 body 334.49 by 510.24 pt, and 8.000 pt type floor are displayed legibly. No reduced or clipped specimen is presented."
+      ],
+      "specimen": "inline-branches",
+      "drawingBrowser": "webkit"
+    }
+  ],
+  "retainedReadabilityPages": [
+    {
+      "paper": "A4",
+      "page": 5,
+      "diagnostic": "native-label-readability"
+    },
+    {
+      "paper": "A4",
+      "page": 10,
+      "diagnostic": "native-label-readability"
+    }
+  ],
+  "retainedOverflowDiagnosticPages": [
+    {
+      "paper": "A5",
+      "page": 5,
+      "diagnostic": "paper.overflow"
+    },
+    {
+      "paper": "A5",
+      "page": 10,
+      "diagnostic": "paper.overflow"
+    }
+  ],
+  "records": {
+    "proof-visual-review-A4.json": "e88ac3b098fecf58f6b602a5a4d4362a227423dcb42e5e3de94a601cb23efbd6",
+    "proof-visual-review-A5.json": "f10b9dc18bb591add2a788c342d13368778ae57ff2b8f063b33f74926f39c06b"
+  },
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false
+}

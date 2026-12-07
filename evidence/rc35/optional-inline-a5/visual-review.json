@@ -1,0 +1,42 @@
+{
+  "kind": "optional-inline-a5-host-margins-visual-review",
+  "passed": true,
+  "coreSHA256": "5833fc01519af2683ec8b809f08c17dea2cef0fa0fa60a4dbb08af6b6ab43bcd",
+  "sourceSHA256": "22f5cf5d037a17dd5cce03a204cc36b38e9285a035a7cdeb4c824ca4a0b65e79",
+  "hostMarginMm": 10,
+  "minFontSizePt": 8,
+  "excludedFromDefaultAcceptance": true,
+  "defaultsChanged": false,
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false,
+  "images": [
+    {
+      "browser": "chromium",
+      "image": "chromium-A5-margin-10.png",
+      "imageSHA256": "61d81639622482d59eb98c70793550a276311ff5af31216eb3886407dcfdd64e",
+      "svgFile": "svg/chromium-A5-margin-10-proof.svg",
+      "svgSHA256": "493f0551242b2a39263d7f3acdd26a5dc2c81092afe76fa4e60538daae028cdd",
+      "passed": true,
+      "observations": [
+        "Four participant boxes and their Japanese labels are visible.",
+        "The par and nested critical regions retain their visible boundaries and branch captions.",
+        "Forward, return and self-message arrowheads and activation bars are visible.",
+        "Caption words remain intact and no saved drawing content is visibly cropped."
+      ]
+    },
+    {
+      "browser": "webkit",
+      "image": "webkit-A5-margin-10.png",
+      "imageSHA256": "98232d89b79b2c56e40d0eeff7023e2e8e91666794cd36016bc36232b0be6eaa",
+      "svgFile": "svg/webkit-A5-margin-10-proof.svg",
+      "svgSHA256": "c3bbe7c5490e4171ccb1ee320ef6d622f10aca90543d746f2fa5a1dc6975106c",
+      "passed": true,
+      "observations": [
+        "Four participant boxes and their Japanese labels are visible.",
+        "The par and nested critical regions retain their visible boundaries and branch captions.",
+        "Forward, return and self-message arrowheads and activation bars are visible.",
+        "Caption words remain intact and no saved drawing content is visibly cropped."
+      ]
+    }
+  ]
+}

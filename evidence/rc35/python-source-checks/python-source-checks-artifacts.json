@@ -1,0 +1,56 @@
+{
+  "kind": "rc35-portable-python-artifacts",
+  "passed": true,
+  "sourceCommit": "830c7695ae9fef7ae7faa21384886f26d90eedb0",
+  "sourceTreeSHA": "0f01f05f86fa71202655df59b62f2166a1428f13",
+  "selectedTests": 776,
+  "testsRun": 776,
+  "excludedTests": 47,
+  "sourceAndDistributionUnchanged": true,
+  "files": {
+    "run-python-source-checks.py": {
+      "bytes": 14493,
+      "sha256": "a32f56e6d952a86026f0d2f193597b09e05567cda8f0b405a2485283a862e48a"
+    },
+    "python-source-selection-rc35.json": {
+      "bytes": 102060,
+      "sha256": "cca69a2c96c4d079948e4c400c26a1814db7a119068829a27ec04912066ffc6f"
+    },
+    "python-source-checks-pinned.json": {
+      "bytes": 277331,
+      "sha256": "c496ea81d59a42c765258401d05421c718c99c6586443ffd720cebd121661292"
+    },
+    "python-source-checks-pinned.log": {
+      "bytes": 133347,
+      "sha256": "385def96ed3ff801bf43c615155ee0d23ec2840eda8d0ac92f9431e66a1e00ec"
+    },
+    "python-source-checks-pinned.inventory.json": {
+      "bytes": 426205,
+      "sha256": "e0bcae384e11acf4694328c1aff916778d881a2959879b7901b364395fac205e"
+    },
+    "python-source-checks-pinned-command.json": {
+      "bytes": 523,
+      "sha256": "ce4491f3d6d06d80818323696769ddb8b5b7c6df32affe7600883dafcb32c540"
+    },
+    "python-source-checks-pinned-command.log": {
+      "bytes": 268,
+      "sha256": "348a3fb2c646a69877f504ac230fce849e7e2a8276eae0b6b1cdc55d57f539ab"
+    },
+    "controls/wrong-test-id-receipt.json": {
+      "bytes": 192368,
+      "sha256": "84d2d5b9a1b6d46e2c547910a6a1b693134c11f0c92adf96f4af7c9b350aa3e3"
+    },
+    "controls/wrong-test-id-receipt.log": {
+      "bytes": 636,
+      "sha256": "ff7c42e076bd07cebec970219b425471bbac69ebce7d455fbc51630c733c6209"
+    },
+    "controls/wrong-test-id-command.log": {
+      "bytes": 443,
+      "sha256": "07c1ed1766ea9a4905ddbf07b38c0676a418a811a80b8d2ba4ac55eee32096ad"
+    },
+    "controls/wrong-test-id-selection.json": {
+      "bytes": 102020,
+      "sha256": "9a9a64947ed5478d27b5c10581546efd7181cbd3809a299d5b1eec61a29bc339"
+    }
+  }
+}

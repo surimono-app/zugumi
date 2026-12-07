@@ -1,0 +1,122 @@
+{
+  "kind": "rc35-final-verification",
+  "version": "0.1.0-rc.35",
+  "passed": true,
+  "coreSHA256": "5833fc01519af2683ec8b809f08c17dea2cef0fa0fa60a4dbb08af6b6ab43bcd",
+  "moduleSHA256": "13f41116926688c6e17fae15aa25f076c755e62e0692417b0091f999c29bc589",
+  "acceptedLocalSourceCommit": "ef314ee92b114d6ad29dbbd0adc933bbb17f5b31",
+  "equivalentGitHubSourceCommit": "830c7695ae9fef7ae7faa21384886f26d90eedb0",
+  "sourceTreeSHA": "0f01f05f86fa71202655df59b62f2166a1428f13",
+  "sourceIdentityNote": "The GitHub source commit has the exact accepted Git tree; connector-authored commit metadata differs. The independent GitHub checkout rebuilt all 146 distribution files byte-for-byte.",
+  "acceptanceSHA256": "177c8bd1c85e6a2db7f05f910378e3fc6c4a963d23d1dc094d3a66e5e9c717bb",
+  "acceptedStages": 44,
+  "frozenInputCount": 1451,
+  "savedArtifactCount": 4554,
+  "catalogue": {
+    "chromium": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 1,
+      "retainedDiagnosticConditions": 4
+    },
+    "webkit": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 1,
+      "retainedDiagnosticConditions": 4
+    }
+  },
+  "bunTests": 870,
+  "pythonSelfContainedTests": 776,
+  "pythonHistoricalMethodsExcluded": 47,
+  "completeHistoricalSuitePassed": false,
+  "proofPages": 20,
+  "visualPagesReviewed": 20,
+  "actualDrawingsPrinted": 18,
+  "retainedA5DiagnosticPages": 2,
+  "retainedA4ReadabilityPages": 2,
+  "runtimeArchiveSHA256": "cbaab5c5b7d4811824559d23977c766fda5e7fb0e3cf1f65e3a0d0390bbcd44d",
+  "sdkArchiveSHA256": "236cf0785584b96d7cb6e8966ab6aee14b3b66109c6b1be0a48fa2f8171116fd",
+  "optionalHostStudy": {
+    "file": "evidence/rc35/optional-inline-a5/host-margin-study.json",
+    "relativeTo": "source-checkout",
+    "sha256": "8e60a7aff921e961f7ccc599f45cc3d7f08932cfe3675ab82261fbe86b1352b4",
+    "coreSHA256": "5833fc01519af2683ec8b809f08c17dea2cef0fa0fa60a4dbb08af6b6ab43bcd",
+    "conditions": 8,
+    "excludedFromDefaultAcceptance": true,
+    "defaultsChanged": false
+  },
+  "artifacts": {
+    "acceptance-1/acceptance.json": {
+      "sha256": "177c8bd1c85e6a2db7f05f910378e3fc6c4a963d23d1dc094d3a66e5e9c717bb",
+      "bytes": 835111
+    },
+    "acceptance-records.tar.xz": {
+      "sha256": "35f594bc4402ce5871e3dd68c3d7fc0d7b785757121d6f75a410df7f028b823c",
+      "bytes": 2186368
+    },
+    "acceptance-records-manifest.json": {
+      "sha256": "6b8fde834f0d9bda8f7b37f6f1143aa7a3f09f5893c6efb37870cd18a8052a26",
+      "bytes": 25250
+    },
+    "review-1/report.json": {
+      "sha256": "f3627176bb517062393d93c56706212f42f5a77dfdcb2cd5b0d69ed2d56b2715",
+      "bytes": 70681
+    },
+    "review-1/proofs.json": {
+      "sha256": "0e494357fd6e88a0628be9971e269b6d627d36ff274ee3e873a3d1c8de433240",
+      "bytes": 20755
+    },
+    "review-1/proof-A4.pdf": {
+      "sha256": "5dc9e7a2e448150b9135797af55661a0fd0eb0fdc312e4eae902d8442af300eb",
+      "bytes": 216993
+    },
+    "review-1/proof-A5.pdf": {
+      "sha256": "05cfbc4b599c987e0220e1a4b80d02901361fb0dcaa584b39616616a128c4d94",
+      "bytes": 191394
+    },
+    "proof-visual-review.json": {
+      "sha256": "2e3638467fff5bf39bb690428d37b62cbae51c152a10b600dc5fb4327464b26a",
+      "bytes": 13877
+    },
+    "proof-visual-review-A4.json": {
+      "sha256": "e88ac3b098fecf58f6b602a5a4d4362a227423dcb42e5e3de94a601cb23efbd6",
+      "bytes": 6981
+    },
+    "proof-visual-review-A5.json": {
+      "sha256": "f10b9dc18bb591add2a788c342d13368778ae57ff2b8f063b33f74926f39c06b",
+      "bytes": 7034
+    },
+    "source-checks.json": {
+      "sha256": "58e79bdf74c2fdec5664668a7e7c6b0ff3825f68f468fa3b04f25cbda2737768",
+      "bytes": 3805
+    },
+    "package-check.json": {
+      "sha256": "0451662416ddf4c70eab406a11b3c44381414e6d2cd65fe18af7a0c630d8fe46",
+      "bytes": 1470
+    },
+    "public-source-reproduction.json": {
+      "sha256": "f1cbc6e853f70d5543eebd1482db3d4b3f7fe6eb9d43e855e1ea0a08db0e277c",
+      "bytes": 8785
+    },
+    "remaining-layout-limits.md": {
+      "sha256": "c82995936cee70a0a6492604d76489e24fbbef8def96ead8e9329afffeba6672",
+      "bytes": 3779
+    },
+    "optional-inline-a5/host-margin-study.json": {
+      "sha256": "8e60a7aff921e961f7ccc599f45cc3d7f08932cfe3675ab82261fbe86b1352b4",
+      "bytes": 642203
+    },
+    "optional-inline-a5/visual-review.json": {
+      "sha256": "3b3fbda0ce0c2eed4a434314b7bac5f82a4a1c4cb594f719279da0ab6d66ffcc",
+      "bytes": 1884
+    },
+    "optional-inline-a5/producer.py": {
+      "sha256": "b1f6daa35a53ebe736c89569f0c986e79402013a6cb50ce342e5fbf8af1f72d2",
+      "bytes": 8509
+    }
+  },
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false,
+  "originalFullHistoryRecovered": false
+}

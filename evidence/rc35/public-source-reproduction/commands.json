@@ -1,0 +1,131 @@
+[
+  {
+    "command": [
+      "git",
+      "init"
+    ],
+    "log": "logs/01-init.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:01:28.085551+00:00",
+    "finishedUTC": "2026-12-07T04:01:28.092388+00:00"
+  },
+  {
+    "command": [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/surimono-app/zugumi.git"
+    ],
+    "log": "logs/02-remote.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:01:28.092925+00:00",
+    "finishedUTC": "2026-12-07T04:01:28.096918+00:00"
+  },
+  {
+    "command": [
+      "git",
+      "fetch",
+      "--no-tags",
+      "origin",
+      "830c7695ae9fef7ae7faa21384886f26d90eedb0"
+    ],
+    "log": "logs/03-fetch.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:01:28.097135+00:00",
+    "finishedUTC": "2026-12-07T04:01:39.941044+00:00"
+  },
+  {
+    "command": [
+      "git",
+      "checkout",
+      "--detach",
+      "FETCH_HEAD"
+    ],
+    "log": "logs/04-checkout.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:01:39.941338+00:00",
+    "finishedUTC": "2026-12-07T04:01:40.133165+00:00"
+  },
+  {
+    "command": [
+      "/workspace/scratch/d277936a2e07/toolchain/node_modules/.bin/bun",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/d277936a2e07/rc35-public-reproduction/checkout",
+    "log": "logs/05-bun-version.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:02:33.494981+00:00",
+    "finishedUTC": "2026-12-07T04:02:33.498536+00:00"
+  },
+  {
+    "command": [
+      "node",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/d277936a2e07/rc35-public-reproduction/checkout",
+    "log": "logs/06-node-version.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:02:33.498951+00:00",
+    "finishedUTC": "2026-12-07T04:02:33.503482+00:00"
+  },
+  {
+    "command": [
+      "npm",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/d277936a2e07/rc35-public-reproduction/checkout",
+    "log": "logs/07-npm-version.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:02:33.503751+00:00",
+    "finishedUTC": "2026-12-07T04:02:33.619942+00:00"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/d277936a2e07/rc35-public-reproduction/checkout",
+    "log": "logs/08-python-version.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:02:33.620415+00:00",
+    "finishedUTC": "2026-12-07T04:02:33.622813+00:00"
+  },
+  {
+    "command": [
+      "/workspace/scratch/d277936a2e07/toolchain/node_modules/.bin/bun",
+      "install",
+      "--frozen-lockfile"
+    ],
+    "cwd": "/workspace/scratch/d277936a2e07/rc35-public-reproduction/checkout",
+    "log": "logs/09-frozen-install.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:02:33.623029+00:00",
+    "finishedUTC": "2026-12-07T04:02:34.276841+00:00"
+  },
+  {
+    "command": [
+      "/workspace/scratch/d277936a2e07/toolchain/node_modules/.bin/bun",
+      "run",
+      "build"
+    ],
+    "cwd": "/workspace/scratch/d277936a2e07/rc35-public-reproduction/checkout",
+    "log": "logs/10-build.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:02:34.277287+00:00",
+    "finishedUTC": "2026-12-07T04:02:35.928732+00:00"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "tests/inspect_package.py",
+      "--output",
+      "/workspace/scratch/d277936a2e07/rc35-public-reproduction/package-consumer"
+    ],
+    "cwd": "/workspace/scratch/d277936a2e07/rc35-public-reproduction/checkout",
+    "log": "logs/11-package-consumer.log",
+    "exitCode": 0,
+    "startedUTC": "2026-12-07T04:02:36.066725+00:00",
+    "finishedUTC": "2026-12-07T04:02:38.512229+00:00"
+  }
+]
