@@ -1190,7 +1190,11 @@ export async function drawStandardDiagram(
             drawing.geometry.textCount <= 96 &&
             source.length <= 8192 &&
             (compactLayoutNeeded ||
-              (drawing.sequenceCaptionsInkClear === false &&
+              ((drawing.sequenceCaptionsInkClear === false ||
+                // Clearing a standard caption must not hide the spacing-only
+                // trial that previously retained larger physical type.
+                (drawing.sequenceCaptionRepairApplied &&
+                  drawing.placement.scale < paper.plannedScale * 0.98)) &&
                 captionRefinementCanImprove(drawing)))
           ) {
             captionRefinementSearch = !compactLayoutNeeded;
