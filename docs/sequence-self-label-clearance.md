@@ -30,8 +30,17 @@ move across a passive neighbouring participant. The Benigara A5 specimens
 `self-tight`, `self-markers`, and `self-authored-frame` can now clear their
 self-message contacts while retaining the same participant enclosure, physical
 type size and paper dimensions. The A4 host-scale matrix also contains repaired
-conditions. The inherited A5 controls at planned scales 0.75 and 1.25 retain
-contacts when their whole-word or painted-ink constraints prevent a safe repair.
+conditions. RC38 retained contacts in the inherited A5 controls at planned
+scales 0.75 and 1.25 when their whole-word or painted-ink constraints prevented
+a safe repair.
+
+RC39 clears the four remaining message contacts in the `self-tight` A5 drawing
+at planned scale 1.25 in both Sumikei and Benigara. Participant names and message
+rows keep their existing line breaks, physical type size and event positions.
+The drawing also keeps its physical width and height. Planned scale 0.75 still
+retains its A5 contacts: the complete words do not fit a verified clear lane
+within the available space. This remaining limitation is not converted into a
+successful repair merely because the diagram fits the page.
 
 This is a bounded candidate, not a promise that every long self label can be
 cleared. If the measured space or geometry cannot support the repair, the
@@ -51,20 +60,37 @@ paper width can also be used, while the ordinary placement gate continues to
 enforce the requested page body and physical type floor.
 
 The self curve can become wider so that the unchanged label sits above the
-visible loop. Both event endpoints and every Y coordinate stay fixed. The
-curve's return tangent follows its new width; the arrowhead or cross keeps its
-original definition, size, stroke and attachment. Its final painted extent is
-included in the collision checks.
+visible loop. Both event endpoints and the label's Y coordinates stay fixed.
+At small native type sizes, the old upward excursion can leave too little
+clearance below the unchanged label. RC39 can reduce the upper and lower curve
+excursions together, within the original painted vertical extent. It does not
+move a message to another event row. The curve's return tangent follows its
+new shape; the arrowhead or cross keeps its original definition, size, stroke
+and attachment. Its final painted extent is included in the collision checks.
+
+An ordinary message label follows the mean horizontal movement of its two
+participants, while its arrowhead follows only the attached participant.
+Shrinking their gap can therefore create a new label-to-arrowhead contact.
+The plan reserves a minimum gap from these measured painted extents. It also
+reserves the gap before a frame's first participant when the keyword tab would
+otherwise move onto that participant's activation bar.
+
+When the final participant has no message endpoint or activation, reducing its
+box padding can recover a small amount of space at the right edge. RC39 can
+donate that recovered margin to the self-message lane without enlarging the
+viewport. This is allowed only when the final visible horizontal extent stays
+inside the original one. The candidate cannot use that participant's name,
+stroke or original outer margin as hidden overflow.
 
 Moving participant columns also changes where the surrounding frame edges
 belong. The candidate explicitly checks that each frame encloses exactly the
-same participants as before. If merely translating a side edge would acquire
+same participants as before. If merely translating a side edge would approach
 a participant that was outside the original frame, the candidate trims that
-translated gutter. It reserves
+translated gutter before its border touches the outside lifeline. It reserves
 at most 2.25 native pixels beside the outside participant, bounded by the old
 gap and half the newly available gap. The final painted border must not gain a
-lifeline contact. This rule does not expand frame membership or change a frame
-that already preserves its membership.
+lifeline contact. This rule does not expand frame membership. A frame that
+already has sufficient outside clearance keeps its translated side gutter.
 
 The complete final frame audit checks visible participant enclosure and all
 keyword-tab contacts with messages, activations and arrowheads. Each
@@ -81,8 +107,16 @@ of ink.
 ## Preservation and refusal rules
 
 The repair is limited to recognized, source-bound participant, activation,
-message and frame geometry. Unknown curves, marker shapes, transformed text,
-unmeasurable ink, source mismatches or an activation-owner mismatch decline the
+message and frame geometry. A prior empty-band height compaction may have
+translated a complete event row upward. RC39 accepts that known vertical-only
+translation on message rows and frame borders, verifies it against the computed
+transform and keeps it unchanged. Participant and ancestor transforms, CSS-only
+transforms, three-dimensional transforms, horizontal translations, downward
+translations and unknown transform compositions remain unsupported. The
+computed local transformation matrix must agree with the retained vertical
+translation, including in browsers that do not expose SVG attributes as CSS
+transforms. Unknown curves, marker shapes, unmeasurable
+ink, source mismatches or an activation-owner mismatch also decline the
 candidate. A failed measurement or DOM write restores the complete input SVG.
 
 The candidate must remove an actual message contact and must not introduce any
@@ -95,11 +129,26 @@ painted result.
 Fixed layout, explicit padding and authored message line breaks retain their
 existing geometry and text. The general exporter separately preserves the
 [measured language](svg-language-context.md) in the saved SVG. The inherited
-A5 planned-scale controls at 0.75 and 1.25 remain conservative refusals. The repair does not lower type size or reinterpret those settings to
-force a fit. Benigara A5 now has a clear, source-bound gutter plan; unknown
+A5 planned-scale controls at 0.75 remain conservative refusals. The repair does
+not lower type size or reinterpret those settings to force a fit. Unknown
 geometry and a new painted contact still decline the complete transaction.
 
 ## Verification
+
+`tests/inspect_sequence_scaled_clearance.py` compares immutable RC38 with the
+current build across the same 48 public API conditions per engine. It requires
+both A5 scale-1.25 targets to remove every message contact and independently
+compares their event endpoints, activation intervals and label time coordinates.
+Each saved SVG is reopened to remeasure its contacts and physical type size.
+Fixed layout and explicit padding must retain their canonical saved SVG.
+
+Twenty-one direct controls start from the previously refused Sumikei scale-1.25
+A5 drawing, which already contains the prior vertical height translations.
+They verify successful application, idempotence, exact rollback and the
+inherited source, frame and fault-injection guards. Added controls explicitly
+refuse horizontal, CSS-only, three-dimensional and downward message transformations. The public
+matrix also retains checks for keyword-tab clearance in the A4 Benigara
+conditions repaired by the independent tab-only transaction.
 
 `tests/inspect_sequence_self_label_variants.py` compares immutable RC37 with
 the current build across 48 public API conditions per engine. The primary

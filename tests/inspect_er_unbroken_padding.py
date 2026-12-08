@@ -110,12 +110,12 @@ def inspect_comparison(before, after, condition, key, spec):
     assert actual_floor(after) >= actual_floor(before) - .01, 'measured text shrank'
     inspect_visibility(before, after)
     inspect_names(after, spec['unbrokenNames'])
-    # The 24-character identifier leaves too little comment width on A5 for
-    # eight text rows and at most 2x vertical growth. Retain that complete
-    # native output; the shorter single-word fixture exercises safe A5 work.
+    # RC39 may borrow a verified inner table gap for full padding. The earlier
+    # vertical-only fallback still keeps every horizontal coordinate and row.
     retained_a5 = condition['paper'] == 'A5' and name in ('unbroken-auto', 'unbroken-lr', 'unbroken-tb') and not extra
     vertical_repair = after.get('verticallyPaddedTableCount', 0) > 0
-    protected = fixed or name == 'unbroken-limit' or (retained_a5 and not vertical_repair) or 'appearance' in extra or 'theme' in extra
+    full_repair = after.get('paddedTableCount', 0) == len(after['tables']) and bool(after['tables'])
+    protected = fixed or name == 'unbroken-limit' or (retained_a5 and not vertical_repair and not full_repair) or 'appearance' in extra or 'theme' in extra
     if vertical_repair:
         inspect_vertical_clearance(before, after)
     if protected:
@@ -131,6 +131,8 @@ def inspect_comparison(before, after, condition, key, spec):
         assert after['fits'], 'padding improvement does not fit the requested paper'
         assert after['diagnostics'] == before['diagnostics'], 'padding improvement added a diagnostic'
     if after['paddedTableCount']:
+        assert full_repair and after['padding']['complete'], 'partial or unmeasured full cell padding'
+        assert min(after['padding']['minimumClearancePt'].values()) >= MIN_CLEARANCE_PT - .02, 'insufficient full cell clearance'
         assert abs(after['dimensions']['widthPt'] - before['dimensions']['widthPt']) < .02, 'table layout widened'
         title = after['padding']['minimumTitleClearancePt']
         old_title = before['padding']['minimumTitleClearancePt']

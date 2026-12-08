@@ -191,7 +191,7 @@ class RegisteredHandoffContractsTests(unittest.TestCase):
         self.assertEqual(release.BASELINE_VERSION, "0.1.0-rc.36")
 
     def test_unknown_or_ambiguous_release_names_do_not_guess_a_contract(self):
-        for name in ("rc39", "0.1.0-rc38", "rc.37", "0.1.0-rc37", "latest", None):
+        for name in ("rc999", "0.1.0-rc38", "rc.37", "0.1.0-rc37", "latest", None):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, "No continuation contract"):
                 handoff.release_module(name)
 
@@ -203,6 +203,17 @@ class RegisteredHandoffContractsTests(unittest.TestCase):
         self.assertEqual(release.BASELINE_VERSION, "0.1.0-rc.37")
         self.assertEqual(handoff.release_paths(release),
                          ("evidence/rc38/acceptance-final", "evidence/rc37/acceptance-4"))
+
+    def test_rc39_keeps_ten_baselines_and_requires_the_continuation_notes(self):
+        release = handoff.release_module("rc39")
+        self.assertIs(release, handoff.release_module("0.1.0-rc.39"))
+        expected = {"previous", "rc37", "rc36", "rc35", "rc34", "rc33", "rc32", "rc31", "rc30", "rc29"}
+        self.assertEqual(set(handoff.pinned_baselines(release)), expected)
+        self.assertEqual(release.BASELINE_VERSION, "0.1.0-rc.38")
+        self.assertEqual(handoff.release_paths(release),
+                         ("evidence/rc39/acceptance-final", "evidence/rc38/acceptance-3"))
+        self.assertEqual(set(release.HANDOFF_DOCUMENTS),
+                         {"delivery/NEXT-STEPS.md", "delivery/REMAINING-LIMITS.md"})
 
 
 if __name__ == "__main__":

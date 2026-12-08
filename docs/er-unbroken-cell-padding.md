@@ -76,24 +76,46 @@ full cell padding. In particular, the isolated-table width candidate still
 requires clearance on all four sides and cannot use this fallback to pass its
 own acceptance checks.
 
-For `unbroken-name-control` on A5, the 24-character
-`paymentattemptidentifier` field still leaves too little comment width for
-larger horizontal gutters. The vertical fallback removes the overlap with
-horizontal rules while retaining that whole identifier and its comment rows.
-In the pinned Chromium measurement, the minimum vertical clearance changes
-from approximately −0.36 pt to 1.99 pt. Width remains approximately 334.49 pt;
-height grows from 199.25 pt to 221.44 pt. Horizontal clearance remains narrow
-at approximately 0.14 pt. The existing shorter `reference` example continues
-to use full cell padding on both A4 and A5.
+### Borrowing an unused inner table gap
 
-These are separate measurements. A host scale of 0.8 in the focused control
-can retain a slightly negative horizontal clearance even after its vertical
-clearance improves. The authored LR A5 specimen gains vertical space but
-retains its width-overflow diagnostic. Neither result is described as fully
-clear or newly fitting. Fixed layout and explicit or required padding retain
-their previous geometry. Unknown table structures, authored comment markup,
-unsupported routes or markers, heavy rules, failed final measurements, or
-insufficient height reject the optional fallback and restore the prior SVG.
+RC39 adds a bounded alternative before the vertical fallback. A three-table
+diagram can contain two sibling tables in one vertical rank, with unused
+horizontal space between them. If their attributes all have descriptive
+comments and the relationships have recognized vertical endpoint tangents,
+the full-padding pass can extend a narrow table's inner edge into that gap.
+The outer edges of the drawing stay fixed. Relationships keep their existing
+horizontal coordinates, endpoints, marker definitions and paint.
+
+The candidate reserves at least one measured body em and 9 physical points
+between the sibling table boundaries. It also checks the actual painted bounds
+of routes, cardinality markers and captions before using any strip of that
+space. A nonempty or unmeasurable strip is unavailable. At most 32 SVG units
+can be borrowed, in at most 16 width trials. Among feasible widths, the pass
+prefers the lowest table height and then the smallest extension. This avoids
+accepting an unnecessarily narrow comment column merely because it was the
+first candidate to fit. The existing eight-line wrapping limit, twofold
+vertical expansion bound and physical page-height budget remain in force.
+
+For `unbroken-name-control` on A5, the 24-character
+`paymentattemptidentifier` field remains on one line. Its Japanese comment
+keeps the same five rows as RC38 while the cells gain horizontal gutters.
+In pinned Chromium, the minimum horizontal clearance changes from about
+0.14 pt to 2.25 pt. Width remains approximately 334.49 pt, measured physical
+type is preserved, and height changes from approximately 221.44 pt to
+236.06 pt. Vertical clearance remains approximately 1.99 pt. The existing
+shorter `reference` example continues to use its earlier full-padding result
+on both A4 and A5.
+
+These remain separate measurements. A host scale of 0.8 in the focused
+Chromium control also gains full cell clearance, but needs eight Japanese
+comment rows and more height. It still fits the page; this is a readability
+tradeoff, not a claim that every scale has equally compact output. The authored
+LR A5 specimen has no qualifying inner gap and retains the vertical-only
+fallback and its existing width-overflow diagnostic. Fixed layout and explicit
+or required padding retain their previous geometry. Unknown table structures,
+authored comment markup, unsupported routes or markers, heavy rules, failed
+final measurements, or insufficient height reject an optional candidate and
+restore the prior SVG.
 
 The `er-fit-unbroken-lr` manuscript has a different, unavoidable size limit
 under its current constraints. Two consecutive left-to-right ranks contain
@@ -133,3 +155,17 @@ horizontal ink widths and non-finite initial or final root bounds. The retained
 controls also reject actual commentless and four-table layouts. RC35/RC36
 comparisons recognize the new vertical-only result through explicit geometric
 assertions; historical baseline bytes remain unchanged.
+
+`tests/inspect_er_horizontal_clearance.py` compares all 24 public-request
+conditions with the immutable RC38 renderer and independently reopens every
+saved SVG. The target A5 specimens must improve horizontal clearance while
+preserving vertical clearance, type, source, directions, relationship ownership,
+marker paint, diagram width and paper fit. Their comment rows must remain as
+compact as RC38. Twenty-one direct controls cover idempotence, a crowded gap,
+caption or marker ink in the borrowed strip, nonvertical endpoint tangents,
+unsupported source and geometry, height limits and rollback after late errors.
+The direct calls explicitly remove the saved RC38 root scale and the prior
+row-padding marker before exercising the full-padding function; the public
+before/after comparisons use unmodified distribution files. The earlier
+RC35/RC37 checks retain their original controls and require all-side clearance
+whenever a newer full-padding result replaces the vertical-only fallback.

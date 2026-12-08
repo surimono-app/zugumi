@@ -95,12 +95,13 @@ def inspect_comparison(before, after, condition, key, spec):
     assert actual_floor(after) >= actual_floor(before) - .01, 'measured type became smaller'
     protected = fixed or name == 'unbroken-limit' or 'appearance' in extra or 'theme' in extra
     expected_improvement = not protected and not extra and condition['paper'] == 'A5' and name in ('unbroken-auto', 'unbroken-lr', 'unbroken-tb')
-    if protected or not after['verticallyPaddedTableCount']:
+    full_repair = after['paddedTableCount'] == len(after['tables']) and bool(after['tables'])
+    if protected or not (after['verticallyPaddedTableCount'] or full_repair):
         for field in ('tables', 'captions', 'routes', 'dimensions', 'fits'):
             assert same_geometry(before[field], after[field]), 'retained geometry changed: ' + field
         assert before['diagnostics'] == after['diagnostics'], 'retained diagnostics changed'
     if expected_improvement:
-        assert after['verticallyPaddedTableCount'] == len(after['tables']), 'vertical padding fallback was not applied'
+        assert after['verticallyPaddedTableCount'] == len(after['tables']) or full_repair, 'complete cell clearance repair was not applied'
         assert after['padding']['complete'], 'incomplete physical cell measurement'
         assert before['minVerticalClearancePt'] < MIN_CLEARANCE_PT - .02, 'baseline does not reproduce the vertical-clearance defect'
     if after['verticallyPaddedTableCount']:
@@ -110,6 +111,13 @@ def inspect_comparison(before, after, condition, key, spec):
         assert after['fits'] == before['fits'], 'vertical padding changed paper fit'
         assert same_geometry(after['diagnostics'], before['diagnostics']), 'vertical padding changed diagnostics'
         assert before['textRows'] == after['textRows'], 'vertical padding changed authored or automatic text rows'
+    if full_repair:
+        assert after['padding']['complete'], 'incomplete full cell measurement'
+        assert after['minVerticalClearancePt'] >= MIN_CLEARANCE_PT - .02, 'insufficient full vertical clearance'
+        assert after['minHorizontalClearancePt'] >= MIN_CLEARANCE_PT - .02, 'insufficient full horizontal clearance'
+        assert abs(after['widthPt'] - before['widthPt']) < .02, 'full padding widened the diagram'
+        assert after['fits'] == before['fits'], 'full padding changed paper fit'
+        assert same_geometry(after['diagnostics'], before['diagnostics']), 'full padding changed diagnostics'
     if extra.get('minFontSizePt'):
         assert actual_floor(after) >= extra['minFontSizePt'] - .01, 'explicit physical font floor changed'
 

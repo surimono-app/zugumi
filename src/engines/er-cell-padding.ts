@@ -1,6 +1,16 @@
+import { erInnerTableSpace } from "../native-er-cell-space";
+import {
+  type ErBox,
+  erAbsoluteControlPoints,
+  erBoxesTouch,
+  erExpanded,
+} from "../native-er-clearance";
 import { plainErCellRecords } from "../native-er-comments";
 import { stretchErPathY } from "../native-er-padding";
-import { knownErRelationshipPaint } from "../native-er-visibility";
+import {
+  erRelationshipMarkerBounds,
+  knownErRelationshipPaint,
+} from "../native-er-visibility";
 import type { PaperInput } from "../paper";
 import {
   nativeLabelWordWidth,
@@ -23,6 +33,7 @@ interface CellPlan {
   heights: number[];
   minimumHeight: number;
   pad: number;
+  expanded?: { x: number; width: number };
   horizontal?: {
     title: number;
     titleWidth: number;
@@ -186,6 +197,81 @@ function planRows(
   };
 }
 
+/** Include the complete cardinality ink, not only the path's unpainted box.
+ * A borrowed cell strip must not cover a route, marker, or relationship label. */
+function occupiedErInk(svg: SVGSVGElement, paths: SVGPathElement[]) {
+  const occupied: ErBox[] = [];
+  for (const path of paths) {
+    const matrix = nativeRelativeMatrix(path, svg);
+    const points = erAbsoluteControlPoints(path.getAttribute("d") ?? "");
+    const bounds = nativeRootBox(path, svg);
+    const stroke = Number.parseFloat(getComputedStyle(path).strokeWidth);
+    if (!matrix || !points || !bounds || !Number.isFinite(stroke)) return;
+    occupied.push(
+      erExpanded(
+        {
+          left: bounds.x,
+          top: bounds.y,
+          right: bounds.x + bounds.width,
+          bottom: bounds.y + bounds.height,
+        },
+        stroke / 2,
+      ),
+    );
+    for (const side of ["start", "end"] as const) {
+      const ordered = side === "start" ? points : [...points].reverse();
+      const end = ordered[0];
+      const next = ordered.find(
+        (point) => Math.hypot(point.x - end.x, point.y - end.y) > 0.01,
+      );
+      if (!next) return;
+      // Borrowing a horizontal gutter never moves an endpoint. Restrict this
+      // fallback to vertical endpoint tangents, which remain on the same side.
+      if (Math.abs(next.x - end.x) > 0.01) return;
+      const direction = side === "start" ? next.y - end.y : end.y - next.y;
+      const rotation = direction > 0 ? 1 : -1;
+      const ink = erRelationshipMarkerBounds(
+        svg,
+        path,
+        side,
+        { x: 0, y: 0 },
+        1,
+      );
+      if (!ink) return;
+      for (const box of ink) {
+        const corners = [
+          [box.left, box.top],
+          [box.left, box.bottom],
+          [box.right, box.top],
+          [box.right, box.bottom],
+        ].map(([x, y]) => ({
+          x: end.x + matrix.e - rotation * y,
+          y: end.y + matrix.f + rotation * x,
+        }));
+        occupied.push({
+          left: Math.min(...corners.map((point) => point.x)),
+          right: Math.max(...corners.map((point) => point.x)),
+          top: Math.min(...corners.map((point) => point.y)),
+          bottom: Math.max(...corners.map((point) => point.y)),
+        });
+      }
+    }
+  }
+  for (const label of svg.querySelectorAll<SVGGElement>("g.edgeLabel")) {
+    const box = nativeRootBox(label, svg);
+    if (!box) return;
+    occupied.push({
+      left: box.x,
+      top: box.y,
+      right: box.x + box.width,
+      bottom: box.y + box.height,
+    });
+  }
+  return occupied.every((box) => Object.values(box).every(Number.isFinite))
+    ? occupied
+    : undefined;
+}
+
 function applyCells(
   table: ErTable,
   plan: CellPlan,
@@ -193,6 +279,8 @@ function applyCells(
   svg: SVGSVGElement,
 ) {
   const original = table.outer.getBBox();
+  const left = original.x + (plan.expanded ? plan.expanded.x - table.box.x : 0);
+  const tableWidth = plan.expanded?.width ?? original.width;
   const height = original.height * scale;
   const center = original.y + original.height / 2;
   const top = center - height / 2;
@@ -213,23 +301,20 @@ function applyCells(
   };
   place(
     table.title,
-    original.x +
+    left +
       (plan.horizontal?.title ??
-        (original.width - table.title.text.getBBox().width) / 2),
+        (tableWidth - table.title.text.getBBox().width) / 2),
     top + plan.pad / 2,
   );
-  paintErPathGroup(
-    table.outer,
-    erRectangle(original.x, top, original.width, height),
-  );
+  paintErPathGroup(table.outer, erRectangle(left, top, tableWidth, height));
   let y = top + plan.header;
   for (const [index, row] of table.rows.entries()) {
-    let x = original.x;
+    let x = left;
     for (const [column, item] of row.entries()) {
       place(
         item,
         plan.horizontal
-          ? original.x + plan.horizontal.rows[index][column]
+          ? left + plan.horizontal.rows[index][column]
           : x + plan.pad / 2,
         y + plan.pad / 2,
       );
@@ -237,14 +322,12 @@ function applyCells(
     }
     paintErPathGroup(
       table.fills[index],
-      erRectangle(original.x, y, original.width, plan.heights[index] + spare),
+      erRectangle(left, y, tableWidth, plan.heights[index] + spare),
     );
     y += plan.heights[index] + spare;
   }
-  const rules = [
-    `M${original.x},${top + plan.header} H${original.x + original.width}`,
-  ];
-  let x = original.x;
+  const rules = [`M${left},${top + plan.header} H${left + tableWidth}`];
+  let x = left;
   for (let i = 0; i < 3; i++) {
     x += plan.widths[i];
     if (
@@ -262,6 +345,7 @@ function applyCells(
     plan.horizontal ? "data-zg-er-row-padding" : "data-zg-er-cell-padding",
     "true",
   );
+  if (plan.expanded) table.node.setAttribute("data-zg-er-inner-gap", "true");
 }
 
 function verifyCells(
@@ -439,15 +523,79 @@ function applyKnownCells(
     return false;
   const inspected = tables as ErTable[];
   const plans: CellPlan[] = [];
-  for (const table of inspected) {
+  const descriptiveBranch =
+    records.size === 3 &&
+    paths.length === 2 &&
+    [...records.values()].every((rows) =>
+      rows.every((row) => row.comment.trim()),
+    );
+  for (const [index, table] of inspected.entries()) {
     const stroke = erTableRuleWidth(table);
     if (stroke > 3) return false;
     // Reserve 2.25 pt before final font rasterization. The delivered SVG can
     // round its scaled font metrics differently; retain at least 1.5 pt then.
     const pad = 2 * (3 / outputScale + stroke / 2);
-    const plan = verticalOnly
-      ? planRows(table, pad, svg)
-      : planCells(table, pad);
+    let plan = verticalOnly ? planRows(table, pad, svg) : planCells(table, pad);
+    if (!plan && !verticalOnly && descriptiveBranch) {
+      const boxes = inspected.map((item, i) => ({
+        ...item.box,
+        ...plans[i]?.expanded,
+      }));
+      const fontSizes = inspected.flatMap((item) =>
+        item.rows.flatMap((row) =>
+          row.map((cell) =>
+            Number.parseFloat(getComputedStyle(cell.text).fontSize),
+          ),
+        ),
+      );
+      // Keep at least one body em and 9 physical points between sibling
+      // tables. Ink exclusions below additionally protect the actual routes,
+      // cardinalities and captions; the gap is never treated as empty by name.
+      const gap = Math.max(12 / outputScale, ...fontSizes);
+      const space = fontSizes.every((size) => Number.isFinite(size) && size > 0)
+        ? erInnerTableSpace(boxes, index, gap)
+        : undefined;
+      const occupied = space ? occupiedErInk(svg, paths) : undefined;
+      if (space && occupied) {
+        const trials = Array.from(
+          { length: Math.ceil(space.maximum / 2) },
+          (_, i) => Math.min((i + 1) * 2, space.maximum),
+        );
+        let best: CellPlan | undefined;
+        for (const extra of trials) {
+          const expanded = {
+            x: table.box.x - (space.side < 0 ? extra : 0),
+            width: table.box.width + extra,
+          };
+          const strip = {
+            left: space.side < 0 ? expanded.x : table.box.x + table.box.width,
+            right: space.side < 0 ? table.box.x : expanded.x + expanded.width,
+            top: table.box.y,
+            bottom: table.box.y + table.box.height,
+          };
+          if (occupied.some((box) => erBoxesTouch(strip, box, 2 / outputScale)))
+            continue;
+          const candidate = planCells(
+            { ...table, box: { ...table.box, ...expanded } },
+            pad,
+          );
+          if (
+            candidate &&
+            (!best || candidate.minimumHeight < best.minimumHeight - 0.05)
+          )
+            best = { ...candidate, expanded };
+        }
+        if (best?.expanded) {
+          // Trials wrap the same text nodes. Restore the selected width's
+          // rows before applying its measurements, including a smaller tie.
+          const selected = planCells(
+            { ...table, box: { ...table.box, ...best.expanded } },
+            pad,
+          );
+          if (selected) plan = { ...selected, expanded: best.expanded };
+        }
+      }
+    }
     if (!plan) return false;
     plans.push(plan);
   }

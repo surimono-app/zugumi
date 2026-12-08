@@ -8,11 +8,13 @@ Run only after acceptance is complete and intended source changes are committed.
 
 import argparse
 from dataclasses import replace
+from hashlib import sha1, sha256
 import importlib
 import json
 import os
 from pathlib import Path
 import tempfile
+from urllib.parse import quote
 
 import export_public_source as public_source
 import package_oss_handoff as archive_tools
@@ -26,7 +28,7 @@ from verify_frozen_acceptance import (
 EVIDENCE_PATH = "evidence/rc35/acceptance-final"
 CATALOGUE_PATH = "evidence/rc34/acceptance-5"
 RELEASE_MODULES = {"rc35": "reproduce_rc35", "rc36": "reproduce_rc36", "rc37": "reproduce_rc37",
-                   "rc38": "reproduce_rc38"}
+                   "rc38": "reproduce_rc38", "rc39": "reproduce_rc39"}
 
 
 def pinned_baselines(release=release):
@@ -84,6 +86,69 @@ def verify_catalogue_inputs(directory, *, repository, head, receipt, public_file
         require(path.stat().st_size == row["bytes"] and digest(path) == row["sha256"]
                 and bool(path.stat().st_mode & 0o111) == (row["mode"] == "100755"),
                 "The restored catalogue bytes or mode differ from their committed Git input: " + name)
+    return expected
+
+
+def continuation_document_entries(repository, head, public_files, release=release):
+    """Include the release's required human handoff without widening source export.
+
+    Documents are separate committed inputs, not new browser evidence. Read their
+    immutable blobs so an untracked note cannot silently replace a missing handoff.
+    """
+    contract = getattr(release, "HANDOFF_DOCUMENTS", {})
+    require(isinstance(contract, dict), "Continuation documents require a path mapping")
+    if not contract:
+        return [], {}
+    require(all(isinstance(destination, str) and isinstance(source, str)
+                for destination, source in contract.items()), "Continuation document paths must be strings")
+    require(isinstance(head, str) and len(head) == 40 and all(char in "0123456789abcdef" for char in head),
+            "Continuation documents require an immutable Git commit")
+    resolved = public_source.git(repository, "rev-parse", "--verify", "--end-of-options", head + "^{commit}").decode().strip()
+    require(resolved == head, "Continuation documents require the exact committed source identity")
+    tracked = {entry.path: (entry, kind) for entry, kind in public_source.entries_at(repository, head)}
+    entries, records = [], {}
+    for destination, source in sorted(contract.items()):
+        public_source.safe_path(destination)
+        public_source.safe_path(source)
+        require(destination.startswith("delivery/") and destination.endswith(".md") and source.endswith(".md"),
+                "Continuation documents must be Markdown files delivered under delivery/")
+        require(destination not in public_files, "Continuation document conflicts with selected source: " + destination)
+        require(source in tracked, "Required continuation document is absent from the committed Git tree: " + source)
+        entry, kind = tracked[source]
+        require(kind == "blob" and entry.mode in ("100644", "100755"),
+                "Continuation document must be a regular committed Markdown file: " + source)
+        data = public_source.git(repository, "cat-file", "blob", entry.oid)
+        blob = sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        require(len(data) == entry.size and blob == entry.oid,
+                "Committed continuation document identity differs: " + source)
+        try:
+            markdown = data.decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise ValueError("Continuation document must be UTF-8 Markdown: " + source) from error
+        require(markdown.strip() and "\0" not in markdown,
+                "Continuation document must be non-empty Markdown text: " + source)
+        record = dict(sourcePath=source, sourceCommit=head, gitBlob=entry.oid, mode=entry.mode,
+                      bytes=entry.size, sha256=sha256(data).hexdigest(), sourceSelectionMember=source in public_files)
+        if source in public_files:
+            require(all(public_files[source].get(key) == record[key]
+                        for key in ("mode", "gitBlob", "bytes", "sha256")),
+                    "Continuation document differs from its selected source: " + source)
+        records[destination] = record
+        entries.append(archive_tools.Entry(destination, int(entry.mode, 8), entry.size,
+            "committed-continuation-document", oid=entry.oid, expected_sha256=record["sha256"]))
+    return entries, records
+
+
+def verify_continuation_documents(directory, *, repository, head, public_files, records, release=release):
+    """Rebind restored follow-up documents to their declared committed inputs."""
+    directory = regular_directory(directory)
+    _, expected = continuation_document_entries(repository, head, public_files, release=release)
+    require(records == expected, "The restored continuation document provenance differs from committed inputs")
+    for name, row in expected.items():
+        path = regular_file(directory / name)
+        require(path.stat().st_size == row["bytes"] and digest(path) == row["sha256"]
+                and bool(path.stat().st_mode & 0o111) == (row["mode"] == "100755"),
+                "The restored continuation document bytes or mode differ from committed inputs: " + name)
     return expected
 
 
@@ -161,7 +226,7 @@ inputs needed for another browser acceptance run.
 """
 
 
-def continuation_guide(state, history_name, runtime_name, release=release):
+def continuation_guide(state, history_name, runtime_name, release=release, documents=None):
     evidence_path, catalogue_path = release_paths(release)
     name = release.VERSION.removeprefix("0.1.0-").replace("rc.", "rc", 1)
     previous = "rc" + release.BASELINE_VERSION.rsplit(".", 1)[-1]
@@ -169,6 +234,16 @@ def continuation_guide(state, history_name, runtime_name, release=release):
     baseline_arguments = "\n".join(
         f"  --{role}-regression-dist baselines/{role}/dist " + chr(92)
         for role in release.HISTORICAL_CORES)
+    document_guide = ""
+    if documents:
+        labels = {"delivery/NEXT-STEPS.md": "Next implementation steps",
+                  "delivery/REMAINING-LIMITS.md": "Remaining layout limits"}
+        links = "\n".join(f"- [{labels.get(name, quote(name))}]({quote(name, safe='/')})"
+                          for name in sorted(documents))
+        document_guide = ("\n## Continue from the recorded open work\n\n" + links + "\n\n"
+            "These documents describe follow-up work and known limits; they are not additional browser\n"
+            "acceptance results. `HANDOFF.json` records each document's source path, commit and Git blob.\n"
+            "Their bytes are preserved even when the source-export policy excludes the original path.\n")
     return f"""# Continue development from Zugumi {release.VERSION}
 
 This kit contains the maintained public source at `{state['head']}`, current
@@ -210,7 +285,7 @@ is `{evidence_path}/acceptance.json`; it must not be overwritten.
 Changes to source require a new build, bundle audit, runtime archive and browser
 acceptance. Consult `docs/development.md` for those commands. Browser rendering
 evidence does not establish macOS WKWebView or physical-printer acceptance.
-"""
+""" + document_guide
 
 
 def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distributions, release=release):
@@ -256,6 +331,8 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
                     "Accepted source is absent from the committed public tree: " + actual)
         catalogue_files, catalogue_inputs = catalogue_entries(
             repository, state["head"], receipt, public_files, release=release)
+        document_files, document_inputs = continuation_document_entries(
+            repository, state["head"], public_files, release=release)
         catalogues = {name: row["sha256"] for name, row in catalogue_inputs.items()}
         source_files = [archive_tools.Entry(name, int(row["mode"], 8), row["bytes"], "public-git-source",
                                            oid=row["gitBlob"], expected_sha256=row["sha256"])
@@ -276,6 +353,7 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
             publicTree=exported["publicTree"], originalRecoveredHistoryIncluded=False,
             publicHistoryArchive=history_result, baselines=baselines, catalogueSHA256=catalogues,
             catalogueInputs=catalogue_inputs,
+            **({"continuationDocuments": document_inputs} if document_inputs else {}),
             runtime=dict(path=runtime_entry.name, sha256=runtime_entry.expected_sha256, bytes=runtime_entry.size),
             acceptance=dict(path=evidence_path + "/acceptance.json", sha256=evidence_sha,
                             coreSHA256=receipt["coreSHA256"], completeAcceptance=True,
@@ -285,9 +363,10 @@ def create_public_handoff(output, *, repository=ROOT, acceptance, runtime, distr
         )
         continuation = staging / continuation_name
         continuation_result = archive_tools.write_archive(repository, continuation, [
-            *source_files, *distribution, *baseline_files, *catalogue_files, *evidence_files, runtime_entry,
+            *source_files, *distribution, *baseline_files, *catalogue_files, *document_files, *evidence_files, runtime_entry,
             archive_tools.text_entry("PUBLIC-SOURCE.json", archive_tools.json_bytes(exported)),
-            archive_tools.text_entry("HANDOFF.md", continuation_guide(state, history_name, runtime_name, release=release)),
+            archive_tools.text_entry("HANDOFF.md", continuation_guide(state, history_name, runtime_name,
+                                                                    release=release, documents=document_inputs)),
         ], "HANDOFF.json", manifest)
         require(archive_tools.snapshot(repository) == state, "Public Git state changed during packaging")
         require(digest(runtime) == runtime_entry.expected_sha256, "Runtime changed during packaging")

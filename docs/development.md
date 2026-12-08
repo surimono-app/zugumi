@@ -82,7 +82,61 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC38 acceptance
+## Current RC39 acceptance
+
+Build the current distribution and retain the exact final RC38 distribution for
+new scaled self-message, horizontal ER and native-size keyword-tab comparisons.
+Earlier repairs retain their RC37 through RC29 distributions; the catalogue
+comparison uses the two final RC38 records.
+
+```sh
+bun run check
+bun run build
+python tests/inspect_bundle.py
+python scripts/package_runtime.py /tmp/zugumi-runtime-rc39.zip
+python scripts/reproduce_rc39.py \
+  --previous-dist /path/to/rc38/dist \
+  --rc37-regression-dist /path/to/rc37/dist \
+  --rc36-regression-dist /path/to/rc36/dist \
+  --rc35-regression-dist /path/to/rc35/dist \
+  --rc34-regression-dist /path/to/rc34/dist \
+  --rc33-regression-dist /path/to/rc33/dist \
+  --rc32-regression-dist /path/to/rc32/dist \
+  --rc31-regression-dist /path/to/rc31/dist \
+  --rc30-regression-dist /path/to/rc30/dist \
+  --rc29-regression-dist /path/to/rc29/dist \
+  --runtime /tmp/zugumi-runtime-rc39.zip \
+  --output evidence/rc39/my-acceptance-run
+python scripts/make_rc39_report.py \
+  --evidence evidence/rc39/my-acceptance-run \
+  --output evidence/rc39/my-review --pdf
+```
+
+The complete plan has **66 ordered stages**. Every stage must complete with its
+positive, source-bound receipt. Both browsers check all 360 catalogue
+manuscripts on A4 and A5, for 1,440 browser/paper conditions. The new focused comparisons cover 48 sequence theme/scale conditions, 24 ER conditions and 24 keyword-tab conditions per engine. They distinguish actual clearance improvements from retained controls. ER horizontal and vertical gutters are measured independently; complete identifiers and comment characters must remain intact. Fixed and explicit-padding drawings must retain their preceding presentation.
+
+Choose a new output directory for every attempt and run Python with assertions
+enabled. Source, distribution, runtime, fixtures, comparison inputs and every
+generated artifact are frozen and rechecked. The shared acceptance reader
+rejects partial, stale or incomplete results before reports or handoffs are
+created. Fixed layout, explicit padding, source membership, arrowheads,
+readable type and failed-transaction recovery remain part of the verification.
+
+The proof books print selected saved SVGs at their measured size. Embedded
+Japanese font subsets and 15 mm margins make the digital output inspectable;
+a diagram that exceeds its page remains a diagnostic. The current release
+notes describe the intended behavior and limits, while the acceptance and
+source-check receipts record which checks actually completed.
+
+See [RC39 changes](releases/rc39.md) and [public-source handoff](public-handoff.md).
+The same 47 historical Python exclusions remain explicitly recorded by the
+[current-source gate](python-source-checks.md). Native macOS WKWebView and
+physical-printer checks must be performed separately.
+
+## Archived RC38 acceptance
+
+Use the matching RC38 checkout for this historical procedure.
 
 Build the current distribution and retain the exact final RC37 distribution for
 new sequence theme/scale and vertical ER identifier-clearance comparisons.

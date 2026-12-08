@@ -117,6 +117,7 @@ import {
   sequenceParticipantTextSize,
 } from "./native-sequence-participants";
 import { clearSequenceSelfMessageInk } from "./native-sequence-self-clearance";
+import { clearSequenceKeywordTab } from "./native-sequence-tab-clearance";
 import {
   measureSequenceTabInsets,
   preferSequenceTabCandidate,
@@ -968,6 +969,18 @@ export async function drawStandardDiagram(
                       );
                     if (!compact && repairSequenceCaptions)
                       compactSequenceHeight(svg, source, paper);
+                    // Ordinary-size tabs keep their established rerender trial.
+                    // Repair only larger native type that trial cannot retain.
+                    if (!refine)
+                      clearSequenceKeywordTab(
+                        svg,
+                        source,
+                        Math.max(
+                          print.nodeSizePx,
+                          print.edgeSizePx,
+                          print.headingSizePx,
+                        ),
+                      );
                   }
                   if (type.startsWith("C4")) {
                     if (authoredC4) {

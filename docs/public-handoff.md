@@ -21,8 +21,8 @@ an unavailable original development-history archive.
 The current distribution must match the committed build audit. Supply a complete
 frozen acceptance run, the runtime used by that run, and every distribution named
 by the registered release contract. Historical controls keep their own exact
-baseline versions. For RC38 this means the final RC37 build plus RC36 through
-RC29: nine distributions in total.
+baseline versions. For RC39 this means the final RC38 build plus RC37 through
+RC29: ten distributions in total.
 
 Each predecessor catalogue must exist in the selected Git commit at the path
 declared by the release contract. Its SHA-256, version, core, browser identity and
@@ -32,16 +32,17 @@ local file cannot replace a missing or different committed record.
 ## Create the archives
 
 Choose a new output directory outside the source, accepted evidence and baseline
-directories. Its parent must already exist. For example, from an accepted RC38
+directories. Its parent must already exist. For example, from an accepted RC39
 checkout with the comparison inputs at the paths shown:
 
 ```sh
 python3 scripts/package_public_handoff.py /path/to/new-delivery \
   --repository . \
-  --release rc38 \
-  --acceptance evidence/rc38/acceptance-final \
-  --runtime /path/to/zugumi-0.1.0-rc.38-runtime.zip \
-  --previous-dist /path/to/rc37/dist \
+  --release rc39 \
+  --acceptance evidence/rc39/acceptance-final \
+  --runtime /path/to/zugumi-0.1.0-rc.39-runtime.zip \
+  --previous-dist /path/to/rc38/dist \
+  --rc37-regression-dist /path/to/rc37/dist \
   --rc36-regression-dist /path/to/rc36/dist \
   --rc35-regression-dist /path/to/rc35/dist \
   --rc34-regression-dist /path/to/rc34/dist \
@@ -75,6 +76,24 @@ and included once. Otherwise, it is added at its original path as a
 `pinned-predecessor-catalogue` entry. Other files in the same folder are not
 included by this rule. `catalogueSHA256` remains available for consumers of the
 existing handoff schema.
+
+## Required continuation notes
+
+RC39 also requires two committed Markdown documents. The archive includes
+`docs/next-steps.md` at `delivery/NEXT-STEPS.md` and the accepted
+`evidence/rc39/remaining-layout-limits.md` at `delivery/REMAINING-LIMITS.md`.
+These aliases contain the exact committed bytes. Their original source path,
+commit, Git blob, mode, size, SHA-256 and source-selection membership appear in
+`HANDOFF.json` under `continuationDocuments`. Adding these documents does not
+change the public source-export selection.
+
+A missing, empty, untracked, modified or symlinked required document fails
+packaging. A destination collision also fails. The handoff index links the
+notes only after they have been copied and verified. During a cold restore,
+`package_public_handoff.verify_continuation_documents` recomputes their
+provenance from the restored Git commit and checks the extracted bytes. This
+prevents a continuation from referring to a next-work note that was never
+included in the archive.
 
 ## Verify a restored continuation
 
