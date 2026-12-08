@@ -1,0 +1,211 @@
+{
+  "kind": "zugumi-rc39-follow-up-public-subset",
+  "schemaVersion": 1,
+  "developmentOnly": true,
+  "productionAcceptance": false,
+  "completeEvidence": {
+    "container": "RC39 verification ZIP",
+    "directory": "delivery/next-step-evidence/",
+    "sha256sumsSHA256": "874da472aeefb265b659509e05d92437557970d2ea1a21544d9abbe630a66e65",
+    "totalBytes": 7414976,
+    "totalFiles": 212,
+    "unchangedBySubsetPreparation": true
+  },
+  "baseline": {
+    "version": "0.1.0-rc.39",
+    "runtimeCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+    "localExecutionCommit": "f3b85a93c10a3c7a8e3c64882da81c38b5c4276d",
+    "localExecutionTree": "48a2f3ff16a257f40d27c879cef82e32c15fce99"
+  },
+  "sourcePublication": {
+    "commit": "6c7ccfb0dd962f0cf78210da69df93ec1a88e26a",
+    "parent": "7cbd979cd32dec4cb196ad6fe985c7c408f0169b",
+    "tree": "48a2f3ff16a257f40d27c879cef82e32c15fce99",
+    "recordedCreation": "The published GitHub commit and its complete tree were independently checked in freshly fetched Git objects.",
+    "localGitObjectPresentAtSubsetPreparation": false,
+    "freshFetchVerified": true,
+    "mainReferenceUpdateConfirmed": true,
+    "status": "fresh GitHub fetch confirms the published main source commit and the accepted complete Git tree",
+    "executionReportsRelabelled": false,
+    "localGitObjectPresentAtPublication": true,
+    "sourceEquivalenceReceipt": "../../rc39/public-source-equivalence.json",
+    "sourceEquivalenceSHA256": "6b883bac450307e72f1b7001e2e45a882d4db378448406c7b11ef51682cc75b7"
+  },
+  "intentionallyOmitted": [
+    "PNG captures",
+    "fault-control SVGs",
+    "other input and original SVGs",
+    "compiled prototype bundle",
+    "visual comparison HTML",
+    "baseline source hash inventory"
+  ],
+  "rawReportFileReferences": "Complete browser JSON reports are byte-identical and may reference omitted paths. Resolve these within the same engine directory in the complete evidence ZIP.",
+  "modifiedPublicPresentationFiles": [
+    "README.md",
+    "summary.json"
+  ],
+  "contentFileCount": 20,
+  "contentBytes": 1130860,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1076,
+      "sha256": "803d3b8dbd23fdeb68e98e699731b8710636c05b0c1bb570334389904bb90977",
+      "originalFullEvidencePath": "LICENSE",
+      "originalSHA256": "803d3b8dbd23fdeb68e98e699731b8710636c05b0c1bb570334389904bb90977",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14789,
+      "sha256": "55d2fbbb2a1c135f1073d4fbb6af48dc54c4d0d8674159c7d8fb7b25902cfa47",
+      "originalFullEvidencePath": "README.md",
+      "originalSHA256": "3ca9f108173d5c61eda5b16e62dd0050b7528910895822d6d52ba038c4704820",
+      "relation": "public presentation adapted; measurements retained"
+    },
+    {
+      "path": "chromium/passive-header-experiment.json",
+      "bytes": 368071,
+      "sha256": "95e84e2a5c25b7fb385cedcd5a327978f74a711639ae269816389577fddfa5da",
+      "originalFullEvidencePath": "chromium/passive-header-experiment.json",
+      "originalSHA256": "95e84e2a5c25b7fb385cedcd5a327978f74a711639ae269816389577fddfa5da",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "chromium/svg/benigara-A5-0.75-auto-after.svg",
+      "bytes": 33016,
+      "sha256": "bc6270eb0e2e9830bfbe861a99f49987d00c79ecf5c8aec1fc3530b512c17f6c",
+      "originalFullEvidencePath": "chromium/svg/benigara-A5-0.75-auto-after.svg",
+      "originalSHA256": "bc6270eb0e2e9830bfbe861a99f49987d00c79ecf5c8aec1fc3530b512c17f6c",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "chromium/svg/benigara-A5-0.75-auto-before.svg",
+      "bytes": 32231,
+      "sha256": "9911032418004f816e3cdddfd43977be5365624a0bcf91f8c9dda5486944cf7e",
+      "originalFullEvidencePath": "chromium/svg/benigara-A5-0.75-auto-before.svg",
+      "originalSHA256": "9911032418004f816e3cdddfd43977be5365624a0bcf91f8c9dda5486944cf7e",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "chromium/svg/sumikei-A5-0.75-auto-after.svg",
+      "bytes": 30665,
+      "sha256": "52ecf40eab2424640e9d2b455aab47aeb8d43269bb2f2beb0a3d3365362e73da",
+      "originalFullEvidencePath": "chromium/svg/sumikei-A5-0.75-auto-after.svg",
+      "originalSHA256": "52ecf40eab2424640e9d2b455aab47aeb8d43269bb2f2beb0a3d3365362e73da",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "chromium/svg/sumikei-A5-0.75-auto-before.svg",
+      "bytes": 29980,
+      "sha256": "a1cd919618505ddf29faeb946e7389eca0553c0fa7c5c4e58306334463656a22",
+      "originalFullEvidencePath": "chromium/svg/sumikei-A5-0.75-auto-before.svg",
+      "originalSHA256": "a1cd919618505ddf29faeb946e7389eca0553c0fa7c5c4e58306334463656a22",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "implementation/src/native-sequence-caption-columns.ts",
+      "bytes": 63668,
+      "sha256": "127b4ef42e1e7cb9304de747524d15b698a9ed3e82bfb6b67d9f53056e6bedb5",
+      "originalFullEvidencePath": "implementation/src/native-sequence-caption-columns.ts",
+      "originalSHA256": "127b4ef42e1e7cb9304de747524d15b698a9ed3e82bfb6b67d9f53056e6bedb5",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "implementation/src/native-sequence-passive-header-experiment.ts",
+      "bytes": 13343,
+      "sha256": "be209dec30811143f5da6cd2701231a31f7c88d5550a85f92d0eaf5db77885f2",
+      "originalFullEvidencePath": "implementation/src/native-sequence-passive-header-experiment.ts",
+      "originalSHA256": "be209dec30811143f5da6cd2701231a31f7c88d5550a85f92d0eaf5db77885f2",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "implementation/tests/browser_sequence_passive_header_experiment.ts",
+      "bytes": 478,
+      "sha256": "6dcef0f17ee6eb7209e2faa615919cf97db71fee1b78bbd939268282f5ce7fe4",
+      "originalFullEvidencePath": "implementation/tests/browser_sequence_passive_header_experiment.ts",
+      "originalSHA256": "6dcef0f17ee6eb7209e2faa615919cf97db71fee1b78bbd939268282f5ce7fe4",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "implementation/tests/sequence_passive_header_audit.js",
+      "bytes": 2088,
+      "sha256": "46457133eb0be99b227e7e16c8e658902f68345ae5a94dc2dfa79c5917b2ede1",
+      "originalFullEvidencePath": "implementation/tests/sequence_passive_header_audit.js",
+      "originalSHA256": "46457133eb0be99b227e7e16c8e658902f68345ae5a94dc2dfa79c5917b2ede1",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "implementation/verify-passive-header-experiment.py",
+      "bytes": 12704,
+      "sha256": "68c786a5b8a64cfee7208c0b61551a492075eba82f58df7255ebad8bbd75090f",
+      "originalFullEvidencePath": "implementation/verify-passive-header-experiment.py",
+      "originalSHA256": "68c786a5b8a64cfee7208c0b61551a492075eba82f58df7255ebad8bbd75090f",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "implementation.diff",
+      "bytes": 3374,
+      "sha256": "39837f9ce9db041010cf69901781a01f128a8288084a5933e191aaa4c2153c45",
+      "originalFullEvidencePath": "implementation.diff",
+      "originalSHA256": "39837f9ce9db041010cf69901781a01f128a8288084a5933e191aaa4c2153c45",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "initial-horizontal-budget.json",
+      "bytes": 13219,
+      "sha256": "518c8b029a037ed99be65ebb57273c85a8e771bbcde79e5e52263e9c7eeb026b",
+      "originalFullEvidencePath": "initial-horizontal-budget.json",
+      "originalSHA256": "518c8b029a037ed99be65ebb57273c85a8e771bbcde79e5e52263e9c7eeb026b",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 8743,
+      "sha256": "9c724204bd9561f53a960a3f72f0640f4d460c5d5bf933638d65aa36a0fd893b",
+      "originalFullEvidencePath": "summary.json",
+      "originalSHA256": "a4a2dee19f6f5f636647eb2c786aa3733979a4bf31d259e6fdffe0f9690c532e",
+      "relation": "public presentation adapted; measurements retained"
+    },
+    {
+      "path": "webkit/passive-header-experiment.json",
+      "bytes": 366958,
+      "sha256": "e275ed1da4ab090ffb78fc7b1865d757fc1e71fa584fbf2346a8b7fffc9025cf",
+      "originalFullEvidencePath": "webkit/passive-header-experiment.json",
+      "originalSHA256": "e275ed1da4ab090ffb78fc7b1865d757fc1e71fa584fbf2346a8b7fffc9025cf",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "webkit/svg/benigara-A5-0.75-auto-after.svg",
+      "bytes": 35624,
+      "sha256": "8916b9a0d4be041f264aad7a379183edc8a332ab96ff41f9acbf2501b983f019",
+      "originalFullEvidencePath": "webkit/svg/benigara-A5-0.75-auto-after.svg",
+      "originalSHA256": "8916b9a0d4be041f264aad7a379183edc8a332ab96ff41f9acbf2501b983f019",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "webkit/svg/benigara-A5-0.75-auto-before.svg",
+      "bytes": 34796,
+      "sha256": "fb2225c2dda018f878413d6d843aecf69c89ab3eeb364c56f099c7f3df9d0c2e",
+      "originalFullEvidencePath": "webkit/svg/benigara-A5-0.75-auto-before.svg",
+      "originalSHA256": "fb2225c2dda018f878413d6d843aecf69c89ab3eeb364c56f099c7f3df9d0c2e",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "webkit/svg/sumikei-A5-0.75-auto-after.svg",
+      "bytes": 33410,
+      "sha256": "ac2b48ae3e5ed47ed3f9e2025872e19653cd2f4c99faae30369c02ec9285d36a",
+      "originalFullEvidencePath": "webkit/svg/sumikei-A5-0.75-auto-after.svg",
+      "originalSHA256": "ac2b48ae3e5ed47ed3f9e2025872e19653cd2f4c99faae30369c02ec9285d36a",
+      "relation": "byte-identical copy"
+    },
+    {
+      "path": "webkit/svg/sumikei-A5-0.75-auto-before.svg",
+      "bytes": 32627,
+      "sha256": "310b5606d4792e2b4859ac89f23148e6b254e2fffc9f64050b30f74928014e12",
+      "originalFullEvidencePath": "webkit/svg/sumikei-A5-0.75-auto-before.svg",
+      "originalSHA256": "310b5606d4792e2b4859ac89f23148e6b254e2fffc9f64050b30f74928014e12",
+      "relation": "byte-identical copy"
+    }
+  ]
+}

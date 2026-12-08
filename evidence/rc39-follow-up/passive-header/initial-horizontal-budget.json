@@ -1,0 +1,448 @@
+{
+  "sumikei": {
+    "kind": "available",
+    "firstApplied": null,
+    "applied": false,
+    "unchanged": true,
+    "trips": 0,
+    "writes": 28,
+    "trace": [
+      {
+        "stage": "plan",
+        "centers": [
+          41.55380577427821,
+          132.66141732283464,
+          249.66141732283464,
+          340.769028871391,
+          431.8766404199474,
+          522.9842519685038
+        ],
+        "minimum": [
+          82.48711395263672,
+          122.57768249511722,
+          80.96002621788372,
+          80.96004359928656,
+          80.95999994553313
+        ],
+        "required": [
+          0,
+          221.90535736083982,
+          0,
+          0,
+          0
+        ],
+        "maximumSpan": 484.50427584510453,
+        "rightDonation": 3.0738296508789062,
+        "actorWidths": [
+          76.91855133737478,
+          76.95998700960416,
+          76.9599717508151,
+          76.96008068495235,
+          76.96000651362078,
+          76.95999337744547
+        ],
+        "viewportWidth": 588.5380859375
+      },
+      {
+        "stage": "reject",
+        "error": "Error: no safe message column plan"
+      },
+      {
+        "stage": "plan",
+        "centers": [
+          41.55380577427821,
+          132.66141732283464,
+          249.66141732283464,
+          340.769028871391,
+          431.8766404199474,
+          522.9842519685038
+        ],
+        "minimum": [
+          82.48711395263672,
+          122.57768249511722,
+          75.46002621788372,
+          75.46004359928656,
+          75.45999994553313
+        ],
+        "required": [
+          0,
+          221.90535736083982,
+          0,
+          0,
+          0
+        ],
+        "maximumSpan": 487.25427584510453,
+        "rightDonation": 5.823829650878906,
+        "actorWidths": [
+          71.41855133737478,
+          71.45998700960416,
+          71.4599717508151,
+          71.46008068495235,
+          71.46000651362078,
+          71.45999337744547
+        ],
+        "viewportWidth": 588.5380859375
+      },
+      {
+        "stage": "reject",
+        "error": "Error: no safe message column plan"
+      }
+    ],
+    "geometry": {
+      "root": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" id=\"zg-domz8vijalt-22-0\" width=\"331.05267333984375pt\" height=\"314.4375pt\" viewBox=\"-12 -12 588.5380859375 559\" role=\"graphics-document document\" aria-roledescription=\"sequence\" lang=\"ja\" color=\"rgb(0, 0, 0)\" fill=\"rgb(32, 35, 38)\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"none\" stroke-width=\"1px\" stroke-opacity=\"1\" stroke-dasharray=\"none\" stroke-dashoffset=\"0px\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" paint-order=\"normal\" visibility=\"visible\" marker-start=\"none\" marker-mid=\"none\" marker-end=\"none\" clip-rule=\"nonzero\" font-family=\"&quot;Noto Sans CJK JP&quot;\" font-size=\"16px\" font-weight=\"400\" font-style=\"normal\" font-stretch=\"100%\" font-variant=\"normal\" letter-spacing=\"normal\" word-spacing=\"0px\" text-decoration=\"none\" text-anchor=\"start\" dominant-baseline=\"auto\" alignment-baseline=\"auto\" direction=\"ltr\" white-space=\"normal\">",
+      "actors": [
+        {
+          "id": "P5",
+          "x": 481.4304461942256,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 491.0249938964844,
+            "y": 7.666334629058838,
+            "width": 63.93925476074219,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "P4",
+          "x": 390.3228346456692,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 399.9173889160156,
+            "y": 7.666334629058838,
+            "width": 63.93925476074219,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "P3",
+          "x": 299.2152230971128,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 308.809814453125,
+            "y": 7.666334629058838,
+            "width": 63.93925476074219,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "P2",
+          "x": 208.10761154855643,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 217.7021484375,
+            "y": 7.666334629058838,
+            "width": 63.93925476074219,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "P1",
+          "x": 91.10761154855642,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 100.70215606689453,
+            "y": 7.666334629058838,
+            "width": 63.93925476074219,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "P0",
+          "x": 0,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 9.59453010559082,
+            "y": 7.666334629058838,
+            "width": 63.91854476928711,
+            "height": 22.66733169555664
+          }
+        }
+      ],
+      "labels": [
+        {
+          "id": "i0",
+          "text": "check",
+          "box": {
+            "x": 62.15561294555664,
+            "y": 52.6662483215332,
+            "width": 44.185115814208984,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "i4",
+          "text": "InventoryTransactionReady",
+          "box": {
+            "x": 35.62201690673828,
+            "y": 217.666259765625,
+            "width": 205.75392150878906,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "i5",
+          "text": "InventoryTransactionResult",
+          "box": {
+            "x": 35.23658752441406,
+            "y": 300.666259765625,
+            "width": 206.15536499023438,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "i6",
+          "text": "reserve",
+          "box": {
+            "x": 162.4991912841797,
+            "y": 384.6662292480469,
+            "width": 55.46683883666992,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "i7",
+          "text": "reserved",
+          "box": {
+            "x": 160.5511474609375,
+            "y": 437.666259765625,
+            "width": 64.89773559570312,
+            "height": 22.66733169555664
+          }
+        },
+        {
+          "id": "i10",
+          "text": "complete",
+          "box": {
+            "x": 51.988555908203125,
+            "y": 496.6662292480469,
+            "width": 70.48711395263672,
+            "height": 22.66733169555664
+          }
+        }
+      ]
+    }
+  },
+  "benigara": {
+    "kind": "available",
+    "firstApplied": null,
+    "applied": false,
+    "unchanged": true,
+    "trips": 0,
+    "writes": 28,
+    "trace": [
+      {
+        "stage": "plan",
+        "centers": [
+          41.55380577427821,
+          135.5538057742782,
+          261.5538057742782,
+          352.6614173228346,
+          443.769028871391,
+          534.8766404199474
+        ],
+        "minimum": [
+          84.30120086669922,
+          125.54292507324217,
+          82.98451440570656,
+          82.98450996023266,
+          82.98452309640797
+        ],
+        "required": [
+          0,
+          227.83583488769526,
+          0,
+          0,
+          0
+        ],
+        "maximumSpan": 495.3843733419583,
+        "rightDonation": 2.0615386962890625,
+        "actorWidths": [
+          78.98449279409495,
+          78.9845078376189,
+          78.9845078376189,
+          78.98452097379422,
+          78.9844989466711,
+          78.98454724614484
+        ],
+        "viewportWidth": 600.430419921875
+      },
+      {
+        "stage": "reject",
+        "error": "Error: no safe message column plan"
+      },
+      {
+        "stage": "plan",
+        "centers": [
+          41.55380577427821,
+          135.5538057742782,
+          261.5538057742782,
+          352.6614173228346,
+          443.769028871391,
+          534.8766404199474
+        ],
+        "minimum": [
+          84.30120086669922,
+          125.54292507324217,
+          77.48451440570656,
+          77.48450996023266,
+          77.48452309640797
+        ],
+        "required": [
+          0,
+          227.83583488769526,
+          0,
+          0,
+          0
+        ],
+        "maximumSpan": 498.1343733419583,
+        "rightDonation": 4.8115386962890625,
+        "actorWidths": [
+          73.48449279409495,
+          73.4845078376189,
+          73.4845078376189,
+          73.48452097379422,
+          73.4844989466711,
+          73.48454724614484
+        ],
+        "viewportWidth": 600.430419921875
+      },
+      {
+        "stage": "reject",
+        "error": "Error: no safe message column plan"
+      }
+    ],
+    "geometry": {
+      "root": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" id=\"zg-domz8vijalt-128-0\" width=\"334.488188976378pt\" height=\"298.78103081304573pt\" viewBox=\"-12 -12 600.430419921875 536.33349609375\" role=\"graphics-document document\" aria-roledescription=\"sequence\" lang=\"ja\" color=\"rgb(0, 0, 0)\" fill=\"rgb(55, 42, 37)\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"none\" stroke-width=\"1px\" stroke-opacity=\"1\" stroke-dasharray=\"none\" stroke-dashoffset=\"0px\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" paint-order=\"normal\" visibility=\"visible\" marker-start=\"none\" marker-mid=\"none\" marker-end=\"none\" clip-rule=\"nonzero\" font-family=\"&quot;Noto Serif CJK JP&quot;\" font-size=\"16.4445px\" font-weight=\"400\" font-style=\"normal\" font-stretch=\"100%\" font-variant=\"normal\" letter-spacing=\"normal\" word-spacing=\"0px\" text-decoration=\"none\" text-anchor=\"start\" dominant-baseline=\"auto\" alignment-baseline=\"auto\" direction=\"ltr\" white-space=\"normal\">",
+      "actors": [
+        {
+          "id": "P5",
+          "x": 493.3228346456692,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 502.006591796875,
+            "y": 7.55597448348999,
+            "width": 65.74003601074219,
+            "height": 22.888050079345703
+          }
+        },
+        {
+          "id": "P4",
+          "x": 402.2152230971128,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 410.8990173339844,
+            "y": 7.55597448348999,
+            "width": 65.74003601074219,
+            "height": 22.888050079345703
+          }
+        },
+        {
+          "id": "P3",
+          "x": 311.1076115485564,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 319.7913818359375,
+            "y": 7.55597448348999,
+            "width": 65.74003601074219,
+            "height": 22.888050079345703
+          }
+        },
+        {
+          "id": "P2",
+          "x": 220,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 228.68377685546875,
+            "y": 7.55597448348999,
+            "width": 65.74003601074219,
+            "height": 22.888050079345703
+          }
+        },
+        {
+          "id": "P1",
+          "x": 94,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 102.68377685546875,
+            "y": 7.55597448348999,
+            "width": 65.74003601074219,
+            "height": 22.888050079345703
+          }
+        },
+        {
+          "id": "P0",
+          "x": 0,
+          "width": 83.10761154855642,
+          "textBox": {
+            "x": 8.683791160583496,
+            "y": 7.55597448348999,
+            "width": 65.74003601074219,
+            "height": 22.888050079345703
+          }
+        }
+      ],
+      "labels": [
+        {
+          "id": "i0",
+          "text": "check",
+          "box": {
+            "x": 62.543209075927734,
+            "y": 53.055320739746094,
+            "width": 45.2580680847168,
+            "height": 24.234405517578125
+          }
+        },
+        {
+          "id": "i4",
+          "text": "InventoryTransactionReady",
+          "box": {
+            "x": 35.74230194091797,
+            "y": 194.05531311035156,
+            "width": 211.37942504882812,
+            "height": 24.234405517578125
+          }
+        },
+        {
+          "id": "i5",
+          "text": "InventoryTransactionResult",
+          "box": {
+            "x": 35.34260177612305,
+            "y": 278.0553283691406,
+            "width": 211.8413848876953,
+            "height": 24.234405517578125
+          }
+        },
+        {
+          "id": "i6",
+          "text": "reserve",
+          "box": {
+            "x": 168.72653198242188,
+            "y": 361.0553283691406,
+            "width": 56.85769271850586,
+            "height": 24.234405517578125
+          }
+        },
+        {
+          "id": "i7",
+          "text": "reserved",
+          "box": {
+            "x": 166.6356201171875,
+            "y": 415.0552978515625,
+            "width": 66.72876739501953,
+            "height": 24.234405517578125
+          }
+        },
+        {
+          "id": "i10",
+          "text": "complete",
+          "box": {
+            "x": 52.00601577758789,
+            "y": 474.0552978515625,
+            "width": 72.30120086669922,
+            "height": 24.234405517578125
+          }
+        }
+      ]
+    }
+  }
+}

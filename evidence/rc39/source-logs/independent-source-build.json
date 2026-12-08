@@ -1,0 +1,830 @@
+{
+  "kind": "rc39-independent-local-source-build",
+  "version": "0.1.0-rc.39",
+  "passed": true,
+  "source": "/workspace/scratch/784c2f156cb9/rc39-source-checkout",
+  "reference": "/workspace/scratch/784c2f156cb9/zugumi",
+  "steps": [
+    {
+      "name": "check",
+      "command": [
+        "bun",
+        "run",
+        "check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 20.43128108699966,
+      "log": "/workspace/scratch/784c2f156cb9/rc39-source-execution-2/independent-check.log",
+      "logSHA256": "aad07477f990d6fd06e24c05f165b678210989790427e0b43eb30830143529d1"
+    },
+    {
+      "name": "build",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.37156744899994,
+      "log": "/workspace/scratch/784c2f156cb9/rc39-source-execution-2/independent-build.log",
+      "logSHA256": "cb28cc0070e91394014165ad3bbd6013dc3448e7a8caf2b8f8efe6d00640f4a0"
+    },
+    {
+      "name": "bundle-audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/inspect_bundle.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.71735715099976,
+      "log": "/workspace/scratch/784c2f156cb9/rc39-source-execution-2/independent-bundle-audit.log",
+      "logSHA256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3"
+    }
+  ],
+  "head": "f3b85a93c10a3c7a8e3c64882da81c38b5c4276d",
+  "tree": "48a2f3ff16a257f40d27c879cef82e32c15fce99",
+  "trackedBefore": "",
+  "bun": "1.3.14",
+  "referenceHead": "f3b85a93c10a3c7a8e3c64882da81c38b5c4276d",
+  "trackedAfter": "",
+  "exactDistribution": true,
+  "referenceUnchanged": true,
+  "referenceUnchangedScope": "Distribution bytes, executable modes and audited bundle inventory",
+  "distribution": {
+    "beautiful-1.1.3.js": {
+      "bytes": 1573778,
+      "sha256": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8"
+    },
+    "index.js": {
+      "bytes": 535322,
+      "sha256": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd"
+    },
+    "surimono-bridge.js": {
+      "bytes": 8109,
+      "sha256": "8bc0e00fb962a86ead0dafeae7a45430f6b1428a4959845a68efe1539a30db29"
+    },
+    "types/array-validation.d.ts": {
+      "bytes": 381,
+      "sha256": "f81dfab41840f15cea61c71120d9c91b7be53bd23259d734ad9c0ec81d9a9a13"
+    },
+    "types/browser.d.ts": {
+      "bytes": 176,
+      "sha256": "29a9a87dcf3ce5f39aa77295c7425d7027e2ee69539385f017d8da9fb88da44f"
+    },
+    "types/c4-authored-captions.d.ts": {
+      "bytes": 3254,
+      "sha256": "dba7fbfb910019ff6c4108a82f3e4840abe87f854fba33fb550fc301dbb44a51"
+    },
+    "types/c4-boundaries.d.ts": {
+      "bytes": 1723,
+      "sha256": "63d90b912c4657d9e7ad2da6f5d6cf49411941fa1dd1a997a0f4311cb49acc75"
+    },
+    "types/c4-geometry.d.ts": {
+      "bytes": 1500,
+      "sha256": "197e2f9ac123c737a9df8ea35296d1a0c44c570cca9ae50cb02bdc9e7b89189c"
+    },
+    "types/c4-occurrence-routes.d.ts": {
+      "bytes": 1241,
+      "sha256": "8f6169db950ab03abc12248992b3f3bf457603858cc098b69166d588432e4520"
+    },
+    "types/c4-occurrences.d.ts": {
+      "bytes": 1276,
+      "sha256": "163574d676d9eb07c817c22ec73c8bfa64944c799fcb22747dd7b3ea081d03eb"
+    },
+    "types/c4-routes.d.ts": {
+      "bytes": 1365,
+      "sha256": "ee3ee75de4cbc145b9e20c9039e9a5e2230abb6cb9193e3f8225a52e33f4be2e"
+    },
+    "types/c4-source.d.ts": {
+      "bytes": 1206,
+      "sha256": "57e82a066a269694473d8f2f1a489f1f4827bfb586390357d7910efd6c628d37"
+    },
+    "types/cancel.d.ts": {
+      "bytes": 422,
+      "sha256": "d240695ffa41ab846f57d9e01c238905c3013b27bdcc5407476414ac442fc259"
+    },
+    "types/candidate.d.ts": {
+      "bytes": 1141,
+      "sha256": "bf607d6877b65ab76b1af6c40a0741eb64202ee464c33472e8f3ca1f055bdcf1"
+    },
+    "types/contract.d.ts": {
+      "bytes": 4003,
+      "sha256": "16a79ec1eb99313a0dcbc8038eba0b882e16b8b270d22bb47de16b02d9122dc7"
+    },
+    "types/engines/class-labels.d.ts": {
+      "bytes": 789,
+      "sha256": "8c6d2835cc7ac9c4da70927fa5b03c01606b629c7c62bd8f9819e4b1ccc98683"
+    },
+    "types/engines/class-reflow.d.ts": {
+      "bytes": 2040,
+      "sha256": "7333d3d11b6a26aeff32add058a1a18a401e97474c7d3ff578cd57928727d276"
+    },
+    "types/engines/er-branch-reflow.d.ts": {
+      "bytes": 311,
+      "sha256": "60c2c3ea3b2ea39a3f35052f115a1c444cc347c4a9112271e6aea7ce3dc1595b"
+    },
+    "types/engines/er-cell-padding.d.ts": {
+      "bytes": 412,
+      "sha256": "4e6529d84a5fb8fb3734292e99f065e471d331bf98f0d4ece1e2d80957286640"
+    },
+    "types/engines/er-cycle-reflow.d.ts": {
+      "bytes": 325,
+      "sha256": "7efca0daa940a0887589924d1fe56d1c29fc19f99325cb9cc2a1b7470c3b910a"
+    },
+    "types/engines/er-four-table-reflow.d.ts": {
+      "bytes": 329,
+      "sha256": "573e85334c94523b4c66d3f07fe0bc1623838dc75e2de92083ce3593fe521f77"
+    },
+    "types/engines/er-record-graph.d.ts": {
+      "bytes": 1743,
+      "sha256": "f4898f01046bde45be674b6b9f16ef9324c3fe43f1427beb70c91b07946793d0"
+    },
+    "types/engines/er-reflow.d.ts": {
+      "bytes": 2134,
+      "sha256": "f65ba050d239b5dbcce6ab704a3f2666a347f5c22a0c65920cb2546b62a61399"
+    },
+    "types/engines/gantt-labels.d.ts": {
+      "bytes": 878,
+      "sha256": "19d96b3edadd6f67a37f8ad7c845b2781df6afc4b5f82a4bcebbf007a6b148dd"
+    },
+    "types/engines/git-labels.d.ts": {
+      "bytes": 367,
+      "sha256": "09e877fe5804797eeafc968f2fc6b8b90e87ac0787a91e7c1171d2a7c3ee043a"
+    },
+    "types/engines/html-label.d.ts": {
+      "bytes": 299,
+      "sha256": "b554ab429c5947bb17b33ad528cb4ee07039e1797d3cdf1f08a7cc94056310a9"
+    },
+    "types/engines/index.d.ts": {
+      "bytes": 377,
+      "sha256": "f6f4ce40e6f0e2efa9db7b87e5d2addd62bef5d0c604f4b080d56a472e7cf368"
+    },
+    "types/engines/journey-labels.d.ts": {
+      "bytes": 360,
+      "sha256": "acce5c74edeb164626a1893447846976c3a59c26cd09a00f4d0b34aaf9af0f2b"
+    },
+    "types/engines/native-paint.d.ts": {
+      "bytes": 239,
+      "sha256": "b155d967de3a04393bd796bf1923796092f1a77deed803f5d5a5aa06528c8015"
+    },
+    "types/engines/native-svg.d.ts": {
+      "bytes": 1000,
+      "sha256": "785b8ef8eacd7493ffc005548d8b8f33800328094ec18178378b8575c4d96547"
+    },
+    "types/engines/official.d.ts": {
+      "bytes": 626,
+      "sha256": "9cecda21c093b22829d038db4a17fe5ffedeae9749f89a6804db0af5b0145d46"
+    },
+    "types/engines/presentation.d.ts": {
+      "bytes": 706,
+      "sha256": "e4eba86054eea75e456081184a8e8804965d152ebe9b106991ce8a92f6f7f7f1"
+    },
+    "types/engines/source.d.ts": {
+      "bytes": 582,
+      "sha256": "927d929d1da79d910c8cb1e08f230e01be7d952ddfd853e350f8629198db2482"
+    },
+    "types/engines/svg-geometry.d.ts": {
+      "bytes": 437,
+      "sha256": "58574723b25e789e3fab1e8e078f2a72a02c9bb2ffa3a51167b3329286e32e09"
+    },
+    "types/engines/svg.d.ts": {
+      "bytes": 463,
+      "sha256": "b4dd4edac382553c11f075718c2651d67d2447e56cf4ff66055e5515042dba4e"
+    },
+    "types/engines/timeline-labels.d.ts": {
+      "bytes": 313,
+      "sha256": "d38e400071a0cf825aa5c01d21972c06fc06e41f472044198ffc826fba21d555"
+    },
+    "types/engines/types.d.ts": {
+      "bytes": 1820,
+      "sha256": "2e0e29cb6c6e1d07889edeaf60e9817c5b29e226f87314e649b928b6653e93b8"
+    },
+    "types/font-registration.d.ts": {
+      "bytes": 436,
+      "sha256": "b51863dca2d21fd188a38ee36826c8e2c74285304455d05c6d9bdb87e6fa1b91"
+    },
+    "types/fonts.d.ts": {
+      "bytes": 625,
+      "sha256": "1c04621bdc4db43d3eab906c6abb9217cae150fb4bb0f08971e178fc1651e8ad"
+    },
+    "types/index.d.ts": {
+      "bytes": 2261,
+      "sha256": "4bd8bd11297fa2bc7ab247dfdf63415f16ca1a814b67fc7c2089ef6cc90fa6fc"
+    },
+    "types/layout/balance.d.ts": {
+      "bytes": 697,
+      "sha256": "1c67b4b07f12b226d1a9d04c4ab45e3833797ee7fffc00ee74a76afd27cfc789"
+    },
+    "types/layout/bypass-lanes.d.ts": {
+      "bytes": 803,
+      "sha256": "f85ef1a549cf74d6991b79f63df8550386ed899273b329b114c2628acbb8ef34"
+    },
+    "types/layout/component-layout.d.ts": {
+      "bytes": 387,
+      "sha256": "451a7b39b9ccb9c7cdee8dbab6027aedb296d3f376b932afb919b88fbdf11e20"
+    },
+    "types/layout/connected-frames.d.ts": {
+      "bytes": 721,
+      "sha256": "eb6461b3a5e85da1b77a35af9ebe0c2829e6e2d2aaa62c7b41bba60c926e7cf1"
+    },
+    "types/layout/decision-fit.d.ts": {
+      "bytes": 493,
+      "sha256": "f917dc5893be99a08a2ae3fe64f8a6de491a2585f3b6e966cb83daf83801c5e3"
+    },
+    "types/layout/elbow-clearance.d.ts": {
+      "bytes": 170,
+      "sha256": "585d924c5bdcbdc2f8749b8f5fa6d69b4e72f51d0dd3796ebebf2afabae33910"
+    },
+    "types/layout/fold-blocks.d.ts": {
+      "bytes": 1290,
+      "sha256": "bfc0612f616a2b76c453637f24f4975e07b87f4bb32e614f089f51a47ddc505d"
+    },
+    "types/layout/fold-components.d.ts": {
+      "bytes": 799,
+      "sha256": "ffc47bf5b169276416701fed3c46a7d82a377b46476662643ff75b6f2d5ee21a"
+    },
+    "types/layout/fold-lanes.d.ts": {
+      "bytes": 1201,
+      "sha256": "574b3d168ca33cab12f010ce01acf4872d930abf2a9c17cd1b0cdf594e7686a4"
+    },
+    "types/layout/fold-policy.d.ts": {
+      "bytes": 1626,
+      "sha256": "24944f048002d9d71213917cfa3cc885954aa1a112ec1eaa063854db4307365a"
+    },
+    "types/layout/fold-return.d.ts": {
+      "bytes": 589,
+      "sha256": "1b7476054ac15e8bdd8885e9466fcaf08f564dc281e6c3d790f1dc64b25a3a37"
+    },
+    "types/layout/folding.d.ts": {
+      "bytes": 820,
+      "sha256": "08694e93b13f6e7f3b92e1d6bb005ade97d275c5953a7198d14c02042d5c3162"
+    },
+    "types/layout/geometry.d.ts": {
+      "bytes": 1359,
+      "sha256": "4a53c20daab3c5cd6be521f1c3840d59063ad82b4f7d533b138e0aab93a6ad98"
+    },
+    "types/layout/graph.d.ts": {
+      "bytes": 582,
+      "sha256": "f1840439c05dfcd8ecc7fbb4035dd24174a92c0a8dde4e2bee951923e4161055"
+    },
+    "types/layout/hierarchy.d.ts": {
+      "bytes": 1552,
+      "sha256": "88264dca5ca270124be3f92339ebff42c31c87bcd8c84bb16b83b04da7d3fec3"
+    },
+    "types/layout/horizontal-fit.d.ts": {
+      "bytes": 620,
+      "sha256": "6db4b758fdd7305f3a809815ebb6c0bdc711512b0550995c6ea041daf5a012aa"
+    },
+    "types/layout/independent-frames.d.ts": {
+      "bytes": 179,
+      "sha256": "8ef3b658a87ead3c14d2059a6a01707f7de71dc326ffe069ba9ee1e1ef54a567"
+    },
+    "types/layout/index.d.ts": {
+      "bytes": 377,
+      "sha256": "c8d4bbed36a10e6d1c58a3ee507da7e58d091d6cdf75ad35f3babb5da69e0cc6"
+    },
+    "types/layout/measure.d.ts": {
+      "bytes": 2220,
+      "sha256": "9b13eb67ff90d282501c36957ca8933c3426b84b0dc0ca4a6a2fb5f9b458581f"
+    },
+    "types/layout/merge-rails.d.ts": {
+      "bytes": 489,
+      "sha256": "de406542812313c0446aa3a66a65ee61cc0605a8e6ffa761ab3c5fba5751ef09"
+    },
+    "types/layout/orthogonal.d.ts": {
+      "bytes": 732,
+      "sha256": "0936bd9cec322ecf981a328fe5254acc692a8b9e021af06c395bfe466aa75a41"
+    },
+    "types/layout/packing.d.ts": {
+      "bytes": 810,
+      "sha256": "8204b67b35b0d5ca7e34752bf6b7df7d5b1e3c8d3f31b5eed76b9a75a2f84407"
+    },
+    "types/layout/place.d.ts": {
+      "bytes": 726,
+      "sha256": "4e39ac359e083cb2ef8f5ca0f669f512caee79bfd98c9c5085c207d826f331e8"
+    },
+    "types/layout/plugin.d.ts": {
+      "bytes": 820,
+      "sha256": "c6022a0e8c6ef44bd78967c335b536d173d6fb1154f51e9202cc28e3a20c56c3"
+    },
+    "types/layout/ports.d.ts": {
+      "bytes": 1139,
+      "sha256": "f8da3d58a85089fb50493cf8a349cd2fab311b6f3c07648373919ef523c7d29a"
+    },
+    "types/layout/print-assessment.d.ts": {
+      "bytes": 596,
+      "sha256": "0bb733c7a457a32d235efbb29c44f44d626f66a6024d51d9e06be60b369d8ee6"
+    },
+    "types/layout/print-fit.d.ts": {
+      "bytes": 406,
+      "sha256": "fe9f82e8a64829bdce46103c0f1bd210ca272116b097e9b9f1e594abc6f76f2b"
+    },
+    "types/layout/rank-order.d.ts": {
+      "bytes": 335,
+      "sha256": "dd4de059ac1f60eacfff98163ce46329c3252d0988e7c0b5632acd15a10bf1ca"
+    },
+    "types/layout/returns.d.ts": {
+      "bytes": 1547,
+      "sha256": "df9cad7d65d9fb35a02056072054607803b9a213544bfa818cdab31bc3d3be06"
+    },
+    "types/layout/rhythm.d.ts": {
+      "bytes": 1845,
+      "sha256": "262e6ac2a12818ab4d374416dd73cf638062a1d5150fadb91a44b0a7165e24f6"
+    },
+    "types/layout/router.d.ts": {
+      "bytes": 630,
+      "sha256": "a03771c7217719d85cea14317290c6e8471728f9a333bc2409b8d1c51022c207"
+    },
+    "types/layout/self-loop-layout.d.ts": {
+      "bytes": 716,
+      "sha256": "243294c3af8f1028c30c65681fdfe49db73a978021c40f38dad0a657ddf2a6d8"
+    },
+    "types/layout/serial-combinations.d.ts": {
+      "bytes": 509,
+      "sha256": "34dfa5c86f976fa060f2d7627e4d9b31b1d9f382743bc4eedb7066da243974a4"
+    },
+    "types/layout/serial-enclosures.d.ts": {
+      "bytes": 1076,
+      "sha256": "4aea5bed0f73a8327a171db88138113010cee009030565ab77af84568e99ce70"
+    },
+    "types/layout/serial-frames.d.ts": {
+      "bytes": 465,
+      "sha256": "9d7c8413442b790b6e3a1e9702ef70a230c9bb62abed342e1f6e1a646da51cba"
+    },
+    "types/layout/serial-pack.d.ts": {
+      "bytes": 708,
+      "sha256": "682ffe34977cae9851eb461ff670646e605a71f0b8ae0c185e9578cf550d86dd"
+    },
+    "types/layout/serial-ranks.d.ts": {
+      "bytes": 1938,
+      "sha256": "890388d86baf52d336de61de94caf8ca9220cc5f3eb4725a692b63c2e4ecf8d7"
+    },
+    "types/layout/serial-routing.d.ts": {
+      "bytes": 1378,
+      "sha256": "b90aac6467c3356c3aa3bda20974a78de359983d1ad25b8ebca7a8c05a904c66"
+    },
+    "types/layout/serial-text.d.ts": {
+      "bytes": 680,
+      "sha256": "a7014c8d52fbc75c9638ec64e519b2f216b43d367e11067447e9faeedf36f896"
+    },
+    "types/layout/spatial.d.ts": {
+      "bytes": 447,
+      "sha256": "e995be439b8caa8fa34cbfe5865e0145387de0983af473a87deaaac6e0944fd8"
+    },
+    "types/layout/straight-captions.d.ts": {
+      "bytes": 570,
+      "sha256": "249b06f4c7007262dcd058a85cef4581b73681a7656e9f875f27773c23e0d61f"
+    },
+    "types/layout/svg.d.ts": {
+      "bytes": 352,
+      "sha256": "d396ffa8e484580c39f7c75d6b9d63871a71dd9d9b3b2bc4c08ed28846c2b2d3"
+    },
+    "types/layout/symbols.d.ts": {
+      "bytes": 568,
+      "sha256": "75ac55092b7655055726d90603f238843c532b8e369df2a3a5458b4a9bb03dd9"
+    },
+    "types/layout/types.d.ts": {
+      "bytes": 7382,
+      "sha256": "5b62a9a1cd7d773a637751437e4ff1242d5208dc8f6d26326b236932c59ae141"
+    },
+    "types/manuscript-options.d.ts": {
+      "bytes": 1718,
+      "sha256": "91b1e22d57f2b46df4d10fd425a5ae269ba188b26c26964ce8db27884de5a153"
+    },
+    "types/native-chart-profiles.d.ts": {
+      "bytes": 4706,
+      "sha256": "e64d955c4ff17604eef529f97344d49d3822541d5cbe526dbb812c042558fe62"
+    },
+    "types/native-class-padding.d.ts": {
+      "bytes": 227,
+      "sha256": "97e55692734a7b6539e334095fdb4585dbba0337dc0ac2fc839104553f917422"
+    },
+    "types/native-class-title.d.ts": {
+      "bytes": 753,
+      "sha256": "8cc0b9ba0597f9497f45e79902b1504b5796a03ef1d3a16e0c0da9c72761844b"
+    },
+    "types/native-er-branch.d.ts": {
+      "bytes": 566,
+      "sha256": "e6d176722262e1acaf40e0192cd1d9a57a4da98b0495fe3dcef04df89e92061a"
+    },
+    "types/native-er-cell-space.d.ts": {
+      "bytes": 402,
+      "sha256": "44e9d23cce87cf1682d1ef8b9bc5e5f82a9f69873d1cbaa6803c12dc54eb66ff"
+    },
+    "types/native-er-clearance.d.ts": {
+      "bytes": 1995,
+      "sha256": "8d6d537d5303aa691f98b6663fd0a0f7c2334ee799d53da82a4bd7cb839e4d14"
+    },
+    "types/native-er-comments.d.ts": {
+      "bytes": 917,
+      "sha256": "845f250b9144e7088a8cb3f500896852aff165c6ac76c8c7c687cce0e83fca24"
+    },
+    "types/native-er-cycle.d.ts": {
+      "bytes": 1005,
+      "sha256": "fa3e8d0c689b398b9a9ca2e9ec04dae833c01697dd77293bf256712906fbbc4f"
+    },
+    "types/native-er-four-table.d.ts": {
+      "bytes": 533,
+      "sha256": "7995383d224b36f9ee5e2147f753eb1a7cb042574eeff196cd5ca541277e9af8"
+    },
+    "types/native-er-padding.d.ts": {
+      "bytes": 325,
+      "sha256": "6b5df0b1d42f436f893fc26816c4b3cfc8b508e3bc41cf1236e9c530c1ccf698"
+    },
+    "types/native-er-record-graph.d.ts": {
+      "bytes": 850,
+      "sha256": "778b654fc6934fda2ae51af9397568a9274c670e3043cf1565c07db55a027a08"
+    },
+    "types/native-er-single-table.d.ts": {
+      "bytes": 374,
+      "sha256": "a1c3a9e37f64a661cc37ea4810a3be9ea57c6e45c2799b34b4cb32004718722f"
+    },
+    "types/native-er-title.d.ts": {
+      "bytes": 501,
+      "sha256": "e99f7e88961ee4d0ec4dc25f409adbf86413e3e96ee5d8ce5f074d9b253bd9e9"
+    },
+    "types/native-er-visibility.d.ts": {
+      "bytes": 1156,
+      "sha256": "0683d9e492582b1759f31567e0a42a740e0acce3935142873898b1055786eb62"
+    },
+    "types/native-er.d.ts": {
+      "bytes": 980,
+      "sha256": "b30cb1dd34d2ddf493c0b9bba787c8a5e1dcf188188606033096576f669c9112"
+    },
+    "types/native-label-readability.d.ts": {
+      "bytes": 1472,
+      "sha256": "f468a5ec17b843f87a45db58c435dd476bc175ed347e0195f5d23db4c42b66fd"
+    },
+    "types/native-marker-ink.d.ts": {
+      "bytes": 907,
+      "sha256": "918cddf17d1c03795fec117b0ef0be86fe3856742af7c78bb931227b0deb4344"
+    },
+    "types/native-orientation.d.ts": {
+      "bytes": 933,
+      "sha256": "7ef1c2ee1bcc487cd14c29ddfee6957716a416ebdbfd6a67e8f1cbc97b700d51"
+    },
+    "types/native-paper.d.ts": {
+      "bytes": 2704,
+      "sha256": "1a5b9d0e134e2b43751f3de762210fbee98a778cdeba89b03e12ca134c1aa782"
+    },
+    "types/native-print.d.ts": {
+      "bytes": 2110,
+      "sha256": "a5a9421f86bf05464d93cf8bd92d52c6528e51d6325cfb96b92d95847b6eb1eb"
+    },
+    "types/native-profiles.d.ts": {
+      "bytes": 6421,
+      "sha256": "9c38ea66325cd14a3e6e22dce23cb898357891725648d486ec0ea1948da348f9"
+    },
+    "types/native-sequence-activation.d.ts": {
+      "bytes": 374,
+      "sha256": "55cad46fcadea999d4f8f7b0bae73a140b443a5b1f7eccfbcbe6799d573773e6"
+    },
+    "types/native-sequence-blank-lines.d.ts": {
+      "bytes": 444,
+      "sha256": "bc3144686fa5e3600428d2d1b1e80c651c0e3fd2e7823e869edb8ced4dfcc7d6"
+    },
+    "types/native-sequence-candidate.d.ts": {
+      "bytes": 622,
+      "sha256": "3f13a2715d3a3e43477a73bda4f8b14fe40d9852f6c578d355494f631ee47a56"
+    },
+    "types/native-sequence-caption-border.d.ts": {
+      "bytes": 556,
+      "sha256": "84a0e2a81ce17acff10784f528f87ecb43311a7aa38e77fcb694832429549083"
+    },
+    "types/native-sequence-caption-columns.d.ts": {
+      "bytes": 2274,
+      "sha256": "c43b20385b5ee26e3a3fb0dcebebb045f5b258a0612e6393bcf5f55f46e696af"
+    },
+    "types/native-sequence-caption-frame.d.ts": {
+      "bytes": 487,
+      "sha256": "0e2fc768caac6004d2ecc0e40a18ec9499356f6aed84378b05229969bd47cbec"
+    },
+    "types/native-sequence-caption-ink.d.ts": {
+      "bytes": 1844,
+      "sha256": "5b70132ff3e2e404427cd32eed8e80c5d75fa2f4d618cf608be7e38723cd4dda"
+    },
+    "types/native-sequence-caption-lane.d.ts": {
+      "bytes": 678,
+      "sha256": "0f07a8cde663935f5e04219e9f94c4ad16ec5422cb5dd72424d5d7f366262bbc"
+    },
+    "types/native-sequence-caption-messages.d.ts": {
+      "bytes": 1524,
+      "sha256": "6cb247ba0e2bf71294e6c72be1415bcbca52eb3892c3eb68a39cd254fcac6b32"
+    },
+    "types/native-sequence-caption-repair.d.ts": {
+      "bytes": 366,
+      "sha256": "1e1fc43231b80e1fd1f4fbc94f17f557a0876cc0d4acd0cab1a14238ae8808b1"
+    },
+    "types/native-sequence-caption.d.ts": {
+      "bytes": 1119,
+      "sha256": "e0ccb6cb436d38aee4fc8028ebf9f59c5045fa98c406b4e2906b426b247c56a4"
+    },
+    "types/native-sequence-frame-ink.d.ts": {
+      "bytes": 516,
+      "sha256": "08510064ebb702a5ff1df0148af9921aa05420ab27dba6b054ac9e15c5d4115e"
+    },
+    "types/native-sequence-height.d.ts": {
+      "bytes": 2873,
+      "sha256": "16d5cd0581b15625e0994fe509b7653907d5ab861bdef3b01ea5ed5e55c904ca"
+    },
+    "types/native-sequence-identifier.d.ts": {
+      "bytes": 1062,
+      "sha256": "7a6d29849b01695e3a5e5799ab58def98e9149e8c074313a282f828cfa0261d4"
+    },
+    "types/native-sequence-message-clearance.d.ts": {
+      "bytes": 2465,
+      "sha256": "6438a2e320e5255ea352c637b945b209666edb9a7c7cc1374c7b17845be104d7"
+    },
+    "types/native-sequence-participants.d.ts": {
+      "bytes": 1340,
+      "sha256": "c0d5e7d700a045ab1dc99f333492bbd5ddef92be46a11f3d2d369e97fa11e57a"
+    },
+    "types/native-sequence-readability.d.ts": {
+      "bytes": 381,
+      "sha256": "461b0a2c4d61b9d31ce8639be2b84fd6c0c31b2876291d1e338eb88b837f1150"
+    },
+    "types/native-sequence-reading.d.ts": {
+      "bytes": 452,
+      "sha256": "abc79cba1afd3b3414ee53bd3cd98284e5c89bf7f657efcc8ae75d360af0a455"
+    },
+    "types/native-sequence-self-clearance.d.ts": {
+      "bytes": 1719,
+      "sha256": "aad2e005f43cf1cd1000b8da9f19c10f635d9c7b50f127499f38054542359a7f"
+    },
+    "types/native-sequence-self-label.d.ts": {
+      "bytes": 1870,
+      "sha256": "09f93f8100e540777aa1186656318d755c1f0370db438f5027d4b0eaf2b6d96e"
+    },
+    "types/native-sequence-tab-clearance.d.ts": {
+      "bytes": 811,
+      "sha256": "1be3d8af2bb7c5445479a5e880b5e4214b90779078b8ab902807a08faec8213b"
+    },
+    "types/native-sequence-tabs.d.ts": {
+      "bytes": 1390,
+      "sha256": "9b8dc12e476fc71bd2ddd52285e329e75f6ba8b5c08bd8d52b143c3190aa7a0a"
+    },
+    "types/native-sequence.d.ts": {
+      "bytes": 1506,
+      "sha256": "4c83018063d17414b0c0cb16bd598729a241be38352aaec405f90cee9d38cb07"
+    },
+    "types/native-state-geometry.d.ts": {
+      "bytes": 1326,
+      "sha256": "ecf49fbe27df28a17737e573909b36306d23f4f11addd069f78db9aac838e121"
+    },
+    "types/native-state-label-background.d.ts": {
+      "bytes": 352,
+      "sha256": "605f5607c20c1b789a34611d523c72880e5aa72bdefcbbacd07866d04cab58aa"
+    },
+    "types/native-state-labels.d.ts": {
+      "bytes": 649,
+      "sha256": "3ea0440c8d61730d51cb1060106a03888621d2e0649ffe11d1fc9fea744db80e"
+    },
+    "types/native-state-reading.d.ts": {
+      "bytes": 542,
+      "sha256": "ffaa62aa8fdef77fb9f42ac37b1d1b512e16a0ac5e92d6026ee08f1eb0a9d523"
+    },
+    "types/native-state-terminals.d.ts": {
+      "bytes": 1656,
+      "sha256": "a6ee129bc57b993093f58be2b69a40fe3f2db1f64ba78268fc569cb0532b134c"
+    },
+    "types/native-state.d.ts": {
+      "bytes": 881,
+      "sha256": "657b6ce9ed5ad3f2007751653d3a8686c6f1ea456f55e4fd3435527f50740da3"
+    },
+    "types/native-theme.d.ts": {
+      "bytes": 2807,
+      "sha256": "1413848ada09a9b760a08b7d3221a7585b81de60a446e440de0c033cfc3a6404"
+    },
+    "types/native-timeline-title.d.ts": {
+      "bytes": 318,
+      "sha256": "dceec5cdc0ff470d05f7acdd863f0fc0062222e1af960b6c213f45f26987bb24"
+    },
+    "types/native-trials.d.ts": {
+      "bytes": 2231,
+      "sha256": "9f4e2cca60b91e403974fda84a47808781c8d57069be1c5a8923fdde682c8cde"
+    },
+    "types/output.d.ts": {
+      "bytes": 1656,
+      "sha256": "81caf8ae8b9ba7b8e63d54c254adb3769cb72ef9c603c9bd9438fd36fc9d710b"
+    },
+    "types/paper/index.d.ts": {
+      "bytes": 1407,
+      "sha256": "274825ce7f145b10b520176b2806397feb400ea52684eb713ef61d291a73500c"
+    },
+    "types/request.d.ts": {
+      "bytes": 1082,
+      "sha256": "25691913279a8d08822dea734427f40cd7d64441dd608eba97b845921fa4ea75"
+    },
+    "types/standard-diagram.d.ts": {
+      "bytes": 9371,
+      "sha256": "0a77a9b2814597edde6b60afb679ad641453de61463798e14c365c95bb6cc2f0"
+    },
+    "types/surimono-bridge.d.ts": {
+      "bytes": 1334,
+      "sha256": "0d23176b1560a0857bfa81589f229ff50ec3bac69c2b5a14a7b45c4f36a4ba22"
+    },
+    "types/theme/fonts.d.ts": {
+      "bytes": 452,
+      "sha256": "0b06ea58f5eb72ef0a86f73234f73cef0952c1ae7e961fef28f2f563ca3393f1"
+    },
+    "types/theme/glyph-probe.d.ts": {
+      "bytes": 257,
+      "sha256": "5071c2eeebb358c7248f1e78805a7c43540edfc49d8e68a464beaa112fe68372"
+    },
+    "types/theme/glyphs.d.ts": {
+      "bytes": 1122,
+      "sha256": "63be03e03df8f691e54d9d12d5564badbaa898c304c66f7b7f9003af1db5fc0c"
+    },
+    "types/theme/index.d.ts": {
+      "bytes": 371,
+      "sha256": "4c5e04e5b696c410def34c99b0023400cf42101678da53465dd8952d6d9fcaa6"
+    },
+    "types/theme/presets.d.ts": {
+      "bytes": 4357,
+      "sha256": "c4fea4a7c79dd070e97ec1d537c8d386f84a83a630ad0ca20ff2ce9b4f0a5473"
+    },
+    "types/theme/probe-font-data.d.ts": {
+      "bytes": 1999,
+      "sha256": "8f5a5c2f327076fc1fd989014fffe55afb68e1273f21d913ac1a8a0d51b6da11"
+    },
+    "types/theme/readability.d.ts": {
+      "bytes": 287,
+      "sha256": "a459867bfa501c8e6fc656d14a7cb55c270c63268f1330e4e5a1802d6229aaa6"
+    },
+    "types/theme/styles.d.ts": {
+      "bytes": 823,
+      "sha256": "55e7ac4dd9e783bcc475a2d388dffb3b63b2dc1490356e9039c4af734b91640a"
+    },
+    "types/theme/types.d.ts": {
+      "bytes": 2356,
+      "sha256": "66bba9b71296c677a94d440066ca741b49a771c0547d4e00e21296e6ce86072c"
+    },
+    "types/theme/validation.d.ts": {
+      "bytes": 556,
+      "sha256": "0fefd91a17dbf0c89ff75f720d5ae6b83b26bb27d9e1ef1077b1858391c7ca0f"
+    },
+    "zugumi.js": {
+      "bytes": 535587,
+      "sha256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+    }
+  },
+  "distributionModes": {
+    "beautiful-1.1.3.js": "100644",
+    "index.js": "100644",
+    "surimono-bridge.js": "100644",
+    "types/array-validation.d.ts": "100644",
+    "types/browser.d.ts": "100644",
+    "types/c4-authored-captions.d.ts": "100644",
+    "types/c4-boundaries.d.ts": "100644",
+    "types/c4-geometry.d.ts": "100644",
+    "types/c4-occurrence-routes.d.ts": "100644",
+    "types/c4-occurrences.d.ts": "100644",
+    "types/c4-routes.d.ts": "100644",
+    "types/c4-source.d.ts": "100644",
+    "types/cancel.d.ts": "100644",
+    "types/candidate.d.ts": "100644",
+    "types/contract.d.ts": "100644",
+    "types/engines/class-labels.d.ts": "100644",
+    "types/engines/class-reflow.d.ts": "100644",
+    "types/engines/er-branch-reflow.d.ts": "100644",
+    "types/engines/er-cell-padding.d.ts": "100644",
+    "types/engines/er-cycle-reflow.d.ts": "100644",
+    "types/engines/er-four-table-reflow.d.ts": "100644",
+    "types/engines/er-record-graph.d.ts": "100644",
+    "types/engines/er-reflow.d.ts": "100644",
+    "types/engines/gantt-labels.d.ts": "100644",
+    "types/engines/git-labels.d.ts": "100644",
+    "types/engines/html-label.d.ts": "100644",
+    "types/engines/index.d.ts": "100644",
+    "types/engines/journey-labels.d.ts": "100644",
+    "types/engines/native-paint.d.ts": "100644",
+    "types/engines/native-svg.d.ts": "100644",
+    "types/engines/official.d.ts": "100644",
+    "types/engines/presentation.d.ts": "100644",
+    "types/engines/source.d.ts": "100644",
+    "types/engines/svg-geometry.d.ts": "100644",
+    "types/engines/svg.d.ts": "100644",
+    "types/engines/timeline-labels.d.ts": "100644",
+    "types/engines/types.d.ts": "100644",
+    "types/font-registration.d.ts": "100644",
+    "types/fonts.d.ts": "100644",
+    "types/index.d.ts": "100644",
+    "types/layout/balance.d.ts": "100644",
+    "types/layout/bypass-lanes.d.ts": "100644",
+    "types/layout/component-layout.d.ts": "100644",
+    "types/layout/connected-frames.d.ts": "100644",
+    "types/layout/decision-fit.d.ts": "100644",
+    "types/layout/elbow-clearance.d.ts": "100644",
+    "types/layout/fold-blocks.d.ts": "100644",
+    "types/layout/fold-components.d.ts": "100644",
+    "types/layout/fold-lanes.d.ts": "100644",
+    "types/layout/fold-policy.d.ts": "100644",
+    "types/layout/fold-return.d.ts": "100644",
+    "types/layout/folding.d.ts": "100644",
+    "types/layout/geometry.d.ts": "100644",
+    "types/layout/graph.d.ts": "100644",
+    "types/layout/hierarchy.d.ts": "100644",
+    "types/layout/horizontal-fit.d.ts": "100644",
+    "types/layout/independent-frames.d.ts": "100644",
+    "types/layout/index.d.ts": "100644",
+    "types/layout/measure.d.ts": "100644",
+    "types/layout/merge-rails.d.ts": "100644",
+    "types/layout/orthogonal.d.ts": "100644",
+    "types/layout/packing.d.ts": "100644",
+    "types/layout/place.d.ts": "100644",
+    "types/layout/plugin.d.ts": "100644",
+    "types/layout/ports.d.ts": "100644",
+    "types/layout/print-assessment.d.ts": "100644",
+    "types/layout/print-fit.d.ts": "100644",
+    "types/layout/rank-order.d.ts": "100644",
+    "types/layout/returns.d.ts": "100644",
+    "types/layout/rhythm.d.ts": "100644",
+    "types/layout/router.d.ts": "100644",
+    "types/layout/self-loop-layout.d.ts": "100644",
+    "types/layout/serial-combinations.d.ts": "100644",
+    "types/layout/serial-enclosures.d.ts": "100644",
+    "types/layout/serial-frames.d.ts": "100644",
+    "types/layout/serial-pack.d.ts": "100644",
+    "types/layout/serial-ranks.d.ts": "100644",
+    "types/layout/serial-routing.d.ts": "100644",
+    "types/layout/serial-text.d.ts": "100644",
+    "types/layout/spatial.d.ts": "100644",
+    "types/layout/straight-captions.d.ts": "100644",
+    "types/layout/svg.d.ts": "100644",
+    "types/layout/symbols.d.ts": "100644",
+    "types/layout/types.d.ts": "100644",
+    "types/manuscript-options.d.ts": "100644",
+    "types/native-chart-profiles.d.ts": "100644",
+    "types/native-class-padding.d.ts": "100644",
+    "types/native-class-title.d.ts": "100644",
+    "types/native-er-branch.d.ts": "100644",
+    "types/native-er-cell-space.d.ts": "100644",
+    "types/native-er-clearance.d.ts": "100644",
+    "types/native-er-comments.d.ts": "100644",
+    "types/native-er-cycle.d.ts": "100644",
+    "types/native-er-four-table.d.ts": "100644",
+    "types/native-er-padding.d.ts": "100644",
+    "types/native-er-record-graph.d.ts": "100644",
+    "types/native-er-single-table.d.ts": "100644",
+    "types/native-er-title.d.ts": "100644",
+    "types/native-er-visibility.d.ts": "100644",
+    "types/native-er.d.ts": "100644",
+    "types/native-label-readability.d.ts": "100644",
+    "types/native-marker-ink.d.ts": "100644",
+    "types/native-orientation.d.ts": "100644",
+    "types/native-paper.d.ts": "100644",
+    "types/native-print.d.ts": "100644",
+    "types/native-profiles.d.ts": "100644",
+    "types/native-sequence-activation.d.ts": "100644",
+    "types/native-sequence-blank-lines.d.ts": "100644",
+    "types/native-sequence-candidate.d.ts": "100644",
+    "types/native-sequence-caption-border.d.ts": "100644",
+    "types/native-sequence-caption-columns.d.ts": "100644",
+    "types/native-sequence-caption-frame.d.ts": "100644",
+    "types/native-sequence-caption-ink.d.ts": "100644",
+    "types/native-sequence-caption-lane.d.ts": "100644",
+    "types/native-sequence-caption-messages.d.ts": "100644",
+    "types/native-sequence-caption-repair.d.ts": "100644",
+    "types/native-sequence-caption.d.ts": "100644",
+    "types/native-sequence-frame-ink.d.ts": "100644",
+    "types/native-sequence-height.d.ts": "100644",
+    "types/native-sequence-identifier.d.ts": "100644",
+    "types/native-sequence-message-clearance.d.ts": "100644",
+    "types/native-sequence-participants.d.ts": "100644",
+    "types/native-sequence-readability.d.ts": "100644",
+    "types/native-sequence-reading.d.ts": "100644",
+    "types/native-sequence-self-clearance.d.ts": "100644",
+    "types/native-sequence-self-label.d.ts": "100644",
+    "types/native-sequence-tab-clearance.d.ts": "100644",
+    "types/native-sequence-tabs.d.ts": "100644",
+    "types/native-sequence.d.ts": "100644",
+    "types/native-state-geometry.d.ts": "100644",
+    "types/native-state-label-background.d.ts": "100644",
+    "types/native-state-labels.d.ts": "100644",
+    "types/native-state-reading.d.ts": "100644",
+    "types/native-state-terminals.d.ts": "100644",
+    "types/native-state.d.ts": "100644",
+    "types/native-theme.d.ts": "100644",
+    "types/native-timeline-title.d.ts": "100644",
+    "types/native-trials.d.ts": "100644",
+    "types/output.d.ts": "100644",
+    "types/paper/index.d.ts": "100644",
+    "types/request.d.ts": "100644",
+    "types/standard-diagram.d.ts": "100644",
+    "types/surimono-bridge.d.ts": "100644",
+    "types/theme/fonts.d.ts": "100644",
+    "types/theme/glyph-probe.d.ts": "100644",
+    "types/theme/glyphs.d.ts": "100644",
+    "types/theme/index.d.ts": "100644",
+    "types/theme/presets.d.ts": "100644",
+    "types/theme/probe-font-data.d.ts": "100644",
+    "types/theme/readability.d.ts": "100644",
+    "types/theme/styles.d.ts": "100644",
+    "types/theme/types.d.ts": "100644",
+    "types/theme/validation.d.ts": "100644",
+    "zugumi.js": "100644"
+  },
+  "fileCount": 154,
+  "declarationCount": 150,
+  "bundleAuditSHA256": "9f6ea8cd17cfd47142527f470ee40f22520012b0ba7a4c70638dc63225c5ffd5"
+}

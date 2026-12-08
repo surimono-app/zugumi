@@ -1,0 +1,107 @@
+{
+  "kind": "rc39-public-source-equivalence",
+  "passed": true,
+  "version": "0.1.0-rc.39",
+  "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+  "publicSourceCommit": "6c7ccfb0dd962f0cf78210da69df93ec1a88e26a",
+  "acceptedLocalSourceCommit": "f3b85a93c10a3c7a8e3c64882da81c38b5c4276d",
+  "acceptedSourceTreeSHA": "48a2f3ff16a257f40d27c879cef82e32c15fce99",
+  "publicSourceTreeSHA": "48a2f3ff16a257f40d27c879cef82e32c15fce99",
+  "freshGitHubFetch": true,
+  "completeTreeAndModesEqual": true,
+  "additionalPublicSourceBuildPerformed": false,
+  "commands": [
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/784c2f156cb9/zugumi",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "returncode": 0,
+      "stdout": "https://github.com/surimono-app/zugumi.git\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/784c2f156cb9/zugumi",
+        "fetch",
+        "--no-tags",
+        "origin",
+        "main"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "From https://github.com/surimono-app/zugumi\n * branch            main       -> FETCH_HEAD\n   c53712e..6c7ccfb  main       -> origin/main\n"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/784c2f156cb9/zugumi",
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "6c7ccfb0dd962f0cf78210da69df93ec1a88e26a\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/784c2f156cb9/zugumi",
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "returncode": 0,
+      "stdout": "6c7ccfb0dd962f0cf78210da69df93ec1a88e26a\trefs/heads/main\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/784c2f156cb9/zugumi",
+        "rev-parse",
+        "f3b85a93c10a3c7a8e3c64882da81c38b5c4276d^{tree}"
+      ],
+      "returncode": 0,
+      "stdout": "48a2f3ff16a257f40d27c879cef82e32c15fce99\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/784c2f156cb9/zugumi",
+        "rev-parse",
+        "6c7ccfb0dd962f0cf78210da69df93ec1a88e26a^{tree}"
+      ],
+      "returncode": 0,
+      "stdout": "48a2f3ff16a257f40d27c879cef82e32c15fce99\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/784c2f156cb9/zugumi",
+        "diff-tree",
+        "--no-commit-id",
+        "--raw",
+        "-r",
+        "f3b85a93c10a3c7a8e3c64882da81c38b5c4276d",
+        "6c7ccfb0dd962f0cf78210da69df93ec1a88e26a"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "kind": "rc39-proof-visual-review",
+  "version": "0.1.0-rc.39",
+  "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+  "acceptanceSHA256": "ab2548609fb91a65634f6537dd4b86b96f5d95c069a28a644b5cc6f4ab22c391",
+  "reportSHA256": "2162e4a7eb3e6e97fb303a6a36290b211647e61a4f5d013ad2f36b186ee6a57b",
+  "proofsSHA256": "d4a4853ce8a49e184864f54863dc6c2f51dae02958c423c3ea5be381056d63d1",
+  "paper": "A4",
+  "pdfFile": "proof-A4.pdf",
+  "pdfSHA256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+  "passed": true,
+  "openedEachPageIndividually": true,
+  "actualFinalPDFRasterBindingChecked": true,
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false,
+  "method": "Each final page raster was opened individually and inspected; measurements are from the accepted saved drawings.",
+  "pages": [
+    {
+      "paper": "A4",
+      "page": 1,
+      "image": "proof-A4-1.png",
+      "imageSHA256": "e26466287cae28fec5f4ecaaf366b24a616ef7e25da6823ac63551064e002575",
+      "pdfSHA256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+      "specimen": "self-scaled-sumikei",
+      "drawingBrowser": "chromium",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "af7e34469d23a27f2b373a062690271c12bfcddbeeb78c325d6e168aaf5efa1e",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "The Japanese participant names remain readable in their two-line boxes, and the complete sequence stays within the page margins.",
+        "InventoryTransactionReady and InventoryTransactionResult are readable as whole labels between the activation and the right frame boundary.",
+        "The solid and dashed self-arrows sit below their labels; their return arrowheads remain visible at the activation.",
+        "The two-line OrderService condition, loop tab, reserve/reserved messages and complete return remain visible without page-edge clipping."
+      ]
+    },
+    {
+      "paper": "A4",
+      "page": 2,
+      "image": "proof-A4-2.png",
+      "imageSHA256": "39191793af0e030c5bff3d428d343f08c999aaa9dc2e84d2da934bfcdcea18f5",
+      "pdfSHA256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+      "specimen": "self-scaled-benigara",
+      "drawingBrowser": "chromium",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "95049031abb4e9314d18ff214090573af9af0f0b6da1a7cdf3a8865c4ccba44d",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "The Benigara brown rules and light fills remain distinct, and the serif Japanese participant names and condition text are readable.",
+        "Both long self-message labels have clear horizontal room and remain separate from the solid and dashed loop curves.",
+        "The loop keyword sits inside its tab, while the two-line condition stays inside the surrounding fragment.",
+        "The forward and return arrowheads, activations and all six lifelines remain visible; the page header and footer are intact."
+      ]
+    },
+    {
+      "paper": "A4",
+      "page": 3,
+      "image": "proof-A4-3.png",
+      "imageSHA256": "3a0b64419780a815e62b095324cfb280cd6b978af15a5541779bda4a1c6c4a21",
+      "pdfSHA256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+      "specimen": "er-horizontal-gutters",
+      "drawingBrowser": "chromium",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "svgSHA256": "7f2536ee429a043b7ca3f023ed25d2f6a286c503601dc651dcc8d9284f534641",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "All three ER tables and both relationships are visible within the A4 width; no table is cut off at the page edge.",
+        "paymentattemptidentifier is visible on one line inside its name column. The retained A4 column gutters are compact, but the identifier and adjacent PK remain distinguishable.",
+        "The PAYMENT_ATTEMPT comment is readable over five lines; the PURCHASE and CUSTOMER comments and naturally wrapped identifiers remain inside their rows.",
+        "The requests and belongs captions, open circles, crow-foot marks and short cardinality bars are visible along the two connecting routes."
+      ]
+    },
+    {
+      "paper": "A4",
+      "page": 4,
+      "image": "proof-A4-4.png",
+      "imageSHA256": "bf675252af2b4f8e04d934a918d6f6a5c55f6aa89067a8a4a879655506525125",
+      "pdfSHA256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+      "specimen": "keyword-tab",
+      "drawingBrowser": "chromium",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "48db2f1aa2d69476aabb0facb6373be765726b78d914f9e75e1bba7eb26f2eb2",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "The loop keyword, including the descender of p, is visibly contained within the tab and clears its lower outline and clipped corner.",
+        "All six Japanese participant headings remain readable on one line within their boxes.",
+        "The OrderService condition is readable over two lines, and both long self-message labels remain clear of their solid and dashed curves.",
+        "The surrounding frame, reserve/reserved arrows and complete return are fully visible, with no content clipped by the A4 page."
+      ]
+    },
+    {
+      "paper": "A4",
+      "page": 5,
+      "image": "proof-A4-5.png",
+      "imageSHA256": "1e359bb51346a49d6f0725082207ac18e9a91d6312ef4039a8824371c46b5185",
+      "pdfSHA256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+      "specimen": "self-scaled-sumikei",
+      "drawingBrowser": "webkit",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "0aa540f86c6870dd72b4f0b5f99f468e5f37eba99479ed095f1d20a9062ad854",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "The WebKit Sumikei drawing keeps readable two-line participant headings and a complete loop frame within the page margins.",
+        "InventoryTransactionReady and InventoryTransactionResult remain whole and readable, with space before the right activation and frame boundary.",
+        "The solid and dashed self-arrows remain below their respective labels, with visible arrowheads and separate return strokes.",
+        "The condition, check, reserve, reserved and complete labels are visible; no substituted glyph boxes or page-edge truncation are apparent."
+      ]
+    },
+    {
+      "paper": "A4",
+      "page": 6,
+      "image": "proof-A4-6.png",
+      "imageSHA256": "bc297a72a18e14d0d78e7c21dc867494eef6f7aa2423d77bd0996fb2ab03644e",
+      "pdfSHA256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+      "specimen": "self-scaled-benigara",
+      "drawingBrowser": "webkit",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "d5542d8a154c615b3ebe7fb5eb49f3107cb1503eab877cd2931998cd6a07d159",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "The WebKit Benigara drawing retains readable serif Japanese headings, pale participant fills and distinct brown strokes.",
+        "Both self-message labels remain readable in the available horizontal lane, without visible contact with their loop curves.",
+        "The two-line condition and loop keyword remain inside their respective frame and tab boundaries.",
+        "Activations, solid and dashed arrows, all lifelines and the final return remain intact, with the page header and footer visible."
+      ]
+    },
+    {
+      "paper": "A4",
+      "page": 7,
+      "image": "proof-A4-7.png",
+      "imageSHA256": "8dc530477597858cd7a39e8a1dc69cdc7e754a22ea7e6c4f3d97aa0477165e70",
+      "pdfSHA256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+      "specimen": "er-horizontal-gutters",
+      "drawingBrowser": "webkit",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "svgSHA256": "d8bcf4252f44cc4b3684dcfe130d9907444cd9bba84779ff7c22646862bf9a40",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "The WebKit ER drawing shows all three complete tables within the A4 margins, including both rows of PURCHASE.",
+        "The unbroken paymentattemptidentifier is visible on one line, with its adjacent type, PK and comment columns distinguishable in the retained compact A4 layout.",
+        "The PAYMENT_ATTEMPT comment remains readable over five lines, and the CUSTOMER and PURCHASE comments stay inside their own row boxes.",
+        "The requests and belongs labels and all visible cardinality symbols are intact; no relationship or table edge is clipped by the page."
+      ]
+    },
+    {
+      "paper": "A4",
+      "page": 8,
+      "image": "proof-A4-8.png",
+      "imageSHA256": "0593d3ad2516d28043ff8e018d9c0273ec3aedf9d2647a3654b0418d8d4c8f7d",
+      "pdfSHA256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+      "specimen": "keyword-tab",
+      "drawingBrowser": "webkit",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "fe309e5c02b63af37b9e2273060092b20e702abcf2667acc83c0c2c0effde723",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "passed": true,
+      "observations": [
+        "The WebKit loop tab visibly contains the full keyword and its p descender, leaving space above the lower outline and slanted corner.",
+        "The six participant headings remain legible on single lines, and the condition remains readable on two lines inside the fragment.",
+        "The long ready/result self-message labels remain separate from the solid and dashed self-arrows, whose arrowheads are visible at the activation.",
+        "The surrounding frame, reserve/reserved messages, final complete return and all lifelines remain fully visible within the page."
+      ]
+    }
+  ]
+}

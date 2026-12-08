@@ -1,0 +1,31 @@
+{
+  "kind": "rc39-er-font-contract-check",
+  "bodyAndHeadingMinimumPt": 8,
+  "relationshipLabelMinimumPt": 7.5,
+  "classification": "separate-role-minimums",
+  "roundingException": false,
+  "sourceFilesSHA256": {
+    "docs/api.md": "59e0694827d3995957ed951862d1bde74e3dee2360967c5f752c0ee1a07fb91a",
+    "docs/layout-recipes.md": "f68d0dbdca444367068c864d438382fc85fcc7a0b3b62393bbbffe4a71d0798f",
+    "src/theme/presets.ts": "0b30e3fc1734002ce9cdb97a7e41e5ba35a46232c0c5505b3f53a6b0d986fb52",
+    "src/native-print.ts": "b144926032d00103419f81e5af1119292832cbf91c256d4137bede7257f16db3",
+    "src/request.ts": "3abec5101b7a7591f2e016015a790aaf91c65d35654430951aec59c59dcfc752"
+  },
+  "observations": {
+    "chromium": {
+      "minimumTableTextPt": 8.391018446242562,
+      "minimumAllTextPt": 7.831617216493059,
+      "minimumRelationshipLabelTextPt": 7.831617216493059,
+      "bodyMinimumMet": true,
+      "relationshipMinimumMet": true
+    },
+    "webkit": {
+      "minimumTableTextPt": 8.419580835151304,
+      "minimumAllTextPt": 7.858275446141219,
+      "minimumRelationshipLabelTextPt": 7.858275446141219,
+      "bodyMinimumMet": true,
+      "relationshipMinimumMet": true
+    }
+  },
+  "scope": "Only the A5 plannedScale 0.8 density experiment. These values are not the standard-scale selected RC39 proof measurements."
+}

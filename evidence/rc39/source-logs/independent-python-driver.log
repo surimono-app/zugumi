@@ -1,0 +1,12 @@
+fatal: bad object 0000000000000000000000000000000000000000
+{
+  "passed": true,
+  "discoveredTests": 956,
+  "selectedTests": 909,
+  "testsRun": 909,
+  "successfulTests": 909,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "sourceAndDistributionUnchanged": true
+}

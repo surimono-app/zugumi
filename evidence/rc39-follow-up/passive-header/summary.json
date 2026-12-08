@@ -1,0 +1,281 @@
+{
+  "kind": "passive-participant-header-experiment",
+  "developmentOnly": true,
+  "productionAcceptance": false,
+  "publicRendererIntegration": false,
+  "baselineVersion": "0.1.0-rc.39",
+  "baselineCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+  "passed": true,
+  "browserCases": 24,
+  "positiveCases": 4,
+  "refusalCases": 20,
+  "directControls": 56,
+  "validation": {
+    "typecheck": "passed",
+    "biome": "passed: 3 implementation/probe files, no warnings",
+    "savedSVG": "reopened via file URL in Chromium and WebKit",
+    "printPDF": false,
+    "macOSWKWebView": false,
+    "physicalPaper": false
+  },
+  "results": {
+    "chromium-sumikei-A5-0.75-auto": {
+      "baselineVersion": "0.1.0-rc.39",
+      "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "contactsBefore": 6,
+      "contactsAfter": 0,
+      "declaredWidthPt": 331.05267333984375,
+      "measuredWidthBeforePt": 331.04296875,
+      "measuredWidthAfterPt": 331.04296875,
+      "measuredHeightBeforePt": 314.4375,
+      "measuredHeightAfterPt": 338.0625,
+      "addedHeightPt": 23.625,
+      "minTextBeforePt": 8.999736170961217,
+      "minTextAfterPt": 8.999736170961217,
+      "raisedHeader": "P4",
+      "headerShiftSvgPx": -42,
+      "extension": [
+        {
+          "owner": "P4",
+          "x1": 475.8445182304141,
+          "x2": 475.8445182304141,
+          "y1": -4,
+          "y2": 38
+        }
+      ],
+      "newInkPairs": [],
+      "checks": {
+        "idsUnique": true,
+        "sourceAndOwnedEvents": true,
+        "contactReduction": true,
+        "noNewInkPairs": true,
+        "textAndAppearance": true,
+        "eventTimes": true,
+        "actorRows": true,
+        "frameMembers": true,
+        "fragmentRows": true,
+        "outerWidth": true,
+        "physicalType": true,
+        "withinA5Height": true
+      },
+      "normalizationChecks": {
+        "source": true,
+        "contacts": true,
+        "textAndAppearance": true,
+        "eventTimes": true,
+        "width": true,
+        "height": true,
+        "physicalType": true
+      },
+      "beforeSVGFile": "chromium/svg/sumikei-A5-0.75-auto-before.svg",
+      "afterSVGFile": "chromium/svg/sumikei-A5-0.75-auto-after.svg",
+      "participantOrderLeftToRight": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "participantOrderPreserved": true
+    },
+    "chromium-benigara-A5-0.75-auto": {
+      "baselineVersion": "0.1.0-rc.39",
+      "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "contactsBefore": 6,
+      "contactsAfter": 0,
+      "declaredWidthPt": 334.488188976378,
+      "measuredWidthBeforePt": 334.4765625,
+      "measuredWidthAfterPt": 334.4765625,
+      "measuredHeightBeforePt": 298.76953125,
+      "measuredHeightAfterPt": 322.16015625,
+      "addedHeightPt": 23.390625,
+      "minTextBeforePt": 9.160560719075102,
+      "minTextAfterPt": 9.160394003176219,
+      "raisedHeader": "P4",
+      "headerShiftSvgPx": -42,
+      "extension": [
+        {
+          "owner": "P4",
+          "x1": 486.6625941008519,
+          "x2": 486.6625941008519,
+          "y1": -4,
+          "y2": 38
+        }
+      ],
+      "newInkPairs": [],
+      "checks": {
+        "idsUnique": true,
+        "sourceAndOwnedEvents": true,
+        "contactReduction": true,
+        "noNewInkPairs": true,
+        "textAndAppearance": true,
+        "eventTimes": true,
+        "actorRows": true,
+        "frameMembers": true,
+        "fragmentRows": true,
+        "outerWidth": true,
+        "physicalType": true,
+        "withinA5Height": true
+      },
+      "normalizationChecks": {
+        "source": true,
+        "contacts": true,
+        "textAndAppearance": true,
+        "eventTimes": true,
+        "width": true,
+        "height": true,
+        "physicalType": true
+      },
+      "beforeSVGFile": "chromium/svg/benigara-A5-0.75-auto-before.svg",
+      "afterSVGFile": "chromium/svg/benigara-A5-0.75-auto-after.svg",
+      "participantOrderLeftToRight": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "participantOrderPreserved": true
+    },
+    "webkit-sumikei-A5-0.75-auto": {
+      "baselineVersion": "0.1.0-rc.39",
+      "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "contactsBefore": 6,
+      "contactsAfter": 0,
+      "declaredWidthPt": 331.05267333984375,
+      "measuredWidthBeforePt": 331.04296875,
+      "measuredWidthAfterPt": 331.04296875,
+      "measuredHeightBeforePt": 314.4375,
+      "measuredHeightAfterPt": 338.0625,
+      "addedHeightPt": 23.625,
+      "minTextBeforePt": 8.999736170961217,
+      "minTextAfterPt": 8.999736170961217,
+      "raisedHeader": "P4",
+      "headerShiftSvgPx": -42,
+      "extension": [
+        {
+          "owner": "P4",
+          "x1": 475.40873693766866,
+          "x2": 475.40873693766866,
+          "y1": -4,
+          "y2": 38
+        }
+      ],
+      "newInkPairs": [],
+      "checks": {
+        "idsUnique": true,
+        "sourceAndOwnedEvents": true,
+        "contactReduction": true,
+        "noNewInkPairs": true,
+        "textAndAppearance": true,
+        "eventTimes": true,
+        "actorRows": true,
+        "frameMembers": true,
+        "fragmentRows": true,
+        "outerWidth": true,
+        "physicalType": true,
+        "withinA5Height": true
+      },
+      "normalizationChecks": {
+        "source": true,
+        "contacts": true,
+        "textAndAppearance": true,
+        "eventTimes": true,
+        "width": true,
+        "height": true,
+        "physicalType": true
+      },
+      "beforeSVGFile": "webkit/svg/sumikei-A5-0.75-auto-before.svg",
+      "afterSVGFile": "webkit/svg/sumikei-A5-0.75-auto-after.svg",
+      "participantOrderLeftToRight": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "participantOrderPreserved": true
+    },
+    "webkit-benigara-A5-0.75-auto": {
+      "baselineVersion": "0.1.0-rc.39",
+      "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "contactsBefore": 6,
+      "contactsAfter": 0,
+      "declaredWidthPt": 334.488188976378,
+      "measuredWidthBeforePt": 334.4765625,
+      "measuredWidthAfterPt": 334.4765625,
+      "measuredHeightBeforePt": 298.76953125,
+      "measuredHeightAfterPt": 322.16015625,
+      "addedHeightPt": 23.390625,
+      "minTextBeforePt": 9.160560719075102,
+      "minTextAfterPt": 9.160394003176219,
+      "raisedHeader": "P4",
+      "headerShiftSvgPx": -42,
+      "extension": [
+        {
+          "owner": "P4",
+          "x1": 486.32203640959847,
+          "x2": 486.32203640959847,
+          "y1": -4,
+          "y2": 38
+        }
+      ],
+      "newInkPairs": [],
+      "checks": {
+        "idsUnique": true,
+        "sourceAndOwnedEvents": true,
+        "contactReduction": true,
+        "noNewInkPairs": true,
+        "textAndAppearance": true,
+        "eventTimes": true,
+        "actorRows": true,
+        "frameMembers": true,
+        "fragmentRows": true,
+        "outerWidth": true,
+        "physicalType": true,
+        "withinA5Height": true
+      },
+      "normalizationChecks": {
+        "source": true,
+        "contacts": true,
+        "textAndAppearance": true,
+        "eventTimes": true,
+        "width": true,
+        "height": true,
+        "physicalType": true
+      },
+      "beforeSVGFile": "webkit/svg/benigara-A5-0.75-auto-before.svg",
+      "afterSVGFile": "webkit/svg/benigara-A5-0.75-auto-after.svg",
+      "participantOrderLeftToRight": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "participantOrderPreserved": true
+    }
+  },
+  "changesParticipantHeaderAlignment": true,
+  "retainsParticipantTextRows": true,
+  "retainsAlignedParticipantHeaderRow": false,
+  "existingSameRowContractSatisfied": false,
+  "visualTimeOriginUnchanged": false,
+  "presentationRisk": "P4 heading and its extra leading line appear above the common header row; numeric event coordinates are preserved but identical reader interpretation is not established.",
+  "evidenceScope": "public-subset; complete browser reports retained, only positive before/after SVGs included",
+  "completeEvidence": {
+    "container": "RC39 verification ZIP",
+    "directory": "delivery/next-step-evidence/",
+    "sha256sumsSHA256": "874da472aeefb265b659509e05d92437557970d2ea1a21544d9abbe630a66e65"
+  },
+  "sourcePublication": {
+    "commit": "6c7ccfb0dd962f0cf78210da69df93ec1a88e26a",
+    "tree": "48a2f3ff16a257f40d27c879cef82e32c15fce99",
+    "localExecutionCommit": "f3b85a93c10a3c7a8e3c64882da81c38b5c4276d",
+    "verificationStatus": "see public-manifest.json"
+  }
+}

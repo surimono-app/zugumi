@@ -1,0 +1,1447 @@
+{
+  "kind": "rc39-review",
+  "version": "0.1.0-rc.39",
+  "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+  "baselineVersion": "0.1.0-rc.38",
+  "baselineCoreSHA256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411",
+  "acceptedStageCount": 66,
+  "acceptanceSHA256": "ab2548609fb91a65634f6537dd4b86b96f5d95c069a28a644b5cc6f4ab22c391",
+  "generatorSHA256": "b91961b86b5d8848d7a55c67d58b6069d5466db17b5a83cb8b9b191ea7071d32",
+  "generatorDependencies": {
+    "scripts/release_proofs.py": "a27ade2e753741f2ab487fae8b5e7294ec49a7c5cc461b3a8566249966b50e6a",
+    "scripts/make_rc36_report.py": "4360b16976887d50c1e2ae5cd51e7c91e839c578e1ca6fdf19602b1e6f877620"
+  },
+  "selected": [
+    {
+      "id": "self-scaled-sumikei",
+      "family": "sequence-scaled-clearance",
+      "case": "self-tight-sumikei-scale-125",
+      "source": "figures/self-scaled-sumikei.mmd",
+      "theme": "sumikei",
+      "scale": 1.25,
+      "title": "Scaled self messages retain clear horizontal lanes",
+      "note": "The 1.25 host-scale comparison preserves the complete self-message identifiers and painted arrowheads. The repair accounts for translated message rows and measured reply-marker clearance without changing participant or frame membership.",
+      "sourcePath": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/self-scaled-sumikei-chromium-A4-before.svg",
+              "svgSHA256": "51ebc4c09e71dc6bd692d2019bb2d6b6120903b1e1bbb098d07eee9b78cb4797",
+              "rawSvgSHA256": "344e6a96fc89427c31fdee4672fdc56cecf7980940e2ccd13aa4c1d823bf6d49",
+              "fits": true,
+              "minPt": 13.124677911594778,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 3.278286039290142
+              },
+              "widthPt": 454.21817779541016,
+              "heightPt": 465.9375
+            },
+            "after": {
+              "file": "figures/self-scaled-sumikei-chromium-A4-after.svg",
+              "svgSHA256": "af7e34469d23a27f2b373a062690271c12bfcddbeeb78c325d6e168aaf5efa1e",
+              "rawSvgSHA256": "28c59dbddc42173c974c01fa2a2d17b97f711bec06239156c06512bb78697564",
+              "fits": true,
+              "minPt": 13.124677911594778,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 3.278286039290142
+              },
+              "widthPt": 454.21817779541016,
+              "heightPt": 465.9375
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/self-scaled-sumikei-chromium-A5-before.svg",
+              "svgSHA256": "5dc56e2805f8c8034ef0f4bafd6dd0ef8a3b8f59f0c2a32d8098f78807c2628c",
+              "rawSvgSHA256": "ac865f4b944c38a244aa45c195938686a8f26940bb4fefa04cc3dc60f78bc1ab",
+              "fits": true,
+              "minPt": 8.922888213933799,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 4,
+                "minimumTabInsetPt": 1.3657601658595677
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 387.22172855356513
+            },
+            "after": {
+              "file": "figures/self-scaled-sumikei-chromium-A5-after.svg",
+              "svgSHA256": "37fb1bf1b7138d211a41fe5beb0c025c76bff584a45d0a47ed23eea370dfb2c3",
+              "rawSvgSHA256": "8abc957163fea6a0051c4d9b12455cf61f76782b4a6522804bf08a9c8d41b6c4",
+              "fits": true,
+              "minPt": 8.922888213933799,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 1.3657601658595677
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 387.22172855356513
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/self-scaled-sumikei-webkit-A4-before.svg",
+              "svgSHA256": "7c4da2cf00aba05cb238aa7fa3d423b78946c76220690538d7151d638e0e6c91",
+              "rawSvgSHA256": "6ed417b81332b76c565faf571f303fe4ba8e8e5e6303d627dde793f9bd06c567",
+              "fits": true,
+              "minPt": 13.124676911318964,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 3.2811699861470904
+              },
+              "widthPt": 452.81192779541016,
+              "heightPt": 465.9375
+            },
+            "after": {
+              "file": "figures/self-scaled-sumikei-webkit-A4-after.svg",
+              "svgSHA256": "0aa540f86c6870dd72b4f0b5f99f468e5f37eba99479ed095f1d20a9062ad854",
+              "rawSvgSHA256": "d3a28b0cdfe7a890fbc77d7fa4b0d0c19494c08cb27f82ce538946847817736c",
+              "fits": true,
+              "minPt": 13.124676911318964,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 3.2811699861470904
+              },
+              "widthPt": 452.81192779541016,
+              "heightPt": 465.9375
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/self-scaled-sumikei-webkit-A5-before.svg",
+              "svgSHA256": "24c8a3976b0dc5881ffd2ab4842b2d1e941a562ff7934d62d0e04c7888652137",
+              "rawSvgSHA256": "682f84646608a5971e72c7d9f35faf8e6121ba9fa84e8535d85c613849f94b26",
+              "fits": true,
+              "minPt": 8.935302118176885,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 4,
+                "minimumTabInsetPt": 1.3670591039523758
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 387.794555154124
+            },
+            "after": {
+              "file": "figures/self-scaled-sumikei-webkit-A5-after.svg",
+              "svgSHA256": "8ec4f939fd5f0aa7d7d0761825ff57056812d97b4ef4ebc78e4c170cdcad9f57",
+              "rawSvgSHA256": "7f3a9b936f12c6cdaf078e5b62df11ef7daceb2e0eb9159ceaa0ecf907dd9cc5",
+              "fits": true,
+              "minPt": 8.935302118176885,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 1.3670591039523758
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 387.794555154124
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "self-scaled-benigara",
+      "family": "sequence-scaled-clearance",
+      "case": "self-tight-benigara-scale-125",
+      "source": "figures/self-scaled-benigara.mmd",
+      "theme": "benigara",
+      "scale": 1.25,
+      "title": "Themed self-message spacing preserves physical type",
+      "note": "The same source and host scale are checked with the Benigara theme. Every accepted column movement retains complete text, event order, activation ownership and source frame membership; fixed layout and explicit padding remain protected.",
+      "sourcePath": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/self-scaled-benigara-chromium-A4-before.svg",
+              "svgSHA256": "6b5647cba9e09956ac3036e9a6f113c118460f2016b452cc0c3904e2d4a41136",
+              "rawSvgSHA256": "238b23463669d7a75fb25f366ceb822b18337e4dfb7a3034541b29975d9dedf8",
+              "fits": true,
+              "minPt": 13.124682498820897,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 3.2753676320524345
+              },
+              "widthPt": 460.78067779541016,
+              "heightPt": 465.9375
+            },
+            "after": {
+              "file": "figures/self-scaled-benigara-chromium-A4-after.svg",
+              "svgSHA256": "95049031abb4e9314d18ff214090573af9af0f0b6da1a7cdf3a8865c4ccba44d",
+              "rawSvgSHA256": "dd71a4732b6c45eb6a314f9eff010dc2a89837e00c2cca1925dedb4fd45a0f8f",
+              "fits": true,
+              "minPt": 13.124682498820897,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 3.2753676320524345
+              },
+              "widthPt": 460.78067779541016,
+              "heightPt": 465.9375
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/self-scaled-benigara-chromium-A5-before.svg",
+              "svgSHA256": "e7f89692470347febf3b688f96e4b098a4297f7e03c818b42ce0cab82b3d8170",
+              "rawSvgSHA256": "629ae56b93ef6ebb3460575d208f70575a1769a6b927e8f9856292ef8d1f5cb4",
+              "fits": true,
+              "minPt": 8.959130229545199,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 4,
+                "minimumTabInsetPt": 1.3552553122518731
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 389.55398121101746
+            },
+            "after": {
+              "file": "figures/self-scaled-benigara-chromium-A5-after.svg",
+              "svgSHA256": "1cdf655c0862faa56e6586c84043b5b669a2faefb9f70d15020481627ebc1f57",
+              "rawSvgSHA256": "0fd982fd4783aaf83527c88e3668a18c42e17f243b3986d30e39bffb1beca5ae",
+              "fits": true,
+              "minPt": 8.959130229545199,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 1.3552553122518731
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 389.55398121101746
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/self-scaled-benigara-webkit-A4-before.svg",
+              "svgSHA256": "ac8208a077df792561677c21ec951d67f33352d4e516c98728fe2100b525d335",
+              "rawSvgSHA256": "d3a6d427b82537052002d829f05e007b7e757e73bc5759970d3ae52122715b1c",
+              "fits": true,
+              "minPt": 13.124681851519014,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 3.2811698097113746
+              },
+              "widthPt": 459.84317779541016,
+              "heightPt": 465.9375
+            },
+            "after": {
+              "file": "figures/self-scaled-benigara-webkit-A4-after.svg",
+              "svgSHA256": "d5542d8a154c615b3ebe7fb5eb49f3107cb1503eab877cd2931998cd6a07d159",
+              "rawSvgSHA256": "21632a9119414e59507220aeb4a63dc0442c3431bdd7059a395377fc55e882c8",
+              "fits": true,
+              "minPt": 13.124681851519014,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 3.2811698097113746
+              },
+              "widthPt": 459.84317779541016,
+              "heightPt": 465.9375
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/self-scaled-benigara-webkit-A5-before.svg",
+              "svgSHA256": "c62e87f40f1c4fbbe2e85995ffa3d84d2cdef8845e03594ea459d91ed31e3630",
+              "rawSvgSHA256": "4cc62b57257ea07ecedce0fefd160efb13bd0a45862114ca22d00974023db06b",
+              "fits": true,
+              "minPt": 8.971307321987693,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 4,
+                "minimumTabInsetPt": 1.3496714942332146
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 390.0834704277045
+            },
+            "after": {
+              "file": "figures/self-scaled-benigara-webkit-A5-after.svg",
+              "svgSHA256": "5237363198c3f9388bbbbcae7556c3634c0f9316844e3283183547e158ba65f0",
+              "rawSvgSHA256": "9abd58e4fb118aa9f374e1eae799b36cdd665bb9a3a91dd2b9f4ca9567e04959",
+              "fits": true,
+              "minPt": 8.971307321987693,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 1.3496714942332146
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 390.0834704277045
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "er-horizontal-gutters",
+      "family": "er-horizontal-clearance",
+      "case": "unbroken-auto",
+      "source": "figures/er-horizontal-gutters.mmd",
+      "orientation": "auto",
+      "title": "Long ER identifiers receive space on both sides",
+      "note": "A recognized three-table layout can use part of an empty sibling gap to widen an inner table edge. The resulting cells gain horizontal padding while complete identifiers, comment characters, relationship attachments, physical type and overall width remain intact. Extra rows remain within the physical page height.",
+      "sourcePath": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/er-horizontal-gutters-chromium-A4-before.svg",
+              "svgSHA256": "cdd9a98f230c903e3a6914f4080f654079e9c74cb077034d449dea91bf5bf6b1",
+              "rawSvgSHA256": "6c66a75c75f0ab39f381f41577883a82aba3c102c9a86664052fdf522cdef59b",
+              "fits": true,
+              "minPt": 8.999756412741203,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.249314409105029,
+                "minimumHorizontalClearancePt": 2.0705953017694902,
+                "minimumCellClearancePt": {
+                  "left": 2.2498978373458094,
+                  "right": 2.0705953017694902,
+                  "top": 2.2493158395144466,
+                  "bottom": 2.249780543773685
+                },
+                "minimumTitleClearancePt": {
+                  "left": 56.32699500644976,
+                  "right": 56.32234331502699,
+                  "top": 2.249314409105029,
+                  "bottom": 2.249777504153668
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "RL"
+              },
+              "widthPt": 510.23622047244095,
+              "heightPt": 237.74880648876345
+            },
+            "after": {
+              "file": "figures/er-horizontal-gutters-chromium-A4-after.svg",
+              "svgSHA256": "7f2536ee429a043b7ca3f023ed25d2f6a286c503601dc651dcc8d9284f534641",
+              "rawSvgSHA256": "c309faeb4fee9d75c26258cf8c10747c4328d5c1a0a40dd6bc4168ed97d860e7",
+              "fits": true,
+              "minPt": 8.999756412741203,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.249314409105029,
+                "minimumHorizontalClearancePt": 2.0705953017694902,
+                "minimumCellClearancePt": {
+                  "left": 2.2498978373458094,
+                  "right": 2.0705953017694902,
+                  "top": 2.2493158395144466,
+                  "bottom": 2.249780543773685
+                },
+                "minimumTitleClearancePt": {
+                  "left": 56.32699500644976,
+                  "right": 56.32234331502699,
+                  "top": 2.249314409105029,
+                  "bottom": 2.249777504153668
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "RL"
+              },
+              "widthPt": 510.23622047244095,
+              "heightPt": 237.74880648876345
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-horizontal-gutters-chromium-A5-before.svg",
+              "svgSHA256": "85a6d601c6eb28f2b36f0c1dd0ec46a0059b7386c7915ddd4e6c5dcb8ef15708",
+              "rawSvgSHA256": "c60ca6e223f6391b85bf0a32f0ee54343a1a6d5edf03a1bc6d28579f13507fb2",
+              "fits": true,
+              "minPt": 8.132769440295522,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 1.9880178589033577,
+                "minimumHorizontalClearancePt": 0.14093066208762955,
+                "minimumCellClearancePt": {
+                  "left": 0.4066140208963093,
+                  "right": 0.14093066208762955,
+                  "top": 1.9880185052153536,
+                  "bottom": 2.033082933775069
+                },
+                "minimumTitleClearancePt": {
+                  "left": 42.72171657236304,
+                  "right": 42.44988807889419,
+                  "top": 1.9880178589033577,
+                  "bottom": 2.033084226399093
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "TB"
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 221.4435293374403
+            },
+            "after": {
+              "file": "figures/er-horizontal-gutters-chromium-A5-after.svg",
+              "svgSHA256": "a867c65d08b4029401c3e3a0eb6db5cd375e32f541575b6e0f2644e43a68dc5e",
+              "rawSvgSHA256": "6faaff19967238f3303b76b77739017a4cb17ff767d66a2b682a96c711bba86d",
+              "fits": true,
+              "minPt": 8.13276944029552,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 1.9880173741693128,
+                "minimumHorizontalClearancePt": 2.249921746613029,
+                "minimumCellClearancePt": {
+                  "left": 2.249921746613029,
+                  "right": 2.2569180741999757,
+                  "top": 1.9880173741693128,
+                  "bottom": 2.033084711133159
+                },
+                "minimumTitleClearancePt": {
+                  "left": 45.22206380220604,
+                  "right": 45.3989594013311,
+                  "top": 1.988017858903327,
+                  "bottom": 2.0330855190231434
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "TB"
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 236.05763717572935
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/er-horizontal-gutters-webkit-A4-before.svg",
+              "svgSHA256": "1bbf941c5fbb50165e035964be828518dc26a7059e4fe980be297783df84e61a",
+              "rawSvgSHA256": "ac8ff264bbda1cdd2fd4d345122a22c1578a336a1a1aea1c74fc0f8dc627489e",
+              "fits": true,
+              "minPt": 8.999999999999998,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.2382211487102777,
+                "minimumHorizontalClearancePt": 2.2499367320827948,
+                "minimumCellClearancePt": {
+                  "left": 2.2499367320827948,
+                  "right": 2.2532143060024876,
+                  "top": 2.2382222215659167,
+                  "bottom": 2.2499438844535864
+                },
+                "minimumTitleClearancePt": {
+                  "left": 55.97783667619154,
+                  "right": 56.08330267507909,
+                  "top": 2.2382211487102777,
+                  "bottom": 2.2499367320827948
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "RL"
+              },
+              "widthPt": 508.72265625,
+              "heightPt": 237.7913589477539
+            },
+            "after": {
+              "file": "figures/er-horizontal-gutters-webkit-A4-after.svg",
+              "svgSHA256": "d8bcf4252f44cc4b3684dcfe130d9907444cd9bba84779ff7c22646862bf9a40",
+              "rawSvgSHA256": "23b7d593f4815caea79ba2c87d8ed7a118c5f4011b1862c0f0c2911ff9e49ccd",
+              "fits": true,
+              "minPt": 8.999999999999998,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.2382211487102777,
+                "minimumHorizontalClearancePt": 2.2499367320827948,
+                "minimumCellClearancePt": {
+                  "left": 2.2499367320827948,
+                  "right": 2.2532143060024876,
+                  "top": 2.2382222215659167,
+                  "bottom": 2.2499438844535864
+                },
+                "minimumTitleClearancePt": {
+                  "left": 55.97783667619154,
+                  "right": 56.08330267507909,
+                  "top": 2.2382211487102777,
+                  "bottom": 2.2499367320827948
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "RL"
+              },
+              "widthPt": 508.72265625,
+              "heightPt": 237.7913589477539
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/er-horizontal-gutters-webkit-A5-before.svg",
+              "svgSHA256": "a72ea9f1ed3267a330389a7e197eebc86eb326b4f1561aa383d04e361ac36e60",
+              "rawSvgSHA256": "16694d68d0b86d35a96be8ac8bb8bacc3aafa8af9e088d0d479238075c80c421",
+              "fits": true,
+              "minPt": 8.159285006157358,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.016200386230946,
+                "minimumHorizontalClearancePt": 0.4079137397822048,
+                "minimumCellClearancePt": {
+                  "left": 0.4079500512542633,
+                  "right": 0.4079137397822048,
+                  "top": 2.016200386230946,
+                  "bottom": 2.0374484331529126
+                },
+                "minimumTitleClearancePt": {
+                  "left": 42.589347928990875,
+                  "right": 42.61059532749371,
+                  "top": 2.016200710440517,
+                  "bottom": 2.048070511356466
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "TB"
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 222.0370871965838
+            },
+            "after": {
+              "file": "figures/er-horizontal-gutters-webkit-A5-after.svg",
+              "svgSHA256": "a1ac6ddbd4434ea5322bca047fc973a4224eab72e117581ca85945aae3dd53f3",
+              "rawSvgSHA256": "1ff90e937721577ebcfcd2531cdb71995d45b50fd9d14cbbbc40d72f91b88110",
+              "fits": true,
+              "minPt": 8.159285006157358,
+              "diagnostics": [],
+              "measurements": {
+                "minimumVerticalClearancePt": 2.016178805316817,
+                "minimumHorizontalClearancePt": 2.248778278287708,
+                "minimumCellClearancePt": {
+                  "left": 2.249893547635968,
+                  "right": 2.248778278287708,
+                  "top": 2.016178805316817,
+                  "bottom": 2.048051193211461
+                },
+                "minimumTitleClearancePt": {
+                  "left": 45.19699684818595,
+                  "right": 45.20762043714058,
+                  "top": 2.016179777935432,
+                  "bottom": 2.048050544799036
+                },
+                "sourceDirection": "RL",
+                "selectedDirection": "TB"
+              },
+              "widthPt": 334.48818897637796,
+              "heightPt": 236.77632294887692
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "keyword-tab",
+      "family": "sequence-keyword-tab-clearance",
+      "case": "self-tight-benigara-scale-100",
+      "source": "figures/keyword-tab.mmd",
+      "theme": "benigara",
+      "scale": 1,
+      "title": "The loop keyword clears its frame tab",
+      "note": "The tab around the loop keyword grows around its measured ink. The accepted candidate retains the frame's participants, message and activation geometry, complete caption rows and diagram dimensions. A new contact or incomplete measurement restores the preceding drawing.",
+      "sourcePath": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "browsers": {
+        "chromium": {
+          "A4": {
+            "before": {
+              "file": "figures/keyword-tab-chromium-A4-before.svg",
+              "svgSHA256": "69e6a51a7fa9bae792e6d173a40686de6343ed7fda670e2693fd38a97667e94e",
+              "rawSvgSHA256": "d89dbd1df7ad4be6dae463cc346d8c2cf40cb394484eb9077e383fa28c35c21e",
+              "fits": true,
+              "minPt": 11.999756530210867,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": -1.9571266383952617
+              },
+              "widthPt": 494.10768127441406,
+              "heightPt": 421.5
+            },
+            "after": {
+              "file": "figures/keyword-tab-chromium-A4-after.svg",
+              "svgSHA256": "48db2f1aa2d69476aabb0facb6373be765726b78d914f9e75e1bba7eb26f2eb2",
+              "rawSvgSHA256": "36d73d172f5864db45f45d1a380c2f3906aed7e747747a4fd31acf7db2f11657",
+              "fits": true,
+              "minPt": 11.999756530210867,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 2.999938943880129
+              },
+              "widthPt": 494.10768127441406,
+              "heightPt": 421.5
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/keyword-tab-chromium-A5-before.svg",
+              "svgSHA256": "f3eaac86de327363a89f14433103a50795863b893c22ee235709c8e383ab50d0",
+              "rawSvgSHA256": "701fa8917a86a009395449373bb81418e56de7fa1aae03d0e195212181dcc29c",
+              "fits": true,
+              "minPt": 9.250043307219814,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 2.9999945492815616
+              },
+              "widthPt": 316.33616638183594,
+              "heightPt": 349.50016021728516
+            },
+            "after": {
+              "file": "figures/keyword-tab-chromium-A5-after.svg",
+              "svgSHA256": "6c5b78bee6b266e031a2ba99a1e52f29b5ccefeabc2ed3e3dc98196364ac2c25",
+              "rawSvgSHA256": "8af2f88fb8109c48ad8559a8debd92ed85e9e38773f306156b5f88ef6022404f",
+              "fits": true,
+              "minPt": 9.250043307219814,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 2.9999945492815616
+              },
+              "widthPt": 316.33616638183594,
+              "heightPt": 349.50016021728516
+            }
+          }
+        },
+        "webkit": {
+          "A4": {
+            "before": {
+              "file": "figures/keyword-tab-webkit-A4-before.svg",
+              "svgSHA256": "1c46875b1742a0d508094e64b998f0fb12013d9b8601c2e278d88657f30b5c07",
+              "rawSvgSHA256": "49c185c60cded9180083132b2787e31a8f23cd7c878e4cc504f2176183b39485",
+              "fits": true,
+              "minPt": 12,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": -1.96875
+              },
+              "widthPt": 494.0625,
+              "heightPt": 421.5
+            },
+            "after": {
+              "file": "figures/keyword-tab-webkit-A4-after.svg",
+              "svgSHA256": "fe309e5c02b63af37b9e2273060092b20e702abcf2667acc83c0c2c0effde723",
+              "rawSvgSHA256": "bc7b34090284a3253113bfe0fe67deb9b823165ecbbcc31f89a17fe112dd80a3",
+              "fits": true,
+              "minPt": 12,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1",
+                    "P0"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 3.0
+              },
+              "widthPt": 494.0625,
+              "heightPt": 421.5
+            }
+          },
+          "A5": {
+            "before": {
+              "file": "figures/keyword-tab-webkit-A5-before.svg",
+              "svgSHA256": "a54145be5dc80124b154df1ceccabbe2bb98029c8ae715c8ea352161c72244e3",
+              "rawSvgSHA256": "a74387753273b7c710c1f5d034d9712a94b5e46a04ebd8deb7d73c112ccef705",
+              "fits": true,
+              "minPt": 9.250043299276456,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 2.9909136627627673
+              },
+              "widthPt": 315.96116638183594,
+              "heightPt": 349.50016021728516
+            },
+            "after": {
+              "file": "figures/keyword-tab-webkit-A5-after.svg",
+              "svgSHA256": "9b4835d3604c0506253a439ef4010c2be492295155cbb1814daeb93eb4569277",
+              "rawSvgSHA256": "ea1b1d65e3fea40b16da2c8e5f30221a32c9bf58bba549f248dc179f2080e1ab",
+              "fits": true,
+              "minPt": 9.250043299276456,
+              "diagnostics": [],
+              "measurements": {
+                "wordSplits": 0,
+                "frameMembers": [
+                  [
+                    "P2",
+                    "P1"
+                  ]
+                ],
+                "activations": [
+                  "activation0",
+                  "activation0"
+                ],
+                "captionContacts": 0,
+                "messageLifelineContacts": 0,
+                "messageInkContacts": 0,
+                "minimumTabInsetPt": 2.9909136627627673
+              },
+              "widthPt": 315.96116638183594,
+              "heightPt": 349.50016021728516
+            }
+          }
+        }
+      }
+    }
+  ],
+  "filesSHA256": {
+    "catalogue-comparison-chromium.json": "e31d6cd1816c16efdbae52e94fe1f95883572f76ac45d08a9dd60ad3beaff05d",
+    "catalogue-comparison-webkit.json": "53cb398be8efc449e8dc333d3b398560008396641d992ddba35870d49c749d0e",
+    "figures/er-horizontal-gutters-chromium-A4-after.svg": "7f2536ee429a043b7ca3f023ed25d2f6a286c503601dc651dcc8d9284f534641",
+    "figures/er-horizontal-gutters-chromium-A4-before.svg": "cdd9a98f230c903e3a6914f4080f654079e9c74cb077034d449dea91bf5bf6b1",
+    "figures/er-horizontal-gutters-chromium-A5-after.svg": "a867c65d08b4029401c3e3a0eb6db5cd375e32f541575b6e0f2644e43a68dc5e",
+    "figures/er-horizontal-gutters-chromium-A5-before.svg": "85a6d601c6eb28f2b36f0c1dd0ec46a0059b7386c7915ddd4e6c5dcb8ef15708",
+    "figures/er-horizontal-gutters-webkit-A4-after.svg": "d8bcf4252f44cc4b3684dcfe130d9907444cd9bba84779ff7c22646862bf9a40",
+    "figures/er-horizontal-gutters-webkit-A4-before.svg": "1bbf941c5fbb50165e035964be828518dc26a7059e4fe980be297783df84e61a",
+    "figures/er-horizontal-gutters-webkit-A5-after.svg": "a1ac6ddbd4434ea5322bca047fc973a4224eab72e117581ca85945aae3dd53f3",
+    "figures/er-horizontal-gutters-webkit-A5-before.svg": "a72ea9f1ed3267a330389a7e197eebc86eb326b4f1561aa383d04e361ac36e60",
+    "figures/er-horizontal-gutters.mmd": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+    "figures/keyword-tab-chromium-A4-after.svg": "48db2f1aa2d69476aabb0facb6373be765726b78d914f9e75e1bba7eb26f2eb2",
+    "figures/keyword-tab-chromium-A4-before.svg": "69e6a51a7fa9bae792e6d173a40686de6343ed7fda670e2693fd38a97667e94e",
+    "figures/keyword-tab-chromium-A5-after.svg": "6c5b78bee6b266e031a2ba99a1e52f29b5ccefeabc2ed3e3dc98196364ac2c25",
+    "figures/keyword-tab-chromium-A5-before.svg": "f3eaac86de327363a89f14433103a50795863b893c22ee235709c8e383ab50d0",
+    "figures/keyword-tab-webkit-A4-after.svg": "fe309e5c02b63af37b9e2273060092b20e702abcf2667acc83c0c2c0effde723",
+    "figures/keyword-tab-webkit-A4-before.svg": "1c46875b1742a0d508094e64b998f0fb12013d9b8601c2e278d88657f30b5c07",
+    "figures/keyword-tab-webkit-A5-after.svg": "9b4835d3604c0506253a439ef4010c2be492295155cbb1814daeb93eb4569277",
+    "figures/keyword-tab-webkit-A5-before.svg": "a54145be5dc80124b154df1ceccabbe2bb98029c8ae715c8ea352161c72244e3",
+    "figures/keyword-tab.mmd": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "figures/self-scaled-benigara-chromium-A4-after.svg": "95049031abb4e9314d18ff214090573af9af0f0b6da1a7cdf3a8865c4ccba44d",
+    "figures/self-scaled-benigara-chromium-A4-before.svg": "6b5647cba9e09956ac3036e9a6f113c118460f2016b452cc0c3904e2d4a41136",
+    "figures/self-scaled-benigara-chromium-A5-after.svg": "1cdf655c0862faa56e6586c84043b5b669a2faefb9f70d15020481627ebc1f57",
+    "figures/self-scaled-benigara-chromium-A5-before.svg": "e7f89692470347febf3b688f96e4b098a4297f7e03c818b42ce0cab82b3d8170",
+    "figures/self-scaled-benigara-webkit-A4-after.svg": "d5542d8a154c615b3ebe7fb5eb49f3107cb1503eab877cd2931998cd6a07d159",
+    "figures/self-scaled-benigara-webkit-A4-before.svg": "ac8208a077df792561677c21ec951d67f33352d4e516c98728fe2100b525d335",
+    "figures/self-scaled-benigara-webkit-A5-after.svg": "5237363198c3f9388bbbbcae7556c3634c0f9316844e3283183547e158ba65f0",
+    "figures/self-scaled-benigara-webkit-A5-before.svg": "c62e87f40f1c4fbbe2e85995ffa3d84d2cdef8845e03594ea459d91ed31e3630",
+    "figures/self-scaled-benigara.mmd": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "figures/self-scaled-sumikei-chromium-A4-after.svg": "af7e34469d23a27f2b373a062690271c12bfcddbeeb78c325d6e168aaf5efa1e",
+    "figures/self-scaled-sumikei-chromium-A4-before.svg": "51ebc4c09e71dc6bd692d2019bb2d6b6120903b1e1bbb098d07eee9b78cb4797",
+    "figures/self-scaled-sumikei-chromium-A5-after.svg": "37fb1bf1b7138d211a41fe5beb0c025c76bff584a45d0a47ed23eea370dfb2c3",
+    "figures/self-scaled-sumikei-chromium-A5-before.svg": "5dc56e2805f8c8034ef0f4bafd6dd0ef8a3b8f59f0c2a32d8098f78807c2628c",
+    "figures/self-scaled-sumikei-webkit-A4-after.svg": "0aa540f86c6870dd72b4f0b5f99f468e5f37eba99479ed095f1d20a9062ad854",
+    "figures/self-scaled-sumikei-webkit-A4-before.svg": "7c4da2cf00aba05cb238aa7fa3d423b78946c76220690538d7151d638e0e6c91",
+    "figures/self-scaled-sumikei-webkit-A5-after.svg": "8ec4f939fd5f0aa7d7d0761825ff57056812d97b4ef4ebc78e4c170cdcad9f57",
+    "figures/self-scaled-sumikei-webkit-A5-before.svg": "24c8a3976b0dc5881ffd2ab4842b2d1e941a562ff7934d62d0e04c7888652137",
+    "figures/self-scaled-sumikei.mmd": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "index.html": "709b43a0634c9d9eb9e11b0baca7b860512af98afa7b088ea96544547bbbfa89",
+    "proof-A4-1.png": "e26466287cae28fec5f4ecaaf366b24a616ef7e25da6823ac63551064e002575",
+    "proof-A4-2.png": "39191793af0e030c5bff3d428d343f08c999aaa9dc2e84d2da934bfcdcea18f5",
+    "proof-A4-3.png": "3a0b64419780a815e62b095324cfb280cd6b978af15a5541779bda4a1c6c4a21",
+    "proof-A4-4.png": "bf675252af2b4f8e04d934a918d6f6a5c55f6aa89067a8a4a879655506525125",
+    "proof-A4-5.png": "1e359bb51346a49d6f0725082207ac18e9a91d6312ef4039a8824371c46b5185",
+    "proof-A4-6.png": "bc297a72a18e14d0d78e7c21dc867494eef6f7aa2423d77bd0996fb2ab03644e",
+    "proof-A4-7.png": "8dc530477597858cd7a39e8a1dc69cdc7e754a22ea7e6c4f3d97aa0477165e70",
+    "proof-A4-8.png": "0593d3ad2516d28043ff8e018d9c0273ec3aedf9d2647a3654b0418d8d4c8f7d",
+    "proof-A4.pdf": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+    "proof-A5-1.png": "97986f2b8ceb8c227eb63987419676bb0730efcee05f8fda72db843abeb46639",
+    "proof-A5-2.png": "8ee415b964dc2e7199fe4e298ba8829501c0c5189481ed00db4c96abf3d162a4",
+    "proof-A5-3.png": "a1c336c2ab94b156096f88942bd54b361d925cb816b66bb0edcd263262c2a922",
+    "proof-A5-4.png": "52f4dac7a819b7229ddc79aaef9707a3e882d09d8d3f6b7f9a0484f8f81586e6",
+    "proof-A5-5.png": "2e5d6cde091ae8c46360f41762976b1acb04d3ac013d4108f158ea5a9d32d005",
+    "proof-A5-6.png": "3d25f9eed0ebafac8ef351069ba4fdd824a739129e53f4ba360af6c9171f45ce",
+    "proof-A5-7.png": "2dd44227c5bee385c6832c7791c9b184cdba08feeec48d578bcd4384cc8637e5",
+    "proof-A5-8.png": "2b3b6734efb6aba95baa7dc00f6e366292ed9284f23596d6c6d0f3d94201701b",
+    "proof-A5.pdf": "c58da778177ac6d492da14969dd150133f4557e10bfd093f3f87cf76f1d147f7",
+    "proofs.json": "d4a4853ce8a49e184864f54863dc6c2f51dae02958c423c3ea5be381056d63d1"
+  },
+  "summary": {
+    "chromium": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 0,
+      "retainedDiagnosticConditions": 4
+    },
+    "webkit": {
+      "conditions": 720,
+      "regressions": 0,
+      "newCleanPasses": 0,
+      "retainedDiagnosticConditions": 4
+    }
+  },
+  "proofs": {
+    "A4": {
+      "file": "proof-A4.pdf",
+      "sha256": "cb393eeb17b2b27e15c4799ae9e311dc43b7c9fc3e7aae755a43097cfd06de93",
+      "pageCount": 8,
+      "pages": [
+        {
+          "id": "self-scaled-sumikei",
+          "drawingBrowser": "chromium",
+          "page": 1,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "af7e34469d23a27f2b373a062690271c12bfcddbeeb78c325d6e168aaf5efa1e",
+          "diagnostics": [],
+          "widthPt": 454.20703125,
+          "heightPt": 465.9375,
+          "marginsMm": [
+            24.879101562499997,
+            14.998567708333333,
+            24.883235677083334,
+            117.62796223958333
+          ],
+          "minPrintedTextPt": 13.117500305175781
+        },
+        {
+          "id": "self-scaled-benigara",
+          "drawingBrowser": "chromium",
+          "page": 2,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "95049031abb4e9314d18ff214090573af9af0f0b6da1a7cdf3a8865c4ccba44d",
+          "diagnostics": [],
+          "widthPt": 460.76953125,
+          "heightPt": 465.9375,
+          "marginsMm": [
+            23.721549479166665,
+            14.998567708333333,
+            23.725683593750002,
+            117.62796223958333
+          ],
+          "minPrintedTextPt": 13.117500305175781
+        },
+        {
+          "id": "er-horizontal-gutters",
+          "drawingBrowser": "chromium",
+          "page": 3,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "7f2536ee429a043b7ca3f023ed25d2f6a286c503601dc651dcc8d9284f534641",
+          "diagnostics": [],
+          "widthPt": 510.234375,
+          "heightPt": 237.73828125,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            14.998567708333333,
+            198.1315755208333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "keyword-tab",
+          "drawingBrowser": "chromium",
+          "page": 4,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "48db2f1aa2d69476aabb0facb6373be765726b78d914f9e75e1bba7eb26f2eb2",
+          "diagnostics": [],
+          "widthPt": 494.09765625,
+          "heightPt": 421.5,
+          "marginsMm": [
+            17.842838541666666,
+            14.998567708333333,
+            17.84697265625,
+            133.30452473958334
+          ],
+          "minPrintedTextPt": 11.992500305175781
+        },
+        {
+          "id": "self-scaled-sumikei",
+          "drawingBrowser": "webkit",
+          "page": 5,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "0aa540f86c6870dd72b4f0b5f99f468e5f37eba99479ed095f1d20a9062ad854",
+          "diagnostics": [],
+          "widthPt": 452.80078125,
+          "heightPt": 465.9375,
+          "marginsMm": [
+            25.127148437499997,
+            14.998567708333333,
+            25.131282552083334,
+            117.62796223958333
+          ],
+          "minPrintedTextPt": 13.117500305175781
+        },
+        {
+          "id": "self-scaled-benigara",
+          "drawingBrowser": "webkit",
+          "page": 6,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "d5542d8a154c615b3ebe7fb5eb49f3107cb1503eab877cd2931998cd6a07d159",
+          "diagnostics": [],
+          "widthPt": 459.83203125,
+          "heightPt": 465.9375,
+          "marginsMm": [
+            23.886914062499997,
+            14.998567708333333,
+            23.891048177083334,
+            117.62796223958333
+          ],
+          "minPrintedTextPt": 13.117500305175781
+        },
+        {
+          "id": "er-horizontal-gutters",
+          "drawingBrowser": "webkit",
+          "page": 7,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "d8bcf4252f44cc4b3684dcfe130d9907444cd9bba84779ff7c22646862bf9a40",
+          "diagnostics": [],
+          "widthPt": 508.72265625,
+          "heightPt": 237.78515625,
+          "marginsMm": [
+            15.263151041666665,
+            14.998567708333333,
+            15.267285156249999,
+            198.11503906250002
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "keyword-tab",
+          "drawingBrowser": "webkit",
+          "page": 8,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "fe309e5c02b63af37b9e2273060092b20e702abcf2667acc83c0c2c0effde723",
+          "diagnostics": [],
+          "widthPt": 494.0625,
+          "heightPt": 421.5,
+          "marginsMm": [
+            17.851106770833333,
+            14.998567708333333,
+            17.851106770833333,
+            133.30452473958334
+          ],
+          "minPrintedTextPt": 12.0
+        }
+      ],
+      "fonts": {
+        "embedded": true,
+        "subset": true,
+        "unicodeMaps": true,
+        "resources": [
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes      8  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     44  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     54  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     90  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     93  0",
+          "BAAAAA+NotoSerifCJKjp-Regular        Type 3            Custom           yes yes yes     97  0",
+          "CAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    137  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    143  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    149  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    151  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    198  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    201  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    205  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    208  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    212  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    216  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    218  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    222  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    224  0"
+        ]
+      }
+    },
+    "A5": {
+      "file": "proof-A5.pdf",
+      "sha256": "c58da778177ac6d492da14969dd150133f4557e10bfd093f3f87cf76f1d147f7",
+      "pageCount": 8,
+      "pages": [
+        {
+          "id": "self-scaled-sumikei",
+          "drawingBrowser": "chromium",
+          "page": 1,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "37fb1bf1b7138d211a41fe5beb0c025c76bff584a45d0a47ed23eea370dfb2c3",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 387.2109375,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            58.39850260416666
+          ],
+          "minPrintedTextPt": 8.917500495910645
+        },
+        {
+          "id": "self-scaled-benigara",
+          "drawingBrowser": "chromium",
+          "page": 2,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "1cdf655c0862faa56e6586c84043b5b669a2faefb9f70d15020481627ebc1f57",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 389.54296875,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            57.57581380208333
+          ],
+          "minPrintedTextPt": 8.954999923706055
+        },
+        {
+          "id": "er-horizontal-gutters",
+          "drawingBrowser": "chromium",
+          "page": 3,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "a867c65d08b4029401c3e3a0eb6db5cd375e32f541575b6e0f2644e43a68dc5e",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 236.05078125,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            111.72444661458333
+          ],
+          "minPrintedTextPt": 8.130000114440918
+        },
+        {
+          "id": "keyword-tab",
+          "drawingBrowser": "chromium",
+          "page": 4,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "6c5b78bee6b266e031a2ba99a1e52f29b5ccefeabc2ed3e3dc98196364ac2c25",
+          "diagnostics": [],
+          "widthPt": 316.3359375,
+          "heightPt": 349.5,
+          "marginsMm": [
+            18.19837239583333,
+            14.998567708333333,
+            18.202506510416665,
+            71.70208333333333
+          ],
+          "minPrintedTextPt": 9.247499465942383
+        },
+        {
+          "id": "self-scaled-sumikei",
+          "drawingBrowser": "webkit",
+          "page": 5,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "8ec4f939fd5f0aa7d7d0761825ff57056812d97b4ef4ebc78e4c170cdcad9f57",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 387.78515625,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            58.19593098958333
+          ],
+          "minPrintedTextPt": 8.932499885559082
+        },
+        {
+          "id": "self-scaled-benigara",
+          "drawingBrowser": "webkit",
+          "page": 6,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "5237363198c3f9388bbbbcae7556c3634c0f9316844e3283183547e158ba65f0",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 390.08203125,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            57.385644531249994
+          ],
+          "minPrintedTextPt": 8.970000267028809
+        },
+        {
+          "id": "er-horizontal-gutters",
+          "drawingBrowser": "webkit",
+          "page": 7,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "a1ac6ddbd4434ea5322bca047fc973a4224eab72e117581ca85945aae3dd53f3",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 236.765625,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            111.47226562499999
+          ],
+          "minPrintedTextPt": 8.15250015258789
+        },
+        {
+          "id": "keyword-tab",
+          "drawingBrowser": "webkit",
+          "page": 8,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "9b4835d3604c0506253a439ef4010c2be492295155cbb1814daeb93eb4569277",
+          "diagnostics": [],
+          "widthPt": 315.9609375,
+          "heightPt": 349.5,
+          "marginsMm": [
+            18.264518229166665,
+            14.998567708333333,
+            18.26865234375,
+            71.70208333333333
+          ],
+          "minPrintedTextPt": 9.247499465942383
+        }
+      ],
+      "fonts": {
+        "embedded": true,
+        "subset": true,
+        "unicodeMaps": true,
+        "resources": [
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes      8  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     44  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     54  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     90  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     93  0",
+          "BAAAAA+NotoSerifCJKjp-Regular        Type 3            Custom           yes yes yes     95  0",
+          "CAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    135  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    141  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    147  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    151  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    198  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    201  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    205  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    208  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    212  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    214  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    218  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    220  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    224  0"
+        ]
+      }
+    }
+  },
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false
+}
