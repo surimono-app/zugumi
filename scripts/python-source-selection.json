@@ -76,7 +76,7 @@
     "tests/test_reproduce_rc37.py": "7790f812c611a648639e62051e6952593605def14e5fda85056b7b0adc040515",
     "tests/test_reproduce_rc38.py": "eeeb4329b3776f427d2771f1b399e525bbabe7dc09364ce3e2d5620dc84e1a07",
     "tests/test_reproduce_rc39.py": "65da9959c73c68d447606835127f990f0d0e60b310b425135e0146cbef302f3f",
-    "tests/test_reproduce_rc40.py": "e00a1566af8bd3a4309e1774d62bcd532830c19c2a50c8dd5823d243bca6145c",
+    "tests/test_reproduce_rc40.py": "01ec31693d89f05c11c895423fbd71cc7db184347b479427d62fb68642ceecbc",
     "tests/test_runtime_package.py": "33257773442d88f362d189d4132451562324fab5fc00b7d4af49a199950242e2",
     "tests/test_saved_er_paper_fit.py": "da2ad269a6f80d51721eff82f427069b93bce5cc1d93101a4ce76efadb38376a",
     "tests/test_self_clearance_evidence.py": "5af6f9f53709f95b302c98b3a3768920567bb68afbec8735851fd92b6605f4fa",
@@ -97,8 +97,8 @@
     "tests/test_verify_rc17.py": "f7291310655613657db505c20eb39ab6ca729a8918319ad023649c581ebee014"
   },
   "exclusionsSHA256": "7db3feec6cb1a24dd45f3c3e630203eaf35e956cc40031ccff9d5e3d79d1c1d0",
-  "discoveredTests": 1019,
-  "selectedTests": 972,
+  "discoveredTests": 1020,
+  "selectedTests": 973,
   "selectedTestIds": [
     "test_archive_cleanup.ArchiveCleanupTest.test_cleanup_failure_prevents_the_remaining_gates",
     "test_archive_cleanup.ArchiveCleanupTest.test_cleanup_rejects_the_current_product_and_a_symlink",
@@ -981,6 +981,7 @@
     "test_reproduce_rc39.ReleasePlanTests.test_required_handoff_notes_are_part_of_the_release_contract",
     "test_reproduce_rc39.ReleasePlanTests.test_retains_all_sixty_stages_with_exact_original_commands",
     "test_reproduce_rc40.ReleasePlanTests.test_catalogue_runs_once_for_each_engine",
+    "test_reproduce_rc40.ReleasePlanTests.test_every_focused_measurement_input_is_in_both_frozen_inventories",
     "test_reproduce_rc40.ReleasePlanTests.test_new_families_have_separate_source_bound_rc39_comparisons",
     "test_reproduce_rc40.ReleasePlanTests.test_output_alias_cannot_write_acceptance_evidence_inside_source",
     "test_reproduce_rc40.ReleasePlanTests.test_partial_engine_and_single_stage_cannot_request_full_acceptance",

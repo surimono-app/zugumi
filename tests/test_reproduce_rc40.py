@@ -10,6 +10,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import reproduce_rc39 as previous
 import reproduce_rc40 as release
+from rc40_feature_conditions import FEATURE_PRODUCERS
+from rc40_feature_inputs import expected_inputs
+from verify_frozen_acceptance import source_inputs
 
 
 class ReleasePlanTests(unittest.TestCase):
@@ -65,6 +68,26 @@ class ReleasePlanTests(unittest.TestCase):
         for engine, checksum in release.CATALOGUE_SHA256.items():
             path = root / release.CATALOGUE_PATH / f"development-{engine}.json"
             self.assertEqual(sha256(path.read_bytes()).hexdigest(), checksum)
+
+    def test_every_focused_measurement_input_is_in_both_frozen_inventories(self):
+        runner = release.source_input_paths()
+        verifier = source_inputs(release.ROOT, release=release)
+        self.assertEqual(runner, verifier)
+        # Both runtime preflight and the independent verifier separately bind
+        # package.json before adding this complete source inventory.
+        frozen = {**runner, "package.json": release.ROOT / "package.json"}
+        verified = {**verifier, "package.json": release.ROOT / "package.json"}
+        for family in FEATURE_PRODUCERS:
+            required = expected_inputs(family, frozen)
+            with self.subTest(family=family, reader="runner"):
+                self.assertLessEqual(required, set(frozen))
+            with self.subTest(family=family, reader="independent verifier"):
+                self.assertLessEqual(required, set(verified))
+        javascript = {path.relative_to(release.ROOT).as_posix()
+                      for path in (release.ROOT / "tests").rglob("*.js")}
+        self.assertIn("tests/browser_er_visibility.js", javascript)
+        self.assertEqual(set(runner) - set(previous.source_input_paths()), javascript)
+        self.assertLessEqual(set(previous.source_input_paths()), set(runner))
 
     def test_partial_engine_and_single_stage_cannot_request_full_acceptance(self):
         for extra in (("--browser", "chromium"), ("--only", "er-comment-density-chromium")):

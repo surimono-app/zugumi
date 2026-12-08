@@ -27,7 +27,7 @@ CATALOGUE_SHA256 = {
 }
 ENGINES = previous.ENGINES
 SOURCE_ROOT_FILES = previous.SOURCE_ROOT_FILES
-EXTRA_SOURCE_PATTERNS = previous.EXTRA_SOURCE_PATTERNS
+EXTRA_SOURCE_PATTERNS = (*previous.EXTRA_SOURCE_PATTERNS, ("tests", ("*.js",)))
 NEW_FOCUSED_STAGES = (
     ("er-comment-density", "tests/inspect_er_comment_density.py"),
     ("er-comment-branch", "tests/inspect_er_comment_branch.py"),
@@ -38,7 +38,14 @@ NEW_FOCUSED_STAGES = (
 
 
 def source_input_paths():
-    return previous.source_input_paths()
+    paths = previous.source_input_paths()
+    # ER measurements also execute a checked-in JavaScript probe. The shared
+    # independent verifier reads these release-specific patterns as well.
+    for folder, patterns in EXTRA_SOURCE_PATTERNS[len(previous.EXTRA_SOURCE_PATTERNS):]:
+        for pattern in patterns:
+            for path in (ROOT / folder).rglob(pattern):
+                paths[path.relative_to(ROOT).as_posix()] = path
+    return paths
 
 
 def stage_baseline(role, current_core):
