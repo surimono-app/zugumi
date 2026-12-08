@@ -1,0 +1,533 @@
+{
+  "kind": "zugumi-resumed-exchange-one-work-record",
+  "version": "0.1.0-rc.40",
+  "accepted": false,
+  "completeAcceptance": false,
+  "fullReleaseAcceptanceExecuted": false,
+  "sourceCommit": "478af29266b2d813272c61c331813d711dfed256",
+  "sourceTree": "fdc888a2c75d16aeff8be42c6a89142cd341b824",
+  "previousWorkCommit": "aae6c26a01260f2795f0e0a437d1f623113792c5",
+  "acceptedReference": {
+    "version": "0.1.0-rc.39",
+    "sourceCommit": "6c7ccfb0dd962f0cf78210da69df93ec1a88e26a",
+    "recordsCommit": "bb6333c9852bd8957ac1d1d25a0fa82acd10684c",
+    "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+  },
+  "candidateDistributionSHA256": {
+    "zugumi.js": "460f48142c8dcf771101f99d1de1943c7ac910549dd1921f80858e86a33f0b42",
+    "index.js": "95048d8ff590cb6cc85476d45d6fec65d1e080aa61f9097cb5a426adf1fd6b38",
+    "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+  },
+  "focusedValidation": {
+    "passed": true,
+    "stages": 20,
+    "publicConditions": 608,
+    "directControls": 690,
+    "perEngine": {
+      "chromium": {
+        "stages": 10,
+        "publicConditions": 304,
+        "directControls": 345
+      },
+      "webkit": {
+        "stages": 10,
+        "publicConditions": 304,
+        "directControls": 345
+      }
+    },
+    "inputsBound": 1617,
+    "inputsUnchanged": true,
+    "inputManifestSHA256": "d42b815e64ebea9eba39a8b27462cde0698275905d64a04e7d7504d01f7b1ae3",
+    "independentValidationSHA256": "e09b500c758e3a558b3eb6ad10b32f28fdb94124f21586966241352fd3d7ca93",
+    "rawEvidencePolicy": "Raw focused results remain outside source. These concise records and selected original SVGs preserve reviewable results; exchange 2 reruns the complete frozen-source gate.",
+    "stageResults": [
+      {
+        "name": "er-comment-density-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "er-comment-density/chromium/er-comment-density-chromium.json",
+        "artifactSHA256": "7a87694551e1d318c6aa8ceb609408f3398f5852fb94d4d5fb76caebdaf228f4",
+        "conditions": 11,
+        "controls": {
+          "directControls": 32
+        }
+      },
+      {
+        "name": "er-comment-branch-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "er-comment-branch/chromium/er-comment-branch-chromium.json",
+        "artifactSHA256": "6ffaa37f88538a7636f45524208c5606ecc22614fe479bf7bc66b08fc9185bb5",
+        "conditions": 23,
+        "controls": {
+          "directControls": 32,
+          "fanoutDirectControls": 40
+        }
+      },
+      {
+        "name": "sequence-same-row-headings-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "sequence-same-row-headings/chromium/sequence-same-row-headings-chromium.json",
+        "artifactSHA256": "67ec7abdc01126dab263d0e0401cc9c895365b69206fb08f73360b8bef09e5e5",
+        "conditions": 36,
+        "controls": {
+          "directControls": 84,
+          "tabDirectControls": 38
+        }
+      },
+      {
+        "name": "sequence-nested-keyword-tabs-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "sequence-nested-keyword-tabs/chromium/sequence-nested-keyword-tabs-chromium.json",
+        "artifactSHA256": "106b236330397290d76406d1f0b699df8349983627311bd685ff522d8e2485e4",
+        "conditions": 78,
+        "controls": {
+          "directControls": 25
+        }
+      },
+      {
+        "name": "er-authored-width-limits-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "er-authored-width-limits/chromium/er-authored-width-limits-chromium.json",
+        "artifactSHA256": "a7b13f739d5bcccdc18ee6b71bda451a3eec56fa3aee3a8cf8d7b0a06dbc7fd6",
+        "conditions": 12,
+        "controls": {}
+      },
+      {
+        "name": "sequence-scaled-clearance-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.38",
+          "coreSHA256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411"
+        },
+        "artifact": "sequence-scaled-clearance/chromium/sequence-scaled-clearance-chromium.json",
+        "artifactSHA256": "7ca87c33a98f4f97758392d82799930ddcd14500de4e410976dad52eff662b63",
+        "conditions": 48,
+        "controls": {
+          "directControls": 21
+        }
+      },
+      {
+        "name": "er-horizontal-clearance-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.38",
+          "coreSHA256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411"
+        },
+        "artifact": "er-horizontal-clearance/chromium/er-horizontal-clearance-chromium.json",
+        "artifactSHA256": "0d45d9f31def24f4e31f90d62a8baa104be461023b198cf57721f89c8f3a36be",
+        "conditions": 24,
+        "controls": {
+          "directControls": 21
+        }
+      },
+      {
+        "name": "sequence-keyword-tab-clearance-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.38",
+          "coreSHA256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411"
+        },
+        "artifact": "sequence-keyword-tab-clearance/chromium/sequence-keyword-tab-clearance-chromium.json",
+        "artifactSHA256": "99922456bc64da57e583a7684223063eeeb6eb4d620c80aea173ceab3c9dd025",
+        "conditions": 24,
+        "controls": {
+          "directControls": 20
+        }
+      },
+      {
+        "name": "er-identifier-clearance-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.37",
+          "coreSHA256": "4b01cb99d6e0738f47608b875c6dd0ae2e92baf181a8d5e96d5b515d8155e017"
+        },
+        "artifact": "er-identifier-clearance/chromium/er-identifier-clearance-chromium.json",
+        "artifactSHA256": "dcb620643d534338e4d493cc95f80326cf8cd4be964752882da34e87fadfdb0b",
+        "conditions": 24,
+        "controls": {
+          "directControls": 19
+        }
+      },
+      {
+        "name": "er-unbroken-padding-chromium",
+        "engine": "chromium",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.35",
+          "coreSHA256": "5833fc01519af2683ec8b809f08c17dea2cef0fa0fa60a4dbb08af6b6ab43bcd"
+        },
+        "artifact": "er-unbroken-padding/chromium/er-unbroken-padding-chromium.json",
+        "artifactSHA256": "6575c3307951c267f7e23ab50d0949936bb00cbb69b407b4fbe7d543262bc9bd",
+        "conditions": 24,
+        "controls": {
+          "directControls": 13
+        }
+      },
+      {
+        "name": "er-comment-density-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "er-comment-density/webkit/er-comment-density-webkit.json",
+        "artifactSHA256": "04d567bc95cf28576e5be9ede1d993b22ccd93d3fa94e53f07e4e933fb3d0a06",
+        "conditions": 11,
+        "controls": {
+          "directControls": 32
+        }
+      },
+      {
+        "name": "er-comment-branch-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "er-comment-branch/webkit/er-comment-branch-webkit.json",
+        "artifactSHA256": "3a2f4317845020372b415213f32c86980e44d72f203ad6296795732e5ab723e6",
+        "conditions": 23,
+        "controls": {
+          "directControls": 32,
+          "fanoutDirectControls": 40
+        }
+      },
+      {
+        "name": "sequence-same-row-headings-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "sequence-same-row-headings/webkit/sequence-same-row-headings-webkit.json",
+        "artifactSHA256": "37fde47f80ebf96bbc978defbfe7793d34f92278a7fae812f02e8dbc827cdf03",
+        "conditions": 36,
+        "controls": {
+          "directControls": 84,
+          "tabDirectControls": 38
+        }
+      },
+      {
+        "name": "sequence-nested-keyword-tabs-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "sequence-nested-keyword-tabs/webkit/sequence-nested-keyword-tabs-webkit.json",
+        "artifactSHA256": "facd0015cb89e19b4eee146e68f96eb40fdccd1771f5ffb1496ce53711fb6250",
+        "conditions": 78,
+        "controls": {
+          "directControls": 25
+        }
+      },
+      {
+        "name": "er-authored-width-limits-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "previous-release",
+          "version": "0.1.0-rc.39",
+          "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+        },
+        "artifact": "er-authored-width-limits/webkit/er-authored-width-limits-webkit.json",
+        "artifactSHA256": "d131e9b8f04ea6e5bcc089c82ca8f5e3493757f873964c12f4dc7257fbbd6081",
+        "conditions": 12,
+        "controls": {}
+      },
+      {
+        "name": "sequence-scaled-clearance-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.38",
+          "coreSHA256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411"
+        },
+        "artifact": "sequence-scaled-clearance/webkit/sequence-scaled-clearance-webkit.json",
+        "artifactSHA256": "975e1f9fc821e0383745b87e927bbe46b3b30070e9f6165e0a03b74b2810234f",
+        "conditions": 48,
+        "controls": {
+          "directControls": 21
+        }
+      },
+      {
+        "name": "er-horizontal-clearance-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.38",
+          "coreSHA256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411"
+        },
+        "artifact": "er-horizontal-clearance/webkit/er-horizontal-clearance-webkit.json",
+        "artifactSHA256": "5ce04d8718178251ea73b2fef26c16e139da41c4c9b0e792814c20e52714d484",
+        "conditions": 24,
+        "controls": {
+          "directControls": 21
+        }
+      },
+      {
+        "name": "sequence-keyword-tab-clearance-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.38",
+          "coreSHA256": "6ab9ef5677f90ace1e32d8ab81b63f8265d28294c6df2b1fee6635df9a2b4411"
+        },
+        "artifact": "sequence-keyword-tab-clearance/webkit/sequence-keyword-tab-clearance-webkit.json",
+        "artifactSHA256": "4d577a4f1f3cd675c9b414f9e2f652dcbddfa1eff4fa31b3c94057f91ae75b80",
+        "conditions": 24,
+        "controls": {
+          "directControls": 20
+        }
+      },
+      {
+        "name": "er-identifier-clearance-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.37",
+          "coreSHA256": "4b01cb99d6e0738f47608b875c6dd0ae2e92baf181a8d5e96d5b515d8155e017"
+        },
+        "artifact": "er-identifier-clearance/webkit/er-identifier-clearance-webkit.json",
+        "artifactSHA256": "9f5eed3c6a3e30484abf9bb3443ae150a2a2464408891fbb268724ec2951b372",
+        "conditions": 24,
+        "controls": {
+          "directControls": 19
+        }
+      },
+      {
+        "name": "er-unbroken-padding-webkit",
+        "engine": "webkit",
+        "passed": true,
+        "baseline": {
+          "role": "historical-regression",
+          "version": "0.1.0-rc.35",
+          "coreSHA256": "5833fc01519af2683ec8b809f08c17dea2cef0fa0fa60a4dbb08af6b6ab43bcd"
+        },
+        "artifact": "er-unbroken-padding/webkit/er-unbroken-padding-webkit.json",
+        "artifactSHA256": "8b1056075379dd557da1a408df8ee1ab5db2675387ce5b8ac1da68d2674a91a8",
+        "conditions": 24,
+        "controls": {
+          "directControls": 13
+        }
+      }
+    ]
+  },
+  "sourceChecks": {
+    "lintExitCode": 0,
+    "lintWarnings": 26,
+    "lintInformation": 22,
+    "typecheckExitCode": 0,
+    "bunTests": 919,
+    "bunAssertions": 21140,
+    "bunFailures": 0,
+    "checkLogSHA256": "85f4dcc4a0a91bb0316330a2e6da2419ea3db2c23aafafbd7f600ab58ae98b8f",
+    "buildExitCode": 0,
+    "buildLogSHA256": "2dfd9f21a8c582cddc7c26292607aac7592769d3caf18c3bb5b6a2a5aa0f81e1",
+    "shippingByteAuditPassed": true,
+    "shippingByteAuditLogSHA256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3",
+    "bundleAudit": "evidence/bundle-contents.json",
+    "bundleAuditSHA256": "417633e7879ab91abd85d6689cdde4e824dec564664af00060fc23bad00cb289"
+  },
+  "focusedPython": {
+    "passed": true,
+    "methods": 71,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "modules": [
+      {
+        "module": "test_er_comment_branch_receipts",
+        "methods": 5,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "module": "test_rc40_er_saved",
+        "methods": 8,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "module": "test_rc40_er_legacy_receipts",
+        "methods": 4,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "module": "test_sequence_same_row_contract",
+        "methods": 7,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "module": "test_sequence_same_row_tabs",
+        "methods": 5,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "module": "test_sequence_tab_contract",
+        "methods": 6,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "module": "test_rc40_receipts",
+        "methods": 11,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "module": "test_reproduce_rc40",
+        "methods": 8,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "module": "test_make_rc40_report",
+        "methods": 11,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      {
+        "module": "test_er_authored_width_limits",
+        "methods": 6,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      }
+    ],
+    "assertionsEnabled": true,
+    "sourceInputCount": 1566,
+    "sourceInputSHA256": "b64d86995b651d005caf52d7bacb60c3a242eb73fde225d86498d188030f998f",
+    "sourceInputsUnchanged": true,
+    "receiptSHA256": "ca1c81b9e0900028d96fdebd5b0d493cbfc9b2f9b81d88a3973193319e2950de",
+    "sourceBindingNote": "Executed from the same reviewed source bytes before the source commit; bound hashes and built outputs match the source commit recorded here."
+  },
+  "pythonSelection": {
+    "selected": 980,
+    "discovered": 1027,
+    "excludedHistorical": 47,
+    "sha256": "e024eb1cf4e62560f853d47f5ea9f192b0e4463c0f23888665c75acd80fe6815",
+    "historicalExclusionsSHA256": "7db3feec6cb1a24dd45f3c3e630203eaf35e956cc40031ccff9d5e3d79d1c1d0",
+    "fullSelectedSuiteExecuted": false,
+    "historicalSuiteExecuted": false
+  },
+  "performanceSpotCheck": {
+    "path": "evidence/rc40-resumed-work/performance-spot-check.json",
+    "sha256": "e5e0c449cc1ffe2965d1a32c99c9e37f49f9873a4e73eafbd897027ce83f8033",
+    "publicApiRenders": 24,
+    "latencyAcceptanceThresholdApplied": false
+  },
+  "selectedEvidence": {
+    "er": {
+      "path": "evidence/rc40-resumed-work/selected/er/summary.json",
+      "sha256": "4f72fda264eecf4eab504a8eaa0b5b8b6b1b630324ffdaba8b47df95da36933e"
+    },
+    "sequence": {
+      "path": "evidence/rc40-resumed-work/selected/sequence/summary.json",
+      "sha256": "94dd90d6b997659d9cd70061e7e99e44f46eb3202d8d703f54c9b504aadbbd88"
+    }
+  },
+  "visualReview": {
+    "path": "evidence/rc40-resumed-work/visual-review.json",
+    "sha256": "868655207ac0b78e419afd5c07d82bb31b4f79b32d8134e7061e433f79bb2ce3"
+  },
+  "interruptedPriorRun": {
+    "sourceCommit": "aae6c26a01260f2795f0e0a437d1f623113792c5",
+    "coreSHA256": "98a0bc4e6e74cc7dde61b18face97f4d0e3b8f961ed3a3e41071e0528a6c60f4",
+    "completedStages": 41,
+    "requiredStages": 76,
+    "complete": false,
+    "sourceBindingsVerified": 1559,
+    "savedFilesVerified": 4497,
+    "receiptRevalidations": 41,
+    "currentCandidatePasses": false
+  },
+  "excludedAttempts": [
+    {
+      "scope": "Initial final-candidate WebKit ER branch and Chromium horizontal/identifier-clearance attempts",
+      "result": "Three browser targets crashed before complete receipts; retained separately and rerun from fresh directories. None of the partial attempts counted as a pass."
+    },
+    {
+      "scope": "Intermediate asymmetric four-table branch",
+      "result": "Both unequal outer-leaf fixtures exposed marker lane overlap. The final source centers the hub on the middle leaf and passes the unchanged geometry constraints."
+    }
+  ],
+  "publicationBoundary": {
+    "publicMainChanged": false,
+    "sharedSiteChanged": false,
+    "thirteenFilePackGenerated": false,
+    "nextExchange": 2,
+    "requiredStages": 76,
+    "catalogueConditionsIncluded": 1440,
+    "pending": [
+      "Complete current-source Python gate (980 selected methods)",
+      "All 76 frozen acceptance stages, retaining 66 inherited stages and all historical baselines",
+      "A4/A5 proof PDF review",
+      "Compact Site route/MIME/content preservation, measured payload and link checks",
+      "Accepted main and Site publication"
+    ]
+  }
+}

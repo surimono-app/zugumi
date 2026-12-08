@@ -1,0 +1,318 @@
+{
+  "kind": "zugumi-focused-final-image-review",
+  "sourceCommit": "478af29266b2d813272c61c331813d711dfed256",
+  "coreSHA256": "460f48142c8dcf771101f99d1de1943c7ac910549dd1921f80858e86a33f0b42",
+  "passed": true,
+  "imagesOpened": 24,
+  "scope": "Actual final PNG inspection in pinned Linux Chromium and WebKit with Japanese font lock. This is not PDF, native macOS or physical-printer acceptance.",
+  "reviewedImages": [
+    {
+      "family": "er-comment-density",
+      "engine": "chromium",
+      "case": "reduced-A5",
+      "pngFile": "er-comment-density/chromium/reduced-A5-after.png",
+      "pngSHA256": "f040cd6e6edb8ac9cb47222857af418eb74b2aa20d73a433ac087aff279c5d3e",
+      "svgSHA256": "686ee5587b6ec6d7a311223341f4572b2ffe69ff59e76b501a1b530a125abdd1",
+      "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "chromium",
+      "case": "lr-three-leaves-A4",
+      "pngFile": "er-comment-branch/chromium/lr-three-leaves-A4-after.png",
+      "pngSHA256": "6f41525b27a307df42f45b17c2d5134db999f5a1f5168ed19b534dfc94dcca60",
+      "svgSHA256": "ab56d6459b0f8c3bc3c5049feb338dddca584c9fb0a62b9106df9c7bbf0dac39",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+      "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "chromium",
+      "case": "lr-three-leaves-A5",
+      "pngFile": "er-comment-branch/chromium/lr-three-leaves-A5-after.png",
+      "pngSHA256": "29394f7ae60f75d20b7e3c57cc427571d1af2c3b5267a334891303214ac4a624",
+      "svgSHA256": "6c55dae88a4a04326fa6cc0e62b8d2f6868c39c513f0c26c7ed4c57d55b106c6",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+      "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "chromium",
+      "case": "lr-three-leaves-floor10-A5",
+      "pngFile": "er-comment-branch/chromium/lr-three-leaves-floor10-A5-after.png",
+      "pngSHA256": "3b43434f59d98857caf371e3530aa3b63ee8d4a192df7019af64a14af77cdc0e",
+      "svgSHA256": "0944144e767b2f46d63b7aa87d194bb37b487717f95a5b5be7edb71718550e2e",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+      "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "chromium",
+      "case": "lr-three-leaves-tall-upper-A5",
+      "pngFile": "er-comment-branch/chromium/lr-three-leaves-tall-upper-A5-after.png",
+      "pngSHA256": "2271d5b5779575e8d04f0f6ca55373589cd30b8f41b6a56c46d4c94b8107acea",
+      "svgSHA256": "3b76e144fd40041c3cdddcc6dcca6c4d2e4bf735aed308b3546eb1dea0ce03a8",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-tall-upper.mmd",
+      "sourceSHA256": "4bb0144663290d47d201e26a85818eecc0d1a9b3859959059aa2714357dbf819",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "chromium",
+      "case": "lr-three-leaves-tall-lower-A5",
+      "pngFile": "er-comment-branch/chromium/lr-three-leaves-tall-lower-A5-after.png",
+      "pngSHA256": "77a03b4ee5ca3e95f3987c16703dc89b7cf27621abb5a1bdc3949b3feda97f75",
+      "svgSHA256": "f9d7e3e024e777f2ff91fa559ae3eb486145a5ffb874bdc1abf0f95b5c1dd955",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-tall-lower.mmd",
+      "sourceSHA256": "6eeddb6e4ffc2a8e0406a3fdb256a9e8ebef5f6ab98ee5a1323cf1d0dd3364ec",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-density",
+      "engine": "webkit",
+      "case": "reduced-A5",
+      "pngFile": "er-comment-density/webkit/reduced-A5-after.png",
+      "pngSHA256": "2581a12e54c5c85933fed3fbabd4807da966ac21b2fdb4436643e59894e612b3",
+      "svgSHA256": "ab627a48aa6787b93c39857ead4780cb6fd675660a8df81c45a49a4c7037f52f",
+      "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "webkit",
+      "case": "lr-three-leaves-A4",
+      "pngFile": "er-comment-branch/webkit/lr-three-leaves-A4-after.png",
+      "pngSHA256": "b138db3dbe093393f2c12620e1340e22d6809c7309a5c8ae9aadd15c507ede5c",
+      "svgSHA256": "dbd75b7f4631411e8be9846a131abc14818450098fa722ba924cb18f6b5223c1",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+      "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "webkit",
+      "case": "lr-three-leaves-A5",
+      "pngFile": "er-comment-branch/webkit/lr-three-leaves-A5-after.png",
+      "pngSHA256": "cae4bfe7ff770c2fdc6b08fe91878d8e2afe5853fe9609edae2e4737f6cb355e",
+      "svgSHA256": "728dc48e715a7082a69ad32286db6f795148bcaf8f8ab4756bb960574c2e115b",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+      "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "webkit",
+      "case": "lr-three-leaves-floor10-A5",
+      "pngFile": "er-comment-branch/webkit/lr-three-leaves-floor10-A5-after.png",
+      "pngSHA256": "aaf1b501f7e2f4c87b108ed550def044e36fbeab422da61315c8fd85d63f0a74",
+      "svgSHA256": "95f03bd715d55fb126d808a563b32786bbba4e1eda90b2d4deb5d55b923c3c4a",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+      "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "webkit",
+      "case": "lr-three-leaves-tall-upper-A5",
+      "pngFile": "er-comment-branch/webkit/lr-three-leaves-tall-upper-A5-after.png",
+      "pngSHA256": "31a365d916410efa2b785ed7930a76e022b11b0ffffa4777ca2bad731c7dc604",
+      "svgSHA256": "b0307c3af4cf274dce16a093642417a42261a3aa4f4c22db23a1b3e26e01c0af",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-tall-upper.mmd",
+      "sourceSHA256": "4bb0144663290d47d201e26a85818eecc0d1a9b3859959059aa2714357dbf819",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "er-comment-branch",
+      "engine": "webkit",
+      "case": "lr-three-leaves-tall-lower-A5",
+      "pngFile": "er-comment-branch/webkit/lr-three-leaves-tall-lower-A5-after.png",
+      "pngSHA256": "d5396fd7fc535f344d588b05a415d359889f4376ddfdac1b18bf2898fefc93c2",
+      "svgSHA256": "f0cd32c447876174590a1c88de57a0eb0601778788322d15507d2a283c625092",
+      "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-tall-lower.mmd",
+      "sourceSHA256": "6eeddb6e4ffc2a8e0406a3fdb256a9e8ebef5f6ab98ee5a1323cf1d0dd3364ec",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "sequence-nested-keyword-tabs",
+      "engine": "chromium",
+      "case": "nested-four-sumikei-A5-auto",
+      "pngFile": "sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A5-auto-after.png",
+      "pngSHA256": "39c8dbad5617e99a256bd518fcb40add12fe169d53abd14177c7a8f4ad1f6fb4",
+      "svgSHA256": "d5139264755ae28af00d305e026550d8bf23c8006862b7a29c5d8961b9d8345c",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "sequence-nested-keyword-tabs",
+      "engine": "chromium",
+      "case": "critical-wide-sumikei-A4-auto",
+      "pngFile": "sequence-nested-keyword-tabs/chromium/critical-wide-sumikei-A4-auto-after.png",
+      "pngSHA256": "7d2f3ce2925335cf905c7bed14dc4ed301a31055e1d2b3c6e2acd63d0783cfbb",
+      "svgSHA256": "730199709fca4577616de999fe5654b12715ee4feb3f5e105730b670f6866fa5",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/critical-wide.mmd",
+      "sourceSHA256": "8599b70936bde059636654698550238609e08757fbccca9443a5848f55f67873",
+      "observation": "Opened the exact final PNG. Source labels remain readable; no clipped text or new visible label, relationship or marker contact was found in this selected image."
+    },
+    {
+      "family": "sequence-nested-keyword-tabs",
+      "engine": "webkit",
+      "case": "nested-four-sumikei-A5-auto",
+      "pngFile": "sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A5-auto-after.png",
+      "pngSHA256": "bf8e6be426e69aea665c4a9441d96a08b867cf6db7472e6f8fca77a53a4e7b3c",
+      "svgSHA256": "9cebdcb408957a014404dd1003f2f610a77b88c74e05e4f36ca4fc78b6e763d6",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "observation": "Opened the exact final PNG. Nested frame ownership, source labels and event ordering remain readable. No clipped text or new visible keyword, caption or event contact was found."
+    },
+    {
+      "family": "sequence-nested-keyword-tabs",
+      "engine": "webkit",
+      "case": "critical-wide-sumikei-A4-auto",
+      "pngFile": "sequence-nested-keyword-tabs/webkit/critical-wide-sumikei-A4-auto-after.png",
+      "pngSHA256": "2915958a0443a285dd66ab91ac6a6c7105410faad7783a5d6bfa55701d7990fe",
+      "svgSHA256": "a4074621ad39d0e75108d9b7733bda58f39b0584929ecaa42b22e6f3a53e8bab",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/critical-wide.mmd",
+      "sourceSHA256": "8599b70936bde059636654698550238609e08757fbccca9443a5848f55f67873",
+      "observation": "Opened the exact final PNG. Nested frame ownership, source labels and event ordering remain readable. No clipped text or new visible keyword, caption or event contact was found."
+    },
+    {
+      "family": "sequence-same-row-headings",
+      "engine": "chromium",
+      "case": "sumikei-A4-0.75-auto",
+      "pngFile": "sequence-same-row-headings/chromium/sumikei-A4-0.75-auto-after.png",
+      "pngSHA256": "a70243ead9a02482a1dcabee9950d1700ec89e833db7a75ff4d8338f300c57bb",
+      "svgSHA256": "57c69b5dc50581bf799bf2a9110a9d9f8dfd65650b8df2ac12aa48c706729717",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "observation": "The exact final PNG was opened and its hash verified. Headings and source labels remain readable; A5 loop keywords fit the enlarged tabs. No new visible contact or clipping was found. A4 Benigara retains its documented conservative negative gutter."
+    },
+    {
+      "family": "sequence-same-row-headings",
+      "engine": "chromium",
+      "case": "sumikei-A5-0.75-auto",
+      "pngFile": "sequence-same-row-headings/chromium/sumikei-A5-0.75-auto-after.png",
+      "pngSHA256": "f3749fcfc6ffc8d4290b42509b38f2dc0a85b7733d1ebef65c38d154e9bebbbe",
+      "svgSHA256": "fc645ce2fec4eb5997223957eb288a5c4a77ce2d501c1e68379506e00cf79a6f",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "observation": "The exact final PNG was opened and its hash verified. Headings and source labels remain readable; A5 loop keywords fit the enlarged tabs. No new visible contact or clipping was found. A4 Benigara retains its documented conservative negative gutter."
+    },
+    {
+      "family": "sequence-same-row-headings",
+      "engine": "chromium",
+      "case": "benigara-A4-0.75-auto",
+      "pngFile": "sequence-same-row-headings/chromium/benigara-A4-0.75-auto-after.png",
+      "pngSHA256": "7e4e3bf8de86b4d9d5b9ffbc18c21cb761b41a6ee7ad7a23847dd1c58dd58034",
+      "svgSHA256": "d665864a4bbde03ddea473142fa6201ef1983d103f50dcc1df516aeb4b89e9bf",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "observation": "The exact final PNG was opened and its hash verified. Headings and source labels remain readable; A5 loop keywords fit the enlarged tabs. No new visible contact or clipping was found. A4 Benigara retains its documented conservative negative gutter."
+    },
+    {
+      "family": "sequence-same-row-headings",
+      "engine": "chromium",
+      "case": "benigara-A5-0.75-auto",
+      "pngFile": "sequence-same-row-headings/chromium/benigara-A5-0.75-auto-after.png",
+      "pngSHA256": "f740f6cf6c6ee02f4d6771987901e3d5fa3c883ad9db211cbee64ce806cf7272",
+      "svgSHA256": "717b75c0ef4c93dd80d9c5ea91e555af4de1484d1065773c2a45f52813698b1f",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "observation": "The exact final PNG was opened and its hash verified. Headings and source labels remain readable; A5 loop keywords fit the enlarged tabs. No new visible contact or clipping was found. A4 Benigara retains its documented conservative negative gutter."
+    },
+    {
+      "family": "sequence-same-row-headings",
+      "engine": "webkit",
+      "case": "sumikei-A4-0.75-auto",
+      "pngFile": "sequence-same-row-headings/webkit/sumikei-A4-0.75-auto-after.png",
+      "pngSHA256": "0f867c3c3152c627ad6e7aa72e194b07f0a82588c38fc7a3599d1469845ee4b2",
+      "svgSHA256": "77a4152462c73aa0f453f08dcc6e20fdb52a147ba8c3922152ce17062e6ff009",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "observation": "The exact final PNG was opened and its hash verified. Headings and source labels remain readable; A5 loop keywords fit the enlarged tabs. No new visible contact or clipping was found. A4 Benigara retains its documented conservative negative gutter."
+    },
+    {
+      "family": "sequence-same-row-headings",
+      "engine": "webkit",
+      "case": "sumikei-A5-0.75-auto",
+      "pngFile": "sequence-same-row-headings/webkit/sumikei-A5-0.75-auto-after.png",
+      "pngSHA256": "a7e3d8afa02a6822566a7939460920ba30d3c2a17373991afe8e2b52b215469a",
+      "svgSHA256": "381b3f3cfd01c7cdef4092502715dafd3235aed6069550aca3d93efc3261a05b",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "observation": "The exact final PNG was opened and its hash verified. Headings and source labels remain readable; A5 loop keywords fit the enlarged tabs. No new visible contact or clipping was found. A4 Benigara retains its documented conservative negative gutter."
+    },
+    {
+      "family": "sequence-same-row-headings",
+      "engine": "webkit",
+      "case": "benigara-A4-0.75-auto",
+      "pngFile": "sequence-same-row-headings/webkit/benigara-A4-0.75-auto-after.png",
+      "pngSHA256": "f6160d35ebeec88f54c389e5ce73f0611e92f9c96b207f77c1fd46a5e88cfeb7",
+      "svgSHA256": "a6c54225c4fac3c9193dc9642cf09bdfbd38c8274e3008fc15569c4b1ec13ec3",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "observation": "The exact final PNG was opened and its hash verified. Headings and source labels remain readable; A5 loop keywords fit the enlarged tabs. No new visible contact or clipping was found. A4 Benigara retains its documented conservative negative gutter."
+    },
+    {
+      "family": "sequence-same-row-headings",
+      "engine": "webkit",
+      "case": "benigara-A5-0.75-auto",
+      "pngFile": "sequence-same-row-headings/webkit/benigara-A5-0.75-auto-after.png",
+      "pngSHA256": "a42c74e992dd31ba8f6b6fe66076dee5c79536d03588fb125a513a300cc52354",
+      "svgSHA256": "d5d60fe5e06ff303fafcfb523361b28fed8ded1fff8b67cf946b1648dc309437",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "observation": "The exact final PNG was opened and its hash verified. Headings and source labels remain readable; A5 loop keywords fit the enlarged tabs. No new visible contact or clipping was found. A4 Benigara retains its documented conservative negative gutter."
+    }
+  ],
+  "retainedResiduals": [
+    {
+      "engine": "chromium",
+      "case": "benigara-A4-0.75-auto",
+      "metric": "fragmentTabInsetPt",
+      "before": -1.7004140750299601,
+      "after": -1.7004140750299601,
+      "explanation": "This existing negative conservative keyword gutter is unchanged and lies outside the completed aligned-heading repair gate. The review does not claim that every example is contact-free."
+    },
+    {
+      "engine": "webkit",
+      "case": "benigara-A4-0.75-auto",
+      "metric": "fragmentTabInsetPt",
+      "before": -1.7090456765008621,
+      "after": -1.7090456765008621,
+      "explanation": "This existing negative conservative keyword gutter is unchanged and lies outside the completed aligned-heading repair gate. The review does not claim that every example is contact-free."
+    }
+  ],
+  "publishedPreviews": [
+    {
+      "path": "evidence/rc40-resumed-work/selected/er/chromium/reduced-A5/after.png",
+      "sha256": "f040cd6e6edb8ac9cb47222857af418eb74b2aa20d73a433ac087aff279c5d3e",
+      "sourceReceipt": "er-comment-density/chromium/er-comment-density-chromium.json",
+      "sourceReceiptSHA256": "7a87694551e1d318c6aa8ceb609408f3398f5852fb94d4d5fb76caebdaf228f4"
+    },
+    {
+      "path": "evidence/rc40-resumed-work/selected/er/chromium/lr-three-leaves-A5/after.png",
+      "sha256": "29394f7ae60f75d20b7e3c57cc427571d1af2c3b5267a334891303214ac4a624",
+      "sourceReceipt": "er-comment-branch/chromium/er-comment-branch-chromium.json",
+      "sourceReceiptSHA256": "6ffaa37f88538a7636f45524208c5606ecc22614fe479bf7bc66b08fc9185bb5"
+    },
+    {
+      "path": "evidence/rc40-resumed-work/selected/sequence/chromium/sumikei-A5-0.75-auto/after.png",
+      "sha256": "f3749fcfc6ffc8d4290b42509b38f2dc0a85b7733d1ebef65c38d154e9bebbbe",
+      "sourceReceipt": "sequence-same-row-headings/chromium/sequence-same-row-headings-chromium.json",
+      "sourceReceiptSHA256": "67ec7abdc01126dab263d0e0401cc9c895365b69206fb08f73360b8bef09e5e5"
+    },
+    {
+      "path": "evidence/rc40-resumed-work/selected/sequence/chromium/nested-four-sumikei-A5-auto/after.png",
+      "sha256": "39c8dbad5617e99a256bd518fcb40add12fe169d53abd14177c7a8f4ad1f6fb4",
+      "sourceReceipt": "sequence-nested-keyword-tabs/chromium/sequence-nested-keyword-tabs-chromium.json",
+      "sourceReceiptSHA256": "106b236330397290d76406d1f0b699df8349983627311bd685ff522d8e2485e4"
+    }
+  ]
+}

@@ -1,0 +1,1468 @@
+{
+  "schemaVersion": 1,
+  "kind": "selected-er-focused-evidence",
+  "scope": "First-exchange implementation evidence; complete release acceptance, main integration and Sites publication remain separate.",
+  "pathBase": "evidence/rc40-resumed-work",
+  "coreSHA256": "460f48142c8dcf771101f99d1de1943c7ac910549dd1921f80858e86a33f0b42",
+  "baselineCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+  "version": "0.1.0-rc.40",
+  "moduleSHA256": "95048d8ff590cb6cc85476d45d6fec65d1e080aa61f9097cb5a426adf1fd6b38",
+  "baselineVersion": "0.1.0-rc.39",
+  "baselineModuleSHA256": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd",
+  "selectionScriptSHA256": "1393d1f5e02e243f27322460acaeae4c94da323347ae1134e049470bed12ad60",
+  "selectedConditionsPerEngine": 8,
+  "rawReceipts": {
+    "chromium/er-comment-density": {
+      "rawReceiptSourcePath": "focused-v2/er-comment-density/chromium/er-comment-density-chromium.json",
+      "rawReceiptSHA256": "7a87694551e1d318c6aa8ceb609408f3398f5852fb94d4d5fb76caebdaf228f4",
+      "producerSourcePath": "tests/inspect_er_comment_density.py",
+      "producerSHA256": "fcfb3808c75796ef09ab476ab3f2ad3610d6574de00108ab07e15897e9c22960",
+      "measurementSHA256": "e1a7a0c7361fafd7f827555e4fe39bf95d8aeb0d10799960340f600feba8ed69",
+      "sourceInputSetSHA256": "3391843bf5e4878f78b8990e27b0b31768fa5c9bddc29a5cc4acdc92c5249167",
+      "focusedConditionCount": 11,
+      "directControlCount": 32,
+      "strictEnvironment": true,
+      "passed": true
+    },
+    "chromium/er-comment-branch": {
+      "rawReceiptSourcePath": "focused-v2/er-comment-branch/chromium/er-comment-branch-chromium.json",
+      "rawReceiptSHA256": "6ffaa37f88538a7636f45524208c5606ecc22614fe479bf7bc66b08fc9185bb5",
+      "producerSourcePath": "tests/inspect_er_comment_branch.py",
+      "producerSHA256": "2c06f04cd9cd470e8c034f0476ebb5dd9290a2d76cafae724aea86ad4973478b",
+      "measurementSHA256": "584096cd233a74a0ecdb75a4f9fff32fab8dfb9b03cfc1efc5a04b90f1e3f62b",
+      "sourceInputSetSHA256": "626872bf93a7255d67c5e485485e7e44167d6d47669988c287b3b500be4a55f3",
+      "focusedConditionCount": 23,
+      "directControlCount": 72,
+      "strictEnvironment": true,
+      "passed": true
+    },
+    "webkit/er-comment-density": {
+      "rawReceiptSourcePath": "focused-v2/er-comment-density/webkit/er-comment-density-webkit.json",
+      "rawReceiptSHA256": "04d567bc95cf28576e5be9ede1d993b22ccd93d3fa94e53f07e4e933fb3d0a06",
+      "producerSourcePath": "tests/inspect_er_comment_density.py",
+      "producerSHA256": "fcfb3808c75796ef09ab476ab3f2ad3610d6574de00108ab07e15897e9c22960",
+      "measurementSHA256": "e1a7a0c7361fafd7f827555e4fe39bf95d8aeb0d10799960340f600feba8ed69",
+      "sourceInputSetSHA256": "3391843bf5e4878f78b8990e27b0b31768fa5c9bddc29a5cc4acdc92c5249167",
+      "focusedConditionCount": 11,
+      "directControlCount": 32,
+      "strictEnvironment": true,
+      "passed": true
+    },
+    "webkit/er-comment-branch": {
+      "rawReceiptSourcePath": "focused-v2/er-comment-branch/webkit/er-comment-branch-webkit.json",
+      "rawReceiptSHA256": "3a2f4317845020372b415213f32c86980e44d72f203ad6296795732e5ab723e6",
+      "producerSourcePath": "tests/inspect_er_comment_branch.py",
+      "producerSHA256": "2c06f04cd9cd470e8c034f0476ebb5dd9290a2d76cafae724aea86ad4973478b",
+      "measurementSHA256": "584096cd233a74a0ecdb75a4f9fff32fab8dfb9b03cfc1efc5a04b90f1e3f62b",
+      "sourceInputSetSHA256": "626872bf93a7255d67c5e485485e7e44167d6d47669988c287b3b500be4a55f3",
+      "focusedConditionCount": 23,
+      "directControlCount": 72,
+      "strictEnvironment": true,
+      "passed": true
+    }
+  },
+  "cases": {
+    "chromium": {
+      "reduced-A5": {
+        "family": "er-comment-density",
+        "receipt": "chromium/er-comment-density",
+        "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+        "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+        "request": {
+          "fit": "auto",
+          "orientation": "auto",
+          "paper": "A5",
+          "plannedScale": 0.8
+        },
+        "before": {
+          "widthPt": 334.4765625,
+          "heightPt": 335.90625,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 3,
+          "attributeRecordCount": 4,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 7.831617216493059,
+            "heading": 8.391018446242562,
+            "body": 8.391018446242562
+          },
+          "sourceDirection": "RL",
+          "selectedDirection": "TB",
+          "nativeCandidatesConsidered": 5,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 8,
+            "customerIdentifier": 3
+          },
+          "cellMeasurementsComplete": true,
+          "minimumCellClearancePt": {
+            "left": 2.249918642967067,
+            "right": 1.6782877667343885,
+            "top": 2.009944373415809,
+            "bottom": 2.2375812321936084
+          },
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 2,
+          "svgFile": "selected/er/chromium/reduced-A5/before.svg",
+          "svgSHA256": "3ada4c25e909b0201664a3b6da7b073c759b725facd3169e63a4e6a418d16317"
+        },
+        "after": {
+          "widthPt": 334.4765625,
+          "heightPt": 235.1015625,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 3,
+          "attributeRecordCount": 4,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 2,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 7.831617216493059,
+            "heading": 8.391018446242562,
+            "body": 8.391018446242562
+          },
+          "sourceDirection": "RL",
+          "selectedDirection": "TB",
+          "nativeCandidatesConsidered": 5,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 3
+          },
+          "cellMeasurementsComplete": true,
+          "minimumCellClearancePt": {
+            "left": 2.249918642967067,
+            "right": 1.6782877667343885,
+            "top": 2.009943573185953,
+            "bottom": 2.2375758973277473
+          },
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 2,
+          "svgFile": "selected/er/chromium/reduced-A5/after.svg",
+          "svgSHA256": "686ee5587b6ec6d7a311223341f4572b2ffe69ff59e76b501a1b530a125abdd1"
+        },
+        "change": {
+          "widthDeltaPt": 0.0,
+          "heightDeltaPt": -100.8046875,
+          "fitsBefore": true,
+          "fitsAfter": true
+        }
+      },
+      "lr-A5": {
+        "family": "er-comment-branch",
+        "receipt": "chromium/er-comment-branch",
+        "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+        "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 421.555623372396,
+          "heightPt": 182.92812093098962,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 3,
+          "attributeRecordCount": 4,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 9.332814858751274,
+            "heading": 7.999555593215376,
+            "body": 7.999555593215376
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.174523894191998,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 2,
+          "svgFile": "selected/er/chromium/lr-A5/before.svg",
+          "svgSHA256": "48dd85f7d65bff1016aba5d4384ff54a07212861772b056db36ba6979c64e417"
+        },
+        "after": {
+          "widthPt": 334.45069885253906,
+          "heightPt": 202.80265045166016,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 3,
+          "attributeRecordCount": 4,
+          "commentBranchTableCount": 3,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.499498735015518,
+            "heading": 8.999570344299016,
+            "body": 8.999570344299016
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.5121424220764004,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/chromium/lr-A5/after.svg",
+          "svgSHA256": "8b66b67e8862dfb65fa3d9a9d5788bb4465fc9b5b408cd82fea77964023f957d"
+        },
+        "change": {
+          "widthDeltaPt": -87.10492451985692,
+          "heightDeltaPt": 19.874529520670535,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-A4": {
+        "family": "er-comment-branch",
+        "receipt": "chromium/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+        "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A4"
+        },
+        "before": {
+          "widthPt": 510.23622047244095,
+          "heightPt": 364.27440726987174,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.282783895318953,
+            "heading": 8.813814767416245,
+            "body": 8.813814767416245
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 4,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.0331472970384703,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/chromium/lr-three-leaves-A4/before.svg",
+          "svgSHA256": "d16b0095a2b16fbc1c571dcbe4b630b4038189e5353c27c7c6047c16dda1ac88"
+        },
+        "after": {
+          "widthPt": 354.7528839111328,
+          "heightPt": 310.95648193359375,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.499622844161328,
+            "heading": 8.999676723566852,
+            "body": 8.999676723566852
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 4,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.512409751995727,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/chromium/lr-three-leaves-A4/after.svg",
+          "svgSHA256": "ab56d6459b0f8c3bc3c5049feb338dddca584c9fb0a62b9106df9c7bbf0dac39"
+        },
+        "change": {
+          "widthDeltaPt": -155.48333656130814,
+          "heightDeltaPt": -53.317925336277995,
+          "fitsBefore": true,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-A5": {
+        "family": "er-comment-branch",
+        "receipt": "chromium/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+        "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 431.11291503906267,
+          "heightPt": 257.5999959309896,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 9.332964575839652,
+            "heading": 7.999683922148273,
+            "body": 7.999683922148273
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.17491577765362915,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/chromium/lr-three-leaves-A5/before.svg",
+          "svgSHA256": "13d00101b5f0a5ca6776acc3bb50a0933a19742d2960ab9b69937daa5ccc11d7"
+        },
+        "after": {
+          "widthPt": 334.45069885253906,
+          "heightPt": 310.95387268066406,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.49970826095746,
+            "heading": 8.999749937963538,
+            "body": 8.999749937963538
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.5123942504126386,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/chromium/lr-three-leaves-A5/after.svg",
+          "svgSHA256": "6c55dae88a4a04326fa6cc0e62b8d2f6868c39c513f0c26c7ed4c57d55b106c6"
+        },
+        "change": {
+          "widthDeltaPt": -96.66221618652361,
+          "heightDeltaPt": 53.35387674967444,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-floor10-A4": {
+        "family": "er-comment-branch",
+        "receipt": "chromium/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+        "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 10,
+          "plannedScale": 1,
+          "paper": "A4"
+        },
+        "before": {
+          "widthPt": 544.5596703901247,
+          "heightPt": 544.0718798603273,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 10.499841417100917,
+            "heading": 9.999898967912381,
+            "body": 9.999898967912381
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 4,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 8,
+            "customerIdentifier": 3
+          },
+          "minimumRecordClearancePt": 2.4012400355416776,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/chromium/lr-three-leaves-floor10-A4/before.svg",
+          "svgSHA256": "fc4ff265365efdb21e6c0bc4dc26152904e7da9247c88d94a326f6c3375e8626"
+        },
+        "after": {
+          "widthPt": 363.53672790527344,
+          "heightPt": 334.5014190673828,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.499728958251513,
+            "heading": 9.999791863710765,
+            "body": 9.999791863710765
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 4,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.51222325453917,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/chromium/lr-three-leaves-floor10-A4/after.svg",
+          "svgSHA256": "897538a26aa6797338b92600d278657bb660f0cd8e040f558a6e2dd5a9826967"
+        },
+        "change": {
+          "widthDeltaPt": -181.02294248485123,
+          "heightDeltaPt": -209.57046079294446,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-floor10-A5": {
+        "family": "er-comment-branch",
+        "receipt": "chromium/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+        "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 10,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 524.567537074424,
+          "heightPt": 311.99912664987454,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 10.499582318969479,
+            "heading": 9.999652206553403,
+            "body": 9.999652206553403
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.13709760902536178,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/chromium/lr-three-leaves-floor10-A5/before.svg",
+          "svgSHA256": "bc32660fff838351eef88368cd498fde0d92537c1f95d8002a4e256cd74a1393"
+        },
+        "after": {
+          "widthPt": 334.45069885253906,
+          "heightPt": 334.5014190673828,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.49970826095746,
+            "heading": 9.999772151903585,
+            "body": 9.999772151903585
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.512198096976899,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/chromium/lr-three-leaves-floor10-A5/after.svg",
+          "svgSHA256": "0944144e767b2f46d63b7aa87d194bb37b487717f95a5b5be7edb71718550e2e"
+        },
+        "change": {
+          "widthDeltaPt": -190.1168382218849,
+          "heightDeltaPt": 22.502292417508272,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-tall-upper-A5": {
+        "family": "er-comment-branch",
+        "receipt": "chromium/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-tall-upper.mmd",
+        "sourceSHA256": "4bb0144663290d47d201e26a85818eecc0d1a9b3859959059aa2714357dbf819",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 431.11291503906267,
+          "heightPt": 307.46667480468756,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 6,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 9.333256467668447,
+            "heading": 7.999934115144383,
+            "body": 7.999934115144383
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.1756790951562938,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/chromium/lr-three-leaves-tall-upper-A5/before.svg",
+          "svgSHA256": "9a332bec9ba17facaae91a955fcbb48a56707aafc9c2a5af612063b77698504a"
+        },
+        "after": {
+          "widthPt": 334.45069885253906,
+          "heightPt": 371.8553695678711,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 6,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.49970826095746,
+            "heading": 8.999749937963538,
+            "body": 8.999749937963538
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.512422859847204,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/chromium/lr-three-leaves-tall-upper-A5/after.svg",
+          "svgSHA256": "3b76e144fd40041c3cdddcc6dcca6c4d2e4bf735aed308b3546eb1dea0ce03a8"
+        },
+        "change": {
+          "widthDeltaPt": -96.66221618652361,
+          "heightDeltaPt": 64.38869476318354,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-tall-lower-A5": {
+        "family": "er-comment-branch",
+        "receipt": "chromium/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-tall-lower.mmd",
+        "sourceSHA256": "6eeddb6e4ffc2a8e0406a3fdb256a9e8ebef5f6ab98ee5a1323cf1d0dd3364ec",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 431.11291503906267,
+          "heightPt": 307.46667480468756,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 6,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 9.333256467668447,
+            "heading": 7.999934115144383,
+            "body": 7.999934115144383
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.1756790951562938,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/chromium/lr-three-leaves-tall-lower-A5/before.svg",
+          "svgSHA256": "941ce2d593f62d69c7028037e5ef3e0e1d00e5b500cc15d97262fbcc8761bd7e"
+        },
+        "after": {
+          "widthPt": 334.45069885253906,
+          "heightPt": 371.8553695678711,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 6,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.49970826095746,
+            "heading": 8.999749937963538,
+            "body": 8.999749937963538
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.512422859847204,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/chromium/lr-three-leaves-tall-lower-A5/after.svg",
+          "svgSHA256": "f9d7e3e024e777f2ff91fa559ae3eb486145a5ffb874bdc1abf0f95b5c1dd955"
+        },
+        "change": {
+          "widthDeltaPt": -96.66221618652361,
+          "heightDeltaPt": 64.38869476318354,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      }
+    },
+    "webkit": {
+      "reduced-A5": {
+        "family": "er-comment-density",
+        "receipt": "webkit/er-comment-density",
+        "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+        "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+        "request": {
+          "fit": "auto",
+          "orientation": "auto",
+          "paper": "A5",
+          "plannedScale": 0.8
+        },
+        "before": {
+          "widthPt": 334.4765625,
+          "heightPt": 336.94921875,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 3,
+          "attributeRecordCount": 4,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 7.858275446141219,
+            "heading": 8.419580835151304,
+            "body": 8.419580835151304
+          },
+          "sourceDirection": "RL",
+          "selectedDirection": "TB",
+          "nativeCandidatesConsidered": 5,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 8,
+            "customerIdentifier": 3
+          },
+          "cellMeasurementsComplete": true,
+          "minimumCellClearancePt": {
+            "left": 2.2499202275553536,
+            "right": 2.2485948184833013,
+            "top": 2.039430706676672,
+            "bottom": 2.241147689641938
+          },
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 2,
+          "svgFile": "selected/er/webkit/reduced-A5/before.svg",
+          "svgSHA256": "b39ad9a1d437b4289777b3b315fe2c5fc4bb86876f85f558a67096c7fd112573"
+        },
+        "after": {
+          "widthPt": 334.4765625,
+          "heightPt": 235.8046875,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 3,
+          "attributeRecordCount": 4,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 2,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 7.858275446141219,
+            "heading": 8.419580835151304,
+            "body": 8.419580835151304
+          },
+          "sourceDirection": "RL",
+          "selectedDirection": "TB",
+          "nativeCandidatesConsidered": 5,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 4
+          },
+          "cellMeasurementsComplete": true,
+          "minimumCellClearancePt": {
+            "left": 2.2499202275553962,
+            "right": 2.2485948184833013,
+            "top": 2.039432847886756,
+            "bottom": 2.241151972062287
+          },
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 2,
+          "svgFile": "selected/er/webkit/reduced-A5/after.svg",
+          "svgSHA256": "ab627a48aa6787b93c39857ead4780cb6fd675660a8df81c45a49a4c7037f52f"
+        },
+        "change": {
+          "widthDeltaPt": 0.0,
+          "heightDeltaPt": -101.14453125,
+          "fitsBefore": true,
+          "fitsAfter": true
+        }
+      },
+      "lr-A5": {
+        "family": "er-comment-branch",
+        "receipt": "webkit/er-comment-branch",
+        "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+        "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 420.1979166666667,
+          "heightPt": 182.8688761393229,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 3,
+          "attributeRecordCount": 4,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 9.332847983972286,
+            "heading": 7.999583986261959,
+            "body": 7.999583986261959
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.39997919931307335,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 2,
+          "svgFile": "selected/er/webkit/lr-A5/before.svg",
+          "svgSHA256": "108d32114013b4f66902c9720289b52808a4f864976bb0078ca902530e21a579"
+        },
+        "after": {
+          "widthPt": 334.45067596435547,
+          "heightPt": 202.828125,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 3,
+          "attributeRecordCount": 4,
+          "commentBranchTableCount": 3,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.499708979506615,
+            "heading": 8.99975055386281,
+            "body": 8.99975055386281
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.5007119377530014,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/webkit/lr-A5/after.svg",
+          "svgSHA256": "7d4333043eee0498beededffa2ea34c313686831f3544e8e153db6b5abc57516"
+        },
+        "change": {
+          "widthDeltaPt": -85.74724070231122,
+          "heightDeltaPt": 19.959248860677093,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-A4": {
+        "family": "er-comment-branch",
+        "receipt": "webkit/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+        "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A4"
+        },
+        "before": {
+          "widthPt": 510.23622047244095,
+          "heightPt": 365.2768035752888,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.313054726054474,
+            "heading": 8.83976119376098,
+            "body": 8.83976119376098
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 4,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.0543066540306385,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/webkit/lr-three-leaves-A4/before.svg",
+          "svgSHA256": "984fd1a62b446bcb9306813011c40765b0781640e7fbc2b3ac14ef7aa0cfd3d8"
+        },
+        "after": {
+          "widthPt": 354.4874954223633,
+          "heightPt": 310.9921875,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.499791868371192,
+            "heading": 8.999821601461022,
+            "body": 8.999821601461022
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 4,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.5007316793642946,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/webkit/lr-three-leaves-A4/after.svg",
+          "svgSHA256": "dbd75b7f4631411e8be9846a131abc14818450098fa722ba924cb18f6b5223c1"
+        },
+        "change": {
+          "widthDeltaPt": -155.74872505007767,
+          "heightDeltaPt": -54.284616075288795,
+          "fitsBefore": true,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-A5": {
+        "family": "er-comment-branch",
+        "receipt": "webkit/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+        "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 429.7604166666666,
+          "heightPt": 257.65624999999994,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 9.333050053600928,
+            "heading": 7.999757188800795,
+            "body": 7.999757188800795
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.22290990083377385,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/webkit/lr-three-leaves-A5/before.svg",
+          "svgSHA256": "f4e91fc3bfa9f70887c3158ccceaf73c09da333cc9273aaae7cebbf59ad6ace3"
+        },
+        "after": {
+          "widthPt": 334.45067596435547,
+          "heightPt": 310.9921875,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.499708979506615,
+            "heading": 8.99975055386281,
+            "body": 8.99975055386281
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.5007119377530014,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/webkit/lr-three-leaves-A5/after.svg",
+          "svgSHA256": "728dc48e715a7082a69ad32286db6f795148bcaf8f8ab4756bb960574c2e115b"
+        },
+        "change": {
+          "widthDeltaPt": -95.3097407023111,
+          "heightDeltaPt": 53.33593750000006,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-floor10-A4": {
+        "family": "er-comment-branch",
+        "receipt": "webkit/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+        "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 10,
+          "plannedScale": 1,
+          "paper": "A4"
+        },
+        "before": {
+          "widthPt": 541.9426027869861,
+          "heightPt": 543.9298822792995,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 10.499772709204603,
+            "heading": 9.999833531493474,
+            "body": 9.999833531493474
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 4,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 8,
+            "customerIdentifier": 3
+          },
+          "minimumRecordClearancePt": 2.3780548297286694,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/webkit/lr-three-leaves-floor10-A4/before.svg",
+          "svgSHA256": "b5056a6973e3635d1933b86475aaad0457d6a2d5f1dea68bd9a19eeafd843774"
+        },
+        "after": {
+          "widthPt": 363.47808837890625,
+          "heightPt": 334.59375,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.499730236892812,
+            "heading": 9.999793081470472,
+            "body": 9.999793081470472
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 4,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.5124354495421835,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/webkit/lr-three-leaves-floor10-A4/after.svg",
+          "svgSHA256": "6c91fc2512c6fb9d354e2e5edfd01fff3fa453a7ca4f7b1bf3a642a8cd11f7ef"
+        },
+        "change": {
+          "widthDeltaPt": -178.46451440807982,
+          "heightDeltaPt": -209.33613227929948,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-floor10-A5": {
+        "family": "er-comment-branch",
+        "receipt": "webkit/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd",
+        "sourceSHA256": "9c701a5ad6037e826b97559c915367589e90fcffe3e58953e9d7fa37b4d4c3f7",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 10,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 521.9505152474237,
+          "heightPt": 312.08047084764576,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 10.499605516324085,
+            "heading": 9.99967429938254,
+            "body": 9.99967429938254
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.13358873089965673,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/webkit/lr-three-leaves-floor10-A5/before.svg",
+          "svgSHA256": "6a4c598e0b3f81086aaaed32f9be61cc02a2a79361479fd75323c1913e3d3f2f"
+        },
+        "after": {
+          "widthPt": 334.45069885253906,
+          "heightPt": 334.59375,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 5,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.49970826095746,
+            "heading": 9.999772151903585,
+            "body": 9.999772151903585
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.512430191014813,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/webkit/lr-three-leaves-floor10-A5/after.svg",
+          "svgSHA256": "95f03bd715d55fb126d808a563b32786bbba4e1eda90b2d4deb5d55b923c3c4a"
+        },
+        "change": {
+          "widthDeltaPt": -187.49981639488465,
+          "heightDeltaPt": 22.513279152354244,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-tall-upper-A5": {
+        "family": "er-comment-branch",
+        "receipt": "webkit/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-tall-upper.mmd",
+        "sourceSHA256": "4bb0144663290d47d201e26a85818eecc0d1a9b3859959059aa2714357dbf819",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 429.7604166666666,
+          "heightPt": 307.53124999999994,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 6,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 9.333095905302311,
+            "heading": 7.999796490259126,
+            "body": 7.999796490259126
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.22291099595252437,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/webkit/lr-three-leaves-tall-upper-A5/before.svg",
+          "svgSHA256": "ca3b174d045c927001918c471f7d1f0d0b5d3e5def03d1cfb9b32168fec1bd01"
+        },
+        "after": {
+          "widthPt": 334.45067596435547,
+          "heightPt": 371.90625,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 6,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.499708979506615,
+            "heading": 8.99975055386281,
+            "body": 8.99975055386281
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.5007119377530014,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/webkit/lr-three-leaves-tall-upper-A5/after.svg",
+          "svgSHA256": "b0307c3af4cf274dce16a093642417a42261a3aa4f4c22db23a1b3e26e01c0af"
+        },
+        "change": {
+          "widthDeltaPt": -95.3097407023111,
+          "heightDeltaPt": 64.37500000000006,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      },
+      "lr-three-leaves-tall-lower-A5": {
+        "family": "er-comment-branch",
+        "receipt": "webkit/er-comment-branch",
+        "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-tall-lower.mmd",
+        "sourceSHA256": "6eeddb6e4ffc2a8e0406a3fdb256a9e8ebef5f6ab98ee5a1323cf1d0dd3364ec",
+        "request": {
+          "fit": "auto",
+          "orientation": "preserve",
+          "minFontSizePt": 8,
+          "plannedScale": 1,
+          "paper": "A5"
+        },
+        "before": {
+          "widthPt": 429.7604166666666,
+          "heightPt": 307.53124999999994,
+          "fits": false,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 6,
+          "commentBranchTableCount": 0,
+          "jointTableCount": 0,
+          "diagnosticCodes": [
+            "paper.overflow"
+          ],
+          "minimumTextPtByRole": {
+            "relationship": 9.333095905302311,
+            "heading": 7.999796490259126,
+            "body": 7.999796490259126
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 5,
+            "customerIdentifier": 5
+          },
+          "minimumRecordClearancePt": 0.22291099595250305,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 3,
+          "svgFile": "selected/er/webkit/lr-three-leaves-tall-lower-A5/before.svg",
+          "svgSHA256": "c0d6248c823d5612e0e5bec8efe450aaea7b617b86913b9996c1b80073c9ebc4"
+        },
+        "after": {
+          "widthPt": 334.45067596435547,
+          "heightPt": 371.90625,
+          "fits": true,
+          "sourcePreserved": true,
+          "tableCount": 4,
+          "attributeRecordCount": 6,
+          "commentBranchTableCount": 4,
+          "jointTableCount": 0,
+          "diagnosticCodes": [],
+          "minimumTextPtByRole": {
+            "relationship": 10.499708979506615,
+            "heading": 8.99975055386281,
+            "body": 8.99975055386281
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "nativeCandidatesConsidered": 3,
+          "commentRowCounts": {
+            "paymentattemptidentifier": 2,
+            "customerIdentifier": 2
+          },
+          "minimumRecordClearancePt": 2.5007119377530014,
+          "routeCrossings": 0,
+          "routeNodeTraversals": 0,
+          "branchRouteCrossings": 0,
+          "horizontalMarkerTangents": true,
+          "markerInkTextContacts": 0,
+          "opaqueOccludedInkSamples": 0,
+          "captionConflicts": 0,
+          "svgFile": "selected/er/webkit/lr-three-leaves-tall-lower-A5/after.svg",
+          "svgSHA256": "f0cd32c447876174590a1c88de57a0eb0601778788322d15507d2a283c625092"
+        },
+        "change": {
+          "widthDeltaPt": -95.3097407023111,
+          "heightDeltaPt": 64.37500000000006,
+          "fitsBefore": false,
+          "fitsAfter": true
+        }
+      }
+    }
+  }
+}
