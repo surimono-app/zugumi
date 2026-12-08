@@ -319,7 +319,7 @@ def make_reader(evidence, output, receipt, selected, focused, proofs):
         [(engine.title(), family, row["conditions"], row["directControls"]) for engine, groups in focused.items() for family, row in groups.items()])
     source_url = "https://github.com/surimono-app/zugumi/blob/" + receipt["sourceCommit"]
     links = '<a href="proof-A4.pdf">A4 physical proof</a><a href="proof-A5.pdf">A5 physical proof</a>' if proofs else ""
-    proof_note = ("The PDF books contain ten pages per paper: five current specimens from each drawing engine, converted by Chromium at 100% with 15 mm margins. Overflow receives a diagnostic page."
+    proof_note = (f"The PDF books contain {len(selected) * len(ENGINES)} pages per paper: {len(selected)} current specimens from each drawing engine, converted by Chromium at 100% with 15 mm margins. Overflow receives a diagnostic page."
                   if proofs else "PDF proof books were not requested for this report. Saved SVGs retain their accepted physical dimensions.")
     body = f'''<main><p class="eyebrow">Zugumi · {VERSION} · MIT</p>
 <h1>Compact records and clearer sequences.<br>Preserved source and physical type.</h1>

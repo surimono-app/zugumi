@@ -983,8 +983,9 @@ export async function drawStandardDiagram(
                       compactSequenceHeight(svg, source, paper);
                     // The successful aligned-heading trial keeps its selected
                     // layout while clearing a remaining ordinary-size keyword.
-                    // A naturally fitting self-call drawing can keep its
-                    // existing participant rows under the same tab-only audit.
+                    // A naturally fitting wrapped self-call candidate can keep
+                    // its participant rows under the same tab-only audit. Earlier
+                    // native profiles retain their established padding trial.
                     if (
                       !clearSequenceWrappedHeadingTab(
                         svg,
@@ -992,11 +993,14 @@ export async function drawStandardDiagram(
                         paper,
                         minFontSizePt ?? 8,
                       ) &&
-                      !clearSequenceUnscaledKeywordTab(
-                        svg,
-                        source,
-                        paper,
-                        minFontSizePt ?? 8,
+                      !(
+                        strategy === "wrapped" &&
+                        clearSequenceUnscaledKeywordTab(
+                          svg,
+                          source,
+                          paper,
+                          minFontSizePt ?? 8,
+                        )
                       ) &&
                       !refine
                     )

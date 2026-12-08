@@ -344,7 +344,9 @@ export function clearSequenceWrappedHeadingTab(
 /** A single-loop self-call drawing can retain its current participant rows
  * while repairing an ordinary-size keyword. This narrow alternative needs
  * neither new wrapping nor uniform fitting: its complete native viewport must
- * already fit at the requested reduced scale and preserve the type floor. */
+ * already fit at the requested reduced scale and preserve the type floor.
+ * The caller restricts it to a wrapped candidate; earlier native profiles must
+ * retain their established separate padding trial and participant rows. */
 export function clearSequenceUnscaledKeywordTab(
   svg: SVGSVGElement,
   source: string,

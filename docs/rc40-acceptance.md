@@ -101,8 +101,9 @@ The runtime archive is a temporary regression input, not a recurring delivery
 pack. One engine or `--only` can aid development but cannot produce complete
 acceptance. The report reader rejects incomplete or stale source-bound receipts.
 The report includes eight representative comparisons across the five families,
-including mixed ER comments and the ordinary-size Benigara keyword. Inspect
-the generated PDF pages before recording visual approval; generation
+including mixed ER comments and the ordinary-size Benigara keyword. Each paper
+has sixteen proof pages: eight current specimens from each drawing engine,
+for thirty-two pages across A4 and A5. Inspect the generated PDF pages before recording visual approval; generation
 does not establish inspection.
 
 ## Publication boundary

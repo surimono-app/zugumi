@@ -48,7 +48,11 @@ the preceding successful heading and self-message repair.
 
 A naturally fitting, single-loop self-call drawing at scale 0.75 can also clear
 its ordinary-size keyword while retaining its existing participant rows. This
-separate entry point requires the entire native viewport to fit both paper
+entry point runs only while refining an existing wrapped candidate. Applying it
+to the initial standard candidate could suppress the established tab-padding
+trial and replace previously wrapped participant rows. The A4 Sumikei specimen
+therefore retains its complete preceding drawing, including candidate choice.
+The separate entry point requires the entire native viewport to fit both paper
 axes without additional fitting, and all text to retain the requested physical
 floor. It does not add a heading marker or change the participant presentation.
 The A4 Benigara specimen exercises this case; its original width, height,

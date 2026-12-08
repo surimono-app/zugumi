@@ -283,6 +283,9 @@ def validate_same_row(data, cases, roots, require, read):
             validate_same_row_keyword(before, after, roots[name]["after"], require)
         if automatic and request["theme"] == "benigara" and request["paper"] == "A4" and request["plannedScale"] == .75:
             validate_ordinary_keyword_pair(before, after, roots[name], require)
+        if automatic and request["theme"] == "sumikei" and request["paper"] == "A4" and request["plannedScale"] == .75:
+            require(isinstance(before.get("canonicalSHA256"), str) and before["canonicalSHA256"] == after.get("canonicalSHA256"),
+                    "Ordinary keyword clearance replaced an already padded participant candidate")
         if not automatic:
             require(isinstance(before.get("canonicalSHA256"), str) and before["canonicalSHA256"] == after.get("canonicalSHA256"),
                     "Explicit participant heading presentation changed")

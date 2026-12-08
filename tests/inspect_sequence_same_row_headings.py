@@ -328,6 +328,8 @@ def run(args):
                             check(before["eventTimes"] == row["eventTimes"], "ordinary-keyword-event-time-coordinates")
                             check(before["headings"] == row["headings"], "ordinary-keyword-heading-rows")
                             check(abs(before["widthPt"] - row["widthPt"]) < .001 and abs(before["heightPt"] - row["heightPt"]) < .001, "ordinary-keyword-paper-size")
+                        if automatic and request["theme"] == "sumikei" and request["paper"] == "A4" and request["plannedScale"] == .75:
+                            check(before["canonicalSHA256"] == row["canonicalSHA256"], "ordinary-keyword-retained-candidate")
                         if target:
                             check(row["headings"]["applied"], "aligned-heading-repair-missing")
                             check(not row["messageInkContacts"], "self-label-contact-remains")
