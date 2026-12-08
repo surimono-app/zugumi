@@ -1,0 +1,15 @@
+erDiagram
+ %% zugumi: orientation=auto
+ direction RL
+ SALE ||--o{ PAYMENT_RECORD : requests
+ SALE }o--|| ACCOUNT : belongs
+ SALE {
+  string purchaseIdentifier PK "利用者に通知する注文の識別子"
+  string paymentRequestIdentifier "外部決済サービスへ渡す要求識別子"
+ }
+ PAYMENT_RECORD {
+  string paymentattemptidentifier PK "決済を再照会するための受付番号"
+ }
+ ACCOUNT {
+  string customerIdentifier PK "購入を行った利用者の識別子"
+ }

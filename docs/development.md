@@ -82,7 +82,23 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC39 acceptance
+## Current RC40 candidate
+
+RC40 is an unaccepted work-branch candidate. Follow the
+[RC40 acceptance plan](rc40-acceptance.md) for its next full gate: 66 inherited
+stages plus ten new focused stages. Ordinary development uses the maintained
+[current-source Python selection](python-source-checks.md), with the 47 named
+historical tests explicitly excluded. Unrestricted historical discovery is not
+a substitute for that reviewed selection.
+
+The maintained handoff consists of Git state and one unchanged asset ZIP.
+Historical continuation archives and thirteen-file deliveries are not required
+for every development exchange.
+
+## Archived RC39 acceptance
+
+Use the accepted RC39 checkout for this historical procedure. This
+version-bound runner must not be used to accept an RC40 package.
 
 Build the current distribution and retain the exact final RC38 distribution for
 new scaled self-message, horizontal ER and native-size keyword-tab comparisons.

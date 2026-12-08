@@ -18,6 +18,7 @@ from rc38_receipts import (
 )
 from reproduce_rc28 import digest
 from rc39_keyword_receipts import KEYWORD_TARGETS, keyword_conditions, validate_keyword_receipt
+from er_comment_branch_receipts import validate_legacy_comment_branch
 
 
 FEATURE_PRODUCERS = {
@@ -253,6 +254,9 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
             elif len(after["messageInkContacts"]) < len(before["messageInkContacts"]):
                 improved.add(name)
         else:
+            if validate_legacy_comment_branch(name, pair, folder, require):
+                improved.add(name)
+                continue
             if not before.get("reopenedPadding", {}).get("complete"):
                 require(name.startswith("unbroken-limit-") and not before["fits"] and not after["fits"]
                         and after.get("reopenedPadding", {}).get("complete") is False,

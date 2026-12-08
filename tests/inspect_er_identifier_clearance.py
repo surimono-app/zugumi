@@ -19,6 +19,8 @@ from browser_env import ROOT, browser_session, clean_consumer, write_json
 from inspect_er_cell_padding import MEASURE, PADDING
 from inspect_er_paper_fit import TABLES, actual_floor, inspect_pair, same_geometry
 from inspect_er_visibility import PROBE
+from er_comment_branch_contract import (BRANCH_ROUTES, RECORD_GUTTERS, TEXT_FLOORS,
+    legacy_comment_branch_condition, inspect_legacy_comment_branch, measure_comment_branch, reopen_comment_branch)
 
 ROWS = r'''() => [...document.querySelectorAll('g.node')].map(node=>({name:node.querySelector('g.label.name text')?.textContent,rows:[...node.querySelectorAll('text')].map(text=>({text:text.textContent,rows:[...text.querySelectorAll(':scope > tspan.row')].map(row=>row.textContent)}))}))'''
 
@@ -85,6 +87,9 @@ def inspect_names(row, names):
 
 def inspect_comparison(before, after, condition, key, spec):
     fixed, extra, name = condition['fit'] == 'fixed', condition['extra'], condition['name']
+    if after.get('commentBranchTableCount'):
+        inspect_legacy_comment_branch(before, after, condition, spec)
+        return
     inspect_pair(before, after, key, fixed=fixed)
     inspect_visibility(before, after)
     inspect_names(after, spec['unbrokenNames'])
@@ -191,6 +196,8 @@ def run(args):
             with clean_consumer(context, dist=dist, with_beautiful=False) as page:
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 versions[phase] = page.evaluate('Zugumi.version')
+                if phase == 'after':
+                    assert versions[phase] == json.loads((ROOT / 'package.json').read_text())['version'], 'Candidate runtime version differs from package metadata'
                 if phase == 'before':
                     assert versions[phase] == BASELINE_VERSION, 'RC37 runtime identity differs'
                 for index, condition in enumerate(requests):
@@ -214,6 +221,9 @@ def run(args):
                     row['identifierBounds'] = page.evaluate(NAME_BOUNDS)
                     row['paddedTableCount'] = page.locator('[data-zg-er-cell-padding]').count()
                     row['verticallyPaddedTableCount'] = page.locator('[data-zg-er-row-padding]').count()
+                    row['commentBranchTableCount'] = page.locator('[data-zg-er-comment-branch]').count()
+                    if legacy_comment_branch_condition(condition, spec):
+                        measure_comment_branch(page, row, condition['paper'])
                     row['textRows'] = page.evaluate(ROWS)
                     cell, title = row['padding']['minimumClearancePt'], row['padding']['minimumTitleClearancePt']
                     vertical = [cell['top'], cell['bottom'], title['top'], title['bottom']]
@@ -236,6 +246,8 @@ def run(args):
                         assert same_geometry(row['padding'], row['reopenedPadding']), (key, phase, 'saved cell clearance changed')
                         assert same_geometry(row['tables'], row['reopenedTables']['tables']), (key, phase, 'saved record geometry changed')
                         assert same_geometry(row['identifierBounds'], row['reopenedIdentifiers']), (key, phase, 'saved identifier rows changed')
+                        if legacy_comment_branch_condition(condition, spec):
+                            reopen_comment_branch(saved, row)
                         if args.artwork and condition['fit'] == 'auto' and not condition['extra']:
                             png = args.output / f'{key}-{phase}.png'
                             saved.locator('svg').screenshot(path=str(png))
@@ -263,7 +275,7 @@ def run(args):
                   conditions=len(records), cases=records, directControls=controls, pageErrors=errors,
                   externalRequests=network, failures=failures, targetOnly=args.target_only,
                   producerSHA256=producer, generatorSHA256=producer,
-                  measurementSHA256=sha256((MEASURE + PADDING + TABLES + NAME_BOUNDS + PROBE + ROWS).encode()).hexdigest())
+                  measurementSHA256=sha256((MEASURE + PADDING + TABLES + NAME_BOUNDS + PROBE + RECORD_GUTTERS + TEXT_FLOORS + BRANCH_ROUTES + ROWS).encode()).hexdigest())
     write_json(args.output / f'er-identifier-clearance-{args.browser}.json', result)
     print(json.dumps(dict(browser=args.browser, conditions=len(records), controls=len(controls),
                           passed=result['passed'], failures=failures)), flush=True)

@@ -877,7 +877,12 @@ export async function drawStandardDiagram(
                   )
                     if (
                       !reflowErChain(svg, paper, source) &&
-                      !reflowErBranch(svg, paper, source) &&
+                      !reflowErBranch(
+                        svg,
+                        paper,
+                        source,
+                        orientation === "preserve" && strategy === "wrapped",
+                      ) &&
                       !reflowErFourTable(svg, paper, source) &&
                       !reflowErCycle(svg, paper, source)
                     ) {
@@ -966,6 +971,9 @@ export async function drawStandardDiagram(
                         svg,
                         source,
                         paper.widthPt / (0.75 * paper.plannedScale),
+                        paper.plannedScale === 0.75
+                          ? paper.heightPt / (0.75 * paper.plannedScale)
+                          : undefined,
                       );
                     if (!compact && repairSequenceCaptions)
                       compactSequenceHeight(svg, source, paper);
@@ -980,6 +988,7 @@ export async function drawStandardDiagram(
                           print.edgeSizePx,
                           print.headingSizePx,
                         ),
+                        paper,
                       );
                   }
                   if (type.startsWith("C4")) {

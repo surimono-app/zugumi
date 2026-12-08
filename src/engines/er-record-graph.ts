@@ -2,7 +2,7 @@ import { plainErCellRecords } from "../native-er-comments";
 import {
   type ErRouteEnds,
   erClassicRecordShape,
-  erThreeRecordRelations,
+  erRecordRelations,
 } from "../native-er-record-graph";
 import { knownErRelationshipPaint } from "../native-er-visibility";
 import type { PaperInput } from "../paper";
@@ -11,7 +11,7 @@ import { type ErTable, erTableRuleWidth, inspectErTable } from "./er-reflow";
 
 const center = (box: { y: number; height: number }) => box.y + box.height / 2;
 
-/** Inspect source-bound record tables and three fully identified relationships.
+/** Inspect source-bound record tables and fully identified relationships.
  * Each topology supplies its own strict route recognizer before any mutation. */
 export function inspectErRecordGraph(
   svg: SVGSVGElement,
@@ -20,6 +20,7 @@ export function inspectErRecordGraph(
   tableCount: 3 | 4,
   mark: string,
   parseEnds: (path: string) => ErRouteEnds | undefined,
+  relationshipCount: 2 | 3 = 3,
 ) {
   if (
     ![paper.widthPt, paper.heightPt, paper.plannedScale].every(
@@ -175,7 +176,7 @@ export function inspectErRecordGraph(
     ...svg.querySelectorAll<SVGPathElement>('path[data-edge="true"]'),
   ];
   if (
-    paths.length !== 3 ||
+    paths.length !== relationshipCount ||
     paths.some((path) => !path.classList.contains("relationshipLine"))
   )
     return false;
@@ -250,11 +251,11 @@ export function inspectErRecordGraph(
   const routes = edges as Array<NonNullable<(typeof edges)[number]>>;
   if (
     routes.some((route) => !route.id) ||
-    new Set(routes.map((route) => route.id)).size !== 3
+    new Set(routes.map((route) => route.id)).size !== relationshipCount
   )
     return false;
   const side = directions[0][1] === "LR" ? 1 : -1;
-  const relations = erThreeRecordRelations(source);
+  const relations = erRecordRelations(source, relationshipCount);
   if (!relations) return false;
   for (const route of routes) {
     const relation = relations.find(
@@ -303,7 +304,7 @@ export function inspectErRecordGraph(
   if (new Set(captions.map((label) => label.edge.id)).size !== captions.length)
     return false;
   if (
-    captions.length !== 3 ||
+    captions.length !== relationshipCount ||
     captions.some((label) => {
       const relation = relations.find(
         (relation) =>

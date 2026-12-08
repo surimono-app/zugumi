@@ -1,0 +1,185 @@
+"""RC40 reports require frozen complete acceptance and saved role-specific facts."""
+
+from copy import deepcopy
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import make_rc40_report as report
+from verify_frozen_acceptance import source_inputs
+
+
+def er_row():
+    floors = [dict(text=role, role=role, fontPt=size)
+              for role, size in (("body", 8.4), ("heading", 9), ("relationship", 7.8))]
+    padding = dict(complete=True, minimumClearancePt=dict(left=.14, right=.2, top=1.99, bottom=2.1),
+                   minimumTitleClearancePt=dict(left=20, right=20, top=2, bottom=2))
+    return dict(native=dict(sourceDirection="LR", selectedDirection="LR"),
+                textFloors=deepcopy(floors), reopenedTextFloors=deepcopy(floors),
+                padding=deepcopy(padding), reopenedPadding=deepcopy(padding),
+                reopenedTables=dict(tables=[dict(rows=[dict(cells=[
+                    dict(kind="attribute-comment", lines=["Complete", "comment", "rows"]),
+                ])])]))
+
+
+class FrozenReportTests(unittest.TestCase):
+    def test_focused_or_partial_success_cannot_create_a_report(self):
+        identities = dict(kind="rc40-browser-acceptance", version=report.VERSION,
+                          baselineVersion=report.BASELINE_VERSION, baselineCoreSHA256=report.BASELINE_CORE,
+                          passed=True, completeAcceptance=True, fullAcceptanceRequested=True,
+                          status="passed", macosWKWebViewChecked=False, physicalPrinterChecked=False)
+        for bad in (dict(kind="sequence-same-row-headings", passed=True),
+                    identities | dict(completeAcceptance=False),
+                    identities | dict(fullAcceptanceRequested=False)):
+            with self.subTest(receipt=bad), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                evidence = root / "evidence"
+                evidence.mkdir()
+                (evidence / "acceptance.json").write_text(json.dumps(bad))
+                output = root / "report"
+                with patch.object(report, "make_pdfs") as pdf, self.assertRaises(ValueError):
+                    report.build_report(evidence, output, with_pdf=True)
+                self.assertFalse(output.exists())
+                pdf.assert_not_called()
+
+    def test_report_source_and_every_shared_dependency_must_be_frozen(self):
+        hashes = {name: report.digest(report.ROOT / name)
+                  for name in (report.GENERATOR, *report.GENERATOR_DEPENDENCIES)}
+        self.assertEqual(set(report.bind_report_source(dict(inputSHA256=hashes))),
+                         set(report.GENERATOR_DEPENDENCIES))
+        for name in hashes:
+            with self.subTest(changed=name), self.assertRaises(ValueError):
+                report.bind_report_source(dict(inputSHA256=hashes | {name: "0" * 64}))
+
+    def test_complete_verification_uses_rc40_and_requires_the_full_plan_and_source_commit(self):
+        receipt = dict(steps=[{}] * 76, sourceCommit="1" * 40)
+        with patch.object(report, "verify_acceptance", return_value=receipt) as verify, \
+                patch.object(report, "bind_report_source", return_value={}) as bind:
+            self.assertEqual(report.accepted_report_inputs(Path("evidence")), (receipt, {}))
+            verify.assert_called_once_with(Path("evidence"), release=report.release)
+            bind.assert_called_once_with(receipt)
+        for bad in (receipt | dict(steps=[{}] * 66), receipt | dict(steps=[{}] * 75),
+                    receipt | dict(sourceCommit="main"), receipt | dict(sourceCommit=None)):
+            with self.subTest(receipt=bad), patch.object(report, "verify_acceptance", return_value=bad), \
+                    patch.object(report, "bind_report_source") as bind, self.assertRaises(ValueError):
+                report.accepted_report_inputs(Path("evidence"))
+            bind.assert_not_called()
+
+    def test_report_and_tests_are_in_both_frozen_source_inventories(self):
+        required = {report.GENERATOR, "tests/test_make_rc40_report.py", *report.GENERATOR_DEPENDENCIES}
+        self.assertLessEqual(required, set(report.release.source_input_paths()))
+        self.assertLessEqual(required, set(source_inputs(report.ROOT, release=report.release)))
+
+    def test_symlinked_output_cannot_write_into_the_source_checkout(self):
+        with tempfile.TemporaryDirectory() as temp:
+            alias = Path(temp) / "checkout"
+            alias.symlink_to(report.ROOT, target_is_directory=True)
+            with patch.object(report, "accepted_report_inputs") as verify, self.assertRaisesRegex(ValueError, "source checkout"):
+                report.build_report(Path(temp) / "evidence", alias / "uncreated-review-output")
+            verify.assert_not_called()
+
+    def test_reader_links_use_the_accepted_commit_and_local_receipt(self):
+        receipt = dict(steps=[{}] * 76, sourceCommit="a" * 40, coreSHA256="b" * 64)
+        comparison = dict(counts=dict(sharedDocuments=360, sharedConditions=720,
+                                     retainedDiagnosticConditions=20), regressions=[], newPasses=[])
+        with tempfile.TemporaryDirectory() as temp, \
+                patch.object(report, "checked_json", return_value=comparison), \
+                patch.object(report, "remaining_controls", return_value=""), \
+                patch.object(report, "font_css", return_value=""):
+            output = Path(temp)
+            report.make_reader(Path("/unused-evidence"), output, receipt, [], {}, False)
+            html = (output / "index.html").read_text()
+        prefix = "https://github.com/surimono-app/zugumi/blob/" + receipt["sourceCommit"]
+        self.assertIn('href="' + prefix + '/docs/rc40-acceptance.md"', html)
+        self.assertIn('href="' + prefix + '/examples/browser.html">Browser example source', html)
+        self.assertIn('href="acceptance.json"', html)
+        self.assertIn("PDF proof books were not requested", html)
+        self.assertNotIn("/unused-evidence", html)
+        self.assertNotIn("Offline playground", html)
+
+
+class SelectedReportTests(unittest.TestCase):
+    def test_exact_representatives_cover_each_new_family_in_both_papers(self):
+        self.assertEqual({spec["family"] for spec in report.SPECS}, set(report.FEATURE_PRODUCERS))
+        self.assertEqual(len(report.SPECS), 5)
+        for spec in report.SPECS:
+            for paper in report.PAPERS:
+                with self.subTest(family=spec["family"], paper=paper):
+                    source = (report.ROOT / spec["source"]).read_bytes()
+                    pair = dict(request=report.selected_request(spec, paper), source=source.decode(),
+                                sourceFile=spec["source"], sourceSHA256=sha256(source).hexdigest())
+                    record = dict(cases={spec["case"].format(paper=paper): pair})
+                    self.assertIs(report.selected_case(spec, paper, record), pair)
+                    self.assertEqual(pair["request"]["paper"], paper)
+                    for field, value in (("source", source.decode() + "\n"), ("sourceSHA256", "0" * 64),
+                                         ("sourceFile", "fixtures/another.mmd"), ("request", {})):
+                        with self.subTest(changed=field), self.assertRaises(ValueError):
+                            report.selected_case(spec, paper, dict(cases={
+                                spec["case"].format(paper=paper): pair | {field: value}}))
+
+    def test_er_role_floors_and_horizontal_vertical_gutters_are_separate(self):
+        minimum, measured = report.selected_measurements(dict(family="er-comment-density"), er_row())
+        self.assertEqual(minimum, 7.8)
+        self.assertEqual(measured["minimumTypeByRolePt"], dict(body=8.4, heading=9, relationship=7.8))
+        self.assertEqual(measured["minimumVerticalClearancePt"], 1.99)
+        self.assertEqual(measured["minimumHorizontalClearancePt"], .14)
+        self.assertEqual(measured["maximumCommentRows"], 3)
+        caption = report.measurement_text(dict(measurements=measured))
+        for text in ("body 8.400 pt", "relationship 7.800 pt", "vertical gutter 1.990 pt", "horizontal gutter 0.140 pt"):
+            self.assertIn(text, caption)
+
+    def test_saved_type_and_gutter_measurements_cannot_be_missing_or_diverge(self):
+        mutations = (
+            lambda row: row["reopenedTextFloors"].pop(),
+            lambda row: row["reopenedTextFloors"][0].update(fontPt=float("nan")),
+            lambda row: row["reopenedTextFloors"][0].update(fontPt=True),
+            lambda row: row["reopenedTextFloors"][0].update(fontPt=8),
+            lambda row: row["reopenedTextFloors"][0].update(text="Different content"),
+            lambda row: row["reopenedPadding"]["minimumClearancePt"].pop("right"),
+            lambda row: row["reopenedPadding"]["minimumClearancePt"].update(left=1),
+        )
+        for index, mutate in enumerate(mutations):
+            with self.subTest(mutation=index), self.assertRaises(ValueError):
+                row = er_row()
+                mutate(row)
+                report.selected_measurements(dict(family="er-comment-density"), row)
+
+    def test_saved_heading_rows_and_keyword_insets_must_match_live_values(self):
+        headings = dict(applied=True, rows=[dict(lines=["Complete", "heading"])])
+        row = dict(savedAudit=dict(complete=True, wordSplits=0), minPaintPt=9,
+                   messageInkContacts=[], allCaptionContacts=[], headings=deepcopy(headings),
+                   reopenedHeadings=deepcopy(headings))
+        _, measured = report.selected_measurements(dict(family="sequence-same-row-headings"), row)
+        self.assertEqual(measured["maximumHeadingRows"], 2)
+        row["reopenedHeadings"]["applied"] = False
+        with self.assertRaisesRegex(ValueError, "Saved participant headings"):
+            report.selected_measurements(dict(family="sequence-same-row-headings"), row)
+        row.update(fragmentTabInsetPt=3, savedBoxAudit=dict(fragmentTabInsetPt=3))
+        _, measured = report.selected_measurements(dict(family="sequence-nested-keyword-tabs"), row)
+        self.assertEqual(measured["minimumTabInsetPt"], 3)
+        row["savedBoxAudit"]["fragmentTabInsetPt"] = -2
+        with self.assertRaisesRegex(ValueError, "Live and saved keyword insets"):
+            report.selected_measurements(dict(family="sequence-nested-keyword-tabs"), row)
+
+    def test_width_bounds_remain_qualified_and_unknown_bounds_do_not_become_claims(self):
+        row = er_row()
+        row["widthConstraint"] = dict(status="not-proven", model="nonoverlapping-lr-ranks-at-requested-font-floor",
+            minimumIdentifierWidthPt=None, availableWidthPt=334.488, requestedFontFloorPt=8)
+        _, measured = report.selected_measurements(dict(family="er-authored-width-limits"), row)
+        self.assertIn("No width impossibility has been established", report.measurement_text(dict(measurements=measured)))
+        row["widthConstraint"].update(status="exceeds-page", minimumIdentifierWidthPt=855)
+        _, measured = report.selected_measurements(dict(family="er-authored-width-limits"), row)
+        self.assertIn("under the retained LR-rank model", report.measurement_text(dict(measurements=measured)))
+        for bound in (None, 300, float("nan")):
+            with self.subTest(bound=bound), self.assertRaises(ValueError):
+                row["widthConstraint"]["minimumIdentifierWidthPt"] = bound
+                report.selected_measurements(dict(family="er-authored-width-limits"), row)
+
+
+if __name__ == "__main__":
+    unittest.main()

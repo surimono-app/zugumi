@@ -45,7 +45,7 @@ DIRECT = r'''({markup,source,kind}) => {
  if(kind==='unknown-shape')svg.querySelector('polygon.labelBox').setAttribute('points','0 0 50 0 25 20');
  if(kind==='non-loop'){
   source=source.replace('loop OrderService','opt OrderService');
-  svg.querySelector('text.labelText').textContent='opt';
+  // Source and drawn frame kind must still agree after supporting other kinds.
  }
  if(kind==='multiple-frames'){
   const frame=svg.querySelector('g[data-et="control-structure"]');frame.after(frame.cloneNode(true));

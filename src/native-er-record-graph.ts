@@ -77,7 +77,7 @@ export interface ErRecordRelation {
 
 /** Bind each source relation occurrence to its ordered endpoints and glyphs.
  * Aliases, markup, cardinality prose and unknown declarations stay native. */
-export function erThreeRecordRelations(source: string) {
+export function erRecordRelations(source: string, expectedCount: 2 | 3) {
   if (source.length > 8192) return;
   const result: ErRecordRelation[] = [];
   let inside = false,
@@ -119,7 +119,7 @@ export function erThreeRecordRelations(source: string) {
       /^\s*([\p{L}_][\p{L}\p{N}_-]*)\s+(\|\||\|o|\}\||\}o)(--|\.\.)(\|\||o\||\|\{|o\{)\s+([\p{L}_][\p{L}\p{N}_-]*)\s*:\s*(?:"([^"<>\\&\r\n]*)"|([^"<>\\&\r\n]*))\s*$/u.exec(
         line,
       );
-    if (!edge || result.length >= 3) return;
+    if (!edge || result.length >= expectedCount) return;
     result.push({
       from: edge[1],
       to: edge[5],
@@ -129,7 +129,14 @@ export function erThreeRecordRelations(source: string) {
       label: (edge[6] ?? edge[7]).trim(),
     });
   }
-  return declaration && directions === 1 && !inside && result.length === 3
+  return declaration &&
+    directions === 1 &&
+    !inside &&
+    result.length === expectedCount
     ? result
     : undefined;
+}
+
+export function erThreeRecordRelations(source: string) {
+  return erRecordRelations(source, 3);
 }

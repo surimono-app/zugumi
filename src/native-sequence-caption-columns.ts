@@ -14,6 +14,7 @@ import {
   sequenceMessageSource,
   sequenceSelfMarkerMatches,
 } from "./native-sequence-self-clearance";
+import { trySequenceSameRowHeadings } from "./native-sequence-self-heading";
 import {
   sequenceSelfCurveForLabel,
   sequenceSelfFrameBounds,
@@ -356,10 +357,20 @@ export function redistributeSequenceSelfMessageColumns(
   svg: SVGSVGElement,
   source: string,
   paperWidthPx: number,
+  maximumHeightPx?: number,
 ): boolean {
   return (
     redistributeMessageColumns(svg, source, paperWidthPx, true, 6) ||
-    redistributeMessageColumns(svg, source, paperWidthPx, true, 3.25)
+    redistributeMessageColumns(svg, source, paperWidthPx, true, 3.25) ||
+    (maximumHeightPx !== undefined &&
+      trySequenceSameRowHeadings(
+        svg,
+        source,
+        maximumHeightPx,
+        () =>
+          redistributeMessageColumns(svg, source, paperWidthPx, true, 6) ||
+          redistributeMessageColumns(svg, source, paperWidthPx, true, 3.25),
+      ))
   );
 }
 

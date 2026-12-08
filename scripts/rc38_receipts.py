@@ -15,6 +15,7 @@ from package_oss_handoff import safe_name
 from rc36_receipts import ER_CONTROL_NAMES as PREVIOUS_ER_CONTROL_NAMES
 from rc37_receipts import SELF_CONTROLS, same_json, validate_stage_receipt as validate_retained_receipt
 from reproduce_rc28 import digest
+from er_comment_branch_receipts import validate_legacy_comment_branch
 
 
 FEATURE_PRODUCERS = {
@@ -238,6 +239,9 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
             else:
                 improvements += len(after["messageInkContacts"]) < len(before["messageInkContacts"])
         else:
+            if validate_legacy_comment_branch(name, pair, folder, require):
+                improvements += 1
+                continue
             if not before.get("reopenedPadding", {}).get("complete"):
                 require(name.startswith("unbroken-limit-") and not before["fits"] and not after["fits"]
                         and after.get("reopenedPadding", {}).get("complete") is False,

@@ -1,0 +1,4678 @@
+{
+  "kind": "rc40-selected-focused-drawings",
+  "accepted": false,
+  "scope": "Selected exact saved SVGs from focused runs; not a full raw acceptance archive",
+  "version": "0.1.0-rc.40",
+  "cases": [
+    {
+      "id": "density-chromium",
+      "engine": "chromium",
+      "case": "reduced-A5",
+      "producer": "er-comment-density",
+      "originalReceiptSHA256": "39a48aa1bca2d5c466cc6688c95c154bbb1a86ec03f92e63ac13abf8d1b299f0",
+      "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "request": {
+        "fit": "auto",
+        "orientation": "auto",
+        "paper": "A5",
+        "plannedScale": 0.8
+      },
+      "phases": {
+        "before": {
+          "widthPt": 334.4765625,
+          "heightPt": 335.90625,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 334.48818897637796,
+            "heightPt": 335.90668082012166
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 5,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 785.9279296875001,
+                "heightPt": 129,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.575010737331559,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 713.9280029296875,
+                "heightPt": 114,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.9355520106672337,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 452.9280029296875,
+                "heightPt": 194.370556640625,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.203415927537058,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "direction",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 358.7513671875,
+                "heightPt": 479.16276855468755,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 7.831888724017309,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "er-readable",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 358.7513671875,
+                "heightPt": 360.27275390625005,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 7.831888724017309,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 7.83188872401731,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 11,
+            "layoutScale": 0.9323677052401559,
+            "orientationPolicy": "auto",
+            "orientationStatus": "compared",
+            "sourceDirection": "RL",
+            "selectedDirection": "TB"
+          },
+          "diagnostics": [],
+          "jointTableCount": 0,
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 7.831617216493059
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 7.831617216493059
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            }
+          ],
+          "svg": "selected/chromium/density/before.svg",
+          "svgSHA256": "eaffb3aab9e1a17edf2bc8d83d4e5a615bf0b97b780a9bcbf88c6c99729c2128",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              2
+            ],
+            "PAYMENT_ATTEMPT": [
+              8
+            ],
+            "CUSTOMER": [
+              3
+            ]
+          }
+        },
+        "after": {
+          "widthPt": 334.4765625,
+          "heightPt": 235.1015625,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 334.48818897637796,
+            "heightPt": 235.10428471027535
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 5,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 785.9279296875001,
+                "heightPt": 129,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.575010737331559,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 713.9280029296875,
+                "heightPt": 114,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.9355520106672337,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 452.9280029296875,
+                "heightPt": 194.370556640625,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.203415927537058,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "direction",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 358.7513671875,
+                "heightPt": 335.3705932617188,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 7.831888724017309,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "er-readable",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 358.7513671875,
+                "heightPt": 252.15833129882813,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 7.831888724017309,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 7.83188872401731,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 8,
+            "layoutScale": 0.9323677052401559,
+            "orientationPolicy": "auto",
+            "orientationStatus": "compared",
+            "sourceDirection": "RL",
+            "selectedDirection": "TB"
+          },
+          "diagnostics": [],
+          "jointTableCount": 2,
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 7.831617216493059
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 7.831617216493059
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 8.391018446242562
+            }
+          ],
+          "svg": "selected/chromium/density/after.svg",
+          "svgSHA256": "731b090ef9c904cfec82261232f607223af02b2997dea6f5e1a5746640a49ebb",
+          "png": "selected/chromium/density/after.png",
+          "pngSHA256": "f040cd6e6edb8ac9cb47222857af418eb74b2aa20d73a433ac087aff279c5d3e",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              2
+            ],
+            "PAYMENT_ATTEMPT": [
+              5
+            ],
+            "CUSTOMER": [
+              3
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "branch-chromium",
+      "engine": "chromium",
+      "case": "lr-A5",
+      "producer": "er-comment-branch",
+      "originalReceiptSHA256": "44f4feb5b4f239a5f057bd5bcce8dff77050da72c2a3128c9688f9b4a44e3e19",
+      "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+      "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+      "request": {
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8,
+        "plannedScale": 1,
+        "paper": "A5"
+      },
+      "phases": {
+        "before": {
+          "widthPt": 421.555623372396,
+          "heightPt": 182.92812093098962,
+          "fits": false,
+          "dimensions": {
+            "widthPt": 421.555623372396,
+            "heightPt": 182.92812093098962
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 3,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 834.2500305175781,
+                "heightPt": 149.25,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.608502955546456,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 744.2500305175781,
+                "heightPt": 130.5,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 4.044868763651734,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 474.2500762939453,
+                "heightPt": 205.79413604736328,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.347692601996602,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 8,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 17,
+            "layoutScale": 0.8888888888888891,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 421.555623372396,
+              "message": "配置の幅は 148.7 mm、本文は 118.0 mmです。超過は 30.7 mmです。",
+              "engine": "print"
+            }
+          ],
+          "commentBranchTableCount": 0,
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 9.332814858751274
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 9.332814858751274
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 7.999555593215376
+            }
+          ],
+          "svg": "selected/chromium/branch/before.svg",
+          "svgSHA256": "5d3fa6e8cca7168e4622dcd590e1510fd8a99ecc0fae60fc47930d4a8d967b54",
+          "commentRows": {
+            "PURCHASE": [
+              5,
+              6
+            ],
+            "PAYMENT_ATTEMPT": [
+              5
+            ],
+            "CUSTOMER": [
+              5
+            ]
+          }
+        },
+        "after": {
+          "widthPt": 334.45069885253906,
+          "heightPt": 202.80265045166016,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 334.45069885253906,
+            "heightPt": 202.80265045166016
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 3,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 834.2500305175781,
+                "heightPt": 149.25,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.608502955546456,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 744.2500305175781,
+                "heightPt": 130.5,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 4.044868763651734,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 334.45069885253906,
+                "heightPt": 202.80265045166016,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 9,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 4,
+            "layoutScale": 1,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [],
+          "commentBranchTableCount": 3,
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 10.499498735015518
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 10.499498735015518
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 8.999570344299016
+            }
+          ],
+          "svg": "selected/chromium/branch/after.svg",
+          "svgSHA256": "f04cec745e2993206471168a08c8b4f8e202ae37245770a815009b78b01daf7e",
+          "png": "selected/chromium/branch/after.png",
+          "pngSHA256": "409a861abfc278fc0f73b64564a52b717f6552eef6410878f17461acafc4db00",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              2
+            ],
+            "PAYMENT_ATTEMPT": [
+              2
+            ],
+            "CUSTOMER": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "self-chromium",
+      "engine": "chromium",
+      "case": "sumikei-A5-0.75-auto",
+      "producer": "sequence-same-row-headings",
+      "originalReceiptSHA256": "9b64b491a0568d753b8efa52644a66d775cbdc1d028a6ab52765f1e0f772232f",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "sumikei",
+        "paper": "A5",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "phases": {
+        "before": {
+          "widthPt": 331.05267333984375,
+          "heightPt": 314.4375,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 331.05267333984375,
+            "heightPt": 314.4375
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 4,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 467.4375,
+                "heightPt": 328.5,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.440205804599335,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 358.3125,
+                "heightPt": 324.5625,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 8.401587164241832,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 331.05267333984375,
+                "heightPt": 314.4375,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "sequence-tab-padding",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 291.9378089904785,
+                "heightPt": 322.3125,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 9,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 1,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"O\\\",\\\"r\\\",\\\"d\\\",\\\"e\\\",\\\"r\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"a\\\",\\\"c\\\",\\\"t\\\",\\\"i\\\",\\\"v\\\",\\\"e\\\"],[],[12,14]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "OrderService is active",
+                  "lines": [
+                    "OrderService",
+                    " is active"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 8.999736170961217,
+          "messageInkContacts": [
+            [
+              "i4",
+              0,
+              "activation",
+              "0"
+            ],
+            [
+              "i4",
+              0,
+              "lifeline",
+              "P0"
+            ],
+            [
+              "i4",
+              0,
+              "lifeline",
+              "P1"
+            ],
+            [
+              "i5",
+              0,
+              "activation",
+              "0"
+            ],
+            [
+              "i5",
+              0,
+              "lifeline",
+              "P0"
+            ],
+            [
+              "i5",
+              0,
+              "lifeline",
+              "P1"
+            ]
+          ],
+          "fragmentTabInsetPt": -1.4064420269489835,
+          "svg": "selected/chromium/self/before.svg",
+          "svgSHA256": "00bc83e595ef2d4ef2fd7ef3bbc6bfb20ed5f265824708c02ffd5cae0a6b8ff2"
+        },
+        "after": {
+          "widthPt": 331.05267333984375,
+          "heightPt": 328.5003089904785,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 331.05267333984375,
+            "heightPt": 328.5003089904785
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 4,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 467.4375,
+                "heightPt": 328.5,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.440205804599335,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 358.3125,
+                "heightPt": 324.5625,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 8.401587164241832,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 331.05267333984375,
+                "heightPt": 328.5003089904785,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "sequence-tab-padding",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 291.9378089904785,
+                "heightPt": 322.3125,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 9,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 1,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"O\\\",\\\"r\\\",\\\"d\\\",\\\"e\\\",\\\"r\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"a\\\",\\\"c\\\",\\\"t\\\",\\\"i\\\",\\\"v\\\",\\\"e\\\"],[],[12,14]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "OrderService is active",
+                  "lines": [
+                    "OrderService",
+                    " is active"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 8.999736170961217,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": -1.4064420269489835,
+          "svg": "selected/chromium/self/after.svg",
+          "svgSHA256": "941975fd81bcf2abf1e820a24bd7dd54b81e61d3c34899c6f0a389b4ae803bf2",
+          "png": "selected/chromium/self/after.png",
+          "pngSHA256": "b7ef877599e1e3aa87a9c32c639aab903e9e8846224a1a042796619acb19ff78"
+        }
+      }
+    },
+    {
+      "id": "tabs-chromium",
+      "engine": "chromium",
+      "case": "nested-four-sumikei-A5-auto",
+      "producer": "sequence-nested-keyword-tabs",
+      "originalReceiptSHA256": "075dfcdddbe4cdcb9ee744d075eb2e84a861084ce86cf96ad1842fe997dfbbaf",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "phases": {
+        "before": {
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 304.5,
+            "heightPt": 370.5
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 2,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 415.5,
+                "heightPt": 357.75,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.660308706899002,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 304.5,
+                "heightPt": 370.5,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 12,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 12,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 2,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"p\\\",\\\"r\\\",\\\"o\\\",\\\"c\\\",\\\"e\\\",\\\"s\\\",\\\"s\\\",\\\"i\\\",\\\"n\\\",\\\"g\\\"],[],[]]\"],[\"condition\",\"[[\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "ready",
+                  "lines": [
+                    "ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                },
+                {
+                  "role": "condition",
+                  "label": "processing",
+                  "lines": [
+                    "processing"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 12,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": -2.1328125,
+          "svg": "selected/chromium/tabs/before.svg",
+          "svgSHA256": "6714a1fe10358a2a90f2d5e68afc768b1de0a80eb991c4760e559d59e0563d70"
+        },
+        "after": {
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 304.5,
+            "heightPt": 370.5
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 2,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 415.5,
+                "heightPt": 357.75,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.660308706899002,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 304.5,
+                "heightPt": 370.5,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 12,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 12,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 2,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"p\\\",\\\"r\\\",\\\"o\\\",\\\"c\\\",\\\"e\\\",\\\"s\\\",\\\"s\\\",\\\"i\\\",\\\"n\\\",\\\"g\\\"],[],[]]\"],[\"condition\",\"[[\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "ready",
+                  "lines": [
+                    "ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                },
+                {
+                  "role": "condition",
+                  "label": "processing",
+                  "lines": [
+                    "processing"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 12,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": 3.0,
+          "svg": "selected/chromium/tabs/after.svg",
+          "svgSHA256": "a94f69eff73143cbcb355ad25a7c2e42d87522e407bf0d734a1d5eda0b750e09",
+          "png": "selected/chromium/tabs/after.png",
+          "pngSHA256": "39c8dbad5617e99a256bd518fcb40add12fe169d53abd14177c7a8f4ad1f6fb4"
+        }
+      }
+    },
+    {
+      "id": "tabs-a4-chromium",
+      "engine": "chromium",
+      "case": "critical-wide-sumikei-A4-auto",
+      "producer": "sequence-nested-keyword-tabs",
+      "originalReceiptSHA256": "075dfcdddbe4cdcb9ee744d075eb2e84a861084ce86cf96ad1842fe997dfbbaf",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/critical-wide.mmd",
+      "sourceSHA256": "8599b70936bde059636654698550238609e08757fbccca9443a5848f55f67873",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "phases": {
+        "before": {
+          "widthPt": 456,
+          "heightPt": 388.5,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 456,
+            "heightPt": 388.5
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 2,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 622.5,
+                "heightPt": 393.75,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.83587894886633,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 456,
+                "heightPt": 388.5,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 12,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 12,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 2,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"R\\\",\\\"e\\\",\\\"c\\\",\\\"o\\\",\\\"n\\\",\\\"c\\\",\\\"i\\\",\\\"l\\\",\\\"i\\\",\\\"a\\\",\\\"t\\\",\\\"i\\\",\\\"o\\\",\\\"n\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[21,23]]\"],[\"condition\",\"[[\\\"R\\\",\\\"e\\\",\\\"s\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"a\\\",\\\"t\\\",\\\"i\\\",\\\"o\\\",\\\"n\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[18,20]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "ReservationService is ready",
+                  "lines": [
+                    "ReservationService is ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                },
+                {
+                  "role": "condition",
+                  "label": "ReconciliationService is ready",
+                  "lines": [
+                    "ReconciliationService",
+                    " is ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 12,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": -6.95625114440918,
+          "svg": "selected/chromium/tabs-a4/before.svg",
+          "svgSHA256": "cd566d1fc64cc769fe7413d09138a3afd31423ae7578c1c2b7d0a3c4d123d257"
+        },
+        "after": {
+          "widthPt": 456,
+          "heightPt": 388.5,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 456,
+            "heightPt": 388.5
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 2,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 622.5,
+                "heightPt": 393.75,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.83587894886633,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 456,
+                "heightPt": 388.5,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 12,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 12,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 2,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"R\\\",\\\"e\\\",\\\"c\\\",\\\"o\\\",\\\"n\\\",\\\"c\\\",\\\"i\\\",\\\"l\\\",\\\"i\\\",\\\"a\\\",\\\"t\\\",\\\"i\\\",\\\"o\\\",\\\"n\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[21,23]]\"],[\"condition\",\"[[\\\"R\\\",\\\"e\\\",\\\"s\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"a\\\",\\\"t\\\",\\\"i\\\",\\\"o\\\",\\\"n\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[18,20]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "ReservationService is ready",
+                  "lines": [
+                    "ReservationService is ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                },
+                {
+                  "role": "condition",
+                  "label": "ReconciliationService is ready",
+                  "lines": [
+                    "ReconciliationService",
+                    " is ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 12,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": 3.0,
+          "svg": "selected/chromium/tabs-a4/after.svg",
+          "svgSHA256": "5c8709125976f0a874fea1627c255a9b490b76445356e460e1b3cd622e985bf7",
+          "png": "selected/chromium/tabs-a4/after.png",
+          "pngSHA256": "7d2f3ce2925335cf905c7bed14dc4ed301a31055e1d2b3c6e2acd63d0783cfbb"
+        }
+      }
+    },
+    {
+      "id": "branch-a4-chromium",
+      "engine": "chromium",
+      "case": "authored-branch-A4-auto-10",
+      "producer": "er-authored-width-limits",
+      "originalReceiptSHA256": "b515883173698cc8eb03da0df3bca24a4b5ddb3afb9600d05a5ee45010b0a4f4",
+      "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+      "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+      "request": {
+        "paper": "A4",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10
+      },
+      "phases": {
+        "before": {
+          "widthPt": 534.235594813237,
+          "heightPt": 350.53906456541944,
+          "fits": false,
+          "dimensions": {
+            "widthPt": 534.235594813237,
+            "heightPt": 350.53906456541944
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 4,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 899.1483764648438,
+                "heightPt": 155.25,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 5.674689350601227,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 809.1483764648438,
+                "heightPt": 136.5,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.305874008952083,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 534.2382659912109,
+                "heightPt": 350.5408172607422,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.550771708703051,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "er-readable",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 554.2304534912109,
+                "heightPt": 238.81523895263672,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.20625650285806,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 10,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 12,
+            "layoutScale": 0.9999950000250001,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 510.23622047244095,
+              "actual": 534.235594813237,
+              "message": "配置の幅は 188.5 mm、本文は 180.0 mmです。超過は 8.5 mmです。",
+              "engine": "print"
+            }
+          ],
+          "commentBranchTableCount": 0,
+          "widthConstraint": {
+            "status": "not-proven",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": null,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 10,
+            "reason": "No complete, source-bound simple LR chain was measured."
+          },
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 10.499713643822831
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 10.499713643822831
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 9.999777278467667
+            }
+          ],
+          "svg": "selected/chromium/branch-a4/before.svg",
+          "svgSHA256": "b2e15b1e634b2de96edb13a6c9023c5f307ea142a9496b8686c55b3a25eb30a7",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              3
+            ],
+            "PAYMENT_ATTEMPT": [
+              8
+            ],
+            "CUSTOMER": [
+              3
+            ]
+          }
+        },
+        "after": {
+          "widthPt": 353.23619842529297,
+          "heightPt": 218.25096130371094,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 353.23619842529297,
+            "heightPt": 218.25096130371094
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 4,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 899.1483764648438,
+                "heightPt": 155.25,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 5.674689350601227,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 809.1483764648438,
+                "heightPt": 136.5,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.305874008952083,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 353.23619842529297,
+                "heightPt": 218.25096130371094,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 10.00005,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "er-readable",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 554.2304534912109,
+                "heightPt": 238.81523895263672,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.20625650285806,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 10.00005,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 4,
+            "layoutScale": 1,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [],
+          "commentBranchTableCount": 3,
+          "widthConstraint": {
+            "status": "not-proven",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": null,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 10,
+            "reason": "No complete, source-bound simple LR chain was measured."
+          },
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 10.499713570647552
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 10.499713570647552
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 9.999777208776576
+            }
+          ],
+          "svg": "selected/chromium/branch-a4/after.svg",
+          "svgSHA256": "52d71235d8f2940a4e34cf96ffd3b3372e4785b5befd23729b760a4f2eae236e",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              2
+            ],
+            "PAYMENT_ATTEMPT": [
+              2
+            ],
+            "CUSTOMER": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "width-limit-chromium",
+      "engine": "chromium",
+      "case": "unbroken-chain-A4-auto-8",
+      "producer": "er-authored-width-limits",
+      "originalReceiptSHA256": "b515883173698cc8eb03da0df3bca24a4b5ddb3afb9600d05a5ee45010b0a4f4",
+      "sourceFile": "fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
+      "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+      "request": {
+        "paper": "A4",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "phases": {
+        "before": {
+          "widthPt": 1161.4037272135415,
+          "heightPt": 56.40016174316404,
+          "fits": false,
+          "dimensions": {
+            "widthPt": 1161.4037272135415,
+            "heightPt": 56.40016174316404
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 3,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 1839.4764404296875,
+                "heightPt": 65.625,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 2.496430986188267,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 1681.9764404296875,
+                "heightPt": 56.25,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 2.7301963772327498,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 1306.5791931152344,
+                "heightPt": 63.45018196105957,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.5146174135094808,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 8,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 0,
+            "layoutScale": 0.8888888888888887,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 510.23622047244095,
+              "actual": 1161.4037272135415,
+              "message": "配置の幅は 409.7 mm、本文は 180.0 mmです。超過は 229.7 mmです。",
+              "engine": "print"
+            }
+          ],
+          "commentBranchTableCount": 0,
+          "widthConstraint": {
+            "status": "exceeds-page",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": 855.2140299479167,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 8,
+            "parts": [
+              {
+                "table": "CUSTOMER",
+                "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "widthAtFloorPt": 438.41076660156256
+              },
+              {
+                "table": "PURCHASE",
+                "identifier": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                "widthAtFloorPt": 416.8032633463542
+              },
+              {
+                "table": "SHIPMENT",
+                "identifier": null,
+                "widthAtFloorPt": 0
+              },
+              {
+                "table": "TRACKING_EVENT",
+                "identifier": null,
+                "widthAtFloorPt": 0
+              }
+            ],
+            "reason": "Retain nonoverlapping LR rank bands, indivisible ASCII words and their measured font face/style at the requested floor. Sum their verified word widths; unproved cells, other columns, padding, rules and gaps contribute zero. This is not a bound for a different rank model."
+          },
+          "textFloors": [
+            {
+              "text": "places",
+              "role": "relationship",
+              "fontPt": 9.331754281612728
+            },
+            {
+              "text": "divides",
+              "role": "relationship",
+              "fontPt": 9.331754281612728
+            },
+            {
+              "text": "records",
+              "role": "relationship",
+              "fontPt": 9.331754281612728
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "SHIPMENT",
+              "role": "heading",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "shipmentIdentifier",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "TRACKING_EVENT",
+              "role": "heading",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "trackingEventIdentifier",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            }
+          ],
+          "svg": "selected/chromium/width-limit/before.svg",
+          "svgSHA256": "1bc797360f19dd8b84ca078b941785a7d8e679d4e04bf59df5a9c09e5c6763e4",
+          "commentRows": {
+            "CUSTOMER": [
+              1
+            ],
+            "PURCHASE": [
+              1
+            ],
+            "SHIPMENT": [
+              1
+            ],
+            "TRACKING_EVENT": [
+              1
+            ]
+          }
+        },
+        "after": {
+          "widthPt": 1161.4037272135415,
+          "heightPt": 56.40016174316404,
+          "fits": false,
+          "dimensions": {
+            "widthPt": 1161.4037272135415,
+            "heightPt": 56.40016174316404
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 3,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 1839.4764404296875,
+                "heightPt": 65.625,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 2.496430986188267,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 1681.9764404296875,
+                "heightPt": 56.25,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 2.7301963772327498,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 1306.5791931152344,
+                "heightPt": 63.45018196105957,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.5146174135094808,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 8,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 0,
+            "layoutScale": 0.8888888888888887,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 510.23622047244095,
+              "actual": 1161.4037272135415,
+              "message": "配置の幅は 409.7 mm、本文は 180.0 mmです。超過は 229.7 mmです。",
+              "engine": "print"
+            }
+          ],
+          "commentBranchTableCount": 0,
+          "widthConstraint": {
+            "status": "exceeds-page",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": 855.2140299479167,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 8,
+            "parts": [
+              {
+                "table": "CUSTOMER",
+                "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "widthAtFloorPt": 438.41076660156256
+              },
+              {
+                "table": "PURCHASE",
+                "identifier": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                "widthAtFloorPt": 416.8032633463542
+              },
+              {
+                "table": "SHIPMENT",
+                "identifier": null,
+                "widthAtFloorPt": 0
+              },
+              {
+                "table": "TRACKING_EVENT",
+                "identifier": null,
+                "widthAtFloorPt": 0
+              }
+            ],
+            "reason": "Retain nonoverlapping LR rank bands, indivisible ASCII words and their measured font face/style at the requested floor. Sum their verified word widths; unproved cells, other columns, padding, rules and gaps contribute zero. This is not a bound for a different rank model."
+          },
+          "textFloors": [
+            {
+              "text": "places",
+              "role": "relationship",
+              "fontPt": 9.331754281612728
+            },
+            {
+              "text": "divides",
+              "role": "relationship",
+              "fontPt": 9.331754281612728
+            },
+            {
+              "text": "records",
+              "role": "relationship",
+              "fontPt": 9.331754281612728
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "SHIPMENT",
+              "role": "heading",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "shipmentIdentifier",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "TRACKING_EVENT",
+              "role": "heading",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "trackingEventIdentifier",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.998646527096623
+            }
+          ],
+          "svg": "selected/chromium/width-limit/after.svg",
+          "svgSHA256": "2f2f733826755fd45eaa39ca90096b9e806827a11a039911d9394d18703ac3c0",
+          "commentRows": {
+            "CUSTOMER": [
+              1
+            ],
+            "PURCHASE": [
+              1
+            ],
+            "SHIPMENT": [
+              1
+            ],
+            "TRACKING_EVENT": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "density-webkit",
+      "engine": "webkit",
+      "case": "reduced-A5",
+      "producer": "er-comment-density",
+      "originalReceiptSHA256": "e42dc068081614a6700bdfefc18643e1b8a5007e80313e221db81e40d540b687",
+      "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "request": {
+        "fit": "auto",
+        "orientation": "auto",
+        "paper": "A5",
+        "plannedScale": 0.8
+      },
+      "phases": {
+        "before": {
+          "widthPt": 334.4765625,
+          "heightPt": 336.94921875,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 334.48818897637796,
+            "heightPt": 336.9576892178406
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 5,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 784.715625,
+                "heightPt": 129,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.5805337601141485,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 712.715625,
+                "heightPt": 114,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.942246653286961,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 451.71562500000005,
+                "heightPt": 194.289404296875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.220065527734567,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "direction",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 357.534375,
+                "heightPt": 479.0314453125,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 7.858547272277175,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "er-readable",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 357.534375,
+                "heightPt": 360.1740234375,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 7.8585472722771765,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 7.858547272277177,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 11,
+            "layoutScale": 0.935541341937759,
+            "orientationPolicy": "auto",
+            "orientationStatus": "compared",
+            "sourceDirection": "RL",
+            "selectedDirection": "TB"
+          },
+          "diagnostics": [],
+          "jointTableCount": 0,
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 7.858275446141219
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 7.858275446141219
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            }
+          ],
+          "svg": "selected/webkit/density/before.svg",
+          "svgSHA256": "2e2fd59d04b335ae8ffd1d7279773794400d046b4b35ba495865e872aa8c9439",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              2
+            ],
+            "PAYMENT_ATTEMPT": [
+              8
+            ],
+            "CUSTOMER": [
+              3
+            ]
+          }
+        },
+        "after": {
+          "widthPt": 334.4765625,
+          "heightPt": 235.8046875,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 334.48818897637796,
+            "heightPt": 235.81219433914072
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 5,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 784.715625,
+                "heightPt": 129,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.5805337601141485,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 712.715625,
+                "heightPt": 114,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.942246653286961,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 451.71562500000005,
+                "heightPt": 194.289404296875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.220065527734567,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "direction",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 357.534375,
+                "heightPt": 335.23927001953126,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 7.858547272277175,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "er-readable",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 357.534375,
+                "heightPt": 252.05961914062502,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 7.858547272277175,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 7.858547272277176,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 9,
+            "layoutScale": 0.935541341937759,
+            "orientationPolicy": "auto",
+            "orientationStatus": "compared",
+            "sourceDirection": "RL",
+            "selectedDirection": "TB"
+          },
+          "diagnostics": [],
+          "jointTableCount": 2,
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 7.858275446141219
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 7.858275446141219
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 8.419580835151304
+            }
+          ],
+          "svg": "selected/webkit/density/after.svg",
+          "svgSHA256": "889e3f427d937bd33cbf64d8cd2f96c5a3c690da19ebc6275393fcefbe88bdc8",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              2
+            ],
+            "PAYMENT_ATTEMPT": [
+              5
+            ],
+            "CUSTOMER": [
+              4
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "branch-webkit",
+      "engine": "webkit",
+      "case": "lr-A5",
+      "producer": "er-comment-branch",
+      "originalReceiptSHA256": "3c9f3c0085452e7fac92abc42abfdeedd909fa481fd2b907f778b2dd07efc921",
+      "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+      "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+      "request": {
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8,
+        "plannedScale": 1,
+        "paper": "A5"
+      },
+      "phases": {
+        "before": {
+          "widthPt": 420.1979166666667,
+          "heightPt": 182.8688761393229,
+          "fits": false,
+          "dimensions": {
+            "widthPt": 420.1979166666667,
+            "heightPt": 182.8688761393229
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 3,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 832.72265625,
+                "heightPt": 149.296875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.6151216472770265,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 742.72265625,
+                "heightPt": 130.546875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 4.053186846334879,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 472.72265625,
+                "heightPt": 205.72748565673828,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.36820271037602,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 8,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 17,
+            "layoutScale": 0.8888888888888888,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 420.1979166666667,
+              "message": "配置の幅は 148.2 mm、本文は 118.0 mmです。超過は 30.2 mmです。",
+              "engine": "print"
+            }
+          ],
+          "commentBranchTableCount": 0,
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 9.332847983972286
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 9.332847983972286
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 7.999583986261959
+            }
+          ],
+          "svg": "selected/webkit/branch/before.svg",
+          "svgSHA256": "88d70734dddc8aa5f07e93ef186ed35d9534be4cbafd40c2ff81e45a1ba63b7b",
+          "commentRows": {
+            "PURCHASE": [
+              5,
+              6
+            ],
+            "PAYMENT_ATTEMPT": [
+              5
+            ],
+            "CUSTOMER": [
+              5
+            ]
+          }
+        },
+        "after": {
+          "widthPt": 334.45067596435547,
+          "heightPt": 202.828125,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 334.45067596435547,
+            "heightPt": 202.828125
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 3,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 832.72265625,
+                "heightPt": 149.296875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.6151216472770265,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 742.72265625,
+                "heightPt": 130.546875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 4.053186846334879,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 334.45067596435547,
+                "heightPt": 202.828125,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 9,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 4,
+            "layoutScale": 1,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [],
+          "commentBranchTableCount": 3,
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 10.499708979506615
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 10.499708979506615
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 8.99975055386281
+            }
+          ],
+          "svg": "selected/webkit/branch/after.svg",
+          "svgSHA256": "177ec1dba24452f8310f2a7167c8d010e73866c3f2291035efa60c4e04c9139c",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              2
+            ],
+            "PAYMENT_ATTEMPT": [
+              2
+            ],
+            "CUSTOMER": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "self-webkit",
+      "engine": "webkit",
+      "case": "sumikei-A5-0.75-auto",
+      "producer": "sequence-same-row-headings",
+      "originalReceiptSHA256": "313effdf90504f777e33f4afa0cfe93d53abe8a414d77a19857170591f0e4d94",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "sumikei",
+        "paper": "A5",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "phases": {
+        "before": {
+          "widthPt": 331.05267333984375,
+          "heightPt": 314.4375,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 331.05267333984375,
+            "heightPt": 314.4375
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 4,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 467.4375,
+                "heightPt": 328.5,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.440205804599335,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 358.3125,
+                "heightPt": 324.5625,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 8.401587164241832,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 331.05267333984375,
+                "heightPt": 314.4375,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "sequence-tab-padding",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 291.9378089904785,
+                "heightPt": 322.3125,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 9,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 1,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"O\\\",\\\"r\\\",\\\"d\\\",\\\"e\\\",\\\"r\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"a\\\",\\\"c\\\",\\\"t\\\",\\\"i\\\",\\\"v\\\",\\\"e\\\"],[],[12,14]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "OrderService is active",
+                  "lines": [
+                    "OrderService",
+                    " is active"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 8.999736170961217,
+          "messageInkContacts": [
+            [
+              "i4",
+              0,
+              "activation",
+              "0"
+            ],
+            [
+              "i4",
+              0,
+              "lifeline",
+              "P0"
+            ],
+            [
+              "i4",
+              0,
+              "lifeline",
+              "P1"
+            ],
+            [
+              "i5",
+              0,
+              "activation",
+              "0"
+            ],
+            [
+              "i5",
+              0,
+              "lifeline",
+              "P0"
+            ],
+            [
+              "i5",
+              0,
+              "lifeline",
+              "P1"
+            ]
+          ],
+          "fragmentTabInsetPt": -1.4032777355671475,
+          "svg": "selected/webkit/self/before.svg",
+          "svgSHA256": "168b3eeeba4ff393fc3d5768fce7c5e5390ccba64a603541ebf291dd96c411b7"
+        },
+        "after": {
+          "widthPt": 331.05267333984375,
+          "heightPt": 328.53515625,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 331.05267333984375,
+            "heightPt": 328.53515625
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 4,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 467.4375,
+                "heightPt": 328.5,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.440205804599335,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 358.3125,
+                "heightPt": 324.5625,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 8.401587164241832,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 331.05267333984375,
+                "heightPt": 328.53515625,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "sequence-tab-padding",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 291.9378089904785,
+                "heightPt": 322.3125,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 9,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 9,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 1,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"O\\\",\\\"r\\\",\\\"d\\\",\\\"e\\\",\\\"r\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"a\\\",\\\"c\\\",\\\"t\\\",\\\"i\\\",\\\"v\\\",\\\"e\\\"],[],[12,14]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "OrderService is active",
+                  "lines": [
+                    "OrderService",
+                    " is active"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 8.999736170961217,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": -1.4032777355671475,
+          "svg": "selected/webkit/self/after.svg",
+          "svgSHA256": "0564b16fb3f548c32ed4076ecc6888d9882c802d0de835be279b65e0b611893a"
+        }
+      }
+    },
+    {
+      "id": "tabs-webkit",
+      "engine": "webkit",
+      "case": "nested-four-sumikei-A5-auto",
+      "producer": "sequence-nested-keyword-tabs",
+      "originalReceiptSHA256": "c237b68fc543f768894b00e81f454f108a0f0fb7984bf42e1735a81501f30c19",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "phases": {
+        "before": {
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 304.5,
+            "heightPt": 370.5
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 2,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 415.5,
+                "heightPt": 357.75,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.660308706899002,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 304.5,
+                "heightPt": 370.5,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 12,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 12,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 2,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"p\\\",\\\"r\\\",\\\"o\\\",\\\"c\\\",\\\"e\\\",\\\"s\\\",\\\"s\\\",\\\"i\\\",\\\"n\\\",\\\"g\\\"],[],[]]\"],[\"condition\",\"[[\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "ready",
+                  "lines": [
+                    "ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                },
+                {
+                  "role": "condition",
+                  "label": "processing",
+                  "lines": [
+                    "processing"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 12,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": -2.14453125,
+          "svg": "selected/webkit/tabs/before.svg",
+          "svgSHA256": "74f5cd3af0fda55d8468f7f85c5c622e45b708bb037ae1ee09c4f1d60c8f574b"
+        },
+        "after": {
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 304.5,
+            "heightPt": 370.5
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 2,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 415.5,
+                "heightPt": 357.75,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.660308706899002,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 304.5,
+                "heightPt": 370.5,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 12,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 12,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 2,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"p\\\",\\\"r\\\",\\\"o\\\",\\\"c\\\",\\\"e\\\",\\\"s\\\",\\\"s\\\",\\\"i\\\",\\\"n\\\",\\\"g\\\"],[],[]]\"],[\"condition\",\"[[\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "ready",
+                  "lines": [
+                    "ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                },
+                {
+                  "role": "condition",
+                  "label": "processing",
+                  "lines": [
+                    "processing"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 12,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": 3.0,
+          "svg": "selected/webkit/tabs/after.svg",
+          "svgSHA256": "22b00e4fea45548c677f4ae1fa70b69d398af0ea7a53216fd11b861245f2b99f"
+        }
+      }
+    },
+    {
+      "id": "tabs-a4-webkit",
+      "engine": "webkit",
+      "case": "critical-wide-sumikei-A4-auto",
+      "producer": "sequence-nested-keyword-tabs",
+      "originalReceiptSHA256": "c237b68fc543f768894b00e81f454f108a0f0fb7984bf42e1735a81501f30c19",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/critical-wide.mmd",
+      "sourceSHA256": "8599b70936bde059636654698550238609e08757fbccca9443a5848f55f67873",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "phases": {
+        "before": {
+          "widthPt": 456,
+          "heightPt": 388.5,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 456,
+            "heightPt": 388.5
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 2,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 622.5,
+                "heightPt": 393.75,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.83587894886633,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 456,
+                "heightPt": 388.5,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 12,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 12,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 2,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"R\\\",\\\"e\\\",\\\"c\\\",\\\"o\\\",\\\"n\\\",\\\"c\\\",\\\"i\\\",\\\"l\\\",\\\"i\\\",\\\"a\\\",\\\"t\\\",\\\"i\\\",\\\"o\\\",\\\"n\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[21,23]]\"],[\"condition\",\"[[\\\"R\\\",\\\"e\\\",\\\"s\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"a\\\",\\\"t\\\",\\\"i\\\",\\\"o\\\",\\\"n\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[18,20]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "ReservationService is ready",
+                  "lines": [
+                    "ReservationService is ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                },
+                {
+                  "role": "condition",
+                  "label": "ReconciliationService is ready",
+                  "lines": [
+                    "ReconciliationService",
+                    " is ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 12,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": -6.95625114440918,
+          "svg": "selected/webkit/tabs-a4/before.svg",
+          "svgSHA256": "ad919f03830657085f0188736c2fe355591ffaab5851c555a2567d158448daef"
+        },
+        "after": {
+          "widthPt": 456,
+          "heightPt": 388.5,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 456,
+            "heightPt": 388.5
+          },
+          "native": {
+            "diagramType": "sequenceDiagram",
+            "profile": "compact",
+            "considered": 2,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 622.5,
+                "heightPt": 393.75,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.83587894886633,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 456,
+                "heightPt": 388.5,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 12,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0,
+                "wordSplits": 0,
+                "stackedLabels": 0
+              }
+            ],
+            "smallestTextPt": 12,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "readability": {
+              "complete": true,
+              "measuredLabels": 2,
+              "unmeasuredLabels": 0,
+              "wordSplitLabels": 0,
+              "wordSplits": 0,
+              "stackedLabels": 0,
+              "signature": "[\"sequenceDiagram\",[[\"condition\",\"[[\\\"R\\\",\\\"e\\\",\\\"c\\\",\\\"o\\\",\\\"n\\\",\\\"c\\\",\\\"i\\\",\\\"l\\\",\\\"i\\\",\\\"a\\\",\\\"t\\\",\\\"i\\\",\\\"o\\\",\\\"n\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[21,23]]\"],[\"condition\",\"[[\\\"R\\\",\\\"e\\\",\\\"s\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"a\\\",\\\"t\\\",\\\"i\\\",\\\"o\\\",\\\"n\\\",\\\"S\\\",\\\"e\\\",\\\"r\\\",\\\"v\\\",\\\"i\\\",\\\"c\\\",\\\"e\\\",\\\"i\\\",\\\"s\\\",\\\"r\\\",\\\"e\\\",\\\"a\\\",\\\"d\\\",\\\"y\\\"],[],[18,20]]\"]]]",
+              "details": [
+                {
+                  "role": "condition",
+                  "label": "ReservationService is ready",
+                  "lines": [
+                    "ReservationService is ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                },
+                {
+                  "role": "condition",
+                  "label": "ReconciliationService is ready",
+                  "lines": [
+                    "ReconciliationService",
+                    " is ready"
+                  ],
+                  "wordSplits": 0,
+                  "stacked": false
+                }
+              ],
+              "reasons": []
+            },
+            "layoutScale": 1
+          },
+          "diagnostics": [],
+          "minTextPt": 12,
+          "messageInkContacts": [],
+          "fragmentTabInsetPt": 3.0,
+          "svg": "selected/webkit/tabs-a4/after.svg",
+          "svgSHA256": "55d5fa0120ad571503ef7b41014fa984f78baae8bd5f9b16333dd7ef10ea4d95"
+        }
+      }
+    },
+    {
+      "id": "branch-a4-webkit",
+      "engine": "webkit",
+      "case": "authored-branch-A4-auto-10",
+      "producer": "er-authored-width-limits",
+      "originalReceiptSHA256": "d347b1572974e0e53c804aa42775c8a7a141cd64c11829ba2fda4d65ff0dbb5e",
+      "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+      "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+      "request": {
+        "paper": "A4",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10
+      },
+      "phases": {
+        "before": {
+          "widthPt": 531.7004664976674,
+          "heightPt": 350.4541956049986,
+          "fits": false,
+          "dimensions": {
+            "widthPt": 531.7004664976674,
+            "heightPt": 350.4541956049986
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 4,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 896.61328125,
+                "heightPt": 155.296875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 5.690734035772943,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 806.61328125,
+                "heightPt": 136.546875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.32569266480254,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 531.703125,
+                "heightPt": 350.45594787597656,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.596309437781532,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "er-readable",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 551.6953125,
+                "heightPt": 238.7560043334961,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.24856093740226,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 10,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 12,
+            "layoutScale": 0.9999950000249999,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 510.23622047244095,
+              "actual": 531.7004664976674,
+              "message": "配置の幅は 187.6 mm、本文は 180.0 mmです。超過は 7.6 mmです。",
+              "engine": "print"
+            }
+          ],
+          "commentBranchTableCount": 0,
+          "widthConstraint": {
+            "status": "not-proven",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": null,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 10,
+            "reason": "No complete, source-bound simple LR chain was measured."
+          },
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 10.499768439598977
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 10.499768439598977
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 9.999829465182072
+            }
+          ],
+          "svg": "selected/webkit/branch-a4/before.svg",
+          "svgSHA256": "233a96e6f0414160ce8b29ba2c9669b301903addf9e8f074634e2c88290d785d",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              3
+            ],
+            "PAYMENT_ATTEMPT": [
+              8
+            ],
+            "CUSTOMER": [
+              3
+            ]
+          }
+        },
+        "after": {
+          "widthPt": 353.23590087890625,
+          "heightPt": 218.30859375,
+          "fits": true,
+          "dimensions": {
+            "widthPt": 353.23590087890625,
+            "heightPt": 218.30859375
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 4,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 896.61328125,
+                "heightPt": 155.296875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 5.690734035772943,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 806.61328125,
+                "heightPt": 136.546875,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 6.32569266480254,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 353.23590087890625,
+                "heightPt": 218.30859375,
+                "fitsAtPlannedScale": true,
+                "fitSmallestTextPt": 10.00005,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "er-readable",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 551.6953125,
+                "heightPt": 238.7560043334961,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 9.24856093740226,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 10.00005,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 4,
+            "layoutScale": 1,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [],
+          "commentBranchTableCount": 3,
+          "widthConstraint": {
+            "status": "not-proven",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": null,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 10,
+            "reason": "No complete, source-bound simple LR chain was measured."
+          },
+          "textFloors": [
+            {
+              "text": "requests",
+              "role": "relationship",
+              "fontPt": 10.499722415025563
+            },
+            {
+              "text": "belongs",
+              "role": "relationship",
+              "fontPt": 10.499722415025563
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "purchaseIdentifier",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "利用者に通知する注文の識別子",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "paymentRequestIdentifier",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "外部決済サービスへ渡す要求識別子",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "PAYMENT_ATTEMPT",
+              "role": "heading",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "paymentattemptidentifier",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "決済を再照会するための受付番号",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "customerIdentifier",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            },
+            {
+              "text": "購入を行った利用者の識別子",
+              "role": "body",
+              "fontPt": 9.999785632035845
+            }
+          ],
+          "svg": "selected/webkit/branch-a4/after.svg",
+          "svgSHA256": "83529c5c77a3eae659b65bd14f91521e57c390c50e28fe719745a2b9bd2ecd45",
+          "commentRows": {
+            "PURCHASE": [
+              2,
+              2
+            ],
+            "PAYMENT_ATTEMPT": [
+              2
+            ],
+            "CUSTOMER": [
+              2
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "width-limit-webkit",
+      "engine": "webkit",
+      "case": "unbroken-chain-A4-auto-8",
+      "producer": "er-authored-width-limits",
+      "originalReceiptSHA256": "d347b1572974e0e53c804aa42775c8a7a141cd64c11829ba2fda4d65ff0dbb5e",
+      "sourceFile": "fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
+      "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+      "request": {
+        "paper": "A4",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "phases": {
+        "before": {
+          "widthPt": 1161.0144042968748,
+          "heightPt": 55.61249796549479,
+          "fits": false,
+          "dimensions": {
+            "widthPt": 1161.0144042968748,
+            "heightPt": 55.61249796549479
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 3,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 1798.53515625,
+                "heightPt": 65.6484375,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 2.553258949814853,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 1663.53515625,
+                "heightPt": 56.2734375,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 2.7604622403073837,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 1306.1412048339844,
+                "heightPt": 62.56406021118164,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.51579597003499,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 8,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 0,
+            "layoutScale": 0.8888888888888888,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 510.23622047244095,
+              "actual": 1161.0144042968748,
+              "message": "配置の幅は 409.6 mm、本文は 180.0 mmです。超過は 229.6 mmです。",
+              "engine": "print"
+            }
+          ],
+          "commentBranchTableCount": 0,
+          "widthConstraint": {
+            "status": "exceeds-page",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": 854.3333333333333,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 8,
+            "parts": [
+              {
+                "table": "CUSTOMER",
+                "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "widthAtFloorPt": 437.87499999999994
+              },
+              {
+                "table": "PURCHASE",
+                "identifier": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                "widthAtFloorPt": 416.45833333333326
+              },
+              {
+                "table": "SHIPMENT",
+                "identifier": null,
+                "widthAtFloorPt": 0
+              },
+              {
+                "table": "TRACKING_EVENT",
+                "identifier": null,
+                "widthAtFloorPt": 0
+              }
+            ],
+            "reason": "Retain nonoverlapping LR rank bands, indivisible ASCII words and their measured font face/style at the requested floor. Sum their verified word widths; unproved cells, other columns, padding, rules and gaps contribute zero. This is not a bound for a different rank model."
+          },
+          "textFloors": [
+            {
+              "text": "places",
+              "role": "relationship",
+              "fontPt": 9.332153504793512
+            },
+            {
+              "text": "divides",
+              "role": "relationship",
+              "fontPt": 9.332153504793512
+            },
+            {
+              "text": "records",
+              "role": "relationship",
+              "fontPt": 9.332153504793512
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "SHIPMENT",
+              "role": "heading",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "shipmentIdentifier",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "TRACKING_EVENT",
+              "role": "heading",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "trackingEventIdentifier",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            }
+          ],
+          "svg": "selected/webkit/width-limit/before.svg",
+          "svgSHA256": "78b86249dd718f4f0e0ec5df1e0410671cc99bc032deee452237e7e47b88e312",
+          "commentRows": {
+            "CUSTOMER": [
+              1
+            ],
+            "PURCHASE": [
+              1
+            ],
+            "SHIPMENT": [
+              1
+            ],
+            "TRACKING_EVENT": [
+              1
+            ]
+          }
+        },
+        "after": {
+          "widthPt": 1161.0144042968748,
+          "heightPt": 55.61249796549479,
+          "fits": false,
+          "dimensions": {
+            "widthPt": 1161.0144042968748,
+            "heightPt": 55.61249796549479
+          },
+          "native": {
+            "diagramType": "erDiagram",
+            "profile": "compact",
+            "considered": 3,
+            "trials": [
+              {
+                "strategy": "standard",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 1798.53515625,
+                "heightPt": 65.6484375,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 2.553258949814853,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "compact",
+                "selected": false,
+                "rendered": true,
+                "widthPt": 1663.53515625,
+                "heightPt": 56.2734375,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 2.7604622403073837,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              },
+              {
+                "strategy": "wrapped",
+                "selected": true,
+                "rendered": true,
+                "widthPt": 1306.1412048339844,
+                "heightPt": 62.56406021118164,
+                "fitsAtPlannedScale": false,
+                "fitSmallestTextPt": 3.51579597003499,
+                "outsideLabels": 0,
+                "overlappingLabels": 0,
+                "overfullLabels": 0
+              }
+            ],
+            "smallestTextPt": 8,
+            "overlappingLabels": 0,
+            "outsideLabels": 0,
+            "overfullLabels": 0,
+            "extraCommentLines": 0,
+            "layoutScale": 0.8888888888888888,
+            "orientationPolicy": "preserve",
+            "orientationStatus": "preserved",
+            "sourceDirection": "LR",
+            "selectedDirection": "LR"
+          },
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 510.23622047244095,
+              "actual": 1161.0144042968748,
+              "message": "配置の幅は 409.6 mm、本文は 180.0 mmです。超過は 229.6 mmです。",
+              "engine": "print"
+            }
+          ],
+          "commentBranchTableCount": 0,
+          "widthConstraint": {
+            "status": "exceeds-page",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": 854.3333333333333,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 8,
+            "parts": [
+              {
+                "table": "CUSTOMER",
+                "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "widthAtFloorPt": 437.87499999999994
+              },
+              {
+                "table": "PURCHASE",
+                "identifier": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+                "widthAtFloorPt": 416.45833333333326
+              },
+              {
+                "table": "SHIPMENT",
+                "identifier": null,
+                "widthAtFloorPt": 0
+              },
+              {
+                "table": "TRACKING_EVENT",
+                "identifier": null,
+                "widthAtFloorPt": 0
+              }
+            ],
+            "reason": "Retain nonoverlapping LR rank bands, indivisible ASCII words and their measured font face/style at the requested floor. Sum their verified word widths; unproved cells, other columns, padding, rules and gaps contribute zero. This is not a bound for a different rank model."
+          },
+          "textFloors": [
+            {
+              "text": "places",
+              "role": "relationship",
+              "fontPt": 9.332153504793512
+            },
+            {
+              "text": "divides",
+              "role": "relationship",
+              "fontPt": 9.332153504793512
+            },
+            {
+              "text": "records",
+              "role": "relationship",
+              "fontPt": 9.332153504793512
+            },
+            {
+              "text": "CUSTOMER",
+              "role": "heading",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PURCHASE",
+              "role": "heading",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "SHIPMENT",
+              "role": "heading",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "shipmentIdentifier",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "TRACKING_EVENT",
+              "role": "heading",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "string",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "trackingEventIdentifier",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            },
+            {
+              "text": "PK",
+              "role": "body",
+              "fontPt": 7.99898871839444
+            }
+          ],
+          "svg": "selected/webkit/width-limit/after.svg",
+          "svgSHA256": "43f995ea3d5d0703338496a1eb595a4f5e5a1eae1f92dcb58bde648b166cda2a",
+          "commentRows": {
+            "CUSTOMER": [
+              1
+            ],
+            "PURCHASE": [
+              1
+            ],
+            "SHIPMENT": [
+              1
+            ],
+            "TRACKING_EVENT": [
+              1
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

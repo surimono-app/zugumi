@@ -1,0 +1,201 @@
+"""Validate the new sequence layouts without relaxing prior source contracts."""
+
+from hashlib import sha256
+import json
+import xml.etree.ElementTree as ET
+
+from rc37_receipts import same_json
+from rc38_receipts import finite
+from rc40_feature_conditions import TAB_CONTROLS
+from rc40_receipt_common import compare_contacts, sequence_invariants
+from sequence_same_row_contract import validate_same_row_pair
+from sequence_tab_contract import validate_saved_keyword_tabs
+from verify_rc24 import canonical_svg_signature, compare_sequence_semantics
+
+SAME_ROW_CONTROLS = {
+    "available", "idempotent", "source-mismatch", "actor-alias", "authored-heading-break",
+    "native-configuration", "root-transform", "heading-transform", "staggered-heading",
+    "heading-overflow", "unknown-marker", "activation-owner", "insufficient-height",
+    "oversized-caption-patch", "unknown-heading-child", "measurement-failure",
+    "late-measurement-failure", "write-failure", "namespace-rollback",
+    "late-heading-misalignment", "late-source-change", "callback-refusal", "callback-failure",
+    "early-message-time", "early-lifeline-time", "early-activation-height", "early-heading-paint", "early-message-paint",
+    "late-message-time", "late-lifeline-time", "late-activation-height", "late-heading-paint", "late-root-opacity",
+    "late-root-viewshift", "late-root-height", "late-caption-time", "late-message-paint", "late-message-identity",
+    "late-marker-paint", "late-caption-patch", "late-root-namespace", "nonfinite-paper",
+}
+TAB_POSITIVES = {"alt-six", "critical-wide", "opt-six", "break-six", "par-six", "nested-short", "nested-repeated", "sibling", "nested-four"}
+
+
+def tab_surroundings(root):
+    """Ignore exactly the keyword coordinates and tab outline allowed to move."""
+    copy = ET.fromstring(ET.tostring(root, encoding="unicode"))
+    for element in copy.iter():
+        classes = element.get("class", "").split()
+        if element.tag.endswith("}polygon") and "labelBox" in classes:
+            element.attrib.pop("points", None)
+        if element.tag.endswith("}text") and "labelText" in classes:
+            for descendant in element.iter():
+                for axis in ("x", "y"):
+                    descendant.attrib.pop(axis, None)
+    return canonical_svg_signature(ET.tostring(copy, encoding="unicode"))
+
+
+def same_row_ancestor_paint(root):
+    """Keep root and heading ancestor appearance bound to the saved drawing."""
+    allowed = {"id", "width", "height", "viewBox", "data-zg-sequence-columns",
+               "data-zg-sequence-self-label", "data-zg-sequence-same-row-headings"}
+    result = {"root": {key: value for key, value in root.attrib.items() if key not in allowed}, "ancestors": {}}
+    parents = {child: parent for parent in root.iter() for child in parent}
+    for element in root.iter():
+        if element.get("data-et") != "participant":
+            continue
+        lineage, parent = [], element
+        while parent is not None and parent is not root:
+            lineage.append([parent.tag, {key: value for key, value in parent.attrib.items() if key != "id"}])
+            parent = parents.get(parent)
+        result["ancestors"][element.get("data-id")] = lineage
+    return result
+
+
+def saved_sequence_meaning(name, pair, roots, require):
+    actual = compare_sequence_semantics(ET.tostring(roots["before"], encoding="unicode"),
+                                       ET.tostring(roots["after"], encoding="unicode"), name)
+    for field in ("semanticEvents", "semanticFrames"):
+        require(same_json(actual[field], pair["after"].get(field)), "Sequence receipt differs from saved meaning: " + field)
+
+
+def control_source(source, kind, *, headings):
+    changes = {
+        "source-mismatch": ("InventoryTransactionReady", "DifferentTransactionReady"),
+        "actor-alias": ("受付窓口", "別の窓口"),
+        "authored-heading-break": ("受付窓口", "受付<br/>窓口"),
+        "native-configuration": ("sequenceDiagram", "%%{init: {sequence: {width: 90}}}%%\nsequenceDiagram"),
+    } if headings else {
+        "source-message": ("verify", "verifyChanged"),
+        "source-alias": ("受付窓口", "別の窓口"),
+        "source-kind": ("loop ready", "opt ready"),
+        "source-condition": ("loop ready", "loop pending"),
+    }
+    return source.replace(*changes[kind], 1) if kind in changes else source
+
+
+def transaction_controls(data, expected, source_for, require, read, *, headings):
+    controls = data.get("directControls")
+    require(isinstance(controls, dict) and set(controls) == set(expected), "Sequence transaction control matrix is incomplete")
+    for name, kind in expected.items():
+        row = controls[name]
+        source = control_source(source_for(name), kind, headings=headings)
+        require(isinstance(row, dict) and row.get("kind") == kind and row.get("passed") is True,
+                "Sequence transaction control did not pass")
+        require(row.get("source") == source and row.get("sourceSHA256") == sha256(source.encode()).hexdigest(),
+                "Sequence transaction source differs")
+        require(row.get("applied") is (kind == "available") and row.get("unchanged") is (kind != "available"),
+                "Sequence transaction did not reach its expected decision")
+        require(all(type(row.get(key)) is int and row[key] >= 0 for key in ("trips", "writes")),
+                "Sequence transaction fault counters are incomplete")
+        if kind == "idempotent":
+            require(row.get("firstApplied") is True, "Sequence idempotence setup did not apply")
+        injected = "failure" in kind or kind.startswith(("early-", "late-")) or kind in ("namespace-rollback", "callback-refusal")
+        if injected:
+            require(row["trips"] > 0, "Sequence injected fault was not reached")
+        if kind == "available":
+            require(row["writes"] > 0, "Sequence successful control did not reach a write")
+            if headings:
+                require(isinstance(row.get("audit"), dict) and row["audit"].get("contacts") == [],
+                        "Self-call transaction retained a contact")
+            else:
+                tabs = row.get("tabs")
+                require(isinstance(tabs, dict) and tabs.get("count") == 2 and finite(tabs.get("minimumInsetPx"))
+                        and tabs["minimumInsetPx"] >= 3.18 and row.get("captionsClear") is True,
+                        "Nested keyword transaction did not establish measured clearance")
+        for phase in ("before", "after"):
+            read(row.get(phase + "SVGFile"), row.get(phase + "SVGSHA256"))
+        require((row["beforeSVGSHA256"] == row["afterSVGSHA256"]) is row["unchanged"],
+                "Sequence rollback differs from its saved bytes")
+
+
+def provider_budget(row, require):
+    calls = row.get("providerCalls")
+    require(isinstance(calls, dict) and calls.get("parse") == 1 and type(calls.get("render")) is int
+            and calls["render"] == row.get("native", {}).get("considered") and 1 <= calls["render"] <= 5,
+            "Sequence provider budget changed or was not measured")
+
+
+def validate_same_row(data, cases, roots, require, read):
+    for name, pair in cases.items():
+        before, after, request = pair["before"], pair["after"], pair["request"]
+        sequence_invariants(before, after, require)
+        saved_sequence_meaning(name, pair, roots[name], require)
+        require(same_row_ancestor_paint(roots[name]["before"]) == same_row_ancestor_paint(roots[name]["after"]),
+                "Same-row repair changed saved root or ancestor appearance")
+        for row in (before, after):
+            require(same_json(row.get("headings"), row.get("reopenedHeadings"))
+                    and isinstance(row.get("headings"), dict), "Saved same-row heading measurements differ")
+            require(same_json(row["messageInkContacts"], row.get("reopenedMessageContacts")), "Saved self-message contacts differ")
+            provider_budget(row, require)
+        applied = validate_same_row_pair(ET.tostring(roots[name]["before"], encoding="unicode"),
+            ET.tostring(roots[name]["after"], encoding="unicode"), pair["source"], request, before, after)
+        automatic = request["paperFit"] == "auto" and request["appearance"] is None
+        target = automatic and request["paper"] == "A5" and request["plannedScale"] == .75
+        if target:
+            require(applied and len(before["messageInkContacts"]) == 6 and after["messageInkContacts"] == [],
+                    "Same-row repair did not clear the reproduced six contacts")
+            require(isinstance(before.get("eventTimes"), list) and same_json(before["eventTimes"], after.get("eventTimes")),
+                    "Same-row repair changed native event times")
+        if not automatic:
+            require(isinstance(before.get("canonicalSHA256"), str) and before["canonicalSHA256"] == after.get("canonicalSHA256"),
+                    "Explicit participant heading presentation changed")
+    expected = {theme + "-" + kind: kind for theme in ("sumikei", "benigara") for kind in SAME_ROW_CONTROLS}
+    transaction_controls(data, expected,
+        lambda name: cases[name.split("-", 1)[0] + "-A5-0.75-auto"]["source"], require, read, headings=True)
+
+
+def validate_tabs(data, cases, roots, require, read):
+    improvements = set()
+    for name, pair in cases.items():
+        before, after, request = pair["before"], pair["after"], pair["request"]
+        sequence_invariants(before, after, require)
+        saved_sequence_meaning(name, pair, roots[name], require)
+        require(isinstance(before.get("blankRows"), list) and same_json(before["blankRows"], after.get("blankRows")), "Fragment blank rows changed")
+        for row in (before, after):
+            provider_budget(row, require)
+            require(isinstance(row.get("savedAudit"), dict) and row["savedAudit"].get("complete") is True
+                    and same_json(row["savedAudit"], row.get("native", {}).get("readability")), "Saved sequence readability differs")
+            require(finite(row.get("fragmentTabInsetPt")) and finite(row.get("keywordSizePt"))
+                    and row["keywordSizePt"] > 0 and isinstance(row.get("savedBoxAudit"), dict)
+                    and finite(row["savedBoxAudit"].get("fragmentTabInsetPt"))
+                    and abs(row["fragmentTabInsetPt"] - row["savedBoxAudit"]["fragmentTabInsetPt"]) < .01,
+                    "Saved keyword clearance is incomplete or differs")
+        compare_contacts(before, after, "tabEventContacts", require)
+        require(all(type(row["savedAudit"].get("wordSplits")) is int and row["savedAudit"]["wordSplits"] >= 0
+                    for row in (before, after)) and after["savedAudit"]["wordSplits"] <= before["savedAudit"]["wordSplits"],
+                "Nested keyword repair split a source word or omitted its measurement")
+        for field in ("outsideLabels", "overlappingLabels", "overfullLabels"):
+            require(type(before["native"].get(field)) is int and before["native"][field] >= 0
+                    and type(after["native"].get(field)) is int and after["native"][field] >= 0
+                    and after["native"][field] <= before["native"][field], "Nested keyword geometry worsened: " + field)
+        if after["fragmentTabInsetPt"] > before["fragmentTabInsetPt"] + .5:
+            improvements.add(name)
+        automatic = request["paperFit"] == "auto" and request["appearance"] is None
+        case_name = name.rsplit("-" + request["theme"] + "-", 1)[0]
+        positive = case_name in TAB_POSITIVES
+        target = automatic and positive and (request["paper"] == "A4" or case_name == "nested-four")
+        if target:
+            validate_saved_keyword_tabs(roots[name]["after"], require)
+            require(before["fragmentTabInsetPt"] < 0 and after["fragmentTabInsetPt"] >= after["keywordSizePt"] * .2 - .02
+                    and name in improvements, "Keyword tab did not clear its reproduced overhang")
+            require(isinstance(before.get("eventGeometry"), list) and same_json(before["eventGeometry"], after.get("eventGeometry")),
+                    "Keyword clearance moved native event geometry")
+            require(abs(after["widthPt"] - before["widthPt"]) < .01 and abs(after["heightPt"] - before["heightPt"]) < .01,
+                    "Keyword clearance changed native paper dimensions")
+            compare_contacts(before, after, "tabFrameContacts", require)
+            require(after["providerCalls"]["render"] <= before["providerCalls"]["render"], "Keyword repair added a rerender")
+            require(tab_surroundings(roots[name]["before"]) == tab_surroundings(roots[name]["after"]),
+                    "Keyword repair changed saved content outside its tab geometry")
+        if not target:
+            require(isinstance(before.get("canonicalSHA256"), str) and before["canonicalSHA256"] == after.get("canonicalSHA256"),
+                    "Protected keyword presentation changed")
+    require(set(data.get("improved", [])) == improvements, "Keyword improvement list differs from measurements")
+    transaction_controls(data, {kind: kind for kind in TAB_CONTROLS},
+        lambda _name: cases["nested-repeated-sumikei-A4-auto"]["source"], require, read, headings=False)

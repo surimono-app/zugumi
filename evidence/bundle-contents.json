@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
-      "bytes": 535587,
+      "sha256": "98a0bc4e6e74cc7dde61b18face97f4d0e3b8f961ed3a3e41071e0528a6c60f4",
+      "bytes": 559825,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -54,6 +54,8 @@
         "src/engines/class-reflow.ts",
         "src/engines/er-branch-reflow.ts",
         "src/engines/er-cell-padding.ts",
+        "src/engines/er-comment-branch-identity.ts",
+        "src/engines/er-comment-branch-reflow.ts",
         "src/engines/er-cycle-reflow.ts",
         "src/engines/er-four-table-reflow.ts",
         "src/engines/er-record-graph.ts",
@@ -160,6 +162,7 @@
         "src/native-sequence-readability.ts",
         "src/native-sequence-reading.ts",
         "src/native-sequence-self-clearance.ts",
+        "src/native-sequence-self-heading.ts",
         "src/native-sequence-self-label.ts",
         "src/native-sequence-tab-clearance.ts",
         "src/native-sequence-tabs.ts",
@@ -192,8 +195,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd",
-      "bytes": 535322,
+      "sha256": "1af831350024903056a7701d5fd960f827d0a81b0fafa91954befa5933bf65d2",
+      "bytes": 559560,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -209,6 +212,8 @@
         "src/engines/class-reflow.ts",
         "src/engines/er-branch-reflow.ts",
         "src/engines/er-cell-padding.ts",
+        "src/engines/er-comment-branch-identity.ts",
+        "src/engines/er-comment-branch-reflow.ts",
         "src/engines/er-cycle-reflow.ts",
         "src/engines/er-four-table-reflow.ts",
         "src/engines/er-record-graph.ts",
@@ -315,6 +320,7 @@
         "src/native-sequence-readability.ts",
         "src/native-sequence-reading.ts",
         "src/native-sequence-self-clearance.ts",
+        "src/native-sequence-self-heading.ts",
         "src/native-sequence-self-label.ts",
         "src/native-sequence-tab-clearance.ts",
         "src/native-sequence-tabs.ts",
@@ -367,7 +373,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "8bc0e00fb962a86ead0dafeae7a45430f6b1428a4959845a68efe1539a30db29",
+      "sha256": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"

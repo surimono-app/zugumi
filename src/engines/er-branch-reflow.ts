@@ -4,6 +4,7 @@ import { plainErCellRecords } from "../native-er-comments";
 import { knownErRelationshipPaint } from "../native-er-visibility";
 import type { PaperInput } from "../paper";
 import { nativeRelativeMatrix, nativeRootBox } from "./class-reflow";
+import { reflowErCommentBranch } from "./er-comment-branch-reflow";
 import {
   type ErTable,
   erTableRuleWidth,
@@ -286,7 +287,10 @@ export function reflowErBranch(
   svg: SVGSVGElement,
   paper: PaperInput,
   source: string,
+  allowCommentLayout = false,
 ) {
+  if (allowCommentLayout && reflowErCommentBranch(svg, paper, source))
+    return true;
   const original = svg.innerHTML;
   const attributes = [...svg.attributes].map(
     (attribute) => attribute.cloneNode() as Attr,

@@ -7,6 +7,7 @@ import math
 from package_oss_handoff import safe_name
 from rc35_receipts import validate_stage_receipt as validate_retained_receipt
 from reproduce_rc28 import digest
+from er_comment_branch_receipts import validate_legacy_comment_branch
 
 
 FEATURE_PRODUCERS = {
@@ -89,4 +90,6 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
             saved = path.parent / filename
             require(saved.is_file() and not saved.is_symlink() and digest(saved) == row.get("svgSHA256"),
                     "Saved feature SVG differs from its record")
+        if family == "er-unbroken-padding":
+            validate_legacy_comment_branch(name, pair, (output / stage.artifact).parent, require)
     require(papers == {"A4", "A5"}, "Both paper sizes must receive feature acceptance")

@@ -1,4 +1,4 @@
-import { erInnerTableSpace } from "../native-er-cell-space";
+import { erInnerTableSpace, erJointTableWidths } from "../native-er-cell-space";
 import {
   type ErBox,
   erAbsoluteControlPoints,
@@ -34,6 +34,7 @@ interface CellPlan {
   minimumHeight: number;
   pad: number;
   expanded?: { x: number; width: number };
+  joint?: boolean;
   horizontal?: {
     title: number;
     titleWidth: number;
@@ -272,6 +273,135 @@ function occupiedErInk(svg: SVGSVGElement, paths: SVGPathElement[]) {
     : undefined;
 }
 
+/** Decide sibling widths on the original vertical layout. Reducing an already
+ * expanded drawing would also shrink marker offsets and label clearances; the
+ * selected width plan instead lowers the expansion needed by the existing
+ * common vertical transform. A donor may gain at most one comment row. */
+function denserSiblingPlans(
+  svg: SVGSVGElement,
+  tables: ErTable[],
+  plans: CellPlan[],
+  paths: SVGPathElement[],
+  outputScale: number,
+) {
+  const heightScale = (values: CellPlan[]) =>
+    Math.max(
+      1,
+      ...values.map((plan, i) => plan.minimumHeight / tables[i].box.height),
+    );
+  const originalScale = heightScale(plans);
+  if (originalScale <= 1.01) return plans;
+  const occupied = occupiedErInk(svg, paths);
+  if (!occupied) return plans;
+  const boxes = tables.map((table, i) => ({
+    ...table.box,
+    ...plans[i].expanded,
+  }));
+  const fonts = tables.flatMap((table) =>
+    table.rows.flatMap((row) =>
+      row.map((cell) =>
+        Number.parseFloat(getComputedStyle(cell.text).fontSize),
+      ),
+    ),
+  );
+  if (fonts.some((size) => !Number.isFinite(size) || size <= 0)) return plans;
+  const gap = Math.max(12 / outputScale, ...fonts);
+  const rows = (table: ErTable) =>
+    table.rows.map(
+      (row) => row[3].text.querySelectorAll(":scope > tspan.row").length,
+    );
+  const previousRows = tables.map(rows);
+  let selected = plans;
+  let selectedScale = originalScale;
+  for (let receiver = 0; receiver < tables.length; receiver++) {
+    // Search at most six estimated physical points, in 0.1875 pt steps.
+    // The first equally good plan wins, so a sibling never donates extra width
+    // without a further measurable reduction in the whole drawing's height.
+    for (let step = 0; step <= 32; step++) {
+      const trade = erJointTableWidths(
+        boxes,
+        receiver,
+        gap,
+        step / 4 / outputScale,
+      );
+      if (!trade) continue;
+      const changes = [trade.receiver, trade.donor];
+      const strips = changes.map((next) => {
+        const prior = boxes[next.index];
+        const changedLeft = Math.abs(next.x - prior.x) > 0.01;
+        return {
+          left: changedLeft
+            ? Math.min(next.x, prior.x)
+            : Math.min(next.x + next.width, prior.x + prior.width),
+          right: changedLeft
+            ? Math.max(next.x, prior.x)
+            : Math.max(next.x + next.width, prior.x + prior.width),
+          top: prior.y,
+          bottom: prior.y + prior.height,
+        };
+      });
+      if (
+        strips.some(
+          (strip) =>
+            strip.right - strip.left > 0.01 &&
+            occupied.some((ink) => erBoxesTouch(strip, ink, 2 / outputScale)),
+        )
+      )
+        continue;
+      const candidate = [...plans];
+      let valid = true;
+      for (const next of changes) {
+        const table = tables[next.index],
+          pad = plans[next.index].pad;
+        if (table.title.text.getBBox().width + pad > next.width) {
+          valid = false;
+          break;
+        }
+        const plan = planCells(
+          { ...table, box: { ...table.box, x: next.x, width: next.width } },
+          pad,
+        );
+        if (!plan) {
+          valid = false;
+          break;
+        }
+        candidate[next.index] = {
+          ...plan,
+          expanded: { x: next.x, width: next.width },
+          joint: true,
+        };
+      }
+      if (!valid) continue;
+      const donorRows = rows(tables[trade.donor.index]);
+      if (
+        donorRows.some(
+          (count, i) => count > previousRows[trade.donor.index][i] + 1,
+        )
+      )
+        continue;
+      const scale = heightScale(candidate);
+      if (scale < selectedScale - 0.01) {
+        selected = candidate;
+        selectedScale = scale;
+      }
+    }
+  }
+  // Width trials share text nodes. Restore every selected row, including the
+  // unchanged plan when all joint proposals were refused.
+  return selected.map((plan, i) => {
+    const restored = planCells(
+      { ...tables[i], box: { ...tables[i].box, ...plan.expanded } },
+      plan.pad,
+    );
+    if (
+      !restored ||
+      Math.abs(restored.minimumHeight - plan.minimumHeight) > 0.05
+    )
+      throw Error("ER joint width plan could not restore its measured rows");
+    return { ...restored, expanded: plan.expanded, joint: plan.joint };
+  });
+}
+
 function applyCells(
   table: ErTable,
   plan: CellPlan,
@@ -346,6 +476,7 @@ function applyCells(
     "true",
   );
   if (plan.expanded) table.node.setAttribute("data-zg-er-inner-gap", "true");
+  if (plan.joint) table.node.setAttribute("data-zg-er-joint-width", "true");
 }
 
 function verifyCells(
@@ -522,7 +653,7 @@ function applyKnownCells(
   )
     return false;
   const inspected = tables as ErTable[];
-  const plans: CellPlan[] = [];
+  let plans: CellPlan[] = [];
   const descriptiveBranch =
     records.size === 3 &&
     paths.length === 2 &&
@@ -599,6 +730,8 @@ function applyKnownCells(
     if (!plan) return false;
     plans.push(plan);
   }
+  if (!verticalOnly && descriptiveBranch && paper.plannedScale < 1)
+    plans = denserSiblingPlans(svg, inspected, plans, paths, outputScale);
   const scale = Math.max(
     1,
     ...plans.map((plan, i) => plan.minimumHeight / inspected[i].box.height),

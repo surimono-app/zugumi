@@ -34,13 +34,13 @@ conditions. RC38 retained contacts in the inherited A5 controls at planned
 scales 0.75 and 1.25 when their whole-word or painted-ink constraints prevented
 a safe repair.
 
-RC39 clears the four remaining message contacts in the `self-tight` A5 drawing
+RC39 cleared the four remaining message contacts in the `self-tight` A5 drawing
 at planned scale 1.25 in both Sumikei and Benigara. Participant names and message
 rows keep their existing line breaks, physical type size and event positions.
-The drawing also keeps its physical width and height. Planned scale 0.75 still
-retains its A5 contacts: the complete words do not fit a verified clear lane
-within the available space. This remaining limitation is not converted into a
-successful repair merely because the diagram fits the page.
+The drawing also keeps its physical width and height. RC39 retained its A5
+contacts at planned scale 0.75: the complete words did not fit a verified clear
+lane within the available space. The working candidate described below handles
+that smaller-scale case while keeping all participant headings on the same row.
 
 This is a bounded candidate, not a promise that every long self label can be
 cleared. If the measured space or geometry cannot support the repair, the
@@ -121,7 +121,8 @@ candidate. A failed measurement or DOM write restores the complete input SVG.
 
 The candidate must remove an actual message contact and must not introduce any
 new text or caption-background contact with other ink. Text structure and
-appearance remain identical except for horizontal coordinates. This structural
+appearance remain identical except for horizontal coordinates in the ordinary
+lane donation. This structural
 check avoids treating browser rounding of an unchanged glyph's measured width
 as an authored text change. Final collision measurements still use the actual
 painted result.
@@ -129,11 +130,92 @@ painted result.
 Fixed layout, explicit padding and authored message line breaks retain their
 existing geometry and text. The general exporter separately preserves the
 [measured language](svg-language-context.md) in the saved SVG. The inherited
-A5 planned-scale controls at 0.75 remain conservative refusals. The repair does
-not lower type size or reinterpret those settings to force a fit. Unknown
-geometry and a new painted contact still decline the complete transaction.
+A5 planned-scale controls at 0.75 can use the additional bounded heading trial
+below. The repair does not lower type size or reinterpret explicit settings to
+force a fit. Unknown geometry and a new painted contact still decline the
+complete transaction.
+
+## Aligned headings at planned scale 0.75
+
+When both existing width-donation trials fail at scale 0.75, the working
+candidate may wrap all Japanese participant names into two natural word rows.
+Every participant box shares the same top and height. Its original bottom edge
+stays fixed, so the existing lifeline start, message endpoints and activation
+intervals do not move. The extra heading height grows upward within the paper
+budget. There are no staggered participant boxes or extra lifeline segments.
+
+This trial changes automatic heading wrapping only. Each heading remains one
+complete `text.actor` element; the source name is reconstructed exactly by its
+two `tspan` rows. Latin identifiers, authored line breaks, native configuration,
+custom actors, ambiguous geometry and explicit padding are not admitted.
+The bounded planner currently requires four to twelve rectangular participants,
+each with a Japanese alias that can release at least one quarter of its measured
+width at a natural word boundary. The helper does not split a long message word
+or insert display syntax into the manuscript.
+
+The ordinary source-bound column repair then uses the released heading width
+to make room for the complete self-message labels. Existing condition patches
+with at most 2.5 native pixels of excess margin may shrink to at most one pixel
+around their text before the unchanged caption rows move horizontally. No patch
+grows. The final audit compares every text/patch contact against the original
+drawing and rejects any newly covered line or marker.
+
+The new box geometry includes the browser's measured glyph and stroke outsets.
+This matters in WebKit, where the original single-row heading may sit closer to
+its top border than it does in Chromium. Both engines must prove final heading
+gutters, complete names, unchanged text paint and physical type, equal heading
+tops/heights, original heading bottoms and the same outer width. The layout
+also preserves all native event times and source-bound frame membership.
+Insufficient height, an unmeasurable result or any failed postcondition restores
+the complete input, including namespaced root attributes.
+
+The outer transaction records the original SVG before changing the first
+heading. Its final comparison preserves every source identity, text structure,
+paint attribute and computed appearance, apart from the declared horizontal
+coordinates and planned heading geometry. It separately checks the original
+message endpoints, lifeline times, activation heights, caption rows, marker
+definitions, and self-curve vertical ink. Existing paper patches must retain
+their planned reduced dimensions. The root must keep its original horizontal
+origin and all unrelated attributes while adding exactly the planned upward
+height. This also rejects a side effect that occurs before the inner column
+repair takes its own snapshot.
+
+For the `self-tight` A5/0.75 fixture, this automatic presentation clears all six
+remaining self-message contacts in both font themes. It increases total height
+by approximately 14 pt while retaining the original outer width and roughly
+9 pt minimum text. This is a working candidate with focused browser evidence;
+the complete release acceptance gate remains a separate step.
 
 ## Verification
+
+`tests/inspect_sequence_same_row_headings.py` compares the reconstructed,
+unchanged RC39 baseline with the working candidate. Each browser executes 36
+public API conditions: two themes, A4/A5, scales 0.75/1/1.25, and automatic,
+fixed or explicit-padding requests. The two A5/0.75 automatic targets must
+remove every message contact. Fixed and explicit-padding results must keep
+their canonical SVG. Each saved target is reopened and its real heading rows
+and message contacts are measured again.
+
+Eighty-four direct controls per browser cover success, repeated application,
+source and alias mismatches, authored breaks, native configuration, transforms,
+staggered or overflowing headings, marker and activation identity, insufficient
+height, oversized patches, and unknown children. Injected measurement, write,
+callback, namespace, post-repair text and heading-height failures must actually
+reach the intended fault and retain byte-identical input SVGs. Early and late
+mutations additionally exercise event and lifeline times, activation height,
+heading/message/marker paint, caption time and patch geometry, source identity,
+root opacity, physical height, viewport origin and namespaced attributes.
+A nonfinite paper rectangle is refused before any mutation.
+
+`scripts/sequence_same_row_contract.py` independently reads the saved SVGs. It
+binds each name and observed heading box to its source participant, compares
+the actual text/box appearance, native event and lifeline times, complete
+message words, physical type and glyph gutters. It preserves the existing
+`actorRows` equality rather than weakening historical contracts. Its
+self-contained unit controls reject forged markers, names, paint, times,
+alignment, measured gutters and out-of-scope requests. The focused receipt
+binds its producer, probe, source modules, measurement script, runtime version
+and both distribution JavaScript identities.
 
 `tests/inspect_sequence_scaled_clearance.py` compares immutable RC38 with the
 current build across the same 48 public API conditions per engine. It requires

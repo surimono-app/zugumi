@@ -1,0 +1,547 @@
+{
+  "kind": "rc40-exchange-one-focused-work",
+  "version": "0.1.0-rc.40",
+  "accepted": false,
+  "completeAcceptance": false,
+  "sourceFrozenForRelease": false,
+  "scope": "Focused development checks on one final runtime, with individually bound producer inputs. Full frozen-source acceptance remains pending.",
+  "workBranch": "work/rc40-er-comment-density",
+  "acceptedPublicMain": "bb6333c9852bd8957ac1d1d25a0fa82acd10684c",
+  "distributionSHA256": {
+    "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "index.js": "1af831350024903056a7701d5fd960f827d0a81b0fafa91954befa5933bf65d2",
+    "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+    "zugumi.js": "98a0bc4e6e74cc7dde61b18face97f4d0e3b8f961ed3a3e41071e0528a6c60f4"
+  },
+  "baselineVersion": "0.1.0-rc.39",
+  "baselineCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+  "restoration": {
+    "unchangedAssetZIP": "zugumi-immutable-assets-rc29-rc38-v1.zip",
+    "zipSHA256": "f0743fe2b8ce49382f38930e4f30b35100d0f121a61562145d8564fbd797d137",
+    "verifiedMembers": 1518,
+    "acceptedReferenceFourJavaScriptHashesMatch": true,
+    "pinnedBrowsersAndJapaneseFontsVerified": true,
+    "preparedToolchainReused": true,
+    "coldInstallVerified": false,
+    "additionalContinuationArchiveRequired": false
+  },
+  "focusedStages": [
+    {
+      "stage": "er-comment-density-chromium",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 11,
+      "directControls": 11,
+      "passed": true,
+      "receiptSHA256": "39a48aa1bca2d5c466cc6688c95c154bbb1a86ec03f92e63ac13abf8d1b299f0",
+      "producerSHA256": "e8d3dcbecb780c21aa0388e76f949636394d2cdd96f68f8aeffc337c5c103828",
+      "inputCount": 183
+    },
+    {
+      "stage": "er-comment-density-webkit",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 11,
+      "directControls": 11,
+      "passed": true,
+      "receiptSHA256": "e42dc068081614a6700bdfefc18643e1b8a5007e80313e221db81e40d540b687",
+      "producerSHA256": "e8d3dcbecb780c21aa0388e76f949636394d2cdd96f68f8aeffc337c5c103828",
+      "inputCount": 183
+    },
+    {
+      "stage": "er-comment-branch-chromium",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 12,
+      "directControls": 32,
+      "passed": true,
+      "receiptSHA256": "44f4feb5b4f239a5f057bd5bcce8dff77050da72c2a3128c9688f9b4a44e3e19",
+      "producerSHA256": "e07c5787fb227eaec635e70d791c4c7a8373515c8d4795323654123459945e01",
+      "inputCount": 183
+    },
+    {
+      "stage": "er-comment-branch-webkit",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 12,
+      "directControls": 32,
+      "passed": true,
+      "receiptSHA256": "3c9f3c0085452e7fac92abc42abfdeedd909fa481fd2b907f778b2dd07efc921",
+      "producerSHA256": "e07c5787fb227eaec635e70d791c4c7a8373515c8d4795323654123459945e01",
+      "inputCount": 183
+    },
+    {
+      "stage": "sequence-same-row-headings-chromium",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 36,
+      "directControls": 84,
+      "passed": true,
+      "receiptSHA256": "9b64b491a0568d753b8efa52644a66d775cbdc1d028a6ab52765f1e0f772232f",
+      "producerSHA256": "e02506e543abf3b06275cd906d34cdc73c246e136c2e57f15b7ae1cefd4d73dd",
+      "inputCount": 39
+    },
+    {
+      "stage": "sequence-same-row-headings-webkit",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 36,
+      "directControls": 84,
+      "passed": true,
+      "receiptSHA256": "313effdf90504f777e33f4afa0cfe93d53abe8a414d77a19857170591f0e4d94",
+      "producerSHA256": "e02506e543abf3b06275cd906d34cdc73c246e136c2e57f15b7ae1cefd4d73dd",
+      "inputCount": 39
+    },
+    {
+      "stage": "sequence-nested-keyword-tabs-chromium",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 78,
+      "directControls": 25,
+      "passed": true,
+      "receiptSHA256": "075dfcdddbe4cdcb9ee744d075eb2e84a861084ce86cf96ad1842fe997dfbbaf",
+      "producerSHA256": "50af03480d0f8b59cb04c4b70681138ba284a5fba32db56a0d18364ca3e0a2b0",
+      "inputCount": 34
+    },
+    {
+      "stage": "sequence-nested-keyword-tabs-webkit",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 78,
+      "directControls": 25,
+      "passed": true,
+      "receiptSHA256": "c237b68fc543f768894b00e81f454f108a0f0fb7984bf42e1735a81501f30c19",
+      "producerSHA256": "50af03480d0f8b59cb04c4b70681138ba284a5fba32db56a0d18364ca3e0a2b0",
+      "inputCount": 34
+    },
+    {
+      "stage": "er-authored-width-limits-chromium",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 12,
+      "directControls": 0,
+      "passed": true,
+      "receiptSHA256": "b515883173698cc8eb03da0df3bca24a4b5ddb3afb9600d05a5ee45010b0a4f4",
+      "producerSHA256": "96fe79e2af40c103a12d9c7a66f54051712dd9adaca2561674d6d6864e038f54",
+      "inputCount": 181
+    },
+    {
+      "stage": "er-authored-width-limits-webkit",
+      "baselineVersion": "0.1.0-rc.39",
+      "conditions": 12,
+      "directControls": 0,
+      "passed": true,
+      "receiptSHA256": "d347b1572974e0e53c804aa42775c8a7a141cd64c11829ba2fda4d65ff0dbb5e",
+      "producerSHA256": "96fe79e2af40c103a12d9c7a66f54051712dd9adaca2561674d6d6864e038f54",
+      "inputCount": 181
+    },
+    {
+      "stage": "er-horizontal-clearance-chromium",
+      "baselineVersion": "0.1.0-rc.38",
+      "conditions": 24,
+      "directControls": 21,
+      "passed": true,
+      "receiptSHA256": "81e90855b378880127cae7ad95024a1186cbc3a8c3168d48cc7bd6f6a9c96bd0",
+      "producerSHA256": "0d2a5417844fd2fea69112400b78a7a31e52851db9a121c41d808865eb5793c5",
+      "inputCount": 0
+    },
+    {
+      "stage": "er-horizontal-clearance-webkit",
+      "baselineVersion": "0.1.0-rc.38",
+      "conditions": 24,
+      "directControls": 21,
+      "passed": true,
+      "receiptSHA256": "a41d42d30c73a3d2e7b6941860fe096fa287f94f25724c55fa3bb0d675961591",
+      "producerSHA256": "0d2a5417844fd2fea69112400b78a7a31e52851db9a121c41d808865eb5793c5",
+      "inputCount": 0
+    },
+    {
+      "stage": "er-identifier-clearance-chromium",
+      "baselineVersion": "0.1.0-rc.37",
+      "conditions": 24,
+      "directControls": 19,
+      "passed": true,
+      "receiptSHA256": "73e01bb14bc952a8e66ac6254e64fd6cdb030d50e11fc8ea06a7d5348582f447",
+      "producerSHA256": "d258f17f5451b0dd603ad97a2cafc7a27638d6562511e6a7b106bba766296055",
+      "inputCount": 0
+    },
+    {
+      "stage": "er-identifier-clearance-webkit",
+      "baselineVersion": "0.1.0-rc.37",
+      "conditions": 24,
+      "directControls": 19,
+      "passed": true,
+      "receiptSHA256": "152aa92e6ed362602bdb1a948837d5b7b7715ddf03ca89602a97c118d17097ef",
+      "producerSHA256": "d258f17f5451b0dd603ad97a2cafc7a27638d6562511e6a7b106bba766296055",
+      "inputCount": 0
+    },
+    {
+      "stage": "er-unbroken-padding-chromium",
+      "baselineVersion": "0.1.0-rc.35",
+      "conditions": 24,
+      "directControls": 13,
+      "passed": true,
+      "receiptSHA256": "a185c912a300a68ab29ae5ce660d2e266b10a4dcd1893de555872f1b93f8a45e",
+      "producerSHA256": "9b33f56287d0bb39296d0c934c224dec4e4c9d6eae903c97c4d9b8aa00f6e588",
+      "inputCount": 0
+    },
+    {
+      "stage": "er-unbroken-padding-webkit",
+      "baselineVersion": "0.1.0-rc.35",
+      "conditions": 24,
+      "directControls": 13,
+      "passed": true,
+      "receiptSHA256": "eca05521fabeb9f9d707b39e2dc4a13976ab1d749ece08d74621cc90de2c1927",
+      "producerSHA256": "9b33f56287d0bb39296d0c934c224dec4e4c9d6eae903c97c4d9b8aa00f6e588",
+      "inputCount": 0
+    },
+    {
+      "stage": "sequence-keyword-tab-clearance-chromium",
+      "baselineVersion": "0.1.0-rc.38",
+      "conditions": 24,
+      "directControls": 20,
+      "passed": true,
+      "receiptSHA256": "103bb174e0270830dffe9243421360b7d39b7ec73ceb658d92483f8a221160f1",
+      "producerSHA256": "2b8c202f777219e26d855cc1cab1cd9f1e4b7714b67d457a32b6c71315ae8736"
+    },
+    {
+      "stage": "sequence-keyword-tab-clearance-webkit",
+      "baselineVersion": "0.1.0-rc.38",
+      "conditions": 24,
+      "directControls": 20,
+      "passed": true,
+      "receiptSHA256": "6b7a4cb098a2c45071831e8e5bc80dc4ad58086bffc83c940ca4385cf9358f63",
+      "producerSHA256": "2b8c202f777219e26d855cc1cab1cd9f1e4b7714b67d457a32b6c71315ae8736"
+    },
+    {
+      "stage": "sequence-scaled-clearance-chromium",
+      "baselineVersion": "0.1.0-rc.38",
+      "conditions": 48,
+      "directControls": 21,
+      "passed": true,
+      "receiptSHA256": "2d29a73682b7a6b277f72cf8469c5fe16dab5ceab048674927d2e8ef43fe32fa",
+      "producerSHA256": "46ba982d1864eedf37f80d997b22b2a7bfd94d719d5ce49b409cb95e2a054758"
+    },
+    {
+      "stage": "sequence-scaled-clearance-webkit",
+      "baselineVersion": "0.1.0-rc.38",
+      "conditions": 48,
+      "directControls": 21,
+      "passed": true,
+      "receiptSHA256": "b4c23bffe5294db0430a0d7c945c5b1e0d6a235db6eed61abf3f48fe857211e0",
+      "producerSHA256": "46ba982d1864eedf37f80d997b22b2a7bfd94d719d5ce49b409cb95e2a054758"
+    }
+  ],
+  "sourceChecks": {
+    "lint": {
+      "command": [
+        "bun",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 36.075,
+      "logFile": "source-checks/lint.log",
+      "receiptSHA256": "bdae08e0a28ef46a26bc3091af98cb7a74e204a4253abd713183700bed93fab9",
+      "logSHA256": "5dd61de1320f4282f52dc0979673e6dde67a9b2d8e3d8d59783bd632a40eae72",
+      "warnings": 26,
+      "informationalDiagnostics": 22
+    },
+    "typecheck": {
+      "command": [
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 39.911,
+      "logFile": "source-checks/typecheck.log",
+      "receiptSHA256": "4ae6913c1a442efe6ee1c73becac5b6b1d25c7233f0839a5b134e83a1a70d1d0",
+      "logSHA256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+    },
+    "bun": {
+      "command": [
+        "bun",
+        "test"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 20.373424330999114,
+      "logFile": "source-checks/bun-tests-rc40.log",
+      "receiptSHA256": "5f735fd0a407745b3913272a62ed68d1f8d06ffdcfbd17bf3f6495fa80ef7f3d",
+      "logSHA256": "7e2a6f9483df9c92acf71dd576486d7afe3c1be65b07988788cae4115eb2102d",
+      "tests": 916,
+      "assertions": 21126
+    },
+    "build": {
+      "passed": true,
+      "allFourShippingJavaScriptFilesIdenticalOnRebuild": true,
+      "bundleAudit": "evidence/bundle-contents.json",
+      "bundleAuditSHA256": "563019462e9e64b6d7273fe698a3a6912e52720348820a392545e369eb355f6a"
+    },
+    "focusedPython": {
+      "scope": "Related RC40 contracts and retained RC38/RC39 receipt schema tests; not the full selected Python gate",
+      "modules": [
+        "test_er_authored_width_limits",
+        "test_er_comment_branch_receipts",
+        "test_rc40_er_saved",
+        "test_rc39_receipts",
+        "test_sequence_tab_contract",
+        "test_reproduce_rc40",
+        "test_rc40_er_legacy_receipts",
+        "test_sequence_same_row_contract",
+        "test_rc40_receipts",
+        "test_rc38_receipts",
+        "test_make_rc40_report"
+      ],
+      "exitCode": 0,
+      "methods": 79,
+      "durationSeconds": 1.795,
+      "logFile": "source-checks/python-focused-final.log",
+      "logSHA256": "46b223f537015cf5a1e7de9817dcf14dcf7fc12e2bbc1071a76bce2127242416",
+      "testFileSHA256": {
+        "test_er_authored_width_limits": "76f25d27611f12437168f640100726298d8c6125142c8d5db5bcc2c04693016f",
+        "test_er_comment_branch_receipts": "495cf12de66085802f2ec5bfab0d87a50eef26607d515d458f73e96bb326c411",
+        "test_rc40_er_saved": "84195dde90fbb58213b7508c157c1c57b7e195c3ce11385895f0a7be14739423",
+        "test_rc39_receipts": "a04c2b4300bb807e970d39d1149c8f38412ad949f19908e5fa79ccd57ce45514",
+        "test_sequence_tab_contract": "c057695e0a4087bb59b58c1b554f23f91c074fab53e1f06f8a90d78a0bdc67d3",
+        "test_reproduce_rc40": "e00a1566af8bd3a4309e1774d62bcd532830c19c2a50c8dd5823d243bca6145c",
+        "test_rc40_er_legacy_receipts": "1a7001c445bfca49136333ce34944241c4485d1f3624c97081a8261ce0a46c70",
+        "test_sequence_same_row_contract": "ffb5eb2589cbf2d9645c5a534081585fea2cb14ee806523df255476e47c5f396",
+        "test_rc40_receipts": "b4eb6115f922f4e449f12e0042fab73d311791f6d6f1d7cae3668c7487dae6eb",
+        "test_rc38_receipts": "6094c1250fe1a188c0687d628c5512b5f68e226fe5e125f9721e21ba0c7757b9",
+        "test_make_rc40_report": "a0f27ee34bea90364b29c17cbb1aa7b38bb7b2821e6a1fa96ddf62054d64fce6"
+      }
+    },
+    "pythonSelection": {
+      "path": "scripts/python-source-selection.json",
+      "sha256": "d441bdd56613c24b1c01cd46f393dda133cc09a899202c4ce7497ece55fa5512",
+      "version": "0.1.0-rc.40",
+      "generationIsExecution": false,
+      "selectedTests": 972,
+      "discoveredTests": 1019,
+      "excludedHistoricalTests": 47
+    }
+  },
+  "independentReceiptValidation": {
+    "newFamilies": {
+      "sha256": "d57324f12ff0ee2408715f4940d9e514a8346742d4474addc56cec2e2d08fa66",
+      "record": {
+        "kind": "rc40-focused-receipt-validation",
+        "scope": "Focused checks only; complete acceptance pending",
+        "version": "0.1.0-rc.40",
+        "coreSHA256": "98a0bc4e6e74cc7dde61b18face97f4d0e3b8f961ed3a3e41071e0528a6c60f4",
+        "moduleSHA256": "1af831350024903056a7701d5fd960f827d0a81b0fafa91954befa5933bf65d2",
+        "stages": [
+          {
+            "stage": "er-comment-density-chromium",
+            "receiptSHA256": "39a48aa1bca2d5c466cc6688c95c154bbb1a86ec03f92e63ac13abf8d1b299f0",
+            "conditions": 11,
+            "directControls": 11,
+            "passed": true
+          },
+          {
+            "stage": "er-comment-branch-chromium",
+            "receiptSHA256": "44f4feb5b4f239a5f057bd5bcce8dff77050da72c2a3128c9688f9b4a44e3e19",
+            "conditions": 12,
+            "directControls": 32,
+            "passed": true
+          },
+          {
+            "stage": "sequence-same-row-headings-chromium",
+            "receiptSHA256": "9b64b491a0568d753b8efa52644a66d775cbdc1d028a6ab52765f1e0f772232f",
+            "conditions": 36,
+            "directControls": 84,
+            "passed": true
+          },
+          {
+            "stage": "sequence-nested-keyword-tabs-chromium",
+            "receiptSHA256": "075dfcdddbe4cdcb9ee744d075eb2e84a861084ce86cf96ad1842fe997dfbbaf",
+            "conditions": 78,
+            "directControls": 25,
+            "passed": true
+          },
+          {
+            "stage": "er-authored-width-limits-chromium",
+            "receiptSHA256": "b515883173698cc8eb03da0df3bca24a4b5ddb3afb9600d05a5ee45010b0a4f4",
+            "conditions": 12,
+            "directControls": 0,
+            "passed": true
+          },
+          {
+            "stage": "er-comment-density-webkit",
+            "receiptSHA256": "e42dc068081614a6700bdfefc18643e1b8a5007e80313e221db81e40d540b687",
+            "conditions": 11,
+            "directControls": 11,
+            "passed": true
+          },
+          {
+            "stage": "er-comment-branch-webkit",
+            "receiptSHA256": "3c9f3c0085452e7fac92abc42abfdeedd909fa481fd2b907f778b2dd07efc921",
+            "conditions": 12,
+            "directControls": 32,
+            "passed": true
+          },
+          {
+            "stage": "sequence-same-row-headings-webkit",
+            "receiptSHA256": "313effdf90504f777e33f4afa0cfe93d53abe8a414d77a19857170591f0e4d94",
+            "conditions": 36,
+            "directControls": 84,
+            "passed": true
+          },
+          {
+            "stage": "sequence-nested-keyword-tabs-webkit",
+            "receiptSHA256": "c237b68fc543f768894b00e81f454f108a0f0fb7984bf42e1735a81501f30c19",
+            "conditions": 78,
+            "directControls": 25,
+            "passed": true
+          },
+          {
+            "stage": "er-authored-width-limits-webkit",
+            "receiptSHA256": "d347b1572974e0e53c804aa42775c8a7a141cd64c11829ba2fda4d65ff0dbb5e",
+            "conditions": 12,
+            "directControls": 0,
+            "passed": true
+          }
+        ],
+        "allTenComplete": true
+      }
+    },
+    "retainedErAndNewEr": {
+      "sha256": "b57177a3c7094db9faf893c4f63aac079bac8f94551553e06d1515236311c4be",
+      "record": {
+        "kind": "er-focused-receipt-validation",
+        "scope": "Ten focused ER stages only; no complete-release claim",
+        "version": "0.1.0-rc.40",
+        "coreSHA256": "98a0bc4e6e74cc7dde61b18face97f4d0e3b8f961ed3a3e41071e0528a6c60f4",
+        "moduleSHA256": "1af831350024903056a7701d5fd960f827d0a81b0fafa91954befa5933bf65d2",
+        "passed": true,
+        "stages": [
+          {
+            "stage": "er-comment-density-chromium",
+            "artifact": "density-chromium/er-comment-density-chromium.json",
+            "receiptSHA256": "39a48aa1bca2d5c466cc6688c95c154bbb1a86ec03f92e63ac13abf8d1b299f0",
+            "conditions": 11,
+            "directControls": 11,
+            "passed": true
+          },
+          {
+            "stage": "er-comment-branch-chromium",
+            "artifact": "branch-chromium/er-comment-branch-chromium.json",
+            "receiptSHA256": "44f4feb5b4f239a5f057bd5bcce8dff77050da72c2a3128c9688f9b4a44e3e19",
+            "conditions": 12,
+            "directControls": 32,
+            "passed": true
+          },
+          {
+            "stage": "er-horizontal-clearance-chromium",
+            "artifact": "horizontal-chromium/er-horizontal-clearance-chromium.json",
+            "receiptSHA256": "81e90855b378880127cae7ad95024a1186cbc3a8c3168d48cc7bd6f6a9c96bd0",
+            "conditions": 24,
+            "directControls": 21,
+            "passed": true
+          },
+          {
+            "stage": "er-identifier-clearance-chromium",
+            "artifact": "identifier-chromium/er-identifier-clearance-chromium.json",
+            "receiptSHA256": "73e01bb14bc952a8e66ac6254e64fd6cdb030d50e11fc8ea06a7d5348582f447",
+            "conditions": 24,
+            "directControls": 19,
+            "passed": true
+          },
+          {
+            "stage": "er-unbroken-padding-chromium",
+            "artifact": "unbroken-chromium/er-unbroken-padding-chromium.json",
+            "receiptSHA256": "a185c912a300a68ab29ae5ce660d2e266b10a4dcd1893de555872f1b93f8a45e",
+            "conditions": 24,
+            "directControls": 13,
+            "passed": true
+          },
+          {
+            "stage": "er-comment-density-webkit",
+            "artifact": "density-webkit/er-comment-density-webkit.json",
+            "receiptSHA256": "e42dc068081614a6700bdfefc18643e1b8a5007e80313e221db81e40d540b687",
+            "conditions": 11,
+            "directControls": 11,
+            "passed": true
+          },
+          {
+            "stage": "er-comment-branch-webkit",
+            "artifact": "branch-webkit/er-comment-branch-webkit.json",
+            "receiptSHA256": "3c9f3c0085452e7fac92abc42abfdeedd909fa481fd2b907f778b2dd07efc921",
+            "conditions": 12,
+            "directControls": 32,
+            "passed": true
+          },
+          {
+            "stage": "er-horizontal-clearance-webkit",
+            "artifact": "horizontal-webkit/er-horizontal-clearance-webkit.json",
+            "receiptSHA256": "a41d42d30c73a3d2e7b6941860fe096fa287f94f25724c55fa3bb0d675961591",
+            "conditions": 24,
+            "directControls": 21,
+            "passed": true
+          },
+          {
+            "stage": "er-identifier-clearance-webkit",
+            "artifact": "identifier-webkit/er-identifier-clearance-webkit.json",
+            "receiptSHA256": "152aa92e6ed362602bdb1a948837d5b7b7715ddf03ca89602a97c118d17097ef",
+            "conditions": 24,
+            "directControls": 19,
+            "passed": true
+          },
+          {
+            "stage": "er-unbroken-padding-webkit",
+            "artifact": "unbroken-webkit/er-unbroken-padding-webkit.json",
+            "receiptSHA256": "eca05521fabeb9f9d707b39e2dc4a13976ab1d749ece08d74621cc90de2c1927",
+            "conditions": 24,
+            "directControls": 13,
+            "passed": true
+          }
+        ],
+        "validatorSHA256": {
+          "scripts/er_comment_branch_receipts.py": "585769ea4591e5da38bf355ce6d2bcdf9502060e115d3d297a4a4e2b29fa6502",
+          "scripts/rc36_receipts.py": "63da9fc57b7722682550875c45ced8c86641eb338e523b522e53a4cbc36e00ed",
+          "scripts/rc38_receipts.py": "cac0dbc5fa7ae693d8a35bab1e7463853ec26c250e36ae1f39224356ad20c628",
+          "scripts/rc39_receipts.py": "a6d06d8020c5396ceae03c9a0a64242a37ddb9647ea1a4428d595641a59a979d",
+          "scripts/rc40_receipts.py": "889ccf2b855f6709d380e10b9dc0fc4546822e78d1c22296ef73f3448d72b886",
+          "scripts/rc40_er_receipts.py": "e8b2d44899d98e86f41c9b325f10539b28831e0d9c38a74597bf6e59b7bd4223"
+        }
+      }
+    },
+    "retainedSequence": {
+      "stages": 4,
+      "passed": true,
+      "validator": "scripts/rc40_receipts.py",
+      "validatorSHA256": "889ccf2b855f6709d380e10b9dc0fc4546822e78d1c22296ef73f3448d72b886",
+      "scope": "Both complete RC39 sequence families validated against RC38 in both engines during this exchange"
+    }
+  },
+  "validatorSHA256": {
+    "scripts/rc40_er_receipts.py": "e8b2d44899d98e86f41c9b325f10539b28831e0d9c38a74597bf6e59b7bd4223",
+    "scripts/rc40_sequence_receipts.py": "9cda38f16c6a8daa8757d32de520a3b13528eb2a57599660c7fbb23d05f7ecdd",
+    "scripts/rc40_feature_conditions.py": "b1a3fde4893c89ac3be6150310eda2a2fd41be7d325c65cd64406dec68f906f6",
+    "scripts/rc40_er_legacy_receipts.py": "7faeafce226a2b2317e548996b47661596f2fa965775bd5674183286f49a5c34",
+    "scripts/rc40_receipts.py": "889ccf2b855f6709d380e10b9dc0fc4546822e78d1c22296ef73f3448d72b886",
+    "scripts/rc40_receipt_common.py": "4fc09fd4f6ff4d14a461acfb6cd32b261d8c53792b0f3babd3f5c608a124191a",
+    "scripts/rc40_er_saved.py": "020cc1cd39611db2aee4156dc475c2731bfe9407d2c90c9d777bd04634566d66",
+    "scripts/rc40_er_source.py": "d288367aad691a5b5219f6bfd9670a5831f0c2fdc171698d45f57975e3f0c5d8",
+    "scripts/rc40_feature_inputs.py": "8c0081d0d569d58370d68bb6abb138680ca1a3654a2c93077d22495380f8597f",
+    "scripts/sequence_same_row_contract.py": "0fd6788a2bbfcfaf953c84399c74b110832fa0d5e2f8bf500ac7c1043d996335",
+    "scripts/sequence_tab_contract.py": "5bca8c96808c85dc5afb0b241bb0bd0e6acdde053a54b4dabed8c268190ec74b",
+    "scripts/er_comment_branch_receipts.py": "585769ea4591e5da38bf355ce6d2bcdf9502060e115d3d297a4a4e2b29fa6502"
+  },
+  "selectedDrawings": {
+    "index": "selected-cases.json",
+    "indexSHA256": "18adcda03083d62d3fc0dd0662fd0100758ab1e4b951c29a1989e343c3c7593a",
+    "cases": 14,
+    "originalSVGs": 28,
+    "pngPreviews": 5,
+    "visualInspection": "Representative final ER density, authored-LR branch, same-row self-call and nested-tab PNGs opened and inspected; final A4/A5 PDFs are pending."
+  },
+  "nextAcceptance": {
+    "status": "prepared_not_executed",
+    "runner": "scripts/reproduce_rc40.py",
+    "report": "scripts/make_rc40_report.py",
+    "stages": 76,
+    "retainedStages": 66,
+    "newFocusedStages": 10,
+    "catalogueConditions": 1440,
+    "catalogueAlreadyIncludedInStages": true,
+    "fullSelectedPythonExecutionPending": true,
+    "finalPdfReviewPending": true,
+    "compactSitePending": true,
+    "mainChanged": false,
+    "sitePublished": false,
+    "thirteenFileDeliveryGenerated": false
+  }
+}

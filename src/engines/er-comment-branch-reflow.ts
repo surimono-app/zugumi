@@ -1,0 +1,320 @@
+import { erBranchHub, erBranchRoute } from "../native-er-branch";
+import {
+  erBoxesTouch,
+  erExpanded,
+  erMonotoneHorizontalEnds,
+} from "../native-er-clearance";
+import { plainErCellRecords } from "../native-er-comments";
+import { erRelationshipMarkerBounds } from "../native-er-visibility";
+import type { PaperInput } from "../paper";
+import { nativeRelativeMatrix, nativeRootBox } from "./class-reflow";
+import { erCommentBranchIdentity } from "./er-comment-branch-identity";
+import { inspectErRecordGraph } from "./er-record-graph";
+import { erTableRuleWidth, reshapeErRecords } from "./er-reflow";
+
+const MARK = "data-zg-er-comment-branch";
+const center = (box: { y: number; height: number }) => box.y + box.height / 2;
+
+function applyCommentBranch(
+  svg: SVGSVGElement,
+  paper: PaperInput,
+  source: string,
+) {
+  const records = plainErCellRecords(source);
+  if (
+    !/^\s*direction\s+LR\s*$/mu.test(source) ||
+    records?.size !== 3 ||
+    [...records.values()].some((rows) =>
+      rows.some((row) => !row.comment.trim()),
+    ) ||
+    svg.querySelector("[data-zg-er-row-padding],[data-zg-er-branch-reflow]")
+  )
+    return false;
+  const graph = inspectErRecordGraph(
+    svg,
+    paper,
+    source,
+    3,
+    MARK,
+    erMonotoneHorizontalEnds,
+    2,
+  );
+  if (!graph) return false;
+  if (graph.side !== 1) return false;
+  const { tables, routes, captions, available, stroke } = graph;
+  // Try a different record structure only after ordinary automatic comment
+  // wrapping proved necessary. Earlier natural candidates may already fit
+  // after the renderer chooses its normal wrapped layout on a wider page.
+  if (
+    !tables.some((table) =>
+      table.rows.some(
+        (row) => row[3].text.querySelectorAll(":scope > tspan.row").length > 1,
+      ),
+    )
+  )
+    return false;
+  const branch = erBranchHub(
+    tables.map((table) => table.box),
+    routes.map((route) => route.ids),
+  );
+  if (branch?.side !== 1) return false;
+  const mutable = new Map<Element, Set<string>>([
+    [svg, new Set(["viewBox"])],
+    ...routes.map(
+      (route) =>
+        [route.path, new Set(["d", "data-points"])] as [Element, Set<string>],
+    ),
+    ...captions.map(
+      (caption) =>
+        [caption.group, new Set(["transform"])] as [Element, Set<string>],
+    ),
+  ]);
+  for (const table of tables) {
+    mutable.set(
+      table.node,
+      new Set(["transform", MARK, "data-zg-er-row-layout"]),
+    );
+    for (const cell of [table.title, ...table.rows.flat()]) {
+      mutable.set(cell.group, new Set(["transform"]));
+      mutable.set(
+        cell.text,
+        new Set([
+          "y",
+          "style.white-space",
+          "style.white-space-collapse",
+          "style.text-wrap-mode",
+          "style.white-space-trim",
+        ]),
+      );
+    }
+    for (const group of [table.outer, ...table.fills, ...table.rules])
+      for (const path of group.querySelectorAll(":scope > path"))
+        mutable.set(path, new Set(["d"]));
+  }
+  const identityUnchanged = erCommentBranchIdentity(svg, mutable);
+  // Keep the existing branch's conservative glyph corridor. Vertical record
+  // content frees table width without rotating the source's horizontal ranks.
+  const gap = Math.max(
+    88,
+    ...captions.map((label) => label.box.width + 48 * Math.max(1, stroke)),
+  );
+  const budget = (available - gap - 20) / 2;
+  if (budget < 80) return false;
+  const pad = Math.max(8, stroke + 6);
+  for (const table of tables) reshapeErRecords(table, budget, pad);
+  const hub = tables[branch.hub];
+  const [upper, lower] = branch.leaves.map((id) => tables[id]);
+  let leafWidth = Math.max(upper.width, lower.width);
+  // Equal budgets are only a first trial. A complete indivisible name can
+  // require a slightly wider leaf rank while the hub still has unused width.
+  // Reallocate between ranks; never shrink the word or lower its type size.
+  if (hub.width + gap + leafWidth + 20 > available + 0.05) {
+    const hubBudget = available - gap - leafWidth - 20 - 0.05;
+    if (hubBudget < 48) return false;
+    reshapeErRecords(hub, hubBudget, pad);
+  }
+  if (hub.width + gap + leafWidth + 20 > available + 0.05) {
+    const leafBudget = available - gap - hub.width - 20 - 0.05;
+    if (leafBudget < 48) return false;
+    for (const table of [upper, lower])
+      reshapeErRecords(table, leafBudget, pad);
+    leafWidth = Math.max(upper.width, lower.width);
+  }
+  const contentWidth = hub.width + gap + leafWidth;
+  if (contentWidth + 20 > available + 0.05) return false;
+  // Height is measured after every width decision, including a donor that
+  // gained a text line. Earlier equal-budget heights are never reused.
+  const leafGap = Math.max(
+    32,
+    ...captions.map((label) => label.box.height + 16),
+  );
+  const totalHeight = upper.height + lower.height + leafGap;
+  const height = Math.max(totalHeight, hub.height);
+  if ((height + 20) * paper.plannedScale * 0.75 > paper.heightPt + 0.01)
+    return false;
+  const positions = tables.map(() => ({ x: 0, y: 0 }));
+  positions[branch.hub] = { x: 10 + hub.width / 2, y: 10 + height / 2 };
+  const leafX = 10 + hub.width + gap + leafWidth / 2;
+  positions[branch.leaves[0]] = {
+    x: leafX,
+    y: 10 + (height - totalHeight) / 2 + upper.height / 2,
+  };
+  positions[branch.leaves[1]] = {
+    x: leafX,
+    y:
+      10 +
+      (height - totalHeight) / 2 +
+      upper.height +
+      leafGap +
+      lower.height / 2,
+  };
+  for (const [index, table] of tables.entries()) {
+    const parent = table.node.parentElement as unknown as SVGGraphicsElement;
+    const matrix = nativeRelativeMatrix(parent, svg);
+    if (!matrix) throw Error("ER comment branch parent changed");
+    table.node.setAttribute(
+      "transform",
+      `translate(${positions[index].x - matrix.e},${positions[index].y - matrix.f})`,
+    );
+    table.node.setAttribute(MARK, "true");
+  }
+  const routed = routes.map((route) => ({
+    route,
+    points: route.ids.map((id, i) => ({
+      x:
+        positions[id].x +
+        (i === 0 ? route.sign : -route.sign) *
+          (tables[id].width / 2 + route.offsets[i].gap),
+      y: positions[id].y + route.offsets[i].y * tables[id].height,
+    })),
+  }));
+  const bands = routed
+    .map(({ points }) => ({
+      top: Math.min(...points.map((point) => point.y)),
+      bottom: Math.max(...points.map((point) => point.y)),
+    }))
+    .sort((a, b) => a.top - b.top);
+  if (bands[0].bottom + 12 * Math.max(1, stroke) > bands[1].top)
+    throw Error("ER comment branch marker lanes overlap");
+  const markerInk = [];
+  for (const { route, points } of routed) {
+    const path = erBranchRoute(
+      { x: points[0].x - route.matrix.e, y: points[0].y - route.matrix.f },
+      { x: points[1].x - route.matrix.e, y: points[1].y - route.matrix.f },
+    );
+    if (!path) throw Error("ER comment branch route unavailable");
+    route.path.setAttribute("d", path);
+    route.path.removeAttribute("data-points");
+    const starts = erRelationshipMarkerBounds(
+      svg,
+      route.path,
+      "start",
+      points[0],
+      route.sign,
+    );
+    const ends = erRelationshipMarkerBounds(
+      svg,
+      route.path,
+      "end",
+      points[1],
+      route.sign,
+    );
+    if (!starts || !ends)
+      throw Error("ER comment branch marker measurement unavailable");
+    const ink = [...starts, ...ends];
+    markerInk.push(...ink);
+    const label = captions.find((caption) => caption.edge === route);
+    if (!label)
+      throw Error("ER comment branch caption lost its source relation");
+    const lowerBranch = route.ids.includes(branch.leaves[1]);
+    const y = lowerBranch
+      ? Math.max(
+          ...ink.map((box) => box.bottom),
+          ...points.map((point) => point.y),
+        ) +
+        label.box.height / 2 +
+        4
+      : Math.min(
+          ...ink.map((box) => box.top),
+          ...points.map((point) => point.y),
+        ) -
+        label.box.height / 2 -
+        4;
+    label.group.setAttribute(
+      "transform",
+      `translate(${(points[0].x + points[1].x) / 2 - label.box.x - label.box.width / 2},${y - center(label.box)}) ${label.group.getAttribute("transform") ?? ""}`,
+    );
+  }
+  const box = (element: SVGGraphicsElement, padding = 0) => {
+    const b = nativeRootBox(element, svg);
+    if (!b || !Object.values(b).every(Number.isFinite))
+      throw Error("ER comment branch final measurement unavailable");
+    return erExpanded(
+      { left: b.x, top: b.y, right: b.x + b.width, bottom: b.y + b.height },
+      padding,
+    );
+  };
+  const obstacles = [
+    ...tables.map((table) => box(table.outer, erTableRuleWidth(table) / 2)),
+    ...routes.map((route) => box(route.path, route.stroke / 2)),
+    ...markerInk,
+  ];
+  const labels = captions.map((label) => box(label.group));
+  if (
+    labels.some((label, i) =>
+      [...obstacles, ...labels.filter((_, j) => i !== j)].some((other) =>
+        erBoxesTouch(label, other, 2),
+      ),
+    )
+  )
+    throw Error("ER comment branch caption touches ink");
+  for (const table of tables) {
+    const half = erTableRuleWidth(table) / 2;
+    for (const [i, row] of table.rows.entries()) {
+      const record = box(table.fills[i]);
+      const cells = row
+        .filter((cell) => cell.text.textContent?.trim())
+        .map((cell) => box(cell.text));
+      for (const [index, cell] of cells.entries()) {
+        if (
+          Math.min(
+            cell.left - record.left,
+            record.right - cell.right,
+            cell.top - record.top,
+            record.bottom - cell.bottom,
+          ) <
+          half + 2 / paper.plannedScale - 0.05
+        )
+          throw Error("ER comment record lost its physical gutter");
+        if (
+          cells.slice(index + 1).some((other) => erBoxesTouch(cell, other, 0))
+        )
+          throw Error("ER comment record labels overlap");
+      }
+    }
+  }
+  // Nothing except the root viewBox may change after the geometry audit.
+  // This also detects a mutation inside the last measurement or final write.
+  const finishedContent = svg.innerHTML;
+  const bounds = svg.getBBox();
+  if (
+    ![bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isFinite) ||
+    bounds.width <= 0 ||
+    bounds.height <= 0 ||
+    bounds.width + 20 > available + 0.05 ||
+    (bounds.height + 20) * paper.plannedScale * 0.75 > paper.heightPt + 0.01
+  )
+    throw Error("ER comment branch escaped its paper budget");
+  const viewBox = `${bounds.x - 10} ${bounds.y - 10} ${bounds.width + 20} ${bounds.height + 20}`;
+  svg.setAttribute("viewBox", viewBox);
+  if (
+    !identityUnchanged() ||
+    svg.innerHTML !== finishedContent ||
+    svg.getAttribute("viewBox") !== viewBox
+  )
+    throw Error("ER comment branch source, ownership or paint changed");
+  return true;
+}
+
+/** Optional stacked records for an explicitly preserved LR comment branch.
+ * The caller protects fixed layouts and explicit settings before admission. */
+export function reflowErCommentBranch(
+  svg: SVGSVGElement,
+  paper: PaperInput,
+  source: string,
+) {
+  const original = svg.innerHTML;
+  const attributes = [...svg.attributes].map(
+    (attribute) => attribute.cloneNode() as Attr,
+  );
+  try {
+    if (applyCommentBranch(svg, paper, source)) return true;
+  } catch {
+    // Preserve the preceding drawing when any identity or paint check fails.
+  }
+  svg.innerHTML = original;
+  for (const attribute of [...svg.attributes])
+    svg.removeAttributeNode(attribute);
+  for (const attribute of attributes) svg.setAttributeNodeNS(attribute);
+  return false;
+}

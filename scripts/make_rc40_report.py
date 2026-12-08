@@ -1,0 +1,376 @@
+"""Build the RC40 reader only from complete, frozen 76-stage acceptance.
+
+The five new comparison families retain RC39 as their baseline. Representative
+drawings keep their accepted physical dimensions, and optional proof books use
+diagnostic pages for overflow. Focused exchange-one results cannot authorize a
+release reader. This producer and its dependencies must exist before acceptance
+freezes the source; adding or editing them afterwards requires a new full run.
+"""
+
+import argparse
+from hashlib import sha256
+from html import escape
+from pathlib import Path
+import re
+import shutil
+
+from browser_env import ROOT, write_json
+from make_rc28_report import font_css
+from make_rc33_report import STYLE, digest, finite, require, within
+from make_rc36_report import checked_json, embed_drawing, metric, validate_paper_fit
+from rc40_feature_conditions import FEATURE_PRODUCERS, feature_conditions
+from release_proofs import make_pdfs
+import reproduce_rc40 as release
+from verify_frozen_acceptance import verify_acceptance
+
+VERSION = release.VERSION
+BASELINE_VERSION = release.BASELINE_VERSION
+BASELINE_CORE = release.BASELINE_CORE
+ENGINES = release.ENGINES
+PAPERS = ("A4", "A5")
+EXPECTED_STAGE_COUNT = 76
+GENERATOR = "scripts/make_rc40_report.py"
+GENERATOR_DEPENDENCIES = (
+    "scripts/reproduce_rc40.py", "scripts/verify_frozen_acceptance.py",
+    "scripts/rc40_feature_conditions.py", "scripts/release_proofs.py",
+    "scripts/make_rc36_report.py", "scripts/make_rc33_report.py",
+    "scripts/make_rc30_report.py", "scripts/make_rc28_report.py",
+    "scripts/make_development_reader.py", "scripts/make_systems_fonts.py",
+    "scripts/print_layout_specimens.py", "scripts/browser_env.py",
+    "scripts/browser-lock.json", "comparison/font-data.js",
+)
+SPECS = (
+    dict(id="er-comment-density", family="er-comment-density", case="reduced-{paper}",
+         source="fixtures/rc31-er-cases/unbroken-name-control.mmd",
+         title="Fewer comment rows reduce ER height",
+         note="At scale 0.8, measured width allocation and vertical layout work together. Complete identifiers, source records, relationships, physical type and outer width are preserved; comment row counts and actual height are reported separately."),
+    dict(id="same-row-self-calls", family="sequence-same-row-headings", case="sumikei-{paper}-0.75-auto",
+         source="fixtures/rc37-sequence-self-cases/self-tight.mmd",
+         title="Self calls clear aligned participant headings",
+         note="At scale 0.75, an automatic two-row Japanese heading can release width for complete self-message words. All heading boxes share one top and height; their original bottoms, lifelines and event times remain fixed. The additional height stays within the page."),
+    dict(id="nested-keyword-tabs", family="sequence-nested-keyword-tabs", case="nested-four-sumikei-{paper}-auto",
+         source="fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+         title="Nested keywords stay inside their own tabs",
+         note="Measured keyword ink controls each supported frame tab. Source frame ownership, nested messages, activation geometry and diagram dimensions stay intact. Unsupported or newly colliding candidates retain the preceding drawing."),
+    dict(id="authored-lr-comments", family="er-comment-branch", case="lr-{paper}",
+         source="fixtures/rc36-er-cases/unbroken-lr.mmd",
+         title="Comment-bearing ER branches retain authored LR ranks",
+         note="The bounded three-table branch can use stacked record rows when its authored LR layout otherwise exceeds A5. Whole identifiers, comment text, relationship ownership and type floors remain intact. The A4 default condition and protected explicit settings retain their established presentation."),
+    dict(id="authored-lr-limit", family="er-authored-width-limits", case="unbroken-chain-{paper}-auto-8",
+         source="fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
+         title="Unbroken LR identifiers retain a measured width limit",
+         note="The sum of verified indivisible word widths exceeds the page under the retained nonoverlapping LR-rank model and type floor. This is a bound for that model, not a claim about every possible layout. An overflow remains visible and receives a diagnostic proof page."),
+)
+
+
+def bind_report_source(receipt):
+    """A later report edit cannot be presented as part of an older acceptance."""
+    hashes = receipt.get("inputSHA256")
+    require(isinstance(hashes, dict), "Frozen report inputs are missing")
+    require(hashes.get(GENERATOR) == digest(__file__), "Report producer was not part of the accepted source")
+    dependencies = {name: digest(ROOT / name) for name in GENERATOR_DEPENDENCIES}
+    require(all(hashes.get(name) == checksum for name, checksum in dependencies.items()),
+            "Shared report producers were not part of the accepted source")
+    return dependencies
+
+
+def accepted_report_inputs(evidence):
+    receipt = verify_acceptance(evidence, release=release)
+    require(len(receipt["steps"]) == EXPECTED_STAGE_COUNT,
+            "The RC40 report requires all 76 accepted stages")
+    require(isinstance(receipt.get("sourceCommit"), str)
+            and re.fullmatch(r"[0-9a-f]{40}", receipt["sourceCommit"]),
+            "The report requires the accepted source commit")
+    families = {name for name, _ in release.NEW_FOCUSED_STAGES}
+    require(families == set(FEATURE_PRODUCERS) == {spec["family"] for spec in SPECS},
+            "The report does not cover all five RC40 families")
+    return receipt, bind_report_source(receipt)
+
+
+def selected_request(spec, paper):
+    source, request = feature_conditions(spec["family"])[spec["case"].format(paper=paper)]
+    require(source == spec["source"], "Selected report fixture differs from the required condition")
+    return request
+
+
+def selected_case(spec, paper, record):
+    key = spec["case"].format(paper=paper)
+    require(isinstance(record.get("cases"), dict) and key in record["cases"], "Selected report condition is missing")
+    pair = record["cases"][key]
+    source = (ROOT / spec["source"]).read_bytes()
+    require(pair.get("request") == selected_request(spec, paper), "Selected request differs")
+    require(isinstance(pair.get("source"), str) and pair["source"].encode() == source
+            and pair.get("sourceSHA256") == sha256(source).hexdigest()
+            and pair.get("sourceFile") == spec["source"], "Selected source differs")
+    return pair
+
+
+def saved_type_floors(row):
+    live, saved = row.get("textFloors"), row.get("reopenedTextFloors")
+    require(isinstance(live, list) and isinstance(saved, list) and len(live) == len(saved) > 0,
+            "Saved ER type measurements are incomplete")
+    roles = {"body": [], "heading": [], "relationship": []}
+    for before, after in zip(live, saved):
+        role = after.get("role")
+        size = finite(after.get("fontPt"), "saved ER type", positive=True)
+        require(role in roles and before.get("role") == role and before.get("text") == after.get("text")
+                and abs(finite(before.get("fontPt"), "live ER type", positive=True) - size) <= .01,
+                "Live and saved ER type differ")
+        roles[role].append(size)
+    require(all(roles.values()), "ER text roles are incomplete")
+    minima = {role: min(values) for role, values in roles.items()}
+    return min(minima.values()), minima
+
+
+def selected_measurements(spec, row):
+    family = spec["family"]
+    if family.startswith("sequence-"):
+        require(row.get("savedAudit", {}).get("complete") is True, "Saved sequence audit is incomplete")
+        minimum = finite(row.get("minPaintPt"), "physical sequence type", positive=True)
+        for name in ("messageInkContacts", "allCaptionContacts"):
+            require(isinstance(row.get(name), list), "Sequence contacts are incomplete")
+        measured = dict(messageInkContacts=len(row["messageInkContacts"]),
+                        captionContacts=len(row["allCaptionContacts"]),
+                        wordSplits=finite(row["savedAudit"].get("wordSplits"), "word splits"))
+        if family == "sequence-same-row-headings":
+            headings = row.get("reopenedHeadings")
+            require(isinstance(headings, dict) and headings == row.get("headings")
+                    and type(headings.get("applied")) is bool and headings.get("rows"),
+                    "Saved participant headings are incomplete")
+            measured.update(headingWrapped=headings["applied"],
+                            maximumHeadingRows=max(len(item["lines"]) for item in headings["rows"]))
+        else:
+            inset = finite(row.get("savedBoxAudit", {}).get("fragmentTabInsetPt"), "saved tab inset")
+            require(abs(inset - finite(row.get("fragmentTabInsetPt"), "live tab inset")) <= .01,
+                    "Live and saved keyword insets differ")
+            measured["minimumTabInsetPt"] = inset
+        return minimum, measured
+    minimum, roles = saved_type_floors(row)
+    measured = dict(minimumTypeByRolePt=roles, sourceDirection=row["native"]["sourceDirection"],
+                    selectedDirection=row["native"]["selectedDirection"])
+    if family == "er-comment-density":
+        padding = row.get("reopenedPadding", {})
+        require(padding.get("complete") is True, "Saved ER padding audit is incomplete")
+        groups = []
+        for name in ("minimumClearancePt", "minimumTitleClearancePt"):
+            values = padding.get(name, {})
+            require(set(values) == {"left", "right", "top", "bottom"}, "ER gutter directions are incomplete")
+            for side, value in values.items():
+                require(abs(finite(value, "saved ER gutter")
+                            - finite(row.get("padding", {}).get(name, {}).get(side), "live ER gutter")) <= .001,
+                        "Live and saved ER gutters differ")
+            groups.append(values)
+        comments = [cell for table in row["reopenedTables"]["tables"] for record in table["rows"]
+                    for cell in record["cells"] if cell["kind"] == "attribute-comment"]
+        require(comments and all(isinstance(cell.get("lines"), list) and cell["lines"] for cell in comments),
+                "Saved ER comment rows are incomplete")
+        measured.update(maximumCommentRows=max(len(cell["lines"]) for cell in comments),
+                        minimumVerticalClearancePt=min(group[side] for group in groups for side in ("top", "bottom")),
+                        minimumHorizontalClearancePt=min(group[side] for group in groups for side in ("left", "right")))
+    elif family == "er-comment-branch":
+        saved = row.get("reopenedRecordGutters", {})
+        gutter = finite(saved.get("minimumClearancePt"), "saved record gutter")
+        require(abs(gutter - finite(row.get("recordGutters", {}).get("minimumClearancePt"), "live record gutter")) <= .01,
+                "Live and saved record gutters differ")
+        measured.update(minimumRecordClearancePt=gutter, commentBranchTables=row["commentBranchTableCount"])
+    else:
+        constraint = row.get("widthConstraint", {})
+        require(constraint.get("status") in ("exceeds-page", "not-proven") and isinstance(constraint.get("model"), str),
+                "The retained width constraint is incomplete")
+        lower = constraint.get("minimumIdentifierWidthPt")
+        if lower is not None:
+            finite(lower, "identifier width lower bound")
+        available = finite(constraint.get("availableWidthPt"), "available width", positive=True)
+        floor = finite(constraint.get("requestedFontFloorPt"), "requested font floor", positive=True)
+        require(constraint["status"] != "exceeds-page" or lower is not None and lower > available,
+                "A width-limit claim lacks a measured lower bound")
+        measured["widthConstraint"] = dict(status=constraint["status"], model=constraint["model"],
+            minimumIdentifierWidthPt=lower, availableWidthPt=available, requestedFontFloorPt=floor)
+    return minimum, measured
+
+
+def select_drawings(evidence, output):
+    (output / "figures").mkdir()
+    selected = []
+    for spec in SPECS:
+        raw_source = (ROOT / spec["source"]).read_bytes()
+        source_file = "figures/" + spec["id"] + ".mmd"
+        (output / source_file).write_bytes(raw_source)
+        item = {**spec, "sourcePath": spec["source"], "source": source_file,
+                "sourceSHA256": sha256(raw_source).hexdigest(), "browsers": {}}
+        for engine in ENGINES:
+            folder = evidence / spec["family"] / engine
+            record = checked_json(folder / f'{spec["family"]}-{engine}.json')
+            item["browsers"][engine] = {}
+            for paper in PAPERS:
+                pair = selected_case(spec, paper, record)
+                item["browsers"][engine][paper] = {}
+                for phase in ("before", "after"):
+                    row = pair[phase]
+                    require(row.get("sourcePreserved") is True, "Selected source was not preserved")
+                    validate_paper_fit(row, paper)
+                    raw_path = within(folder, row["svgFile"], "selected drawing")
+                    require(digest(raw_path) == row["svgSHA256"], "Selected SVG bytes changed")
+                    dimensions = {key: finite(row.get(key), key, positive=True) for key in ("widthPt", "heightPt")}
+                    filename = f'figures/{spec["id"]}-{engine}-{paper}-{phase}.svg'
+                    (output / filename).write_text(embed_drawing(raw_path.read_text(), dimensions))
+                    minimum, measurements = selected_measurements(spec, row)
+                    item["browsers"][engine][paper][phase] = dict(file=filename, svgSHA256=digest(output / filename),
+                        rawSvgSHA256=row["svgSHA256"], fits=row["fits"], minPt=minimum,
+                        diagnostics=row["diagnostics"], measurements=measurements, **dimensions)
+        selected.append(item)
+    return selected
+
+
+def measurement_text(row):
+    values = row["measurements"]
+    if "messageInkContacts" in values:
+        text = f'Message ink contacts {values["messageInkContacts"]}; caption contacts {values["captionContacts"]}; word splits {values["wordSplits"]}.'
+        if "minimumTabInsetPt" in values:
+            return text + f' Keyword-tab inset {values["minimumTabInsetPt"]:.3f} pt.'
+        return text + f' Maximum participant heading rows {values["maximumHeadingRows"]}; aligned automatic wrapping {"applied" if values["headingWrapped"] else "not applied"}.'
+    roles = values["minimumTypeByRolePt"]
+    text = f'Type: body {roles["body"]:.3f} pt, heading {roles["heading"]:.3f} pt, relationship {roles["relationship"]:.3f} pt. '
+    if "maximumCommentRows" in values:
+        return text + (f'Longest comment {values["maximumCommentRows"]} rows; vertical gutter {values["minimumVerticalClearancePt"]:.3f} pt; '
+                       f'horizontal gutter {values["minimumHorizontalClearancePt"]:.3f} pt.')
+    if "minimumRecordClearancePt" in values:
+        return text + f'Record gutter {values["minimumRecordClearancePt"]:.3f} pt; transformed branch tables {values["commentBranchTables"]}.'
+    bound = values["widthConstraint"]
+    if bound["status"] != "exceeds-page":
+        return text + 'No width impossibility has been established for this condition.'
+    return text + (f'Identifier-width lower bound {bound["minimumIdentifierWidthPt"]:.2f} pt exceeds '
+                   f'{bound["availableWidthPt"]:.2f} pt at a {bound["requestedFontFloorPt"]:g} pt floor under the retained LR-rank model.')
+
+
+def table(headers, rows):
+    heading = "".join("<th>" + escape(str(value)) + "</th>" for value in headers)
+    body = "".join("<tr>" + "".join("<td>" + escape(str(value)) + "</td>" for value in row) + "</tr>" for row in rows)
+    return '<div class="scroll" tabindex="0"><table><thead><tr>' + heading + "</tr></thead><tbody>" + body + "</tbody></table></div>"
+
+
+def focused_summary(evidence):
+    return {engine: {family: dict(conditions=len(record["cases"]), directControls=len(record.get("directControls", {})),
+                                 receiptSHA256=digest(evidence / family / engine / f"{family}-{engine}.json"))
+                    for family in FEATURE_PRODUCERS
+                    for record in [checked_json(evidence / family / engine / f"{family}-{engine}.json")]}
+            for engine in ENGINES}
+
+
+def remaining_controls(evidence):
+    rows = []
+    for engine in ENGINES:
+        for family in ("sequence-same-row-headings", "sequence-nested-keyword-tabs", "er-authored-width-limits"):
+            record = checked_json(evidence / family / engine / f"{family}-{engine}.json")
+            for name, pair in record["cases"].items():
+                request, row = pair["request"], pair["after"]
+                if request.get("paperFit", request.get("fit")) != "auto" or request.get("appearance"):
+                    continue
+                if family == "sequence-same-row-headings" and row["messageInkContacts"]:
+                    rows.append((engine.title(), name, f'{len(row["messageInkContacts"])} message-ink contacts'))
+                elif family == "sequence-nested-keyword-tabs" and row["fragmentTabInsetPt"] < 0:
+                    rows.append((engine.title(), name, f'Keyword inset {row["fragmentTabInsetPt"]:.3f} pt'))
+                elif family == "er-authored-width-limits" and row["widthConstraint"]["status"] == "exceeds-page":
+                    bound = row["widthConstraint"]
+                    rows.append((engine.title(), name,
+                                 f'LR identifier lower bound {bound["minimumIdentifierWidthPt"]:.2f} pt > {bound["availableWidthPt"]:.2f} pt'))
+    return table(("Browser", "Condition", "Retained measured limit"), rows)
+
+
+def make_reader(evidence, output, receipt, selected, focused, proofs):
+    cards = []
+    for item in selected:
+        pairs = []
+        for engine in ENGINES:
+            for paper in ("A5", "A4"):
+                panels = []
+                for phase, label in (("before", "RC39"), ("after", "RC40")):
+                    row = item["browsers"][engine][paper][phase]
+                    codes = ", ".join(entry.get("code", "unknown") for entry in row["diagnostics"]) or "none"
+                    panels.append(f'<section class="panel"><h4>{engine.title()} · {paper} / {label}</h4>'
+                        f'<p class="metric">{escape(metric(row))}</p><p class="metric">{escape(measurement_text(row))}</p>'
+                        f'<p class="metric">Diagnostics: {escape(codes)}</p><a class="art" href="{row["file"]}">'
+                        f'<img loading="lazy" src="{row["file"]}" alt="{escape(item["title"])}: {label}, {engine}, {paper}"></a>'
+                        f'<a class="view-full" href="{row["file"]}">Open full-size SVG</a></section>')
+                pairs.append(f'<div class="comparison" data-engine="{engine}" data-paper="{paper}"><div class="pair">{"".join(panels)}</div></div>')
+        cards.append(f'<article class="case" id="{item["id"]}"><h3>{escape(item["title"])}</h3>'
+                     f'<p class="note">{escape(item["note"])}</p>{"".join(pairs)}'
+                     f'<p><a href="{item["source"]}" download>Download the exact manuscript</a></p></article>')
+    comparisons = {engine: checked_json(evidence / f"catalogue-comparison-{engine}.json") for engine in ENGINES}
+    catalogue = table(("Browser", "Manuscripts", "A4/A5 conditions", "Regressions", "New clean passes", "Retained diagnostics"),
+        [(engine.title(), row["counts"]["sharedDocuments"], row["counts"]["sharedConditions"], len(row["regressions"]),
+          len(row["newPasses"]), row["counts"]["retainedDiagnosticConditions"]) for engine, row in comparisons.items()])
+    focus = table(("Browser", "Comparison family", "Conditions", "Direct controls"),
+        [(engine.title(), family, row["conditions"], row["directControls"]) for engine, groups in focused.items() for family, row in groups.items()])
+    source_url = "https://github.com/surimono-app/zugumi/blob/" + receipt["sourceCommit"]
+    links = '<a href="proof-A4.pdf">A4 physical proof</a><a href="proof-A5.pdf">A5 physical proof</a>' if proofs else ""
+    proof_note = ("The PDF books contain ten pages per paper: five current specimens from each drawing engine, converted by Chromium at 100% with 15 mm margins. Overflow receives a diagnostic page."
+                  if proofs else "PDF proof books were not requested for this report. Saved SVGs retain their accepted physical dimensions.")
+    body = f'''<main><p class="eyebrow">Zugumi · {VERSION} · MIT</p>
+<h1>Compact records and clearer sequences.<br>Preserved source and physical type.</h1>
+<p class="intro">RC40 integrates ER comment width with vertical layout, clears reduced-scale self calls under aligned headings, widens supported nested keyword tabs, and fits a bounded authored-LR branch. Verified long-word width limits remain explicit. Every comparison is bound to complete frozen acceptance.</p>
+<nav class="actions"><a href="https://github.com/surimono-app/zugumi">GitHub repository</a><a href="{source_url}/examples/browser.html">Browser example source</a>{links}<a href="{source_url}/docs/rc40-acceptance.md">Acceptance procedure</a></nav>
+<h2>Measured before and after</h2><p>Screen previews fit their columns. Downloadable SVGs keep the accepted sizes. {proof_note}</p>
+<form class="selectors" aria-label="Comparison view"><label>Paper <select id="paper"><option>A5</option><option>A4</option></select></label><label>Drawing engine <select id="engine"><option value="chromium">Chromium</option><option value="webkit">WebKit</option></select></label><span id="view-status" role="status" aria-live="polite"></span></form>
+<noscript><p>JavaScript is disabled; all comparisons remain visible.</p></noscript>{''.join(cards)}
+<h2>Five focused comparison families</h2>{focus}
+<p>Automatic, fixed and explicit-setting controls are distinct. Saved SVGs preserve complete identifiers, source ownership, marker paint and role-specific physical type. A refused candidate restores its input; passing an unchanged control is not counted as an improvement.</p>
+<h2>The unchanged 360-manuscript catalogue</h2>{catalogue}
+<p>The complete RC40 run contains {len(receipt['steps'])} stages: 66 retained stages and ten new focused stages. The catalogue covers 1,440 browser/paper conditions. New families and catalogue comparisons use RC39; inherited repairs retain their original RC29 through RC38 baselines.</p>
+<h2>Remaining measured limits</h2>{remaining_controls(evidence)}
+<p>A fitting page does not prove zero contacts. Negative keyword insets and reported width bounds remain visible. The LR width bound applies to nonoverlapping authored ranks, the measured font and the specified type floor; it does not declare a branched or different layout impossible. The complete catalogue retains its measured diagnostics.</p>
+<p>Linux browser evidence and Chromium PDF conversion do not establish native macOS WKWebView or physical-printer acceptance.</p>
+<h2>Reproduce and inspect</h2><p><a href="acceptance.json">Complete acceptance receipt</a> · <a href="report.json">Report identities</a> · <a href="catalogue-comparison-chromium.json">Chromium catalogue</a> · <a href="catalogue-comparison-webkit.json">WebKit catalogue</a></p>
+<p>The source and procedure links identify the accepted commit. The copied acceptance receipt records the full evidence inventory, which remains a separate reproducibility artifact. Run <code>scripts/reproduce_rc40.py</code> from that source checkout to repeat acceptance.</p>
+<p class="hash">Current core SHA-256<br><code>{receipt['coreSHA256']}</code></p><p class="footer">Original code: MIT. Bundled engines and Japanese fonts retain their notices and corresponding sources.</p></main>'''
+    style = STYLE + '.selectors{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:16px;background:#e8eee8;border-radius:8px}.selectors select{font:inherit;padding:8px;border:1px solid #829c91;border-radius:4px;background:white}.selectors label{display:flex;gap:10px;align-items:center}[hidden]{display:none!important}h2{margin-top:36px}.panel{min-width:0}'
+    script = "const paper=document.getElementById('paper'),engine=document.getElementById('engine');function choose(){document.querySelectorAll('.comparison').forEach(e=>{e.hidden=e.dataset.paper!==paper.value||e.dataset.engine!==engine.value});document.getElementById('view-status').textContent=paper.value+' / '+engine.selectedOptions[0].text;}paper.addEventListener('change',choose);engine.addEventListener('change',choose);choose();"
+    (output / "index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zugumi RC40 - compact ER comments and aligned sequence layouts</title><style>'
+        + font_css(re.sub('<[^>]+>', '', body)) + style + '</style>' + body + '<script>' + script + '</script></html>')
+    return comparisons
+
+
+def build_report(evidence, output, *, with_pdf=False):
+    require(not output.exists() and not output.is_symlink(), "Choose a fresh report directory")
+    evidence, output = evidence.absolute(), output.resolve()
+    require(not output.is_relative_to(ROOT), "Choose a report directory outside the source checkout")
+    require(not output.is_relative_to(evidence.resolve()), "Choose a report directory outside the frozen evidence")
+    receipt, dependencies = accepted_report_inputs(evidence)
+    acceptance_hash = digest(evidence / "acceptance.json")
+    output.mkdir(parents=True)
+    selected = select_drawings(evidence, output)
+    focused = focused_summary(evidence)
+    shutil.copyfile(evidence / "acceptance.json", output / "acceptance.json")
+    for engine in ENGINES:
+        name = f"catalogue-comparison-{engine}.json"
+        shutil.copyfile(evidence / name, output / name)
+    books = make_pdfs(output, selected, receipt["coreSHA256"], release_name="rc40", version=VERSION) if with_pdf else {}
+    comparisons = make_reader(evidence, output, receipt, selected, focused, bool(books))
+    accepted_report_inputs(evidence)
+    require(digest(evidence / "acceptance.json") == acceptance_hash, "Acceptance receipt changed during report generation")
+    require(digest(output / "acceptance.json") == acceptance_hash, "Copied acceptance receipt differs")
+    files = {path.relative_to(output).as_posix(): digest(path) for path in sorted(output.rglob("*")) if path.is_file()}
+    report = dict(kind="rc40-review", version=VERSION, coreSHA256=receipt["coreSHA256"], sourceCommit=receipt["sourceCommit"],
+        baselineVersion=BASELINE_VERSION, baselineCoreSHA256=BASELINE_CORE,
+        completeAcceptance=True, acceptedStageCount=len(receipt["steps"]), acceptanceSHA256=acceptance_hash,
+        generatorSHA256=digest(__file__), generatorDependencies=dependencies, selected=selected, focused=focused,
+        filesSHA256=files, proofs=books, physicalPrinterChecked=False, macOSWKWebViewChecked=False,
+        summary={engine: dict(conditions=row["counts"]["sharedConditions"], regressions=len(row["regressions"]),
+                             newCleanPasses=len(row["newPasses"]), retainedDiagnosticConditions=row["counts"]["retainedDiagnosticConditions"])
+                 for engine, row in comparisons.items()})
+    write_json(output / "report.json", report)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--pdf", action="store_true")
+    args = parser.parse_args()
+    build_report(args.evidence, args.output, with_pdf=args.pdf)
+    print("Prepared", args.output / "index.html", flush=True)
+
+
+if __name__ == "__main__":
+    main()

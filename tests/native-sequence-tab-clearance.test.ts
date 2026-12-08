@@ -38,7 +38,31 @@ test("a larger tab cannot cover a new message, activation or marker", () => {
   ).toBe(true);
 });
 
-test("unknown ownership, incomplete geometry and multiple frames retain the original", () => {
+test("matched nested and sibling frames retain their complete identities", () => {
+  for (const count of [2, 3, 32]) {
+    const nested = {
+      ...before,
+      count,
+      signature: `source-matched ${count} frames`,
+    };
+    expect(
+      sequenceTabClearanceAdmitted(
+        nested,
+        { ...nested, minimumInsetPx: 4 },
+        3.2,
+      ),
+    ).toBe(true);
+    expect(
+      sequenceTabClearanceAdmitted(
+        nested,
+        { ...nested, count: count - 1, minimumInsetPx: 4 },
+        3.2,
+      ),
+    ).toBe(false);
+  }
+});
+
+test("unknown ownership, incomplete geometry and unbounded frames retain the original", () => {
   for (const changed of [
     { count: 2 },
     { signature: "another frame" },
@@ -58,6 +82,14 @@ test("unknown ownership, incomplete geometry and multiple frames retain the orig
   expect(
     sequenceTabClearanceAdmitted({ ...before, count: 2 }, after, 3.2),
   ).toBe(false);
+  for (const count of [0, -1, 1.5, 33, NaN, Infinity])
+    expect(
+      sequenceTabClearanceAdmitted(
+        { ...before, count },
+        { ...after, count },
+        3.2,
+      ),
+    ).toBe(false);
 });
 
 test("unmeasured type never establishes a keyword padding target", () => {

@@ -1,44 +1,78 @@
-# Loop keyword clearance
+# Sequence keyword clearance
 
-A sequence loop keyword may cross the lower border of its tab even when the
+A sequence keyword may cross the lower border of its tab even when the
 diagram's events and participant labels have adequate space. RC39 adds a
 bounded repair that expands the tab around the measured keyword and preserves
-the surrounding drawing.
+the surrounding drawing. The current candidate extends that operation to
+source-matched `alt`, `opt`, `par`, `critical` and `break` frames, as well as
+multiple sibling or nested frames. This extension is pending complete release
+acceptance.
 
 ## Accepted changes
 
-The renderer must recognize exactly one loop frame and match the source
-participants, messages, activation ownership and frame identity. The keyword
-must currently overlap its tab edge. Its font size and measured ink must be
-finite, and the preceding captions must already avoid the event ink.
+The renderer must recognize between one and 32 frames and match the source
+participants, messages, activation ownership and every frame identity. At least
+one keyword must currently overlap its tab edge. Every keyword's font size and
+measured ink must be finite, and the preceding captions must already avoid
+the event ink.
+
+Frame matching includes the ordered branch dividers and the actual enclosure
+of each source message. Closing event identities and source opening order
+distinguish nested frames from siblings, including frames with repeated
+keywords and identical condition text. Each tab remains anchored to the upper
+left corner of its own frame. Swapping nested frame identities does not
+authorize a repair merely because the displayed words still match.
 
 The repair reuses the existing retained-text-box fitting operation for the tab.
-The final minimum inset must be at least 20% of the keyword's font size, within
-measurement tolerance. Apart from the keyword coordinates and tab outline,
+The final minimum inset must be at least 20% of the largest keyword's font size,
+within measurement tolerance. Apart from the keyword coordinates and tab outline,
 the serialized drawing must retain its surrounding geometry and style.
 Root dimensions, authored line breaks, message and activation positions,
 participant rows and frame membership remain authoritative.
 
-The operation is limited to automatic native layouts whose retained keyword
-is larger than the ordinary theme text. At ordinary theme size the existing
+The operation is limited to automatic native layouts whose retained keywords
+are all larger than the ordinary theme text. At ordinary theme size the existing
 tab-padding candidate keeps its role, preserving its participant wrapping
 and candidate selection at smaller host scales.
-Fixed layout and explicit padding retain their existing contract. Other frame
-types, multiple frames, transformed or unrecognized tab geometry, unknown
-markers and mismatched source decline the repair.
+The extended multi-frame and non-loop operation additionally requires the native
+viewport to fit both paper axes at the requested placement scale. Otherwise a
+locally improved tab could cause later candidate selection to replace a larger,
+wrapped layout with smaller type. That paper check leaves the established RC39
+single-loop behavior intact.
+Fixed layout and explicit padding retain their existing contract. Unsupported
+source constructs, transformed or unrecognized tab geometry, unknown markers
+and mismatched source decline the repair. Long nested conditions that already
+touch other ink remain unchanged; expanding a tab is not permission to reflow
+that condition or move the nested frame.
 
 ## Final checks and rollback
 
-The final measurement must prove the same tab identity and the same event-ink
-signature. No new event or caption contact is allowed. A measurement failure,
+The final measurement must prove the same tab identities and the same event-ink
+signature. No new event, condition-caption, tab or frame-border contact is
+allowed. Existing shared tab/frame-border contacts remain legal. A measurement failure,
 failed write or changed surrounding drawing restores the original SVG and
 root attributes, including their namespaces.
 Applying the accepted repair a second time leaves it unchanged.
 
-The focused browser comparison covers two manuscripts, two themes, A4 and A5,
+The retained RC39 browser comparison covers two manuscripts, two themes, A4 and A5,
 and automatic, fixed and explicit-padding requests: 24 conditions per engine.
 The A4 automatic examples must remove the existing keyword overhang while
 retaining their dimensions, physical type and native event geometry without
 adding another Mermaid render. Saved SVGs and direct transaction controls
 provide the evidence; successful source-level checks alone do not prove
 visible clearance.
+
+`tests/inspect_sequence_nested_keyword_tabs.py` defines the extension's focused
+RC39 comparison. Its 78 conditions per engine cover nine positive manuscripts,
+both paper sizes, two themes, fixed layout, explicit padding, and two nested
+layouts plus a narrow critical frame that must remain unchanged. Twenty-five direct controls exercise
+source and nested-frame mismatches, ordinary or mixed keyword sizes,
+idempotence, unsupported geometry, and rollback after writes or measurements
+fail. The saved final SVGs bind these checks to source, event geometry, complete
+text rows, physical type and actual tab gutters. This focused matrix does not
+replace the complete frozen-source acceptance plan.
+
+The four-participant nested fixture fits A5 at its native type size, so the
+same source-bound operation can improve both A4 and A5. The wider six-participant
+fixtures preserve their existing A5 output exactly; their native drawings would
+require scaling and therefore do not enter the extended repair.
