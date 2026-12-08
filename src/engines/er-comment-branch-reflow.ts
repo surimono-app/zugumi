@@ -270,10 +270,15 @@ function applyCommentBranch(
         erBoxesTouch(label, other, 2),
       ),
     )
-  )
+  ) {
+    // A new padding trial may recover geometry, but must never hide a source,
+    // ownership or paint mutation that happened before this contact audit.
+    if (!identityUnchanged())
+      throw Error("ER comment branch source, ownership or paint changed");
     throw new CommentBranchCaptionContact(
       "ER comment branch caption touches ink",
     );
+  }
   for (const table of tables) {
     const half = erTableRuleWidth(table) / 2;
     for (const [i, row] of table.rows.entries()) {
