@@ -19,9 +19,10 @@ def same(left, right):
     return type(left) is type(right) and left == right
 
 
-def content(row, require):
+def content(row, require, table_count=3):
     tables = row.get('tables')
-    require(isinstance(tables, list) and len(tables) == 3, 'Comment branch must contain three complete tables')
+    require(table_count in (3, 4) and isinstance(tables, list) and len(tables) == table_count,
+            'Comment branch must contain every expected table')
     result, sizes = [], []
     for table in tables:
         require(isinstance(table, dict) and isinstance(table.get('name'), str)
@@ -52,17 +53,18 @@ def content(row, require):
     return sorted(result), min(sizes)
 
 
-def validate_comment_branch_pair(before, after, require, *, floor=8, paper='A5', require_improvement=True):
+def validate_comment_branch_pair(before, after, require, *, floor=8, paper='A5', require_improvement=True, table_count=3):
     """Validate measured complete-record semantics, physical type and route ink.
 
     The caller binds both source and SVG hashes and admits the request. This
     function checks the independently reopened measurement payloads only.
     """
-    require(after.get('commentBranchTableCount') == 3, 'Comment branch is partial or unmeasured')
+    require(table_count in (3, 4) and after.get('commentBranchTableCount') == table_count,
+            'Comment branch is partial or unmeasured')
     require(before.get('sourceSHA256') == after.get('sourceSHA256')
             and isinstance(before.get('sourceSHA256'), str), 'Comment branch source identity changed')
-    old_content, old_size = content(before, require)
-    new_content, new_size = content(after, require)
+    old_content, old_size = content(before, require, table_count)
+    new_content, new_size = content(after, require, table_count)
     require(same(old_content, new_content), 'Comment branch changed complete records, ownership or paint')
     require(new_size >= max(floor, old_size) - .01, 'Comment branch reduced physical body type')
     for field in ('text', 'edges'):
@@ -95,7 +97,7 @@ def validate_comment_branch_pair(before, after, require, *, floor=8, paper='A5',
         require(Counter((text['role'], text['text']) for text in fonts) == Counter(expected_text),
                 'Comment branch physical type measurements omit or duplicate source labels')
         routes = row.get('routes', {})
-        require(isinstance(routes.get('endpoints'), list) and len(routes['endpoints']) == 2
+        require(isinstance(routes.get('endpoints'), list) and len(routes['endpoints']) == table_count - 1
                 and all(isinstance(routes.get(field), list) for field in ('crossingPairs', 'nodeTraversals')),
                 'Comment branch route ownership or interference is unmeasured')
     require(same(before['routes']['endpoints'], after['routes']['endpoints']), 'Comment branch changed relationship owners')
@@ -111,7 +113,7 @@ def validate_comment_branch_pair(before, after, require, *, floor=8, paper='A5',
             and len(visibility['captionConflicts']) <= len(old_visibility.get('captionConflicts', [])),
             'Comment branch introduced caption interference')
     old_markers, markers = old_visibility.get('markers'), visibility.get('markers')
-    require(isinstance(old_markers, list) and isinstance(markers, list) and len(old_markers) == len(markers) == 4,
+    require(isinstance(old_markers, list) and isinstance(markers, list) and len(old_markers) == len(markers) == 2 * (table_count - 1),
             'Comment branch marker count changed')
     for old, marker in zip(old_markers, markers):
         for field in ('edgeId', 'side', 'markerClass', 'definition', 'units', 'refX', 'refY'):
@@ -119,7 +121,7 @@ def validate_comment_branch_pair(before, after, require, *, floor=8, paper='A5',
         require(same([part['paint'] for part in old['parts']], [part['paint'] for part in marker['parts']]),
                 'Comment branch marker paint changed')
     old_labels, labels = old_visibility.get('labels'), visibility.get('labels')
-    require(isinstance(old_labels, list) and isinstance(labels, list) and len(old_labels) == len(labels) == 2,
+    require(isinstance(old_labels, list) and isinstance(labels, list) and len(old_labels) == len(labels) == table_count - 1,
             'Comment branch captions are incomplete')
     for old, label in zip(old_labels, labels):
         for field in ('edgeId', 'text', 'paints'):

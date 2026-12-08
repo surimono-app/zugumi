@@ -5,21 +5,24 @@ export interface ErBranchBox {
   height: number;
 }
 
-/** A bounded two-leaf fan-out has no hidden rank or route to rearrange. */
+/** A bounded fan-out has no hidden rank or route to rearrange.
+ * Existing callers admit two leaves; comment records explicitly admit three. */
 export function erBranchHub(
   boxes: ErBranchBox[],
   ends: Array<[number, number]>,
+  leafCount: 2 | 3 = 2,
 ) {
   if (
-    boxes.length !== 3 ||
-    ends.length !== 2 ||
+    (leafCount !== 2 && leafCount !== 3) ||
+    boxes.length !== leafCount + 1 ||
+    ends.length !== leafCount ||
     boxes.some((box) =>
       Object.values(box).some((value) => !Number.isFinite(value)),
     ) ||
     boxes.some((box) => box.width <= 0 || box.height <= 0)
   )
     return;
-  const degrees = [0, 0, 0];
+  const degrees = boxes.map(() => 0);
   const pairs = new Set<string>();
   for (const [a, b] of ends) {
     if (
@@ -38,7 +41,7 @@ export function erBranchHub(
     degrees[a]++;
     degrees[b]++;
   }
-  const hub = degrees.indexOf(2);
+  const hub = degrees.indexOf(leafCount);
   if (hub < 0 || degrees.some((degree, i) => i !== hub && degree !== 1)) return;
   const leaves = boxes.map((_, i) => i).filter((i) => i !== hub);
   const root = boxes[hub];
@@ -49,7 +52,15 @@ export function erBranchHub(
       : 0;
   if (!side) return;
   leaves.sort((a, b) => boxes[a].y - boxes[b].y);
-  if (boxes[leaves[0]].y + boxes[leaves[0]].height + 1 > boxes[leaves[1]].y)
+  if (
+    leaves
+      .slice(1)
+      .some(
+        (id, index) =>
+          boxes[leaves[index]].y + boxes[leaves[index]].height + 1 >
+          boxes[id].y,
+      )
+  )
     return;
   return { hub, leaves, side };
 }

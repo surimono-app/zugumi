@@ -34,6 +34,18 @@ The operation is limited to automatic native layouts whose retained keywords
 are all larger than the ordinary theme text. At ordinary theme size the existing
 tab-padding candidate keeps its role, preserving its participant wrapping
 and candidate selection at smaller host scales.
+
+One additional case is the successful aligned-heading self-call repair at
+planned scale 0.75. That candidate has already retained its physical type,
+aligned participant boxes and event positions. If its existing paper placement
+retains the requested physical text floor, the same tab-only transaction may
+clear its remaining ordinary-size keyword overhang in place. It does not rerender the source,
+rewrap another participant, or change the selected drawing's dimensions.
+The transaction requires the completed aligned-heading marker and the exact
+0.75 scale; a missing marker, another scale or paper space that would force type
+below that floor retains the prior drawing. Any failed tab audit also retains
+the preceding successful heading and self-message repair.
+
 The extended multi-frame and non-loop operation additionally requires the native
 viewport to fit both paper axes at the requested placement scale. Otherwise a
 locally improved tab could cause later candidate selection to replace a larger,
@@ -76,3 +88,17 @@ The four-participant nested fixture fits A5 at its native type size, so the
 same source-bound operation can improve both A4 and A5. The wider six-participant
 fixtures preserve their existing A5 output exactly; their native drawings would
 require scaling and therefore do not enter the extended repair.
+
+The aligned-heading suite additionally requires final and reopened keyword
+gutters for both A5/0.75 themes. Its 38 additional direct controls begin with a
+successful heading repair and reproduced tab overhang. They cover repeated
+application, missing or unknown heading markers, other scales, both paper
+axes, requested and nonfinite font floors, nonfinite paper, source/alias/frame
+mismatches, and rollback after measurement, write, namespace, caption,
+event-time or heading-paint faults.
+Independent receipt checks reject missing controls, faults that were not
+reached, stale inset claims and any saved change outside the tab coordinates.
+Reopened glyph boxes are additionally bound to the saved keyword and polygon
+attributes, ancestor appearance, root appearance and physical scale. The reader
+recomputes the inset from those boxes and rejects a moved word or changed font
+whose positive inset measurements were retained from an earlier drawing.

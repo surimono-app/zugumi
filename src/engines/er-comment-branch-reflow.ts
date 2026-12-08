@@ -23,7 +23,7 @@ function applyCommentBranch(
   const records = plainErCellRecords(source);
   if (
     !/^\s*direction\s+LR\s*$/mu.test(source) ||
-    records?.size !== 3 ||
+    (records?.size !== 3 && records?.size !== 4) ||
     [...records.values()].some((rows) =>
       rows.some((row) => !row.comment.trim()),
     ) ||
@@ -34,10 +34,10 @@ function applyCommentBranch(
     svg,
     paper,
     source,
-    3,
+    records.size,
     MARK,
     erMonotoneHorizontalEnds,
-    2,
+    records.size === 3 ? 2 : 3,
   );
   if (!graph) return false;
   if (graph.side !== 1) return false;
@@ -56,6 +56,7 @@ function applyCommentBranch(
   const branch = erBranchHub(
     tables.map((table) => table.box),
     routes.map((route) => route.ids),
+    records.size === 3 ? 2 : 3,
   );
   if (branch?.side !== 1) return false;
   const mutable = new Map<Element, Set<string>>([
@@ -103,8 +104,8 @@ function applyCommentBranch(
   const pad = Math.max(8, stroke + 6);
   for (const table of tables) reshapeErRecords(table, budget, pad);
   const hub = tables[branch.hub];
-  const [upper, lower] = branch.leaves.map((id) => tables[id]);
-  let leafWidth = Math.max(upper.width, lower.width);
+  const leaves = branch.leaves.map((id) => tables[id]);
+  let leafWidth = Math.max(...leaves.map((table) => table.width));
   // Equal budgets are only a first trial. A complete indivisible name can
   // require a slightly wider leaf rank while the hub still has unused width.
   // Reallocate between ranks; never shrink the word or lower its type size.
@@ -116,9 +117,8 @@ function applyCommentBranch(
   if (hub.width + gap + leafWidth + 20 > available + 0.05) {
     const leafBudget = available - gap - hub.width - 20 - 0.05;
     if (leafBudget < 48) return false;
-    for (const table of [upper, lower])
-      reshapeErRecords(table, leafBudget, pad);
-    leafWidth = Math.max(upper.width, lower.width);
+    for (const table of leaves) reshapeErRecords(table, leafBudget, pad);
+    leafWidth = Math.max(...leaves.map((table) => table.width));
   }
   const contentWidth = hub.width + gap + leafWidth;
   if (contentWidth + 20 > available + 0.05) return false;
@@ -128,26 +128,33 @@ function applyCommentBranch(
     32,
     ...captions.map((label) => label.box.height + 16),
   );
-  const totalHeight = upper.height + lower.height + leafGap;
-  const height = Math.max(totalHeight, hub.height);
+  const totalHeight =
+    leaves.reduce((sum, table) => sum + table.height, 0) +
+    leafGap * (leaves.length - 1);
+  // With three leaves the middle route needs its own horizontal lane. The
+  // center of the entire stack moves when an outer leaf gains a record;
+  // align the hub with the middle leaf instead, retaining every port offset.
+  // The two-leaf layout keeps its existing centered placement.
+  const hubCenter =
+    leaves.length === 3
+      ? leaves[0].height + leafGap + leaves[1].height / 2
+      : totalHeight / 2;
+  const top = Math.min(0, hubCenter - hub.height / 2);
+  const bottom = Math.max(totalHeight, hubCenter + hub.height / 2);
+  const height = bottom - top;
   if ((height + 20) * paper.plannedScale * 0.75 > paper.heightPt + 0.01)
     return false;
   const positions = tables.map(() => ({ x: 0, y: 0 }));
-  positions[branch.hub] = { x: 10 + hub.width / 2, y: 10 + height / 2 };
+  positions[branch.hub] = {
+    x: 10 + hub.width / 2,
+    y: 10 - top + hubCenter,
+  };
   const leafX = 10 + hub.width + gap + leafWidth / 2;
-  positions[branch.leaves[0]] = {
-    x: leafX,
-    y: 10 + (height - totalHeight) / 2 + upper.height / 2,
-  };
-  positions[branch.leaves[1]] = {
-    x: leafX,
-    y:
-      10 +
-      (height - totalHeight) / 2 +
-      upper.height +
-      leafGap +
-      lower.height / 2,
-  };
+  let leafTop = 10 - top;
+  for (const id of branch.leaves) {
+    positions[id] = { x: leafX, y: leafTop + tables[id].height / 2 };
+    leafTop += tables[id].height + leafGap;
+  }
   for (const [index, table] of tables.entries()) {
     const parent = table.node.parentElement as unknown as SVGGraphicsElement;
     const matrix = nativeRelativeMatrix(parent, svg);
@@ -174,7 +181,14 @@ function applyCommentBranch(
       bottom: Math.max(...points.map((point) => point.y)),
     }))
     .sort((a, b) => a.top - b.top);
-  if (bands[0].bottom + 12 * Math.max(1, stroke) > bands[1].top)
+  if (
+    bands
+      .slice(1)
+      .some(
+        (band, index) =>
+          bands[index].bottom + 12 * Math.max(1, stroke) > band.top,
+      )
+  )
     throw Error("ER comment branch marker lanes overlap");
   const markerInk = [];
   for (const { route, points } of routed) {
@@ -206,7 +220,9 @@ function applyCommentBranch(
     const label = captions.find((caption) => caption.edge === route);
     if (!label)
       throw Error("ER comment branch caption lost its source relation");
-    const lowerBranch = route.ids.includes(branch.leaves[1]);
+    const leaf = route.ids.find((id) => id !== branch.hub);
+    if (leaf === undefined) throw Error("ER comment branch lost its leaf");
+    const lowerBranch = positions[leaf].y > positions[branch.hub].y;
     const y = lowerBranch
       ? Math.max(
           ...ink.map((box) => box.bottom),

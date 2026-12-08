@@ -1,7 +1,10 @@
 # Continue Zugumi with the RC40 candidate
 
 The original renderer design and ZG01–ZG12 are complete. RC39 remains accepted.
-RC40 exchange 1 implements four bounded repairs on `work/rc40-er-comment-density`.
+RC40 resumes implementation on `work/rc40-er-comment-density` after an interrupted
+second-exchange checkpoint. The owner requested another first exchange; the
+saved partial acceptance is not a completed gate. The candidate contains four
+bounded layout repairs plus focused robustness and coverage improvements.
 Complete acceptance and Site publication remain pending. Resume that branch
 instead of applying the RC39 follow-up prototypes as accepted production code.
 
@@ -21,10 +24,10 @@ packaging, not the per-exchange handoff workflow.
 
 | Priority | Candidate behavior | Boundary retained |
 | --- | --- | --- |
-| ER comment density | Allocate sibling table widths before vertical expansion; the target uses five comment rows and a shorter page | Outer width, ownership, markers, glyph gutters and explicit settings |
-| Same-row self-call headings | Wrap eligible headings upward at scale 0.75 with a common top and the original bottom | Event times, lifelines, activations, readable type and authored rows |
+| ER comment density | Allocate sibling table widths before vertical expansion; preserve character paint through row changes and refuse unmeasured effects | Outer width, ownership, markers, glyph gutters and explicit settings |
+| Same-row self-call headings | Wrap eligible headings upward at scale 0.75 with a common top and the original bottom; clear their remaining keyword tab | Event times, lifelines, activations, readable type and authored rows |
 | Broader keyword tabs | Repair supported alternative, optional, parallel, critical, break and nested tabs | Source/frame identity, member events, physical size and conservative fallback |
-| Authored-LR ER width | Fit a bounded three-table comment branch when the wrapped candidate overflows | Explicit LR direction, identifiers, requested type floors and accurate diagnostics |
+| Authored-LR ER width | Fit bounded three- or four-table comment branches when the wrapped candidate overflows | Explicit LR direction, identifiers, requested type floors and accurate diagnostics |
 
 See [the RC40 acceptance plan](rc40-acceptance.md) for implementation documents
 and selected measurements. Failed transactions restore the preceding SVG,

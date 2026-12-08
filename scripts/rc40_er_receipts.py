@@ -113,10 +113,12 @@ def validate_density(data, cases, roots, require, read):
     controls = data.get("directControls")
     require(isinstance(controls, dict) and set(controls) == ER_CONTROLS, "ER transaction control matrix is incomplete")
     for name, row in controls.items():
-        require(isinstance(row, dict) and row.get("accepted") is (name == "positive")
-                and row.get("unchanged") is (name != "positive"), "ER transaction decision differs")
+        positive = name in {"positive", "uniform-comment-paint", "uniform-comment-opacity", "uniform-comment-decoration"}
+        require(isinstance(row, dict) and row.get("accepted") is positive
+                and row.get("unchanged") is (not positive), "ER transaction decision differs")
         require(type(row.get("trips")) is int and row["trips"] >= 0, "ER fault counter is missing")
-        if name == "positive":
+        require(row.get("paintPreserved") is True, "ER character paint was not preserved")
+        if positive:
             require(row.get("jointTableCount") == 2 and row.get("secondAccepted") is False and row.get("secondUnchanged") is True,
                     "ER joint plan or idempotence was not exercised")
         else:
@@ -183,15 +185,18 @@ def validate_width(cases, roots, require):
                         "A branched LR diagram was incorrectly declared impossible")
 
 
-def saved_branch(root, row, require):
+def saved_branch(root, row, require, table_count=3):
     marked = [element for element in root.iter() if "data-zg-er-comment-branch" in element.attrib]
-    require(type(row.get("commentBranchTableCount")) is int and len(marked) == row["commentBranchTableCount"] == 3
+    require(table_count in (3, 4) and type(row.get("commentBranchTableCount")) is int and len(marked) == row["commentBranchTableCount"] == table_count
             and all(element.get("data-zg-er-comment-branch") == "true"
                     and element.get("data-zg-er-row-layout") == "stacked" for element in marked),
             "Saved comment branch is partial or differs from its reported layout")
 
 
-BRANCH_TARGETS = {"lr-A5", "lr-floor10-A5", "lr-scale08-A5", "lr-renamed-A5", "lr-markers-A5"}
+BRANCH_TARGETS = {"lr-A5", "lr-floor10-A5", "lr-scale08-A5", "lr-renamed-A5", "lr-markers-A5",
+                  "lr-three-leaves-A5", "lr-three-leaves-A4", "lr-three-leaves-floor10-A5",
+                  "lr-three-leaves-floor10-A4", "lr-three-leaves-scale08-A5",
+                  "lr-three-leaves-tall-upper-A5", "lr-three-leaves-tall-lower-A5"}
 BRANCH_CONTROLS = {
     "positive", "disabled", "mismatched-record", "mismatched-comment", "authored-comment",
     "mismatched-endpoint", "mismatched-cardinality", "mismatched-dash", "mismatched-caption",
@@ -204,6 +209,12 @@ BRANCH_CONTROLS = {
 }
 
 
+FANOUT_CONTROLS = BRANCH_CONTROLS | {
+    "third-record-mismatch", "third-endpoint-mismatch", "third-cardinality-mismatch", "third-dash-mismatch",
+    "third-table-write-rollback", "late-third-caption-rollback", "late-third-marker-rollback",
+    "middle-caption-contact-rollback",
+}
+
 def validate_branch(data, cases, roots, require, read):
     for name, pair in cases.items():
         before, after = pair["before"], pair["after"]
@@ -211,31 +222,45 @@ def validate_branch(data, cases, roots, require, read):
             validate_saved_er_phase(roots[name][phase], pair[phase], pair, require)
         records_equal(before, after, require)
         if name in BRANCH_TARGETS:
-            validate_comment_branch_pair(before, after, require, floor=pair["request"]["minFontSizePt"])
-            saved_branch(roots[name]["after"], after, require)
+            table_count = 4 if pair['sourceFile'].startswith('fixtures/rc40-er-cases/lr-comment-three-leaves') else 3
+            validate_comment_branch_pair(before, after, require, floor=pair["request"]["minFontSizePt"],
+                                         paper=pair['request']['paper'], table_count=table_count,
+                                         require_improvement=name != 'lr-three-leaves-A4')
+            saved_branch(roots[name]["after"], after, require, table_count)
         else:
             for field in ("tables", "captions", "routes", "dimensions", "fits", "diagnostics"):
                 require(same_geometry(before.get(field), after.get(field)), "Protected comment-branch geometry changed: " + field)
             require(not any("data-zg-er-comment-branch" in element.attrib for element in roots[name]["after"].iter()),
                     "Protected comment-branch request was marked as transformed")
-    controls = data.get("directControls")
-    require(isinstance(controls, dict) and set(controls) == BRANCH_CONTROLS, "Comment-branch transaction control matrix is incomplete")
+    validate_branch_control_group(data, cases, require, read)
+    validate_branch_control_group(data, cases, require, read, controls_key="fanoutDirectControls",
+                                  inputs_key="fanoutDirectControlInputs", required_controls=FANOUT_CONTROLS,
+                                  table_count=4, case_name="lr-three-leaves-A5")
+
+
+def validate_branch_control_group(data, cases, require, read, *, controls_key="directControls", inputs_key="directControlInputs",
+                                  required_controls=BRANCH_CONTROLS, table_count=3, case_name="lr-A5"):
+    controls = data.get(controls_key)
+    require(isinstance(controls, dict) and set(controls) == required_controls, "Comment-branch transaction control matrix is incomplete")
     for name, row in controls.items():
         require(isinstance(row, dict) and row.get("accepted") is (name == "positive")
                 and row.get("unchanged") is (name != "positive"), "Comment-branch transaction decision differs")
         require(type(row.get("trips")) is int and row["trips"] >= 0, "Comment-branch fault counter is missing")
         if name == "positive":
-            require(row.get("commentBranchTableCount") == 3 and row.get("secondAccepted") is False and row.get("secondUnchanged") is True,
+            require(row.get("commentBranchTableCount") == table_count and row.get("secondAccepted") is False and row.get("secondUnchanged") is True,
                     "Comment-branch idempotence was not exercised")
         else:
             require(row.get("attributesRestored") is True, "Comment-branch root attributes were not restored")
             if name.endswith("rollback"):
                 require(row["trips"] > 0, "Comment-branch injected fault was not reached")
+            if name == "middle-caption-contact-rollback":
+                require(table_count == 4 and row["trips"] == 4,
+                        "Middle caption control did not reach the four-table geometry audit")
         for phase in ("before", "after"):
             read(row.get(phase + "SVGFile"), row.get(phase + "SVGSHA256"))
         require((row["beforeSVGSHA256"] == row["afterSVGSHA256"]) is row["unchanged"], "Comment-branch rollback differs from saved bytes")
-    inputs = data.get("directControlInputs")
-    require(isinstance(inputs, dict) and inputs.get("sourceSHA256") == cases["lr-A5"]["sourceSHA256"]
+    inputs = data.get(inputs_key)
+    require(isinstance(inputs, dict) and inputs.get("sourceSHA256") == cases[case_name]["sourceSHA256"]
             and inputs.get("captureRenderer") == "baseline"
             and inputs.get("captureCoreSHA256") == data.get("baselineCoreSHA256"),
             "Comment-branch transaction does not identify its saved baseline input")

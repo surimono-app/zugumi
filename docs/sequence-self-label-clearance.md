@@ -194,7 +194,11 @@ public API conditions: two themes, A4/A5, scales 0.75/1/1.25, and automatic,
 fixed or explicit-padding requests. The two A5/0.75 automatic targets must
 remove every message contact. Fixed and explicit-padding results must keep
 their canonical SVG. Each saved target is reopened and its real heading rows
-and message contacts are measured again.
+and message contacts are measured again. Both A5/0.75 targets must also clear
+the remaining keyword-tab overhang without changing the completed heading
+layout. The post-heading tab transaction preserves the page dimensions and
+event geometry. Its final and reopened gutter must reach 20% of keyword size,
+and its enlarged polygon must not cover a new event or condition caption.
 
 Eighty-four direct controls per browser cover success, repeated application,
 source and alias mismatches, authored breaks, native configuration, transforms,
@@ -206,6 +210,16 @@ mutations additionally exercise event and lifeline times, activation height,
 heading/message/marker paint, caption time and patch geometry, source identity,
 root opacity, physical height, viewport origin and namespaced attributes.
 A nonfinite paper rectangle is refused before any mutation.
+
+Thirty-eight additional tab controls, nineteen per theme, start from that
+successful heading repair. They prove the scale and paper-fit boundary,
+idempotence, source/frame identity and rollback after keyword writes or
+measurements fail. Injected changes to a condition, event time, heading paint
+or namespaced root attribute must restore the preceding completed heading
+drawing. This is an independent follow-up transaction: a tab failure does not
+discard the already proven self-message clearance.
+Together, the heading and tab matrices contain 122 direct controls per browser,
+in addition to the 36 public API conditions.
 
 `scripts/sequence_same_row_contract.py` independently reads the saved SVGs. It
 binds each name and observed heading box to its source participant, compares

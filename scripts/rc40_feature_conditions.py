@@ -1,9 +1,15 @@
 """Declare required RC40 requests independently of producer output."""
 
 ER_CONTROLS = {
-    "positive", "mismatched-record", "authored-comment", "unknown-transform",
+    "positive", "uniform-comment-paint", "uniform-comment-opacity", "uniform-comment-decoration",
+    "row-dependent-paint", "row-dependent-opacity", "row-dependent-decoration", "row-dependent-display",
+    "row-dependent-decoration-color", "row-dependent-decoration-style", "row-dependent-decoration-thickness",
+    "mismatched-record", "authored-comment", "unknown-transform",
     "unknown-route", "unknown-marker", "occupied-growth-strip",
+    "unknown-filter", "unknown-clip", "unknown-mask", "unknown-text-shadow",
+    "ancestor-filter", "root-clip", "root-mask",
     "late-measurement-rollback", "namespace-rollback", "nonfinite-cell-rollback", "write-rollback",
+    "late-comment-rollback", "late-root-opacity-rollback", "late-marker-definition-rollback", "late-viewbox-rollback",
 }
 TAB_CONTROLS = {
     "available", "idempotent", "source-message", "source-alias", "source-kind", "source-condition",
@@ -100,8 +106,23 @@ def branch_conditions():
         "lr-authored-comment-A5": "lr-comment-authored-control.mmd", "rl-control-A5": "rl-comment-control.mmd",
         "lr-renamed-A5": "lr-comment-renamed.mmd", "lr-markers-A5": "lr-comment-markers.mmd",
     }
-    return {name: ("fixtures/rc40-er-cases/" + fixtures[name] if name in fixtures else original, base | changes)
-            for name, changes in overrides.items()}
+    result = {name: ("fixtures/rc40-er-cases/" + fixtures[name] if name in fixtures else original, base | changes)
+              for name, changes in overrides.items()}
+    four_table = "fixtures/rc40-er-cases/lr-comment-three-leaves.mmd"
+    result.update({name: (four_table, base | changes) for name, changes in {
+        "lr-three-leaves-A5": {}, "lr-three-leaves-A4": {"paper": "A4"},
+        "lr-three-leaves-floor10-A5": {"minFontSizePt": 10},
+        "lr-three-leaves-floor10-A4": {"paper": "A4", "minFontSizePt": 10},
+        "lr-three-leaves-scale08-A5": {"plannedScale": .8},
+        "lr-three-leaves-fixed-A5": {"fit": "fixed"},
+        "lr-three-leaves-padding-A5": {"appearance": {"paddingPt": 12}},
+        "lr-three-leaves-required-padding-A5": {"theme": {"schemaVersion": 1, "id": "comment-branch-padding", "version": "1",
+                                                         "sizes": {"paddingPt": 12}, "requiredProperties": ["sizes.paddingPt"]}},
+        "lr-three-leaves-auto-direction-A5": {"orientation": "auto"},
+    }.items()})
+    for side in ('upper', 'lower'):
+        result[f'lr-three-leaves-tall-{side}-A5'] = (f'fixtures/rc40-er-cases/lr-comment-three-leaves-tall-{side}.mmd', base.copy())
+    return result
 
 
 FEATURE_PRODUCERS = {

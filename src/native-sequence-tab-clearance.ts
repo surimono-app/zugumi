@@ -1,3 +1,4 @@
+import { nativePlacement } from "./native-paper";
 import { sequenceCaptionsAvoidSequenceInk } from "./native-sequence-caption-ink";
 import {
   measureSequenceMessageInk,
@@ -264,6 +265,73 @@ function unchangedTabSurroundings(svg: SVGSVGElement): string {
       element.removeAttribute("y");
     }
   return copy.outerHTML;
+}
+
+/** The aligned-heading trial has already retained readable ordinary-size text
+ * and cleared self-message contacts. Its remaining keyword overhang can use
+ * the same tab-only transaction without selecting another native layout.
+ * Keep this exception within the successful scale-0.75 heading result and its
+ * existing readable paper placement. A small preceding uniform fit is retained;
+ * the tab transaction cannot change that viewport or any physical text size. */
+export function clearSequenceWrappedHeadingTab(
+  svg: SVGSVGElement,
+  source: string,
+  paper: PaperInput,
+  minimumTextPt = 8,
+): boolean {
+  try {
+    if (
+      svg.getAttribute("data-zg-sequence-same-row-headings") !== "wrapped" ||
+      paper.plannedScale !== 0.75
+    )
+      return false;
+    const view = svg.viewBox.baseVal;
+    if (
+      ![
+        view.width,
+        view.height,
+        paper.widthPt,
+        paper.heightPt,
+        minimumTextPt,
+      ].every((value) => Number.isFinite(value) && value > 0)
+    )
+      return false;
+    const measured = measureSequenceMessageInk(svg);
+    if (!measured) return false;
+    const sizes = [...svg.querySelectorAll<SVGGraphicsElement>("text,tspan")]
+      .filter(
+        (element) =>
+          !element.closest("defs") &&
+          [...element.childNodes].some(
+            (node) =>
+              node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+          ),
+      )
+      .map((element) => {
+        const matrix = measured.matrix(element);
+        return matrix
+          ? Number.parseFloat(getComputedStyle(element).fontSize) * matrix.a
+          : NaN;
+      });
+    if (
+      !sizes.length ||
+      sizes.some((size) => !Number.isFinite(size) || size <= 0)
+    )
+      return false;
+    const placement = nativePlacement(
+      [view.x, view.y, view.width, view.height],
+      Math.min(...sizes) * 0.75,
+      paper,
+    );
+    if (
+      placement.smallestTextPt === undefined ||
+      placement.smallestTextPt < minimumTextPt - 0.00001
+    )
+      return false;
+    return clearSequenceKeywordTab(svg, source, 0, paper);
+  } catch {
+    return false;
+  }
 }
 
 /** Clear native-size keywords that cross their tab rules without rerendering

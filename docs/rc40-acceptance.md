@@ -2,8 +2,11 @@
 
 RC40 integrates ER comment-width allocation with vertical layout, repairs
 eligible self-calls at placement scale 0.75 without staggering headings,
-extends keyword-tab clearance to supported nested frames, and fits a bounded
-authored-LR ER branch at its requested type floor. RC39 remains accepted.
+extends keyword-tab clearance to supported nested frames, and fits bounded
+authored-LR ER branches with two or three leaves at the requested type floor.
+The resumed first exchange also protects row-dependent character paint and
+clears the remaining keyword tab on eligible same-row self-call drawings.
+RC39 remains accepted.
 Exchange-1 focused results are not complete release acceptance.
 
 ## Candidate behavior
@@ -30,11 +33,17 @@ stages plus these five families in Chromium and WebKit.
 
 | New family | Public API conditions per engine | Direct controls per engine |
 | --- | ---: | ---: |
-| ER comment density | 11 | 11 |
-| ER comment branch | 12 | 32 |
-| Same-row participant headings | 36 | 84 |
+| ER comment density | 11 | 32 |
+| ER comment branch | 23 | 72 |
+| Same-row participant headings | 36 | 122 |
 | Nested keyword tabs | 78 | 25 |
 | Authored-LR width limits | 12 | 0 |
+
+These five families contain 160 public requests and 251 direct controls per
+engine. The same-row direct total includes 84 heading transactions and 38
+keyword-tab transactions. The branch total includes 32 two-leaf and 40
+three-leaf transactions. Older focused receipts keep their historical counts
+and cannot authorize this expanded contract.
 
 The inherited catalogue stages each render 360 manuscripts on A4 and A5:
 **1,440 total browser/paper conditions**. They use the accepted RC39 catalogue

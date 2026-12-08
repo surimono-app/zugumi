@@ -1,6 +1,6 @@
 # Fit comment-bearing ER branches while preserving LR ranks
 
-A short three-table ER branch can exceed A5's available width even when its
+A short three- or four-table ER branch can exceed A5's available width even when its
 complete identifiers would fit. Four side-by-side attribute columns combine
 the widths of the type, identifier, keys and description. Reducing the type or
 turning an authored LR diagram would hide the actual layout problem.
@@ -8,20 +8,26 @@ turning an authored LR diagram would hide the actual layout problem.
 An automatic, explicitly preserved LR branch can now use stacked attribute
 records. The type and keys share one line, the complete identifier follows,
 and the comment stays below it in the same record. The hub remains on the left
-and its two children keep their upper/lower order on the right. Relationship
+and its two or three children keep their vertical order on the right. Relationship
 end ownership, cardinality, identifying/dashed style and caption text are
 unchanged. Each branch caption occupies a measured area outside its route and
 marker band.
 
 ## Admission and width allocation
 
-This is a conservative optional candidate. It requires exactly three ordinary
-tables and two source-bound relationships, an explicit `direction LR`, and the
+This is a conservative optional candidate. It requires a complete two-rank fan-out
+of three tables and two relationships, or four tables and three relationships,
+an explicit `direction LR`, and the
 `preserve` orientation policy. Every attribute must have a nonempty plain
 comment. The normal renderer must already have wrapped a comment and still
 exceed the requested width in its ordinary wrapped trial. The later
 `er-readable` trial keeps its existing behavior. These restrictions let a
 naturally fitting A4 candidate keep its existing layout.
+
+Three-leaf admission is explicit; the older comment-free branch helper still
+defaults to two leaves. A chain, cycle, duplicate relationship, extra rank, or
+overlapping leaf order is not admitted. The three-leaf extension does not turn
+an arbitrary four-table graph into a star.
 
 Fixed layout, explicit padding, required theme padding, authored comment line
 breaks, RL/vertical directions and automatic orientation retain their previous
@@ -36,6 +42,18 @@ the hub establishes a larger minimum. Every width change recomputes the
 corresponding record heights. A candidate is discarded if the combined ranks,
 route corridor and margins do not fit; the algorithm does not divide or shrink
 an indivisible identifier to force acceptance.
+
+For three leaves, the hub follows the middle leaf's center even when an outer
+leaf has more records. The combined hub and leaf bounds determine the height
+budget. Centering the hub on the entire stack would move the middle route into
+its neighbor's band when the two outer leaves have different heights.
+Every adjacent relationship band must remain disjoint. A caption is placed
+above or below its complete route and marker band according to the leaf's
+center relative to the hub; the centered middle route uses the upper side.
+All captions are checked
+against every table, route, marker and other caption after placement. A contact
+rejects the entire optional candidate; this bounded strategy does not search
+alternative sides or move an authored rank to force a result.
 
 The final checks require measured table and cell clearance, disjoint route
 bands, horizontal endpoint tangents, caption clearance from tables, strokes
@@ -63,12 +81,15 @@ changing the drawing.
 
 ## Focused regression and inherited contracts
 
-`tests/inspect_er_comment_branch.py` compares twelve public requests against
+`tests/inspect_er_comment_branch.py` compares twenty-three public requests against
 the immutable RC39 core and module. A5 at the normal and reduced placement
 scales, an explicit 10 pt body floor, renamed entities, and alternative
 cardinality/dashed relationships must fit. A4 and the fixed, explicit-padding,
 required-padding, auto-orientation, authored-break and RL controls retain their
-previous geometry.
+previous geometry. The four-table specimen adds A4/A5, 8/10 pt floors, reduced
+scale, fixed/explicit settings, and upper-only/lower-only extra record rows.
+Its fitting A4 default may use larger readable type and less width; the
+original three-table A4 control retains its preceding layout.
 
 The measurements independently check complete records, unbroken identifiers,
 cell ownership, relationship endpoints, marker paint, route intersections,
@@ -77,12 +98,26 @@ at least 7.5 pt, and physical record gutters of at least 1.48 pt. Every saved
 SVG is reopened to compare tables, identifiers, physical type, record gutters
 and branch routes. Representative A4/A5 images are saved for visual review.
 
-Thirty-two direct controls replay a real unmodified RC39 renderer input through
-the candidate helper. They cover source and paint admission, disabled and
+Thirty-two direct controls for two leaves and forty for three leaves
+replay real unmodified RC39 renderer inputs through the candidate helper.
+They cover source and paint admission, disabled and
 insufficient-height controls, idempotence, and faults after mutation starts.
 Late record, comment, caption, type, cardinality, marker-definition, ownership,
 paint, opacity and final-measurement/write mutations must be rejected and
 restore byte-identical SVGs.
+
+The third relationship is independently exercised for endpoint, cardinality
+and dashed-style mismatches. A write failure after the third table changes,
+and late mutations to the third caption or marker, must restore the entire
+drawing. The independent receipt reader receives the expected table count
+from the named fixture contract: a four-table result cannot omit a leaf,
+relationship or marker while retaining a successful summary. Historical
+three-table receipt callers retain their original exact count.
+
+A taller, tightly spaced middle caption is an actual geometry rejection
+control. It reaches all four table writes, touches another relationship's ink
+after placement, and restores the complete preceding SVG. This control does
+not inject a geometry exception or simulate a failed measurement.
 
 The earlier unbroken-padding, identifier-clearance and horizontal-clearance
 stages recognize this improvement only for the existing

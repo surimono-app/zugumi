@@ -107,9 +107,42 @@ def direct_controls(page, output, source):
       if(control==='mismatched-record')source=source.replace('paymentattemptidentifier','differentIdentifier');
       if(control==='authored-comment')source=source.replace('決済を再照会するための受付番号','決済を再照会する<br/>ための受付番号');
       if(control==='unknown-transform')node.setAttribute('transform',node.getAttribute('transform')+' rotate(5)');
+      if(control==='unknown-filter')node.style.filter='drop-shadow(40px 0px 0px rgb(0, 0, 0))';
+      if(control==='ancestor-filter')node.parentElement.style.filter='drop-shadow(40px 0px 0px rgb(0, 0, 0))';
+      if(control==='root-clip')svg.style.clipPath='circle(30%)';
+      if(control==='root-mask')svg.style.mask='linear-gradient(black, transparent)';
+      if(control==='unknown-clip')node.style.clipPath='circle(30%)';
+      if(control==='unknown-mask')node.style.mask='linear-gradient(black, transparent)';
+      if(control==='unknown-text-shadow')node.style.textShadow='20px 0px rgb(0, 0, 0)';
       if(control==='unknown-route')path.setAttribute('d',path.getAttribute('d').replace(/^M/u,'m'));
       if(control==='unknown-marker'){
         const id=/url\(#([^)]*)\)/u.exec(path.getAttribute('marker-start'))[1];svg.querySelector('[id="'+id+'"]').remove();
+      }
+      if(control==='row-dependent-paint'||control==='uniform-comment-paint'){
+        const style=document.createElementNS(svg.namespaceURI,'style');
+        const rows=control==='row-dependent-paint'?'tspan.row:nth-child(2)':'tspan.row';
+        style.textContent='.attribute-comment text > '+rows+' > tspan { fill: rgb(255, 0, 0) !important; }';
+        svg.append(style);
+      }
+      if(control==='row-dependent-opacity'||control==='uniform-comment-opacity'){
+        const style=document.createElementNS(svg.namespaceURI,'style');
+        const rows=control==='row-dependent-opacity'?'tspan.row:nth-child(2)':'tspan.row';
+        style.textContent='.attribute-comment text > '+rows+' { opacity: .2 !important; }';
+        svg.append(style);
+      }
+      if(['row-dependent-decoration','uniform-comment-decoration','row-dependent-display'].includes(control)){
+        const style=document.createElementNS(svg.namespaceURI,'style');
+        const rows=control==='uniform-comment-decoration'?'tspan.row':'tspan.row:nth-child(2)';
+        const declaration=control==='row-dependent-display'?'display: none':control==='uniform-comment-decoration'?'text-decoration: underline rgb(128, 0, 0) dotted 2px':'text-decoration: underline';
+        style.textContent='.attribute-comment text > '+rows+' { '+declaration+' !important; }';
+        svg.append(style);
+      }
+      if(['row-dependent-decoration-color','row-dependent-decoration-style','row-dependent-decoration-thickness'].includes(control)){
+        const style=document.createElementNS(svg.namespaceURI,'style');
+        style.textContent='.attribute-comment text > tspan.row { text-decoration-line: underline !important; text-decoration-color: rgb(0,0,0) !important; text-decoration-style: solid !important; text-decoration-thickness: 1px !important; }';
+        const property=control.slice('row-dependent-decoration-'.length),value={color:'rgb(255,0,0)',style:'dotted',thickness:'3px'}[property];
+        style.textContent+='.attribute-comment text > tspan.row:nth-child(2) { text-decoration-'+property+': '+value+' !important; }';
+        svg.append(style);
       }
       if(control==='occupied-growth-strip'){
         const table=[...svg.querySelectorAll('g.node')].find(n=>n.querySelector('g.label.name')?.textContent==='PAYMENT_ATTEMPT'),outer=table.querySelector('g.outer-path'),b=outer.getBBox(),m=svg.getScreenCTM().inverse().multiply(outer.getScreenCTM());
@@ -118,7 +151,10 @@ def direct_controls(page, output, source):
       }
       if(control==='namespace-rollback')svg.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href','#retained');
       const serialize=()=>new XMLSerializer().serializeToString(svg),attributes=()=>[...svg.attributes].map(a=>[a.name,a.value,a.namespaceURI]).sort();
-      const before=serialize(),beforeAttrs=attributes(),native=SVGGraphicsElement.prototype.getBBox,write=Element.prototype.setAttribute;
+      const opacity=span=>{let value=1;for(let element=span;element&&element!==svg.parentElement;element=element.parentElement)value*=Number(getComputedStyle(element).opacity);return value;};
+      const inheritedPaint=span=>{const rows=[];for(let element=span;element&&element!==svg.parentElement;element=element.parentElement){const style=getComputedStyle(element);rows.push([style.display,style.textDecorationLine,style.textDecorationColor,style.textDecorationStyle,style.textDecorationThickness]);}return rows;};
+      const characterPaint=()=>[...svg.querySelectorAll('g.label.attribute-comment text')].map(text=>[...text.querySelectorAll('tspan')].filter(span=>!span.children.length).flatMap(span=>[...span.textContent].map(character=>[character,getComputedStyle(span).fill,opacity(span),inheritedPaint(span)])));
+      const before=serialize(),beforeAttrs=attributes(),beforePaint=characterPaint(),native=SVGGraphicsElement.prototype.getBBox,write=Element.prototype.setAttribute;
       let trips=0,accepted;
       if(control==='late-measurement-rollback'||control==='namespace-rollback')SVGGraphicsElement.prototype.getBBox=function(...args){
         if(this===svg&&svg.querySelector('[data-zg-er-joint-width]')){trips++;throw Error('Injected joint ER final measurement failure')}
@@ -127,20 +163,44 @@ def direct_controls(page, output, source):
       if(control==='nonfinite-cell-rollback')SVGGraphicsElement.prototype.getBBox=function(...args){
         const box=native.apply(this,args);if(this.localName==='text'&&svg.querySelector('[data-zg-er-joint-width]')){trips++;return {x:box.x,y:box.y,width:NaN,height:box.height}}return box;
       };
+      if(['late-comment-rollback','late-root-opacity-rollback','late-marker-definition-rollback'].includes(control))SVGGraphicsElement.prototype.getBBox=function(...args){
+        const box=native.apply(this,args);
+        if(this===svg&&svg.querySelector('[data-zg-er-joint-width]')){
+          trips++;
+          if(control==='late-comment-rollback'){
+            const leaf=svg.querySelector('g.label.attribute-comment text tspan.row > tspan');
+            leaf.textContent='改'+leaf.textContent.slice(1);
+          }
+          if(control==='late-root-opacity-rollback')svg.setAttribute('opacity','0');
+          if(control==='late-marker-definition-rollback')svg.querySelector('marker').setAttribute('refX','999');
+        }
+        return box;
+      };
       if(control==='write-rollback')Element.prototype.setAttribute=function(...args){
         const result=write.apply(this,args);if(args[0]==='data-zg-er-joint-width'){trips++;throw Error('Injected joint ER write failure')}return result;
       };
+      if(control==='late-viewbox-rollback')Element.prototype.setAttribute=function(...args){
+        const result=write.apply(this,args);
+        if(this===svg&&args[0]==='viewBox'&&svg.querySelector('[data-zg-er-joint-width]')){trips++;write.call(this,'viewBox','0 0 1 1')}
+        return result;
+      };
       try{accepted=ZugumiErCellPaddingProbe(svg,source,{...Zugumi.paperPreset('A5'),plannedScale:.8})}
       finally{SVGGraphicsElement.prototype.getBBox=native;Element.prototype.setAttribute=write}
-      const after=serialize(),result={accepted,jointTableCount:svg.querySelectorAll('[data-zg-er-joint-width]').length,unchanged:before===after,attributesRestored:JSON.stringify(beforeAttrs)===JSON.stringify(attributes()),trips,beforeSVG:before,afterSVG:after};
-      if(control==='positive'){
+      const after=serialize(),result={accepted,jointTableCount:svg.querySelectorAll('[data-zg-er-joint-width]').length,unchanged:before===after,attributesRestored:JSON.stringify(beforeAttrs)===JSON.stringify(attributes()),paintPreserved:JSON.stringify(beforePaint)===JSON.stringify(characterPaint()),trips,beforeSVG:before,afterSVG:after};
+      if(['positive','uniform-comment-paint','uniform-comment-opacity','uniform-comment-decoration'].includes(control)){
         result.secondAccepted=ZugumiErCellPaddingProbe(svg,source,{...Zugumi.paperPreset('A5'),plannedScale:.8});result.secondUnchanged=after===serialize();
       }
       return result;
     }'''
     records = {}
-    names = ['positive', 'mismatched-record', 'authored-comment', 'unknown-transform', 'unknown-route', 'unknown-marker',
-             'occupied-growth-strip', 'late-measurement-rollback', 'namespace-rollback', 'nonfinite-cell-rollback', 'write-rollback']
+    names = ['positive', 'uniform-comment-paint', 'uniform-comment-opacity', 'uniform-comment-decoration',
+             'row-dependent-paint', 'row-dependent-opacity', 'row-dependent-decoration', 'row-dependent-display',
+             'row-dependent-decoration-color', 'row-dependent-decoration-style', 'row-dependent-decoration-thickness',
+             'mismatched-record', 'authored-comment', 'unknown-transform', 'unknown-route', 'unknown-marker',
+             'unknown-filter', 'unknown-clip', 'unknown-mask', 'unknown-text-shadow',
+             'ancestor-filter', 'root-clip', 'root-mask',
+             'occupied-growth-strip', 'late-measurement-rollback', 'namespace-rollback', 'nonfinite-cell-rollback', 'write-rollback',
+             'late-comment-rollback', 'late-root-opacity-rollback', 'late-marker-definition-rollback', 'late-viewbox-rollback']
     for name in names:
         row = page.evaluate(script, dict(raw=baseline, source=source, control=name))
         for phase in ('before', 'after'):
@@ -149,7 +209,8 @@ def direct_controls(page, output, source):
             target.write_text(svg)
             row[phase + 'SVGFile'] = target.relative_to(output).as_posix()
             row[phase + 'SVGSHA256'] = sha256(svg.encode()).hexdigest()
-        if name == 'positive':
+        assert row['paintPreserved'], (name, 'Character paint was not restored')
+        if name in ('positive', 'uniform-comment-paint', 'uniform-comment-opacity', 'uniform-comment-decoration'):
             assert row['accepted'] and row['jointTableCount'] == 2 and not row['unchanged'], (name, row)
             assert not row['secondAccepted'] and row['secondUnchanged'], (name, 'idempotence')
         else:

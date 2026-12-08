@@ -7,6 +7,7 @@ import {
 import { knownErRelationshipPaint } from "../native-er-visibility";
 import type { PaperInput } from "../paper";
 import { nativeRelativeMatrix, nativeRootBox } from "./class-reflow";
+import { hasUnmeasuredErLayoutPaint } from "./er-layout-paint";
 import { type ErTable, erTableRuleWidth, inspectErTable } from "./er-reflow";
 
 const center = (box: { y: number; height: number }) => box.y + box.height / 2;
@@ -85,22 +86,12 @@ export function inspectErRecordGraph(
   // Reposition only ordinary SVG paint. Effects and authored CSS transforms
   // can paint outside geometric boxes or override the translations below.
   if (
-    [
-      ...svg.querySelectorAll<SVGElement>(
+    hasUnmeasuredErLayoutPaint(
+      svg,
+      svg.querySelectorAll<SVGElement>(
         "g.node, g.node *, g.edgeLabel, g.edgeLabel *",
       ),
-    ].some((element) => {
-      const style = getComputedStyle(element);
-      return (
-        element.style.getPropertyValue("transform") ||
-        style.filter !== "none" ||
-        style.clipPath !== "none" ||
-        (style.mask && style.mask !== "none") ||
-        style.mixBlendMode !== "normal" ||
-        style.vectorEffect !== "none" ||
-        (style.textShadow && style.textShadow !== "none")
-      );
-    })
+    )
   )
     return false;
   for (const node of nodes) {

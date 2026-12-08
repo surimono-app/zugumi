@@ -250,7 +250,7 @@ def table(headers, rows):
 
 
 def focused_summary(evidence):
-    return {engine: {family: dict(conditions=len(record["cases"]), directControls=len(record.get("directControls", {})),
+    return {engine: {family: dict(conditions=len(record["cases"]), directControls=sum(len(record.get(key, {})) for key in ("directControls", "tabDirectControls", "fanoutDirectControls")),
                                  receiptSHA256=digest(evidence / family / engine / f"{family}-{engine}.json"))
                     for family in FEATURE_PRODUCERS
                     for record in [checked_json(evidence / family / engine / f"{family}-{engine}.json")]}

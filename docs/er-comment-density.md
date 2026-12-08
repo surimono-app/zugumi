@@ -46,6 +46,29 @@ an already expanded SVG. A failure restores the previous body and every root
 attribute, including namespaced attributes. Reapplying the padding helper to an
 already padded drawing refuses without changing the drawing.
 
+Wrapping also preserves each character's effective paint. A stylesheet can
+color a particular comment row; changing the row breaks would then assign that
+color to different characters even if every span retains its attributes. The
+padding pass compares complete text, ownership, non-layout attributes and
+effective paint after its final geometry measurement. The comparison includes
+row-ancestor paint and the complete opacity product: row opacity is not
+inherited by a leaf span's computed style, and row display and propagated text
+decoration also change which characters are painted. Such a candidate is
+refused and the preceding SVG is restored. The final body and exact viewBox
+are checked again so a mutation during the last measurement or write cannot
+be mistaken for a valid result.
+
+Text decoration includes its color, style and thickness, as well as the line
+kind. A red or dotted underline assigned to one automatic row must not move
+to different source characters when the text is wrapped again.
+
+Filters, clipping, masks, text shadows and other effects whose ink is not
+bounded by the geometric measurements prevent the optional padding pass.
+Ordinary authored colors and text styles remain eligible. The record-layout
+and cell-padding paths share the same admission predicate for these effects.
+The audit includes each affected table or caption ancestor up to the SVG root;
+a non-inherited filter on the table container cannot bypass the check.
+
 ## Focused regression contract
 
 `tests/inspect_er_comment_density.py` compares the public renderer with the exact
@@ -74,12 +97,24 @@ measurements. Representative A4 and A5 PNGs are produced for visual inspection.
 These checks are not a replacement for the complete release plan or native
 device and physical-print acceptance.
 
-Eleven direct controls also replay a real unpadded renderer input. The positive
-control must reach both joint table writes and then be idempotent. Source,
-transform, route, marker and occupied-strip controls must preserve the input.
+Thirty-two direct controls also replay a real unpadded renderer input. The
+native, uniformly colored, uniformly translucent and decorated positive
+controls must reach both joint table writes and then be idempotent, preserving
+every character's paint. Source, transform, route, marker and occupied-strip
+controls must preserve the input.
+The row-dependent color, opacity, decoration and display controls must refuse
+a reflow that would change a source character's appearance, preserving the
+exact input bytes and per-character paint.
+Separate decoration controls cover row-dependent color, style and thickness.
+Filter, clip-path, mask and text-shadow controls must retain the preceding SVG
+because its painted extent cannot be measured by the spacing calculation.
+An ancestor-filter control and root clipping/masking controls retain the same
+conservative boundary.
 Injected final-measurement, namespaced-attribute, nonfinite-cell and write
 failures must actually occur after the joint path has started and restore the
-byte-identical input. Each before/after control SVG is saved with its hash.
+byte-identical input. Silent late changes to comment text, root opacity, marker
+definitions and the final viewBox must also be rejected. Each before/after
+control SVG is saved with its hash.
 
 To run a fresh focused comparison after building the candidate:
 

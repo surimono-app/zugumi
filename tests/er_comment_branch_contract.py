@@ -21,7 +21,7 @@ RECORD_GUTTERS = r'''() => {
 }'''
 
 
-def inspect_comment_branch_pair(before, after, *, floor=8, require_improvement=False):
+def inspect_comment_branch_pair(before, after, *, floor=8, require_improvement=False, table_count=3):
     from inspect_er_horizontal_clearance import inspect_names, inspect_visibility
     inspect_pair(before, after, 'comment-branch')
     inspect_visibility(before, after)
@@ -36,9 +36,9 @@ def inspect_comment_branch_pair(before, after, *, floor=8, require_improvement=F
         assert not before['fits'], 'Baseline does not reproduce the width defect'
         assert before['widthPt'] > after['paperWidthPt'] + .02, 'Baseline width does not exceed the paper'
         assert after['fits'], 'Comment branch still overflows its paper'
-        assert after['commentBranchTableCount'] == 3, 'Stacked comment branch was not selected'
+        assert after['commentBranchTableCount'] == table_count, 'Stacked comment branch was not selected'
     if after['commentBranchTableCount']:
-        assert after['commentBranchTableCount'] == 3, 'Partial branch transformation'
+        assert table_count in (3, 4) and after['commentBranchTableCount'] == table_count, 'Partial branch transformation'
         assert after['widthPt'] <= after['paperWidthPt'] + .02, 'Final drawing exceeds available width'
         assert after['heightPt'] <= after['paperHeightPt'] + .02, 'Final drawing exceeds available height'
         assert after['recordGutters']['minimumClearancePt'] >= 1.48, 'Record text touches its boundary'

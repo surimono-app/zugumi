@@ -18,6 +18,8 @@ import {
   nativeRootBox,
   wrapStyledNativeText,
 } from "./class-reflow";
+import { erCommentBranchIdentity } from "./er-comment-branch-identity";
+import { hasUnmeasuredErLayoutPaint } from "./er-layout-paint";
 import {
   type ErCell,
   type ErTable,
@@ -535,6 +537,56 @@ function verifyCells(
   }
 }
 
+/** Wrapping changes row ancestry, so retained span attributes alone do not
+ * preserve CSS-dependent character paint. Use the same effective-paint and
+ * ownership contract as the optional record branch, with only cell geometry
+ * and automatic whitespace presentation allowed to change. */
+function cellIdentity(
+  svg: SVGSVGElement,
+  tables: ErTable[],
+  paths: SVGPathElement[],
+  labels: SVGGElement[],
+) {
+  const mutable = new Map<Element, Set<string>>([
+    [svg, new Set(["viewBox"])],
+    ...paths.map(
+      (path) => [path, new Set(["d", "data-points"])] as [Element, Set<string>],
+    ),
+    ...labels.map(
+      (group) => [group, new Set(["transform"])] as [Element, Set<string>],
+    ),
+  ]);
+  for (const table of tables) {
+    mutable.set(
+      table.node,
+      new Set([
+        "transform",
+        "data-zg-er-cell-padding",
+        "data-zg-er-row-padding",
+        "data-zg-er-inner-gap",
+        "data-zg-er-joint-width",
+      ]),
+    );
+    for (const cell of [table.title, ...table.rows.flat()]) {
+      mutable.set(cell.group, new Set(["transform"]));
+      mutable.set(
+        cell.text,
+        new Set([
+          "y",
+          "style.white-space",
+          "style.white-space-collapse",
+          "style.text-wrap-mode",
+          "style.white-space-trim",
+        ]),
+      );
+    }
+    for (const group of [table.outer, ...table.fills, ...table.rules])
+      for (const path of group.querySelectorAll(":scope > path"))
+        mutable.set(path, new Set(["d"]));
+  }
+  return erCommentBranchIdentity(svg, mutable);
+}
+
 function applyKnownCells(
   svg: SVGSVGElement,
   source: string,
@@ -544,6 +596,15 @@ function applyKnownCells(
   if (
     svg.querySelector(
       ".cluster,.clusters > g,foreignObject,use,image,svg,[data-zg-er-reflow],[data-zg-er-cell-padding],[data-zg-er-row-padding]",
+    )
+  )
+    return false;
+  if (
+    hasUnmeasuredErLayoutPaint(
+      svg,
+      svg.querySelectorAll<SVGElement>(
+        "g.node, g.node *, g.edgeLabel, g.edgeLabel *",
+      ),
     )
   )
     return false;
@@ -653,6 +714,12 @@ function applyKnownCells(
   )
     return false;
   const inspected = tables as ErTable[];
+  const identityUnchanged = cellIdentity(
+    svg,
+    inspected,
+    paths,
+    labels.map((label) => label.group),
+  );
   let plans: CellPlan[] = [];
   const descriptiveBranch =
     records.size === 3 &&
@@ -760,10 +827,9 @@ function applyKnownCells(
   }
   for (const [index, table] of inspected.entries())
     verifyCells(table, plans[index], outputScale, svg);
-  svg.setAttribute(
-    "viewBox",
-    `${viewport.x} ${viewport.y * scale} ${viewport.width} ${viewport.height * scale}`,
-  );
+  const finishedContent = svg.innerHTML;
+  const viewBox = `${viewport.x} ${viewport.y * scale} ${viewport.width} ${viewport.height * scale}`;
+  svg.setAttribute("viewBox", viewBox);
   const after = svg.getBBox();
   if (
     ![after.x, after.y, after.width, after.height].every(Number.isFinite) ||
@@ -772,6 +838,12 @@ function applyKnownCells(
     Math.abs(after.width - before.width) > 0.1
   )
     throw Error("ER padding changed the width budget");
+  if (
+    !identityUnchanged() ||
+    svg.innerHTML !== finishedContent ||
+    svg.getAttribute("viewBox") !== viewBox
+  )
+    throw Error("ER padding changed source, ownership or paint");
   return true;
 }
 

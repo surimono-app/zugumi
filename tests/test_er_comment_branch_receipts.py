@@ -17,8 +17,9 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def pair_fixture():
-    source_file = 'fixtures/rc36-er-cases/unbroken-lr.mmd'
+def pair_fixture(table_count=3):
+    source_file = ('fixtures/rc36-er-cases/unbroken-lr.mmd' if table_count == 3
+                   else 'fixtures/rc40-er-cases/lr-comment-three-leaves.mmd')
     source = (ROOT / source_file).read_text()
     records = [
         ('PURCHASE', [('string', 'purchaseIdentifier', 'PK', '利用者に通知する注文の識別子'),
@@ -26,6 +27,11 @@ def pair_fixture():
         ('PAYMENT_ATTEMPT', [('string', 'paymentattemptidentifier', 'PK', '決済を再照会するための受付番号')]),
         ('CUSTOMER', [('string', 'customerIdentifier', 'PK', '購入を行った利用者の識別子')]),
     ]
+    if table_count == 4:
+        records.append(('SHIPMENT', [('string', 'trackingIdentifier', 'PK', '配送状況を追跡するための識別子')]))
+    relationships = [('purchase-payment', 'PAYMENT_ATTEMPT', 'requests'), ('purchase-customer', 'CUSTOMER', 'belongs')]
+    if table_count == 4:
+        relationships.append(('purchase-shipment', 'SHIPMENT', 'dispatches'))
     paint = lambda text: [[text, 'rgb(32, 35, 38)', 'Noto Sans CJK JP', '400', 'normal', 'none']]
     tables = [dict(name=name, title=dict(text=name, paint=paint(name)), colors=['opaque'], layout='stacked',
                    rows=[dict(index=index, cells=[dict(rowIndex=index, kind=kind, text=value,
@@ -36,29 +42,29 @@ def pair_fixture():
     fonts = [dict(text=cell['text'], role='body', fontPt=9)
              for table in tables for record in table['rows'] for cell in record['cells'] if cell['text']]
     fonts += [dict(text=table['name'], role='heading', fontPt=9) for table in tables]
-    fonts += [dict(text=label, role='relationship', fontPt=7.5) for label in ('requests', 'belongs')]
+    fonts += [dict(text=label, role='relationship', fontPt=7.5) for _edge, _target, label in relationships]
     markers = [dict(edgeId=edge, side=side, markerClass='known', definition='<path d="M0,0 L1,1"/>',
                     units='strokeWidth', refX=0, refY=9, parts=[dict(paint=dict(stroke='black'))])
-               for edge in ('purchase-payment', 'purchase-customer') for side in ('start', 'end')]
+               for edge, _target, _label in relationships for side in ('start', 'end')]
     labels = [dict(edgeId=edge, text=label, paints=[dict(text=label, fill='black')])
-              for edge, label in [('purchase-payment', 'requests'), ('purchase-customer', 'belongs')]]
+              for edge, _target, label in relationships]
     visibility = dict(idsUnique=True, labelsMapped=True, unknown=[], markerInkTextContacts=0,
                       opaqueOccludedInkSamples=0, captionConflicts=[], markers=markers, labels=labels)
     gutters = dict(minimumClearancePt=2, records=[dict(table=table['name'], index=record['index'], minimumClearancePt=2)
                     for table in tables for record in table['rows']])
     identifiers = [dict(text='paymentattemptidentifier', lines=['paymentattemptidentifier'])]
-    routes = dict(endpoints=[dict(id='purchase-payment', nodes=['PURCHASE', 'PAYMENT_ATTEMPT']),
-                            dict(id='purchase-customer', nodes=['PURCHASE', 'CUSTOMER'])], crossingPairs=[], nodeTraversals=[])
+    routes = dict(endpoints=[dict(id=edge, nodes=['PURCHASE', target]) for edge, target, _label in relationships],
+                  crossingPairs=[], nodeTraversals=[])
     row = dict(sourcePreserved=True, sourceSHA256=sha256(source.encode()).hexdigest(),
                tables=tables, reopenedTables=dict(tables=deepcopy(tables)),
-               text=text, edges=['purchase-payment', 'purchase-customer'],
+               text=text, edges=[edge for edge, _target, _label in relationships],
                native=dict(sourceDirection='LR', selectedDirection='LR'), routes=routes, visibility=visibility,
                identifierBounds=identifiers, reopenedIdentifiers=deepcopy(identifiers),
                textFloors=fonts, reopenedTextFloors=deepcopy(fonts),
                recordGutters=gutters, reopenedRecordGutters=deepcopy(gutters),
                branchRoutes=dict(crossings=[], horizontalTangents=True),
                reopenedBranchRoutes=dict(crossings=[], horizontalTangents=True),
-               fits=True, widthPt=334.4, heightPt=220, commentBranchTableCount=3,
+               fits=True, widthPt=334.4, heightPt=220, commentBranchTableCount=table_count,
                paperWidthPt=118 * 72 / 25.4, paperHeightPt=180 * 72 / 25.4,
                diagnostics=[], svgFile='after.svg')
     before = deepcopy(row)
@@ -71,6 +77,32 @@ def pair_fixture():
 class CommentBranchReceiptTests(unittest.TestCase):
     def validate(self, pair, **kwargs):
         return validate_comment_branch_pair(pair['before'], pair['after'], require, **kwargs)
+
+    def test_four_table_branch_requires_its_explicit_count_without_weakening_legacy(self):
+        pair = pair_fixture(4)
+        self.assertTrue(self.validate(pair, table_count=4))
+        with self.assertRaises(ValueError):
+            self.validate(pair)
+        with self.assertRaises(ValueError):
+            self.validate(pair_fixture(), table_count=4)
+
+    def test_four_table_branch_cannot_omit_the_third_relationship_or_leaf(self):
+        changes = {
+            'third-route': lambda row: row['routes']['endpoints'].pop(),
+            'third-markers': lambda row: row['visibility']['markers'].__delitem__(slice(-2, None)),
+            'third-caption': lambda row: row['visibility']['labels'].pop(),
+            'fourth-table': lambda row: row['tables'].pop(),
+            'partial-markers': lambda row: row.update(commentBranchTableCount=3),
+            'third-caption-owner': lambda row: row['visibility']['labels'][-1].update(edgeId='purchase-customer'),
+            'third-route-owner': lambda row: row['routes']['endpoints'][-1].update(nodes=['CUSTOMER', 'SHIPMENT']),
+            'third-route-crossing': lambda row: row['branchRoutes'].update(crossings=[['purchase-payment', 'purchase-shipment']]),
+        }
+        for name, change in changes.items():
+            with self.subTest(name=name):
+                pair = pair_fixture(4)
+                change(pair['after'])
+                with self.assertRaises(ValueError):
+                    self.validate(pair, table_count=4)
 
     def test_complete_reopened_branch_and_a4_body_floor(self):
         self.assertTrue(self.validate(pair_fixture()))

@@ -25,6 +25,9 @@ export function erCommentBranchIdentity(
     "font-weight",
     "font-style",
     "text-decoration-line",
+    "text-decoration-color",
+    "text-decoration-style",
+    "text-decoration-thickness",
     "letter-spacing",
     "word-spacing",
     "display",
@@ -59,6 +62,30 @@ export function erCommentBranchIdentity(
     const style = getComputedStyle(element);
     return properties.map((property) => style.getPropertyValue(property));
   };
+  const characterPaint = (span: Element, text: Element) => {
+    const rows: string[][] = [];
+    let opacity = 1;
+    for (
+      let ancestor: Element | null = span;
+      ancestor;
+      ancestor = ancestor.parentElement
+    ) {
+      const style = getComputedStyle(ancestor);
+      const alpha = Number(style.opacity);
+      if (!Number.isFinite(alpha))
+        throw Error("ER text ancestor opacity is unmeasured");
+      opacity *= alpha;
+      // Rows are recreated during wrapping and are not stable elements in the
+      // outer snapshot. Their non-inherited opacity/display and propagated
+      // decoration still determine each character's painted appearance.
+      if (ancestor !== span && ancestor !== text && text.contains(ancestor))
+        rows.push(
+          properties.map((property) => style.getPropertyValue(property)),
+        );
+      if (ancestor === svg) return [paint(span), rows, opacity];
+    }
+    throw Error("ER text escaped its SVG ancestry");
+  };
   const snapshot = () => {
     const current = elements();
     if (
@@ -74,7 +101,7 @@ export function erCommentBranchIdentity(
                 .filter((span) => !span.children.length)
                 .flatMap((span) => {
                   const values = attributes(span);
-                  const style = paint(span);
+                  const style = characterPaint(span, element);
                   return [...(span.textContent ?? "")].map((character) => [
                     character,
                     values,

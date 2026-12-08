@@ -20,6 +20,7 @@ from inspect_sequence_scaled_clearance import event_time_coordinates, caption_co
 from inspect_sequence_self_label_clearance import INSTALL_COUNTER, COUNTER
 from inspect_sequence_lanes import INK
 from inspect_sequence_caption_replies import message_contacts
+from inspect_sequence_tab_padding import tab_event_contacts
 from verify_rc24 import compare_sequence_semantics
 from sequence_same_row_contract import validate_same_row_pair
 
@@ -34,6 +35,8 @@ SOURCE_INPUTS = (
     "tests/inspect_native_refinements.py", "tests/inspect_sequence_fragments.py",
     "tests/inspect_native_label_readability.py", "tests/inspect_sequence_caption_replies.py",
     "tests/inspect_sequence_self_label_clearance.py", "tests/inspect_sequence_message_themes.py",
+    "tests/inspect_sequence_tab_padding.py", "src/native-sequence-tab-clearance.ts", "src/native-paper.ts",
+    "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py",
     "src/native-sequence-self-heading.ts", "src/native-sequence-caption-columns.ts",
     "src/native-sequence-self-label.ts", "src/standard-diagram.ts",
     "src/native-label-readability.ts", "src/native-sequence-activation.ts",
@@ -54,6 +57,23 @@ HEADINGS = r'''() => {
    return {id:g.getAttribute('data-id'),y:+r.getAttribute('y'),height:+r.getAttribute('height'),
     text:text.textContent,lines:[...text.querySelectorAll('tspan')].map(t=>t.textContent)};
   }),extensions:svg.querySelectorAll('[data-zg-sequence-header-extension]').length};
+}'''
+
+KEYWORD_GEOMETRY = r'''() => {
+ const svg=document.querySelector('svg');
+ const attrs=element=>Object.fromEntries([...element.attributes].filter(a=>a.namespaceURI!=='http://www.w3.org/2000/xmlns/').map(a=>[a.namespaceURI?`{${a.namespaceURI}}${a.localName}`:a.name,a.value]));
+ const signature=element=>[element,...element.querySelectorAll('*')].map(e=>[e.localName,attrs(e),e.textContent,e.children.length]);
+ const ancestors=element=>{const rows=[];for(let node=element.parentElement;node&&node!==svg;node=node.parentElement)rows.push([node.localName,attrs(node)]);return rows};
+ const stroke=element=>{const style=getComputedStyle(element);return style.stroke==='none'?0:parseFloat(style.strokeWidth)/2};
+ return {rootAttributes:attrs(svg),frames:[...svg.querySelectorAll('g[data-et="control-structure"]')].map(frame=>{
+  const own=e=>e.closest('g[data-et="control-structure"]')===frame;
+  const polygon=[...frame.querySelectorAll('polygon.labelBox')].find(own),word=[...frame.querySelectorAll('text.labelText')].find(own);
+  const box=word.getBBox(),matrix=word.getScreenCTM();
+  return {id:frame.getAttribute('data-id'),polygon:signature(polygon),keyword:signature(word),glyphBounds:[box.x,box.y,box.width,box.height],
+   keywordAncestors:ancestors(word),polygonAncestors:ancestors(polygon),
+   nativeToPt:Math.hypot(matrix.a,matrix.b)*.75,fontSizePx:parseFloat(getComputedStyle(word).fontSize),
+   textHalfStrokePx:Math.max(...[word,...word.querySelectorAll('*')].map(stroke)),tabHalfStrokePx:stroke(polygon)};
+ })};
 }'''
 
 DIRECT_CONTROLS = ("available", "idempotent", "source-mismatch", "actor-alias", "authored-heading-break",
@@ -148,6 +168,75 @@ DIRECT = r'''({markup,source,paperWidth,paperHeight,kind})=>{
   inputSvg,svg:serialized,audit:probe.audit(svg,source)};
 }'''
 
+TAB_DIRECT_CONTROLS = (
+    "available", "idempotent", "missing-heading-marker", "unknown-heading-marker",
+    "ordinary-scale", "paper-width", "paper-height", "nonfinite-paper",
+    "requested-font-floor", "nonfinite-font-floor",
+    "source-mismatch", "actor-alias", "frame-identity", "measurement-failure",
+    "write-failure", "namespace-rollback", "late-caption-contact", "late-message-time",
+    "late-heading-paint",
+)
+TAB_DIRECT = r'''({markup,source,paperWidth,paperHeight,kind})=>{
+ document.body.innerHTML=markup;
+ const svg=document.querySelector('svg'),probe=ZugumiSequenceSameRowProbe;
+ const wrapper=[...svg.children].find(e=>e.localName==='g'&&/^scale\([\d.e+-]+\)$/u.test(e.getAttribute('transform')??''));
+ if(wrapper){const scale=+wrapper.getAttribute('transform').slice(6,-1);if(!Number.isFinite(scale)||scale<=0)throw Error('unknown final scale');wrapper.removeAttribute('transform');svg.setAttribute('viewBox',svg.getAttribute('viewBox').split(/\s+/u).map(Number).map(n=>n/scale).join(' '));}
+ const setupApplied=probe.wrap(svg,source,paperHeight,()=>probe.repair(svg,source,paperWidth));
+ if(!setupApplied)throw Error('The tab control must start from a successful aligned-heading repair');
+ const setupTabInsetPx=probe.measureTabs(svg,source)?.minimumInsetPx;
+ const paper={widthPt:paperWidth*.75*.75,heightPt:paperHeight*.75*.75,plannedScale:.75};
+ let minimumTextPt=8;
+ let firstApplied;
+ if(kind==='idempotent')firstApplied=probe.tabs(svg,source,paper);
+ if(kind==='missing-heading-marker')svg.removeAttribute('data-zg-sequence-same-row-headings');
+ if(kind==='unknown-heading-marker')svg.setAttribute('data-zg-sequence-same-row-headings','unknown');
+ if(kind==='ordinary-scale')paper.plannedScale=1;
+ if(kind==='paper-width')paper.widthPt=svg.viewBox.baseVal.width*.75*.75/2;
+ if(kind==='paper-height')paper.heightPt=svg.viewBox.baseVal.height*.75*.75/2;
+ if(kind==='nonfinite-paper')paper.widthPt=NaN;
+ if(kind==='requested-font-floor')minimumTextPt=10;
+ if(kind==='nonfinite-font-floor')minimumTextPt=NaN;
+ if(kind==='source-mismatch')source=source.replace('InventoryTransactionReady','DifferentTransactionReady');
+ if(kind==='actor-alias')source=source.replace('受付窓口','別の窓口');
+ if(kind==='frame-identity')svg.querySelector('g[data-et="control-structure"]').setAttribute('data-id','i999');
+ if(kind==='namespace-rollback')svg.setAttributeNS('https://example.invalid/zugumi-test','test:receipt','original');
+ const serialize=()=>new XMLSerializer().serializeToString(svg);
+ const inputSvg=serialize(),bbox=SVGGraphicsElement.prototype.getBBox,set=Element.prototype.setAttribute;
+ let trips=0,writes=0,applied;
+ SVGGraphicsElement.prototype.getBBox=function(...args){
+  if(kind==='measurement-failure'){trips++;throw Error('controlled wrapped-tab measurement failure');}
+  return bbox.apply(this,args);
+ };
+ Element.prototype.setAttribute=function(...args){
+  writes++;
+  if(kind==='write-failure'&&writes===2){trips++;throw Error('controlled wrapped-tab write failure');}
+  if(kind==='namespace-rollback'&&writes===2){trips++;svg.setAttributeNS('https://example.invalid/zugumi-test','test:receipt','changed');throw Error('controlled wrapped-tab namespace rollback');}
+  const result=set.apply(this,args);
+  if(this.matches('polygon.labelBox')&&args[0]==='points'){
+   if(kind==='late-caption-contact'){
+    const tab=bbox.call(this),caption=svg.querySelector('text.loopText');
+    for(const element of [caption,...caption.querySelectorAll('tspan')]){
+     if(element.hasAttribute('x'))set.call(element,'x',String(tab.x+tab.width/2));
+     if(element.hasAttribute('y'))set.call(element,'y',String(tab.y+tab.height/2));
+    }
+    trips++;
+   }
+   if(kind==='late-message-time'){
+    const event=svg.querySelector('line[data-et="message"]');
+    for(const axis of ['y1','y2'])set.call(event,axis,String(+event.getAttribute(axis)+1));
+    trips++;
+   }
+   if(kind==='late-heading-paint'){set.call(svg.querySelector('rect.actor-top'),'fill','red');trips++;}
+  }
+  return result;
+ };
+ try{applied=probe.tabs(svg,source,paper,minimumTextPt);}
+ finally{SVGGraphicsElement.prototype.getBBox=bbox;Element.prototype.setAttribute=set;}
+ const serialized=serialize();
+ return {kind,source,setupApplied,setupTabInsetPx,firstApplied,applied,unchanged:serialized===inputSvg,trips,writes,
+  inputSvg,svg:serialized,tabs:probe.measureTabs(svg,source),audit:probe.audit(svg,source),keywordGeometry:captureKeywordGeometry()};
+}'''
+
 
 def manuscripts():
     path = ROOT / "fixtures/rc37-sequence-self-cases/self-tight.mmd"
@@ -173,7 +262,7 @@ def run(args):
         raise ValueError("Expected the unchanged, reconstructed RC39 core")
     source_inputs = [ROOT / name for name in SOURCE_INPUTS]
     inputs = {path.relative_to(ROOT).as_posix(): sha256(path.read_bytes()).hexdigest() for path in source_inputs}
-    cases, controls, failures, errors = {}, {}, [], []
+    cases, controls, tab_controls, failures, errors = {}, {}, {}, [], []
     runtime_versions = {}
     with tempfile.TemporaryDirectory(prefix="zugumi-same-row-") as tmp:
         directory = Path(tmp)
@@ -189,6 +278,7 @@ def run(args):
         with browser_session(engine=args.browser, strict=True) as (context, environment, network):
             saved = context.new_page()
             saved.goto((directory / "host.html").as_uri())
+            saved.evaluate("() => {globalThis.captureKeywordGeometry = (" + KEYWORD_GEOMETRY + ");}")
             for phase, current in dist.items():
                 with clean_consumer(context, dist=current, with_beautiful=False) as page:
                     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -211,6 +301,9 @@ def run(args):
                         row["reopenedMessageContacts"] = message_contacts(saved.evaluate(INK))
                         row["eventTimes"] = event_time_coordinates(row)
                         row["providerCalls"] = provider
+                        row["keywordSizePt"] = min(item["sizePt"] for item in row["textSizes"] if item["class"] == "labelText")
+                        row["tabEventContacts"] = sorted(tab_event_contacts(row))
+                        row["keywordGeometry"] = saved.evaluate(KEYWORD_GEOMETRY)
                         pair = cases.setdefault(key, {**manuscript, "sourceSHA256": sha256(manuscript["source"].encode()).hexdigest()})
                         pair[phase] = row
                         if phase != "after":
@@ -236,11 +329,14 @@ def run(args):
                         check(row["minPaintPt"] >= 8 - .01, "body-font-floor")
                         check(not before["fits"] or row["fits"], "paper-fit-regression")
                         check(set(map(tuple, row["messageInkContacts"])) <= set(map(tuple, before["messageInkContacts"])), "new-message-contact")
+                        check(tab_event_contacts(row) <= tab_event_contacts(before), "new-keyword-event-contact")
+                        check(abs(row["fragmentTabInsetPt"] - row["savedBoxAudit"]["fragmentTabInsetPt"]) < .01, "saved-keyword-inset")
                         check(caption_contacts(row["allCaptionContacts"]) <= caption_contacts(before["allCaptionContacts"]), "new-caption-contact")
                         check(provider["parse"] == 1 and provider["render"] == row["native"]["considered"] <= 5, "provider-budget")
                         if target:
                             check(row["headings"]["applied"], "aligned-heading-repair-missing")
                             check(not row["messageInkContacts"], "self-label-contact-remains")
+                            check(row["fragmentTabInsetPt"] >= row["keywordSizePt"] * .2 - .02, "same-row-keyword-clearance")
                             check(before["eventTimes"] == row["eventTimes"], "event-time-coordinates")
                             boxes = row["headings"]["rows"]
                             check(bool(boxes) and max(x["y"] for x in boxes) - min(x["y"] for x in boxes) < .001, "heading-top-alignment")
@@ -288,6 +384,35 @@ def run(args):
                     result["sourceSHA256"] = sha256(result["source"].encode()).hexdigest()
                     result["passed"] = not any(failure[0] == key for failure in failures)
                     controls[key] = result
+                for kind in TAB_DIRECT_CONTROLS:
+                    key = theme + "-" + kind
+                    result = saved.evaluate(TAB_DIRECT, dict(markup=(args.output / before["svgFile"]).read_text(),
+                        source=target["source"], paperWidth=before["paperBounds"]["widthPt"] / (.75 * .75),
+                        paperHeight=before["paperBounds"]["heightPt"] / (.75 * .75), kind=kind))
+                    expected = kind == "available"
+                    reasons = []
+                    if result["applied"] != expected or result["unchanged"] == expected:
+                        reasons.append("transaction-decision-or-rollback")
+                    if result.get("setupApplied") is not True or not isinstance(result.get("setupTabInsetPx"), (int, float)) or result["setupTabInsetPx"] >= 0:
+                        reasons.append("wrapped-heading-tab-overhang-not-reproduced")
+                    if kind == "idempotent" and result.get("firstApplied") is not True:
+                        reasons.append("idempotent-setup")
+                    if kind in ("available", "idempotent") and (
+                        not result.get("tabs") or result["tabs"]["minimumInsetPx"] < 3.18
+                        or not result.get("audit") or result["audit"]["contacts"]):
+                        reasons.append("clearance-or-self-message-contact")
+                    if ("failure" in kind or kind.startswith("late-") or kind == "namespace-rollback") and result["trips"] < 1:
+                        reasons.append("fault-not-reached")
+                    for field, suffix in (("inputSvg", "before"), ("svg", "after")):
+                        markup = result.pop(field)
+                        path = args.output / "svg" / f"direct-tab-{key}-{suffix}.svg"
+                        path.write_text(markup)
+                        result[suffix + "SVGFile"] = path.relative_to(args.output).as_posix()
+                        result[suffix + "SVGSHA256"] = sha256(markup.encode()).hexdigest()
+                    result["sourceSHA256"] = sha256(result["source"].encode()).hexdigest()
+                    result["passed"] = not reasons
+                    failures.extend([["tab-" + key, reason] for reason in reasons])
+                    tab_controls[key] = result
     failures += [["page-error", error] for error in errors] + [["external-request", request] for request in network]
     if hashes != {name: sha256((path / "zugumi.js").read_bytes()).hexdigest() for name, path in dist.items()}:
         failures.append(["distribution-changed-during-comparison"])
@@ -300,15 +425,17 @@ def run(args):
     receipt = dict(kind="sequence-same-row-headings", version=version,
                    browser=args.browser, passed=not failures, beforeSHA256=hashes["before"], coreSHA256=hashes["after"],
                    producerSHA256=sha256(Path(__file__).read_bytes()).hexdigest(), environment=environment,
-                   cases=cases, directControls=controls, failures=failures, pageErrors=errors, externalRequests=network,
+                   cases=cases, directControls=controls, tabDirectControls=tab_controls,
+                   failures=failures, pageErrors=errors, externalRequests=network,
                    developmentOnly=bool(args.focus), inputSHA256=inputs, runtimeVersions=runtime_versions,
                    probeSHA256=inputs["tests/browser_sequence_same_row_headings.ts"],
                    compiledProbeSHA256=compiled_probes,
-                   measurementSHA256=sha256((HEADINGS + DIRECT).encode()).hexdigest(),
+                   measurementSHA256=sha256((HEADINGS + DIRECT + TAB_DIRECT + KEYWORD_GEOMETRY).encode()).hexdigest(),
                    moduleSHA256=modules["after"], baselineModuleSHA256=modules["before"],
                    sourceModuleSHA256={key: value for key, value in inputs.items() if key.startswith("src/")})
     write_json(args.output / f"sequence-same-row-headings-{args.browser}.json", receipt)
-    print(json.dumps(dict(passed=not failures, cases=len(cases), directControls=len(controls), failures=failures), ensure_ascii=False))
+    print(json.dumps(dict(passed=not failures, cases=len(cases), directControls=len(controls),
+                         tabDirectControls=len(tab_controls), failures=failures), ensure_ascii=False))
     return not failures
 
 

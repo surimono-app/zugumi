@@ -10,6 +10,7 @@ from rc40_feature_conditions import TAB_CONTROLS
 from rc40_receipt_common import compare_contacts, sequence_invariants
 from sequence_same_row_contract import validate_same_row_pair
 from sequence_tab_contract import validate_saved_keyword_tabs
+from sequence_keyword_geometry import validate_keyword_geometry
 from verify_rc24 import canonical_svg_signature, compare_sequence_semantics
 
 SAME_ROW_CONTROLS = {
@@ -23,6 +24,14 @@ SAME_ROW_CONTROLS = {
     "late-message-time", "late-lifeline-time", "late-activation-height", "late-heading-paint", "late-root-opacity",
     "late-root-viewshift", "late-root-height", "late-caption-time", "late-message-paint", "late-message-identity",
     "late-marker-paint", "late-caption-patch", "late-root-namespace", "nonfinite-paper",
+}
+SAME_ROW_TAB_CONTROLS = {
+    "available", "idempotent", "missing-heading-marker", "unknown-heading-marker",
+    "ordinary-scale", "paper-width", "paper-height", "nonfinite-paper",
+    "requested-font-floor", "nonfinite-font-floor",
+    "source-mismatch", "actor-alias", "frame-identity", "measurement-failure",
+    "write-failure", "namespace-rollback", "late-caption-contact", "late-message-time",
+    "late-heading-paint",
 }
 TAB_POSITIVES = {"alt-six", "critical-wide", "opt-six", "break-six", "par-six", "nested-short", "nested-repeated", "sibling", "nested-four"}
 
@@ -122,6 +131,67 @@ def provider_budget(row, require):
             "Sequence provider budget changed or was not measured")
 
 
+def validate_same_row_keyword(before, after, root, require):
+    """Bind the remaining scale-0.75 keyword repair to saved physical gutters."""
+    for row in (before, after):
+        require(finite(row.get("fragmentTabInsetPt")) and finite(row.get("keywordSizePt"))
+                and row["keywordSizePt"] > 0 and isinstance(row.get("savedBoxAudit"), dict)
+                and finite(row["savedBoxAudit"].get("fragmentTabInsetPt"))
+                and abs(row["fragmentTabInsetPt"] - row["savedBoxAudit"]["fragmentTabInsetPt"]) < .01,
+                "Same-row keyword clearance is incomplete or differs from the reopened SVG")
+    require(before["fragmentTabInsetPt"] < 0
+            and after["fragmentTabInsetPt"] >= after["keywordSizePt"] * .2 - .02,
+            "Same-row keyword did not clear its reproduced overhang")
+    compare_contacts(before, after, "tabEventContacts", require)
+    measured = validate_keyword_geometry(root, after.get("keywordGeometry"), require)
+    require(abs(measured["minimumInsetPt"] - after["fragmentTabInsetPt"]) < .02
+            and abs(measured["minimumFontPt"] - after["keywordSizePt"]) < .01,
+            "Same-row keyword geometry does not reproduce its measured physical inset or type")
+
+
+def validate_same_row_tab_controls(data, cases, require, read):
+    """Require scope refusals and atomic tab rollback after successful headings."""
+    controls = data.get("tabDirectControls")
+    expected = {theme + "-" + kind: kind for theme in ("sumikei", "benigara") for kind in SAME_ROW_TAB_CONTROLS}
+    require(isinstance(controls, dict) and set(controls) == set(expected),
+            "Same-row keyword transaction controls are incomplete")
+    for name, kind in expected.items():
+        row = controls[name]
+        source = control_source(cases[name.split("-", 1)[0] + "-A5-0.75-auto"]["source"], kind, headings=True)
+        require(isinstance(row, dict) and row.get("kind") == kind and row.get("passed") is True,
+                "Same-row keyword transaction did not pass")
+        require(row.get("source") == source and row.get("sourceSHA256") == sha256(source.encode()).hexdigest(),
+                "Same-row keyword control source differs")
+        require(row.get("setupApplied") is True and finite(row.get("setupTabInsetPx")) and row["setupTabInsetPx"] < 0,
+                "Same-row keyword control did not first reproduce the wrapped-heading overhang")
+        require(row.get("applied") is (kind == "available") and row.get("unchanged") is (kind != "available"),
+                "Same-row keyword control decision differs")
+        require(all(type(row.get(key)) is int and row[key] >= 0 for key in ("trips", "writes")),
+                "Same-row keyword control counters are incomplete")
+        if kind == "idempotent":
+            require(row.get("firstApplied") is True, "Same-row keyword idempotence setup did not apply")
+        if "failure" in kind or kind.startswith("late-") or kind == "namespace-rollback":
+            require(row["trips"] > 0, "Same-row keyword control did not reach its injected fault")
+        roots = {phase: read(row.get(phase + "SVGFile"), row.get(phase + "SVGSHA256"))
+                 for phase in ("before", "after")}
+        require((row["beforeSVGSHA256"] == row["afterSVGSHA256"]) is row["unchanged"],
+                "Same-row keyword restoration differs from saved bytes")
+        if kind in ("available", "idempotent"):
+            tabs = row.get("tabs")
+            require(isinstance(tabs, dict) and tabs.get("count") == 1 and finite(tabs.get("minimumInsetPx"))
+                    and tabs["minimumInsetPx"] >= 3.18 and isinstance(row.get("audit"), dict)
+                    and row["audit"].get("contacts") == [], "Same-row keyword control did not preserve measured clearance")
+            measured = validate_keyword_geometry(roots["after"], row.get("keywordGeometry"), require)
+            require(abs(measured["minimumInsetPx"] - tabs["minimumInsetPx"]) < .02,
+                    "Same-row keyword control geometry differs from its measured inset")
+        if kind == "available":
+            require(row["writes"] > 0 and roots["before"].get("data-zg-sequence-same-row-headings") == "wrapped"
+                    and roots["after"].get("data-zg-sequence-same-row-headings") == "wrapped",
+                    "Same-row keyword control did not repair a completed aligned-heading drawing")
+            require(tab_surroundings(roots["before"]) == tab_surroundings(roots["after"]),
+                    "Same-row keyword control changed surrounding saved geometry or appearance")
+
+
 def validate_same_row(data, cases, roots, require, read):
     for name, pair in cases.items():
         before, after, request = pair["before"], pair["after"], pair["request"]
@@ -143,12 +213,14 @@ def validate_same_row(data, cases, roots, require, read):
                     "Same-row repair did not clear the reproduced six contacts")
             require(isinstance(before.get("eventTimes"), list) and same_json(before["eventTimes"], after.get("eventTimes")),
                     "Same-row repair changed native event times")
+            validate_same_row_keyword(before, after, roots[name]["after"], require)
         if not automatic:
             require(isinstance(before.get("canonicalSHA256"), str) and before["canonicalSHA256"] == after.get("canonicalSHA256"),
                     "Explicit participant heading presentation changed")
     expected = {theme + "-" + kind: kind for theme in ("sumikei", "benigara") for kind in SAME_ROW_CONTROLS}
     transaction_controls(data, expected,
         lambda name: cases[name.split("-", 1)[0] + "-A5-0.75-auto"]["source"], require, read, headings=True)
+    validate_same_row_tab_controls(data, cases, require, read)
 
 
 def validate_tabs(data, cases, roots, require, read):

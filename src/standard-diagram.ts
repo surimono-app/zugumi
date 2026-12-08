@@ -117,7 +117,10 @@ import {
   sequenceParticipantTextSize,
 } from "./native-sequence-participants";
 import { clearSequenceSelfMessageInk } from "./native-sequence-self-clearance";
-import { clearSequenceKeywordTab } from "./native-sequence-tab-clearance";
+import {
+  clearSequenceKeywordTab,
+  clearSequenceWrappedHeadingTab,
+} from "./native-sequence-tab-clearance";
 import {
   measureSequenceTabInsets,
   preferSequenceTabCandidate,
@@ -977,9 +980,18 @@ export async function drawStandardDiagram(
                       );
                     if (!compact && repairSequenceCaptions)
                       compactSequenceHeight(svg, source, paper);
-                    // Ordinary-size tabs keep their established rerender trial.
-                    // Repair only larger native type that trial cannot retain.
-                    if (!refine)
+                    // The successful aligned-heading trial keeps its selected
+                    // layout while clearing a remaining ordinary-size keyword.
+                    // Other ordinary-size tabs retain their rerender trial.
+                    if (
+                      !clearSequenceWrappedHeadingTab(
+                        svg,
+                        source,
+                        paper,
+                        minFontSizePt ?? 8,
+                      ) &&
+                      !refine
+                    )
                       clearSequenceKeywordTab(
                         svg,
                         source,

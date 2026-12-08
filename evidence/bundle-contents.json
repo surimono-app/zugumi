@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "98a0bc4e6e74cc7dde61b18face97f4d0e3b8f961ed3a3e41071e0528a6c60f4",
-      "bytes": 559825,
+      "sha256": "460f48142c8dcf771101f99d1de1943c7ac910549dd1921f80858e86a33f0b42",
+      "bytes": 562392,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -58,6 +58,7 @@
         "src/engines/er-comment-branch-reflow.ts",
         "src/engines/er-cycle-reflow.ts",
         "src/engines/er-four-table-reflow.ts",
+        "src/engines/er-layout-paint.ts",
         "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
@@ -195,8 +196,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "1af831350024903056a7701d5fd960f827d0a81b0fafa91954befa5933bf65d2",
-      "bytes": 559560,
+      "sha256": "95048d8ff590cb6cc85476d45d6fec65d1e080aa61f9097cb5a426adf1fd6b38",
+      "bytes": 562127,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -216,6 +217,7 @@
         "src/engines/er-comment-branch-reflow.ts",
         "src/engines/er-cycle-reflow.ts",
         "src/engines/er-four-table-reflow.ts",
+        "src/engines/er-layout-paint.ts",
         "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
