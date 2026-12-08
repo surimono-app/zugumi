@@ -1,0 +1,52 @@
+{
+  "kind": "rc40-first-exchange-focused-evidence",
+  "version": "0.1.0-rc.40",
+  "sourceCommit": "4f8e538cbe215810b8a81ba5ce8afa6882fc9b22",
+  "sourceTree": "3ee00e69d8b8f051a887e0f1b063e39285527496",
+  "coreSHA256": "29efec05c0d78acf331965f431e9bf357b4d89fd8fd21a56451a1b2cd74b8f9f",
+  "moduleSHA256": "9ca964d915852c89bb5622b9a8a270bd5bd5e659668b6550c8f142f3cea2ad58",
+  "passed": true,
+  "completeAcceptance": false,
+  "fullAcceptanceRequested": false,
+  "focusedStages": 22,
+  "publicConditions": 724,
+  "directControls": 800,
+  "perEngine": {
+    "chromium": {
+      "stages": 11,
+      "publicConditions": 362,
+      "directControls": 400
+    },
+    "webkit": {
+      "stages": 11,
+      "publicConditions": 362,
+      "directControls": 400
+    }
+  },
+  "frozenInputCount": 1625,
+  "sourceInputCount": 1570,
+  "rawSavedFileCount": 3279,
+  "rawAcceptanceSHA256": "249134e56f747e87cd95cb6ae2c4155fb3cd2bf23958976bc2cefb4a62c91e17",
+  "selectedBeforeAfterPairs": 32,
+  "selectedSVGs": 64,
+  "selectedPNGs": 32,
+  "openedPNGs": 26,
+  "sourceChecks": {
+    "bunTests": 919,
+    "bunAssertions": 21140,
+    "relatedPythonMethods": 107,
+    "currentPythonSelection": 989,
+    "historicalPythonExclusions": 47,
+    "fullPythonSelectionExecuted": false,
+    "lintPassed": true,
+    "typecheckPassed": true,
+    "fullBuildAndBundleAuditPassed": true
+  },
+  "publicationScope": "Unaccepted work branch only; main, complete release acceptance, proof PDFs and the shared Site remain second-exchange work.",
+  "supplementaryDiagnosis": {
+    "sameCore": true,
+    "savedKeywordGateReplays": 6,
+    "erPublicRequests": 12,
+    "scope": "Supplementary observations, separate from the 724 public focus conditions. No new production layout is accepted from these probes."
+  }
+}

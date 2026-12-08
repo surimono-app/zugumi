@@ -1,0 +1,988 @@
+{
+  "analysisMode": "saved-svg gate replay; not a public-render acceptance test",
+  "receipt": "/workspace/library-files/zugumi-work-17563442bbde/results/final-focused-3/sequence-nested-keyword-tabs/chromium/sequence-nested-keyword-tabs-chromium.json",
+  "receiptSHA256": "ae1beae5516ea43d0cd97cbea5a9955e31d97651762ba71ef7d243705599001e",
+  "coreSHA256": "29efec05c0d78acf331965f431e9bf357b4d89fd8fd21a56451a1b2cd74b8f9f",
+  "sourceInputSHA256": {
+    "tests/inspect_sequence_nested_keyword_tabs.py": "e2712f58b4799829dba08831d2485faa62fc6eb29b4d613a87d99e877702ca67",
+    "tests/browser_sequence_keyword_tabs.ts": "2d2bd393315c59b6c6c4b9abbc7ba5e0107da734f9dde26f6bb3b45445d18dbc",
+    "tests/browser_native_readability.ts": "4ef98f9874293caeb5cf394b133b4d89a18b607900014805569443c3923e86f2",
+    "tests/browser_sequence_participants.ts": "694b3b5f604cf27020cd2660383ae86152d370267a957e2c450dac4e981d9457",
+    "src/native-sequence-tab-clearance.ts": "392fda63f4943de4a18ab7ec40e0557846cafbd9413a12e400f0efd8c7d132c3",
+    "src/native-sequence-participants.ts": "db9e393257708815850152938a08cc82c443ae3fe1feebd54269decca82c5d10",
+    "src/native-sequence-tabs.ts": "0e88c2a9b1bdcc813b437897b81c0e6ad37f6f48a17c512713ff4091f057820f",
+    "src/native-sequence-message-clearance.ts": "65e41d89674e5da415eefb73fb9136c8cd0f89df094e51630591b3ea7675b369",
+    "src/native-sequence-self-clearance.ts": "e5be52a039dd72c39aab641b234851ab612254099f9d04d5cb428ddd009e7c90",
+    "src/native-sequence-height.ts": "e2ad026a4abedec48e4cda1de0dc2feb2caec26ca7c04be452266aab2530e922",
+    "src/native-sequence-caption-ink.ts": "f96200ee991cebc97baaee0194bf71292645f580446a0dd32ec3c4dfeb6de792",
+    "src/standard-diagram.ts": "946c787fed8eb2afeb4a163a4399d141364a0c0e24d59944b11992e2d35d406e",
+    "scripts/browser_env.py": "42f4ca11efd2f91a7ebd3f00e72e4ad46d62153a4232095b76089c877af565dd",
+    "tests/inspect_sequence_participant_wrap.py": "71680c52bca0f8094ffdfcce3c059d68192abf7003425d21a19c26db6590737b",
+    "tests/inspect_sequence_tab_padding.py": "7305df0e16923a7fb26cc3248be40aabf2c6f1782dbe8009f6591fbd5ec62203",
+    "tests/sequence_keyword_measurement.py": "c6e20572c7085117995f588e946e9ba331c855628447b57fac4521a9e119e7af",
+    "scripts/sequence_keyword_geometry.py": "efa56aa91a0dc098af6566b7d9b128cd21a19686abc2d8d484dec1843b758480",
+    "scripts/sequence_tab_contract.py": "5bca8c96808c85dc5afb0b241bb0bd0e6acdde053a54b4dabed8c268190ec74b",
+    "tests/inspect_sequence_lanes.py": "8c835fdf8fd189b37f5f74cef813b6882d8d63e01c991c91ca175830dbba8f3d",
+    "tests/inspect_native_refinements.py": "ddab4e5c17379c80fad2d752d6c822ef663f6dd1724ed6acf49ccc281d0155f5",
+    "tests/inspect_sequence_fragments.py": "bc9930867adea822b3045d20ee8726057fcdfd1f12f1eaa2ed299cde25791db5",
+    "tests/inspect_native_label_readability.py": "becd4512a31a3e0dd31520c9c898b60c667af2a572994ef5d028e3d604f984c3",
+    "tests/inspect_sequence_caption_replies.py": "ea7bf87d2a5b30d2da7b493868e4c918d7cd20445091558b6dc963ebf6ad422f",
+    "tests/inspect_sequence_self_label_clearance.py": "4e72d62619e27a6089ec62e036899357d9ef1520da6d3d154bad4f2454c2d325",
+    "scripts/verify_rc24.py": "13310690eaf478d4453800cab4646a11c91e708168a70015a68eeb46d90b3254",
+    "fixtures/sequence-caption-cases/seq-caption-alt-six.mmd": "66f7cc6a22a97d88693a090ffe3078d01f58701d120bdb193c66cc82ebc23328",
+    "fixtures/rc40-sequence-tab-cases/critical-wide.mmd": "8599b70936bde059636654698550238609e08757fbccca9443a5848f55f67873",
+    "fixtures/rc40-sequence-tab-cases/opt-six.mmd": "5dadb33cb68ae5a6fdda582f693ea4e91d4badf211dce17a9b3761e7909ed92c",
+    "fixtures/rc40-sequence-tab-cases/break-six.mmd": "91fbe5c1c62736ca533a1e22941d28a1c94ade3077c330548c1cfb08b58171ad",
+    "fixtures/rc40-sequence-tab-cases/par-six.mmd": "4cae11b6e8ad9c3292c6f8898cb7192813c6888112d129a4df3f28e671072f6f",
+    "fixtures/rc40-sequence-tab-cases/nested-short.mmd": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+    "fixtures/rc40-sequence-tab-cases/nested-four.mmd": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+    "fixtures/rc40-sequence-tab-cases/nested-repeated.mmd": "ee844aadde33b8e0fa6bd9cbb12355d5e1e179e3575937f851db7a597ab6ec04",
+    "fixtures/rc40-sequence-tab-cases/sibling.mmd": "bd627e761471197884aff30faf84abab97a33c53b9c624cd4de27d352e956d7e",
+    "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+    "fixtures/rc40-sequence-tab-cases/nested-triple.mmd": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+    "fixtures/sequence-caption-cases/seq-caption-critical-six.mmd": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e"
+  },
+  "sourceCheckout": "/workspace/library-files/zugumi-work-17563442bbde/zugumi",
+  "sourceCommit": "4f8e538cbe215810b8a81ba5ce8afa6882fc9b22",
+  "resolvedProbeImports": {
+    "zugumi-source/native-sequence-caption-ink": {
+      "sourceFile": "src/native-sequence-caption-ink.ts",
+      "sourceSHA256": "f96200ee991cebc97baaee0194bf71292645f580446a0dd32ec3c4dfeb6de792"
+    },
+    "zugumi-source/native-sequence-participants": {
+      "sourceFile": "src/native-sequence-participants.ts",
+      "sourceSHA256": "db9e393257708815850152938a08cc82c443ae3fe1feebd54269decca82c5d10"
+    },
+    "zugumi-source/native-sequence-self-clearance": {
+      "sourceFile": "src/native-sequence-self-clearance.ts",
+      "sourceSHA256": "e5be52a039dd72c39aab641b234851ab612254099f9d04d5cb428ddd009e7c90"
+    },
+    "zugumi-source/native-sequence-tab-clearance": {
+      "sourceFile": "src/native-sequence-tab-clearance.ts",
+      "sourceSHA256": "392fda63f4943de4a18ab7ec40e0557846cafbd9413a12e400f0efd8c7d132c3"
+    },
+    "zugumi-source/native-sequence-tabs": {
+      "sourceFile": "src/native-sequence-tabs.ts",
+      "sourceSHA256": "0e88c2a9b1bdcc813b437897b81c0e6ad37f6f48a17c512713ff4091f057820f"
+    },
+    "zugumi-source/paper": {
+      "sourceFile": "src/paper/index.ts",
+      "sourceSHA256": "716b4363fa45e40bb344f26bc0ac42128c48a9b6e5a45936a03bfcd8eaa117dd"
+    }
+  },
+  "probeSourceSHA256": "40e5cd6287ab56382872a57a18a6a59ba7bafc1df80dde1b9b67b705df307def",
+  "probeBundleSHA256": "35c8da00148239102066dd8fb432642435aaad94c5594b6dc5ddb581510c6c9e",
+  "producerSHA256": "7e67381f0028ff2924f81a915510c922e9fdb1a8f1183c75ffde861bc0e446bd",
+  "browser": "chromium",
+  "cases": {
+    "nested-triple-control-sumikei-A4-auto": {
+      "analysisMode": "saved-svg gate replay; not a trace of public candidate construction",
+      "ordinarySizePx": 12,
+      "paper": {
+        "widthPt": 510.23622047244095,
+        "heightPt": 756.8503937007874,
+        "plannedScale": 1
+      },
+      "viewport": {
+        "x": -14,
+        "y": -12,
+        "width": 602,
+        "height": 577
+      },
+      "nativeSizePt": {
+        "width": 451.5,
+        "height": 432.75
+      },
+      "parsedFrames": [
+        {
+          "id": "i10",
+          "kind": "loop",
+          "conditions": [
+            "processing"
+          ]
+        },
+        {
+          "id": "i8",
+          "kind": "opt",
+          "conditions": [
+            "ready"
+          ]
+        },
+        {
+          "id": "i7",
+          "kind": "critical",
+          "conditions": [
+            "ready"
+          ]
+        }
+      ],
+      "before": {
+        "tabs": {
+          "signature": "[\"i10:loop\",\"i7:critical\",\"i8:opt\"]",
+          "count": 3,
+          "minimumInsetPx": -9.275000000000006,
+          "ink": {
+            "signature": "{\"messages\":[{\"id\":\"i0\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P5\",\"text\":\"start\",\"active\":0,\"frames\":[]},{\"id\":\"i2\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P5\",\"text\":\"audit\",\"active\":0,\"frames\":[{\"id\":\"i10\",\"branch\":0}]},{\"id\":\"i5\",\"from\":\"P1\",\"arrow\":\"->>\",\"to\":\"P2\",\"text\":\"verify\",\"active\":0,\"frames\":[{\"id\":\"i10\",\"branch\":0},{\"id\":\"i8\",\"branch\":0},{\"id\":\"i7\",\"branch\":0}]},{\"id\":\"i6\",\"from\":\"P2\",\"arrow\":\"-->>\",\"to\":\"P1\",\"text\":\"result\",\"active\":0,\"frames\":[{\"id\":\"i10\",\"branch\":0},{\"id\":\"i8\",\"branch\":0},{\"id\":\"i7\",\"branch\":0}]},{\"id\":\"i9\",\"from\":\"P5\",\"arrow\":\"-->>\",\"to\":\"P0\",\"text\":\"checked\",\"active\":0,\"frames\":[{\"id\":\"i10\",\"branch\":0}]}],\"frameMembers\":[[\"i10\",[\"P0\",\"P1\",\"P2\",\"P3\",\"P4\",\"P5\"]],[\"i7\",[\"P1\",\"P2\"]],[\"i8\",[\"P1\",\"P2\"]]],\"activations\":[],\"markers\":[[\"[\\\"message\\\",\\\"i0\\\",\\\"P0\\\",\\\"P5\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i2\\\",\\\"P0\\\",\\\"P5\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i5\\\",\\\"P1\\\",\\\"P2\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i6\\\",\\\"P2\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i9\\\",\\\"P5\\\",\\\"P0\\\"]\",\"marker-end\"]]}",
+            "contacts": []
+          }
+        },
+        "frameContacts": [
+          "[[\"i10\",\"keyword\",0],[\"i10\",\"border\",0]]",
+          "[[\"i10\",\"tab\",0],[\"i10\",\"border\",0]]",
+          "[[\"i10\",\"tab\",0],[\"i10\",\"border\",3]]",
+          "[[\"i7\",\"keyword\",0],[\"i7\",\"border\",0]]",
+          "[[\"i7\",\"keyword\",0],[\"i7\",\"border\",3]]",
+          "[[\"i7\",\"tab\",0],[\"i7\",\"border\",0]]",
+          "[[\"i7\",\"tab\",0],[\"i7\",\"border\",3]]",
+          "[[\"i8\",\"keyword\",0],[\"i8\",\"border\",0]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",0]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",3]]"
+        ],
+        "captionsClear": true,
+        "captionPairs": [],
+        "keywords": [
+          {
+            "frame": "i7",
+            "text": "critical",
+            "sizePx": 16,
+            "box": {
+              "left": 128.625,
+              "right": 179.375,
+              "top": 284.34375,
+              "bottom": 308.34375
+            }
+          },
+          {
+            "frame": "i8",
+            "text": "opt",
+            "sizePx": 16,
+            "box": {
+              "left": 131.3203125,
+              "right": 156.6796875,
+              "top": 211.34375,
+              "bottom": 235.34375
+            }
+          },
+          {
+            "frame": "i10",
+            "text": "loop",
+            "sizePx": 16,
+            "box": {
+              "left": 39.0703125,
+              "right": 73.00634765625,
+              "top": 104.34375,
+              "bottom": 128.34375
+            }
+          }
+        ],
+        "polygons": [
+          {
+            "frame": "i7",
+            "points": "129,286 179,286 179,299 170.6,306 129,306",
+            "box": {
+              "left": 128.5,
+              "right": 179.5,
+              "top": 285.5,
+              "bottom": 306.5
+            }
+          },
+          {
+            "frame": "i8",
+            "points": "119,213 169,213 169,226 160.6,233 119,233",
+            "box": {
+              "left": 118.5,
+              "right": 169.5,
+              "top": 212.5,
+              "bottom": 233.5
+            }
+          },
+          {
+            "frame": "i10",
+            "points": "31,106 81,106 81,119 72.6,126 31,126",
+            "box": {
+              "left": 30.5,
+              "right": 81.5,
+              "top": 105.5,
+              "bottom": 126.5
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "tabs": {
+          "signature": "[\"i10:loop\",\"i7:critical\",\"i8:opt\"]",
+          "count": 3,
+          "minimumInsetPx": 4,
+          "ink": {
+            "signature": "{\"messages\":[{\"id\":\"i0\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P5\",\"text\":\"start\",\"active\":0,\"frames\":[]},{\"id\":\"i2\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P5\",\"text\":\"audit\",\"active\":0,\"frames\":[{\"id\":\"i10\",\"branch\":0}]},{\"id\":\"i5\",\"from\":\"P1\",\"arrow\":\"->>\",\"to\":\"P2\",\"text\":\"verify\",\"active\":0,\"frames\":[{\"id\":\"i10\",\"branch\":0},{\"id\":\"i8\",\"branch\":0},{\"id\":\"i7\",\"branch\":0}]},{\"id\":\"i6\",\"from\":\"P2\",\"arrow\":\"-->>\",\"to\":\"P1\",\"text\":\"result\",\"active\":0,\"frames\":[{\"id\":\"i10\",\"branch\":0},{\"id\":\"i8\",\"branch\":0},{\"id\":\"i7\",\"branch\":0}]},{\"id\":\"i9\",\"from\":\"P5\",\"arrow\":\"-->>\",\"to\":\"P0\",\"text\":\"checked\",\"active\":0,\"frames\":[{\"id\":\"i10\",\"branch\":0}]}],\"frameMembers\":[[\"i10\",[\"P0\",\"P1\",\"P2\",\"P3\",\"P4\",\"P5\"]],[\"i7\",[\"P1\",\"P2\"]],[\"i8\",[\"P1\",\"P2\"]]],\"activations\":[],\"markers\":[[\"[\\\"message\\\",\\\"i0\\\",\\\"P0\\\",\\\"P5\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i2\\\",\\\"P0\\\",\\\"P5\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i5\\\",\\\"P1\\\",\\\"P2\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i6\\\",\\\"P2\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i9\\\",\\\"P5\\\",\\\"P0\\\"]\",\"marker-end\"]]}",
+            "contacts": []
+          }
+        },
+        "frameContacts": [
+          "[[\"i10\",\"tab\",0],[\"i10\",\"border\",0]]",
+          "[[\"i10\",\"tab\",0],[\"i10\",\"border\",3]]",
+          "[[\"i7\",\"tab\",0],[\"i7\",\"border\",0]]",
+          "[[\"i7\",\"tab\",0],[\"i7\",\"border\",3]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",0]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",3]]"
+        ],
+        "captionsClear": false,
+        "captionPairs": [
+          {
+            "caption": {
+              "index": 0,
+              "frame": "i7",
+              "tag": "rect",
+              "class": null,
+              "text": null,
+              "box": {
+                "left": 184.24282836914062,
+                "right": 238.97720336914062,
+                "top": 288,
+                "bottom": 314
+              }
+            },
+            "obstacle": {
+              "index": 4,
+              "frame": "i7",
+              "tag": "polygon",
+              "class": "labelBox",
+              "text": null,
+              "box": {
+                "left": 128.5,
+                "right": 197.64999389648438,
+                "top": 285.5,
+                "bottom": 319.5
+              }
+            }
+          },
+          {
+            "caption": {
+              "index": 1,
+              "frame": "i7",
+              "tag": "text",
+              "class": "loopText",
+              "text": "[ready]",
+              "box": {
+                "left": 185.24282836914062,
+                "right": 237.97720336914062,
+                "top": 289,
+                "bottom": 313
+              }
+            },
+            "obstacle": {
+              "index": 4,
+              "frame": "i7",
+              "tag": "polygon",
+              "class": "labelBox",
+              "text": null,
+              "box": {
+                "left": 128.5,
+                "right": 197.64999389648438,
+                "top": 285.5,
+                "bottom": 319.5
+              }
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "frame": "i7",
+            "text": "critical",
+            "sizePx": 16,
+            "box": {
+              "left": 133.5,
+              "right": 184.25,
+              "top": 290.5,
+              "bottom": 314.5
+            }
+          },
+          {
+            "frame": "i8",
+            "text": "opt",
+            "sizePx": 16,
+            "box": {
+              "left": 127.12031555175781,
+              "right": 152.4796905517578,
+              "top": 217.5,
+              "bottom": 241.5
+            }
+          },
+          {
+            "frame": "i10",
+            "text": "loop",
+            "sizePx": 16,
+            "box": {
+              "left": 35.5,
+              "right": 69.43603515625,
+              "top": 110.5,
+              "bottom": 134.5
+            }
+          }
+        ],
+        "polygons": [
+          {
+            "frame": "i7",
+            "points": "129 286 197.15 286 197.15 312 188.75 319 129 319",
+            "box": {
+              "left": 128.5,
+              "right": 197.64999389648438,
+              "top": 285.5,
+              "bottom": 319.5
+            }
+          },
+          {
+            "frame": "i8",
+            "points": "119 213 169 213 169 239 160.6 246 119 246",
+            "box": {
+              "left": 118.5,
+              "right": 169.5,
+              "top": 212.5,
+              "bottom": 246.5
+            }
+          },
+          {
+            "frame": "i10",
+            "points": "31 106 82.33603515625 106 82.33603515625 132 73.93603515625 139 31 139",
+            "box": {
+              "left": 30.5,
+              "right": 82.8360366821289,
+              "top": 105.5,
+              "bottom": 139.5
+            }
+          }
+        ]
+      },
+      "gates": [
+        {
+          "predicate": "source.length <= 8192",
+          "pass": true
+        },
+        {
+          "predicate": "source frame count is 1..32",
+          "pass": true
+        },
+        {
+          "predicate": "native viewport fits paper for non-loop or multiple frames",
+          "pass": true
+        },
+        {
+          "predicate": "measured tab count matches source",
+          "pass": true
+        },
+        {
+          "predicate": "at least one keyword has negative inset",
+          "pass": true
+        },
+        {
+          "predicate": "event ink is measurable",
+          "pass": true
+        },
+        {
+          "predicate": "captions clear before tab fitting",
+          "pass": true
+        },
+        {
+          "predicate": "every keyword is larger than ordinarySizePx + 0.2",
+          "pass": true
+        },
+        {
+          "predicate": "frame topology and ownership are measurable",
+          "pass": true
+        },
+        {
+          "predicate": "fitSequenceRetainedTextBoxes(tabs) succeeds",
+          "pass": true
+        },
+        {
+          "predicate": "sequenceTabClearanceAdmitted(before, after, maxSize * 0.2)",
+          "pass": true
+        },
+        {
+          "predicate": "no new frame contacts",
+          "pass": true
+        },
+        {
+          "predicate": "captions clear after tab fitting",
+          "pass": false
+        },
+        {
+          "predicate": "all non-tab surroundings remain exact",
+          "pass": true
+        }
+      ],
+      "firstRejectedPredicate": "captions clear after tab fitting",
+      "newEventContacts": [],
+      "newFrameContacts": [],
+      "retainedBoxes": true,
+      "applied": false,
+      "transactionUnchanged": true,
+      "transactionMatchesCandidate": false,
+      "candidateSvgFile": "nested-triple-control-sumikei-A4-auto-diagnostic-candidate.svg",
+      "candidateSvgSHA256": "10ee3da9ea95f1f5aa5f4e39a463aac52b80404f28141b3d813292a2a2e050aa",
+      "transactionSvgFile": "nested-triple-control-sumikei-A4-auto-transaction.svg",
+      "transactionSvgSHA256": "6eb37cefef529a4fd524363d9b90f1f15bb29ffb3c9eee26b02d0ab45fdb8d83",
+      "inputSvgFile": "/workspace/library-files/zugumi-work-17563442bbde/results/final-focused-3/sequence-nested-keyword-tabs/chromium/svg/nested-triple-control-sumikei-A4-auto-after.svg",
+      "inputSvgSHA256": "993642e23309b15b9df20a0d68f3e9d70f405b8fdf84229d4fc68a93c2ac7313",
+      "selectedPublicProfile": "compact",
+      "publicTrials": [
+        {
+          "strategy": "standard",
+          "selected": false,
+          "rendered": true,
+          "widthPt": 622.5,
+          "heightPt": 402,
+          "fitsAtPlannedScale": false,
+          "fitSmallestTextPt": 9.83587894886633,
+          "outsideLabels": 0,
+          "overlappingLabels": 0,
+          "overfullLabels": 0,
+          "wordSplits": 0,
+          "stackedLabels": 0
+        },
+        {
+          "strategy": "compact",
+          "selected": true,
+          "rendered": true,
+          "widthPt": 451.5,
+          "heightPt": 432.75,
+          "fitsAtPlannedScale": true,
+          "fitSmallestTextPt": 12,
+          "outsideLabels": 0,
+          "overlappingLabels": 0,
+          "overfullLabels": 0,
+          "wordSplits": 0,
+          "stackedLabels": 0
+        }
+      ]
+    },
+    "critical-narrow-control-sumikei-A4-auto": {
+      "analysisMode": "saved-svg gate replay; not a trace of public candidate construction",
+      "ordinarySizePx": 12,
+      "paper": {
+        "widthPt": 510.23622047244095,
+        "heightPt": 756.8503937007874,
+        "plannedScale": 1
+      },
+      "viewport": {
+        "x": -14,
+        "y": -12,
+        "width": 655.0963134765625,
+        "height": 610.2000122070312
+      },
+      "nativeSizePt": {
+        "width": 491.3222351074219,
+        "height": 457.65000915527344
+      },
+      "parsedFrames": [
+        {
+          "id": "i8",
+          "kind": "critical",
+          "conditions": [
+            "ReservationService is ready",
+            "ReconciliationService is ready"
+          ]
+        }
+      ],
+      "before": {
+        "tabs": {
+          "signature": "[\"i8:critical\"]",
+          "count": 1,
+          "minimumInsetPx": -9.24426879882813,
+          "ink": {
+            "signature": "{\"messages\":[{\"id\":\"i0\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P1\",\"text\":\"check\",\"active\":0,\"frames\":[]},{\"id\":\"i3\",\"from\":\"P1\",\"arrow\":\"->>\",\"to\":\"P2\",\"text\":\"reserve\",\"active\":1,\"frames\":[{\"id\":\"i8\",\"branch\":0}]},{\"id\":\"i4\",\"from\":\"P2\",\"arrow\":\"-->>\",\"to\":\"P1\",\"text\":\"result\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0}]},{\"id\":\"i6\",\"from\":\"P1\",\"arrow\":\"->>\",\"to\":\"P2\",\"text\":\"repair\",\"active\":1,\"frames\":[{\"id\":\"i8\",\"branch\":1}]},{\"id\":\"i7\",\"from\":\"P2\",\"arrow\":\"-->>\",\"to\":\"P1\",\"text\":\"result\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":1}]},{\"id\":\"i10\",\"from\":\"P1\",\"arrow\":\"-->>\",\"to\":\"P0\",\"text\":\"complete\",\"active\":0,\"frames\":[]}],\"frameMembers\":[[\"i8\",[\"P1\",\"P2\"]]],\"activations\":[\"[\\\"activation\\\",0,\\\"i1\\\",\\\"i9\\\",\\\"P1\\\",0]\"],\"markers\":[[\"[\\\"message\\\",\\\"i0\\\",\\\"P0\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i3\\\",\\\"P1\\\",\\\"P2\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i4\\\",\\\"P2\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i6\\\",\\\"P1\\\",\\\"P2\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i7\\\",\\\"P2\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i10\\\",\\\"P1\\\",\\\"P0\\\"]\",\"marker-end\"]]}",
+            "contacts": [
+              "[\"i8\",\"[\\\"activation\\\",0,\\\"i1\\\",\\\"i9\\\",\\\"P1\\\",0]\"]"
+            ]
+          }
+        },
+        "frameContacts": [
+          "[[\"i8\",\"keyword\",0],[\"i8\",\"border\",0]]",
+          "[[\"i8\",\"keyword\",0],[\"i8\",\"border\",3]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",0]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",3]]"
+        ],
+        "captionsClear": true,
+        "captionPairs": [],
+        "keywords": [
+          {
+            "frame": "i8",
+            "text": "critical",
+            "sizePx": 16,
+            "box": {
+              "left": 114.65573120117188,
+              "right": 165.34426879882812,
+              "top": 104.34344482421875,
+              "bottom": 128.34393692016602
+            }
+          }
+        ],
+        "polygons": [
+          {
+            "frame": "i8",
+            "points": "115 106 165 106 165 119 156.6 126 115 126",
+            "box": {
+              "left": 114.5,
+              "right": 165.5,
+              "top": 105.5,
+              "bottom": 126.5
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "tabs": {
+          "signature": "[\"i8:critical\"]",
+          "count": 1,
+          "minimumInsetPx": 3.9999923706054688,
+          "ink": {
+            "signature": "{\"messages\":[{\"id\":\"i0\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P1\",\"text\":\"check\",\"active\":0,\"frames\":[]},{\"id\":\"i3\",\"from\":\"P1\",\"arrow\":\"->>\",\"to\":\"P2\",\"text\":\"reserve\",\"active\":1,\"frames\":[{\"id\":\"i8\",\"branch\":0}]},{\"id\":\"i4\",\"from\":\"P2\",\"arrow\":\"-->>\",\"to\":\"P1\",\"text\":\"result\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0}]},{\"id\":\"i6\",\"from\":\"P1\",\"arrow\":\"->>\",\"to\":\"P2\",\"text\":\"repair\",\"active\":1,\"frames\":[{\"id\":\"i8\",\"branch\":1}]},{\"id\":\"i7\",\"from\":\"P2\",\"arrow\":\"-->>\",\"to\":\"P1\",\"text\":\"result\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":1}]},{\"id\":\"i10\",\"from\":\"P1\",\"arrow\":\"-->>\",\"to\":\"P0\",\"text\":\"complete\",\"active\":0,\"frames\":[]}],\"frameMembers\":[[\"i8\",[\"P1\",\"P2\"]]],\"activations\":[\"[\\\"activation\\\",0,\\\"i1\\\",\\\"i9\\\",\\\"P1\\\",0]\"],\"markers\":[[\"[\\\"message\\\",\\\"i0\\\",\\\"P0\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i3\\\",\\\"P1\\\",\\\"P2\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i4\\\",\\\"P2\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i6\\\",\\\"P1\\\",\\\"P2\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i7\\\",\\\"P2\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i10\\\",\\\"P1\\\",\\\"P0\\\"]\",\"marker-end\"]]}",
+            "contacts": [
+              "[\"i8\",\"[\\\"activation\\\",0,\\\"i1\\\",\\\"i9\\\",\\\"P1\\\",0]\"]"
+            ]
+          }
+        },
+        "frameContacts": [
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",0]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",3]]"
+        ],
+        "captionsClear": false,
+        "captionPairs": [
+          {
+            "caption": {
+              "index": 0,
+              "frame": "i8",
+              "tag": "text",
+              "class": "loopText",
+              "text": "[ReservationService",
+              "box": {
+                "left": 171.3154296875,
+                "right": 319.6854705810547,
+                "top": 108.31645965576172,
+                "bottom": 132.31695175170898
+              }
+            },
+            "obstacle": {
+              "index": 6,
+              "frame": "i8",
+              "tag": "polygon",
+              "class": "labelBox",
+              "text": null,
+              "box": {
+                "left": 114.5,
+                "right": 183.58853149414062,
+                "top": 105.5,
+                "bottom": 139.50048828125
+              }
+            }
+          }
+        ],
+        "keywords": [
+          {
+            "frame": "i8",
+            "text": "critical",
+            "sizePx": 16,
+            "box": {
+              "left": 119.49999237060547,
+              "right": 170.18852996826172,
+              "top": 110.50000762939453,
+              "bottom": 134.5004997253418
+            }
+          }
+        ],
+        "polygons": [
+          {
+            "frame": "i8",
+            "points": "115 106 183.08853759765626 106 183.08853759765626 132.00049209594727 174.68853759765625 139.00049209594727 115 139.00049209594727",
+            "box": {
+              "left": 114.5,
+              "right": 183.58853149414062,
+              "top": 105.5,
+              "bottom": 139.50048828125
+            }
+          }
+        ]
+      },
+      "gates": [
+        {
+          "predicate": "source.length <= 8192",
+          "pass": true
+        },
+        {
+          "predicate": "source frame count is 1..32",
+          "pass": true
+        },
+        {
+          "predicate": "native viewport fits paper for non-loop or multiple frames",
+          "pass": true
+        },
+        {
+          "predicate": "measured tab count matches source",
+          "pass": true
+        },
+        {
+          "predicate": "at least one keyword has negative inset",
+          "pass": true
+        },
+        {
+          "predicate": "event ink is measurable",
+          "pass": true
+        },
+        {
+          "predicate": "captions clear before tab fitting",
+          "pass": true
+        },
+        {
+          "predicate": "every keyword is larger than ordinarySizePx + 0.2",
+          "pass": true
+        },
+        {
+          "predicate": "frame topology and ownership are measurable",
+          "pass": true
+        },
+        {
+          "predicate": "fitSequenceRetainedTextBoxes(tabs) succeeds",
+          "pass": true
+        },
+        {
+          "predicate": "sequenceTabClearanceAdmitted(before, after, maxSize * 0.2)",
+          "pass": true
+        },
+        {
+          "predicate": "no new frame contacts",
+          "pass": true
+        },
+        {
+          "predicate": "captions clear after tab fitting",
+          "pass": false
+        },
+        {
+          "predicate": "all non-tab surroundings remain exact",
+          "pass": true
+        }
+      ],
+      "firstRejectedPredicate": "captions clear after tab fitting",
+      "newEventContacts": [],
+      "newFrameContacts": [],
+      "retainedBoxes": true,
+      "applied": false,
+      "transactionUnchanged": true,
+      "transactionMatchesCandidate": false,
+      "candidateSvgFile": "critical-narrow-control-sumikei-A4-auto-diagnostic-candidate.svg",
+      "candidateSvgSHA256": "8a174678505be0d6404efa40eb0d9cf1dafb00ec5908a04bab73fcce43d9faa5",
+      "transactionSvgFile": "critical-narrow-control-sumikei-A4-auto-transaction.svg",
+      "transactionSvgSHA256": "a1a198454bd5f6b3523cf59b6bec5c9e5f0d8232dea58616c032125dae288f6f",
+      "inputSvgFile": "/workspace/library-files/zugumi-work-17563442bbde/results/final-focused-3/sequence-nested-keyword-tabs/chromium/svg/critical-narrow-control-sumikei-A4-auto-after.svg",
+      "inputSvgSHA256": "ab12da239e59220015c9bef3919c27183c438769154a25e98ee611114091337c",
+      "selectedPublicProfile": "compact",
+      "publicTrials": [
+        {
+          "strategy": "standard",
+          "selected": false,
+          "rendered": true,
+          "widthPt": 622.5,
+          "heightPt": 465.75,
+          "fitsAtPlannedScale": false,
+          "fitSmallestTextPt": 9.83587894886633,
+          "outsideLabels": 0,
+          "overlappingLabels": 0,
+          "overfullLabels": 0,
+          "wordSplits": 0,
+          "stackedLabels": 0
+        },
+        {
+          "strategy": "compact",
+          "selected": true,
+          "rendered": true,
+          "widthPt": 491.3222351074219,
+          "heightPt": 457.65000915527344,
+          "fitsAtPlannedScale": true,
+          "fitSmallestTextPt": 12,
+          "outsideLabels": 0,
+          "overlappingLabels": 0,
+          "overfullLabels": 0,
+          "wordSplits": 0,
+          "stackedLabels": 0
+        }
+      ]
+    },
+    "nested-four-sumikei-A4-auto": {
+      "analysisMode": "saved-svg gate replay; not a trace of public candidate construction",
+      "ordinarySizePx": 12,
+      "paper": {
+        "widthPt": 510.23622047244095,
+        "heightPt": 756.8503937007874,
+        "plannedScale": 1
+      },
+      "viewport": {
+        "x": -14,
+        "y": -12,
+        "width": 554,
+        "height": 477
+      },
+      "nativeSizePt": {
+        "width": 415.5,
+        "height": 357.75
+      },
+      "parsedFrames": [
+        {
+          "id": "i8",
+          "kind": "loop",
+          "conditions": [
+            "processing"
+          ]
+        },
+        {
+          "id": "i6",
+          "kind": "opt",
+          "conditions": [
+            "ready"
+          ]
+        }
+      ],
+      "before": {
+        "tabs": {
+          "signature": "[\"i6:opt\",\"i8:loop\"]",
+          "count": 2,
+          "minimumInsetPx": 4,
+          "ink": {
+            "signature": "{\"messages\":[{\"id\":\"i0\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P3\",\"text\":\"start\",\"active\":0,\"frames\":[]},{\"id\":\"i2\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P3\",\"text\":\"audit\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0}]},{\"id\":\"i4\",\"from\":\"P1\",\"arrow\":\"->>\",\"to\":\"P2\",\"text\":\"verify\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0},{\"id\":\"i6\",\"branch\":0}]},{\"id\":\"i5\",\"from\":\"P2\",\"arrow\":\"-->>\",\"to\":\"P1\",\"text\":\"result\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0},{\"id\":\"i6\",\"branch\":0}]},{\"id\":\"i7\",\"from\":\"P3\",\"arrow\":\"-->>\",\"to\":\"P0\",\"text\":\"checked\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0}]}],\"frameMembers\":[[\"i6\",[\"P1\",\"P2\"]],[\"i8\",[\"P0\",\"P1\",\"P2\",\"P3\"]]],\"activations\":[],\"markers\":[[\"[\\\"message\\\",\\\"i0\\\",\\\"P0\\\",\\\"P3\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i2\\\",\\\"P0\\\",\\\"P3\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i4\\\",\\\"P1\\\",\\\"P2\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i5\\\",\\\"P2\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i7\\\",\\\"P3\\\",\\\"P0\\\"]\",\"marker-end\"]]}",
+            "contacts": []
+          }
+        },
+        "frameContacts": [
+          "[[\"i6\",\"tab\",0],[\"i6\",\"border\",0]]",
+          "[[\"i6\",\"tab\",0],[\"i6\",\"border\",3]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",0]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",3]]"
+        ],
+        "captionsClear": true,
+        "captionPairs": [],
+        "keywords": [
+          {
+            "frame": "i6",
+            "text": "opt",
+            "sizePx": 16,
+            "box": {
+              "left": 191.1203155517578,
+              "right": 216.4796905517578,
+              "top": 224.5,
+              "bottom": 248.5
+            }
+          },
+          {
+            "frame": "i8",
+            "text": "loop",
+            "sizePx": 16,
+            "box": {
+              "left": 49.5,
+              "right": 83.43603515625,
+              "top": 117.5,
+              "bottom": 141.5
+            }
+          }
+        ],
+        "polygons": [
+          {
+            "frame": "i6",
+            "points": "183 220 233 220 233 246 224.6 253 183 253",
+            "box": {
+              "left": 182.5,
+              "right": 233.5,
+              "top": 219.5,
+              "bottom": 253.5
+            }
+          },
+          {
+            "frame": "i8",
+            "points": "45 113 96.33603515625 113 96.33603515625 139 87.93603515625 146 45 146",
+            "box": {
+              "left": 44.5,
+              "right": 96.8360366821289,
+              "top": 112.5,
+              "bottom": 146.5
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "tabs": {
+          "signature": "[\"i6:opt\",\"i8:loop\"]",
+          "count": 2,
+          "minimumInsetPx": 4,
+          "ink": {
+            "signature": "{\"messages\":[{\"id\":\"i0\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P3\",\"text\":\"start\",\"active\":0,\"frames\":[]},{\"id\":\"i2\",\"from\":\"P0\",\"arrow\":\"->>\",\"to\":\"P3\",\"text\":\"audit\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0}]},{\"id\":\"i4\",\"from\":\"P1\",\"arrow\":\"->>\",\"to\":\"P2\",\"text\":\"verify\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0},{\"id\":\"i6\",\"branch\":0}]},{\"id\":\"i5\",\"from\":\"P2\",\"arrow\":\"-->>\",\"to\":\"P1\",\"text\":\"result\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0},{\"id\":\"i6\",\"branch\":0}]},{\"id\":\"i7\",\"from\":\"P3\",\"arrow\":\"-->>\",\"to\":\"P0\",\"text\":\"checked\",\"active\":0,\"frames\":[{\"id\":\"i8\",\"branch\":0}]}],\"frameMembers\":[[\"i6\",[\"P1\",\"P2\"]],[\"i8\",[\"P0\",\"P1\",\"P2\",\"P3\"]]],\"activations\":[],\"markers\":[[\"[\\\"message\\\",\\\"i0\\\",\\\"P0\\\",\\\"P3\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i2\\\",\\\"P0\\\",\\\"P3\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i4\\\",\\\"P1\\\",\\\"P2\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i5\\\",\\\"P2\\\",\\\"P1\\\"]\",\"marker-end\"],[\"[\\\"message\\\",\\\"i7\\\",\\\"P3\\\",\\\"P0\\\"]\",\"marker-end\"]]}",
+            "contacts": []
+          }
+        },
+        "frameContacts": [
+          "[[\"i6\",\"tab\",0],[\"i6\",\"border\",0]]",
+          "[[\"i6\",\"tab\",0],[\"i6\",\"border\",3]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",0]]",
+          "[[\"i8\",\"tab\",0],[\"i8\",\"border\",3]]"
+        ],
+        "captionsClear": true,
+        "captionPairs": [],
+        "keywords": [
+          {
+            "frame": "i6",
+            "text": "opt",
+            "sizePx": 16,
+            "box": {
+              "left": 191.1203155517578,
+              "right": 216.4796905517578,
+              "top": 224.5,
+              "bottom": 248.5
+            }
+          },
+          {
+            "frame": "i8",
+            "text": "loop",
+            "sizePx": 16,
+            "box": {
+              "left": 49.5,
+              "right": 83.43603515625,
+              "top": 117.5,
+              "bottom": 141.5
+            }
+          }
+        ],
+        "polygons": [
+          {
+            "frame": "i6",
+            "points": "183 220 233 220 233 246 224.6 253 183 253",
+            "box": {
+              "left": 182.5,
+              "right": 233.5,
+              "top": 219.5,
+              "bottom": 253.5
+            }
+          },
+          {
+            "frame": "i8",
+            "points": "45 113 96.33603515625 113 96.33603515625 139 87.93603515625 146 45 146",
+            "box": {
+              "left": 44.5,
+              "right": 96.8360366821289,
+              "top": 112.5,
+              "bottom": 146.5
+            }
+          }
+        ]
+      },
+      "gates": [
+        {
+          "predicate": "source.length <= 8192",
+          "pass": true
+        },
+        {
+          "predicate": "source frame count is 1..32",
+          "pass": true
+        },
+        {
+          "predicate": "native viewport fits paper for non-loop or multiple frames",
+          "pass": true
+        },
+        {
+          "predicate": "measured tab count matches source",
+          "pass": true
+        },
+        {
+          "predicate": "at least one keyword has negative inset",
+          "pass": false
+        },
+        {
+          "predicate": "event ink is measurable",
+          "pass": true
+        },
+        {
+          "predicate": "captions clear before tab fitting",
+          "pass": true
+        },
+        {
+          "predicate": "every keyword is larger than ordinarySizePx + 0.2",
+          "pass": true
+        },
+        {
+          "predicate": "frame topology and ownership are measurable",
+          "pass": true
+        },
+        {
+          "predicate": "fitSequenceRetainedTextBoxes(tabs) succeeds",
+          "pass": true
+        },
+        {
+          "predicate": "sequenceTabClearanceAdmitted(before, after, maxSize * 0.2)",
+          "pass": false
+        },
+        {
+          "predicate": "no new frame contacts",
+          "pass": true
+        },
+        {
+          "predicate": "captions clear after tab fitting",
+          "pass": true
+        },
+        {
+          "predicate": "all non-tab surroundings remain exact",
+          "pass": true
+        }
+      ],
+      "firstRejectedPredicate": "at least one keyword has negative inset",
+      "newEventContacts": [],
+      "newFrameContacts": [],
+      "retainedBoxes": true,
+      "applied": false,
+      "transactionUnchanged": true,
+      "transactionMatchesCandidate": false,
+      "candidateSvgFile": "nested-four-sumikei-A4-auto-diagnostic-candidate.svg",
+      "candidateSvgSHA256": "63e9cd838b04ea267f01266708188e3db02b111466871e145ffae653f899f964",
+      "transactionSvgFile": "nested-four-sumikei-A4-auto-transaction.svg",
+      "transactionSvgSHA256": "63e9cd838b04ea267f01266708188e3db02b111466871e145ffae653f899f964",
+      "inputSvgFile": "/workspace/library-files/zugumi-work-17563442bbde/results/final-focused-3/sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A4-auto-after.svg",
+      "inputSvgSHA256": "221cd9ae20451ebf32edb99a17d7077d5ea3f0f6ad117fdb5f241252c27118bc",
+      "selectedPublicProfile": "standard",
+      "publicTrials": [
+        {
+          "strategy": "standard",
+          "selected": true,
+          "rendered": true,
+          "widthPt": 415.5,
+          "heightPt": 357.75,
+          "fitsAtPlannedScale": true,
+          "fitSmallestTextPt": 12,
+          "outsideLabels": 0,
+          "overlappingLabels": 0,
+          "overfullLabels": 0,
+          "wordSplits": 0,
+          "stackedLabels": 0
+        }
+      ]
+    }
+  },
+  "browserExecuted": true,
+  "environment": {
+    "engine": "chromium",
+    "chromium": "158.0.8127.0",
+    "fonts": {
+      "Noto Sans CJK JP": {
+        "family": "Noto Sans CJK JP",
+        "index": 0,
+        "postScriptName": "NotoSansCJKjp-Regular",
+        "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+        "filename": "NotoSansCJK-Regular.ttc"
+      },
+      "Noto Serif CJK JP": {
+        "family": "Noto Serif CJK JP",
+        "index": 0,
+        "postScriptName": "NotoSerifCJKjp-Regular",
+        "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+        "filename": "NotoSerifCJK-Regular.ttc"
+      }
+    },
+    "playwrightPython": "1.62.0",
+    "pillowPython": "13.0.0"
+  },
+  "pageErrors": [],
+  "externalRequests": []
+}

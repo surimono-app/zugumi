@@ -1,0 +1,14 @@
+{
+  "nested-triple-control-sumikei-A4-auto": {
+    "file": "inputs/nested-triple-control-sumikei-A4-auto.svg",
+    "sha256": "993642e23309b15b9df20a0d68f3e9d70f405b8fdf84229d4fc68a93c2ac7313"
+  },
+  "critical-narrow-control-sumikei-A4-auto": {
+    "file": "inputs/critical-narrow-control-sumikei-A4-auto.svg",
+    "sha256": "ab12da239e59220015c9bef3919c27183c438769154a25e98ee611114091337c"
+  },
+  "nested-four-sumikei-A4-auto": {
+    "file": "inputs/nested-four-sumikei-A4-auto.svg",
+    "sha256": "221cd9ae20451ebf32edb99a17d7077d5ea3f0f6ad117fdb5f241252c27118bc"
+  }
+}

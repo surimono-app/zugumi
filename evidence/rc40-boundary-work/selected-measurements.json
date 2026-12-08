@@ -1,0 +1,2000 @@
+[
+  {
+    "id": "er-comment-density",
+    "family": "er-comment-density",
+    "case": "reduced-A4",
+    "engine": "chromium",
+    "paper": "A4",
+    "title": "Fewer comment rows reduce ER height",
+    "note": "At scale 0.8, measured width allocation and vertical layout work together. Complete identifiers, source records, relationships, physical type and outer width are preserved; comment row counts and actual height are reported separately.",
+    "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+    "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+    "request": {
+      "fit": "auto",
+      "orientation": "auto",
+      "paper": "A4",
+      "plannedScale": 0.8
+    },
+    "before": {
+      "file": "figures/er-comment-density-chromium-A4-before.svg",
+      "svgSHA256": "76b06465795e18eb47974550c2b09946ce33ab3366e6d7b299d7a592ee9c455d",
+      "fits": true,
+      "widthPt": 488.91796875,
+      "heightPt": 224.296875,
+      "minPaintPt": 8.399827608341372,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.99981529465147,
+          "heading": 8.99981529465147,
+          "relationship": 8.399827608341372
+        },
+        "sourceDirection": "RL",
+        "selectedDirection": "RL",
+        "maximumCommentRows": 5,
+        "minimumVerticalClearancePt": 1.949805116513883,
+        "minimumHorizontalClearancePt": 2.071231447923481
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/er-comment-density-chromium-A4-after.svg",
+      "svgSHA256": "d37197aa18a5595018b8cc8306c445820e952980f6d77513c3d70715f32a6c91",
+      "fits": true,
+      "widthPt": 488.91796875,
+      "heightPt": 224.296875,
+      "minPaintPt": 8.399827608341372,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.99981529465147,
+          "heading": 8.99981529465147,
+          "relationship": 8.399827608341372
+        },
+        "sourceDirection": "RL",
+        "selectedDirection": "RL",
+        "maximumCommentRows": 5,
+        "minimumVerticalClearancePt": 1.949805116513883,
+        "minimumHorizontalClearancePt": 2.071231447923481
+      },
+      "diagnostics": [],
+      "pngFile": "figures/er-comment-density-chromium-A4-after.png",
+      "pngSHA256": "e78b681fbc3efb0410b712b6833dad8c17a09c6fbf415698427eedd1795782f0"
+    }
+  },
+  {
+    "id": "er-comment-density",
+    "family": "er-comment-density",
+    "case": "reduced-A5",
+    "engine": "chromium",
+    "paper": "A5",
+    "title": "Fewer comment rows reduce ER height",
+    "note": "At scale 0.8, measured width allocation and vertical layout work together. Complete identifiers, source records, relationships, physical type and outer width are preserved; comment row counts and actual height are reported separately.",
+    "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+    "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+    "request": {
+      "fit": "auto",
+      "orientation": "auto",
+      "paper": "A5",
+      "plannedScale": 0.8
+    },
+    "before": {
+      "file": "figures/er-comment-density-chromium-A5-before.svg",
+      "svgSHA256": "bea8ae58db1327cbb525dbe760112f2d14c3bd2f83b151bb482207799c15ff6e",
+      "fits": true,
+      "widthPt": 334.4765625,
+      "heightPt": 335.90625,
+      "minPaintPt": 7.831617216493059,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.391018446242562,
+          "heading": 8.391018446242562,
+          "relationship": 7.831617216493059
+        },
+        "sourceDirection": "RL",
+        "selectedDirection": "TB",
+        "maximumCommentRows": 8,
+        "minimumVerticalClearancePt": 2.009944373415809,
+        "minimumHorizontalClearancePt": 1.6782877667343885
+      },
+      "diagnostics": [],
+      "pngFile": "figures/er-comment-density-chromium-A5-before.png",
+      "pngSHA256": "5cf7665fa54d6b35852bfd79387faf53807f627381c1edb51d8bd9ee833f1fc9"
+    },
+    "after": {
+      "file": "figures/er-comment-density-chromium-A5-after.svg",
+      "svgSHA256": "73eeb310e6bcb8c7587a53a0c43d2a54f4dded64da3e30494d174f8b8d613830",
+      "fits": true,
+      "widthPt": 334.4765625,
+      "heightPt": 235.1015625,
+      "minPaintPt": 7.831617216493059,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.391018446242562,
+          "heading": 8.391018446242562,
+          "relationship": 7.831617216493059
+        },
+        "sourceDirection": "RL",
+        "selectedDirection": "TB",
+        "maximumCommentRows": 5,
+        "minimumVerticalClearancePt": 2.009943573185953,
+        "minimumHorizontalClearancePt": 1.6782877667343885
+      },
+      "diagnostics": [],
+      "pngFile": "figures/er-comment-density-chromium-A5-after.png",
+      "pngSHA256": "f040cd6e6edb8ac9cb47222857af418eb74b2aa20d73a433ac087aff279c5d3e"
+    }
+  },
+  {
+    "id": "er-comment-density",
+    "family": "er-comment-density",
+    "case": "reduced-A4",
+    "engine": "webkit",
+    "paper": "A4",
+    "title": "Fewer comment rows reduce ER height",
+    "note": "At scale 0.8, measured width allocation and vertical layout work together. Complete identifiers, source records, relationships, physical type and outer width are preserved; comment row counts and actual height are reported separately.",
+    "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+    "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+    "request": {
+      "fit": "auto",
+      "orientation": "auto",
+      "paper": "A4",
+      "plannedScale": 0.8
+    },
+    "before": {
+      "file": "figures/er-comment-density-webkit-A4-before.svg",
+      "svgSHA256": "a69836d185a3fdc9760fceb76b6abb1b4eda5f5d61077b3f0bd3216683de0b67",
+      "fits": true,
+      "widthPt": 487.7109375,
+      "heightPt": 224.296875,
+      "minPaintPt": 8.399919266478289,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999913499798167,
+          "heading": 8.999913499798167,
+          "relationship": 8.399919266478289
+        },
+        "sourceDirection": "RL",
+        "selectedDirection": "RL",
+        "maximumCommentRows": 5,
+        "minimumVerticalClearancePt": 1.940602686319791,
+        "minimumHorizontalClearancePt": 2.2499747128753413
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/er-comment-density-webkit-A4-after.svg",
+      "svgSHA256": "6b6141fee65369d34a43d92a98a0580998f624e636c1ccfb12bb689c39f90957",
+      "fits": true,
+      "widthPt": 487.7109375,
+      "heightPt": 224.296875,
+      "minPaintPt": 8.399919266478289,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999913499798167,
+          "heading": 8.999913499798167,
+          "relationship": 8.399919266478289
+        },
+        "sourceDirection": "RL",
+        "selectedDirection": "RL",
+        "maximumCommentRows": 5,
+        "minimumVerticalClearancePt": 1.940602686319791,
+        "minimumHorizontalClearancePt": 2.2499747128753413
+      },
+      "diagnostics": [],
+      "pngFile": "figures/er-comment-density-webkit-A4-after.png",
+      "pngSHA256": "1ecc9b84d19b0ae91d6e472668e95ca25a726a616ea87bf96601db54d900e06c"
+    }
+  },
+  {
+    "id": "er-comment-density",
+    "family": "er-comment-density",
+    "case": "reduced-A5",
+    "engine": "webkit",
+    "paper": "A5",
+    "title": "Fewer comment rows reduce ER height",
+    "note": "At scale 0.8, measured width allocation and vertical layout work together. Complete identifiers, source records, relationships, physical type and outer width are preserved; comment row counts and actual height are reported separately.",
+    "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+    "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+    "request": {
+      "fit": "auto",
+      "orientation": "auto",
+      "paper": "A5",
+      "plannedScale": 0.8
+    },
+    "before": {
+      "file": "figures/er-comment-density-webkit-A5-before.svg",
+      "svgSHA256": "c5681343d93ff451b92144a97e4fb76d6ee49139d56125272ef94e27e270724c",
+      "fits": true,
+      "widthPt": 334.4765625,
+      "heightPt": 336.94921875,
+      "minPaintPt": 7.858275446141219,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.419580835151304,
+          "heading": 8.419580835151304,
+          "relationship": 7.858275446141219
+        },
+        "sourceDirection": "RL",
+        "selectedDirection": "TB",
+        "maximumCommentRows": 8,
+        "minimumVerticalClearancePt": 2.039430706676672,
+        "minimumHorizontalClearancePt": 2.2485948184833013
+      },
+      "diagnostics": [],
+      "pngFile": "figures/er-comment-density-webkit-A5-before.png",
+      "pngSHA256": "7a8bf74599dc37304c8a4f815740d0e345fc32143d2f7a4a2bda702fe0eb76e4"
+    },
+    "after": {
+      "file": "figures/er-comment-density-webkit-A5-after.svg",
+      "svgSHA256": "62792e567af4b4d1747366b19af14b06d4504d0c325f6c236474317174f67468",
+      "fits": true,
+      "widthPt": 334.4765625,
+      "heightPt": 235.8046875,
+      "minPaintPt": 7.858275446141219,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.419580835151304,
+          "heading": 8.419580835151304,
+          "relationship": 7.858275446141219
+        },
+        "sourceDirection": "RL",
+        "selectedDirection": "TB",
+        "maximumCommentRows": 5,
+        "minimumVerticalClearancePt": 2.039430706676627,
+        "minimumHorizontalClearancePt": 2.2485948184833013
+      },
+      "diagnostics": [],
+      "pngFile": "figures/er-comment-density-webkit-A5-after.png",
+      "pngSHA256": "2581a12e54c5c85933fed3fbabd4807da966ac21b2fdb4436643e59894e612b3"
+    }
+  },
+  {
+    "id": "same-row-self-calls",
+    "family": "sequence-same-row-headings",
+    "case": "sumikei-A4-0.75-auto",
+    "engine": "chromium",
+    "paper": "A4",
+    "title": "Self calls clear aligned participant headings",
+    "note": "At scale 0.75, an automatic two-row Japanese heading can release width for complete self-message words. All heading boxes share one top and height; their original bottoms, lifelines and event times remain fixed. The additional height stays within the page.",
+    "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+    "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "request": {
+      "theme": "sumikei",
+      "paper": "A4",
+      "plannedScale": 0.75,
+      "paperFit": "auto",
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/same-row-self-calls-chromium-A4-before.svg",
+      "svgSHA256": "9975098e3c775a9528505fa99c58a604eb625869068f8dae98142cc21553b1a7",
+      "fits": true,
+      "widthPt": 291.9378089904785,
+      "heightPt": 322.3125,
+      "minPaintPt": 8.999990474292055,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": 2.2543919679054243
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/same-row-self-calls-chromium-A4-after.svg",
+      "svgSHA256": "9318c73f981b588fb28f590db7b8afd7af9ed9acf364432f65faed865092912f",
+      "fits": true,
+      "widthPt": 291.9378089904785,
+      "heightPt": 322.3125,
+      "minPaintPt": 8.999990474292055,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": 2.2543919679054243
+      },
+      "diagnostics": [],
+      "pngFile": "figures/same-row-self-calls-chromium-A4-after.png",
+      "pngSHA256": "a70243ead9a02482a1dcabee9950d1700ec89e833db7a75ff4d8338f300c57bb"
+    }
+  },
+  {
+    "id": "same-row-self-calls",
+    "family": "sequence-same-row-headings",
+    "case": "sumikei-A5-0.75-auto",
+    "engine": "chromium",
+    "paper": "A5",
+    "title": "Self calls clear aligned participant headings",
+    "note": "At scale 0.75, an automatic two-row Japanese heading can release width for complete self-message words. All heading boxes share one top and height; their original bottoms, lifelines and event times remain fixed. The additional height stays within the page.",
+    "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+    "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "request": {
+      "theme": "sumikei",
+      "paper": "A5",
+      "plannedScale": 0.75,
+      "paperFit": "auto",
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/same-row-self-calls-chromium-A5-before.svg",
+      "svgSHA256": "9445b939ca2133f7b6a3a63ade4e1d1e4c9fe113879af1ba2d92aac5ae634840",
+      "fits": true,
+      "widthPt": 331.05267333984375,
+      "heightPt": 314.4375,
+      "minPaintPt": 8.999736170961217,
+      "measurements": {
+        "messageInkContacts": 6,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": -1.4064420269489835
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/same-row-self-calls-chromium-A5-after.svg",
+      "svgSHA256": "f4e56628a8eca1bcb9fa8b9048bcda6af4a998a2cdda447c989327b39f51b20c",
+      "fits": true,
+      "widthPt": 331.05267333984375,
+      "heightPt": 328.5003089904785,
+      "minPaintPt": 8.999736170961217,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": true,
+        "maximumHeadingRows": 2,
+        "minimumTabInsetPt": 2.254308362150138
+      },
+      "diagnostics": [],
+      "pngFile": "figures/same-row-self-calls-chromium-A5-after.png",
+      "pngSHA256": "f3749fcfc6ffc8d4290b42509b38f2dc0a85b7733d1ebef65c38d154e9bebbbe"
+    }
+  },
+  {
+    "id": "same-row-self-calls",
+    "family": "sequence-same-row-headings",
+    "case": "sumikei-A4-0.75-auto",
+    "engine": "webkit",
+    "paper": "A4",
+    "title": "Self calls clear aligned participant headings",
+    "note": "At scale 0.75, an automatic two-row Japanese heading can release width for complete self-message words. All heading boxes share one top and height; their original bottoms, lifelines and event times remain fixed. The additional height stays within the page.",
+    "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+    "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "request": {
+      "theme": "sumikei",
+      "paper": "A4",
+      "plannedScale": 0.75,
+      "paperFit": "auto",
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/same-row-self-calls-webkit-A4-before.svg",
+      "svgSHA256": "c4e1988ab3b54963fbb52f90ac95e7c408c1c70f46cacaa7016386c0ad48d571",
+      "fits": true,
+      "widthPt": 291.9378089904785,
+      "heightPt": 322.3125,
+      "minPaintPt": 8.999990474292055,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": 2.258769333017729
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/same-row-self-calls-webkit-A4-after.svg",
+      "svgSHA256": "bbf99bb4e2d19bbbe281431b0da679d5ac87629eb5a09b086e528aa2e5fac515",
+      "fits": true,
+      "widthPt": 291.9378089904785,
+      "heightPt": 322.3125,
+      "minPaintPt": 8.999990474292055,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": 2.258769333017729
+      },
+      "diagnostics": [],
+      "pngFile": "figures/same-row-self-calls-webkit-A4-after.png",
+      "pngSHA256": "0f867c3c3152c627ad6e7aa72e194b07f0a82588c38fc7a3599d1469845ee4b2"
+    }
+  },
+  {
+    "id": "same-row-self-calls",
+    "family": "sequence-same-row-headings",
+    "case": "sumikei-A5-0.75-auto",
+    "engine": "webkit",
+    "paper": "A5",
+    "title": "Self calls clear aligned participant headings",
+    "note": "At scale 0.75, an automatic two-row Japanese heading can release width for complete self-message words. All heading boxes share one top and height; their original bottoms, lifelines and event times remain fixed. The additional height stays within the page.",
+    "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+    "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "request": {
+      "theme": "sumikei",
+      "paper": "A5",
+      "plannedScale": 0.75,
+      "paperFit": "auto",
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/same-row-self-calls-webkit-A5-before.svg",
+      "svgSHA256": "12fca5efb1e7025cbf7d9758c08b3052752818737fc00b49c41f053e2396d4d9",
+      "fits": true,
+      "widthPt": 331.05267333984375,
+      "heightPt": 314.4375,
+      "minPaintPt": 8.999736170961217,
+      "measurements": {
+        "messageInkContacts": 6,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": -1.4032777355671475
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/same-row-self-calls-webkit-A5-after.svg",
+      "svgSHA256": "ae411811e206be9f27650ea6d2452b3e06f62a5800eb24b6620005d59254b24c",
+      "fits": true,
+      "widthPt": 331.05267333984375,
+      "heightPt": 328.53515625,
+      "minPaintPt": 8.999736170961217,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": true,
+        "maximumHeadingRows": 2,
+        "minimumTabInsetPt": 2.251613029189459
+      },
+      "diagnostics": [],
+      "pngFile": "figures/same-row-self-calls-webkit-A5-after.png",
+      "pngSHA256": "a7e3d8afa02a6822566a7939460920ba30d3c2a17373991afe8e2b52b215469a"
+    }
+  },
+  {
+    "id": "ordinary-keyword-clearance",
+    "family": "sequence-same-row-headings",
+    "case": "benigara-A4-0.75-auto",
+    "engine": "chromium",
+    "paper": "A4",
+    "title": "Reduced-scale keywords keep their existing participant rows",
+    "note": "A naturally fitting A4 self-call drawing can clear its keyword without rewrapping participant headings, changing type, or moving events. The A5 case retains the existing aligned-heading repair. Both saved keyword gutters are measured in physical points.",
+    "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+    "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "request": {
+      "theme": "benigara",
+      "paper": "A4",
+      "plannedScale": 0.75,
+      "paperFit": "auto",
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/ordinary-keyword-clearance-chromium-A4-before.svg",
+      "svgSHA256": "4b7efc5ab8e35ccf92285efcabb5e65a3d662cd4863ce5146f11b2288b85259c",
+      "fits": true,
+      "widthPt": 377.2346305847168,
+      "heightPt": 301.6875915527344,
+      "minPaintPt": 9.249833415470222,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": -1.7004140750299601
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/ordinary-keyword-clearance-chromium-A4-after.svg",
+      "svgSHA256": "82ef72e4401f2af21ae03e9e3a0431ac430019d1efd068d1c8caf0491c9fecb6",
+      "fits": true,
+      "widthPt": 377.2346305847168,
+      "heightPt": 301.6875915527344,
+      "minPaintPt": 9.249833415470222,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": 2.119103060590157
+      },
+      "diagnostics": [],
+      "pngFile": "figures/ordinary-keyword-clearance-chromium-A4-after.png",
+      "pngSHA256": "1a7f15d18b7d4db6c44deb6dc4940f2f3b5330ff845b5a5b742f1706b121c5d8"
+    }
+  },
+  {
+    "id": "ordinary-keyword-clearance",
+    "family": "sequence-same-row-headings",
+    "case": "benigara-A5-0.75-auto",
+    "engine": "chromium",
+    "paper": "A5",
+    "title": "Reduced-scale keywords keep their existing participant rows",
+    "note": "A naturally fitting A4 self-call drawing can clear its keyword without rewrapping participant headings, changing type, or moving events. The A5 case retains the existing aligned-heading repair. Both saved keyword gutters are measured in physical points.",
+    "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+    "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "request": {
+      "theme": "benigara",
+      "paper": "A5",
+      "plannedScale": 0.75,
+      "paperFit": "auto",
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/ordinary-keyword-clearance-chromium-A5-before.svg",
+      "svgSHA256": "edf4325097b35a90d04bb890c955cf009c122c095809a6f448d45657c2f0164b",
+      "fits": true,
+      "widthPt": 334.488188976378,
+      "heightPt": 298.78103081304573,
+      "minPaintPt": 9.160561235816866,
+      "measurements": {
+        "messageInkContacts": 6,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": -1.7858251913108236
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/ordinary-keyword-clearance-chromium-A5-after.svg",
+      "svgSHA256": "6529f0d9b2f087f8a5c5b0442c998dd8bb851f28756e895313f5507b3ec18efc",
+      "fits": true,
+      "widthPt": 334.488188976378,
+      "heightPt": 312.96843144848526,
+      "minPaintPt": 9.16059476883454,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": true,
+        "maximumHeadingRows": 2,
+        "minimumTabInsetPt": 2.139142420318076
+      },
+      "diagnostics": [],
+      "pngFile": "figures/ordinary-keyword-clearance-chromium-A5-after.png",
+      "pngSHA256": "f740f6cf6c6ee02f4d6771987901e3d5fa3c883ad9db211cbee64ce806cf7272"
+    }
+  },
+  {
+    "id": "ordinary-keyword-clearance",
+    "family": "sequence-same-row-headings",
+    "case": "benigara-A4-0.75-auto",
+    "engine": "webkit",
+    "paper": "A4",
+    "title": "Reduced-scale keywords keep their existing participant rows",
+    "note": "A naturally fitting A4 self-call drawing can clear its keyword without rewrapping participant headings, changing type, or moving events. The A5 case retains the existing aligned-heading repair. Both saved keyword gutters are measured in physical points.",
+    "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+    "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "request": {
+      "theme": "benigara",
+      "paper": "A4",
+      "plannedScale": 0.75,
+      "paperFit": "auto",
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/ordinary-keyword-clearance-webkit-A4-before.svg",
+      "svgSHA256": "6ccc6eb88cc8c3ba6e0495817b6045f12455454f79e7d5cadb4cc97f75355b6d",
+      "fits": true,
+      "widthPt": 376.0363311767578,
+      "heightPt": 301.6875915527344,
+      "minPaintPt": 9.24990625930123,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": -1.7090456765008621
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/ordinary-keyword-clearance-webkit-A4-after.svg",
+      "svgSHA256": "b4ab83cfac384405b41178d5021486d3354f2a80907ca15786dc6d403878a6b9",
+      "fits": true,
+      "widthPt": 376.0363311767578,
+      "heightPt": 301.6875915527344,
+      "minPaintPt": 9.24990625930123,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": 2.1240956504034347
+      },
+      "diagnostics": [],
+      "pngFile": "figures/ordinary-keyword-clearance-webkit-A4-after.png",
+      "pngSHA256": "39f51e8eb15a6e2c8c97fb61428988c1498945c057a293ac84956af74c44f302"
+    }
+  },
+  {
+    "id": "ordinary-keyword-clearance",
+    "family": "sequence-same-row-headings",
+    "case": "benigara-A5-0.75-auto",
+    "engine": "webkit",
+    "paper": "A5",
+    "title": "Reduced-scale keywords keep their existing participant rows",
+    "note": "A naturally fitting A4 self-call drawing can clear its keyword without rewrapping participant headings, changing type, or moving events. The A5 case retains the existing aligned-heading repair. Both saved keyword gutters are measured in physical points.",
+    "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+    "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+    "request": {
+      "theme": "benigara",
+      "paper": "A5",
+      "plannedScale": 0.75,
+      "paperFit": "auto",
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/ordinary-keyword-clearance-webkit-A5-before.svg",
+      "svgSHA256": "8b1c91b6ccdf8957bbe09fb5d2edf560e4a7cd1cd0fb066a29eeaf98455ec601",
+      "fits": true,
+      "widthPt": 334.488188976378,
+      "heightPt": 298.78103081304573,
+      "minPaintPt": 9.160561235816866,
+      "measurements": {
+        "messageInkContacts": 6,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": false,
+        "maximumHeadingRows": 1,
+        "minimumTabInsetPt": -1.7882856710471517
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/ordinary-keyword-clearance-webkit-A5-after.svg",
+      "svgSHA256": "6cb6823dd1273be5510c195bbf4b4c03524736fcb0c686e650e537aabe0ff34e",
+      "fits": true,
+      "widthPt": 334.488188976378,
+      "heightPt": 313.0028409731512,
+      "minPaintPt": 9.16059476883454,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "headingWrapped": true,
+        "maximumHeadingRows": 2,
+        "minimumTabInsetPt": 2.292352899306949
+      },
+      "diagnostics": [],
+      "pngFile": "figures/ordinary-keyword-clearance-webkit-A5-after.png",
+      "pngSHA256": "a42c74e992dd31ba8f6b6fe66076dee5c79536d03588fb125a513a300cc52354"
+    }
+  },
+  {
+    "id": "nested-keyword-tabs",
+    "family": "sequence-nested-keyword-tabs",
+    "case": "nested-four-sumikei-A4-auto",
+    "engine": "chromium",
+    "paper": "A4",
+    "title": "Nested keywords stay inside their own tabs",
+    "note": "Measured keyword ink controls each supported frame tab. Source frame ownership, nested messages, activation geometry and diagram dimensions stay intact. Unsupported or newly colliding candidates retain the preceding drawing.",
+    "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+    "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+    "request": {
+      "paper": "A4",
+      "paperFit": "auto",
+      "theme": "sumikei",
+      "plannedScale": 1,
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/nested-keyword-tabs-chromium-A4-before.svg",
+      "svgSHA256": "adf44339a3d67bb276f8399decdc3c6c62393250ac18b102ff2a2478ede89f0d",
+      "fits": true,
+      "widthPt": 415.5,
+      "heightPt": 357.75,
+      "minPaintPt": 12,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "minimumTabInsetPt": -2.1328125
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/nested-keyword-tabs-chromium-A4-after.svg",
+      "svgSHA256": "221cd9ae20451ebf32edb99a17d7077d5ea3f0f6ad117fdb5f241252c27118bc",
+      "fits": true,
+      "widthPt": 415.5,
+      "heightPt": 357.75,
+      "minPaintPt": 12,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "minimumTabInsetPt": 3.0
+      },
+      "diagnostics": [],
+      "pngFile": "figures/nested-keyword-tabs-chromium-A4-after.png",
+      "pngSHA256": "7baa48e0a0319320a962d9059f1c6c2aa4b9c6025c58b0f0895c830407696198"
+    }
+  },
+  {
+    "id": "nested-keyword-tabs",
+    "family": "sequence-nested-keyword-tabs",
+    "case": "nested-four-sumikei-A5-auto",
+    "engine": "chromium",
+    "paper": "A5",
+    "title": "Nested keywords stay inside their own tabs",
+    "note": "Measured keyword ink controls each supported frame tab. Source frame ownership, nested messages, activation geometry and diagram dimensions stay intact. Unsupported or newly colliding candidates retain the preceding drawing.",
+    "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+    "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+    "request": {
+      "paper": "A5",
+      "paperFit": "auto",
+      "theme": "sumikei",
+      "plannedScale": 1,
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/nested-keyword-tabs-chromium-A5-before.svg",
+      "svgSHA256": "b0a6eb57914ff9f7594b70d05393bd20c671692fd8fd00a2545d8809158f4c75",
+      "fits": true,
+      "widthPt": 304.5,
+      "heightPt": 370.5,
+      "minPaintPt": 12,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "minimumTabInsetPt": -2.1328125
+      },
+      "diagnostics": [],
+      "pngFile": "figures/nested-keyword-tabs-chromium-A5-before.png",
+      "pngSHA256": "511a4e3c6da3509cf47df6e72318d6cd9b8377dada00aee7356c8c133aaf3c9c"
+    },
+    "after": {
+      "file": "figures/nested-keyword-tabs-chromium-A5-after.svg",
+      "svgSHA256": "41cb2f5d266f710b70b23f94db8c39f038f24fb4738c98b09ca4a63d9f30b37d",
+      "fits": true,
+      "widthPt": 304.5,
+      "heightPt": 370.5,
+      "minPaintPt": 12,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "minimumTabInsetPt": 3.0
+      },
+      "diagnostics": [],
+      "pngFile": "figures/nested-keyword-tabs-chromium-A5-after.png",
+      "pngSHA256": "39c8dbad5617e99a256bd518fcb40add12fe169d53abd14177c7a8f4ad1f6fb4"
+    }
+  },
+  {
+    "id": "nested-keyword-tabs",
+    "family": "sequence-nested-keyword-tabs",
+    "case": "nested-four-sumikei-A4-auto",
+    "engine": "webkit",
+    "paper": "A4",
+    "title": "Nested keywords stay inside their own tabs",
+    "note": "Measured keyword ink controls each supported frame tab. Source frame ownership, nested messages, activation geometry and diagram dimensions stay intact. Unsupported or newly colliding candidates retain the preceding drawing.",
+    "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+    "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+    "request": {
+      "paper": "A4",
+      "paperFit": "auto",
+      "theme": "sumikei",
+      "plannedScale": 1,
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/nested-keyword-tabs-webkit-A4-before.svg",
+      "svgSHA256": "619aec0c23ae93c6cabf938020f70a01ab6ce2584d460127f0d09ea1261fb56b",
+      "fits": true,
+      "widthPt": 415.5,
+      "heightPt": 357.75,
+      "minPaintPt": 12,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "minimumTabInsetPt": -2.14453125
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/nested-keyword-tabs-webkit-A4-after.svg",
+      "svgSHA256": "524dfc077c2d067233bb0396ac448137122121ab3ed91991d86947dacfb1ec8d",
+      "fits": true,
+      "widthPt": 415.5,
+      "heightPt": 357.75,
+      "minPaintPt": 12,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "minimumTabInsetPt": 3.0
+      },
+      "diagnostics": [],
+      "pngFile": "figures/nested-keyword-tabs-webkit-A4-after.png",
+      "pngSHA256": "d04a43dd0a4f8b9037c459426671621cacd73bade862f4ab11d3fc82ca64a934"
+    }
+  },
+  {
+    "id": "nested-keyword-tabs",
+    "family": "sequence-nested-keyword-tabs",
+    "case": "nested-four-sumikei-A5-auto",
+    "engine": "webkit",
+    "paper": "A5",
+    "title": "Nested keywords stay inside their own tabs",
+    "note": "Measured keyword ink controls each supported frame tab. Source frame ownership, nested messages, activation geometry and diagram dimensions stay intact. Unsupported or newly colliding candidates retain the preceding drawing.",
+    "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+    "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+    "request": {
+      "paper": "A5",
+      "paperFit": "auto",
+      "theme": "sumikei",
+      "plannedScale": 1,
+      "appearance": null
+    },
+    "before": {
+      "file": "figures/nested-keyword-tabs-webkit-A5-before.svg",
+      "svgSHA256": "49d748bc9b235716af4c41b71a7ce7eaaf1a2cc1b984c05ad75e1824ba423879",
+      "fits": true,
+      "widthPt": 304.5,
+      "heightPt": 370.5,
+      "minPaintPt": 12,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "minimumTabInsetPt": -2.14453125
+      },
+      "diagnostics": [],
+      "pngFile": "figures/nested-keyword-tabs-webkit-A5-before.png",
+      "pngSHA256": "4f12e85445a91d282d9c73f251bcb7c04b69d2e93d969a6c2485c81e435d3592"
+    },
+    "after": {
+      "file": "figures/nested-keyword-tabs-webkit-A5-after.svg",
+      "svgSHA256": "606f7d261e97e5a5a58f1ffa6d49a1da3b462536423052567c92efcb243aaff6",
+      "fits": true,
+      "widthPt": 304.5,
+      "heightPt": 370.5,
+      "minPaintPt": 12,
+      "measurements": {
+        "messageInkContacts": 0,
+        "captionContacts": 0,
+        "wordSplits": 0,
+        "minimumTabInsetPt": 3.0
+      },
+      "diagnostics": [],
+      "pngFile": "figures/nested-keyword-tabs-webkit-A5-after.png",
+      "pngSHA256": "bf8e6be426e69aea665c4a9441d96a08b867cf6db7472e6f8fca77a53a4e7b3c"
+    }
+  },
+  {
+    "id": "authored-lr-comments",
+    "family": "er-comment-branch",
+    "case": "lr-A4",
+    "engine": "chromium",
+    "paper": "A4",
+    "title": "Comment-bearing ER branches retain authored LR ranks",
+    "note": "The bounded three-table branch can use stacked record rows when its authored LR layout otherwise exceeds A5. Whole identifiers, comment text, relationship ownership and type floors remain intact. The A4 default condition and protected explicit settings retain their established presentation.",
+    "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+    "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A4"
+    },
+    "before": {
+      "file": "figures/authored-lr-comments-chromium-A4-before.svg",
+      "svgSHA256": "281176b86614dc71d49e589bd2d894ec835c7bd664ef07b371eb47c2d1375b34",
+      "fits": true,
+      "widthPt": 510.23622047244095,
+      "heightPt": 237.74880648876345,
+      "minPaintPt": 8.999357906566555,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999357906566555,
+          "heading": 8.999357906566555,
+          "relationship": 10.499250890994317
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.2493158395144466,
+        "commentBranchTables": 0
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/authored-lr-comments-chromium-A4-after.svg",
+      "svgSHA256": "f7dee0a96eb91db9f8ec956e7dfca4ad1d336d6e7603f29149a3910ee2398661",
+      "fits": true,
+      "widthPt": 510.23622047244095,
+      "heightPt": 237.74880648876345,
+      "minPaintPt": 8.999357906566555,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999357906566555,
+          "heading": 8.999357906566555,
+          "relationship": 10.499250890994317
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.2493158395144466,
+        "commentBranchTables": 0
+      },
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "authored-lr-comments",
+    "family": "er-comment-branch",
+    "case": "lr-A5",
+    "engine": "chromium",
+    "paper": "A5",
+    "title": "Comment-bearing ER branches retain authored LR ranks",
+    "note": "The bounded three-table branch can use stacked record rows when its authored LR layout otherwise exceeds A5. Whole identifiers, comment text, relationship ownership and type floors remain intact. The A4 default condition and protected explicit settings retain their established presentation.",
+    "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+    "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A5"
+    },
+    "before": {
+      "file": "figures/authored-lr-comments-chromium-A5-before.svg",
+      "svgSHA256": "b2621c57437b042158d28e2029c42c19cdbc6fee7b00ee9f703e9668bb7f3655",
+      "fits": false,
+      "widthPt": 421.555623372396,
+      "heightPt": 182.92812093098962,
+      "minPaintPt": 7.999555593215376,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.999555593215376,
+          "heading": 7.999555593215376,
+          "relationship": 9.332814858751274
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 0.174523894191998,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 421.555623372396,
+          "message": "配置の幅は 148.7 mm、本文は 118.0 mmです。超過は 30.7 mmです。",
+          "engine": "print"
+        }
+      ]
+    },
+    "after": {
+      "file": "figures/authored-lr-comments-chromium-A5-after.svg",
+      "svgSHA256": "e0ed91d317e7a0b85b599fa414519d726e71764964702d2e60a5d0215add1c1c",
+      "fits": true,
+      "widthPt": 334.45069885253906,
+      "heightPt": 202.80265045166016,
+      "minPaintPt": 8.999570344299016,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999570344299016,
+          "heading": 8.999570344299016,
+          "relationship": 10.499498735015518
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.5121424220764004,
+        "commentBranchTables": 3
+      },
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "authored-lr-comments",
+    "family": "er-comment-branch",
+    "case": "lr-A4",
+    "engine": "webkit",
+    "paper": "A4",
+    "title": "Comment-bearing ER branches retain authored LR ranks",
+    "note": "The bounded three-table branch can use stacked record rows when its authored LR layout otherwise exceeds A5. Whole identifiers, comment text, relationship ownership and type floors remain intact. The A4 default condition and protected explicit settings retain their established presentation.",
+    "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+    "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A4"
+    },
+    "before": {
+      "file": "figures/authored-lr-comments-webkit-A4-before.svg",
+      "svgSHA256": "ef6623d582adf20cfc5694d8351088b4be4e49b6341739e51c313b106a4d4be0",
+      "fits": true,
+      "widthPt": 508.72265625,
+      "heightPt": 237.7913589477539,
+      "minPaintPt": 8.999765238400453,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999765238400453,
+          "heading": 8.999765238400453,
+          "relationship": 10.499726111467194
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.2382222215659167,
+        "commentBranchTables": 0
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/authored-lr-comments-webkit-A4-after.svg",
+      "svgSHA256": "297651ba8ec8a7529aaf63478e610420ca5643054e5cc8a717125cc6f2ea7c7d",
+      "fits": true,
+      "widthPt": 508.72265625,
+      "heightPt": 237.7913589477539,
+      "minPaintPt": 8.999765238400453,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999765238400453,
+          "heading": 8.999765238400453,
+          "relationship": 10.499726111467194
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.2382222215659167,
+        "commentBranchTables": 0
+      },
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "authored-lr-comments",
+    "family": "er-comment-branch",
+    "case": "lr-A5",
+    "engine": "webkit",
+    "paper": "A5",
+    "title": "Comment-bearing ER branches retain authored LR ranks",
+    "note": "The bounded three-table branch can use stacked record rows when its authored LR layout otherwise exceeds A5. Whole identifiers, comment text, relationship ownership and type floors remain intact. The A4 default condition and protected explicit settings retain their established presentation.",
+    "sourceFile": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+    "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A5"
+    },
+    "before": {
+      "file": "figures/authored-lr-comments-webkit-A5-before.svg",
+      "svgSHA256": "b977c0c2918ac82a4bcd34c73a36efcee03af66c422fc1c9d08bbcf3b0e27e67",
+      "fits": false,
+      "widthPt": 420.1979166666667,
+      "heightPt": 182.8688761393229,
+      "minPaintPt": 7.999583986261959,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.999583986261959,
+          "heading": 7.999583986261959,
+          "relationship": 9.332847983972286
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 0.39997919931307335,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 420.1979166666667,
+          "message": "配置の幅は 148.2 mm、本文は 118.0 mmです。超過は 30.2 mmです。",
+          "engine": "print"
+        }
+      ]
+    },
+    "after": {
+      "file": "figures/authored-lr-comments-webkit-A5-after.svg",
+      "svgSHA256": "843b9a68ee7dec45f555b98548c26e1b607041b8b6d9a90b71ab6df27aa18fda",
+      "fits": true,
+      "widthPt": 334.45067596435547,
+      "heightPt": 202.828125,
+      "minPaintPt": 8.99975055386281,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.99975055386281,
+          "heading": 8.99975055386281,
+          "relationship": 10.499708979506615
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.5007119377530014,
+        "commentBranchTables": 3
+      },
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "authored-lr-mixed-records",
+    "family": "er-comment-branch",
+    "case": "lr-mixed-rows-A4",
+    "engine": "chromium",
+    "paper": "A4",
+    "title": "Optional ER comments keep their attribute ownership",
+    "note": "A three-table LR branch may stack records even when only some attributes have comments. Empty comments remain empty, complete field text stays with its source record, and fixed or explicit-padding requests keep their existing layout.",
+    "sourceFile": "fixtures/rc40-er-cases/lr-comment-mixed-rows.mmd",
+    "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A4"
+    },
+    "before": {
+      "file": "figures/authored-lr-mixed-records-chromium-A4-before.svg",
+      "svgSHA256": "c7ec1bc9e48288bcc4463c6d39431515e90c126bb7e0530e6fb7241d46f5ad1e",
+      "fits": true,
+      "widthPt": 510.23622047244095,
+      "heightPt": 237.74880648876345,
+      "minPaintPt": 8.999357906566555,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999357906566555,
+          "heading": 8.999357906566555,
+          "relationship": 10.499250890994317
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.2493158395144466,
+        "commentBranchTables": 0
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/authored-lr-mixed-records-chromium-A4-after.svg",
+      "svgSHA256": "bcfaaf152d295e93bb12a70c3dde24e319da796c1327933102657256840c74bb",
+      "fits": true,
+      "widthPt": 510.23622047244095,
+      "heightPt": 237.74880648876345,
+      "minPaintPt": 8.999357906566555,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999357906566555,
+          "heading": 8.999357906566555,
+          "relationship": 10.499250890994317
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.2493158395144466,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [],
+      "pngFile": "figures/authored-lr-mixed-records-chromium-A4-after.png",
+      "pngSHA256": "925db4e09c5f83c376d28d658ad77b0701152c9f47912e280bd16a6f041cc68f"
+    }
+  },
+  {
+    "id": "authored-lr-mixed-records",
+    "family": "er-comment-branch",
+    "case": "lr-mixed-rows-A5",
+    "engine": "chromium",
+    "paper": "A5",
+    "title": "Optional ER comments keep their attribute ownership",
+    "note": "A three-table LR branch may stack records even when only some attributes have comments. Empty comments remain empty, complete field text stays with its source record, and fixed or explicit-padding requests keep their existing layout.",
+    "sourceFile": "fixtures/rc40-er-cases/lr-comment-mixed-rows.mmd",
+    "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A5"
+    },
+    "before": {
+      "file": "figures/authored-lr-mixed-records-chromium-A5-before.svg",
+      "svgSHA256": "1a3c5ab1dc260e39e2d43729964282d4c49f11ea9d694bb034519359782ea1e3",
+      "fits": false,
+      "widthPt": 421.555623372396,
+      "heightPt": 166.40000406901046,
+      "minPaintPt": 7.999736529148289,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.999736529148289,
+          "heading": 7.999736529148289,
+          "relationship": 9.333025950673004
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 0.17507713993190147,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 421.555623372396,
+          "message": "配置の幅は 148.7 mm、本文は 118.0 mmです。超過は 30.7 mmです。",
+          "engine": "print"
+        }
+      ],
+      "pngFile": "figures/authored-lr-mixed-records-chromium-A5-before.png",
+      "pngSHA256": "1ae2cb4db141ae34ea4334c5506bbd06ff80b89e1a166ef7ea4095d1da2cb5db"
+    },
+    "after": {
+      "file": "figures/authored-lr-mixed-records-chromium-A5-after.svg",
+      "svgSHA256": "f1624b02845291a73c36d9af2f28ca35410bd2f137519754cfc6cdfa6ec0658a",
+      "fits": true,
+      "widthPt": 334.45069885253906,
+      "heightPt": 202.80265045166016,
+      "minPaintPt": 8.999570344299016,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999570344299016,
+          "heading": 8.999570344299016,
+          "relationship": 10.499498735015518
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.5121424220764004,
+        "commentBranchTables": 3
+      },
+      "diagnostics": [],
+      "pngFile": "figures/authored-lr-mixed-records-chromium-A5-after.png",
+      "pngSHA256": "3eda10ad2ea3e1dd47028995f3849a9decefdce462b869a2e5c9331032c90380"
+    }
+  },
+  {
+    "id": "authored-lr-mixed-records",
+    "family": "er-comment-branch",
+    "case": "lr-mixed-rows-A4",
+    "engine": "webkit",
+    "paper": "A4",
+    "title": "Optional ER comments keep their attribute ownership",
+    "note": "A three-table LR branch may stack records even when only some attributes have comments. Empty comments remain empty, complete field text stays with its source record, and fixed or explicit-padding requests keep their existing layout.",
+    "sourceFile": "fixtures/rc40-er-cases/lr-comment-mixed-rows.mmd",
+    "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A4"
+    },
+    "before": {
+      "file": "figures/authored-lr-mixed-records-webkit-A4-before.svg",
+      "svgSHA256": "38a6f3a19479634f055dc1b4be23cd784a74966cb163cdec2cb80406b7dcdf1a",
+      "fits": true,
+      "widthPt": 508.72265625,
+      "heightPt": 237.7913589477539,
+      "minPaintPt": 8.999765238400453,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999765238400453,
+          "heading": 8.999765238400453,
+          "relationship": 10.499726111467194
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.2382225791844275,
+        "commentBranchTables": 0
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/authored-lr-mixed-records-webkit-A4-after.svg",
+      "svgSHA256": "1a8e248497c4d492ec94b03c19b5a45432aaed5895ae363f4ae1164d269aeb1c",
+      "fits": true,
+      "widthPt": 508.72265625,
+      "heightPt": 237.7913589477539,
+      "minPaintPt": 8.999765238400453,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.999765238400453,
+          "heading": 8.999765238400453,
+          "relationship": 10.499726111467194
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.2382225791844275,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [],
+      "pngFile": "figures/authored-lr-mixed-records-webkit-A4-after.png",
+      "pngSHA256": "1eedde18f19f3ce58fd7ac0b25c1b3d222e82ee40f6bcab7910181c7d46f1144"
+    }
+  },
+  {
+    "id": "authored-lr-mixed-records",
+    "family": "er-comment-branch",
+    "case": "lr-mixed-rows-A5",
+    "engine": "webkit",
+    "paper": "A5",
+    "title": "Optional ER comments keep their attribute ownership",
+    "note": "A three-table LR branch may stack records even when only some attributes have comments. Empty comments remain empty, complete field text stays with its source record, and fixed or explicit-padding requests keep their existing layout.",
+    "sourceFile": "fixtures/rc40-er-cases/lr-comment-mixed-rows.mmd",
+    "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A5"
+    },
+    "before": {
+      "file": "figures/authored-lr-mixed-records-webkit-A5-before.svg",
+      "svgSHA256": "977f941df53f410b95d051ce0be4c73bc39594d45c91a8a37c4786cfc0da08a0",
+      "fits": false,
+      "widthPt": 420.1979166666667,
+      "heightPt": 166.4375,
+      "minPaintPt": 7.999623823501301,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.999623823501301,
+          "heading": 7.999623823501301,
+          "relationship": 9.332894460751518
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 0.22290618466527234,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 420.1979166666667,
+          "message": "配置の幅は 148.2 mm、本文は 118.0 mmです。超過は 30.2 mmです。",
+          "engine": "print"
+        }
+      ],
+      "pngFile": "figures/authored-lr-mixed-records-webkit-A5-before.png",
+      "pngSHA256": "455be5e367211240f6d5c9ba9e0f972f319c4b09070e67151c583160f2d630ad"
+    },
+    "after": {
+      "file": "figures/authored-lr-mixed-records-webkit-A5-after.svg",
+      "svgSHA256": "9a82db5942cb5236b060b4da508f01e025779a38d9fd04de41e001263e8eebff",
+      "fits": true,
+      "widthPt": 334.45067596435547,
+      "heightPt": 202.828125,
+      "minPaintPt": 8.99975055386281,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.99975055386281,
+          "heading": 8.99975055386281,
+          "relationship": 10.499708979506615
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.5007119377530014,
+        "commentBranchTables": 3
+      },
+      "diagnostics": [],
+      "pngFile": "figures/authored-lr-mixed-records-webkit-A5-after.png",
+      "pngSHA256": "13472b982bfdf3bed61ad96cdfab494909a9d3367437c820fa20a7373f102b80"
+    }
+  },
+  {
+    "id": "authored-lr-mixed-tables",
+    "family": "er-comment-branch",
+    "case": "lr-three-leaves-mixed-comments-A4",
+    "engine": "chromium",
+    "paper": "A4",
+    "title": "A table without comments can share the bounded LR layout",
+    "note": "A four-table branch may include a table with no comments. A small, bounded hub-padding trial can separate a newly close caption and route, while preserving LR ranks, physical type, all source records and the final page budget.",
+    "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-mixed-comments.mmd",
+    "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A4"
+    },
+    "before": {
+      "file": "figures/authored-lr-mixed-tables-chromium-A4-before.svg",
+      "svgSHA256": "c20ad4251b9df8e080f4f1a78f49bd1a8d8ad111fc9e198382377efd94398a66",
+      "fits": true,
+      "widthPt": 510.23622047244095,
+      "heightPt": 332.96741425173644,
+      "minPaintPt": 8.813959570475603,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.813959570475603,
+          "heading": 8.813959570475603,
+          "relationship": 10.282952832221536
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 1.9448128347673284,
+        "commentBranchTables": 0
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/authored-lr-mixed-tables-chromium-A4-after.svg",
+      "svgSHA256": "d9adeba21f9cb367539313b971309377f7be676fefaeecf67920959a57f18a57",
+      "fits": true,
+      "widthPt": 510.23622047244095,
+      "heightPt": 332.96741425173644,
+      "minPaintPt": 8.813959570475603,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.813959570475603,
+          "heading": 8.813959570475603,
+          "relationship": 10.282952832221536
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 1.9448128347673284,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [],
+      "pngFile": "figures/authored-lr-mixed-tables-chromium-A4-after.png",
+      "pngSHA256": "6daa88865bc39a544f7035184d12807599fd64dae662b634e2a9b51af3b9ec0d"
+    }
+  },
+  {
+    "id": "authored-lr-mixed-tables",
+    "family": "er-comment-branch",
+    "case": "lr-three-leaves-mixed-comments-A5",
+    "engine": "chromium",
+    "paper": "A5",
+    "title": "A table without comments can share the bounded LR layout",
+    "note": "A four-table branch may include a table with no comments. A small, bounded hub-padding trial can separate a newly close caption and route, while preserving LR ranks, physical type, all source records and the final page budget.",
+    "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-mixed-comments.mmd",
+    "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A5"
+    },
+    "before": {
+      "file": "figures/authored-lr-mixed-tables-chromium-A5-before.svg",
+      "svgSHA256": "80c3a2f493762877de7588e10360ebe285b48222ba7de63184f1424cbdf4d329",
+      "fits": false,
+      "widthPt": 431.11291503906244,
+      "heightPt": 222.4000040690104,
+      "minPaintPt": 7.999934115144383,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.999934115144383,
+          "heading": 7.999934115144383,
+          "relationship": 9.333256467668447
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 0.1756790951562938,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 431.11291503906244,
+          "message": "配置の幅は 152.1 mm、本文は 118.0 mmです。超過は 34.1 mmです。",
+          "engine": "print"
+        }
+      ],
+      "pngFile": "figures/authored-lr-mixed-tables-chromium-A5-before.png",
+      "pngSHA256": "3d9df1c70e0e4c606179cb4f66f857d0b6de587d8d53fe1fb699473bf4e4dd36"
+    },
+    "after": {
+      "file": "figures/authored-lr-mixed-tables-chromium-A5-after.svg",
+      "svgSHA256": "60e4b4049b1205683848aa51e80959b096e50aef01309e944d618ac91252f9d6",
+      "fits": true,
+      "widthPt": 334.45069885253906,
+      "heightPt": 283.80299377441406,
+      "minPaintPt": 8.99968208503185,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.99968208503185,
+          "heading": 8.99968208503185,
+          "relationship": 10.499629099203826
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.5122522887657235,
+        "commentBranchTables": 4
+      },
+      "diagnostics": [],
+      "pngFile": "figures/authored-lr-mixed-tables-chromium-A5-after.png",
+      "pngSHA256": "7ac0d66b34d67647fc7a280342e9b29b2156c2abbf3e06915e0d518cadc580fd"
+    }
+  },
+  {
+    "id": "authored-lr-mixed-tables",
+    "family": "er-comment-branch",
+    "case": "lr-three-leaves-mixed-comments-A4",
+    "engine": "webkit",
+    "paper": "A4",
+    "title": "A table without comments can share the bounded LR layout",
+    "note": "A four-table branch may include a table with no comments. A small, bounded hub-padding trial can separate a newly close caption and route, while preserving LR ranks, physical type, all source records and the final page budget.",
+    "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-mixed-comments.mmd",
+    "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A4"
+    },
+    "before": {
+      "file": "figures/authored-lr-mixed-tables-webkit-A4-before.svg",
+      "svgSHA256": "9e57ec722af533ac7d549b19d41162091a610f5fc431b2c75bc82a1ef7f62f94",
+      "fits": true,
+      "widthPt": 510.23622047244095,
+      "heightPt": 333.90367299681003,
+      "minPaintPt": 8.839807472583512,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.839807472583512,
+          "heading": 8.839807472583512,
+          "relationship": 10.313108718014098
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.054317760209506,
+        "commentBranchTables": 0
+      },
+      "diagnostics": []
+    },
+    "after": {
+      "file": "figures/authored-lr-mixed-tables-webkit-A4-after.svg",
+      "svgSHA256": "9572f5d954b0f8dfea79dc72f3853e33eef940ab8d27a0aa26b5926688dab86f",
+      "fits": true,
+      "widthPt": 510.23622047244095,
+      "heightPt": 333.90367299681003,
+      "minPaintPt": 8.839807472583512,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.839807472583512,
+          "heading": 8.839807472583512,
+          "relationship": 10.313108718014098
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.054317760209506,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [],
+      "pngFile": "figures/authored-lr-mixed-tables-webkit-A4-after.png",
+      "pngSHA256": "98830a5dd93e9fda8288fc527fd44d92828cee4739f21413ad6df97d785d41a8"
+    }
+  },
+  {
+    "id": "authored-lr-mixed-tables",
+    "family": "er-comment-branch",
+    "case": "lr-three-leaves-mixed-comments-A5",
+    "engine": "webkit",
+    "paper": "A5",
+    "title": "A table without comments can share the bounded LR layout",
+    "note": "A four-table branch may include a table with no comments. A small, bounded hub-padding trial can separate a newly close caption and route, while preserving LR ranks, physical type, all source records and the final page budget.",
+    "sourceFile": "fixtures/rc40-er-cases/lr-comment-three-leaves-mixed-comments.mmd",
+    "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+    "request": {
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8,
+      "plannedScale": 1,
+      "paper": "A5"
+    },
+    "before": {
+      "file": "figures/authored-lr-mixed-tables-webkit-A5-before.svg",
+      "svgSHA256": "e09c5692e0637f1ec2b8e7aebdfc962f79738d6dbe7f7407ca26b776e89fb7eb",
+      "fits": false,
+      "widthPt": 429.7604166666666,
+      "heightPt": 222.45833333333334,
+      "minPaintPt": 7.9998052379714135,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.9998052379714135,
+          "heading": 7.9998052379714135,
+          "relationship": 9.333106110966648
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 0.2229112397038863,
+        "commentBranchTables": 0
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 429.7604166666666,
+          "message": "配置の幅は 151.6 mm、本文は 118.0 mmです。超過は 33.6 mmです。",
+          "engine": "print"
+        }
+      ],
+      "pngFile": "figures/authored-lr-mixed-tables-webkit-A5-before.png",
+      "pngSHA256": "98cce5c74f2640beeb0d06e41562cdbd56f1e2580dbd1ffb780fe441fa1e3c76"
+    },
+    "after": {
+      "file": "figures/authored-lr-mixed-tables-webkit-A5-after.svg",
+      "svgSHA256": "e431d0d7b2228e60d93f1100a69116fa7ac9205643ee45ca5363eb8ff5992b91",
+      "fits": true,
+      "widthPt": 334.45067596435547,
+      "heightPt": 283.83984375,
+      "minPaintPt": 8.99975055386281,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 8.99975055386281,
+          "heading": 8.99975055386281,
+          "relationship": 10.499708979506615
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "minimumRecordClearancePt": 2.5007119377530014,
+        "commentBranchTables": 4
+      },
+      "diagnostics": [],
+      "pngFile": "figures/authored-lr-mixed-tables-webkit-A5-after.png",
+      "pngSHA256": "7f47e0f53091933a820b0ad6ff7229473305ab976ba96b2aec552741544fab0c"
+    }
+  },
+  {
+    "id": "authored-lr-limit",
+    "family": "er-authored-width-limits",
+    "case": "unbroken-chain-A4-auto-8",
+    "engine": "chromium",
+    "paper": "A4",
+    "title": "Unbroken LR identifiers retain a measured width limit",
+    "note": "The sum of verified indivisible word widths exceeds the page under the retained nonoverlapping LR-rank model and type floor. This is a bound for that model, not a claim about every possible layout. An overflow remains visible and receives a diagnostic proof page.",
+    "sourceFile": "fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
+    "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+    "request": {
+      "paper": "A4",
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8
+    },
+    "before": {
+      "file": "figures/authored-lr-limit-chromium-A4-before.svg",
+      "svgSHA256": "e229d87dddb8dd2559141229b8b990f0226b19b1176dc49890e9fac898fc8687",
+      "fits": false,
+      "widthPt": 1161.4037272135415,
+      "heightPt": 56.40016174316404,
+      "minPaintPt": 7.998646527096623,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.998646527096623,
+          "heading": 7.998646527096623,
+          "relationship": 9.331754281612728
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "widthConstraint": {
+          "status": "exceeds-page",
+          "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+          "minimumIdentifierWidthPt": 855.2140299479167,
+          "availableWidthPt": 510.23622047244095,
+          "requestedFontFloorPt": 8
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 510.23622047244095,
+          "actual": 1161.4037272135415,
+          "message": "配置の幅は 409.7 mm、本文は 180.0 mmです。超過は 229.7 mmです。",
+          "engine": "print"
+        }
+      ]
+    },
+    "after": {
+      "file": "figures/authored-lr-limit-chromium-A4-after.svg",
+      "svgSHA256": "1120142d53ab45bc1b73e8f803adb506969364d23f3d86ec5ac9f891cd83c5b0",
+      "fits": false,
+      "widthPt": 1161.4037272135415,
+      "heightPt": 56.40016174316404,
+      "minPaintPt": 7.998646527096623,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.998646527096623,
+          "heading": 7.998646527096623,
+          "relationship": 9.331754281612728
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "widthConstraint": {
+          "status": "exceeds-page",
+          "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+          "minimumIdentifierWidthPt": 855.2140299479167,
+          "availableWidthPt": 510.23622047244095,
+          "requestedFontFloorPt": 8
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 510.23622047244095,
+          "actual": 1161.4037272135415,
+          "message": "配置の幅は 409.7 mm、本文は 180.0 mmです。超過は 229.7 mmです。",
+          "engine": "print"
+        }
+      ]
+    }
+  },
+  {
+    "id": "authored-lr-limit",
+    "family": "er-authored-width-limits",
+    "case": "unbroken-chain-A5-auto-8",
+    "engine": "chromium",
+    "paper": "A5",
+    "title": "Unbroken LR identifiers retain a measured width limit",
+    "note": "The sum of verified indivisible word widths exceeds the page under the retained nonoverlapping LR-rank model and type floor. This is a bound for that model, not a claim about every possible layout. An overflow remains visible and receives a diagnostic proof page.",
+    "sourceFile": "fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
+    "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+    "request": {
+      "paper": "A5",
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8
+    },
+    "before": {
+      "file": "figures/authored-lr-limit-chromium-A5-before.svg",
+      "svgSHA256": "59631952ebacd8681dbeb4b0814a157ef643f6d354f76a8f667855e8f7f021e6",
+      "fits": false,
+      "widthPt": 1105.0025227864583,
+      "heightPt": 78.00016276041667,
+      "minPaintPt": 7.999953125504845,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.999953125504845,
+          "heading": 7.999953125504845,
+          "relationship": 9.333278646422318
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "widthConstraint": {
+          "status": "exceeds-page",
+          "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+          "minimumIdentifierWidthPt": 855.0743408203125,
+          "availableWidthPt": 334.48818897637796,
+          "requestedFontFloorPt": 8
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 1105.0025227864583,
+          "message": "配置の幅は 389.8 mm、本文は 118.0 mmです。超過は 271.8 mmです。",
+          "engine": "print"
+        }
+      ]
+    },
+    "after": {
+      "file": "figures/authored-lr-limit-chromium-A5-after.svg",
+      "svgSHA256": "8c6af70405842e5aa69f4795d9e0d5aa4a79104059e543db532913148e216d36",
+      "fits": false,
+      "widthPt": 1105.0025227864583,
+      "heightPt": 78.00016276041667,
+      "minPaintPt": 7.999953125504845,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.999953125504845,
+          "heading": 7.999953125504845,
+          "relationship": 9.333278646422318
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "widthConstraint": {
+          "status": "exceeds-page",
+          "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+          "minimumIdentifierWidthPt": 855.0743408203125,
+          "availableWidthPt": 334.48818897637796,
+          "requestedFontFloorPt": 8
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 1105.0025227864583,
+          "message": "配置の幅は 389.8 mm、本文は 118.0 mmです。超過は 271.8 mmです。",
+          "engine": "print"
+        }
+      ]
+    }
+  },
+  {
+    "id": "authored-lr-limit",
+    "family": "er-authored-width-limits",
+    "case": "unbroken-chain-A4-auto-8",
+    "engine": "webkit",
+    "paper": "A4",
+    "title": "Unbroken LR identifiers retain a measured width limit",
+    "note": "The sum of verified indivisible word widths exceeds the page under the retained nonoverlapping LR-rank model and type floor. This is a bound for that model, not a claim about every possible layout. An overflow remains visible and receives a diagnostic proof page.",
+    "sourceFile": "fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
+    "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+    "request": {
+      "paper": "A4",
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8
+    },
+    "before": {
+      "file": "figures/authored-lr-limit-webkit-A4-before.svg",
+      "svgSHA256": "2b044358be4ea2ad636535b34eacfc751359aabd0601e11b2bb428de5ed16b69",
+      "fits": false,
+      "widthPt": 1161.0144042968748,
+      "heightPt": 55.61249796549479,
+      "minPaintPt": 7.99898871839444,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.99898871839444,
+          "heading": 7.99898871839444,
+          "relationship": 9.332153504793512
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "widthConstraint": {
+          "status": "exceeds-page",
+          "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+          "minimumIdentifierWidthPt": 854.3333333333333,
+          "availableWidthPt": 510.23622047244095,
+          "requestedFontFloorPt": 8
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 510.23622047244095,
+          "actual": 1161.0144042968748,
+          "message": "配置の幅は 409.6 mm、本文は 180.0 mmです。超過は 229.6 mmです。",
+          "engine": "print"
+        }
+      ]
+    },
+    "after": {
+      "file": "figures/authored-lr-limit-webkit-A4-after.svg",
+      "svgSHA256": "5798348ce4d77fe830b760dc0e715d0554e2ff72df000988d3ca225b59cc3194",
+      "fits": false,
+      "widthPt": 1161.0144042968748,
+      "heightPt": 55.61249796549479,
+      "minPaintPt": 7.99898871839444,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.99898871839444,
+          "heading": 7.99898871839444,
+          "relationship": 9.332153504793512
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "widthConstraint": {
+          "status": "exceeds-page",
+          "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+          "minimumIdentifierWidthPt": 854.3333333333333,
+          "availableWidthPt": 510.23622047244095,
+          "requestedFontFloorPt": 8
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 510.23622047244095,
+          "actual": 1161.0144042968748,
+          "message": "配置の幅は 409.6 mm、本文は 180.0 mmです。超過は 229.6 mmです。",
+          "engine": "print"
+        }
+      ]
+    }
+  },
+  {
+    "id": "authored-lr-limit",
+    "family": "er-authored-width-limits",
+    "case": "unbroken-chain-A5-auto-8",
+    "engine": "webkit",
+    "paper": "A5",
+    "title": "Unbroken LR identifiers retain a measured width limit",
+    "note": "The sum of verified indivisible word widths exceeds the page under the retained nonoverlapping LR-rank model and type floor. This is a bound for that model, not a claim about every possible layout. An overflow remains visible and receives a diagnostic proof page.",
+    "sourceFile": "fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
+    "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+    "request": {
+      "paper": "A5",
+      "fit": "auto",
+      "orientation": "preserve",
+      "minFontSizePt": 8
+    },
+    "before": {
+      "file": "figures/authored-lr-limit-webkit-A5-before.svg",
+      "svgSHA256": "653ea604dbe648ffe335accaf4c3d5738e2694c5497b5a0a828643f61c191198",
+      "fits": false,
+      "widthPt": 1104.2232259114583,
+      "heightPt": 77.21666463216145,
+      "minPaintPt": 7.999811003181993,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.999811003181993,
+          "heading": 7.999811003181993,
+          "relationship": 9.333112837045658
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "widthConstraint": {
+          "status": "exceeds-page",
+          "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+          "minimumIdentifierWidthPt": 854.2395833333334,
+          "availableWidthPt": 334.48818897637796,
+          "requestedFontFloorPt": 8
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 1104.2232259114583,
+          "message": "配置の幅は 389.5 mm、本文は 118.0 mmです。超過は 271.5 mmです。",
+          "engine": "print"
+        }
+      ]
+    },
+    "after": {
+      "file": "figures/authored-lr-limit-webkit-A5-after.svg",
+      "svgSHA256": "fe460489ae70dcaab91fda8be21508b80153a574bf68dd192a354549343c3c34",
+      "fits": false,
+      "widthPt": 1104.2232259114583,
+      "heightPt": 77.21666463216145,
+      "minPaintPt": 7.999811003181993,
+      "measurements": {
+        "minimumTypeByRolePt": {
+          "body": 7.999811003181993,
+          "heading": 7.999811003181993,
+          "relationship": 9.333112837045658
+        },
+        "sourceDirection": "LR",
+        "selectedDirection": "LR",
+        "widthConstraint": {
+          "status": "exceeds-page",
+          "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+          "minimumIdentifierWidthPt": 854.2395833333334,
+          "availableWidthPt": 334.48818897637796,
+          "requestedFontFloorPt": 8
+        }
+      },
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 1104.2232259114583,
+          "message": "配置の幅は 389.5 mm、本文は 118.0 mmです。超過は 271.5 mmです。",
+          "engine": "print"
+        }
+      ]
+    }
+  }
+]

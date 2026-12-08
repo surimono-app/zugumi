@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "tests.test_reproduce_rc40",
+    "tests.test_make_rc40_report",
+    "tests.test_rc40_receipts",
+    "tests.test_rc40_nested_tab_receipts",
+    "tests.test_sequence_ordinary_tabs",
+    "tests.test_er_comment_branch_receipts",
+    "tests.test_rc40_er_saved",
+    "tests.test_rc40_er_legacy_receipts",
+    "tests.test_sequence_same_row_tabs",
+    "tests.test_sequence_same_row_contract",
+    "tests.test_sequence_tab_contract",
+    "tests.test_reproduce_rc35",
+    "tests.test_verify_frozen_acceptance"
+  ],
+  "exitCode": 0,
+  "startedAt": "2026-12-08T17:36:37.495266+00:00",
+  "elapsedSeconds": 2.898
+}

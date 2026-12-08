@@ -1,0 +1,56 @@
+{
+  "kind": "rc40-superseded-focus-attempts",
+  "currentCandidatePass": false,
+  "attempts": [
+    {
+      "sourceCommit": "c1810716e42b4712162e7df757e1310a8e4cbefe",
+      "coreSHA256": "a38626b8e6309132cfc29ff29bc8267a63186e84dffad31b1fb91d77ab21b881",
+      "runtimeArchiveSHA256": "65e73f0ea83db566b847975c4b778eaad5c46fce5445a3f67ddd83646deff55c",
+      "startedAt": "2026-12-08T17:17:08.220897+00:00",
+      "finishedAt": "2026-12-08T17:18:41.612885+00:00",
+      "status": "failed",
+      "error": "RuntimeError: er-comment-branch-chromium failed with exit code 1",
+      "receiptSHA256": "5f21b88c3de908edc04e56149524182180dfd0fda2f5ec264cdea849c767a695",
+      "completeAcceptance": false,
+      "currentCandidatePass": false,
+      "passedStages": [
+        "er-comment-density-chromium"
+      ],
+      "failedStage": "er-comment-branch-chromium",
+      "confirmedIssue": "ER caption-contact retry could conceal an earlier comment mutation.",
+      "repair": "Check source, ownership and paint before a caption-contact exception can request another padding trial.",
+      "failureLogSHA256": "5986cc72b2fe7b0f5a175e3ae04a7e8776742946ff7d6bba72f2df55f776ef6d",
+      "failureLog": "Traceback (most recent call last):\n  File \"/workspace/library-files/zugumi-work-17563442bbde/zugumi/tests/inspect_er_comment_branch.py\", line 379, in <module>\n    run(parser.parse_args())\n  File \"/workspace/library-files/zugumi-work-17563442bbde/zugumi/tests/inspect_er_comment_branch.py\", line 339, in run\n    mixed_table_controls, mixed_table_inputs = direct_controls(\n                                               ^^^^^^^^^^^^^^^^\n  File \"/workspace/library-files/zugumi-work-17563442bbde/zugumi/tests/inspect_er_comment_branch.py\", line 248, in direct_controls\n    assert not row['accepted'] and row['unchanged'] and row['attributesRestored'], (name, row)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('late-empty-comment-rollback', {'accepted': True, 'commentBranchTableCount': 4, 'unchanged': False, 'attributesRestored': False, 'trips': 1, 'branchWrites': 12, 'beforeSVGFile': 'mixed-table-direct-controls/late-empty-comment-rollback-before.svg', 'beforeSVGSHA256': '43a6bb59bab6a27773b35647606a0b983964dd9c03b24e62d2f554f52e99cbd7', 'afterSVGFile': 'mixed-table-direct-controls/late-empty-comment-rollback-after.svg', 'afterSVGSHA256': '6ed28c8c823fbfbe9516c6f06269c4d0c08e06160ac90393f21d2335a826b941'})\n"
+    },
+    {
+      "sourceCommit": "bd5ae8dd360d2b5659f93b5ebe45db833857a14f",
+      "coreSHA256": "981172c8e2523abd3988f99e2f6187bc2cf3c18a56aff1bc0bf5495b20a40114",
+      "runtimeArchiveSHA256": "d6c2d366c06ebfed647f58306542799dd983fe148904fa4afb51fa885211e5d8",
+      "startedAt": "2026-12-08T17:26:42.608998+00:00",
+      "finishedAt": "2026-12-08T17:28:59.069429+00:00",
+      "status": "failed",
+      "error": "RuntimeError: sequence-same-row-headings-chromium failed with exit code 1",
+      "receiptSHA256": "6b74dec65eb67e216de5bbd1ca357c37562613d8eeb5779cd0ab9d3ea2f40609",
+      "completeAcceptance": false,
+      "currentCandidatePass": false,
+      "passedStages": [
+        "er-comment-density-chromium",
+        "er-comment-branch-chromium"
+      ],
+      "failedStage": "sequence-same-row-headings-chromium",
+      "confirmedIssue": "Early ordinary-keyword repair replaced the established A4 Sumikei participant candidate.",
+      "repair": "Restrict that repair to existing wrapped candidates and require complete canonical SVG retention for the preserved Sumikei condition.",
+      "failureLogSHA256": "2c5b3f30f013b4d28478ab58a875a1a62be395badfc7cbd444f576a3c8eee4d0",
+      "failureLog": "{\"passed\": false, \"cases\": 36, \"directControls\": 84, \"tabDirectControls\": 38, \"ordinaryTabDirectControls\": 19, \"failures\": [[\"sumikei-A4-0.75-auto\", \"saved-semantics\", \"Same-row heading contract: complete actor row identity changed\"], [\"sumikei-A4-0.75-auto\", \"unchanged-heading-rows\"]]}\n"
+    }
+  ],
+  "earlierEnvironmentAttempts": {
+    "countedAsPassed": false,
+    "observations": [
+      "An initial Chromium session terminated before completing evidence.",
+      "An initial WebKit attempt was interrupted before a completed receipt."
+    ],
+    "rootCause": "Not established; subsequent work used a disk-backed workspace and serial browser execution."
+  },
+  "policy": "Each repaired source starts a new 22-stage focus. Passed stages from these failed attempts are never combined with later source into complete evidence."
+}

@@ -1,0 +1,99 @@
+{
+  "kind": "zugumi-rc40-focused-source-checks",
+  "sourceCommit": "4f8e538cbe215810b8a81ba5ce8afa6882fc9b22",
+  "sourceTree": "3ee00e69d8b8f051a887e0f1b063e39285527496",
+  "passed": true,
+  "completeSourceAcceptance": false,
+  "completeBrowserAcceptance": false,
+  "bun": {
+    "tests": 919,
+    "assertions": 21140,
+    "failures": 0
+  },
+  "python": {
+    "relatedMethodsExecuted": 107,
+    "selectedCurrentMethods": 989,
+    "historicalMethodsExcluded": 47,
+    "fullSelectionExecuted": false
+  },
+  "lint": {
+    "exitCode": 0,
+    "warnings": 26,
+    "informationalDiagnostics": 22
+  },
+  "commands": [
+    {
+      "command": [
+        "bun",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-08T17:36:11.570419+00:00",
+      "elapsedSeconds": 0.858,
+      "logFile": "source-checks/lint.log",
+      "logSHA256": "380c5894dd9deb3ee8d0b656820c1874e04be5a2896053931bd65f9cf6823e29"
+    },
+    {
+      "command": [
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-08T17:36:12.429558+00:00",
+      "elapsedSeconds": 2.426,
+      "logFile": "source-checks/typecheck.log",
+      "logSHA256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+    },
+    {
+      "command": [
+        "bun",
+        "test"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-08T17:36:14.856707+00:00",
+      "elapsedSeconds": 22.635,
+      "logFile": "source-checks/bun-tests.log",
+      "logSHA256": "6135c482fc2bbb1096b548ed28d1a8fffd52ac2601af7ae082bdc537f20284ab"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "tests.test_reproduce_rc40",
+        "tests.test_make_rc40_report",
+        "tests.test_rc40_receipts",
+        "tests.test_rc40_nested_tab_receipts",
+        "tests.test_sequence_ordinary_tabs",
+        "tests.test_er_comment_branch_receipts",
+        "tests.test_rc40_er_saved",
+        "tests.test_rc40_er_legacy_receipts",
+        "tests.test_sequence_same_row_tabs",
+        "tests.test_sequence_same_row_contract",
+        "tests.test_sequence_tab_contract",
+        "tests.test_reproduce_rc35",
+        "tests.test_verify_frozen_acceptance"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-08T17:36:37.495266+00:00",
+      "elapsedSeconds": 2.898,
+      "logFile": "source-checks/focused-python.log",
+      "logSHA256": "7bd7b7aefb096a77f4e6bc06c18814a68a4f2c7ba1b5f0e6b4e4312f13d80a9b"
+    }
+  ],
+  "build": {
+    "fullBuildPassed": true,
+    "bundleRebuildByteIdentityPassed": true,
+    "auditSHA256": "41245908b1ba49efd7ce0b2656609fd98a31937a72818ab4d5de41fdd1bc6b5b",
+    "auditFile": "evidence/bundle-contents.json",
+    "files": {
+      "zugumi.js": "29efec05c0d78acf331965f431e9bf357b4d89fd8fd21a56451a1b2cd74b8f9f",
+      "index.js": "9ca964d915852c89bb5622b9a8a270bd5bd5e659668b6550c8f142f3cea2ad58",
+      "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+      "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+    }
+  },
+  "scope": "Maintained Bun/type/lint gates and related Python methods only. All 989 selected Python methods and the full 76-stage release plan remain second-exchange work."
+}
