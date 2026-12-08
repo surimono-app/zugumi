@@ -48,6 +48,10 @@ SPECS = (
          source="fixtures/rc37-sequence-self-cases/self-tight.mmd",
          title="Self calls clear aligned participant headings",
          note="At scale 0.75, an automatic two-row Japanese heading can release width for complete self-message words. All heading boxes share one top and height; their original bottoms, lifelines and event times remain fixed. The additional height stays within the page."),
+    dict(id="ordinary-keyword-clearance", family="sequence-same-row-headings", case="benigara-{paper}-0.75-auto",
+         source="fixtures/rc37-sequence-self-cases/self-tight.mmd",
+         title="Reduced-scale keywords keep their existing participant rows",
+         note="A naturally fitting A4 self-call drawing can clear its keyword without rewrapping participant headings, changing type, or moving events. The A5 case retains the existing aligned-heading repair. Both saved keyword gutters are measured in physical points."),
     dict(id="nested-keyword-tabs", family="sequence-nested-keyword-tabs", case="nested-four-sumikei-{paper}-auto",
          source="fixtures/rc40-sequence-tab-cases/nested-four.mmd",
          title="Nested keywords stay inside their own tabs",
@@ -56,6 +60,14 @@ SPECS = (
          source="fixtures/rc36-er-cases/unbroken-lr.mmd",
          title="Comment-bearing ER branches retain authored LR ranks",
          note="The bounded three-table branch can use stacked record rows when its authored LR layout otherwise exceeds A5. Whole identifiers, comment text, relationship ownership and type floors remain intact. The A4 default condition and protected explicit settings retain their established presentation."),
+    dict(id="authored-lr-mixed-records", family="er-comment-branch", case="lr-mixed-rows-{paper}",
+         source="fixtures/rc40-er-cases/lr-comment-mixed-rows.mmd",
+         title="Optional ER comments keep their attribute ownership",
+         note="A three-table LR branch may stack records even when only some attributes have comments. Empty comments remain empty, complete field text stays with its source record, and fixed or explicit-padding requests keep their existing layout."),
+    dict(id="authored-lr-mixed-tables", family="er-comment-branch", case="lr-three-leaves-mixed-comments-{paper}",
+         source="fixtures/rc40-er-cases/lr-comment-three-leaves-mixed-comments.mmd",
+         title="A table without comments can share the bounded LR layout",
+         note="A four-table branch may include a table with no comments. A small, bounded hub-padding trial can separate a newly close caption and route, while preserving LR ranks, physical type, all source records and the final page budget."),
     dict(id="authored-lr-limit", family="er-authored-width-limits", case="unbroken-chain-{paper}-auto-8",
          source="fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
          title="Unbroken LR identifiers retain a measured width limit",
@@ -139,11 +151,10 @@ def selected_measurements(spec, row):
                     "Saved participant headings are incomplete")
             measured.update(headingWrapped=headings["applied"],
                             maximumHeadingRows=max(len(item["lines"]) for item in headings["rows"]))
-        else:
-            inset = finite(row.get("savedBoxAudit", {}).get("fragmentTabInsetPt"), "saved tab inset")
-            require(abs(inset - finite(row.get("fragmentTabInsetPt"), "live tab inset")) <= .01,
-                    "Live and saved keyword insets differ")
-            measured["minimumTabInsetPt"] = inset
+        inset = finite(row.get("savedBoxAudit", {}).get("fragmentTabInsetPt"), "saved tab inset")
+        require(abs(inset - finite(row.get("fragmentTabInsetPt"), "live tab inset")) <= .01,
+                "Live and saved keyword insets differ")
+        measured["minimumTabInsetPt"] = inset
         return minimum, measured
     minimum, roles = saved_type_floors(row)
     measured = dict(minimumTypeByRolePt=roles, sourceDirection=row["native"]["sourceDirection"],
@@ -226,9 +237,11 @@ def measurement_text(row):
     values = row["measurements"]
     if "messageInkContacts" in values:
         text = f'Message ink contacts {values["messageInkContacts"]}; caption contacts {values["captionContacts"]}; word splits {values["wordSplits"]}.'
+        if "maximumHeadingRows" in values:
+            text += f' Maximum participant heading rows {values["maximumHeadingRows"]}; aligned automatic wrapping {"applied" if values["headingWrapped"] else "not applied"}.'
         if "minimumTabInsetPt" in values:
-            return text + f' Keyword-tab inset {values["minimumTabInsetPt"]:.3f} pt.'
-        return text + f' Maximum participant heading rows {values["maximumHeadingRows"]}; aligned automatic wrapping {"applied" if values["headingWrapped"] else "not applied"}.'
+            text += f' Keyword-tab inset {values["minimumTabInsetPt"]:.3f} pt.'
+        return text
     roles = values["minimumTypeByRolePt"]
     text = f'Type: body {roles["body"]:.3f} pt, heading {roles["heading"]:.3f} pt, relationship {roles["relationship"]:.3f} pt. '
     if "maximumCommentRows" in values:
@@ -250,7 +263,9 @@ def table(headers, rows):
 
 
 def focused_summary(evidence):
-    return {engine: {family: dict(conditions=len(record["cases"]), directControls=sum(len(record.get(key, {})) for key in ("directControls", "tabDirectControls", "fanoutDirectControls")),
+    control_groups = ("directControls", "tabDirectControls", "ordinaryTabDirectControls", "fanoutDirectControls",
+                      "mixedRowDirectControls", "mixedTableDirectControls")
+    return {engine: {family: dict(conditions=len(record["cases"]), directControls=sum(len(record.get(key, {})) for key in control_groups),
                                  receiptSHA256=digest(evidence / family / engine / f"{family}-{engine}.json"))
                     for family in FEATURE_PRODUCERS
                     for record in [checked_json(evidence / family / engine / f"{family}-{engine}.json")]}

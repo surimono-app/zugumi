@@ -14,18 +14,20 @@ import { erTableRuleWidth, reshapeErRecords } from "./er-reflow";
 
 const MARK = "data-zg-er-comment-branch";
 const center = (box: { y: number; height: number }) => box.y + box.height / 2;
+class CommentBranchCaptionContact extends Error {}
 
 function applyCommentBranch(
   svg: SVGSVGElement,
   paper: PaperInput,
   source: string,
+  extraHubPadding = 0,
 ) {
   const records = plainErCellRecords(source);
   if (
     !/^\s*direction\s+LR\s*$/mu.test(source) ||
     (records?.size !== 3 && records?.size !== 4) ||
-    [...records.values()].some((rows) =>
-      rows.some((row) => !row.comment.trim()),
+    ![...records.values()].some((rows) =>
+      rows.some((row) => row.comment.trim()),
     ) ||
     svg.querySelector("[data-zg-er-row-padding],[data-zg-er-branch-reflow]")
   )
@@ -43,8 +45,9 @@ function applyCommentBranch(
   if (graph.side !== 1) return false;
   const { tables, routes, captions, available, stroke } = graph;
   // Try a different record structure only after ordinary automatic comment
-  // wrapping proved necessary. Earlier natural candidates may already fit
-  // after the renderer chooses its normal wrapped layout on a wider page.
+  // wrapping proved necessary. Comments remain optional on other records:
+  // their empty fields retain the same source ownership and paint audit.
+  // Earlier natural candidates may already fit on a wider page.
   if (
     !tables.some((table) =>
       table.rows.some(
@@ -102,8 +105,13 @@ function applyCommentBranch(
   const budget = (available - gap - 20) / 2;
   if (budget < 80) return false;
   const pad = Math.max(8, stroke + 6);
-  for (const table of tables) reshapeErRecords(table, budget, pad);
   const hub = tables[branch.hub];
+  for (const table of tables)
+    reshapeErRecords(
+      table,
+      budget,
+      pad + (table === hub ? extraHubPadding : 0),
+    );
   const leaves = branch.leaves.map((id) => tables[id]);
   let leafWidth = Math.max(...leaves.map((table) => table.width));
   // Equal budgets are only a first trial. A complete indivisible name can
@@ -112,7 +120,7 @@ function applyCommentBranch(
   if (hub.width + gap + leafWidth + 20 > available + 0.05) {
     const hubBudget = available - gap - leafWidth - 20 - 0.05;
     if (hubBudget < 48) return false;
-    reshapeErRecords(hub, hubBudget, pad);
+    reshapeErRecords(hub, hubBudget, pad + extraHubPadding);
   }
   if (hub.width + gap + leafWidth + 20 > available + 0.05) {
     const leafBudget = available - gap - hub.width - 20 - 0.05;
@@ -263,7 +271,9 @@ function applyCommentBranch(
       ),
     )
   )
-    throw Error("ER comment branch caption touches ink");
+    throw new CommentBranchCaptionContact(
+      "ER comment branch caption touches ink",
+    );
   for (const table of tables) {
     const half = erTableRuleWidth(table) / 2;
     for (const [i, row] of table.rows.entries()) {
@@ -323,14 +333,31 @@ export function reflowErCommentBranch(
   const attributes = [...svg.attributes].map(
     (attribute) => attribute.cloneNode() as Attr,
   );
-  try {
-    if (applyCommentBranch(svg, paper, source)) return true;
-  } catch {
-    // Preserve the preceding drawing when any identity or paint check fails.
+  const records = plainErCellRecords(source);
+  const mixedFourTables =
+    records?.size === 4 &&
+    [...records.values()].some((rows) =>
+      rows.some((row) => !row.comment.trim()),
+    );
+  // Omitting a comment can shorten the hub enough that its middle caption
+  // touches a neighbouring route. Try two larger inner gutters only for that
+  // measured contact. Every trial starts from the original SVG and retains
+  // the same source, marker, type, paper-budget and final-geometry checks.
+  for (const extra of mixedFourTables ? [0, 4, 8] : [0]) {
+    let retry = false;
+    try {
+      if (applyCommentBranch(svg, paper, source, extra)) return true;
+    } catch (error) {
+      retry = error instanceof CommentBranchCaptionContact;
+    }
+    svg.innerHTML = original;
+    for (const attribute of [...svg.attributes])
+      svg.removeAttributeNode(attribute);
+    // Keep the snapshot detached: a later trial may update the restored
+    // viewBox attribute before failing its final write or identity check.
+    for (const attribute of attributes)
+      svg.setAttributeNodeNS(attribute.cloneNode() as Attr);
+    if (!retry) break;
   }
-  svg.innerHTML = original;
-  for (const attribute of [...svg.attributes])
-    svg.removeAttributeNode(attribute);
-  for (const attribute of attributes) svg.setAttributeNodeNS(attribute);
   return false;
 }

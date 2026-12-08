@@ -27,6 +27,11 @@ BASELINE_VERSION = '0.1.0-rc.39'
 SOURCE_FILE = 'fixtures/rc36-er-cases/unbroken-lr.mmd'
 IDENTIFIER = 'paymentattemptidentifier'
 THREE_LEAF_SOURCE = 'fixtures/rc40-er-cases/lr-comment-three-leaves.mmd'
+MIXED_ROW_SOURCE = 'fixtures/rc40-er-cases/lr-comment-mixed-rows.mmd'
+MIXED_TABLE_SOURCE = 'fixtures/rc40-er-cases/lr-comment-three-leaves-mixed-comments.mmd'
+MIXED_CONTROLS = ['positive', 'disabled', 'mismatched-record', 'mismatched-comment',
+                  'invented-empty-comment', 'late-empty-comment-rollback',
+                  'late-comment-rollback', 'last-write-route-rollback']
 
 def cases(target_only=False):
     conditions = [dict(id='lr-A5', paper='A5', improve=True)]
@@ -61,11 +66,19 @@ def cases(target_only=False):
             dict(id='lr-three-leaves-tall-lower-A5', paper='A5',
                  sourceFile='fixtures/rc40-er-cases/lr-comment-three-leaves-tall-lower.mmd', improve=True),
         ]
+        for name, source in [('lr-mixed-rows', MIXED_ROW_SOURCE), ('lr-three-leaves-mixed-comments', MIXED_TABLE_SOURCE)]:
+            conditions += [
+                dict(id=name + '-A5', paper='A5', sourceFile=source, improve=True),
+                dict(id=name + '-A4', paper='A4', sourceFile=source, retain=True),
+                dict(id=name + '-floor10-A5', paper='A5', sourceFile=source, minFontSizePt=10, improve=True),
+                dict(id=name + '-fixed-A5', paper='A5', sourceFile=source, fit='fixed', retain=True),
+                dict(id=name + '-padding-A5', paper='A5', sourceFile=source, appearance={'paddingPt': 12}, retain=True),
+            ]
     return [dict(sourceFile=SOURCE_FILE, fit='auto', orientation='preserve', minFontSizePt=8, plannedScale=1) | case
             for case in conditions]
 
 
-def direct_controls(page, output, source, table_count=3):
+def direct_controls(page, output, source, table_count=3, *, prefix=None, control_names=None):
     """Use an actual renderer input and prove byte-identical refusal/rollback."""
     capture = r'''async request=>{
       const inputs=[],seen=new Set(),native=SVGGraphicsElement.prototype.getBBox;
@@ -81,7 +94,8 @@ def direct_controls(page, output, source, table_count=3):
     }'''
     capture = capture.replace('length===3', f'length==={table_count}')
     snapshots = page.evaluate(capture, dict(source=source, paper='A5', fit='auto', orientation='preserve', plannedScale=1))
-    prefix = '' if table_count == 3 else 'three-leaf-'
+    if prefix is None:
+        prefix = '' if table_count == 3 else 'three-leaf-'
     probe = output / (prefix + 'er-comment-branch-probe.js')
     subprocess.run(['bun', 'build', str(ROOT / 'tests/browser_er_comment_branch.ts'), '--target=browser', '--format=iife', '--outfile=' + str(probe)], check=True, capture_output=True)
     local = Path(unquote(urlparse(page.url).path)).parent / probe.name
@@ -109,6 +123,8 @@ def direct_controls(page, output, source, table_count=3):
       document.body.innerHTML=raw;const svg=document.querySelector('svg'),path=svg.querySelector('path.relationshipLine'),node=svg.querySelector('g.node');
       if(control==='mismatched-record')source=source.replace('paymentattemptidentifier','differentIdentifier');
       if(control==='mismatched-comment')source=source.replace('決済を再照会するための受付番号','別の受付番号');
+      if(control==='invented-empty-comment')source=source.replace('string paymentRequestIdentifier\n','string paymentRequestIdentifier "追加された説明"\n');
+      if(control==='invented-table-comment')source=source.replace('string customerIdentifier PK\n','string customerIdentifier PK "追加された説明"\n');
       if(control==='authored-comment')source=source.replace('決済を再照会するための受付番号','決済を再照会する<br/>ための受付番号');
       if(control==='mismatched-endpoint')source=source.replace('PURCHASE ||--o{ PAYMENT_ATTEMPT','CUSTOMER ||--o{ PAYMENT_ATTEMPT');
       if(control==='mismatched-cardinality')source=source.replace('PURCHASE ||--o{','PURCHASE |o--o{');
@@ -133,7 +149,7 @@ def direct_controls(page, output, source, table_count=3):
       const paper=Zugumi.paperPreset('A5');if(control==='short-paper')paper.heightPt=60;
       const serialize=()=>new XMLSerializer().serializeToString(svg),attributes=()=>[...svg.attributes].map(a=>[a.name,a.value,a.namespaceURI]).sort();
       const before=serialize(),beforeAttrs=attributes(),native=SVGGraphicsElement.prototype.getBBox,write=Element.prototype.setAttribute;
-      let trips=0,accepted;
+      let trips=0,branchWrites=0,accepted;
       if(control==='late-measurement-rollback'||control==='namespace-rollback')SVGGraphicsElement.prototype.getBBox=function(...args){
         if(this===svg&&svg.querySelector('[data-zg-er-comment-branch]')){trips++;throw Error('Injected comment branch final measurement failure')}
         return native.apply(this,args);
@@ -155,6 +171,7 @@ def direct_controls(page, output, source, table_count=3):
         const caption=svg.querySelector('g.edgeLabel');
         if(control==='late-record-rollback')svg.querySelector('g.label.attribute-name text tspan tspan').textContent='changed';
         else if(control==='late-comment-rollback')svg.querySelector('g.label.attribute-comment text tspan tspan').textContent='別';
+        else if(['late-empty-comment-rollback','late-retry-empty-comment-rollback'].includes(control))[...svg.querySelectorAll('g.label.attribute-comment text')].find(text=>!text.textContent).textContent='追加された説明';
         else if(['late-caption-rollback','last-measurement-caption-rollback','last-write-caption-rollback'].includes(control))caption.querySelector('text tspan tspan').textContent='other';
         else if(control==='late-font-rollback')svg.querySelector('g.label.attribute-name text').style.fontSize='2px';
         else if(control==='late-cardinality-rollback')write.call(path,'marker-start','url(#'+svg.querySelector('marker.zeroOrOne').id+')');
@@ -165,7 +182,7 @@ def direct_controls(page, output, source, table_count=3):
         else if(control==='late-caption-owner-rollback')write.call(caption.querySelector('g.label[data-id]'),'data-id','wrong-route');
         else if(control==='late-paint-rollback')write.call(svg.querySelector('g.node g.outer-path path'),'fill','red');
         else if(control==='late-root-opacity-rollback')write.call(svg,'opacity','0');
-        else if(control==='last-write-route-rollback')write.call(path,'d','M0,0 L1,1');
+        else if(control==='last-write-route-rollback')write.call(svg.querySelector('path.relationshipLine'),'d','M0,0 L1,1');
         else if(control==='late-third-caption-rollback')svg.querySelectorAll('g.edgeLabel')[2].querySelector('text tspan tspan').textContent='other';
         else if(control==='late-third-marker-rollback'){
           const third=svg.querySelectorAll('path.relationshipLine')[2];
@@ -175,13 +192,19 @@ def direct_controls(page, output, source, table_count=3):
         else return;
         trips++;
       };
-      const lateWrites=['late-record-rollback','late-comment-rollback','late-caption-rollback','late-font-rollback',
+      const lateWrites=['late-record-rollback','late-comment-rollback','late-empty-comment-rollback','late-caption-rollback','late-font-rollback',
         'late-cardinality-rollback','late-marker-definition-rollback','late-route-owner-rollback',
         'late-caption-owner-rollback','late-paint-rollback','late-root-opacity-rollback',
         'late-third-caption-rollback','late-third-marker-rollback'];
-      if(lateWrites.includes(control)||control.startsWith('last-write-'))Element.prototype.setAttribute=function(...args){
+      if(lateWrites.includes(control)||control.startsWith('last-write-')||['late-retry-empty-comment-rollback','retry-final-write-rollback'].includes(control))Element.prototype.setAttribute=function(...args){
         const result=write.apply(this,args);
+        if(args[0]==='data-zg-er-comment-branch')branchWrites++;
         if(args[0]==='data-zg-er-comment-branch'&&lateWrites.includes(control)||args[0]==='viewBox'&&control.startsWith('last-write-'))corrupt();
+        if(control==='late-retry-empty-comment-rollback'&&branchWrites===5)corrupt();
+        if(control==='retry-final-write-rollback'&&args[0]==='viewBox'&&branchWrites>4){
+          write.call(svg.querySelector('path.relationshipLine'),'d','M0,0 L1,1');trips++;
+          throw Error('Injected final viewport write failure after a branch retry');
+        }
         return result;
       };
       if(control==='last-measurement-caption-rollback')SVGGraphicsElement.prototype.getBBox=function(...args){
@@ -189,7 +212,7 @@ def direct_controls(page, output, source, table_count=3):
       };
       try{accepted=ZugumiErCommentBranchProbe(svg,paper,source,control!=='disabled')}
       finally{SVGGraphicsElement.prototype.getBBox=native;Element.prototype.setAttribute=write}
-      const after=serialize(),result={accepted,commentBranchTableCount:svg.querySelectorAll('[data-zg-er-comment-branch]').length,unchanged:before===after,attributesRestored:JSON.stringify(beforeAttrs)===JSON.stringify(attributes()),trips,beforeSVG:before,afterSVG:after};
+      const after=serialize(),result={accepted,commentBranchTableCount:svg.querySelectorAll('[data-zg-er-comment-branch]').length,unchanged:before===after,attributesRestored:JSON.stringify(beforeAttrs)===JSON.stringify(attributes()),trips,branchWrites,beforeSVG:before,afterSVG:after};
       if(control==='positive'){
         result.secondAccepted=ZugumiErCommentBranchProbe(svg,paper,source,true);result.secondUnchanged=after===serialize();
       }
@@ -208,6 +231,8 @@ def direct_controls(page, output, source, table_count=3):
         names += ['third-record-mismatch', 'third-endpoint-mismatch', 'third-cardinality-mismatch', 'third-dash-mismatch',
                   'third-table-write-rollback', 'late-third-caption-rollback', 'late-third-marker-rollback',
                   'middle-caption-contact-rollback']
+    if control_names is not None:
+        names = control_names
     for name in names:
         row = page.evaluate(script, dict(raw=baseline, source=source, control=name))
         for phase in ('before', 'after'):
@@ -225,6 +250,8 @@ def direct_controls(page, output, source, table_count=3):
                 assert row['trips'] > 0, (name, 'fault never reached branch writes')
             if name == 'middle-caption-contact-rollback':
                 assert row['trips'] == 4, 'Middle caption control did not reach the final four-table geometry audit'
+            if name in ('late-retry-empty-comment-rollback', 'retry-final-write-rollback'):
+                assert row['branchWrites'] > table_count, 'Mixed-table fault did not reach a retry'
         records[name] = row
     return records, dict(probeFile=probe.name, probeSHA256=sha256(probe.read_bytes()).hexdigest(),
                         rawSVGFile=raw_file.relative_to(output).as_posix(), rawSVGSHA256=sha256(baseline.encode()).hexdigest(),
@@ -244,6 +271,7 @@ def run(args):
     producer = sha256(Path(__file__).read_bytes()).hexdigest()
     records, failures, errors, versions, controls, control_inputs = {}, [], [], {}, {}, {}
     fanout_controls, fanout_inputs = {}, {}
+    mixed_row_controls, mixed_row_inputs, mixed_table_controls, mixed_table_inputs = {}, {}, {}, {}
     conditions = cases(args.target_only)
     input_hashes = er_input_hashes(ROOT, [case['sourceFile'] for case in conditions])
     with browser_session(engine=args.browser, strict=True) as (context, environment, network):
@@ -286,7 +314,8 @@ def run(args):
                             row['reopened' + name] = saved.evaluate(script)
                             assert same_geometry(expected, row['reopened' + name]), (case['id'], phase, 'Saved measurement changed', name)
                         if case['id'] in ('lr-A4', 'lr-A5', 'lr-floor10-A5', 'lr-three-leaves-A4', 'lr-three-leaves-A5',
-                                          'lr-three-leaves-floor10-A5', 'lr-three-leaves-tall-upper-A5', 'lr-three-leaves-tall-lower-A5'):
+                                          'lr-three-leaves-floor10-A5', 'lr-three-leaves-tall-upper-A5', 'lr-three-leaves-tall-lower-A5',
+                                          'lr-mixed-rows-A4', 'lr-mixed-rows-A5', 'lr-three-leaves-mixed-comments-A4', 'lr-three-leaves-mixed-comments-A5'):
                             image = args.output / f"{case['id']}-{phase}.png"
                             saved.locator('svg').screenshot(path=str(image))
                             row.update(pngFile=image.name, pngSHA256=sha256(image.read_bytes()).hexdigest())
@@ -305,6 +334,11 @@ def run(args):
                 if phase == 'before' and not args.target_only:
                     controls, control_inputs = direct_controls(page, args.output, (ROOT / SOURCE_FILE).read_text())
                     fanout_controls, fanout_inputs = direct_controls(page, args.output, (ROOT / THREE_LEAF_SOURCE).read_text(), 4)
+                    mixed_row_controls, mixed_row_inputs = direct_controls(
+                        page, args.output, (ROOT / MIXED_ROW_SOURCE).read_text(), prefix='mixed-row-', control_names=MIXED_CONTROLS)
+                    mixed_table_controls, mixed_table_inputs = direct_controls(
+                        page, args.output, (ROOT / MIXED_TABLE_SOURCE).read_text(), 4, prefix='mixed-table-',
+                        control_names=MIXED_CONTROLS + ['invented-table-comment', 'late-retry-empty-comment-rollback', 'retry-final-write-rollback'])
     assert sha256((args.dist / 'zugumi.js').read_bytes()).hexdigest() == core
     assert sha256((args.dist / 'index.js').read_bytes()).hexdigest() == module
     assert sha256((args.previous_dist / 'zugumi.js').read_bytes()).hexdigest() == baseline
@@ -312,8 +346,8 @@ def run(args):
     assert sha256(Path(__file__).read_bytes()).hexdigest() == producer
     assert er_input_hashes(ROOT, [case['sourceFile'] for case in conditions]) == input_hashes, 'Measurement/runtime inputs changed during verification'
     if control_inputs:
-        assert sha256((args.output / control_inputs['probeFile']).read_bytes()).hexdigest() == control_inputs['probeSHA256'], 'Compiled probe changed during verification'
-        assert sha256((args.output / fanout_inputs['probeFile']).read_bytes()).hexdigest() == fanout_inputs['probeSHA256'], 'Compiled fan-out probe changed during verification'
+        for inputs in (control_inputs, fanout_inputs, mixed_row_inputs, mixed_table_inputs):
+            assert sha256((args.output / inputs['probeFile']).read_bytes()).hexdigest() == inputs['probeSHA256'], 'Compiled branch probe changed during verification'
     for pair in records.values():
         assert (ROOT / pair['sourceFile']).read_text() == pair['source']
     result = dict(kind='er-comment-branch-comparison', version=versions['after'], baselineVersion=versions['before'],
@@ -324,9 +358,13 @@ def run(args):
                   browser=environment, strictEnvironment=True, conditions=len(conditions), targetOnly=args.target_only,
                   passed=not failures and not errors and not network, cases=records, failures=failures,
                   pageErrors=errors, externalRequests=network, directControls=controls, directControlInputs=control_inputs,
-                  fanoutDirectControls=fanout_controls, fanoutDirectControlInputs=fanout_inputs)
+                  fanoutDirectControls=fanout_controls, fanoutDirectControlInputs=fanout_inputs,
+                  mixedRowDirectControls=mixed_row_controls, mixedRowDirectControlInputs=mixed_row_inputs,
+                  mixedTableDirectControls=mixed_table_controls, mixedTableDirectControlInputs=mixed_table_inputs)
     write_json(args.output / f'er-comment-branch-{args.browser}.json', result)
-    print(json.dumps(dict(browser=args.browser, conditions=len(conditions), controls=len(controls) + len(fanout_controls), passed=result['passed'], failures=failures)), flush=True)
+    print(json.dumps(dict(browser=args.browser, conditions=len(conditions),
+                         controls=sum(map(len, (controls, fanout_controls, mixed_row_controls, mixed_table_controls))),
+                         passed=result['passed'], failures=failures)), flush=True)
     assert result['passed'], failures or errors or network
 
 

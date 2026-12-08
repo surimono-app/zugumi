@@ -19,6 +19,7 @@ from browser_env import browser_session, clean_consumer, write_json
 from inspect_sequence_participant_wrap import capture
 from inspect_sequence_self_label_clearance import INSTALL_COUNTER, COUNTER
 from inspect_sequence_tab_padding import tab_event_contacts
+from sequence_keyword_measurement import KEYWORD_GEOMETRY
 from verify_rc24 import compare_sequence_semantics
 
 RC39_CORE = "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
@@ -105,7 +106,8 @@ DIRECT = r'''({markup,source,kind})=>{
  try{applied=probe.repair(svg,source,kind==='ordinary-text-size'?16:kind==='mixed-keyword-size'?12:0)}
  finally{SVGGraphicsElement.prototype.getBBox=bbox;Element.prototype.setAttribute=set;}
  return {kind,source,firstApplied,applied,unchanged:svg.outerHTML===inputSvg,trips,writes,inputSvg,svg:svg.outerHTML,
-  tabs:probe.measure(svg,source),frameContacts:probe.frameContacts(svg,source),captionsClear:probe.captions(svg)};
+  tabs:probe.measure(svg,source),frameContacts:probe.frameContacts(svg,source),captionsClear:probe.captions(svg),
+  keywordGeometry:['available','idempotent'].includes(kind)?captureKeywordGeometry():undefined};
 }'''
 
 
@@ -140,6 +142,7 @@ def run(args):
         "src/native-sequence-message-clearance.ts", "src/native-sequence-self-clearance.ts", "src/native-sequence-height.ts",
         "src/native-sequence-caption-ink.ts", "src/standard-diagram.ts", "scripts/browser_env.py",
         "tests/inspect_sequence_participant_wrap.py", "tests/inspect_sequence_tab_padding.py",
+        "tests/sequence_keyword_measurement.py", "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py",
         "tests/inspect_sequence_lanes.py", "tests/inspect_native_refinements.py", "tests/inspect_sequence_fragments.py",
         "tests/inspect_native_label_readability.py", "tests/inspect_sequence_caption_replies.py",
         "tests/inspect_sequence_self_label_clearance.py", "scripts/verify_rc24.py",
@@ -161,6 +164,7 @@ def run(args):
             saved = context.new_page()
             saved.on("pageerror", lambda error: errors.append(str(error)))
             saved.goto((temporary / "host.html").as_uri())
+            saved.evaluate("() => {globalThis.captureKeywordGeometry = (" + KEYWORD_GEOMETRY + ");}")
             for phase, dist in distributions.items():
                 with clean_consumer(context, dist=dist, with_beautiful=False) as page:
                     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -181,6 +185,7 @@ def run(args):
                         row["tabEventContacts"] = sorted(tab_event_contacts(row))
                         row["tabFrameContacts"] = saved.evaluate("source=>ZugumiSequenceKeywordTabProbe.frameContacts(document.querySelector('svg'),source)", manuscript["source"])
                         row["keywordSizePt"] = max(item["sizePt"] for item in row["textSizes"] if item["class"] == "labelText")
+                        row["keywordGeometry"] = saved.evaluate(KEYWORD_GEOMETRY)
                         pair = cases.setdefault(key, {**manuscript, "sourceSHA256": sha256(manuscript["source"].encode()).hexdigest()})
                         pair[phase] = row
                         automatic = request["paperFit"] == "auto" and not request["appearance"]

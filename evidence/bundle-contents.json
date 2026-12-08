@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "460f48142c8dcf771101f99d1de1943c7ac910549dd1921f80858e86a33f0b42",
-      "bytes": 562392,
+      "sha256": "a38626b8e6309132cfc29ff29bc8267a63186e84dffad31b1fb91d77ab21b881",
+      "bytes": 563030,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -196,8 +196,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "95048d8ff590cb6cc85476d45d6fec65d1e080aa61f9097cb5a426adf1fd6b38",
-      "bytes": 562127,
+      "sha256": "03e89cd29f0bddbfded5541b721db226aa121c15db0c0af3518c9b9052e8ad5d",
+      "bytes": 562765,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",

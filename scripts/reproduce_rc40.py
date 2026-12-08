@@ -125,7 +125,9 @@ def main():
         release: getattr(args, release + "_regression_dist").resolve() for release in HISTORICAL_CORES
     }}
     runtime, catalogue = args.runtime.resolve(), args.previous_catalogue_dir.resolve()
-    engines = list(dict.fromkeys(args.browser or ENGINES))
+    # CLI option order must not turn a complete run into an incomplete receipt.
+    requested_engines = set(args.browser or ENGINES)
+    engines = [engine for engine in ENGINES if engine in requested_engines]
     required = list(stages(distributions, output, ENGINES, runtime, catalogue))
     selected = [stage for stage in stages(distributions, output, engines, runtime, catalogue)
                 if not args.only or stage.name == args.only]

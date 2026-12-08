@@ -196,7 +196,9 @@ def saved_branch(root, row, require, table_count=3):
 BRANCH_TARGETS = {"lr-A5", "lr-floor10-A5", "lr-scale08-A5", "lr-renamed-A5", "lr-markers-A5",
                   "lr-three-leaves-A5", "lr-three-leaves-A4", "lr-three-leaves-floor10-A5",
                   "lr-three-leaves-floor10-A4", "lr-three-leaves-scale08-A5",
-                  "lr-three-leaves-tall-upper-A5", "lr-three-leaves-tall-lower-A5"}
+                  "lr-three-leaves-tall-upper-A5", "lr-three-leaves-tall-lower-A5",
+                  "lr-mixed-rows-A5", "lr-mixed-rows-floor10-A5",
+                  "lr-three-leaves-mixed-comments-A5", "lr-three-leaves-mixed-comments-floor10-A5"}
 BRANCH_CONTROLS = {
     "positive", "disabled", "mismatched-record", "mismatched-comment", "authored-comment",
     "mismatched-endpoint", "mismatched-cardinality", "mismatched-dash", "mismatched-caption",
@@ -213,6 +215,14 @@ FANOUT_CONTROLS = BRANCH_CONTROLS | {
     "third-record-mismatch", "third-endpoint-mismatch", "third-cardinality-mismatch", "third-dash-mismatch",
     "third-table-write-rollback", "late-third-caption-rollback", "late-third-marker-rollback",
     "middle-caption-contact-rollback",
+}
+MIXED_ROW_CONTROLS = {
+    "positive", "disabled", "mismatched-record", "mismatched-comment",
+    "invented-empty-comment", "late-empty-comment-rollback",
+    "late-comment-rollback", "last-write-route-rollback",
+}
+MIXED_TABLE_CONTROLS = MIXED_ROW_CONTROLS | {
+    "invented-table-comment", "late-retry-empty-comment-rollback", "retry-final-write-rollback",
 }
 
 def validate_branch(data, cases, roots, require, read):
@@ -236,6 +246,12 @@ def validate_branch(data, cases, roots, require, read):
     validate_branch_control_group(data, cases, require, read, controls_key="fanoutDirectControls",
                                   inputs_key="fanoutDirectControlInputs", required_controls=FANOUT_CONTROLS,
                                   table_count=4, case_name="lr-three-leaves-A5")
+    validate_branch_control_group(data, cases, require, read, controls_key="mixedRowDirectControls",
+                                  inputs_key="mixedRowDirectControlInputs", required_controls=MIXED_ROW_CONTROLS,
+                                  table_count=3, case_name="lr-mixed-rows-A5")
+    validate_branch_control_group(data, cases, require, read, controls_key="mixedTableDirectControls",
+                                  inputs_key="mixedTableDirectControlInputs", required_controls=MIXED_TABLE_CONTROLS,
+                                  table_count=4, case_name="lr-three-leaves-mixed-comments-A5")
 
 
 def validate_branch_control_group(data, cases, require, read, *, controls_key="directControls", inputs_key="directControlInputs",
@@ -256,6 +272,9 @@ def validate_branch_control_group(data, cases, require, read, *, controls_key="d
             if name == "middle-caption-contact-rollback":
                 require(table_count == 4 and row["trips"] == 4,
                         "Middle caption control did not reach the four-table geometry audit")
+            if name in ("late-retry-empty-comment-rollback", "retry-final-write-rollback"):
+                require(table_count == 4 and type(row.get("branchWrites")) is int and row["branchWrites"] > table_count,
+                        "Mixed-table fault did not reach a retry")
         for phase in ("before", "after"):
             read(row.get(phase + "SVGFile"), row.get(phase + "SVGSHA256"))
         require((row["beforeSVGSHA256"] == row["afterSVGSHA256"]) is row["unchanged"], "Comment-branch rollback differs from saved bytes")

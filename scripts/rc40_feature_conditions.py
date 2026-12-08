@@ -122,6 +122,15 @@ def branch_conditions():
     }.items()})
     for side in ('upper', 'lower'):
         result[f'lr-three-leaves-tall-{side}-A5'] = (f'fixtures/rc40-er-cases/lr-comment-three-leaves-tall-{side}.mmd', base.copy())
+    for name, fixture in {
+        'lr-mixed-rows': 'lr-comment-mixed-rows.mmd',
+        'lr-three-leaves-mixed-comments': 'lr-comment-three-leaves-mixed-comments.mmd',
+    }.items():
+        for suffix, changes in {
+            'A5': {}, 'A4': {'paper': 'A4'}, 'floor10-A5': {'minFontSizePt': 10},
+            'fixed-A5': {'fit': 'fixed'}, 'padding-A5': {'appearance': {'paddingPt': 12}},
+        }.items():
+            result[name + '-' + suffix] = ('fixtures/rc40-er-cases/' + fixture, base | changes)
     return result
 
 

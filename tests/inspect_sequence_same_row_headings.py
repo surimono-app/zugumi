@@ -23,12 +23,14 @@ from inspect_sequence_caption_replies import message_contacts
 from inspect_sequence_tab_padding import tab_event_contacts
 from verify_rc24 import compare_sequence_semantics
 from sequence_same_row_contract import validate_same_row_pair
+from sequence_keyword_measurement import KEYWORD_GEOMETRY
 
 RC39_CORE = "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
 SOURCE_INPUTS = (
     "tests/inspect_sequence_same_row_headings.py",
     "tests/browser_sequence_same_row_headings.ts", "tests/browser_native_readability.ts",
     "tests/browser_sequence_participants.ts", "scripts/sequence_same_row_contract.py",
+    "tests/sequence_keyword_measurement.py",
     "scripts/browser_env.py", "scripts/browser-lock.json", "scripts/verify_rc24.py",
     "tests/inspect_sequence_participant_wrap.py", "tests/inspect_sequence_scaled_clearance.py",
     "tests/inspect_sequence_lanes.py", "tests/inspect_sequence_density.py",
@@ -57,23 +59,6 @@ HEADINGS = r'''() => {
    return {id:g.getAttribute('data-id'),y:+r.getAttribute('y'),height:+r.getAttribute('height'),
     text:text.textContent,lines:[...text.querySelectorAll('tspan')].map(t=>t.textContent)};
   }),extensions:svg.querySelectorAll('[data-zg-sequence-header-extension]').length};
-}'''
-
-KEYWORD_GEOMETRY = r'''() => {
- const svg=document.querySelector('svg');
- const attrs=element=>Object.fromEntries([...element.attributes].filter(a=>a.namespaceURI!=='http://www.w3.org/2000/xmlns/').map(a=>[a.namespaceURI?`{${a.namespaceURI}}${a.localName}`:a.name,a.value]));
- const signature=element=>[element,...element.querySelectorAll('*')].map(e=>[e.localName,attrs(e),e.textContent,e.children.length]);
- const ancestors=element=>{const rows=[];for(let node=element.parentElement;node&&node!==svg;node=node.parentElement)rows.push([node.localName,attrs(node)]);return rows};
- const stroke=element=>{const style=getComputedStyle(element);return style.stroke==='none'?0:parseFloat(style.strokeWidth)/2};
- return {rootAttributes:attrs(svg),frames:[...svg.querySelectorAll('g[data-et="control-structure"]')].map(frame=>{
-  const own=e=>e.closest('g[data-et="control-structure"]')===frame;
-  const polygon=[...frame.querySelectorAll('polygon.labelBox')].find(own),word=[...frame.querySelectorAll('text.labelText')].find(own);
-  const box=word.getBBox(),matrix=word.getScreenCTM();
-  return {id:frame.getAttribute('data-id'),polygon:signature(polygon),keyword:signature(word),glyphBounds:[box.x,box.y,box.width,box.height],
-   keywordAncestors:ancestors(word),polygonAncestors:ancestors(polygon),
-   nativeToPt:Math.hypot(matrix.a,matrix.b)*.75,fontSizePx:parseFloat(getComputedStyle(word).fontSize),
-   textHalfStrokePx:Math.max(...[word,...word.querySelectorAll('*')].map(stroke)),tabHalfStrokePx:stroke(polygon)};
- })};
 }'''
 
 DIRECT_CONTROLS = ("available", "idempotent", "source-mismatch", "actor-alias", "authored-heading-break",
@@ -176,19 +161,23 @@ TAB_DIRECT_CONTROLS = (
     "write-failure", "namespace-rollback", "late-caption-contact", "late-message-time",
     "late-heading-paint",
 )
-TAB_DIRECT = r'''({markup,source,paperWidth,paperHeight,kind})=>{
+ORDINARY_TAB_CONTROLS = tuple("wrapped-heading-marker" if kind == "missing-heading-marker" else kind
+                              for kind in TAB_DIRECT_CONTROLS)
+TAB_DIRECT = r'''({markup,source,paperWidth,paperHeight,kind,ordinary=false})=>{
  document.body.innerHTML=markup;
  const svg=document.querySelector('svg'),probe=ZugumiSequenceSameRowProbe;
  const wrapper=[...svg.children].find(e=>e.localName==='g'&&/^scale\([\d.e+-]+\)$/u.test(e.getAttribute('transform')??''));
- if(wrapper){const scale=+wrapper.getAttribute('transform').slice(6,-1);if(!Number.isFinite(scale)||scale<=0)throw Error('unknown final scale');wrapper.removeAttribute('transform');svg.setAttribute('viewBox',svg.getAttribute('viewBox').split(/\s+/u).map(Number).map(n=>n/scale).join(' '));}
- const setupApplied=probe.wrap(svg,source,paperHeight,()=>probe.repair(svg,source,paperWidth));
- if(!setupApplied)throw Error('The tab control must start from a successful aligned-heading repair');
+ if(wrapper&&!ordinary){const scale=+wrapper.getAttribute('transform').slice(6,-1);if(!Number.isFinite(scale)||scale<=0)throw Error('unknown final scale');wrapper.removeAttribute('transform');svg.setAttribute('viewBox',svg.getAttribute('viewBox').split(/\s+/u).map(Number).map(n=>n/scale).join(' '));}
+ const setupApplied=ordinary?!svg.hasAttribute('data-zg-sequence-same-row-headings'):probe.wrap(svg,source,paperHeight,()=>probe.repair(svg,source,paperWidth));
+ if(!setupApplied)throw Error('The tab control must match its ordinary or wrapped-heading scope');
  const setupTabInsetPx=probe.measureTabs(svg,source)?.minimumInsetPx;
  const paper={widthPt:paperWidth*.75*.75,heightPt:paperHeight*.75*.75,plannedScale:.75};
+ const repair=ordinary?probe.ordinaryTabs:probe.tabs;
  let minimumTextPt=8;
  let firstApplied;
- if(kind==='idempotent')firstApplied=probe.tabs(svg,source,paper);
+ if(kind==='idempotent')firstApplied=repair(svg,source,paper);
  if(kind==='missing-heading-marker')svg.removeAttribute('data-zg-sequence-same-row-headings');
+ if(kind==='wrapped-heading-marker')svg.setAttribute('data-zg-sequence-same-row-headings','wrapped');
  if(kind==='unknown-heading-marker')svg.setAttribute('data-zg-sequence-same-row-headings','unknown');
  if(kind==='ordinary-scale')paper.plannedScale=1;
  if(kind==='paper-width')paper.widthPt=svg.viewBox.baseVal.width*.75*.75/2;
@@ -230,7 +219,7 @@ TAB_DIRECT = r'''({markup,source,paperWidth,paperHeight,kind})=>{
   }
   return result;
  };
- try{applied=probe.tabs(svg,source,paper,minimumTextPt);}
+ try{applied=repair(svg,source,paper,minimumTextPt);}
  finally{SVGGraphicsElement.prototype.getBBox=bbox;Element.prototype.setAttribute=set;}
  const serialized=serialize();
  return {kind,source,setupApplied,setupTabInsetPx,firstApplied,applied,unchanged:serialized===inputSvg,trips,writes,
@@ -262,7 +251,7 @@ def run(args):
         raise ValueError("Expected the unchanged, reconstructed RC39 core")
     source_inputs = [ROOT / name for name in SOURCE_INPUTS]
     inputs = {path.relative_to(ROOT).as_posix(): sha256(path.read_bytes()).hexdigest() for path in source_inputs}
-    cases, controls, tab_controls, failures, errors = {}, {}, {}, [], []
+    cases, controls, tab_controls, ordinary_controls, failures, errors = {}, {}, {}, {}, [], []
     runtime_versions = {}
     with tempfile.TemporaryDirectory(prefix="zugumi-same-row-") as tmp:
         directory = Path(tmp)
@@ -333,6 +322,12 @@ def run(args):
                         check(abs(row["fragmentTabInsetPt"] - row["savedBoxAudit"]["fragmentTabInsetPt"]) < .01, "saved-keyword-inset")
                         check(caption_contacts(row["allCaptionContacts"]) <= caption_contacts(before["allCaptionContacts"]), "new-caption-contact")
                         check(provider["parse"] == 1 and provider["render"] == row["native"]["considered"] <= 5, "provider-budget")
+                        if automatic and request["theme"] == "benigara" and request["paper"] == "A4" and request["plannedScale"] == .75:
+                            check(before["fragmentTabInsetPt"] < 0, "ordinary-keyword-overhang-not-reproduced")
+                            check(row["fragmentTabInsetPt"] >= row["keywordSizePt"] * .2 - .02, "ordinary-keyword-clearance")
+                            check(before["eventTimes"] == row["eventTimes"], "ordinary-keyword-event-time-coordinates")
+                            check(before["headings"] == row["headings"], "ordinary-keyword-heading-rows")
+                            check(abs(before["widthPt"] - row["widthPt"]) < .001 and abs(before["heightPt"] - row["heightPt"]) < .001, "ordinary-keyword-paper-size")
                         if target:
                             check(row["headings"]["applied"], "aligned-heading-repair-missing")
                             check(not row["messageInkContacts"], "self-label-contact-remains")
@@ -413,6 +408,37 @@ def run(args):
                     result["passed"] = not reasons
                     failures.extend([["tab-" + key, reason] for reason in reasons])
                     tab_controls[key] = result
+            ordinary_target = cases.get("benigara-A4-0.75-auto")
+            if ordinary_target is not None:
+                before = ordinary_target["before"]
+                for kind in ORDINARY_TAB_CONTROLS:
+                    result = saved.evaluate(TAB_DIRECT, dict(markup=(args.output / before["svgFile"]).read_text(),
+                        source=ordinary_target["source"], paperWidth=before["paperBounds"]["widthPt"] / (.75 * .75),
+                        paperHeight=before["paperBounds"]["heightPt"] / (.75 * .75), kind=kind, ordinary=True))
+                    result["setupUnwrapped"] = result.pop("setupApplied")
+                    reasons = []
+                    if result["applied"] is not (kind == "available") or result["unchanged"] is not (kind != "available"):
+                        reasons.append("transaction-decision-or-rollback")
+                    if result["setupUnwrapped"] is not True or not isinstance(result.get("setupTabInsetPx"), (int, float)) or result["setupTabInsetPx"] >= 0:
+                        reasons.append("ordinary-keyword-overhang-not-reproduced")
+                    if kind == "idempotent" and result.get("firstApplied") is not True:
+                        reasons.append("idempotent-setup")
+                    if kind in ("available", "idempotent") and (
+                        not result.get("tabs") or result["tabs"]["minimumInsetPx"] < 3.18
+                        or not result.get("audit") or result["audit"]["contacts"]):
+                        reasons.append("clearance-or-self-message-contact")
+                    if ("failure" in kind or kind.startswith("late-") or kind == "namespace-rollback") and result["trips"] < 1:
+                        reasons.append("fault-not-reached")
+                    for field, suffix in (("inputSvg", "before"), ("svg", "after")):
+                        markup = result.pop(field)
+                        path = args.output / "svg" / f"direct-ordinary-tab-{kind}-{suffix}.svg"
+                        path.write_text(markup)
+                        result[suffix + "SVGFile"] = path.relative_to(args.output).as_posix()
+                        result[suffix + "SVGSHA256"] = sha256(markup.encode()).hexdigest()
+                    result["sourceSHA256"] = sha256(result["source"].encode()).hexdigest()
+                    result["passed"] = not reasons
+                    failures.extend([["ordinary-tab-" + kind, reason] for reason in reasons])
+                    ordinary_controls[kind] = result
     failures += [["page-error", error] for error in errors] + [["external-request", request] for request in network]
     if hashes != {name: sha256((path / "zugumi.js").read_bytes()).hexdigest() for name, path in dist.items()}:
         failures.append(["distribution-changed-during-comparison"])
@@ -425,7 +451,7 @@ def run(args):
     receipt = dict(kind="sequence-same-row-headings", version=version,
                    browser=args.browser, passed=not failures, beforeSHA256=hashes["before"], coreSHA256=hashes["after"],
                    producerSHA256=sha256(Path(__file__).read_bytes()).hexdigest(), environment=environment,
-                   cases=cases, directControls=controls, tabDirectControls=tab_controls,
+                   cases=cases, directControls=controls, tabDirectControls=tab_controls, ordinaryTabDirectControls=ordinary_controls,
                    failures=failures, pageErrors=errors, externalRequests=network,
                    developmentOnly=bool(args.focus), inputSHA256=inputs, runtimeVersions=runtime_versions,
                    probeSHA256=inputs["tests/browser_sequence_same_row_headings.ts"],
@@ -435,7 +461,7 @@ def run(args):
                    sourceModuleSHA256={key: value for key, value in inputs.items() if key.startswith("src/")})
     write_json(args.output / f"sequence-same-row-headings-{args.browser}.json", receipt)
     print(json.dumps(dict(passed=not failures, cases=len(cases), directControls=len(controls),
-                         tabDirectControls=len(tab_controls), failures=failures), ensure_ascii=False))
+                         tabDirectControls=len(tab_controls), ordinaryTabDirectControls=len(ordinary_controls), failures=failures), ensure_ascii=False))
     return not failures
 
 

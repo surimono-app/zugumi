@@ -106,7 +106,7 @@ class FrozenReportTests(unittest.TestCase):
 class SelectedReportTests(unittest.TestCase):
     def test_exact_representatives_cover_each_new_family_in_both_papers(self):
         self.assertEqual({spec["family"] for spec in report.SPECS}, set(report.FEATURE_PRODUCERS))
-        self.assertEqual(len(report.SPECS), 5)
+        self.assertEqual(len(report.SPECS), 8)
         for spec in report.SPECS:
             for paper in report.PAPERS:
                 with self.subTest(family=spec["family"], paper=paper):
@@ -153,9 +153,14 @@ class SelectedReportTests(unittest.TestCase):
         headings = dict(applied=True, rows=[dict(lines=["Complete", "heading"])])
         row = dict(savedAudit=dict(complete=True, wordSplits=0), minPaintPt=9,
                    messageInkContacts=[], allCaptionContacts=[], headings=deepcopy(headings),
-                   reopenedHeadings=deepcopy(headings))
+                   reopenedHeadings=deepcopy(headings), fragmentTabInsetPt=3,
+                   savedBoxAudit=dict(fragmentTabInsetPt=3))
         _, measured = report.selected_measurements(dict(family="sequence-same-row-headings"), row)
         self.assertEqual(measured["maximumHeadingRows"], 2)
+        self.assertEqual(measured["minimumTabInsetPt"], 3)
+        caption = report.measurement_text(dict(measurements=measured))
+        self.assertIn("Maximum participant heading rows 2", caption)
+        self.assertIn("Keyword-tab inset 3.000 pt", caption)
         row["reopenedHeadings"]["applied"] = False
         with self.assertRaisesRegex(ValueError, "Saved participant headings"):
             report.selected_measurements(dict(family="sequence-same-row-headings"), row)

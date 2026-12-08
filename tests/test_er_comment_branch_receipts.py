@@ -17,9 +17,12 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def pair_fixture(table_count=3):
+def pair_fixture(table_count=3, mixed=False):
     source_file = ('fixtures/rc36-er-cases/unbroken-lr.mmd' if table_count == 3
                    else 'fixtures/rc40-er-cases/lr-comment-three-leaves.mmd')
+    if mixed:
+        source_file = ('fixtures/rc40-er-cases/lr-comment-mixed-rows.mmd' if table_count == 3
+                       else 'fixtures/rc40-er-cases/lr-comment-three-leaves-mixed-comments.mmd')
     source = (ROOT / source_file).read_text()
     records = [
         ('PURCHASE', [('string', 'purchaseIdentifier', 'PK', '利用者に通知する注文の識別子'),
@@ -29,6 +32,10 @@ def pair_fixture(table_count=3):
     ]
     if table_count == 4:
         records.append(('SHIPMENT', [('string', 'trackingIdentifier', 'PK', '配送状況を追跡するための識別子')]))
+    if mixed:
+        records[0][1][1] = ('string', 'paymentRequestIdentifier', '', '')
+        if table_count == 4:
+            records[2][1][0] = ('string', 'customerIdentifier', 'PK', '')
     relationships = [('purchase-payment', 'PAYMENT_ATTEMPT', 'requests'), ('purchase-customer', 'CUSTOMER', 'belongs')]
     if table_count == 4:
         relationships.append(('purchase-shipment', 'SHIPMENT', 'dispatches'))
@@ -77,6 +84,24 @@ def pair_fixture(table_count=3):
 class CommentBranchReceiptTests(unittest.TestCase):
     def validate(self, pair, **kwargs):
         return validate_comment_branch_pair(pair['before'], pair['after'], require, **kwargs)
+
+    def test_mixed_comments_keep_empty_fields_bound_to_their_own_records(self):
+        for count in (3, 4):
+            with self.subTest(table_count=count):
+                pair = pair_fixture(count, mixed=True)
+                self.assertTrue(self.validate(pair, table_count=count))
+                for mutation in ('invented-comment', 'omitted-empty-cell', 'moved-comment'):
+                    changed = deepcopy(pair)
+                    cells = changed['after']['tables'][0]['rows'][1]['cells']
+                    if mutation == 'invented-comment':
+                        cells[-1]['text'] = '追加された説明'
+                    elif mutation == 'omitted-empty-cell':
+                        cells.pop()
+                    else:
+                        first = changed['after']['tables'][0]['rows'][0]['cells'][-1]
+                        cells[-1], first['text'] = deepcopy(first), ''
+                    with self.assertRaises(ValueError):
+                        self.validate(changed, table_count=count)
 
     def test_four_table_branch_requires_its_explicit_count_without_weakening_legacy(self):
         pair = pair_fixture(4)

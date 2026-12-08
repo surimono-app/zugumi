@@ -17,7 +17,7 @@ SAME_ROW_INPUTS = {
     "tests/inspect_sequence_caption_replies.py", "tests/inspect_sequence_self_label_clearance.py",
     "tests/inspect_sequence_message_themes.py", "src/native-sequence-self-heading.ts",
     "tests/inspect_sequence_tab_padding.py", "src/native-sequence-tab-clearance.ts", "src/native-paper.ts",
-    "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py",
+    "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py", "tests/sequence_keyword_measurement.py",
     "src/native-sequence-caption-columns.ts", "src/native-sequence-self-label.ts", "src/standard-diagram.ts",
     "src/native-label-readability.ts", "src/native-sequence-activation.ts", "src/native-sequence-caption-ink.ts",
     "src/native-sequence-caption-messages.ts", "src/native-sequence-frame-ink.ts", "src/native-sequence-height.ts",
@@ -36,6 +36,7 @@ TAB_INPUTS = {
     "tests/inspect_sequence_lanes.py", "tests/inspect_native_refinements.py", "tests/inspect_sequence_fragments.py",
     "tests/inspect_native_label_readability.py", "tests/inspect_sequence_caption_replies.py",
     "tests/inspect_sequence_self_label_clearance.py", "scripts/verify_rc24.py",
+    "tests/sequence_keyword_measurement.py", "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py",
 }
 TAB_MEASUREMENTS = {
     "tests/inspect_sequence_participant_wrap.py", "tests/inspect_sequence_lanes.py",

@@ -8,7 +8,7 @@ source-matched `alt`, `opt`, `par`, `critical` and `break` frames, as well as
 multiple sibling or nested frames. This extension is pending complete release
 acceptance.
 
-## Accepted changes
+## When a repair may apply
 
 The renderer must recognize between one and 32 frames and match the source
 participants, messages, activation ownership and every frame identity. At least
@@ -45,6 +45,16 @@ The transaction requires the completed aligned-heading marker and the exact
 0.75 scale; a missing marker, another scale or paper space that would force type
 below that floor retains the prior drawing. Any failed tab audit also retains
 the preceding successful heading and self-message repair.
+
+A naturally fitting, single-loop self-call drawing at scale 0.75 can also clear
+its ordinary-size keyword while retaining its existing participant rows. This
+separate entry point requires the entire native viewport to fit both paper
+axes without additional fitting, and all text to retain the requested physical
+floor. It does not add a heading marker or change the participant presentation.
+The A4 Benigara specimen exercises this case; its original width, height,
+minimum text size and event coordinates must remain equal. Other scales,
+unknown frames, missing self calls and unsafe paper budgets decline this entry
+point. The same final tab transaction still protects all surrounding paint.
 
 The extended multi-frame and non-loop operation additionally requires the native
 viewport to fit both paper axes at the requested placement scale. Otherwise a
@@ -102,3 +112,15 @@ Reopened glyph boxes are additionally bound to the saved keyword and polygon
 attributes, ancestor appearance, root appearance and physical scale. The reader
 recomputes the inset from those boxes and rejects a moved word or changed font
 whose positive inset measurements were retained from an earlier drawing.
+
+The same source-bound glyph snapshot is required by the nested-frame receipt
+reader, including successful and idempotent direct controls. Each saved frame
+must provide its own keyword, polygon, ancestor attributes, glyph box and
+physical scale. The reader recomputes the minimum gutter across those frames.
+Updating an SVG hash after moving a keyword cannot reuse the old positive
+measurement. A missing frame, changed scale or inconsistent gutter is rejected.
+
+Nineteen further direct controls exercise the naturally fitting ordinary-size
+case. They retain the input on protected scale, paper and type settings, and
+on source, frame, measurement or late-write failures. These are additional
+focused checks; the complete release gate remains pending.

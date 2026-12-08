@@ -18,8 +18,9 @@ marker band.
 This is a conservative optional candidate. It requires a complete two-rank fan-out
 of three tables and two relationships, or four tables and three relationships,
 an explicit `direction LR`, and the
-`preserve` orientation policy. Every attribute must have a nonempty plain
-comment. The normal renderer must already have wrapped a comment and still
+`preserve` orientation policy. At least one attribute must have a nonempty
+plain comment; other attributes or complete tables may omit comments. The
+normal renderer must already have wrapped a comment and still
 exceed the requested width in its ordinary wrapped trial. The later
 `er-readable` trial keeps its existing behavior. These restrictions let a
 naturally fitting A4 candidate keep its existing layout.
@@ -50,10 +51,14 @@ its neighbor's band when the two outer leaves have different heights.
 Every adjacent relationship band must remain disjoint. A caption is placed
 above or below its complete route and marker band according to the leaf's
 center relative to the hub; the centered middle route uses the upper side.
-All captions are checked
-against every table, route, marker and other caption after placement. A contact
-rejects the entire optional candidate; this bounded strategy does not search
-alternative sides or move an authored rank to force a result.
+All captions are checked against every table, route, marker and other caption
+after placement. A contact rejects that trial. When a four-table graph has
+omitted comments, its shorter hub can place the middle caption too close to a
+neighboring route. Only this measured caption-contact failure permits up to
+two additional trials with four or eight native pixels of extra hub padding.
+Every trial restores the original SVG and root attributes first, then repeats
+all source, geometry, type and paper checks. Other failures stop immediately.
+This bounded strategy does not change caption sides or move an authored rank.
 
 The final checks require measured table and cell clearance, disjoint route
 bands, horizontal endpoint tangents, caption clearance from tables, strokes
@@ -81,7 +86,7 @@ changing the drawing.
 
 ## Focused regression and inherited contracts
 
-`tests/inspect_er_comment_branch.py` compares twenty-three public requests against
+`tests/inspect_er_comment_branch.py` compares thirty-three public requests against
 the immutable RC39 core and module. A5 at the normal and reduced placement
 scales, an explicit 10 pt body floor, renamed entities, and alternative
 cardinality/dashed relationships must fit. A4 and the fixed, explicit-padding,
@@ -90,6 +95,10 @@ previous geometry. The four-table specimen adds A4/A5, 8/10 pt floors, reduced
 scale, fixed/explicit settings, and upper-only/lower-only extra record rows.
 Its fitting A4 default may use larger readable type and less width; the
 original three-table A4 control retains its preceding layout.
+Ten further conditions cover a three-table graph with mixed commented and
+uncommented attributes, and a four-table graph containing a table without
+comments. Both include A4/A5, an explicit 10 pt floor, fixed layout and explicit
+padding. Their naturally fitting A4 presentations remain unchanged.
 
 The measurements independently check complete records, unbroken identifiers,
 cell ownership, relationship endpoints, marker paint, route intersections,
@@ -105,6 +114,16 @@ insufficient-height controls, idempotence, and faults after mutation starts.
 Late record, comment, caption, type, cardinality, marker-definition, ownership,
 paint, opacity and final-measurement/write mutations must be rejected and
 restore byte-identical SVGs.
+
+Eight mixed-record controls and eleven mixed-table controls additionally preserve
+empty fields and complete source ownership. The four-table matrix injects an
+empty-comment mutation during the retry, after the first four table writes
+have already been rolled back. It requires restoration of the complete
+original input, so a later successful-looking trial cannot hide that mutation.
+A final-write fault after retry also verifies the original viewport and every
+root attribute. Restoration attaches fresh attribute clones, keeping the
+original snapshot immutable across trials. The complete branch focus contains
+91 direct controls per browser.
 
 The third relationship is independently exercised for endpoint, cardinality
 and dashed-style mismatches. A write failure after the third table changes,

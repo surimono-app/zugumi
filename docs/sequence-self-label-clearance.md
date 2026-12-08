@@ -218,8 +218,14 @@ measurements fail. Injected changes to a condition, event time, heading paint
 or namespaced root attribute must restore the preceding completed heading
 drawing. This is an independent follow-up transaction: a tab failure does not
 discard the already proven self-message clearance.
-Together, the heading and tab matrices contain 122 direct controls per browser,
-in addition to the 36 public API conditions.
+The ordinary-size A4 Benigara/0.75 target additionally clears its remaining
+keyword overhang without rewrapping any participant. Both axes must already
+fit at the requested scale and retain the physical text floor. Its saved
+participant rows, width, height, text sizes and event positions remain equal.
+Nineteen direct controls cover this separate entry point, including a
+reproduced negative gutter, idempotence, protected settings and complete
+rollback after faults. Together, the heading and tab matrices contain 141
+direct controls per browser, in addition to the 36 public API conditions.
 
 `scripts/sequence_same_row_contract.py` independently reads the saved SVGs. It
 binds each name and observed heading box to its source participant, compares

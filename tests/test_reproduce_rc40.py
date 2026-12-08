@@ -102,6 +102,22 @@ class ReleasePlanTests(unittest.TestCase):
                 self.assertFalse(run.call_args.kwargs["full_requested"])
                 self.assertLess(len(run.call_args.kwargs["selected"]), len(run.call_args.kwargs["required"]))
 
+    def test_full_engine_options_keep_the_required_order_even_when_reversed_or_repeated(self):
+        for engines in (("chromium", "webkit"), ("webkit", "chromium"),
+                        ("webkit", "chromium", "webkit")):
+            with self.subTest(engines=engines), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                argv = ["reproduce_rc40.py", "--previous-dist", str(root / "rc39"),
+                        "--runtime", str(root / "runtime.zip"), "--output", str(root / "results")]
+                for role in release.HISTORICAL_CORES:
+                    argv += ["--" + role + "-regression-dist", str(root / role)]
+                for engine in engines:
+                    argv += ["--browser", engine]
+                with patch.object(sys, "argv", argv), patch.object(release, "run_frozen_acceptance", return_value=0) as run:
+                    self.assertEqual(release.main(), 0)
+                self.assertTrue(run.call_args.kwargs["full_requested"])
+                self.assertEqual(run.call_args.kwargs["selected"], run.call_args.kwargs["required"])
+
     def test_unknown_baseline_role_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unknown baseline"):
             release.stage_baseline("rc28", "candidate")

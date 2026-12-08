@@ -9,7 +9,6 @@ from rc38_receipts import finite
 from rc40_feature_conditions import TAB_CONTROLS
 from rc40_receipt_common import compare_contacts, sequence_invariants
 from sequence_same_row_contract import validate_same_row_pair
-from sequence_tab_contract import validate_saved_keyword_tabs
 from sequence_keyword_geometry import validate_keyword_geometry
 from verify_rc24 import canonical_svg_signature, compare_sequence_semantics
 
@@ -32,6 +31,10 @@ SAME_ROW_TAB_CONTROLS = {
     "source-mismatch", "actor-alias", "frame-identity", "measurement-failure",
     "write-failure", "namespace-rollback", "late-caption-contact", "late-message-time",
     "late-heading-paint",
+}
+ORDINARY_TAB_CONTROLS = {
+    "wrapped-heading-marker" if kind == "missing-heading-marker" else kind
+    for kind in SAME_ROW_TAB_CONTROLS
 }
 TAB_POSITIVES = {"alt-six", "critical-wide", "opt-six", "break-six", "par-six", "nested-short", "nested-repeated", "sibling", "nested-four"}
 
@@ -118,10 +121,17 @@ def transaction_controls(data, expected, source_for, require, read, *, headings)
                 require(isinstance(tabs, dict) and tabs.get("count") == 2 and finite(tabs.get("minimumInsetPx"))
                         and tabs["minimumInsetPx"] >= 3.18 and row.get("captionsClear") is True,
                         "Nested keyword transaction did not establish measured clearance")
-        for phase in ("before", "after"):
-            read(row.get(phase + "SVGFile"), row.get(phase + "SVGSHA256"))
+        saved_roots = {phase: read(row.get(phase + "SVGFile"), row.get(phase + "SVGSHA256"))
+                       for phase in ("before", "after")}
         require((row["beforeSVGSHA256"] == row["afterSVGSHA256"]) is row["unchanged"],
                 "Sequence rollback differs from its saved bytes")
+        if not headings and kind in ("available", "idempotent"):
+            measured = validate_keyword_geometry(saved_roots["after"], row.get("keywordGeometry"), require)
+            tabs = row.get("tabs")
+            require(isinstance(tabs, dict) and tabs.get("count") == 2
+                    and finite(tabs.get("minimumInsetPx")) and tabs["minimumInsetPx"] >= 3.18
+                    and abs(measured["minimumInsetPx"] - tabs["minimumInsetPx"]) < .02,
+                    "Nested keyword control geometry differs from its measured inset")
 
 
 def provider_budget(row, require):
@@ -147,6 +157,63 @@ def validate_same_row_keyword(before, after, root, require):
     require(abs(measured["minimumInsetPt"] - after["fragmentTabInsetPt"]) < .02
             and abs(measured["minimumFontPt"] - after["keywordSizePt"]) < .01,
             "Same-row keyword geometry does not reproduce its measured physical inset or type")
+
+
+def validate_ordinary_keyword_pair(before, after, roots, require):
+    """A tab-only repair keeps every participant row and paper coordinate."""
+    require(all(root.get("data-zg-sequence-same-row-headings") is None for root in roots.values()),
+            "Ordinary keyword repair changed the participant-heading mode")
+    require(isinstance(before.get("headings"), dict) and same_json(before["headings"], after.get("headings")),
+            "Ordinary keyword repair changed its existing heading rows")
+    require(isinstance(before.get("eventTimes"), list) and same_json(before["eventTimes"], after.get("eventTimes")),
+            "Ordinary keyword repair changed native event times")
+    for field in ("widthPt", "heightPt", "minPaintPt"):
+        require(finite(before.get(field)) and finite(after.get(field)) and abs(before[field] - after[field]) < .001,
+                "Ordinary keyword repair changed paper size or physical type: " + field)
+    require(tab_surroundings(roots["before"]) == tab_surroundings(roots["after"]),
+            "Ordinary keyword repair changed saved content outside its tab geometry")
+    validate_same_row_keyword(before, after, roots["after"], require)
+
+
+def validate_ordinary_tab_controls(data, cases, require, read):
+    """Require scope refusals, idempotence and complete ordinary-tab rollback."""
+    controls = data.get("ordinaryTabDirectControls")
+    require(isinstance(controls, dict) and set(controls) == ORDINARY_TAB_CONTROLS,
+            "Ordinary keyword transaction controls are incomplete")
+    for kind in ORDINARY_TAB_CONTROLS:
+        row = controls[kind]
+        source = control_source(cases["benigara-A4-0.75-auto"]["source"], kind, headings=True)
+        require(isinstance(row, dict) and row.get("kind") == kind and row.get("passed") is True,
+                "Ordinary keyword transaction did not pass")
+        require(row.get("source") == source and row.get("sourceSHA256") == sha256(source.encode()).hexdigest(),
+                "Ordinary keyword control source differs")
+        require(row.get("setupUnwrapped") is True and finite(row.get("setupTabInsetPx")) and row["setupTabInsetPx"] < 0,
+                "Ordinary keyword control did not reproduce an unwrapped-heading overhang")
+        require(row.get("applied") is (kind == "available") and row.get("unchanged") is (kind != "available"),
+                "Ordinary keyword control decision differs")
+        require(all(type(row.get(key)) is int and row[key] >= 0 for key in ("trips", "writes")),
+                "Ordinary keyword control counters are incomplete")
+        if kind == "idempotent":
+            require(row.get("firstApplied") is True, "Ordinary keyword idempotence setup did not apply")
+        if "failure" in kind or kind.startswith("late-") or kind == "namespace-rollback":
+            require(row["trips"] > 0, "Ordinary keyword control did not reach its injected fault")
+        roots = {phase: read(row.get(phase + "SVGFile"), row.get(phase + "SVGSHA256"))
+                 for phase in ("before", "after")}
+        require((row["beforeSVGSHA256"] == row["afterSVGSHA256"]) is row["unchanged"],
+                "Ordinary keyword restoration differs from saved bytes")
+        if kind in ("available", "idempotent"):
+            tabs = row.get("tabs")
+            require(isinstance(tabs, dict) and tabs.get("count") == 1 and finite(tabs.get("minimumInsetPx"))
+                    and tabs["minimumInsetPx"] >= 3.18 and isinstance(row.get("audit"), dict)
+                    and row["audit"].get("contacts") == [], "Ordinary keyword control did not preserve measured clearance")
+            measured = validate_keyword_geometry(roots["after"], row.get("keywordGeometry"), require)
+            require(abs(measured["minimumInsetPx"] - tabs["minimumInsetPx"]) < .02,
+                    "Ordinary keyword control geometry differs from its measured inset")
+        if kind == "available":
+            require(row["writes"] > 0 and all(root.get("data-zg-sequence-same-row-headings") is None for root in roots.values()),
+                    "Ordinary keyword control changed its existing participant-heading mode")
+            require(tab_surroundings(roots["before"]) == tab_surroundings(roots["after"]),
+                    "Ordinary keyword control changed surrounding saved geometry or appearance")
 
 
 def validate_same_row_tab_controls(data, cases, require, read):
@@ -214,6 +281,8 @@ def validate_same_row(data, cases, roots, require, read):
             require(isinstance(before.get("eventTimes"), list) and same_json(before["eventTimes"], after.get("eventTimes")),
                     "Same-row repair changed native event times")
             validate_same_row_keyword(before, after, roots[name]["after"], require)
+        if automatic and request["theme"] == "benigara" and request["paper"] == "A4" and request["plannedScale"] == .75:
+            validate_ordinary_keyword_pair(before, after, roots[name], require)
         if not automatic:
             require(isinstance(before.get("canonicalSHA256"), str) and before["canonicalSHA256"] == after.get("canonicalSHA256"),
                     "Explicit participant heading presentation changed")
@@ -221,6 +290,7 @@ def validate_same_row(data, cases, roots, require, read):
     transaction_controls(data, expected,
         lambda name: cases[name.split("-", 1)[0] + "-A5-0.75-auto"]["source"], require, read, headings=True)
     validate_same_row_tab_controls(data, cases, require, read)
+    validate_ordinary_tab_controls(data, cases, require, read)
 
 
 def validate_tabs(data, cases, roots, require, read):
@@ -254,7 +324,10 @@ def validate_tabs(data, cases, roots, require, read):
         positive = case_name in TAB_POSITIVES
         target = automatic and positive and (request["paper"] == "A4" or case_name == "nested-four")
         if target:
-            validate_saved_keyword_tabs(roots[name]["after"], require)
+            measured = validate_keyword_geometry(roots[name]["after"], after.get("keywordGeometry"), require)
+            require(abs(measured["minimumInsetPt"] - after["fragmentTabInsetPt"]) < .02
+                    and abs(measured["minimumFontPt"] - after["keywordSizePt"]) < .01,
+                    "Nested keyword geometry differs from its measured physical inset or type")
             require(before["fragmentTabInsetPt"] < 0 and after["fragmentTabInsetPt"] >= after["keywordSizePt"] * .2 - .02
                     and name in improvements, "Keyword tab did not clear its reproduced overhang")
             require(isinstance(before.get("eventGeometry"), list) and same_json(before["eventGeometry"], after.get("eventGeometry")),

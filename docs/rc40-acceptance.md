@@ -4,8 +4,10 @@ RC40 integrates ER comment-width allocation with vertical layout, repairs
 eligible self-calls at placement scale 0.75 without staggering headings,
 extends keyword-tab clearance to supported nested frames, and fits bounded
 authored-LR ER branches with two or three leaves at the requested type floor.
-The resumed first exchange also protects row-dependent character paint and
-clears the remaining keyword tab on eligible same-row self-call drawings.
+The resumed implementation also protects row-dependent character paint,
+clears ordinary-size keywords on eligible reduced-scale self-call drawings,
+and admits LR branches with optional attribute comments. Saved nested-tab
+measurements are bound to the actual keyword coordinates and physical scale.
 RC39 remains accepted.
 Exchange-1 focused results are not complete release acceptance.
 
@@ -34,15 +36,16 @@ stages plus these five families in Chromium and WebKit.
 | New family | Public API conditions per engine | Direct controls per engine |
 | --- | ---: | ---: |
 | ER comment density | 11 | 32 |
-| ER comment branch | 23 | 72 |
-| Same-row participant headings | 36 | 122 |
+| ER comment branch | 33 | 91 |
+| Same-row participant headings | 36 | 141 |
 | Nested keyword tabs | 78 | 25 |
 | Authored-LR width limits | 12 | 0 |
 
-These five families contain 160 public requests and 251 direct controls per
-engine. The same-row direct total includes 84 heading transactions and 38
-keyword-tab transactions. The branch total includes 32 two-leaf and 40
-three-leaf transactions. Older focused receipts keep their historical counts
+These five families contain 170 public requests and 289 direct controls per
+engine. The same-row direct total includes 84 heading transactions, 38
+post-heading keyword transactions and 19 ordinary-keyword transactions. The
+branch total includes 32 two-leaf, 40 three-leaf, eight mixed-record and eleven
+mixed-table transactions. Older focused receipts keep their historical counts
 and cannot authorize this expanded contract.
 
 The inherited catalogue stages each render 360 manuscripts on A4 and A5:
@@ -89,10 +92,17 @@ python scripts/make_rc40_report.py \
   --output "$ZUGUMI_RESULTS/review-rc40" --pdf
 ```
 
+The order of repeated `--browser` options does not change the maintained plan:
+requesting both engines always uses Chromium followed by WebKit, with duplicate
+options removed. A complete run therefore retains the exact required stage
+order regardless of CLI option order.
+
 The runtime archive is a temporary regression input, not a recurring delivery
 pack. One engine or `--only` can aid development but cannot produce complete
 acceptance. The report reader rejects incomplete or stale source-bound receipts.
-Inspect the generated PDF pages before recording visual approval; generation
+The report includes eight representative comparisons across the five families,
+including mixed ER comments and the ordinary-size Benigara keyword. Inspect
+the generated PDF pages before recording visual approval; generation
 does not establish inspection.
 
 ## Publication boundary

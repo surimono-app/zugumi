@@ -119,6 +119,7 @@ import {
 import { clearSequenceSelfMessageInk } from "./native-sequence-self-clearance";
 import {
   clearSequenceKeywordTab,
+  clearSequenceUnscaledKeywordTab,
   clearSequenceWrappedHeadingTab,
 } from "./native-sequence-tab-clearance";
 import {
@@ -982,9 +983,16 @@ export async function drawStandardDiagram(
                       compactSequenceHeight(svg, source, paper);
                     // The successful aligned-heading trial keeps its selected
                     // layout while clearing a remaining ordinary-size keyword.
-                    // Other ordinary-size tabs retain their rerender trial.
+                    // A naturally fitting self-call drawing can keep its
+                    // existing participant rows under the same tab-only audit.
                     if (
                       !clearSequenceWrappedHeadingTab(
+                        svg,
+                        source,
+                        paper,
+                        minFontSizePt ?? 8,
+                      ) &&
+                      !clearSequenceUnscaledKeywordTab(
                         svg,
                         source,
                         paper,
