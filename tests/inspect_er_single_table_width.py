@@ -1,8 +1,10 @@
 """Compare the optional isolated ER width candidate with final RC36.
 
 The accepted saved SVG must reduce comment rows and height without reducing
-type or cell clearance. Connected, fixed, explicit and unsupported layouts
-retain their preceding geometry. Failed additional candidates retain RC36.
+type or cell clearance. Connected layouts retain their preceding geometry
+unless a separately measured, complete cell-padding repair improves every
+side within the same paper width. Fixed, explicit and unsupported layouts,
+and failed additional candidates, retain RC36.
 """
 
 import argparse
@@ -110,6 +112,39 @@ def fixed_table_geometry(tables):
                       for row in table['rows']]} for table in tables]
 
 
+def inspect_connected_full_padding(before, after):
+    """A known connected control may gain complete padding, not arbitrary reflow.
+
+    Source records, character paint, route ownership and visible marker ink are
+    checked by compare's common guards. These additional facts replace only
+    the obsolete exact-coordinate condition for the original A5 regression.
+    """
+    count = len(after['tables'])
+    assert count == len(before['tables']) == 3, 'connected padding changed the table set'
+    assert after['paddedTableCount'] == after['reopenedPaddedTableCount'] == count, 'partial or unsaved connected padding'
+    assert after['innerGapTableCount'] == after['reopenedInnerGapTableCount'] > 0, 'connected padding lacks its saved inner-gap repair'
+    assert before['padding']['complete'] and after['padding']['complete'], 'connected padding measurement is incomplete'
+    for field in ('minimumClearancePt', 'minimumTitleClearancePt'):
+        assert min(after['padding'][field].values()) >= MIN_CLEARANCE_PT - .02, 'connected padding lacks all-side physical clearance'
+    old = before['padding']['minimumClearancePt']
+    assert min(old['left'], old['right']) < MIN_CLEARANCE_PT - .02, 'connected baseline no longer demonstrates tight horizontal space'
+    assert abs(after['widthPt'] - before['widthPt']) < .02, 'connected padding changed the paper width'
+    assert after['fits'] == before['fits'] is True, 'connected padding changed the established paper fit'
+    assert after['commentRowCount'] <= before['commentRowCount'], 'connected padding added comment rows'
+    for previous, current in zip(before['tables'], after['tables']):
+        assert previous['name'] == current['name'], 'connected padding changed table order'
+        assert previous['title']['lines'] == current['title']['lines'], 'connected padding changed heading rows'
+        paint = lambda cell: [(char, *run[1:]) for run in cell['paint'] for char in run[0]]
+        assert paint(previous['title']) == paint(current['title']), 'connected padding changed heading paint'
+        assert current['title']['fontPt'] >= previous['title']['fontPt'] - .01, 'connected padding reduced heading type'
+        for old_record, record in zip(previous['rows'], current['rows']):
+            for old_cell, cell in zip(old_record['cells'], record['cells']):
+                if old_cell['fontPt']:
+                    assert cell['fontPt'] >= old_cell['fontPt'] - .01, 'connected padding reduced individual cell type'
+                if cell['kind'] == 'attribute-name' and cell['text'] == 'paymentattemptidentifier':
+                    assert cell['lines'] == [cell['text']], 'connected padding split the unbroken identifier'
+
+
 def compare(before, after, condition, key):
     fixed, extra, name = condition['fit'] == 'fixed', condition['extra'], condition['name']
     inspect_pair(before, after, key, fixed=fixed)
@@ -130,9 +165,15 @@ def compare(before, after, condition, key):
                  or 'failCandidate' in extra)
     vertical_repair = (name == 'unbroken-name' and not fixed and not extra
                        and after.get('verticallyPaddedTableCount', 0) > 0)
+    full_repair = (name == 'unbroken-name' and condition['paper'] == 'A5' and not fixed and not extra
+                   and after.get('paddedTableCount', 0) == len(after['tables'])
+                   and after.get('innerGapTableCount', 0) > 0)
     if vertical_repair:
         inspect_vertical_clearance(before, after)
-    if protected and not vertical_repair:
+    if full_repair:
+        inspect_connected_full_padding(before, after)
+        assert not improved, 'connected padding selected an isolated-table width candidate'
+    if protected and not vertical_repair and not full_repair:
         for field in ('tables', 'captions', 'routes', 'dimensions', 'fits', 'commentRows'):
             assert same_geometry(before[field], after[field]), 'protected geometry changed: ' + field
         assert not improved, 'protected layout selected the new width candidate'
@@ -199,6 +240,7 @@ def run(args):
                     row['minTextPt'] = actual_floor(row)
                     row['paddedTableCount'] = page.locator('[data-zg-er-cell-padding]').count()
                     row['verticallyPaddedTableCount'] = page.locator('[data-zg-er-row-padding]').count()
+                    row['innerGapTableCount'] = page.locator('[data-zg-er-inner-gap]').count()
                     svg = row.pop('svg')
                     path = args.output / 'svg' / f'{key}-{phase}.svg'
                     path.write_text(svg)
@@ -211,6 +253,8 @@ def run(args):
                         row['reopenedPadding'] = saved.evaluate(PADDING)
                         row['reopenedTables'] = saved.evaluate(TABLES)
                         row['reopenedRows'] = saved.evaluate(ROWS)
+                        row['reopenedPaddedTableCount'] = saved.locator('[data-zg-er-cell-padding]').count()
+                        row['reopenedInnerGapTableCount'] = saved.locator('[data-zg-er-inner-gap]').count()
                         assert same_geometry(fixed_table_geometry(row['tables']),
                                              fixed_table_geometry(row['reopenedTables']['tables'])), (key, phase, 'saved records or drawn table geometry changed')
                         assert same_geometry(row['commentRows'], row['reopenedRows']), (key, phase, 'saved comment rows changed')
