@@ -38,6 +38,7 @@ SOURCE_INPUTS = (
     "tests/inspect_native_label_readability.py", "tests/inspect_sequence_caption_replies.py",
     "tests/inspect_sequence_self_label_clearance.py", "tests/inspect_sequence_message_themes.py",
     "tests/inspect_sequence_tab_padding.py", "src/native-sequence-tab-clearance.ts", "src/native-paper.ts",
+    "src/native-sequence-header-clearance.ts",
     "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py",
     "src/native-sequence-self-heading.ts", "src/native-sequence-caption-columns.ts",
     "src/native-sequence-self-label.ts", "src/standard-diagram.ts",

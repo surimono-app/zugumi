@@ -9,6 +9,8 @@ from rc38_receipts import finite
 from rc40_feature_conditions import TAB_CONTROLS
 from rc40_receipt_common import compare_contacts, sequence_invariants
 from sequence_same_row_contract import validate_same_row_pair
+from sequence_header_contract import (JOINT_HEADER_OWNERS, validate_joint_header_pair,
+                                      validate_joint_header_controls, validate_initial_owned_keyword_contact)
 from sequence_keyword_geometry import validate_keyword_geometry
 from verify_rc24 import canonical_svg_signature, compare_sequence_semantics
 
@@ -325,7 +327,8 @@ def validate_tabs(data, cases, roots, require, read):
         automatic = request["paperFit"] == "auto" and request["appearance"] is None
         case_name = name.rsplit("-" + request["theme"] + "-", 1)[0]
         positive = case_name in TAB_POSITIVES
-        target = automatic and positive and (request["paper"] == "A4" or case_name == "nested-four")
+        joint = automatic and case_name in JOINT_HEADER_OWNERS and request["paper"] == "A4"
+        target = automatic and ((positive and (request["paper"] == "A4" or case_name == "nested-four")) or joint)
         if target:
             measured = validate_keyword_geometry(roots[name]["after"], after.get("keywordGeometry"), require)
             require(abs(measured["minimumInsetPt"] - after["fragmentTabInsetPt"]) < .02
@@ -339,11 +342,22 @@ def validate_tabs(data, cases, roots, require, read):
                     "Keyword clearance changed native paper dimensions")
             compare_contacts(before, after, "tabFrameContacts", require)
             require(after["providerCalls"]["render"] <= before["providerCalls"]["render"], "Keyword repair added a rerender")
-            require(tab_surroundings(roots[name]["before"]) == tab_surroundings(roots[name]["after"]),
-                    "Keyword repair changed saved content outside its tab geometry")
+            if joint:
+                if case_name == "nested-caption-control":
+                    validate_initial_owned_keyword_contact(roots[name]["before"], before.get("headerGeometry"),
+                        before.get("keywordGeometry"), JOINT_HEADER_OWNERS[case_name], require)
+                shifted = validate_joint_header_pair(roots[name]["before"], roots[name]["after"],
+                    before.get("headerGeometry"), after.get("headerGeometry"), require)
+                require(set(shifted) == {JOINT_HEADER_OWNERS[case_name]} and same_json(shifted, pair.get("shiftedHeaders")),
+                        "Joint keyword repair moved a different source condition or has a stale shift summary")
+            else:
+                require(tab_surroundings(roots[name]["before"]) == tab_surroundings(roots[name]["after"]),
+                        "Keyword repair changed saved content outside its tab geometry")
         if not target:
             require(isinstance(before.get("canonicalSHA256"), str) and before["canonicalSHA256"] == after.get("canonicalSHA256"),
                     "Protected keyword presentation changed")
     require(set(data.get("improved", [])) == improvements, "Keyword improvement list differs from measurements")
     transaction_controls(data, {kind: kind for kind in TAB_CONTROLS},
         lambda _name: cases["nested-repeated-sumikei-A4-auto"]["source"], require, read, headings=False)
+    if any(name + "-sumikei-A4-auto" in cases for name in JOINT_HEADER_OWNERS):
+        validate_joint_header_controls(data, cases, require, read)

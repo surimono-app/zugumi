@@ -10,12 +10,16 @@ from rc40_receipt_common import bind_pairs, file_reader, source_input_hashes
 from rc40_er_receipts import validate_branch, validate_density, validate_width
 from rc40_er_legacy_receipts import validate_retained_er_stage
 from rc40_sequence_receipts import validate_same_row, validate_tabs
+from er_rank_width_receipts import validate_rank_width_stage
 
 
 def validate_stage_receipt(stage, output, identities, baseline, version, lock):
     validate_retained_receipt(stage, output, identities, baseline, version, lock)
     validate_retained_er_stage(stage, output, identities)
     family, _engine = stage.name.rsplit("-", 1)
+    if family == "er-rank-width":
+        validate_rank_width_stage(stage, output, identities)
+        return
     if family not in FEATURE_PRODUCERS:
         return
     data = json.loads((output / stage.artifact).read_text())

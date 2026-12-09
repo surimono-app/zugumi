@@ -1,5 +1,6 @@
 import { nativePlacement } from "./native-paper";
 import { sequenceCaptionsAvoidSequenceInk } from "./native-sequence-caption-ink";
+import { prepareSequenceHeaderClearance } from "./native-sequence-header-clearance";
 import {
   measureSequenceMessageInk,
   type SequenceMessageBox,
@@ -418,11 +419,13 @@ export function clearSequenceKeywordTab(
         return false;
     }
     const before = measureSequenceTabInsets(svg, source);
+    const headers = prepareSequenceHeaderClearance(svg, source);
     if (
       before?.count !== parsed.frames.length ||
       before.minimumInsetPx >= 0 ||
       !before.ink ||
-      sequenceCaptionsAvoidSequenceInk(svg) !== true
+      (sequenceCaptionsAvoidSequenceInk(svg) !== true &&
+        headers?.hasOnlyOwnedKeywordContacts() !== true)
     )
       return false;
     const keywords = [...svg.querySelectorAll("text.labelText")];
@@ -443,6 +446,13 @@ export function clearSequenceKeywordTab(
     const surrounding = unchangedTabSurroundings(svg);
     if (!fitSequenceRetainedTextBoxes(svg, source, "tabs"))
       throw Error("A keyword tab could not retain its measured text.");
+    // A tab write may not alter the condition or its paint before the optional
+    // joint placement starts. Late source/appearance faults abort, not retry.
+    if (unchangedTabSurroundings(svg) !== surrounding)
+      throw Error("A keyword tab changed its preceding condition scene.");
+    const movedHeaders = sequenceCaptionsAvoidSequenceInk(svg) !== true;
+    if (movedHeaders && !headers?.apply())
+      throw Error("A keyword and its condition have no clear header interval.");
     const afterContacts = sequenceTabFrameContacts(svg, source);
     if (
       !sequenceTabClearanceAdmitted(
@@ -453,7 +463,9 @@ export function clearSequenceKeywordTab(
       !afterContacts ||
       afterContacts.some((contact) => !frameContacts.includes(contact)) ||
       sequenceCaptionsAvoidSequenceInk(svg) !== true ||
-      unchangedTabSurroundings(svg) !== surrounding
+      (movedHeaders
+        ? headers?.matches() !== true
+        : unchangedTabSurroundings(svg) !== surrounding)
     )
       throw Error("A keyword tab changed its source-bound surroundings.");
     return true;

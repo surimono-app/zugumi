@@ -2,7 +2,7 @@
 
 The inherited 66 stages retain their historical comparison builds. Their two
 catalogue comparisons move to the latest accepted RC39 records; each browser
-still renders the 360-manuscript A4/A5 catalogue once. Five focused comparisons
+still renders the 360-manuscript A4/A5 catalogue once. Six focused comparisons
 per browser exercise the new behavior and the retained authored-LR limits.
 """
 
@@ -34,6 +34,7 @@ NEW_FOCUSED_STAGES = (
     ("sequence-same-row-headings", "tests/inspect_sequence_same_row_headings.py"),
     ("sequence-nested-keyword-tabs", "tests/inspect_sequence_nested_keyword_tabs.py"),
     ("er-authored-width-limits", "tests/inspect_er_authored_width_limits.py"),
+    ("er-rank-width", "tests/inspect_er_rank_width.py"),
 )
 
 
@@ -149,7 +150,7 @@ def main():
         full_requested=not args.only and set(engines) == set(ENGINES),
         prepare_inputs=prepare, source_paths=source_input_paths, baseline_for=stage_baseline,
         validate_receipt=validate,
-        scope="Five new focused families compare with accepted RC39. The inherited 66-stage coverage retains RC29 through RC38, and the catalogue compares once per browser with RC39. Browser evidence does not establish native macOS or physical printing.",
+        scope="Six new focused families compare with accepted RC39. The inherited 66-stage coverage retains RC29 through RC38, and the catalogue compares once per browser with RC39. Browser evidence does not establish native macOS or physical printing.",
     )
 
 

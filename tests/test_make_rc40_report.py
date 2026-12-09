@@ -27,6 +27,13 @@ def er_row():
                 ])])]))
 
 
+def rank_row(count=4):
+    row = er_row()
+    row.update(rankWidthCount=count, fourTableCount=count,
+               reopenedTables=dict(tables=[dict(name=name) for name in ("ACCOUNT", "LEDGER", "ARCHIVE", "REVIEW")]))
+    return row
+
+
 class FrozenReportTests(unittest.TestCase):
     def test_focused_or_partial_success_cannot_create_a_report(self):
         identities = dict(kind="rc40-browser-acceptance", version=report.VERSION,
@@ -57,16 +64,30 @@ class FrozenReportTests(unittest.TestCase):
                 report.bind_report_source(dict(inputSHA256=hashes | {name: "0" * 64}))
 
     def test_complete_verification_uses_rc40_and_requires_the_full_plan_and_source_commit(self):
-        receipt = dict(steps=[{}] * 76, sourceCommit="1" * 40)
+        receipt = dict(steps=[{}] * 78, sourceCommit="1" * 40)
         with patch.object(report, "verify_acceptance", return_value=receipt) as verify, \
                 patch.object(report, "bind_report_source", return_value={}) as bind:
             self.assertEqual(report.accepted_report_inputs(Path("evidence")), (receipt, {}))
             verify.assert_called_once_with(Path("evidence"), release=report.release)
             bind.assert_called_once_with(receipt)
-        for bad in (receipt | dict(steps=[{}] * 66), receipt | dict(steps=[{}] * 75),
+        for bad in (receipt | dict(steps=[{}] * 66), receipt | dict(steps=[{}] * 76),
+                    receipt | dict(steps=[{}] * 77), receipt | dict(steps=[{}] * 79),
                     receipt | dict(sourceCommit="main"), receipt | dict(sourceCommit=None)):
             with self.subTest(receipt=bad), patch.object(report, "verify_acceptance", return_value=bad), \
                     patch.object(report, "bind_report_source") as bind, self.assertRaises(ValueError):
+                report.accepted_report_inputs(Path("evidence"))
+            bind.assert_not_called()
+
+    def test_full_stage_count_cannot_hide_an_omitted_rank_family_or_representative(self):
+        receipt = dict(steps=[{}] * 78, sourceCommit="1" * 40)
+        incomplete_plan = tuple(stage for stage in report.release.NEW_FOCUSED_STAGES if stage[0] != "er-rank-width")
+        incomplete_specs = tuple(spec for spec in report.SPECS if spec["family"] != "er-rank-width")
+        for target, name, value in ((report.release, "NEW_FOCUSED_STAGES", incomplete_plan),
+                                    (report, "SPECS", incomplete_specs)):
+            with self.subTest(omitted=name), patch.object(target, name, value), \
+                    patch.object(report, "verify_acceptance", return_value=receipt), \
+                    patch.object(report, "bind_report_source") as bind, \
+                    self.assertRaisesRegex(ValueError, "all six"):
                 report.accepted_report_inputs(Path("evidence"))
             bind.assert_not_called()
 
@@ -84,7 +105,7 @@ class FrozenReportTests(unittest.TestCase):
             verify.assert_not_called()
 
     def test_reader_links_use_the_accepted_commit_and_local_receipt(self):
-        receipt = dict(steps=[{}] * 76, sourceCommit="a" * 40, coreSHA256="b" * 64)
+        receipt = dict(steps=[{}] * 78, sourceCommit="a" * 40, coreSHA256="b" * 64)
         comparison = dict(counts=dict(sharedDocuments=360, sharedConditions=720,
                                      retainedDiagnosticConditions=20), regressions=[], newPasses=[])
         with tempfile.TemporaryDirectory() as temp, \
@@ -99,14 +120,23 @@ class FrozenReportTests(unittest.TestCase):
         self.assertIn('href="' + prefix + '/examples/browser.html">Browser example source', html)
         self.assertIn('href="acceptance.json"', html)
         self.assertIn("PDF proof books were not requested", html)
+        self.assertIn("Six focused comparison families", html)
+        self.assertIn("78 stages: 66 retained stages and twelve new focused stages", html)
         self.assertNotIn("/unused-evidence", html)
         self.assertNotIn("Offline playground", html)
 
 
 class SelectedReportTests(unittest.TestCase):
     def test_exact_representatives_cover_each_new_family_in_both_papers(self):
-        self.assertEqual({spec["family"] for spec in report.SPECS}, set(report.FEATURE_PRODUCERS))
-        self.assertEqual(len(report.SPECS), 8)
+        self.assertEqual({spec["family"] for spec in report.SPECS}, set(report.REPORT_FAMILIES))
+        self.assertEqual(set(report.REPORT_FAMILIES), set(report.FEATURE_PRODUCERS) | {"er-rank-width"})
+        self.assertNotIn("er-rank-width", report.FEATURE_PRODUCERS)
+        self.assertEqual(len(report.SPECS), 13)
+        self.assertEqual({spec["case"] for spec in report.SPECS if spec["family"] == "er-rank-width"},
+                         {"long-word-{paper}-auto-8", "long-word-{paper}-auto-10"})
+        self.assertLessEqual({name + "-sumikei-{paper}-auto" for name in
+                             ("nested-triple-control", "critical-narrow-control", "nested-caption-control")},
+                            {spec["case"] for spec in report.SPECS})
         for spec in report.SPECS:
             for paper in report.PAPERS:
                 with self.subTest(family=spec["family"], paper=paper):
@@ -142,12 +172,56 @@ class SelectedReportTests(unittest.TestCase):
             lambda row: row["reopenedTextFloors"][0].update(text="Different content"),
             lambda row: row["reopenedPadding"]["minimumClearancePt"].pop("right"),
             lambda row: row["reopenedPadding"]["minimumClearancePt"].update(left=1),
+            lambda row: row["padding"].update(complete=False),
+            lambda row: row["reopenedPadding"].update(complete=False),
+        )
+        for family, make_row in (("er-comment-density", er_row), ("er-rank-width", rank_row)):
+            for index, mutate in enumerate(mutations):
+                with self.subTest(family=family, mutation=index), self.assertRaises(ValueError):
+                    row = make_row()
+                    mutate(row)
+                    report.selected_measurements(dict(family=family), row)
+
+    def test_rank_allocation_reports_actual_tables_and_saved_gutters_separately_from_width_bounds(self):
+        for count in (0, 4):
+            with self.subTest(allocated=count):
+                minimum, measured = report.selected_measurements(dict(family="er-rank-width"), rank_row(count))
+                self.assertEqual(minimum, 7.8)
+                self.assertEqual(measured["rankWidthTables"], count)
+                self.assertEqual(measured["minimumVerticalClearancePt"], 1.99)
+                self.assertEqual(measured["minimumHorizontalClearancePt"], .14)
+                self.assertNotIn("widthConstraint", measured)
+                text = report.measurement_text(dict(measurements=measured))
+                self.assertIn(f"Rank-width allocation {count} tables", text)
+                self.assertIn("saved vertical gutter 1.990 pt", text)
+                self.assertIn("saved horizontal gutter 0.140 pt", text)
+                self.assertNotIn("impossibility", text)
+        mutations = (
+            lambda row: row.pop("rankWidthCount"),
+            lambda row: row.update(rankWidthCount=True),
+            lambda row: row.update(rankWidthCount=-1),
+            lambda row: row.update(rankWidthCount=2),
+            lambda row: row.update(fourTableCount=3),
+            lambda row: row["reopenedTables"]["tables"].pop(),
         )
         for index, mutate in enumerate(mutations):
             with self.subTest(mutation=index), self.assertRaises(ValueError):
-                row = er_row()
+                row = rank_row()
                 mutate(row)
-                report.selected_measurements(dict(family="er-comment-density"), row)
+                report.selected_measurements(dict(family="er-rank-width"), row)
+
+    def test_focused_summary_includes_rank_receipts_and_joint_header_controls(self):
+        def read(path):
+            family = path.parent.parent.name
+            return dict(cases={"a": {}, "b": {}}, directControls={"a": {}, "b": {}},
+                        jointDirectControls={"j1": {}, "j2": {}, "j3": {}} if family == "sequence-nested-keyword-tabs" else {})
+        with patch.object(report, "checked_json", side_effect=read), patch.object(report, "digest", return_value="a" * 64):
+            focused = report.focused_summary(Path("evidence"))
+        for engine in report.ENGINES:
+            self.assertEqual(set(focused[engine]), set(report.REPORT_FAMILIES))
+            self.assertEqual(focused[engine]["er-rank-width"]["conditions"], 2)
+            self.assertEqual(focused[engine]["er-rank-width"]["directControls"], 2)
+            self.assertEqual(focused[engine]["sequence-nested-keyword-tabs"]["directControls"], 5)
 
     def test_saved_heading_rows_and_keyword_insets_must_match_live_values(self):
         headings = dict(applied=True, rows=[dict(lines=["Complete", "heading"])])

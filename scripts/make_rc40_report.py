@@ -1,6 +1,6 @@
-"""Build the RC40 reader only from complete, frozen 76-stage acceptance.
+"""Build the RC40 reader only from complete, frozen 78-stage acceptance.
 
-The five new comparison families retain RC39 as their baseline. Representative
+The six new comparison families retain RC39 as their baseline. Representative
 drawings keep their accepted physical dimensions, and optional proof books use
 diagnostic pages for overflow. Focused exchange-one results cannot authorize a
 release reader. This producer and its dependencies must exist before acceptance
@@ -15,6 +15,7 @@ import re
 import shutil
 
 from browser_env import ROOT, write_json
+from er_rank_width_receipts import rank_width_conditions
 from make_rc28_report import font_css
 from make_rc33_report import STYLE, digest, finite, require, within
 from make_rc36_report import checked_json, embed_drawing, metric, validate_paper_fit
@@ -28,11 +29,12 @@ BASELINE_VERSION = release.BASELINE_VERSION
 BASELINE_CORE = release.BASELINE_CORE
 ENGINES = release.ENGINES
 PAPERS = ("A4", "A5")
-EXPECTED_STAGE_COUNT = 76
+EXPECTED_STAGE_COUNT = 78
+REPORT_FAMILIES = (*FEATURE_PRODUCERS, "er-rank-width")
 GENERATOR = "scripts/make_rc40_report.py"
 GENERATOR_DEPENDENCIES = (
     "scripts/reproduce_rc40.py", "scripts/verify_frozen_acceptance.py",
-    "scripts/rc40_feature_conditions.py", "scripts/release_proofs.py",
+    "scripts/rc40_feature_conditions.py", "scripts/er_rank_width_receipts.py", "scripts/release_proofs.py",
     "scripts/make_rc36_report.py", "scripts/make_rc33_report.py",
     "scripts/make_rc30_report.py", "scripts/make_rc28_report.py",
     "scripts/make_development_reader.py", "scripts/make_systems_fonts.py",
@@ -56,6 +58,18 @@ SPECS = (
          source="fixtures/rc40-sequence-tab-cases/nested-four.mmd",
          title="Nested keywords stay inside their own tabs",
          note="Measured keyword ink controls each supported frame tab. Source frame ownership, nested messages, activation geometry and diagram dimensions stay intact. Unsupported or newly colliding candidates retain the preceding drawing."),
+    dict(id="joint-nested-triple", family="sequence-nested-keyword-tabs", case="nested-triple-control-sumikei-{paper}-auto",
+         source="fixtures/rc40-sequence-tab-cases/nested-triple.mmd",
+         title="A nested condition shares its header with the wider keyword tab",
+         note="An eligible A4 header places its existing condition and paper background below the enlarged tab without moving the first nested frame, messages or outer dimensions. The A5 result retains any measured limitation; a protected or colliding request keeps its preceding drawing."),
+    dict(id="joint-critical-narrow", family="sequence-nested-keyword-tabs", case="critical-narrow-control-sumikei-{paper}-auto",
+         source="fixtures/sequence-caption-cases/seq-caption-critical-six.mmd",
+         title="A narrow critical header keeps both its keyword and condition",
+         note="The condition can move within its existing A4 header when its complete text and background clear the wider critical tab before the first event. Event coordinates, frame ownership and physical type remain fixed. The saved A5 condition is reported independently."),
+    dict(id="joint-nested-caption", family="sequence-nested-keyword-tabs", case="nested-caption-control-sumikei-{paper}-auto",
+         source="fixtures/sequence-caption-cases/seq-caption-nested-six.mmd",
+         title="An existing nested caption retains its source ownership",
+         note="The accepted joint header placement keeps the original nested condition, its background and the surrounding frame structure. It may use only the measured room before the first event or nested frame; page fit and remaining contacts are reported for each paper."),
     dict(id="authored-lr-comments", family="er-comment-branch", case="lr-{paper}",
          source="fixtures/rc36-er-cases/unbroken-lr.mmd",
          title="Comment-bearing ER branches retain authored LR ranks",
@@ -72,6 +86,14 @@ SPECS = (
          source="fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
          title="Unbroken LR identifiers retain a measured width limit",
          note="The sum of verified indivisible word widths exceeds the page under the retained nonoverlapping LR-rank model and type floor. This is a bound for that model, not a claim about every possible layout. An overflow remains visible and receives a diagnostic proof page."),
+    dict(id="nonuniform-rank-width", family="er-rank-width", case="long-word-{paper}-auto-8",
+         source="fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+         title="Four LR tables share width according to their complete identifiers",
+         note="A bounded four-table continuation can allocate nonuniform rank widths on A4 while preserving whole identifiers, authored LR order, physical type and saved cell gutters. The actual number of allocated tables is reported. An unchanged A5 overflow remains a measured result, not a general impossibility claim."),
+    dict(id="nonuniform-rank-width-floor10", family="er-rank-width", case="long-word-{paper}-auto-10",
+         source="fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+         title="The same four-table allocation respects a 10 pt type floor",
+         note="A4 width allocation also retains the requested 10 pt floor, complete source records, relationships and saved physical gutters. The A5 comparison keeps its overflow when that bounded allocation does not fit; the report does not substitute a smaller type size."),
 )
 
 
@@ -89,18 +111,19 @@ def bind_report_source(receipt):
 def accepted_report_inputs(evidence):
     receipt = verify_acceptance(evidence, release=release)
     require(len(receipt["steps"]) == EXPECTED_STAGE_COUNT,
-            "The RC40 report requires all 76 accepted stages")
+            "The RC40 report requires all 78 accepted stages")
     require(isinstance(receipt.get("sourceCommit"), str)
             and re.fullmatch(r"[0-9a-f]{40}", receipt["sourceCommit"]),
             "The report requires the accepted source commit")
     families = {name for name, _ in release.NEW_FOCUSED_STAGES}
-    require(families == set(FEATURE_PRODUCERS) == {spec["family"] for spec in SPECS},
-            "The report does not cover all five RC40 families")
+    require(families == set(REPORT_FAMILIES) == {spec["family"] for spec in SPECS},
+            "The report does not cover all six RC40 families")
     return receipt, bind_report_source(receipt)
 
 
 def selected_request(spec, paper):
-    source, request = feature_conditions(spec["family"])[spec["case"].format(paper=paper)]
+    conditions = rank_width_conditions() if spec["family"] == "er-rank-width" else feature_conditions(spec["family"])
+    source, request = conditions[spec["case"].format(paper=paper)]
     require(source == spec["source"], "Selected report fixture differs from the required condition")
     return request
 
@@ -134,6 +157,25 @@ def saved_type_floors(row):
     return min(minima.values()), minima
 
 
+def saved_er_gutters(row):
+    live, saved = row.get("padding"), row.get("reopenedPadding")
+    require(isinstance(live, dict) and isinstance(saved, dict)
+            and live.get("complete") is True and saved.get("complete") is True,
+            "Live and saved ER padding audits are incomplete")
+    groups = []
+    for name in ("minimumClearancePt", "minimumTitleClearancePt"):
+        values, original = saved.get(name), live.get(name)
+        require(isinstance(values, dict) and isinstance(original, dict)
+                and set(values) == set(original) == {"left", "right", "top", "bottom"},
+                "ER gutter directions are incomplete")
+        for side, value in values.items():
+            require(abs(finite(value, "saved ER gutter") - finite(original[side], "live ER gutter")) <= .001,
+                    "Live and saved ER gutters differ")
+        groups.append(values)
+    return dict(minimumVerticalClearancePt=min(group[side] for group in groups for side in ("top", "bottom")),
+                minimumHorizontalClearancePt=min(group[side] for group in groups for side in ("left", "right")))
+
+
 def selected_measurements(spec, row):
     family = spec["family"]
     if family.startswith("sequence-"):
@@ -160,31 +202,28 @@ def selected_measurements(spec, row):
     measured = dict(minimumTypeByRolePt=roles, sourceDirection=row["native"]["sourceDirection"],
                     selectedDirection=row["native"]["selectedDirection"])
     if family == "er-comment-density":
-        padding = row.get("reopenedPadding", {})
-        require(padding.get("complete") is True, "Saved ER padding audit is incomplete")
-        groups = []
-        for name in ("minimumClearancePt", "minimumTitleClearancePt"):
-            values = padding.get(name, {})
-            require(set(values) == {"left", "right", "top", "bottom"}, "ER gutter directions are incomplete")
-            for side, value in values.items():
-                require(abs(finite(value, "saved ER gutter")
-                            - finite(row.get("padding", {}).get(name, {}).get(side), "live ER gutter")) <= .001,
-                        "Live and saved ER gutters differ")
-            groups.append(values)
+        measured.update(saved_er_gutters(row))
         comments = [cell for table in row["reopenedTables"]["tables"] for record in table["rows"]
                     for cell in record["cells"] if cell["kind"] == "attribute-comment"]
         require(comments and all(isinstance(cell.get("lines"), list) and cell["lines"] for cell in comments),
                 "Saved ER comment rows are incomplete")
-        measured.update(maximumCommentRows=max(len(cell["lines"]) for cell in comments),
-                        minimumVerticalClearancePt=min(group[side] for group in groups for side in ("top", "bottom")),
-                        minimumHorizontalClearancePt=min(group[side] for group in groups for side in ("left", "right")))
+        measured["maximumCommentRows"] = max(len(cell["lines"]) for cell in comments)
     elif family == "er-comment-branch":
         saved = row.get("reopenedRecordGutters", {})
         gutter = finite(saved.get("minimumClearancePt"), "saved record gutter")
         require(abs(gutter - finite(row.get("recordGutters", {}).get("minimumClearancePt"), "live record gutter")) <= .01,
                 "Live and saved record gutters differ")
         measured.update(minimumRecordClearancePt=gutter, commentBranchTables=row["commentBranchTableCount"])
-    else:
+    elif family == "er-rank-width":
+        measured.update(saved_er_gutters(row))
+        count, four = row.get("rankWidthCount"), row.get("fourTableCount")
+        tables = row.get("reopenedTables", {}).get("tables")
+        require(isinstance(tables, list) and len(tables) == 4
+                and type(count) is int and count in (0, 4)
+                and type(four) is int and count <= four <= len(tables),
+                "Saved rank-width allocation counts are incomplete or inconsistent")
+        measured.update(rankWidthTables=count, fourTableLayoutTables=four)
+    elif family == "er-authored-width-limits":
         constraint = row.get("widthConstraint", {})
         require(constraint.get("status") in ("exceeds-page", "not-proven") and isinstance(constraint.get("model"), str),
                 "The retained width constraint is incomplete")
@@ -197,6 +236,8 @@ def selected_measurements(spec, row):
                 "A width-limit claim lacks a measured lower bound")
         measured["widthConstraint"] = dict(status=constraint["status"], model=constraint["model"],
             minimumIdentifierWidthPt=lower, availableWidthPt=available, requestedFontFloorPt=floor)
+    else:
+        raise ValueError("Unknown report measurement family: " + family)
     return minimum, measured
 
 
@@ -244,6 +285,10 @@ def measurement_text(row):
         return text
     roles = values["minimumTypeByRolePt"]
     text = f'Type: body {roles["body"]:.3f} pt, heading {roles["heading"]:.3f} pt, relationship {roles["relationship"]:.3f} pt. '
+    if "rankWidthTables" in values:
+        return text + (f'Rank-width allocation {values["rankWidthTables"]} tables; '
+                       f'saved vertical gutter {values["minimumVerticalClearancePt"]:.3f} pt; '
+                       f'saved horizontal gutter {values["minimumHorizontalClearancePt"]:.3f} pt.')
     if "maximumCommentRows" in values:
         return text + (f'Longest comment {values["maximumCommentRows"]} rows; vertical gutter {values["minimumVerticalClearancePt"]:.3f} pt; '
                        f'horizontal gutter {values["minimumHorizontalClearancePt"]:.3f} pt.')
@@ -264,10 +309,10 @@ def table(headers, rows):
 
 def focused_summary(evidence):
     control_groups = ("directControls", "tabDirectControls", "ordinaryTabDirectControls", "fanoutDirectControls",
-                      "mixedRowDirectControls", "mixedTableDirectControls")
+                      "mixedRowDirectControls", "mixedTableDirectControls", "jointDirectControls")
     return {engine: {family: dict(conditions=len(record["cases"]), directControls=sum(len(record.get(key, {})) for key in control_groups),
                                  receiptSHA256=digest(evidence / family / engine / f"{family}-{engine}.json"))
-                    for family in FEATURE_PRODUCERS
+                    for family in REPORT_FAMILIES
                     for record in [checked_json(evidence / family / engine / f"{family}-{engine}.json")]}
             for engine in ENGINES}
 
@@ -323,15 +368,15 @@ def make_reader(evidence, output, receipt, selected, focused, proofs):
                   if proofs else "PDF proof books were not requested for this report. Saved SVGs retain their accepted physical dimensions.")
     body = f'''<main><p class="eyebrow">Zugumi · {VERSION} · MIT</p>
 <h1>Compact records and clearer sequences.<br>Preserved source and physical type.</h1>
-<p class="intro">RC40 integrates ER comment width with vertical layout, clears reduced-scale self calls under aligned headings, widens supported nested keyword tabs, and fits a bounded authored-LR branch. Verified long-word width limits remain explicit. Every comparison is bound to complete frozen acceptance.</p>
+<p class="intro">RC40 integrates ER comment width with vertical layout, clears reduced-scale self calls under aligned headings, places supported nested keywords and conditions within their existing headers, and fits bounded authored-LR branches. A four-table LR continuation can use nonuniform rank widths while preserving complete identifiers and physical type. Verified long-word width limits remain explicit. Every comparison is bound to complete frozen acceptance.</p>
 <nav class="actions"><a href="https://github.com/surimono-app/zugumi">GitHub repository</a><a href="{source_url}/examples/browser.html">Browser example source</a>{links}<a href="{source_url}/docs/rc40-acceptance.md">Acceptance procedure</a></nav>
 <h2>Measured before and after</h2><p>Screen previews fit their columns. Downloadable SVGs keep the accepted sizes. {proof_note}</p>
 <form class="selectors" aria-label="Comparison view"><label>Paper <select id="paper"><option>A5</option><option>A4</option></select></label><label>Drawing engine <select id="engine"><option value="chromium">Chromium</option><option value="webkit">WebKit</option></select></label><span id="view-status" role="status" aria-live="polite"></span></form>
 <noscript><p>JavaScript is disabled; all comparisons remain visible.</p></noscript>{''.join(cards)}
-<h2>Five focused comparison families</h2>{focus}
+<h2>Six focused comparison families</h2>{focus}
 <p>Automatic, fixed and explicit-setting controls are distinct. Saved SVGs preserve complete identifiers, source ownership, marker paint and role-specific physical type. A refused candidate restores its input; passing an unchanged control is not counted as an improvement.</p>
 <h2>The unchanged 360-manuscript catalogue</h2>{catalogue}
-<p>The complete RC40 run contains {len(receipt['steps'])} stages: 66 retained stages and ten new focused stages. The catalogue covers 1,440 browser/paper conditions. New families and catalogue comparisons use RC39; inherited repairs retain their original RC29 through RC38 baselines.</p>
+<p>The complete RC40 run contains {len(receipt['steps'])} stages: 66 retained stages and twelve new focused stages. The catalogue covers 1,440 browser/paper conditions. New families and catalogue comparisons use RC39; inherited repairs retain their original RC29 through RC38 baselines.</p>
 <h2>Remaining measured limits</h2>{remaining_controls(evidence)}
 <p>A fitting page does not prove zero contacts. Negative keyword insets and reported width bounds remain visible. The LR width bound applies to nonoverlapping authored ranks, the measured font and the specified type floor; it does not declare a branched or different layout impossible. The complete catalogue retains its measured diagnostics.</p>
 <p>Linux browser evidence and Chromium PDF conversion do not establish native macOS WKWebView or physical-printer acceptance.</p>

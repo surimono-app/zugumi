@@ -28,9 +28,9 @@ class ReleasePlanTests(unittest.TestCase):
     def test_retains_all_sixty_six_stages_and_their_original_commands(self):
         controls, current, old = self.plan()
         self.assertEqual(len(old), 66)
-        self.assertEqual(len(current), 76)
-        self.assertEqual(len({stage.name for stage in current}), 76)
-        self.assertEqual(len({stage.artifact for stage in current}), 76)
+        self.assertEqual(len(current), 78)
+        self.assertEqual(len({stage.name for stage in current}), 78)
+        self.assertEqual(len({stage.artifact for stage in current}), 78)
         by_name = {stage.name: stage for stage in current}
         for before in old:
             after = by_name[before.name]

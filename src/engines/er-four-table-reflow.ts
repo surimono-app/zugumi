@@ -5,16 +5,25 @@ import {
   erMonotoneHorizontalEnds,
 } from "../native-er-clearance";
 import { erFourTableBranch } from "../native-er-four-table";
+import { allocateErRankWidths } from "../native-er-rank-width";
 import { erRelationshipMarkerBounds } from "../native-er-visibility";
 import type { PaperInput } from "../paper";
 import { nativeRelativeMatrix, nativeRootBox } from "./class-reflow";
+import { erCommentBranchIdentity } from "./er-comment-branch-identity";
 import { inspectErRecordGraph } from "./er-record-graph";
 import { erTableRuleWidth, reshapeErRecords } from "./er-reflow";
 
 const center = (box: { y: number; height: number }) => box.y + box.height / 2;
 const MARK = "data-zg-er-four-table-reflow";
+const WIDTH_MARK = "data-zg-er-rank-width";
+class FourTableWidthOverflow extends Error {}
 
-function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
+function applyFourTable(
+  svg: SVGSVGElement,
+  paper: PaperInput,
+  source: string,
+  allocateRanks = false,
+) {
   const graph = inspectErRecordGraph(
     svg,
     paper,
@@ -31,6 +40,49 @@ function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
     side,
   );
   if (!branch) return false;
+  // The second allocation is limited to the measured plain LR continuation.
+  // Existing comments, reverse direction and already successful trials retain
+  // their ordinary candidate and width policy.
+  const canAllocate =
+    side === 1 &&
+    tables.every((table) =>
+      table.rows.every((row) => row[3].text.textContent === ""),
+    );
+  if (allocateRanks && !canAllocate) return false;
+  const mutable = new Map<Element, Set<string>>([
+    [svg, new Set(["viewBox"])],
+    ...routes.map(
+      (route) =>
+        [route.path, new Set(["d", "data-points"])] as [Element, Set<string>],
+    ),
+    ...captions.map(
+      (caption) =>
+        [caption.group, new Set(["transform"])] as [Element, Set<string>],
+    ),
+  ]);
+  for (const table of tables) {
+    mutable.set(
+      table.node,
+      new Set(["transform", MARK, WIDTH_MARK, "data-zg-er-row-layout"]),
+    );
+    for (const cell of [table.title, ...table.rows.flat()]) {
+      mutable.set(cell.group, new Set(["transform"]));
+      mutable.set(
+        cell.text,
+        new Set([
+          "y",
+          "style.white-space",
+          "style.white-space-collapse",
+          "style.text-wrap-mode",
+          "style.white-space-trim",
+        ]),
+      );
+    }
+    for (const group of [table.outer, ...table.fills, ...table.rules])
+      for (const path of group.querySelectorAll(":scope > path"))
+        mutable.set(path, new Set(["d"]));
+  }
+  const identityUnchanged = erCommentBranchIdentity(svg, mutable);
   // Put captions outside the relation's vertical ink band. Horizontal room
   // then pays for actual marker projections, not a label between two glyphs.
   const continuation = routes.find((route) => route.ids.includes(branch.end));
@@ -72,8 +124,33 @@ function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
   const gaps = [corridor(false), corridor(true)];
   const budget = (available - gaps[0] - gaps[1] - 20) / 3;
   if (budget < 48) return false;
+  const pad = Math.max(8, stroke + 6);
   for (const table of tables)
-    reshapeErRecords(table, budget, Math.max(8, stroke + 6));
+    reshapeErRecords(table, allocateRanks ? 48 : budget, pad);
+  if (!identityUnchanged())
+    throw Error("ER four-table source, ownership or paint changed");
+  if (allocateRanks) {
+    // At the existing 48-unit floor, the record helper measures complete word,
+    // title and type/key requirements. It never splits a source word to fit.
+    const minimum = [
+      tables[branch.hub].width,
+      Math.max(...branch.branches.map((id) => tables[id].width)),
+      tables[branch.end].width,
+    ];
+    const widths = allocateErRankWidths(
+      minimum,
+      available - gaps[0] - gaps[1] - 21,
+    );
+    if (!widths) return false;
+    for (const [index, table] of tables.entries())
+      reshapeErRecords(
+        table,
+        widths[index === branch.hub ? 0 : index === branch.end ? 2 : 1],
+        pad,
+      );
+    if (!identityUnchanged())
+      throw Error("ER four-table source, ownership or paint changed");
+  }
   const [upper, lower] = branch.branches.map((id) => tables[id]);
   const leafGap = Math.max(
     32,
@@ -92,7 +169,15 @@ function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
   const ranks = [hub.width, Math.max(upper.width, lower.width), end.width];
   const contentWidth =
     ranks.reduce((sum, width) => sum + width, 0) + gaps[0] + gaps[1];
-  if (contentWidth + 20 > available + 0.05) return false;
+  if (contentWidth + 20 > available + 0.05) {
+    if (!identityUnchanged())
+      throw Error("ER four-table source, ownership or paint changed");
+    if (!allocateRanks && canAllocate)
+      throw new FourTableWidthOverflow(
+        "ER four-table equal ranks exceed paper width",
+      );
+    return false;
+  }
   const centers = [
     ranks[0] / 2,
     ranks[0] + gaps[0] + ranks[1] / 2,
@@ -126,6 +211,7 @@ function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
     );
     table.node.removeAttribute("data-zg-er-reflow");
     table.node.setAttribute(MARK, "true");
+    if (allocateRanks) table.node.setAttribute(WIDTH_MARK, "true");
   }
   const routed = routes.map((route) => {
     const points = route.ids.map((id, i) => {
@@ -150,6 +236,7 @@ function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
     throw Error(
       "ER four-table relationships do not have separate marker lanes",
     );
+  const finalPaths = new Map<SVGPathElement, string>();
   for (const { route, points } of routed) {
     const path = erBranchRoute(
       { x: points[0].x - route.matrix.e, y: points[0].y - route.matrix.f },
@@ -157,6 +244,9 @@ function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
     );
     if (!path) throw Error("ER four-table relationship space unavailable");
     route.path.setAttribute("d", path);
+    if (route.path.getAttribute("d") !== path)
+      throw Error("ER four-table route write changed");
+    finalPaths.set(route.path, path);
     route.path.removeAttribute("data-points");
     const label = captions.find((caption) => caption.edge === route);
     if (label) {
@@ -198,11 +288,18 @@ function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
       );
     }
   }
+  const drawnContent = svg.innerHTML;
   // Re-measure painted caption boxes after all mutations. A caption must
   // remain clear of every table, glyph and route, including the other fork.
   const rootBox = (element: SVGGraphicsElement, pad = 0) => {
     const box = nativeRootBox(element, svg);
-    if (!box) throw Error("ER four-table final geometry unavailable");
+    if (
+      !box ||
+      ![box.x, box.y, box.width, box.height].every(Number.isFinite) ||
+      box.width < 0 ||
+      box.height < 0
+    )
+      throw Error("ER four-table final geometry unavailable");
     return erExpanded(
       {
         left: box.x,
@@ -245,6 +342,46 @@ function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
     )
   )
     throw Error("ER four-table caption touches unrelated ink");
+  for (const table of tables) {
+    const half = erTableRuleWidth(table) / 2;
+    const title = rootBox(table.title.text),
+      outline = rootBox(table.outer),
+      firstRecord = rootBox(table.fills[0]);
+    if (
+      Math.min(
+        title.left - outline.left,
+        outline.right - title.right,
+        title.top - outline.top,
+        firstRecord.top - title.bottom,
+      ) <
+      half + 2 / (0.75 * paper.plannedScale) - 0.05
+    )
+      throw Error("ER four-table heading lost its physical gutter");
+    for (const [index, row] of table.rows.entries()) {
+      const record = rootBox(table.fills[index]);
+      const cells = row
+        .filter((cell) => cell.text.textContent?.trim())
+        .map((cell) => rootBox(cell.text));
+      for (const [cellIndex, cell] of cells.entries()) {
+        if (
+          Math.min(
+            cell.left - record.left,
+            record.right - cell.right,
+            cell.top - record.top,
+            record.bottom - cell.bottom,
+          ) <
+          half + 2 / (0.75 * paper.plannedScale) - 0.05
+        )
+          throw Error("ER four-table record lost its physical gutter");
+        if (
+          cells
+            .slice(cellIndex + 1)
+            .some((other) => erBoxesTouch(cell, other, 0))
+        )
+          throw Error("ER four-table record labels overlap");
+      }
+    }
+  }
   const bounds = svg.getBBox();
   // Chromium includes a zero-width empty cell's translated point in getBBox;
   // WebKit omits it. Validate the delivered bounds against the actual page
@@ -257,10 +394,17 @@ function applyFourTable(svg: SVGSVGElement, paper: PaperInput, source: string) {
     (bounds.height + 20) * paper.plannedScale * 0.75 > paper.heightPt + 0.01
   )
     throw Error("ER four-table output escaped its paper budget");
-  svg.setAttribute(
-    "viewBox",
-    `${bounds.x - 10} ${bounds.y - 10} ${bounds.width + 20} ${bounds.height + 20}`,
-  );
+  const viewBox = `${bounds.x - 10} ${bounds.y - 10} ${bounds.width + 20} ${bounds.height + 20}`;
+  svg.setAttribute("viewBox", viewBox);
+  if (
+    !identityUnchanged() ||
+    svg.innerHTML !== drawnContent ||
+    svg.getAttribute("viewBox") !== viewBox ||
+    [...finalPaths].some(
+      ([path, expected]) => path.getAttribute("d") !== expected,
+    )
+  )
+    throw Error("ER four-table final identity changed");
   return true;
 }
 
@@ -275,14 +419,21 @@ export function reflowErFourTable(
   const attributes = [...svg.attributes].map(
     (attribute) => attribute.cloneNode() as Attr,
   );
-  try {
-    if (applyFourTable(svg, paper, source)) return true;
-  } catch {
-    // An optional paper-fit candidate must never leak a partial transformation.
+  for (const allocateRanks of [false, true]) {
+    let retry = false;
+    try {
+      if (applyFourTable(svg, paper, source, allocateRanks)) return true;
+    } catch (error) {
+      retry = !allocateRanks && error instanceof FourTableWidthOverflow;
+    }
+    svg.innerHTML = original;
+    for (const attribute of [...svg.attributes])
+      svg.removeAttributeNode(attribute);
+    // Every attempt receives new Attr nodes; a later write must not mutate
+    // the detached snapshot used to restore a failed second allocation.
+    for (const attribute of attributes)
+      svg.setAttributeNodeNS(attribute.cloneNode() as Attr);
+    if (!retry) break;
   }
-  svg.innerHTML = original;
-  for (const attribute of [...svg.attributes])
-    svg.removeAttributeNode(attribute);
-  for (const attribute of attributes) svg.setAttributeNodeNS(attribute);
   return false;
 }

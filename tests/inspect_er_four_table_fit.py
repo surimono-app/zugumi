@@ -13,6 +13,7 @@ from browser_env import ROOT, browser_session, clean_consumer, write_json
 from inspect_er_cell_padding import MEASURE, PADDING as COLUMN_PADDING
 from inspect_er_paper_fit import TABLES, actual_floor, inspect_pair, same_geometry
 from inspect_er_visibility import PROBE, PROBE_PATH
+from er_rank_width_receipts import validate_allocation_geometry
 
 BASELINE = '30a878f5e06ce1c8593f4b920da868c2afbb699e2f706f6162ac01ea3291b140'
 MIN_CLEARANCE_PT = 1.5
@@ -173,6 +174,7 @@ def run(args):
                         continue
                     row.update(page.evaluate(TABLES));row['padding']=page.evaluate(PADDING);row['branchRoutes']=page.evaluate(BRANCH_ROUTES)
                     row['fourTableCount']=page.locator('[data-zg-er-four-table-reflow]').count()
+                    row['rankWidthCount']=page.locator('[data-zg-er-rank-width]').count()
                     row['cycleTableCount']=page.locator('[data-zg-er-cycle-reflow]').count()
                     row['request']={k:v for k,v in request.items() if k!='source'}
                     row['actualSmallestTextPt']=actual_floor(row)
@@ -182,6 +184,8 @@ def run(args):
                     saved=context.new_page();saved.goto(path.resolve().as_uri());saved.evaluate('document.fonts.ready')
                     row['reopenedPadding']=saved.evaluate(PADDING)
                     assert same_geometry(row['padding'],row['reopenedPadding']),(key,phase,'reopened physical spacing')
+                    row['reopenedBranchRoutes']=saved.evaluate(BRANCH_ROUTES)
+                    assert same_geometry(row['branchRoutes'],row['reopenedBranchRoutes']),(key,phase,'reopened relationship routes')
                     if fit=='auto' and not extra and orientation=='preserve':
                         image=args.output/f'{key}-{phase}.png';saved.locator('svg').screenshot(path=str(image))
                         row.update(pngFile=image.name,pngSHA256=sha256(image.read_bytes()).hexdigest())
@@ -220,7 +224,19 @@ def run(args):
                             assert row['fits'] and not row['diagnostics'], 'cycle did not fit cleanly'
                             assert actual_floor(row) >= actual_floor(old) - .01, 'cycle type became smaller'
                             assert all(table['layout'] == 'stacked' for table in row['tables']), 'cycle records not recognized'
-                        protected=fit=='fixed' or (spec['expectation']=='retain' and not cycle) or 'appearance' in extra or 'theme' in extra
+                        # RC40 adds one bounded LR rank allocation for this exact
+                        # A4 manuscript. Keep every former guard above, require
+                        # its independently measured target contract, and leave
+                        # A5, fixed and explicit-setting controls unchanged.
+                        rank_width = (name == 'long-word-control' and paper == 'A4' and fit == 'auto'
+                            and orientation == 'preserve' and not extra and row['rankWidthCount'] == 4)
+                        if rank_width:
+                            assert old['sourceFile'] == row['sourceFile'] == 'fixtures/rc33-er-cases/four-table-unbroken-control.mmd'
+                            assert old['sourceSHA256'] == row['sourceSHA256']
+                            def require(condition, message):
+                                assert condition, message
+                            validate_allocation_geometry(old, row, require)
+                        protected=fit=='fixed' or (spec['expectation']=='retain' and not cycle and not rank_width) or 'appearance' in extra or 'theme' in extra
                         if protected:
                             for field in ('tables','captions','routes','dimensions','fits'):
                                 assert same_geometry(old[field],row[field]),'protected geometry changed: '+field

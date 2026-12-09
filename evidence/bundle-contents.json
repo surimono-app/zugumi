@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "29efec05c0d78acf331965f431e9bf357b4d89fd8fd21a56451a1b2cd74b8f9f",
-      "bytes": 563125,
+      "sha256": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df",
+      "bytes": 571607,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -133,6 +133,7 @@
         "src/native-er-cycle.ts",
         "src/native-er-four-table.ts",
         "src/native-er-padding.ts",
+        "src/native-er-rank-width.ts",
         "src/native-er-record-graph.ts",
         "src/native-er-single-table.ts",
         "src/native-er-title.ts",
@@ -156,6 +157,7 @@
         "src/native-sequence-caption-repair.ts",
         "src/native-sequence-caption.ts",
         "src/native-sequence-frame-ink.ts",
+        "src/native-sequence-header-clearance.ts",
         "src/native-sequence-height.ts",
         "src/native-sequence-identifier.ts",
         "src/native-sequence-message-clearance.ts",
@@ -196,8 +198,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "9ca964d915852c89bb5622b9a8a270bd5bd5e659668b6550c8f142f3cea2ad58",
-      "bytes": 562860,
+      "sha256": "8614b770732b981de598d5adf27f3f3aa226f677e4ce3262fe6b7f1885c7774e",
+      "bytes": 571342,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -292,6 +294,7 @@
         "src/native-er-cycle.ts",
         "src/native-er-four-table.ts",
         "src/native-er-padding.ts",
+        "src/native-er-rank-width.ts",
         "src/native-er-record-graph.ts",
         "src/native-er-single-table.ts",
         "src/native-er-title.ts",
@@ -315,6 +318,7 @@
         "src/native-sequence-caption-repair.ts",
         "src/native-sequence-caption.ts",
         "src/native-sequence-frame-ink.ts",
+        "src/native-sequence-header-clearance.ts",
         "src/native-sequence-height.ts",
         "src/native-sequence-identifier.ts",
         "src/native-sequence-message-clearance.ts",

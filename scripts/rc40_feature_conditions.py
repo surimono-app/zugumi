@@ -72,7 +72,7 @@ def tab_conditions():
     for name, path in (positive | negative).items():
         for theme in ("sumikei", "benigara") if name in positive else ("sumikei",):
             for paper in ("A4", "A5"):
-                settings = (("auto", None), ("fixed", None), ("auto", {"paddingPt": 8})) if name in positive and theme == "sumikei" else (("auto", None),)
+                settings = (("auto", None), ("fixed", None), ("auto", {"paddingPt": 8})) if (name in positive and theme == "sumikei") or name in {"nested-triple-control", "critical-narrow-control", "nested-caption-control"} else (("auto", None),)
                 for fit, appearance in settings:
                     key = f"{name}-{theme}-{paper}-" + ("padding" if appearance else fit)
                     cases[key] = ("fixtures/" + path, dict(paper=paper, paperFit=fit, theme=theme, plannedScale=1, appearance=appearance))

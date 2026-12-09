@@ -20,6 +20,9 @@ from inspect_sequence_participant_wrap import capture
 from inspect_sequence_self_label_clearance import INSTALL_COUNTER, COUNTER
 from inspect_sequence_tab_padding import tab_event_contacts
 from sequence_keyword_measurement import KEYWORD_GEOMETRY
+from sequence_header_measurement import HEADER_GEOMETRY
+from sequence_header_contract import JOINT_HEADER_OWNERS, validate_joint_header_pair
+from sequence_header_controls import JOINT_CONTROLS, JOINT_DIRECT, INITIAL_CONTACT_CONTROLS
 from verify_rc24 import compare_sequence_semantics
 
 RC39_CORE = "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
@@ -32,6 +35,7 @@ CASES = (
     ("nested-triple-control", "rc40-sequence-tab-cases/nested-triple.mmd", False),
     ("critical-narrow-control", "sequence-caption-cases/seq-caption-critical-six.mmd", False),
 )
+JOINT_TARGETS = set(JOINT_HEADER_OWNERS)
 CONTROLS = (
     "available", "idempotent", "source-message", "source-alias", "source-kind", "source-condition",
     "frame-identity", "duplicate-frame", "swapped-frame-ids", "wrong-tab-owner", "nested-frame-position",
@@ -117,7 +121,7 @@ def manuscripts():
         source = (ROOT / source_file).read_text()
         for theme in ("sumikei", "benigara") if positive else ("sumikei",):
             for paper in ("A4", "A5"):
-                settings = (("auto", None), ("fixed", None), ("auto", {"paddingPt": 8})) if positive and theme == "sumikei" else (("auto", None),)
+                settings = (("auto", None), ("fixed", None), ("auto", {"paddingPt": 8})) if (positive and theme == "sumikei") or name in JOINT_TARGETS else (("auto", None),)
                 for fit, appearance in settings:
                     yield dict(id=f"{name}-{theme}-{paper}-" + ("padding" if appearance else fit), name=name,
                         source=source, sourceFile=source_file, positive=positive,
@@ -143,6 +147,8 @@ def run(args):
         "src/native-sequence-caption-ink.ts", "src/standard-diagram.ts", "scripts/browser_env.py",
         "tests/inspect_sequence_participant_wrap.py", "tests/inspect_sequence_tab_padding.py",
         "tests/sequence_keyword_measurement.py", "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py",
+        "tests/sequence_header_measurement.py", "scripts/sequence_header_contract.py", "src/native-sequence-header-clearance.ts",
+        "tests/sequence_header_controls.py",
         "tests/inspect_sequence_lanes.py", "tests/inspect_native_refinements.py", "tests/inspect_sequence_fragments.py",
         "tests/inspect_native_label_readability.py", "tests/inspect_sequence_caption_replies.py",
         "tests/inspect_sequence_self_label_clearance.py", "scripts/verify_rc24.py",
@@ -150,7 +156,7 @@ def run(args):
     frozen = {str(path.relative_to(ROOT)): sha256(path.read_bytes()).hexdigest() for path in inputs}
     modules = {name: sha256((path / "index.js").read_bytes()).hexdigest() for name, path in distributions.items()}
     runtime_versions = {}
-    cases, controls, failures, errors = {}, {}, [], []
+    cases, controls, joint_controls, failures, errors = {}, {}, {}, [], []
     with tempfile.TemporaryDirectory(prefix="zugumi-nested-tabs-") as temp:
         temporary = Path(temp)
         for entry, name in (("browser_native_readability.ts", "audit.js"),
@@ -165,6 +171,7 @@ def run(args):
             saved.on("pageerror", lambda error: errors.append(str(error)))
             saved.goto((temporary / "host.html").as_uri())
             saved.evaluate("() => {globalThis.captureKeywordGeometry = (" + KEYWORD_GEOMETRY + ");}")
+            saved.evaluate("() => {globalThis.captureHeaderGeometry = (" + HEADER_GEOMETRY + ");}")
             for phase, dist in distributions.items():
                 with clean_consumer(context, dist=dist, with_beautiful=False) as page:
                     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -186,6 +193,7 @@ def run(args):
                         row["tabFrameContacts"] = saved.evaluate("source=>ZugumiSequenceKeywordTabProbe.frameContacts(document.querySelector('svg'),source)", manuscript["source"])
                         row["keywordSizePt"] = max(item["sizePt"] for item in row["textSizes"] if item["class"] == "labelText")
                         row["keywordGeometry"] = saved.evaluate(KEYWORD_GEOMETRY)
+                        row["headerGeometry"] = saved.evaluate(HEADER_GEOMETRY)
                         pair = cases.setdefault(key, {**manuscript, "sourceSHA256": sha256(manuscript["source"].encode()).hexdigest()})
                         pair[phase] = row
                         automatic = request["paperFit"] == "auto" and not request["appearance"]
@@ -220,7 +228,8 @@ def run(args):
                         for field in ("outsideLabels", "overlappingLabels", "overfullLabels"):
                             check(row["native"][field] is not None and before["native"][field] is not None and row["native"][field] <= before["native"][field], field)
                         pair["improved"] = row["fragmentTabInsetPt"] > before["fragmentTabInsetPt"] + .5
-                        if automatic and manuscript["positive"] and (request["paper"] == "A4" or manuscript["name"] == "nested-four"):
+                        target = automatic and ((manuscript["positive"] and (request["paper"] == "A4" or manuscript["name"] == "nested-four")) or (manuscript["name"] in JOINT_TARGETS and request["paper"] == "A4"))
+                        if target:
                             check(before["fragmentTabInsetPt"] < 0, "baseline-keyword-overhang")
                             check(row["fragmentTabInsetPt"] >= row["keywordSizePt"] * .2 - .02, "final-keyword-clearance")
                             check(pair["improved"], "keyword-clearance-not-improved")
@@ -229,7 +238,18 @@ def run(args):
                             check(provider["render"] <= before["providerCalls"]["render"], "no-new-native-rerender")
                             check(before["tabFrameContacts"] is not None and row["tabFrameContacts"] is not None and
                                   set(row["tabFrameContacts"]) <= set(before["tabFrameContacts"]), "new-tab-frame-contact")
-                        if not automatic or not manuscript["positive"] or (request["paper"] == "A5" and manuscript["name"] != "nested-four"):
+                            if manuscript["name"] in JOINT_TARGETS:
+                                import xml.etree.ElementTree as ET
+                                def require(condition, reason):
+                                    if not condition:
+                                        raise ValueError(reason)
+                                try:
+                                    pair["shiftedHeaders"] = validate_joint_header_pair(
+                                        ET.fromstring((args.output / before["svgFile"]).read_text()), ET.fromstring(svg),
+                                        before["headerGeometry"], row["headerGeometry"], require)
+                                except ValueError as error:
+                                    failures.append([key, "joint-header-saved-contract", str(error)])
+                        if not target:
                             check(before["canonicalSHA256"] == row["canonicalSHA256"], "protected-presentation-control")
             target = cases.get("nested-repeated-sumikei-A4-auto")
             if target:
@@ -253,6 +273,36 @@ def run(args):
                     result["sourceSHA256"] = sha256(result["source"].encode()).hexdigest()
                     result["passed"] = not any(failure[0] == kind for failure in failures)
                     controls[kind] = result
+            for target_name in sorted(JOINT_TARGETS):
+                target_key = target_name + "-sumikei-A4-auto"
+                target = cases.get(target_key)
+                if not target:
+                    continue
+                for kind in JOINT_CONTROLS + (INITIAL_CONTACT_CONTROLS if target_name == "nested-caption-control" else ()):
+                    key = target_name + ":" + kind
+                    result = saved.evaluate(JOINT_DIRECT, dict(markup=(args.output / target["before"]["svgFile"]).read_text(),
+                                                               source=target["source"], kind=kind, owner=JOINT_HEADER_OWNERS[target_name]))
+                    expected = kind == "available"
+                    if result.get("thrown") or result.get("applied") != expected or result["unchanged"] == expected:
+                        failures.append([key, "joint-transaction-acceptance-or-restoration"])
+                    if kind == "idempotent" and result.get("firstApplied") is not True:
+                        failures.append([key, "joint-idempotent-setup"])
+                    if ("failure" in kind or kind.startswith("late-")) and result["trips"] < 1:
+                        failures.append([key, "joint-fault-not-reached"])
+                    if kind.startswith("late-") and (result["headerWrites"] < 1 or result["tabWrites"] < 1):
+                        failures.append([key, "joint-fault-before-live-header-write"])
+                    if expected and (not result.get("tabs") or result["tabs"]["minimumInsetPx"] < 3.18 or result["captionsClear"] is not True):
+                        failures.append([key, "joint-final-clearance"])
+                    for field, suffix in (("inputSvg", "before"), ("svg", "after")):
+                        markup = result.pop(field)
+                        path = args.output / "svg" / f"joint-{target_name}-{kind}-{suffix}.svg"
+                        path.write_text(markup)
+                        result[suffix + "SVGFile"] = path.relative_to(args.output).as_posix()
+                        result[suffix + "SVGSHA256"] = sha256(markup.encode()).hexdigest()
+                    result["sourceSHA256"] = sha256(result["source"].encode()).hexdigest()
+                    result["targetCase"] = target_key
+                    result["passed"] = not any(failure[0] == key for failure in failures)
+                    joint_controls[key] = result
             saved.close()
     failures.extend([["page-error", item] for item in errors] + [["external-request", item] for item in network])
     if frozen != {str(path.relative_to(ROOT)): sha256(path.read_bytes()).hexdigest() for path in inputs}:
@@ -272,10 +322,10 @@ def run(args):
         probeSHA256=frozen["tests/browser_sequence_keyword_tabs.ts"], compiledProbeSHA256=compiled_probes,
         measurementSHA256={name: frozen[name] for name in ("tests/inspect_sequence_participant_wrap.py", "tests/inspect_sequence_lanes.py",
             "tests/inspect_native_refinements.py", "tests/inspect_sequence_fragments.py", "tests/inspect_native_label_readability.py")},
-        cases=cases, directControls=controls, improved=improved, failures=failures, pageErrors=errors,
+        cases=cases, directControls=controls, jointDirectControls=joint_controls, improved=improved, failures=failures, pageErrors=errors,
         externalRequests=network, developmentOnly=bool(args.focus), inputSHA256=frozen)
     write_json(args.output / f"sequence-nested-keyword-tabs-{args.browser}.json", receipt)
-    print(json.dumps(dict(passed=not failures, cases=len(cases), directControls=len(controls), improved=len(improved), failures=failures), ensure_ascii=False))
+    print(json.dumps(dict(passed=not failures, cases=len(cases), directControls=len(controls), jointDirectControls=len(joint_controls), improved=len(improved), failures=failures), ensure_ascii=False))
     return not failures
 
 

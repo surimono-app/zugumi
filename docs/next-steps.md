@@ -5,7 +5,8 @@ RC40 resumes implementation on `work/rc40-er-comment-density` after an interrupt
 second-exchange checkpoint. The owner requested another first exchange; the
 saved partial acceptance is not a completed gate. The candidate contains four
 bounded layout repairs plus focused robustness and coverage improvements.
-Complete acceptance and Site publication remain pending. Resume that branch
+Complete acceptance and Site publication remain pending for exchange 2.
+Resume that branch
 instead of applying the RC39 follow-up prototypes as accepted production code.
 
 ## Restore current work
@@ -13,7 +14,9 @@ instead of applying the RC39 follow-up prototypes as accepted production code.
 Resolve the exact public branch and SHA from the maintained handoff, inspect
 actual remote heads and local changes, then resume that work. Git holds current
 source and state. The unchanged `zugumi-immutable-assets-rc29-rc38-v1.zip` holds
-ten RC29–RC38 distributions and the pinned Japanese fonts. Build the accepted
+ten RC29–RC38 distributions and the pinned Japanese fonts. The archive is a
+project reference file; use the provided copy after checking its identity.
+Build the accepted
 RC39 reference in a separate pristine checkout; never reset WIP to obtain it.
 A prepared environment was restored from Git and this one ZIP. A cold host
 still needs the tools and OS libraries in [development.md](development.md).
@@ -26,8 +29,8 @@ packaging, not the per-exchange handoff workflow.
 | --- | --- | --- |
 | ER comment density | Allocate sibling table widths before vertical expansion; preserve character paint through row changes and refuse unmeasured effects | Outer width, ownership, markers, glyph gutters and explicit settings |
 | Same-row self-call headings | Wrap eligible headings upward at scale 0.75 with a common top and the original bottom; clear their remaining keyword tab | Event times, lifelines, activations, readable type and authored rows |
-| Broader keyword tabs | Repair supported alternative, optional, parallel, critical, break and nested tabs | Source/frame identity, member events, physical size and conservative fallback |
-| Authored-LR ER width | Fit bounded three- or four-table comment branches when the wrapped candidate overflows | Explicit LR direction, identifiers, requested type floors and accurate diagnostics |
+| Broader keyword tabs | Repair supported alternative, optional, parallel, critical, break and nested tabs; move a source-owned first condition within its unchanged header when needed | Source/frame identity, member events, physical size and conservative fallback |
+| Authored-LR ER width | Fit bounded comment branches and a comment-free four-table A4 continuation using measured nonuniform rank widths | Explicit LR direction, identifiers, requested type floors and accurate diagnostics |
 
 See [the RC40 acceptance plan](rc40-acceptance.md) for implementation documents
 and selected measurements. Failed transactions restore the preceding SVG,
@@ -41,16 +44,17 @@ diagram is collision-free or that every LR manuscript can fit.
 2. Run maintained source gates and the reviewed current-source Python selection.
    Keep the 47 named historical exclusions explicit; the distribution ZIP does
    not recover their missing original inputs.
-3. Run all 76 RC40 stages: 66 inherited stages with their historical baselines
-   plus five new families in both engines. The 1,440 catalogue conditions are
+3. Run all 78 RC40 stages: 66 inherited stages with their historical baselines
+   plus six new families in both engines. The 1,440 catalogue conditions are
    already included, compared with RC39, and must not be counted twice.
 4. Validate source-bound receipts and inspect A4/A5 saved drawings and final
    PDF pages. A source change requires rebuilding and repeating affected
    checks; passes from different source trees cannot form complete acceptance.
-5. Prepare the compact Site. Archive and checksum originals before removing
-   deployment files. Record old routes and preserve required URL, MIME and
-   content behavior. An HTML index cannot replace an embedded SVG/PDF/ZIP URL.
-   Measure the expanded payload and verify links before publication.
+5. Complete the compact Site migration. The saved preparation code does not
+   establish that the original bytes have a verified archive URL or that the
+   deployed payload is smaller. Archive and checksum originals, preserve the
+   existing route/MIME/body contracts, and measure the final expanded payload
+   before publishing the accepted RC40 review.
 6. Advance public `main` and the Site only after the full gate passes. Update
    the handoff with exact remote heads and results. An incomplete or failed
    gate leaves RC39 accepted and RC40 on its work branch.
