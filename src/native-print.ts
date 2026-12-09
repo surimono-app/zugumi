@@ -182,6 +182,10 @@ async function renderNativePrint(
         theme.requiredProperties.includes("sizes.paddingPt")
         ? config.layout.paddingX
         : undefined,
+      auto &&
+        options.appearance === undefined &&
+        options.minFontSizePt === undefined &&
+        theme.requiredProperties.length === 0,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(

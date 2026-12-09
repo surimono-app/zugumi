@@ -13,6 +13,8 @@ from browser_env import ROOT, browser_session, clean_consumer, write_json
 from inspect_er_cell_padding import MEASURE, PADDING
 from inspect_er_paper_fit import TABLES, actual_floor, inspect_pair, same_geometry
 from inspect_er_visibility import PROBE, PROBE_PATH
+from inspect_er_four_table_fit import PADDING as RECORD_PADDING
+from er_plain_branch_receipts import validate_plain_branch_geometry
 
 BASELINE = 'b4971b98c36e6949b4483c02de763eae2687c5648736b2b6ebe27e8560debb96'
 MIN_CLEARANCE_PT = 1.5
@@ -137,6 +139,9 @@ def run(args):
                         continue
                     row.update(page.evaluate(TABLES));row['padding']=page.evaluate(PADDING);row['branchRoutes']=page.evaluate(BRANCH_ROUTES)
                     row['branchTableCount']=page.locator('[data-zg-er-branch-reflow]').count()
+                    row['plainBranchCount']=page.locator('[data-zg-er-plain-branch]').count()
+                    if row['plainBranchCount']:
+                        row['padding']=page.evaluate(RECORD_PADDING)
                     row['fourTableCount']=page.locator('[data-zg-er-four-table-reflow]').count()
                     row['cycleTableCount']=page.locator('[data-zg-er-cycle-reflow]').count()
                     row['request']={k:v for k,v in request.items() if k!='source'}
@@ -145,7 +150,9 @@ def run(args):
                     row.update(sourceFile=spec['sourceFile'],sourceSHA256=sha256(source.encode()).hexdigest(),svgFile=path.relative_to(args.output).as_posix(),svgSHA256=sha256(svg.encode()).hexdigest())
                     row['visibility']=page.evaluate(PROBE,svg)
                     saved=context.new_page();saved.goto(path.resolve().as_uri());saved.evaluate('document.fonts.ready')
-                    row['reopenedPadding']=saved.evaluate(PADDING)
+                    row['reopenedPadding']=saved.evaluate(RECORD_PADDING if row['plainBranchCount'] else PADDING)
+                    row['reopenedBranchRoutes']=saved.evaluate(BRANCH_ROUTES)
+                    assert same_geometry(row['branchRoutes'],row['reopenedBranchRoutes']),(key,phase,'reopened relationship routes')
                     assert same_geometry(row['padding'],row['reopenedPadding']),(key,phase,'reopened physical spacing')
                     if fit=='auto' and not extra and orientation=='preserve':
                         image=args.output/f'{key}-{phase}.png';saved.locator('svg').screenshot(path=str(image))
@@ -198,11 +205,23 @@ def run(args):
                             assert row['fits'] and not row['diagnostics'], 'cycle did not fit cleanly'
                             assert actual_floor(row) >= actual_floor(old) - .01, 'cycle type became smaller'
                             assert all(table['layout'] == 'stacked' for table in row['tables']), 'cycle records not recognized'
-                        protected=fit=='fixed' or (spec['expectation']=='retain' and not four_table and not cycle) or 'appearance' in extra or 'theme' in extra
+                        # The new plain-branch allocation admits this one A4
+                        # target only after its independent two-rank contract.
+                        # All source, style, marker and route checks above remain.
+                        plain_branch = (name == 'unbroken-control' and paper == 'A4' and fit == 'auto'
+                            and orientation == 'preserve' and not extra and row['plainBranchCount'] == 3)
+                        if plain_branch:
+                            assert old['sourceFile'] == row['sourceFile'] == 'fixtures/rc32-er-cases/branch-unbroken-control.mmd'
+                            assert old['sourceSHA256'] == row['sourceSHA256']
+                            def require(condition, message):
+                                assert condition, message
+                            validate_plain_branch_geometry(old, row, require)
+                        protected=fit=='fixed' or (spec['expectation']=='retain' and not four_table and not cycle and not plain_branch) or 'appearance' in extra or 'theme' in extra
                         if protected:
                             for field in ('tables','captions','routes','dimensions','fits'):
                                 assert same_geometry(old[field],row[field]),'protected geometry changed: '+field
                             assert not row['branchTableCount'],'protected manuscript was reflowed'
+                            assert not row['plainBranchCount'],'protected manuscript used plain-branch allocation'
                         if fit=='auto' and paper=='A5' and orientation=='preserve' and spec['expectation']=='improve' and not extra:
                             assert not old['fits'],'baseline must reproduce the overflow'
                             assert row['fits'] and not row['diagnostics'],'A5 branch did not fit cleanly'
@@ -229,7 +248,7 @@ def run(args):
         baselineVersion=versions['before'],browser=environment,strictEnvironment=True,minimumClearancePt=MIN_CLEARANCE_PT,passed=not failures,
         conditions=len(records),cases=records,directControls=controls,pageErrors=page_errors,externalRequests=network,failures=failures,
         sourceInventory=[dict(id=name,sourceFile=spec['sourceFile'],sourceSHA256=sha256(spec['source'].encode()).hexdigest(),expectation=spec['expectation']) for name,spec in sources.items()],
-        generatorSHA256=sha256(Path(__file__).read_bytes()).hexdigest(),measurementSHA256=sha256((MEASURE+TABLES+PADDING+PROBE+BRANCH_ROUTES).encode()).hexdigest(),visibilityProbeSHA256=sha256(PROBE_PATH.read_bytes()).hexdigest())
+        generatorSHA256=sha256(Path(__file__).read_bytes()).hexdigest(),measurementSHA256=sha256((MEASURE+TABLES+PADDING+RECORD_PADDING+PROBE+BRANCH_ROUTES).encode()).hexdigest(),visibilityProbeSHA256=sha256(PROBE_PATH.read_bytes()).hexdigest())
     write_json(args.output/f'er-branch-fit-{args.browser}.json',result)
     print(json.dumps({'browser':args.browser,'conditions':len(records),'directControls':len(controls),'passed':not failures,'failures':failures,
         'improved':[key for key,pair in records.items() if pair.get('after',{}).get('branchTableCount',0)>0]},ensure_ascii=False),flush=True)

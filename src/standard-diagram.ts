@@ -110,6 +110,7 @@ import {
   sequenceMessageLifelinesNotWorse,
 } from "./native-sequence-caption-messages";
 import { repairSequenceFragmentCaptions } from "./native-sequence-caption-repair";
+import { clearSequenceCriticalActivation } from "./native-sequence-critical-activation";
 import { compactSequenceHeight } from "./native-sequence-height";
 import { clearSequenceMessageInk } from "./native-sequence-message-clearance";
 import {
@@ -384,6 +385,7 @@ export async function drawStandardDiagram(
   request: StandardDiagramRequest,
   print?: EngineTheme,
   paddingPx?: number,
+  allowSequenceFrameClearance = false,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -1014,6 +1016,12 @@ export async function drawStandardDiagram(
                         ),
                         paper,
                       );
+                    if (
+                      allowSequenceFrameClearance &&
+                      strategy === "compact" &&
+                      !refine
+                    )
+                      clearSequenceCriticalActivation(svg, source, paper);
                   }
                   if (type.startsWith("C4")) {
                     if (authoredC4) {

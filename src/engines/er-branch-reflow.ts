@@ -5,6 +5,7 @@ import { knownErRelationshipPaint } from "../native-er-visibility";
 import type { PaperInput } from "../paper";
 import { nativeRelativeMatrix, nativeRootBox } from "./class-reflow";
 import { reflowErCommentBranch } from "./er-comment-branch-reflow";
+import { reflowErPlainBranch } from "./er-plain-branch-reflow";
 import {
   type ErTable,
   erTableRuleWidth,
@@ -287,9 +288,11 @@ export function reflowErBranch(
   svg: SVGSVGElement,
   paper: PaperInput,
   source: string,
-  allowCommentLayout = false,
+  allowStackedLayout = false,
 ) {
-  if (allowCommentLayout && reflowErCommentBranch(svg, paper, source))
+  if (allowStackedLayout && reflowErCommentBranch(svg, paper, source))
+    return true;
+  if (allowStackedLayout && reflowErPlainBranch(svg, paper, source))
     return true;
   const original = svg.innerHTML;
   const attributes = [...svg.attributes].map(

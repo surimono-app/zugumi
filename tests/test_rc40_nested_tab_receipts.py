@@ -9,12 +9,13 @@ from hashlib import sha256
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from rc40_feature_conditions import TAB_CONTROLS
 from rc40_receipt_common import canonical_checksum
-from rc40_sequence_receipts import control_source, validate_tabs
+from rc40_sequence_receipts import control_source, joint_header_after_svg, validate_tabs
 from sequence_keyword_geometry import signature
 from verify_rc24 import sequence_semantics
 
@@ -106,6 +107,45 @@ def fixture():
 
 
 class NestedKeywordReceiptTests(unittest.TestCase):
+    def test_frame_normalization_is_limited_to_the_exact_automatic_a4_request(self):
+        name = "critical-narrow-control-sumikei-A4-auto"
+        request = dict(paper="A4", paperFit="auto", theme="sumikei", plannedScale=1, appearance=None)
+        for change in (dict(paper="A5"), dict(paperFit="fixed"), dict(theme="benigara"),
+                       dict(plannedScale=.75), dict(appearance={"paddingPt": 8})):
+            with self.subTest(change=change), patch("rc40_sequence_receipts.normalize_critical_frame_extension") as normalize:
+                with self.assertRaisesRegex(ValueError, "outside the admitted"):
+                    joint_header_after_svg(name, dict(request=request | change), {}, require)
+                normalize.assert_not_called()
+        with patch("rc40_sequence_receipts.normalize_critical_frame_extension") as normalize:
+            with self.assertRaisesRegex(ValueError, "different joint header"):
+                joint_header_after_svg("nested-triple-control-sumikei-A4-auto",
+                                      dict(criticalFrameExtension={}), {}, require)
+            normalize.assert_not_called()
+
+    def test_joint_frame_requires_reopened_geometry_and_the_actual_extension_summary(self):
+        name = "critical-narrow-control-sumikei-A4-auto"
+        root = drawing()
+        snapshot = dict(rootAttributes=dict(root.attrib), members=[], markers=[])
+        summary = dict(frame="i2", shiftPx=-60, clearedActivationContacts=2, activationClearancePx=2.25)
+        pair = dict(request=dict(paper="A4", paperFit="auto", theme="sumikei", plannedScale=1, appearance=None),
+                    after=dict(criticalFrameGeometry=snapshot, reopenedCriticalFrameGeometry=deepcopy(snapshot)),
+                    criticalFrameExtension=summary)
+        # Geometry validation itself is covered by the saved-frame reader;
+        # this test checks that its audited result cannot be dropped or replaced.
+        with patch("rc40_sequence_receipts.normalize_critical_frame_extension", return_value=(root, summary)):
+            self.assertIs(joint_header_after_svg(name, pair, dict(before=root, after=root), require), root)
+            stale = deepcopy(pair)
+            stale["criticalFrameExtension"]["shiftPx"] = -1
+            with self.assertRaisesRegex(ValueError, "stale extension"):
+                joint_header_after_svg(name, stale, dict(before=root, after=root), require)
+        for key in ("criticalFrameGeometry", "reopenedCriticalFrameGeometry"):
+            broken = deepcopy(pair)
+            broken["after"].pop(key)
+            with patch("rc40_sequence_receipts.normalize_critical_frame_extension") as normalize:
+                with self.assertRaisesRegex(ValueError, "live and reopened"):
+                    joint_header_after_svg(name, broken, dict(before=root, after=root), require)
+                normalize.assert_not_called()
+
     def verify(self, data, cases, roots, files):
         validate_tabs(data, cases, roots, require, lambda name, _checksum: files[name])
 

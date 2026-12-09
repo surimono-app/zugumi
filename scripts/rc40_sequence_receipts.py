@@ -12,6 +12,8 @@ from sequence_same_row_contract import validate_same_row_pair
 from sequence_header_contract import (JOINT_HEADER_OWNERS, validate_joint_header_pair,
                                       validate_joint_header_controls, validate_initial_owned_keyword_contact)
 from sequence_keyword_geometry import validate_keyword_geometry
+from sequence_critical_activation_receipts import (normalize_critical_frame_extension,
+                                                   same_critical_frame_measurement)
 from verify_rc24 import canonical_svg_signature, compare_sequence_semantics
 
 SAME_ROW_CONTROLS = {
@@ -298,6 +300,24 @@ def validate_same_row(data, cases, roots, require, read):
     validate_ordinary_tab_controls(data, cases, require, read)
 
 
+def joint_header_after_svg(name, pair, roots, require):
+    """Compose the one audited frame-x repair with the existing header-y proof."""
+    if name != "critical-narrow-control-sumikei-A4-auto":
+        require("criticalFrameExtension" not in pair, "A different joint header claims a critical-frame extension")
+        return roots["after"]
+    require(pair.get("request") == dict(paper="A4", paperFit="auto", theme="sumikei", plannedScale=1, appearance=None),
+            "Critical frame normalization is outside the admitted automatic A4 request")
+    after = pair["after"]
+    require(isinstance(after.get("criticalFrameGeometry"), dict)
+            and same_critical_frame_measurement(after["criticalFrameGeometry"], after.get("reopenedCriticalFrameGeometry")),
+            "Joint critical frame live and reopened geometry differ")
+    normalized, extension = normalize_critical_frame_extension(
+        roots["before"], roots["after"], after["criticalFrameGeometry"], require)
+    require(same_json(extension, pair.get("criticalFrameExtension")),
+            "Joint critical frame has a stale extension summary")
+    return normalized
+
+
 def validate_tabs(data, cases, roots, require, read):
     improvements = set()
     for name, pair in cases.items():
@@ -346,7 +366,8 @@ def validate_tabs(data, cases, roots, require, read):
                 if case_name == "nested-caption-control":
                     validate_initial_owned_keyword_contact(roots[name]["before"], before.get("headerGeometry"),
                         before.get("keywordGeometry"), JOINT_HEADER_OWNERS[case_name], require)
-                shifted = validate_joint_header_pair(roots[name]["before"], roots[name]["after"],
+                joint_after = joint_header_after_svg(name, pair, roots[name], require)
+                shifted = validate_joint_header_pair(roots[name]["before"], joint_after,
                     before.get("headerGeometry"), after.get("headerGeometry"), require)
                 require(set(shifted) == {JOINT_HEADER_OWNERS[case_name]} and same_json(shifted, pair.get("shiftedHeaders")),
                         "Joint keyword repair moved a different source condition or has a stale shift summary")

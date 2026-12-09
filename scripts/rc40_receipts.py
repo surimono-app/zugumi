@@ -11,6 +11,8 @@ from rc40_er_receipts import validate_branch, validate_density, validate_width
 from rc40_er_legacy_receipts import validate_retained_er_stage
 from rc40_sequence_receipts import validate_same_row, validate_tabs
 from er_rank_width_receipts import validate_rank_width_stage
+from er_plain_branch_receipts import validate_plain_branch_stage
+from sequence_critical_activation_receipts import validate_critical_activation_stage
 
 
 def validate_stage_receipt(stage, output, identities, baseline, version, lock):
@@ -19,6 +21,12 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
     family, _engine = stage.name.rsplit("-", 1)
     if family == "er-rank-width":
         validate_rank_width_stage(stage, output, identities)
+        return
+    if family == "er-plain-branch-width":
+        validate_plain_branch_stage(stage, output, identities)
+        return
+    if family == "sequence-critical-activation-clearance":
+        validate_critical_activation_stage(stage, output, identities)
         return
     if family not in FEATURE_PRODUCERS:
         return

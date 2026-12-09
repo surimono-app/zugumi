@@ -40,11 +40,14 @@ TAB_INPUTS = {
     "tests/sequence_keyword_measurement.py", "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py",
     "tests/sequence_header_measurement.py", "scripts/sequence_header_contract.py", "src/native-sequence-header-clearance.ts",
     "tests/sequence_header_controls.py",
+    "tests/sequence_critical_activation_measurement.py", "scripts/sequence_critical_activation_receipts.py",
+    "src/native-sequence-critical-activation.ts", "src/native-print.ts",
 }
 TAB_MEASUREMENTS = {
     "tests/inspect_sequence_participant_wrap.py", "tests/inspect_sequence_lanes.py",
     "tests/inspect_native_refinements.py", "tests/inspect_sequence_fragments.py",
     "tests/inspect_native_label_readability.py",
+    "tests/sequence_critical_activation_measurement.py",
 }
 ER_INPUTS = {
     "package.json", "bun.lock", "scripts/browser_env.py", "scripts/browser-lock.json",

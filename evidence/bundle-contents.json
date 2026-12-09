@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df",
-      "bytes": 571607,
+      "sha256": "ac86aa56086a4296dded17341ec91f03630041d7e48fa6d4c16cabe7cd9d82c3",
+      "bytes": 583532,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -59,6 +59,7 @@
         "src/engines/er-cycle-reflow.ts",
         "src/engines/er-four-table-reflow.ts",
         "src/engines/er-layout-paint.ts",
+        "src/engines/er-plain-branch-reflow.ts",
         "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
@@ -133,6 +134,7 @@
         "src/native-er-cycle.ts",
         "src/native-er-four-table.ts",
         "src/native-er-padding.ts",
+        "src/native-er-plain-branch.ts",
         "src/native-er-rank-width.ts",
         "src/native-er-record-graph.ts",
         "src/native-er-single-table.ts",
@@ -156,6 +158,7 @@
         "src/native-sequence-caption-messages.ts",
         "src/native-sequence-caption-repair.ts",
         "src/native-sequence-caption.ts",
+        "src/native-sequence-critical-activation.ts",
         "src/native-sequence-frame-ink.ts",
         "src/native-sequence-header-clearance.ts",
         "src/native-sequence-height.ts",
@@ -198,8 +201,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "8614b770732b981de598d5adf27f3f3aa226f677e4ce3262fe6b7f1885c7774e",
-      "bytes": 571342,
+      "sha256": "b31cea570bdf1de6d3f3b61f3ed1f0333cf33d05dd00690e58a09af5873c0cce",
+      "bytes": 583267,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -220,6 +223,7 @@
         "src/engines/er-cycle-reflow.ts",
         "src/engines/er-four-table-reflow.ts",
         "src/engines/er-layout-paint.ts",
+        "src/engines/er-plain-branch-reflow.ts",
         "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
         "src/engines/gantt-labels.ts",
@@ -294,6 +298,7 @@
         "src/native-er-cycle.ts",
         "src/native-er-four-table.ts",
         "src/native-er-padding.ts",
+        "src/native-er-plain-branch.ts",
         "src/native-er-rank-width.ts",
         "src/native-er-record-graph.ts",
         "src/native-er-single-table.ts",
@@ -317,6 +322,7 @@
         "src/native-sequence-caption-messages.ts",
         "src/native-sequence-caption-repair.ts",
         "src/native-sequence-caption.ts",
+        "src/native-sequence-critical-activation.ts",
         "src/native-sequence-frame-ink.ts",
         "src/native-sequence-header-clearance.ts",
         "src/native-sequence-height.ts",

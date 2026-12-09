@@ -12,6 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
@@ -21,6 +22,9 @@ from inspect_sequence_self_label_clearance import INSTALL_COUNTER, COUNTER
 from inspect_sequence_tab_padding import tab_event_contacts
 from sequence_keyword_measurement import KEYWORD_GEOMETRY
 from sequence_header_measurement import HEADER_GEOMETRY
+from sequence_critical_activation_measurement import CRITICAL_FRAME_GEOMETRY
+from sequence_critical_activation_receipts import (normalize_critical_frame_extension,
+                                                   same_critical_frame_measurement)
 from sequence_header_contract import JOINT_HEADER_OWNERS, validate_joint_header_pair
 from sequence_header_controls import JOINT_CONTROLS, JOINT_DIRECT, INITIAL_CONTACT_CONTROLS
 from verify_rc24 import compare_sequence_semantics
@@ -36,6 +40,9 @@ CASES = (
     ("critical-narrow-control", "sequence-caption-cases/seq-caption-critical-six.mmd", False),
 )
 JOINT_TARGETS = set(JOINT_HEADER_OWNERS)
+CRITICAL_TARGET = "critical-narrow-control-sumikei-A4-auto"
+# The existing tab probe already exports the identical native ink reader.
+CRITICAL_GEOMETRY = CRITICAL_FRAME_GEOMETRY.replace("ZugumiCriticalActivationProbe", "ZugumiSequenceKeywordTabProbe")
 CONTROLS = (
     "available", "idempotent", "source-message", "source-alias", "source-kind", "source-condition",
     "frame-identity", "duplicate-frame", "swapped-frame-ids", "wrong-tab-owner", "nested-frame-position",
@@ -149,6 +156,8 @@ def run(args):
         "tests/sequence_keyword_measurement.py", "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py",
         "tests/sequence_header_measurement.py", "scripts/sequence_header_contract.py", "src/native-sequence-header-clearance.ts",
         "tests/sequence_header_controls.py",
+        "tests/sequence_critical_activation_measurement.py", "scripts/sequence_critical_activation_receipts.py",
+        "src/native-sequence-critical-activation.ts", "src/native-print.ts",
         "tests/inspect_sequence_lanes.py", "tests/inspect_native_refinements.py", "tests/inspect_sequence_fragments.py",
         "tests/inspect_native_label_readability.py", "tests/inspect_sequence_caption_replies.py",
         "tests/inspect_sequence_self_label_clearance.py", "scripts/verify_rc24.py",
@@ -175,6 +184,9 @@ def run(args):
             for phase, dist in distributions.items():
                 with clean_consumer(context, dist=dist, with_beautiful=False) as page:
                     page.on("pageerror", lambda error: errors.append(str(error)))
+                    live_probe = Path(unquote(urlparse(page.url).path)).parent / "nested-frame-probe.js"
+                    live_probe.write_bytes((temporary / "tabs.js").read_bytes())
+                    page.add_script_tag(url=live_probe.as_uri())
                     runtime_versions[phase] = page.evaluate("()=>Zugumi.version")
                     for manuscript in manuscripts():
                         key, request = manuscript["id"], manuscript["request"]
@@ -194,6 +206,9 @@ def run(args):
                         row["keywordSizePt"] = max(item["sizePt"] for item in row["textSizes"] if item["class"] == "labelText")
                         row["keywordGeometry"] = saved.evaluate(KEYWORD_GEOMETRY)
                         row["headerGeometry"] = saved.evaluate(HEADER_GEOMETRY)
+                        if key == CRITICAL_TARGET:
+                            row["criticalFrameGeometry"] = page.evaluate(CRITICAL_GEOMETRY)
+                            row["reopenedCriticalFrameGeometry"] = saved.evaluate(CRITICAL_GEOMETRY)
                         pair = cases.setdefault(key, {**manuscript, "sourceSHA256": sha256(manuscript["source"].encode()).hexdigest()})
                         pair[phase] = row
                         automatic = request["paperFit"] == "auto" and not request["appearance"]
@@ -244,8 +259,15 @@ def run(args):
                                     if not condition:
                                         raise ValueError(reason)
                                 try:
+                                    old_root = ET.fromstring((args.output / before["svgFile"]).read_text())
+                                    new_root = ET.fromstring(svg)
+                                    if key == CRITICAL_TARGET:
+                                        require(same_critical_frame_measurement(row["criticalFrameGeometry"], row["reopenedCriticalFrameGeometry"]),
+                                                "Critical frame live and reopened geometry differ")
+                                        new_root, pair["criticalFrameExtension"] = normalize_critical_frame_extension(
+                                            old_root, new_root, row["criticalFrameGeometry"], require)
                                     pair["shiftedHeaders"] = validate_joint_header_pair(
-                                        ET.fromstring((args.output / before["svgFile"]).read_text()), ET.fromstring(svg),
+                                        old_root, new_root,
                                         before["headerGeometry"], row["headerGeometry"], require)
                                 except ValueError as error:
                                     failures.append([key, "joint-header-saved-contract", str(error)])
@@ -321,7 +343,8 @@ def run(args):
         beforeSHA256=hashes["before"], producerSHA256=sha256(Path(__file__).read_bytes()).hexdigest(), environment=environment,
         probeSHA256=frozen["tests/browser_sequence_keyword_tabs.ts"], compiledProbeSHA256=compiled_probes,
         measurementSHA256={name: frozen[name] for name in ("tests/inspect_sequence_participant_wrap.py", "tests/inspect_sequence_lanes.py",
-            "tests/inspect_native_refinements.py", "tests/inspect_sequence_fragments.py", "tests/inspect_native_label_readability.py")},
+            "tests/inspect_native_refinements.py", "tests/inspect_sequence_fragments.py", "tests/inspect_native_label_readability.py",
+            "tests/sequence_critical_activation_measurement.py")},
         cases=cases, directControls=controls, jointDirectControls=joint_controls, improved=improved, failures=failures, pageErrors=errors,
         externalRequests=network, developmentOnly=bool(args.focus), inputSHA256=frozen)
     write_json(args.output / f"sequence-nested-keyword-tabs-{args.browser}.json", receipt)

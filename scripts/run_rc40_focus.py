@@ -16,13 +16,14 @@ FAMILIES = (
     "sequence-scaled-clearance", "er-horizontal-clearance",
     "sequence-keyword-tab-clearance", "sequence-self-label-variants",
     "er-identifier-clearance", "er-unbroken-padding",
-    "er-rank-width", "er-four-table-fit",
+    "er-rank-width", "er-four-table-fit", "er-plain-branch-width", "er-branch-fit",
+    "sequence-critical-activation-clearance",
 )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("source", "assets", "reference", "runtime", "output"):
+    for name in ("source", "assets", "reference", "checkpoint", "runtime", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--stage", action="append", help="Retry only named focus stages in a new directory")
     args = parser.parse_args()
@@ -38,7 +39,7 @@ def main():
         raise ValueError("The selected release module belongs to another source checkout")
     if digest(Path(__file__)) != digest(source / "scripts/run_rc40_focus.py"):
         raise ValueError("The focus runner differs from the maintained source; use scripts/run_rc40_focus.py")
-    distributions = {"previous": args.reference.resolve(), **{
+    distributions = {"previous": args.reference.resolve(), release.CHECKPOINT_ROLE: args.checkpoint.resolve(), **{
         role: args.assets.resolve() / "baselines" / role / "dist"
         for role in release.HISTORICAL_CORES
     }}
@@ -47,7 +48,7 @@ def main():
     required = list(release.stages(distributions, output, release.ENGINES, runtime, catalogue))
     focused = [stage for stage in required if stage.name.rsplit("-", 1)[0] in FAMILIES]
     names = {stage.name for stage in focused}
-    if len(required) != 78 or len(focused) != 26 or len(names) != 26:
+    if len(required) != 82 or len(focused) != 32 or len(names) != 32:
         raise ValueError("The inherited release or selected focused plan changed")
     if args.stage and not set(args.stage) <= names:
         raise ValueError("A requested stage is not in this implementation focus")
@@ -71,7 +72,7 @@ def main():
         output=output, required=required, selected=selected, full_requested=False,
         prepare_inputs=prepare, source_paths=release.source_input_paths,
         baseline_for=release.stage_baseline, validate_receipt=validate,
-        scope="First-exchange focused evidence only. Twenty-six related stages preserve their own baselines; full 78-stage acceptance, catalogue, proof PDFs and main integration remain pending. A separate Site progress update does not grant renderer acceptance.",
+        scope="First-exchange focused evidence only. Thirty-two related stages preserve their own baselines; full 82-stage acceptance, catalogue, proof PDFs, main integration and shared Site publication remain pending exchange 2.",
     )
 
 

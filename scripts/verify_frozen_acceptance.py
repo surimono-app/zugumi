@@ -104,9 +104,22 @@ def local_inputs(root, release=release):
 def expected_stages(root, evidence, release=release):
     previous = "rc" + release.BASELINE_VERSION.rsplit(".", 1)[-1]
     controls = {role: root / "baselines" / (previous if role == "previous" else role) / "dist"
-                for role in ("previous", *release.HISTORICAL_CORES)}
+                for role in ("previous", *release.HISTORICAL_CORES, *getattr(release, "ADDITIONAL_BASELINES", {}))}
     return list(release.stages(controls, evidence, release.ENGINES, root / "runtime.zip",
                                root / getattr(release, "CATALOGUE_PATH", "evidence/rc34/acceptance-5")))
+
+
+def additional_baseline_inputs(identities, release=release):
+    """Require complete pinned shipping bytes for explicitly added comparisons."""
+    names = set()
+    for role, checkpoint in getattr(release, "ADDITIONAL_BASELINES", {}).items():
+        prefix = "baseline-" + role + "/"
+        expected = checkpoint["javascriptSHA256"]
+        require(set(expected) == REQUIRED_ASSETS, "Additional baseline shipping inventory differs: " + role)
+        observed = {name[len(prefix):]: value for name, value in identities.items() if name.startswith(prefix)}
+        require(observed == expected, "Pinned additional baseline differs: " + role)
+        names.update(prefix + name for name in expected)
+    return names
 
 
 def verify_acceptance(evidence: Path, root: Path = ROOT, *, release=release) -> dict:
@@ -147,6 +160,9 @@ def verify_acceptance(evidence: Path, root: Path = ROOT, *, release=release) -> 
                 safe_name(relative)
                 require(relative.endswith(".js"), "Baseline input is not a JavaScript asset")
                 allowed.add(name)
+    # New checkpoints are extra comparisons, never substitutes for inherited
+    # or accepted baselines. Bind every shipping file, including the ESM entry.
+    allowed.update(additional_baseline_inputs(identities, release=release))
     require(set(identities) == allowed, "Frozen source or input inventory differs from the current source")
     for name, path in local.items():
         require(digest(path) == identities.get(name), "Frozen acceptance input changed: " + name)

@@ -3,8 +3,8 @@
 The original renderer design and ZG01–ZG12 are complete. RC39 remains accepted.
 RC40 resumes implementation on `work/rc40-er-comment-density` after an interrupted
 second-exchange checkpoint. The owner requested another first exchange; the
-saved partial acceptance is not a completed gate. The candidate contains four
-bounded layout repairs plus focused robustness and coverage improvements.
+saved partial acceptance is not a completed gate. The candidate contains the
+prioritized bounded layout repairs plus focused robustness and coverage improvements.
 Complete acceptance and Site publication remain pending for exchange 2.
 Resume that branch
 instead of applying the RC39 follow-up prototypes as accepted production code.
@@ -18,7 +18,10 @@ ten RC29–RC38 distributions and the pinned Japanese fonts. The archive is a
 project reference file; use the provided copy after checking its identity.
 Build the accepted
 RC39 reference in a separate pristine checkout; never reset WIP to obtain it.
-A prepared environment was restored from Git and this one ZIP. A cold host
+Rebuild the exact unaccepted RC40 checkpoint named in the acceptance plan in
+another clean checkout; it is an additional comparison for the two latest
+families and does not replace RC39. A prepared environment was restored from
+Git and this one ZIP. A cold host
 still needs the tools and OS libraries in [development.md](development.md).
 Historical continuation and thirteen-file instructions describe old release
 packaging, not the per-exchange handoff workflow.
@@ -29,8 +32,8 @@ packaging, not the per-exchange handoff workflow.
 | --- | --- | --- |
 | ER comment density | Allocate sibling table widths before vertical expansion; preserve character paint through row changes and refuse unmeasured effects | Outer width, ownership, markers, glyph gutters and explicit settings |
 | Same-row self-call headings | Wrap eligible headings upward at scale 0.75 with a common top and the original bottom; clear their remaining keyword tab | Event times, lifelines, activations, readable type and authored rows |
-| Broader keyword tabs | Repair supported alternative, optional, parallel, critical, break and nested tabs; move a source-owned first condition within its unchanged header when needed | Source/frame identity, member events, physical size and conservative fallback |
-| Authored-LR ER width | Fit bounded comment branches and a comment-free four-table A4 continuation using measured nonuniform rank widths | Explicit LR direction, identifiers, requested type floors and accurate diagnostics |
+| Broader keyword tabs | Repair supported alternative, optional, parallel, critical, break and nested tabs; move a source-owned first condition within its header; extend only an eligible critical frame leftward to clear its activation | Source/frame identity, member events, physical size and conservative fallback |
+| Authored-LR ER width | Fit bounded comment branches and comment-free three- and four-table A4 layouts using measured nonuniform rank widths | Explicit LR direction, identifiers, requested type floors and accurate diagnostics |
 
 See [the RC40 acceptance plan](rc40-acceptance.md) for implementation documents
 and selected measurements. Failed transactions restore the preceding SVG,
@@ -44,8 +47,8 @@ diagram is collision-free or that every LR manuscript can fit.
 2. Run maintained source gates and the reviewed current-source Python selection.
    Keep the 47 named historical exclusions explicit; the distribution ZIP does
    not recover their missing original inputs.
-3. Run all 78 RC40 stages: 66 inherited stages with their historical baselines
-   plus six new families in both engines. The 1,440 catalogue conditions are
+3. Run all 82 RC40 stages: 66 inherited stages with their historical baselines
+   plus eight new families in both engines. The 1,440 catalogue conditions are
    already included, compared with RC39, and must not be counted twice.
 4. Validate source-bound receipts and inspect A4/A5 saved drawings and final
    PDF pages. A source change requires rebuilding and repeating affected

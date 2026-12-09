@@ -1,8 +1,8 @@
-"""Independently verify the complete 26-stage RC40 implementation focus.
+"""Independently verify the complete 32-stage RC40 implementation focus.
 
 This reader never runs browsers and never grants complete release acceptance.
-It requires one successful frozen focus, all 78 maintained plan entries, the
-exact ordered 26-stage selection, current committed source, audited build and
+It requires one successful frozen focus, all 82 maintained plan entries, the
+exact ordered 32-stage selection, current committed source, audited build and
 runtime bytes, all historical comparison inputs, and every saved result file.
 The summary must be written outside both the evidence and source directories.
 """
@@ -23,7 +23,8 @@ FAMILIES = (
     "sequence-scaled-clearance", "er-horizontal-clearance",
     "sequence-keyword-tab-clearance", "sequence-self-label-variants",
     "er-identifier-clearance", "er-unbroken-padding",
-    "er-rank-width", "er-four-table-fit",
+    "er-rank-width", "er-four-table-fit", "er-plain-branch-width", "er-branch-fit",
+    "sequence-critical-activation-clearance",
 )
 FOCUS_RUNNER = "scripts/run_rc40_focus.py"
 JS_FILES = {"zugumi.js", "index.js", "beautiful-1.1.3.js", "surimono-bridge.js"}
@@ -130,6 +131,7 @@ def verify(args):
     evidence = regular_directory(args.evidence)
     assets = regular_directory(args.assets)
     reference = regular_directory(args.reference)
+    checkpoint = regular_directory(args.checkpoint)
     runtime = regular_file(args.runtime)
     focus_runner = regular_file(args.focus_runner)
     require(release.ROOT == source and release.VERSION == "0.1.0-rc.40"
@@ -154,19 +156,19 @@ def verify(args):
             "Source package version differs from RC40")
     require(set(release.HISTORICAL_CORES) == {"rc" + str(version) for version in range(29, 39)},
             "The focus no longer preserves all ten historical comparison roles")
-    distributions = {"previous": reference, **{
+    distributions = {"previous": reference, release.CHECKPOINT_ROLE: checkpoint, **{
         role: regular_directory(assets / "baselines" / role / "dist") for role in release.HISTORICAL_CORES
     }}
     catalogue = regular_directory(source / release.CATALOGUE_PATH)
     required = list(release.stages(distributions, evidence, release.ENGINES, runtime, catalogue))
     selected = [stage for stage in required if stage.name.rsplit("-", 1)[0] in FAMILIES]
     required_names, names = [stage.name for stage in required], [stage.name for stage in selected]
-    require(len(required_names) == len(set(required_names)) == 78
-            and len(names) == len(set(names)) == 26, "The expected 78-stage release or 26-stage focus plan differs")
+    require(len(required_names) == len(set(required_names)) == 82
+            and len(names) == len(set(names)) == 32, "The expected 82-stage release or 32-stage focus plan differs")
     require(receipt.get("requiredStages") == required_names and receipt.get("selectedStages") == names,
             "Focused execution does not contain the exact ordered release and focus plans")
     steps = receipt.get("steps")
-    require(isinstance(steps, list) and len(steps) == 26, "Focused execution is missing or truncates one of its 26 stages")
+    require(isinstance(steps, list) and len(steps) == 32, "Focused execution is missing or truncates one of its 32 stages")
     for stage, step in zip(selected, steps):
         require(isinstance(step, dict) and step.get("name") == stage.name and step.get("status") == "passed"
                 and type(step.get("exitCode")) is int and step["exitCode"] == 0 and not step.get("error"),
@@ -185,6 +187,7 @@ def verify(args):
             require(set(files) == JS_FILES, "A comparison distribution does not contain exactly its four JavaScript inputs: " + role)
             for name, path in files.items():
                 expected = (RC39_JS[name] if role == "previous" else
+                            release.CHECKPOINT_JS[name] if role == release.CHECKPOINT_ROLE else
                             manifest["files"][f"baselines/{role}/dist/{name}"]["sha256"])
                 require(digest(path) == expected, "A pinned comparison JavaScript input differs: " + role + "/" + name)
         sources = {name: regular_file(path) for name, path in release.source_input_paths().items()}
@@ -249,13 +252,13 @@ def verify(args):
     require(digest(receipt_path) == receipt_hash, "Focused execution receipt changed during verification")
     return dict(
         kind="zugumi-rc40-focused-verification", passed=True, completeAcceptance=False, fullAcceptanceRequested=False,
-        requiredReleaseStages=78, verifiedFocusedStages=26, sourceCommit=receipt["sourceCommit"],
+        requiredReleaseStages=82, verifiedFocusedStages=32, sourceCommit=receipt["sourceCommit"],
         coreSHA256=core, moduleSHA256=identities["dist/index.js"], acceptanceSHA256=receipt_hash,
         focusRunnerSHA256=identities["focusRunner"], verifierSHA256=digest(Path(__file__)),
         frozenInputCount=len(identities), sourceInputCount=len(sources),
         frozenInputInventorySHA256=stable_hash(identities),
         sourceInputInventorySHA256=stable_hash({name: identities[name] for name in sources}),
-        historicalComparisonJavaScriptFiles=40, latestAcceptedComparisonJavaScriptFiles=4,
+        historicalComparisonJavaScriptFiles=40, latestAcceptedComparisonJavaScriptFiles=4, unacceptedCheckpointJavaScriptFiles=4,
         savedFileCount=len(observed), savedBytes=sum((evidence / name).stat().st_size for name in observed),
         evidenceInventorySHA256=stable_hash(observed),
         publicConditions=sum(row["publicConditions"] for row in stage_counts),
@@ -266,7 +269,7 @@ def verify(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("source", "assets", "reference", "runtime", "evidence", "focus-runner", "output"):
+    for name in ("source", "assets", "reference", "checkpoint", "runtime", "evidence", "focus-runner", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
     args = parser.parse_args()
     output = args.output.absolute()

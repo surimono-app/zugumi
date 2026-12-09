@@ -2,8 +2,10 @@
 
 The inherited 66 stages retain their historical comparison builds. Their two
 catalogue comparisons move to the latest accepted RC39 records; each browser
-still renders the 360-manuscript A4/A5 catalogue once. Six focused comparisons
+still renders the 360-manuscript A4/A5 catalogue once. Eight focused comparisons
 per browser exercise the new behavior and the retained authored-LR limits.
+The last two also preserve an exact unaccepted RC40 checkpoint; this additional
+comparison never replaces the accepted RC39 or historical regression inputs.
 """
 
 import argparse
@@ -20,6 +22,18 @@ VERSION = "0.1.0-rc.40"
 BASELINE_VERSION = previous.VERSION
 BASELINE_CORE = "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
 HISTORICAL_CORES = {"rc38": previous.BASELINE_CORE, **previous.HISTORICAL_CORES}
+CHECKPOINT_ROLE = "rc40-checkpoint"
+CHECKPOINT_COMMIT = "4b1ca871fca5d8a34eb637a7e1d45376a435ac37"
+CHECKPOINT_JS = {
+    "zugumi.js": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df",
+    "index.js": "8614b770732b981de598d5adf27f3f3aa226f677e4ce3262fe6b7f1885c7774e",
+    "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+}
+ADDITIONAL_BASELINES = {CHECKPOINT_ROLE: dict(
+    version=VERSION, sourceCommit=CHECKPOINT_COMMIT, javascriptSHA256=CHECKPOINT_JS,
+)}
+CHECKPOINT_FAMILIES = {"er-plain-branch-width", "sequence-critical-activation-clearance"}
 CATALOGUE_PATH = "evidence/rc39/acceptance-2"
 CATALOGUE_SHA256 = {
     "chromium": "6ca45dbedf705480cb971e1be4d25cd86e8a6e0078458a5848c844a5f5b9e87d",
@@ -35,6 +49,8 @@ NEW_FOCUSED_STAGES = (
     ("sequence-nested-keyword-tabs", "tests/inspect_sequence_nested_keyword_tabs.py"),
     ("er-authored-width-limits", "tests/inspect_er_authored_width_limits.py"),
     ("er-rank-width", "tests/inspect_er_rank_width.py"),
+    ("er-plain-branch-width", "tests/inspect_er_plain_branch_width.py"),
+    ("sequence-critical-activation-clearance", "tests/inspect_sequence_critical_activation_clearance.py"),
 )
 
 
@@ -55,6 +71,9 @@ def stage_baseline(role, current_core):
     if role in HISTORICAL_CORES:
         return dict(role="historical-regression", version="0.1.0-rc." + role[2:],
                     coreSHA256=HISTORICAL_CORES[role])
+    if role == CHECKPOINT_ROLE:
+        return dict(role="unaccepted-checkpoint", version=VERSION,
+                    sourceCommit=CHECKPOINT_COMMIT, coreSHA256=CHECKPOINT_JS["zugumi.js"])
     if role == "current":
         return dict(role="current-build", version=VERSION, coreSHA256=current_core)
     raise ValueError("Unknown baseline role: " + role)
@@ -65,11 +84,12 @@ def stages(distributions, output, engines, runtime, catalogue_directory):
                 **{role: distributions[role] for role in previous.HISTORICAL_CORES}}
     for engine in engines:
         for family, script in NEW_FOCUSED_STAGES:
+            role = CHECKPOINT_ROLE if family in CHECKPOINT_FAMILIES else "previous"
             yield Stage(f"{family}-{engine}", (
                 sys.executable, ROOT / script, "--browser", engine,
-                "--previous-dist", distributions["previous"], "--dist", ROOT / "dist",
+                "--previous-dist", distributions[role], "--dist", ROOT / "dist",
                 "--output", output / family / engine, "--strict-environment",
-            ), f"{family}/{engine}/{family}-{engine}.json", "previous")
+            ), f"{family}/{engine}/{family}-{engine}.json", role)
         for stage in previous.stages(retained, output, (engine,), runtime, catalogue_directory):
             if stage.name == f"catalogue-comparison-{engine}":
                 command = previous.replace_argument(stage.command, "--before-version", BASELINE_VERSION)
@@ -89,6 +109,16 @@ def bind_baselines(distributions, engines, catalogue_directory, paths, identitie
         for asset in sorted(distributions[role].rglob("*.js")):
             key = "baseline-" + role + "/" + asset.relative_to(distributions[role]).as_posix()
             paths[key], identities[key] = asset, digest(asset)
+    checkpoint = distributions[CHECKPOINT_ROLE]
+    assets = {asset.relative_to(checkpoint).as_posix(): asset for asset in checkpoint.rglob("*.js")}
+    if set(assets) != set(CHECKPOINT_JS):
+        raise ValueError("The RC40 checkpoint requires exactly its four shipping JavaScript files")
+    for name, expected in CHECKPOINT_JS.items():
+        asset = assets[name]
+        if digest(asset) != expected:
+            raise ValueError("The pinned RC40 checkpoint differs: " + name)
+        key = "baseline-" + CHECKPOINT_ROLE + "/" + name
+        paths[key], identities[key] = asset, expected
     for engine in engines:
         path = catalogue_directory / f"development-{engine}.json"
         if digest(path) != CATALOGUE_SHA256[engine]:
@@ -111,6 +141,8 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--previous-dist", type=Path, required=True, help="Exact reconstructed RC39 distribution")
+    parser.add_argument("--checkpoint-dist", type=Path, required=True,
+                        help="Exact reconstructed unaccepted RC40 source at " + CHECKPOINT_COMMIT)
     parser.add_argument("--previous-catalogue-dir", type=Path, default=ROOT / CATALOGUE_PATH)
     for release in HISTORICAL_CORES:
         parser.add_argument("--" + release + "-regression-dist", type=Path, required=True)
@@ -125,6 +157,7 @@ def main():
     distributions = {"previous": args.previous_dist.resolve(), **{
         release: getattr(args, release + "_regression_dist").resolve() for release in HISTORICAL_CORES
     }}
+    distributions[CHECKPOINT_ROLE] = args.checkpoint_dist.resolve()
     runtime, catalogue = args.runtime.resolve(), args.previous_catalogue_dir.resolve()
     # CLI option order must not turn a complete run into an incomplete receipt.
     requested_engines = set(args.browser or ENGINES)
@@ -150,7 +183,7 @@ def main():
         full_requested=not args.only and set(engines) == set(ENGINES),
         prepare_inputs=prepare, source_paths=source_input_paths, baseline_for=stage_baseline,
         validate_receipt=validate,
-        scope="Six new focused families compare with accepted RC39. The inherited 66-stage coverage retains RC29 through RC38, and the catalogue compares once per browser with RC39. Browser evidence does not establish native macOS or physical printing.",
+        scope="Six focused families compare with accepted RC39; two incremental families additionally preserve the exact unaccepted RC40 checkpoint. All 66 inherited stages retain RC29 through RC38, and the catalogue compares once per browser with RC39. Browser evidence does not establish native macOS or physical printing.",
     )
 
 

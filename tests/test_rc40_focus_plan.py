@@ -15,12 +15,12 @@ import verify_rc40_focus as reader
 
 class FocusPlanTests(unittest.TestCase):
     def test_focus_retains_related_historical_checks_without_catalogue_execution(self):
-        roots = {role: Path("/inputs") / role for role in ("previous", *release.HISTORICAL_CORES)}
+        roots = {role: Path("/inputs") / role for role in ("previous", *release.HISTORICAL_CORES, release.CHECKPOINT_ROLE)}
         plan = list(release.stages(roots, Path("/results"), release.ENGINES,
                                   Path("/runtime.zip"), Path("/catalogue")))
         selected = [stage for stage in plan if stage.name.rsplit("-", 1)[0] in focus.FAMILIES]
-        self.assertEqual(len(plan), 78)
-        self.assertEqual(len(selected), 26)
+        self.assertEqual(len(plan), 82)
+        self.assertEqual(len(selected), 32)
         self.assertEqual(focus.FAMILIES, reader.FAMILIES)
         self.assertFalse(any(stage.name.startswith("catalogue-") for stage in selected))
         for engine in release.ENGINES:
@@ -34,13 +34,13 @@ class FocusPlanTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 argv = ["run_rc40_focus.py", "--source", str(ROOT), "--assets", str(root / "assets"),
-                        "--reference", str(root / "rc39"), "--runtime", str(root / "runtime.zip"),
+                        "--reference", str(root / "rc39"), "--checkpoint", str(root / "rc40-checkpoint"), "--runtime", str(root / "runtime.zip"),
                         "--output", str(root / "results"), *extra]
                 with patch.object(sys, "argv", argv), patch("frozen_acceptance.run_frozen_acceptance", return_value=0) as run:
                     self.assertEqual(focus.main(), 0)
                 self.assertIs(run.call_args.kwargs["full_requested"], False)
-                self.assertEqual(len(run.call_args.kwargs["required"]), 78)
-                self.assertEqual(len(run.call_args.kwargs["selected"]), 1 if extra else 26)
+                self.assertEqual(len(run.call_args.kwargs["required"]), 82)
+                self.assertEqual(len(run.call_args.kwargs["selected"]), 1 if extra else 32)
 
     def test_joint_controls_must_be_counted_and_unvalidated_collections_are_rejected(self):
         data = {"directControls": dict.fromkeys(range(25)), "jointDirectControls": dict.fromkeys(range(50))}
@@ -56,7 +56,7 @@ class FocusPlanTests(unittest.TestCase):
             wrapper = root / "old-focus.py"
             wrapper.write_text("# Fictional earlier focus wrapper, not the maintained plan.\n")
             argv = ["run_rc40_focus.py", "--source", str(ROOT), "--assets", str(root / "assets"),
-                    "--reference", str(root / "rc39"), "--runtime", str(root / "runtime.zip"),
+                    "--reference", str(root / "rc39"), "--checkpoint", str(root / "rc40-checkpoint"), "--runtime", str(root / "runtime.zip"),
                     "--output", str(root / "results")]
             with patch.object(sys, "argv", argv), patch.object(focus, "__file__", str(wrapper)), \
                     patch("frozen_acceptance.run_frozen_acceptance") as run:

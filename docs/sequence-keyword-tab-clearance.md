@@ -5,16 +5,22 @@ diagram's events and participant labels have adequate space. RC39 adds a
 bounded repair that expands the tab around the measured keyword and preserves
 the surrounding drawing. The current candidate extends that operation to
 source-matched `alt`, `opt`, `par`, `critical` and `break` frames, as well as
-multiple sibling or nested frames. This extension is pending complete release
-acceptance.
+multiple sibling or nested frames. When an enlarged tab covers its own first
+condition, the joint header repair can move that complete condition and its
+existing paper patches within the unchanged header interval. These extensions
+are pending complete release acceptance. See the
+[joint header contract](sequence-joint-header-clearance.md).
 
 ## When a repair may apply
 
 The renderer must recognize between one and 32 frames and match the source
 participants, messages, activation ownership and every frame identity. At least
 one keyword must currently overlap its tab edge. Every keyword's font size and
-measured ink must be finite, and the preceding captions must already avoid
-the event ink.
+measured ink must be finite, and captions must avoid event ink. A pre-existing
+caption contact is eligible only for the separately audited joint repair: every
+contact must belong to the source-owned first condition and that same frame's
+keyword text. Other caption, event, marker and border contacts remain refusal
+conditions.
 
 Frame matching includes the ordered branch dividers and the actual enclosure
 of each source message. Closing event identities and source opening order
@@ -25,8 +31,11 @@ authorize a repair merely because the displayed words still match.
 
 The repair reuses the existing retained-text-box fitting operation for the tab.
 The final minimum inset must be at least 20% of the largest keyword's font size,
-within measurement tolerance. Apart from the keyword coordinates and tab outline,
-the serialized drawing must retain its surrounding geometry and style.
+within measurement tolerance. The tab-only operation changes only keyword
+coordinates and the tab outline. The joint operation additionally permits one
+complete first-condition y translation, including its existing paper patches,
+within the original header. All remaining serialized geometry and style stay
+exact.
 Root dimensions, authored line breaks, message and activation positions,
 participant rows and frame membership remain authoritative.
 
@@ -67,9 +76,11 @@ wrapped layout with smaller type. That paper check leaves the established RC39
 single-loop behavior intact.
 Fixed layout and explicit padding retain their existing contract. Unsupported
 source constructs, transformed or unrecognized tab geometry, unknown markers
-and mismatched source decline the repair. Long nested conditions that already
-touch other ink remain unchanged; expanding a tab is not permission to reflow
-that condition or move the nested frame.
+and mismatched source decline the repair. The joint operation can move an
+eligible first condition below its own tab only while keeping complete rows,
+paint and background geometry, before the first event, divider or nested frame.
+It does not move a frame or reflow condition text. Insufficient header space or
+a contact outside that source-owned scope retains the original drawing.
 
 ## Final checks and rollback
 
@@ -89,14 +100,20 @@ provide the evidence; successful source-level checks alone do not prove
 visible clearance.
 
 `tests/inspect_sequence_nested_keyword_tabs.py` defines the extension's focused
-RC39 comparison. Its 78 conditions per engine cover nine positive manuscripts,
-both paper sizes, two themes, fixed layout, explicit padding, and two nested
-layouts plus a narrow critical frame that must remain unchanged. Twenty-five direct controls exercise
-source and nested-frame mismatches, ordinary or mixed keyword sizes,
-idempotence, unsupported geometry, and rollback after writes or measurements
-fail. The saved final SVGs bind these checks to source, event geometry, complete
-text rows, physical type and actual tab gutters. This focused matrix does not
-replace the complete frozen-source acceptance plan.
+RC39 comparison. Its 90 conditions per engine cover nine original positive
+manuscripts in both paper sizes and two themes, plus three joint-header
+manuscripts in Sumikei. Sumikei cases also include fixed-layout and
+explicit-padding controls. The three joint A4 targets are nested-caption,
+nested-triple and critical-narrow; their A5 and protected counterparts retain
+the preceding presentation.
+
+Twenty-five tab controls exercise source and nested-frame mismatches, ordinary
+or mixed keyword sizes, idempotence, unsupported geometry and rollback. An
+additional 83 joint-header controls verify the three source owners, whole
+condition/patch translation, pre-existing contact classification, header
+boundaries and late faults. Saved final SVGs bind those checks to source, event
+geometry, complete rows, physical type and actual tab gutters. The focused
+matrix does not replace the complete frozen-source acceptance plan.
 
 The four-participant nested fixture fits A5 at its native type size, so the
 same source-bound operation can improve both A4 and A5. The wider six-participant

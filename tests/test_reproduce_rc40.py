@@ -19,7 +19,7 @@ class ReleasePlanTests(unittest.TestCase):
     def plan(self):
         root = Path("/fictional-source")
         output = Path("/fictional-results")
-        controls = {role: root / role for role in ("previous", *release.HISTORICAL_CORES)}
+        controls = {role: root / role for role in ("previous", *release.HISTORICAL_CORES, release.CHECKPOINT_ROLE)}
         current = list(release.stages(controls, output, release.ENGINES, root / "runtime.zip", root / release.CATALOGUE_PATH))
         inherited = {"previous": controls["rc38"], **{role: controls[role] for role in previous.HISTORICAL_CORES}}
         old = list(previous.stages(inherited, output, release.ENGINES, root / "runtime.zip", root / release.CATALOGUE_PATH))
@@ -28,9 +28,9 @@ class ReleasePlanTests(unittest.TestCase):
     def test_retains_all_sixty_six_stages_and_their_original_commands(self):
         controls, current, old = self.plan()
         self.assertEqual(len(old), 66)
-        self.assertEqual(len(current), 78)
-        self.assertEqual(len({stage.name for stage in current}), 78)
-        self.assertEqual(len({stage.artifact for stage in current}), 78)
+        self.assertEqual(len(current), 82)
+        self.assertEqual(len({stage.name for stage in current}), 82)
+        self.assertEqual(len({stage.artifact for stage in current}), 82)
         by_name = {stage.name: stage for stage in current}
         for before in old:
             after = by_name[before.name]
@@ -50,15 +50,16 @@ class ReleasePlanTests(unittest.TestCase):
         self.assertEqual([stage.name for stage in current if stage.name.startswith("catalogue-")],
                          ["catalogue-chromium", "catalogue-comparison-chromium", "catalogue-webkit", "catalogue-comparison-webkit"])
 
-    def test_new_families_have_separate_source_bound_rc39_comparisons(self):
+    def test_new_families_keep_their_accepted_or_checkpoint_comparison_roles(self):
         controls, current, old = self.plan()
         new = [stage for stage in current if stage.name not in {item.name for item in old}]
         self.assertEqual({stage.name for stage in new},
             {f"{family}-{engine}" for family, _ in release.NEW_FOCUSED_STAGES for engine in release.ENGINES})
         for stage in new:
-            self.assertEqual(stage.baseline, "previous")
+            role = release.CHECKPOINT_ROLE if stage.name.rsplit("-", 1)[0] in release.CHECKPOINT_FAMILIES else "previous"
+            self.assertEqual(stage.baseline, role)
             self.assertIn("--strict-environment", stage.command)
-            self.assertEqual(stage.command[stage.command.index("--previous-dist") + 1], controls["previous"])
+            self.assertEqual(stage.command[stage.command.index("--previous-dist") + 1], controls[role])
 
     def test_pins_all_ten_historical_inputs_and_the_latest_catalogues(self):
         self.assertEqual(set(release.HISTORICAL_CORES), {f"rc{n}" for n in range(29, 39)})
@@ -94,6 +95,7 @@ class ReleasePlanTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 argv = ["reproduce_rc40.py", "--previous-dist", str(root / "rc39"),
+                        "--checkpoint-dist", str(root / "rc40-checkpoint"),
                         "--runtime", str(root / "runtime.zip"), "--output", str(root / "results")]
                 for role in release.HISTORICAL_CORES:
                     argv += ["--" + role + "-regression-dist", str(root / role)]
@@ -108,6 +110,7 @@ class ReleasePlanTests(unittest.TestCase):
             with self.subTest(engines=engines), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 argv = ["reproduce_rc40.py", "--previous-dist", str(root / "rc39"),
+                        "--checkpoint-dist", str(root / "rc40-checkpoint"),
                         "--runtime", str(root / "runtime.zip"), "--output", str(root / "results")]
                 for role in release.HISTORICAL_CORES:
                     argv += ["--" + role + "-regression-dist", str(root / role)]
@@ -128,6 +131,7 @@ class ReleasePlanTests(unittest.TestCase):
             alias = root / "source-alias"
             alias.symlink_to(release.ROOT, target_is_directory=True)
             argv = ["reproduce_rc40.py", "--previous-dist", str(root / "rc39"),
+                        "--checkpoint-dist", str(root / "rc40-checkpoint"),
                     "--runtime", str(root / "runtime.zip"), "--output", str(alias / "evidence" / "fresh")]
             for role in release.HISTORICAL_CORES:
                 argv += ["--" + role + "-regression-dist", str(root / role)]
