@@ -1,0 +1,16 @@
+{
+  "kind": "zugumi-focused-execution-interruption",
+  "sourceCommit": "58d38bc497c5c0bbe0c8b8b29f603e545eb9cde4",
+  "sourceUnchanged": true,
+  "completeAcceptance": false,
+  "countedAsFinalPass": false,
+  "completedStages": 15,
+  "requiredFocusedStages": 32,
+  "failedStage": "er-branch-fit-chromium",
+  "error": "RuntimeError: er-branch-fit-chromium failed with exit code 1",
+  "acceptanceSHA256": "5e98dc65f86ded4cbc6892460476fcf15770094373385614ec0d0166d908ddc5",
+  "observedReason": "Saved SVG navigation timed out after 30 seconds. Exact SVG reopened in three fresh strict Chromium pages in 0.037/0.055/0.037 seconds with no page or external-network errors; root cause not established.",
+  "navigationDiagnosisSHA256": "5e476df04b305ce497779ac9f4b56694997158c96411c148faaa07bdb279f2af",
+  "recovery": "Preserve the failed directory and rerun all 32 stages from the unchanged source in a fresh output.",
+  "recordedAt": "2026-12-09T16:15:32.045851+00:00"
+}

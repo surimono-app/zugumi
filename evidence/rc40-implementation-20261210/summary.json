@@ -1,0 +1,68 @@
+{
+  "kind": "zugumi-rc40-implementation-with-interrupted-focus",
+  "sourceCommit": "58d38bc497c5c0bbe0c8b8b29f603e545eb9cde4",
+  "sourceTree": "1bc74a9675675ec8fc290a3231a65d4d557cc5e7",
+  "branch": "work/rc40-er-comment-density",
+  "acceptedMain": "bb6333c9852bd8957ac1d1d25a0fa82acd10684c",
+  "implementationRecorded": true,
+  "plannedFocusComplete": false,
+  "completeAcceptance": false,
+  "focusedStatus": "interrupted",
+  "plannedFocusedStages": 32,
+  "completedFocusedStages": 15,
+  "completedEngines": [
+    "chromium"
+  ],
+  "finalSourceWebKitStagesExecuted": 0,
+  "unfinishedStage": "er-branch-fit-chromium",
+  "wholeFocusIndependentVerificationPerformed": false,
+  "completedStagesIndependentlyAudited": true,
+  "publicConditionsInCompletedStages": 504,
+  "directControlsInCompletedStages": 608,
+  "failuresInCompletedStages": [],
+  "unfinishedStageOutcome": "not established",
+  "selectedPairs": 13,
+  "viewedImages": 11,
+  "sitePublished": false,
+  "mainAdvanced": false,
+  "thirteenFileDeliveryGenerated": false,
+  "sourceChecks": {
+    "bunTests": 939,
+    "bunFailures": 0,
+    "bunAssertions": 21232,
+    "focusedPython": 144
+  },
+  "nextGate": {
+    "stages": 82,
+    "inheritedStages": 66,
+    "newFamilies": 8,
+    "catalogueConditions": 1440,
+    "pythonSelected": 1057,
+    "historicalPythonExcluded": 47,
+    "proofSpecimens": 16,
+    "proofPages": 64
+  },
+  "shippingJavaScriptSHA256": {
+    "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "index.js": "b31cea570bdf1de6d3f3b61f3ed1f0333cf33d05dd00690e58a09af5873c0cce",
+    "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+    "zugumi.js": "ac86aa56086a4296dded17341ec91f03630041d7e48fa6d4c16cabe7cd9d82c3"
+  },
+  "rawFocusedAcceptanceSHA256": "4ccdc1203909729fd92012d9e0747fd3deeeb0188b5fc61b5e9aa6f9ddf8c8e6",
+  "completedStageAuditSHA256": "cd7a313411ec36b0b05c38d43c872c472632025f3e0fff5dadd1209bea1abe36",
+  "sourceChecksSHA256": "742f87f4c30eb7740a06c034e354d3dbf7f44357ed84ed36bd89c25075d2b01f",
+  "selectedMeasurementsSHA256": "416bf13504ebbd3077c18c9bab23f66018bad63723e3ad0df9e88bf8945a4b77",
+  "recordOriginSHA256": "b6c10f1a1c84d81a9234a9bc570f201c1a101f761eaf1d46b49319d705c79396",
+  "actualWorkStartedAt": "2026-12-09T14:55:20+00:00",
+  "recordedAt": "2026-12-09T17:01:03.856117+00:00",
+  "actualElapsedSeconds": 7543,
+  "minimumActualWorkDurationMet": true,
+  "estimatedRemainingExchanges": {
+    "currentBoundedAcceptance": 1,
+    "includingFurtherA5Work": [
+      3,
+      5
+    ],
+    "conditional": true
+  }
+}

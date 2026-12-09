@@ -1,0 +1,14 @@
+{
+  "kind": "verified-intermediate-evidence-relocation",
+  "performedAt": "2026-12-09T16:43:04.864719+00:00",
+  "previousPath": "/tmp/zugumi-work-20261209-3d05207f6543/results",
+  "physicalPath": "/workspace/scratch/3d05207f6543/execution-results",
+  "entries": 6094,
+  "bytes": 541265011,
+  "inventorySHA256": "d2637b465042ff396951ca368b23608a81e74552e9893700e40a41fb61502abe",
+  "allBytesAndModesIdentical": true,
+  "previousPathStillResolves": true,
+  "originalEvidenceDeleted": false,
+  "newAcceptanceMustUseRealDirectories": true,
+  "reason": "Release tmpfs resident intermediate files after browser failures; preserves all failed and developmental evidence"
+}

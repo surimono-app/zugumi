@@ -1,0 +1,55 @@
+{
+  "kind": "zugumi-focused-source-gates",
+  "sourceCommit": "58d38bc497c5c0bbe0c8b8b29f603e545eb9cde4",
+  "sourceTree": "1bc74a9675675ec8fc290a3231a65d4d557cc5e7",
+  "startedAt": "2026-12-09T16:00:52.867875+00:00",
+  "finishedAt": "2026-12-09T16:01:09.884869+00:00",
+  "elapsedSeconds": 17.016987044997222,
+  "steps": [
+    {
+      "name": "source-check",
+      "command": [
+        "bun",
+        "run",
+        "check"
+      ],
+      "exitCode": 0,
+      "log": "source-checks.log",
+      "logSHA256": "1d81829a27eeb3288625ccbf7f23f2fd8c0900b5390f8e7a1ee82fe2688b25ce",
+      "originalLogName": "final-source-check.log"
+    },
+    {
+      "name": "bundle-audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/inspect_bundle.py"
+      ],
+      "exitCode": 0,
+      "log": "bundle-audit.log",
+      "logSHA256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3",
+      "originalLogName": "final-bundle-audit.log"
+    }
+  ],
+  "passed": true,
+  "sourceUnchanged": true,
+  "fullAcceptance": false,
+  "pythonSelection": {
+    "discoveredTests": 1104,
+    "selectedTests": 1057,
+    "historicalExcluded": 47,
+    "fullSelectionExecuted": false
+  },
+  "shippingJavaScriptSHA256": {
+    "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "index.js": "b31cea570bdf1de6d3f3b61f3ed1f0333cf33d05dd00690e58a09af5873c0cce",
+    "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+    "zugumi.js": "ac86aa56086a4296dded17341ec91f03630041d7e48fa6d4c16cabe7cd9d82c3"
+  },
+  "bundleAuditSHA256": "f94ca811fbf3a26d1dd87b12ae785cad96c02174fe7af06edcbe958fdacb666c",
+  "bunTests": 939,
+  "bunFailures": 0,
+  "bunAssertions": 21232,
+  "lintWarnings": 26,
+  "lintInformationals": 22,
+  "typecheckPassed": true
+}

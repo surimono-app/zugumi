@@ -1,0 +1,1048 @@
+{
+  "kind": "zugumi-interrupted-focus-selected-measurements",
+  "sourceCommit": "58d38bc497c5c0bbe0c8b8b29f603e545eb9cde4",
+  "plannedFocusComplete": false,
+  "completeAcceptance": false,
+  "releaseReportGenerated": false,
+  "proofPDFsGenerated": false,
+  "selectedPairs": 13,
+  "engines": [
+    "chromium"
+  ],
+  "selectionScope": "Thirteen representative conditions from completed Chromium stages only. No final-source WebKit claim.",
+  "measurements": [
+    {
+      "id": "er-comment-density",
+      "engine": "chromium",
+      "paper": "A5",
+      "case": "reduced-A5",
+      "family": "er-comment-density",
+      "sourceFile": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "request": {
+        "fit": "auto",
+        "orientation": "auto",
+        "paper": "A5",
+        "plannedScale": 0.8
+      },
+      "baseline": {
+        "label": "RC39",
+        "role": "previous-release",
+        "version": "0.1.0-rc.39",
+        "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+      },
+      "sourceReceiptSHA256": "73b61f5b8a21c5f868c88b94b88480999a18cf6ea87ced2d0924f302603e7bac",
+      "before": {
+        "widthPt": 334.4765625,
+        "heightPt": 335.90625,
+        "fits": true,
+        "minPaintPt": 7.831617216493059,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 8.391018446242562,
+            "heading": 8.391018446242562,
+            "relationship": 7.831617216493059
+          },
+          "sourceDirection": "RL",
+          "selectedDirection": "TB",
+          "minimumVerticalClearancePt": 2.009944373415809,
+          "minimumHorizontalClearancePt": 1.6782877667343885,
+          "maximumCommentRows": 8
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/er-comment-density/chromium-A5-before.svg",
+          "bytes": 30898,
+          "sha256": "284f16d1be79e4d2837709b6f6e243b249aca779acd48a78f784bc3ebf49cb48"
+        }
+      },
+      "after": {
+        "widthPt": 334.4765625,
+        "heightPt": 235.1015625,
+        "fits": true,
+        "minPaintPt": 7.831617216493059,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 8.391018446242562,
+            "heading": 8.391018446242562,
+            "relationship": 7.831617216493059
+          },
+          "sourceDirection": "RL",
+          "selectedDirection": "TB",
+          "minimumVerticalClearancePt": 2.009943573185953,
+          "minimumHorizontalClearancePt": 1.6782877667343885,
+          "maximumCommentRows": 5
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/er-comment-density/chromium-A5-after.svg",
+          "bytes": 30102,
+          "sha256": "e6a2bc0fef01dc45095279ca80fc88269ca865085f60d0fa2cd0de1688e3cbf2"
+        },
+        "png": {
+          "file": "selected/er-comment-density/chromium-A5-after.png",
+          "bytes": 29123,
+          "sha256": "f040cd6e6edb8ac9cb47222857af418eb74b2aa20d73a433ac087aff279c5d3e"
+        }
+      }
+    },
+    {
+      "id": "ordinary-keyword-clearance",
+      "engine": "chromium",
+      "paper": "A4",
+      "case": "benigara-A4-0.75-auto",
+      "family": "sequence-same-row-headings",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "benigara",
+        "paper": "A4",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "baseline": {
+        "label": "RC39",
+        "role": "previous-release",
+        "version": "0.1.0-rc.39",
+        "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+      },
+      "sourceReceiptSHA256": "7859636970c0df11d06f84e3edf46db170528b1fb7242ded4576fc092989265a",
+      "before": {
+        "widthPt": 377.2346305847168,
+        "heightPt": 301.6875915527344,
+        "fits": true,
+        "minPaintPt": 9.249833415470222,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 0,
+          "wordSplits": 0,
+          "headingWrapped": false,
+          "maximumHeadingRows": 1,
+          "minimumTabInsetPt": -1.7004140750299601
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/ordinary-keyword-clearance/chromium-A4-before.svg",
+          "bytes": 31384,
+          "sha256": "83d0eee1c9d14ece3340e64d3f2dbf82d5842a770f74c06e55bfef71dc169238"
+        }
+      },
+      "after": {
+        "widthPt": 377.2346305847168,
+        "heightPt": 301.6875915527344,
+        "fits": true,
+        "minPaintPt": 9.249833415470222,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 0,
+          "wordSplits": 0,
+          "headingWrapped": false,
+          "maximumHeadingRows": 1,
+          "minimumTabInsetPt": 2.119103060590157
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/ordinary-keyword-clearance/chromium-A4-after.svg",
+          "bytes": 31435,
+          "sha256": "9c3a39b6a3bb4b51d76f44b0b0f87b401253ae1fd394e6fa8cd25d5692359323"
+        }
+      }
+    },
+    {
+      "id": "joint-nested-triple",
+      "engine": "chromium",
+      "paper": "A4",
+      "case": "nested-triple-control-sumikei-A4-auto",
+      "family": "sequence-nested-keyword-tabs",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-triple.mmd",
+      "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "baseline": {
+        "label": "RC39",
+        "role": "previous-release",
+        "version": "0.1.0-rc.39",
+        "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+      },
+      "sourceReceiptSHA256": "4ec57a879aac20fffcc3155f4b1d22c07f3a2a4185d6b24fb2f5bb0dfb1af908",
+      "before": {
+        "widthPt": 451.5,
+        "heightPt": 432.75,
+        "fits": true,
+        "minPaintPt": 12,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 0,
+          "wordSplits": 0,
+          "minimumTabInsetPt": -6.956245422363281
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/joint-nested-triple/chromium-A4-before.svg",
+          "bytes": 29948,
+          "sha256": "783a3bfe41dc677b094586fd45b54e28c3232bf5852ef4376bb78ff950ad4974"
+        }
+      },
+      "after": {
+        "widthPt": 451.5,
+        "heightPt": 432.75,
+        "fits": true,
+        "minPaintPt": 12,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 0,
+          "wordSplits": 0,
+          "minimumTabInsetPt": 3.0
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/joint-nested-triple/chromium-A4-after.svg",
+          "bytes": 30056,
+          "sha256": "da7fc3b81ad270107177995af73b812b0a8f9ab434537e68434bb5c3059c4b7c"
+        }
+      },
+      "shiftedHeaders": {
+        "i7": 35.25
+      }
+    },
+    {
+      "id": "joint-nested-caption",
+      "engine": "chromium",
+      "paper": "A4",
+      "case": "nested-caption-control-sumikei-A4-auto",
+      "family": "sequence-nested-keyword-tabs",
+      "sourceFile": "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd",
+      "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "baseline": {
+        "label": "RC39",
+        "role": "previous-release",
+        "version": "0.1.0-rc.39",
+        "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+      },
+      "sourceReceiptSHA256": "4ec57a879aac20fffcc3155f4b1d22c07f3a2a4185d6b24fb2f5bb0dfb1af908",
+      "before": {
+        "widthPt": 451.5,
+        "heightPt": 442.5,
+        "fits": true,
+        "minPaintPt": 12,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 1,
+          "wordSplits": 0,
+          "minimumTabInsetPt": -2.1328125
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/joint-nested-caption/chromium-A4-before.svg",
+          "bytes": 28920,
+          "sha256": "17d819e13e9a9a547baa669fefc5cedaa37077ceba459cd12fd9da83ace767b6"
+        }
+      },
+      "after": {
+        "widthPt": 451.5,
+        "heightPt": 442.5,
+        "fits": true,
+        "minPaintPt": 12,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 0,
+          "wordSplits": 0,
+          "minimumTabInsetPt": 3.0
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/joint-nested-caption/chromium-A4-after.svg",
+          "bytes": 29003,
+          "sha256": "8855a11eeff4d955a834169ba46d7937e285d541bd14a457e5b56e276cd15f45"
+        }
+      },
+      "shiftedHeaders": {
+        "i6": 15.0
+      }
+    },
+    {
+      "id": "nonuniform-rank-width",
+      "engine": "chromium",
+      "paper": "A4",
+      "case": "long-word-A4-auto-8",
+      "family": "er-rank-width",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "request": {
+        "paper": "A4",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "baseline": {
+        "label": "RC39",
+        "role": "previous-release",
+        "version": "0.1.0-rc.39",
+        "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+      },
+      "sourceReceiptSHA256": "38e3f9b2afd54060fea247b63518c65a3aa421f787a952a378c3aab7741e5c70",
+      "before": {
+        "widthPt": 630.0061442057294,
+        "heightPt": 110.66666666666669,
+        "fits": false,
+        "minPaintPt": 7.9995287987457715,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 7.9995287987457715,
+            "heading": 7.9995287987457715,
+            "relationship": 9.332783598536732
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 0.23279025242485063,
+          "minimumHorizontalClearancePt": 0.03309538129123024,
+          "rankWidthTables": 0,
+          "fourTableLayoutTables": 0
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 510.23622047244095,
+            "actual": 630.0061442057294,
+            "message": "配置の幅は 222.3 mm、本文は 180.0 mmです。超過は 42.3 mmです。",
+            "engine": "print"
+          }
+        ],
+        "svg": {
+          "file": "selected/nonuniform-rank-width/chromium-A4-before.svg",
+          "bytes": 56493,
+          "sha256": "d95fcc7e0980969e466001eaab409c498d4713a97aa134ab7780f9652b62844e"
+        }
+      },
+      "after": {
+        "widthPt": 509.4862518310547,
+        "heightPt": 183.75086975097656,
+        "fits": true,
+        "minPaintPt": 8.999957400153807,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 8.999957400153807,
+            "heading": 8.999957400153807,
+            "relationship": 10.499950300179442
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 2.512498836328195,
+          "minimumHorizontalClearancePt": 2.512488107542932,
+          "rankWidthTables": 4,
+          "fourTableLayoutTables": 4
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/nonuniform-rank-width/chromium-A4-after.svg",
+          "bytes": 31884,
+          "sha256": "f97f7419fc001cd8d265ea924c73fff1f7191e2afbf0021d44e76f4e871578e7"
+        },
+        "png": {
+          "file": "selected/nonuniform-rank-width/chromium-A4-after.png",
+          "bytes": 24417,
+          "sha256": "ef1e9d7d9e42c9e68e829a012505f7d85bc78a4978b6ac246bcc9a28ccb49b19"
+        }
+      }
+    },
+    {
+      "id": "nonuniform-rank-width-floor10",
+      "engine": "chromium",
+      "paper": "A4",
+      "case": "long-word-A4-auto-10",
+      "family": "er-rank-width",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "request": {
+        "paper": "A4",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10
+      },
+      "baseline": {
+        "label": "RC39",
+        "role": "previous-release",
+        "version": "0.1.0-rc.39",
+        "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+      },
+      "sourceReceiptSHA256": "38e3f9b2afd54060fea247b63518c65a3aa421f787a952a378c3aab7741e5c70",
+      "before": {
+        "widthPt": 763.5213136190179,
+        "heightPt": 131.99934000329998,
+        "fits": false,
+        "minPaintPt": 9.999162428197263,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 9.999162428197263,
+            "heading": 9.999162428197263,
+            "relationship": 10.499068054266857
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 0.13653974901730392,
+          "minimumHorizontalClearancePt": 0.42810378420041384,
+          "rankWidthTables": 0,
+          "fourTableLayoutTables": 0
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 510.23622047244095,
+            "actual": 763.5213136190179,
+            "message": "配置の幅は 269.4 mm、本文は 180.0 mmです。超過は 89.4 mmです。",
+            "engine": "print"
+          }
+        ],
+        "svg": {
+          "file": "selected/nonuniform-rank-width-floor10/chromium-A4-before.svg",
+          "bytes": 57069,
+          "sha256": "c6087df163edb1228c6f13e0269588d9c35187169bdd74a3353de63a3c597383"
+        }
+      },
+      "after": {
+        "widthPt": 509.4862518310547,
+        "heightPt": 222.0004119873047,
+        "fits": true,
+        "minPaintPt": 10.000013162098444,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 10.000013162098444,
+            "heading": 10.000013162098444,
+            "relationship": 10.499961320396764
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 2.512473220822491,
+          "minimumHorizontalClearancePt": 2.5124907445234665,
+          "rankWidthTables": 4,
+          "fourTableLayoutTables": 4
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/nonuniform-rank-width-floor10/chromium-A4-after.svg",
+          "bytes": 32543,
+          "sha256": "95ca5489ff88dab7b8a17a96b8a981aa05fa534377dc70622687c16e1dac50e9"
+        },
+        "png": {
+          "file": "selected/nonuniform-rank-width-floor10/chromium-A4-after.png",
+          "bytes": 28249,
+          "sha256": "28098632384e92945a5bf553294ab0b66123a33423c983d7e0f2a78cca19f16d"
+        }
+      }
+    },
+    {
+      "id": "nonuniform-rank-width",
+      "engine": "chromium",
+      "paper": "A5",
+      "case": "long-word-A5-auto-8",
+      "family": "er-rank-width",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "baseline": {
+        "label": "RC39",
+        "role": "previous-release",
+        "version": "0.1.0-rc.39",
+        "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+      },
+      "sourceReceiptSHA256": "38e3f9b2afd54060fea247b63518c65a3aa421f787a952a378c3aab7741e5c70",
+      "before": {
+        "widthPt": 630.0061442057294,
+        "heightPt": 110.66666666666669,
+        "fits": false,
+        "minPaintPt": 7.9995287987457715,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 7.9995287987457715,
+            "heading": 7.9995287987457715,
+            "relationship": 9.332783598536732
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 0.23279025242485063,
+          "minimumHorizontalClearancePt": 0.03309538129123024,
+          "rankWidthTables": 0,
+          "fourTableLayoutTables": 0
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 334.48818897637796,
+            "actual": 630.0061442057294,
+            "message": "配置の幅は 222.3 mm、本文は 118.0 mmです。超過は 104.3 mmです。",
+            "engine": "print"
+          }
+        ],
+        "svg": {
+          "file": "selected/nonuniform-rank-width/chromium-A5-before.svg",
+          "bytes": 56564,
+          "sha256": "a4aadd25ba3b2204cc8cbf59c2f11661db782cdb8a488f80d37c4b19e9fab009"
+        }
+      },
+      "after": {
+        "widthPt": 630.0061442057294,
+        "heightPt": 110.66666666666669,
+        "fits": false,
+        "minPaintPt": 7.9995287987457715,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 7.9995287987457715,
+            "heading": 7.9995287987457715,
+            "relationship": 9.332783598536732
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 0.23279025242485063,
+          "minimumHorizontalClearancePt": 0.03309538129123024,
+          "rankWidthTables": 0,
+          "fourTableLayoutTables": 0
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 334.48818897637796,
+            "actual": 630.0061442057294,
+            "message": "配置の幅は 222.3 mm、本文は 118.0 mmです。超過は 104.3 mmです。",
+            "engine": "print"
+          }
+        ],
+        "svg": {
+          "file": "selected/nonuniform-rank-width/chromium-A5-after.svg",
+          "bytes": 56522,
+          "sha256": "617616e7a7694ace4e008df807ab252144d7e0a47e907a213492449539af69bd"
+        },
+        "png": {
+          "file": "selected/nonuniform-rank-width/chromium-A5-after.png",
+          "bytes": 21689,
+          "sha256": "f4b7c9a80cbf10565554a7204e1a1afd3d0992c59637a50cb8a51bc60ce502a2"
+        }
+      }
+    },
+    {
+      "id": "plain-branch-rank-width",
+      "engine": "chromium",
+      "paper": "A4",
+      "case": "long-word-A4-auto-8",
+      "family": "er-plain-branch-width",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "request": {
+        "paper": "A4",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "baseline": {
+        "label": "RC40 checkpoint (unaccepted)",
+        "role": "unaccepted-checkpoint",
+        "version": "0.1.0-rc.40",
+        "sourceCommit": "4b1ca871fca5d8a34eb637a7e1d45376a435ac37",
+        "coreSHA256": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df"
+      },
+      "sourceReceiptSHA256": "a10a1736b3f27ffafe1a149bece1980be11728fbaf675e9c985efd0ad310274d",
+      "before": {
+        "widthPt": 510.2362204724409,
+        "heightPt": 127.64048301257905,
+        "fits": true,
+        "minPaintPt": 8.146525896613205,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 8.146525896613205,
+            "heading": 8.146525896613205,
+            "relationship": 9.504280212715406
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": -0.34755110719827587,
+          "minimumHorizontalClearancePt": 0.07290139598847603,
+          "rankWidthTables": 0,
+          "plainBranchTables": 0
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/plain-branch-rank-width/chromium-A4-before.svg",
+          "bytes": 48498,
+          "sha256": "eef18162ac141349f317078aa2351a2ca65bbdb18032827562d9408898c23c90"
+        }
+      },
+      "after": {
+        "widthPt": 492.07676696777344,
+        "heightPt": 216.00080108642578,
+        "fits": true,
+        "minPaintPt": 8.999881948887124,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 8.999881948887124,
+            "heading": 8.999881948887124,
+            "relationship": 10.499862273701645
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 2.5123937313128866,
+          "minimumHorizontalClearancePt": 2.512467044064319,
+          "rankWidthTables": 3,
+          "plainBranchTables": 3
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/plain-branch-rank-width/chromium-A4-after.svg",
+          "bytes": 26904,
+          "sha256": "a3acc23ba580b904b8c2a553069cf737dd729e48ca2e4da888c23a69b9bc5d75"
+        },
+        "png": {
+          "file": "selected/plain-branch-rank-width/chromium-A4-after.png",
+          "bytes": 24456,
+          "sha256": "efe350aa1f8cfc4c6dc46013a96202fa18330a9151da853b94cc345cb6f0c2b3"
+        }
+      }
+    },
+    {
+      "id": "plain-branch-rank-width-floor10",
+      "engine": "chromium",
+      "paper": "A4",
+      "case": "long-word-A4-auto-10",
+      "family": "er-plain-branch-width",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "request": {
+        "paper": "A4",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10
+      },
+      "baseline": {
+        "label": "RC40 checkpoint (unaccepted)",
+        "role": "unaccepted-checkpoint",
+        "version": "0.1.0-rc.40",
+        "sourceCommit": "4b1ca871fca5d8a34eb637a7e1d45376a435ac37",
+        "coreSHA256": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df"
+      },
+      "sourceReceiptSHA256": "a10a1736b3f27ffafe1a149bece1980be11728fbaf675e9c985efd0ad310274d",
+      "before": {
+        "widthPt": 612.1198031705154,
+        "heightPt": 149.99925000374998,
+        "fits": false,
+        "minPaintPt": 9.999269032176564,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 9.999269032176564,
+            "heading": 9.999269032176564,
+            "relationship": 10.499179987885453
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 0.1366611794868945,
+          "minimumHorizontalClearancePt": 0.4274446428521955,
+          "rankWidthTables": 0,
+          "plainBranchTables": 0
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 510.23622047244095,
+            "actual": 612.1198031705154,
+            "message": "配置の幅は 215.9 mm、本文は 180.0 mmです。超過は 35.9 mmです。",
+            "engine": "print"
+          }
+        ],
+        "svg": {
+          "file": "selected/plain-branch-rank-width-floor10/chromium-A4-before.svg",
+          "bytes": 48771,
+          "sha256": "ff83fdff26203bfc359a86a3694ec60f01e2e1a4a27838ab4cb345403c6064b9"
+        }
+      },
+      "after": {
+        "widthPt": 509.4862060546875,
+        "heightPt": 245.25139617919922,
+        "fits": true,
+        "minPaintPt": 9.999993071223983,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 9.999993071223983,
+            "heading": 9.999993071223983,
+            "relationship": 10.499940225084057
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 2.5124971407431365,
+          "minimumHorizontalClearancePt": 2.5124856967165354,
+          "rankWidthTables": 3,
+          "plainBranchTables": 3
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/plain-branch-rank-width-floor10/chromium-A4-after.svg",
+          "bytes": 28253,
+          "sha256": "530196ac042ef3edd9b7861967d6e26f2c866a0abba2b386e30b19ed03a5dc2c"
+        },
+        "png": {
+          "file": "selected/plain-branch-rank-width-floor10/chromium-A4-after.png",
+          "bytes": 27382,
+          "sha256": "3752d603591f06f4db73f01b215b967404e270dc75f76e7782c8174fb1362aab"
+        }
+      }
+    },
+    {
+      "id": "plain-branch-rank-width",
+      "engine": "chromium",
+      "paper": "A5",
+      "case": "long-word-A5-auto-8",
+      "family": "er-plain-branch-width",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "baseline": {
+        "label": "RC40 checkpoint (unaccepted)",
+        "role": "unaccepted-checkpoint",
+        "version": "0.1.0-rc.40",
+        "sourceCommit": "4b1ca871fca5d8a34eb637a7e1d45376a435ac37",
+        "coreSHA256": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df"
+      },
+      "sourceReceiptSHA256": "a10a1736b3f27ffafe1a149bece1980be11728fbaf675e9c985efd0ad310274d",
+      "before": {
+        "widthPt": 501.01350911458326,
+        "heightPt": 125.33333333333333,
+        "fits": false,
+        "minPaintPt": 7.999916249139824,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 7.999916249139824,
+            "heading": 7.999916249139824,
+            "relationship": 9.333235623996462
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 0.23323766991139475,
+          "minimumHorizontalClearancePt": 0.06644217551290235,
+          "rankWidthTables": 0,
+          "plainBranchTables": 0
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 334.48818897637796,
+            "actual": 501.01350911458326,
+            "message": "配置の幅は 176.7 mm、本文は 118.0 mmです。超過は 58.7 mmです。",
+            "engine": "print"
+          }
+        ],
+        "svg": {
+          "file": "selected/plain-branch-rank-width/chromium-A5-before.svg",
+          "bytes": 48513,
+          "sha256": "0c0b54e2dac50f5ce06c1076a73efff20da0a2e4231ab8f6806c9c7516570c64"
+        }
+      },
+      "after": {
+        "widthPt": 501.01350911458326,
+        "heightPt": 125.33333333333333,
+        "fits": false,
+        "minPaintPt": 7.999916249139824,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 7.999916249139824,
+            "heading": 7.999916249139824,
+            "relationship": 9.333235623996462
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "minimumVerticalClearancePt": 0.23323766991139475,
+          "minimumHorizontalClearancePt": 0.06644217551290235,
+          "rankWidthTables": 0,
+          "plainBranchTables": 0
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 334.48818897637796,
+            "actual": 501.01350911458326,
+            "message": "配置の幅は 176.7 mm、本文は 118.0 mmです。超過は 58.7 mmです。",
+            "engine": "print"
+          }
+        ],
+        "svg": {
+          "file": "selected/plain-branch-rank-width/chromium-A5-after.svg",
+          "bytes": 48497,
+          "sha256": "72eb6377c29ad6dbb4c716a4fe2cae6f18fcb6157bbe6f023384ab6e2903c198"
+        },
+        "png": {
+          "file": "selected/plain-branch-rank-width/chromium-A5-after.png",
+          "bytes": 20529,
+          "sha256": "52ceddd4b39babf484c317265d411d056126c42cfead9362e03787fa7e52d7ab"
+        }
+      }
+    },
+    {
+      "id": "critical-activation-clearance",
+      "engine": "chromium",
+      "paper": "A4",
+      "case": "critical-narrow-A4-auto",
+      "family": "sequence-critical-activation-clearance",
+      "sourceFile": "fixtures/sequence-caption-cases/seq-caption-critical-six.mmd",
+      "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+      "request": {
+        "mode": "view",
+        "paper": "A4",
+        "plannedScale": 1,
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "appearance": null
+      },
+      "baseline": {
+        "label": "RC40 checkpoint (unaccepted)",
+        "role": "unaccepted-checkpoint",
+        "version": "0.1.0-rc.40",
+        "sourceCommit": "4b1ca871fca5d8a34eb637a7e1d45376a435ac37",
+        "coreSHA256": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df"
+      },
+      "sourceReceiptSHA256": "e177b0cafe63545d1b64a18de7b261e75820f7ee39a85526e236749a672a4023",
+      "before": {
+        "widthPt": 491.3222351074219,
+        "heightPt": 457.65000915527344,
+        "fits": true,
+        "minPaintPt": 11.99975393890303,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 0,
+          "wordSplits": 0,
+          "minimumTabInsetPt": 2.4820137624073273,
+          "tabEventContacts": 2
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/critical-activation-clearance/chromium-A4-before.svg",
+          "bytes": 29999,
+          "sha256": "f605919cd0e554683de983a188689aec6ad905238f88bba8e2bc7c9a37f5a833"
+        },
+        "png": {
+          "file": "selected/critical-activation-clearance/chromium-A4-before.png",
+          "bytes": 29338,
+          "sha256": "feb43e17c62c8b12550e54e41a5f1846607545940442a3c00ce0e6f2907ef13c"
+        }
+      },
+      "after": {
+        "widthPt": 491.3222351074219,
+        "heightPt": 457.65000915527344,
+        "fits": true,
+        "minPaintPt": 11.99975393890303,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 0,
+          "wordSplits": 0,
+          "minimumTabInsetPt": 2.4820137624073273,
+          "tabEventContacts": 0
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/critical-activation-clearance/chromium-A4-after.svg",
+          "bytes": 30101,
+          "sha256": "2bef4c3b60d8b4a6d0d542077358fdb88fdd3d425fcabcd85438af0fabd73a77"
+        },
+        "png": {
+          "file": "selected/critical-activation-clearance/chromium-A4-after.png",
+          "bytes": 28849,
+          "sha256": "814781097605ef6de24c670060263aa0eebbbbec09e65cbcc14bee422f0908b1"
+        }
+      },
+      "frameExtension": {
+        "frame": "i8",
+        "shiftPx": -62.8243408203125,
+        "clearedActivationContacts": 2,
+        "activationClearancePx": 2.25
+      }
+    },
+    {
+      "id": "critical-activation-clearance",
+      "engine": "chromium",
+      "paper": "A5",
+      "case": "critical-narrow-A5-auto",
+      "family": "sequence-critical-activation-clearance",
+      "sourceFile": "fixtures/sequence-caption-cases/seq-caption-critical-six.mmd",
+      "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+      "request": {
+        "mode": "view",
+        "paper": "A5",
+        "plannedScale": 1,
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "appearance": null
+      },
+      "baseline": {
+        "label": "RC40 checkpoint (unaccepted)",
+        "role": "unaccepted-checkpoint",
+        "version": "0.1.0-rc.40",
+        "sourceCommit": "4b1ca871fca5d8a34eb637a7e1d45376a435ac37",
+        "coreSHA256": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df"
+      },
+      "sourceReceiptSHA256": "e177b0cafe63545d1b64a18de7b261e75820f7ee39a85526e236749a672a4023",
+      "before": {
+        "widthPt": 278.25123596191406,
+        "heightPt": 327,
+        "fits": true,
+        "minPaintPt": 8.999960022972807,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 0,
+          "wordSplits": 0,
+          "minimumTabInsetPt": 2.999973055479974,
+          "tabEventContacts": 2
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/critical-activation-clearance/chromium-A5-before.svg",
+          "bytes": 32415,
+          "sha256": "d081c219cd8a3978faaed5c39a6d5d5092a53e36e401c6bf39d9bf2e5392dc2e"
+        }
+      },
+      "after": {
+        "widthPt": 278.25123596191406,
+        "heightPt": 327,
+        "fits": true,
+        "minPaintPt": 8.999960022972807,
+        "measurements": {
+          "messageInkContacts": 0,
+          "captionContacts": 0,
+          "wordSplits": 0,
+          "minimumTabInsetPt": 2.999973055479974,
+          "tabEventContacts": 2
+        },
+        "diagnostics": [],
+        "svg": {
+          "file": "selected/critical-activation-clearance/chromium-A5-after.svg",
+          "bytes": 32445,
+          "sha256": "8653a59b7ad61684327492be0ab75aef0fd236a83271e494aa5c6890f69c6d8f"
+        },
+        "png": {
+          "file": "selected/critical-activation-clearance/chromium-A5-after.png",
+          "bytes": 20752,
+          "sha256": "12e80d43c9cdecbaf572547e1adc5d4cd60bbd8ec3a2d126bdb1799c18d1743f"
+        }
+      }
+    },
+    {
+      "id": "authored-lr-limit",
+      "engine": "chromium",
+      "paper": "A4",
+      "case": "unbroken-chain-A4-auto-8",
+      "family": "er-authored-width-limits",
+      "sourceFile": "fixtures/er-paper-fit-cases/er-fit-unbroken-lr.mmd",
+      "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+      "request": {
+        "paper": "A4",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "baseline": {
+        "label": "RC39",
+        "role": "previous-release",
+        "version": "0.1.0-rc.39",
+        "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+      },
+      "sourceReceiptSHA256": "6f8a8691f4377c30e9d2f92d09b8d4d117412d977301b78ce3b5db473626498e",
+      "before": {
+        "widthPt": 1161.4037272135415,
+        "heightPt": 56.40016174316404,
+        "fits": false,
+        "minPaintPt": 7.998646527096623,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 7.998646527096623,
+            "heading": 7.998646527096623,
+            "relationship": 9.331754281612728
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "widthConstraint": {
+            "status": "exceeds-page",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": 855.2140299479167,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 8
+          }
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 510.23622047244095,
+            "actual": 1161.4037272135415,
+            "message": "配置の幅は 409.7 mm、本文は 180.0 mmです。超過は 229.7 mmです。",
+            "engine": "print"
+          }
+        ],
+        "svg": {
+          "file": "selected/authored-lr-limit/chromium-A4-before.svg",
+          "bytes": 28980,
+          "sha256": "586026b322619bd5fa536e4d4375e5a897f3bd90cd9c88831015a5811c546396"
+        }
+      },
+      "after": {
+        "widthPt": 1161.4037272135415,
+        "heightPt": 56.40016174316404,
+        "fits": false,
+        "minPaintPt": 7.998646527096623,
+        "measurements": {
+          "minimumTypeByRolePt": {
+            "body": 7.998646527096623,
+            "heading": 7.998646527096623,
+            "relationship": 9.331754281612728
+          },
+          "sourceDirection": "LR",
+          "selectedDirection": "LR",
+          "widthConstraint": {
+            "status": "exceeds-page",
+            "model": "nonoverlapping-lr-ranks-at-requested-font-floor",
+            "minimumIdentifierWidthPt": 855.2140299479167,
+            "availableWidthPt": 510.23622047244095,
+            "requestedFontFloorPt": 8
+          }
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 510.23622047244095,
+            "actual": 1161.4037272135415,
+            "message": "配置の幅は 409.7 mm、本文は 180.0 mmです。超過は 229.7 mmです。",
+            "engine": "print"
+          }
+        ],
+        "svg": {
+          "file": "selected/authored-lr-limit/chromium-A4-after.svg",
+          "bytes": 28980,
+          "sha256": "aa7d7760eb2480341b3b26cea8328ade4d2b3150dd1024b55d2e1199f8a9362b"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "zugumi-focus-execution-interrupted",
+  "sourceCommit": "58d38bc497c5c0bbe0c8b8b29f603e545eb9cde4",
+  "completeAcceptance": false,
+  "plannedFocusComplete": false,
+  "completedStages": 15,
+  "plannedFocusedStages": 32,
+  "unfinishedStage": "er-branch-fit-chromium",
+  "observedToolResult": "The wait tool returned aborted by user; a subsequent poll returned Unknown process id 77646.",
+  "stageOutcome": "The unfinished stage has no recorded result. It is not a failed assertion or a pass.",
+  "observedAt": "2026-12-09T16:55:19Z",
+  "acceptanceSHA256": "4ccdc1203909729fd92012d9e0747fd3deeeb0188b5fc61b5e9aa6f9ddf8c8e6",
+  "rawReceiptModified": false,
+  "finalSourceWebKitStagesExecuted": 0,
+  "wholeFocusIndependentVerificationPerformed": false,
+  "completedStagesIndependentlyAudited": true,
+  "audit": "completed-stage-audit.json"
+}

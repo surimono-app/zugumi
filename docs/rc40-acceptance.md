@@ -28,13 +28,16 @@ Exchange-1 focused results are not complete release acceptance.
 | Plain LR branch allocation | [Design](er-plain-branch-width.md); retain ordinary or requested type and the original relationship corridor |
 | Critical frame and activation | [Design](sequence-critical-activation-clearance.md); preserve event positions and the frame's right boundary |
 | Authored-LR ER branches | [Design](er-comment-branch-fit.md); reflow only a supported wrapped candidate |
-| Focused measurements | [Exchange-1 record](../evidence/rc40-resumed-work/README.md); selected drawings and build identities |
+| Focused measurements | [Current exchange-1 record](../evidence/rc40-implementation-20261210/README.md); selected drawings and build identities |
+| Earlier focused measurements | [Historical resumed-work record](../evidence/rc40-resumed-work/README.md); retained under its original source and verification scope |
 
 Unknown geometry or an unexpected change to text, ownership, time coordinates,
 marker paint or the surrounding drawing makes the repair decline and restore
 its input. Fixed layout and explicit settings remain controls. A long indivisible
-identifier can still exceed paper width. The width diagnostic states its
-retained font and nonoverlapping LR-rank model; it does not prove that every
+identifier can still exceed paper width. The public `paper.overflow` diagnostic
+reports the physical drawing size and overflow. The focused width-limit receipt
+and report additionally state the retained font floor and nonoverlapping
+LR-rank model used for the measured bound. That bound does not prove that every
 alternative presentation is impossible.
 
 ## Full gate prepared for exchange 2
