@@ -86,7 +86,8 @@ Some historical verification scripts are intentionally bound to an exact previou
 
 RC40 is an unaccepted work-branch candidate. Follow the
 [RC40 acceptance plan](rc40-acceptance.md) for its next full gate: 66 inherited
-stages plus ten new focused stages. Ordinary development uses the maintained
+stages plus sixteen focused stages for eight new comparison families in both
+engines, for 82 stages in total. Ordinary development uses the maintained
 [current-source Python selection](python-source-checks.md), with the 47 named
 historical tests explicitly excluded. Unrestricted historical discovery is not
 a substitute for that reviewed selection.

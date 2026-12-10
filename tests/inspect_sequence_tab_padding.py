@@ -19,6 +19,13 @@ from browser_env import ROOT, browser_session, clean_consumer, write_json
 from verify_rc24 import compare_sequence_semantics
 from inspect_sequence_participant_wrap import TARGETS, capture, TEXT_ROWS, DIRECT_BOXES
 from inspect_sequence_message_themes import THEMES
+from sequence_header_measurement import HEADER_GEOMETRY
+from sequence_keyword_measurement import KEYWORD_GEOMETRY
+from sequence_tab_legacy_contract import NATIVE_HEADER_CASES, validate_native_header_pair
+
+TAB_HEADER_GEOMETRY = HEADER_GEOMETRY.replace(
+    "ZugumiSequenceKeywordTabProbe", "ZugumiSequenceTabProbe"
+)
 
 
 RC33_CORE = "0b99a61b840257b20966d8cbe95cfe7ad238dcd9270113808a56eeaefdfd4598"
@@ -109,7 +116,11 @@ SOURCE_INPUTS = ("tests/inspect_sequence_tab_padding.py", "scripts/browser_env.p
            "tests/browser_native_readability.ts", "tests/browser_sequence_tabs.ts", "src/native-sequence-tabs.ts",
            "src/native-sequence-participants.ts", "src/native-sequence-message-clearance.ts",
            "src/native-sequence-self-clearance.ts", "src/native-sequence-height.ts",
-           "src/native-trials.ts", "src/standard-diagram.ts")
+           "src/native-trials.ts", "src/standard-diagram.ts",
+           "tests/sequence_header_measurement.py", "tests/sequence_keyword_measurement.py",
+           "scripts/sequence_tab_legacy_contract.py", "scripts/sequence_header_contract.py",
+           "scripts/sequence_keyword_geometry.py", "scripts/sequence_tab_contract.py",
+           "scripts/sequence_same_row_contract.py")
 
 def manuscripts():
     cases = []
@@ -183,6 +194,8 @@ def compare_pair(pair, key, output, failures):
     check(after["native"]["considered"] <= (1 if fixed else 5), "bounded-candidates")
     changed = before["canonicalSHA256"] != after["canonicalSHA256"]
     pair["changed"] = changed
+    if key in NATIVE_HEADER_CASES:
+        check(changed, "native-header-clearance-improved")
     if pair["protected"]:
         check(not changed, "protected-final-svg")
     if pair["target"]:
@@ -201,10 +214,25 @@ def compare_pair(pair, key, output, failures):
         check(all(role in new_roles and new_roles[role] >= size - .01 for role, size in old_roles.items()), "role-type-sizes")
         check({(t["class"], tuple(t["appearance"])) for t in before["textSizes"]} ==
               {(t["class"], tuple(t["appearance"])) for t in after["textSizes"]}, "role-styles")
-        # The new candidate must coexist with the original fragment candidate.
-        trials = after["native"]["trials"]
-        check(any(t["strategy"] == "sequence-fragments" and t["rendered"] and not t["selected"] for t in trials), "original-fragment-retained")
-        check(any(t["strategy"] == "sequence-tab-padding" and t["selected"] for t in trials), "separate-tab-candidate")
+        if key in NATIVE_HEADER_CASES:
+            # These already-fitting native controls keep their compact trial.
+            # Bind the joint tab/condition repair to the saved SVG instead of
+            # requiring a fragment trial that neither version generated.
+            import xml.etree.ElementTree as ET
+            def require(condition, reason):
+                if not condition:
+                    raise ValueError(reason)
+            try:
+                pair["nativeHeaderRepair"] = validate_native_header_pair(
+                    pair, key, ET.fromstring((output / before["svgFile"]).read_text()),
+                    ET.fromstring((output / after["svgFile"]).read_text()), require)
+            except (ValueError, KeyError, TypeError) as error:
+                failures.append([key, "native-header-saved-contract", str(error)])
+        else:
+            # Fragment repairs still need an independent, recoverable trial.
+            trials = after["native"]["trials"]
+            check(any(t["strategy"] == "sequence-fragments" and t["rendered"] and not t["selected"] for t in trials), "original-fragment-retained")
+            check(any(t["strategy"] == "sequence-tab-padding" and t["selected"] for t in trials), "separate-tab-candidate")
 
 
 def run(args):
@@ -237,6 +265,9 @@ def run(args):
                             theme, scale = case.get("theme", "sumikei"), case.get("scale", 1)
                             path = args.output / "svg" / (key + "-" + phase + ".svg")
                             row, svg = capture(page, saved_page, case["source"], paper, fit, theme, scale, changes, path, args.output)
+                            if key in NATIVE_HEADER_CASES:
+                                row["headerGeometry"] = saved_page.evaluate(TAB_HEADER_GEOMETRY)
+                                row["keywordGeometry"] = saved_page.evaluate(KEYWORD_GEOMETRY)
                             if row["savedAudit"] != row["native"].get("readability"):
                                 failures.append([key, phase, "saved-file-audit"])
                             if any((row[name] is None) != (value is None) or value is not None and abs(row[name] - value) > .01 for name, value in row["savedBoxAudit"].items()):
@@ -319,7 +350,7 @@ def run(args):
     write_json(args.output / ("sequence-tab-padding-" + args.browser + ".json"), dict(
         environment=environment, baseline="RC33", beforeSHA256=hashes["before"], coreSHA256=hashes["after"],
         producerSHA256=sha256(Path(__file__).read_bytes()).hexdigest(),
-        measurementSHA256=sha256((TEXT_ROWS + DIRECT_TABS + INSTALL_FAULT + DIRECT_TAB_INK).encode()).hexdigest(),
+        measurementSHA256=sha256((TEXT_ROWS + DIRECT_TABS + INSTALL_FAULT + DIRECT_TAB_INK + TAB_HEADER_GEOMETRY + KEYWORD_GEOMETRY).encode()).hexdigest(),
         modulesSHA256=frozen_inputs,
         cases=records, directControls=direct, externalRequests=network, pageErrors=errors, failures=failures))
     assert not failures, failures

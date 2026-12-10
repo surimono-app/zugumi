@@ -13,12 +13,47 @@ from rc40_sequence_receipts import validate_same_row, validate_tabs
 from er_rank_width_receipts import validate_rank_width_stage
 from er_plain_branch_receipts import validate_plain_branch_stage
 from sequence_critical_activation_receipts import validate_critical_activation_stage
+from sequence_tab_legacy_contract import NATIVE_HEADER_CASES, validate_native_header_pair
+
+
+def validate_retained_sequence_tabs(stage, output, identities):
+    """Recheck the two native RC40 header repairs in the retained RC33 matrix."""
+    data = json.loads((output / stage.artifact).read_text())
+    def require(condition, message):
+        if not condition:
+            raise ValueError(stage.name + ": " + message)
+    require("tests/inspect_sequence_tab_padding.py" in identities
+            and data.get("producerSHA256") == identities["tests/inspect_sequence_tab_padding.py"],
+            "Retained tab producer differs from the frozen source")
+    modules = data.get("modulesSHA256")
+    required = {"scripts/sequence_tab_legacy_contract.py", "scripts/sequence_header_contract.py",
+                "scripts/sequence_keyword_geometry.py", "tests/sequence_header_measurement.py",
+                "tests/sequence_keyword_measurement.py"}
+    require(isinstance(modules, dict) and required <= set(modules)
+            and all(path in identities and checksum == identities[path] for path, checksum in modules.items()),
+            "Native header measurement or validator inputs differ")
+    cases = data.get("cases")
+    require(isinstance(cases, dict) and len(cases) == 52 and set(NATIVE_HEADER_CASES) <= set(cases),
+            "Retained tab matrix is incomplete")
+    read = file_reader((output / stage.artifact).parent, require)
+    for key in NATIVE_HEADER_CASES:
+        pair = cases[key]
+        roots = {phase: read(pair[phase].get("svgFile"), pair[phase].get("svgSHA256"))
+                 for phase in ("before", "after")}
+        proof = validate_native_header_pair(pair, key, roots["before"], roots["after"], require)
+        require(pair.get("nativeHeaderRepair") == proof,
+                "Saved native header decision differs from the measured SVG pair")
+    require(all("nativeHeaderRepair" not in pair for key, pair in cases.items() if key not in NATIVE_HEADER_CASES),
+            "An unrelated retained case used the native header exception")
 
 
 def validate_stage_receipt(stage, output, identities, baseline, version, lock):
     validate_retained_receipt(stage, output, identities, baseline, version, lock)
     validate_retained_er_stage(stage, output, identities)
     family, _engine = stage.name.rsplit("-", 1)
+    if family == "sequence-tab-padding":
+        validate_retained_sequence_tabs(stage, output, identities)
+        return
     if family == "er-rank-width":
         validate_rank_width_stage(stage, output, identities)
         return
