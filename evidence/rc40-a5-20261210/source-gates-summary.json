@@ -1,0 +1,94 @@
+{
+  "kind": "zugumi-exchange-one-source-gates",
+  "sourceCommit": "8889bc74dd5bc28b7e9450afcea50c90b39f2580",
+  "sourceTree": "8e5df98f51c138e954c789f6e5cf2b017b2b0f0f",
+  "startedAt": "2026-12-10T06:03:41.410202+00:00",
+  "passed": true,
+  "completeAcceptance": false,
+  "stages": [
+    {
+      "name": "check",
+      "command": [
+        "bun",
+        "run",
+        "check"
+      ],
+      "exitCode": 0,
+      "log": "check.log",
+      "logSHA256": "5975dc5137383c9266f60c610c8cf0e226e45e2aaf4e887dca7c9ba0520eac59",
+      "startedAt": "2026-12-10T06:03:41.891460+00:00",
+      "finishedAt": "2026-12-10T06:03:56.481003+00:00",
+      "seconds": 14.589542344998335
+    },
+    {
+      "name": "build",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "log": "build.log",
+      "logSHA256": "1bb74d0ac65dbbe6196bbbad4abd21ad3ac6ef548118ccdf749320d426b7beb7",
+      "startedAt": "2026-12-10T06:03:57.484952+00:00",
+      "finishedAt": "2026-12-10T06:03:59.003642+00:00",
+      "seconds": 1.5186888780008303
+    },
+    {
+      "name": "bundle-audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/inspect_bundle.py"
+      ],
+      "exitCode": 0,
+      "log": "bundle-audit.log",
+      "logSHA256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3",
+      "startedAt": "2026-12-10T06:04:00.164763+00:00",
+      "finishedAt": "2026-12-10T06:04:00.691178+00:00",
+      "seconds": 0.5263002899991989
+    },
+    {
+      "name": "python-source",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/check_python_source.py",
+        "--source",
+        "/workspace/scratch/014e45bff3af/zugumi",
+        "--selection",
+        "/workspace/scratch/014e45bff3af/zugumi/scripts/python-source-selection.json",
+        "--output",
+        "/workspace/scratch/014e45bff3af/results/source-gates-published/python-source-checks.json"
+      ],
+      "exitCode": 0,
+      "log": "python-source.log",
+      "logSHA256": "9418749ff65e2ae83238dde61166102722bea4b1420bb441f6033698649e167e",
+      "startedAt": "2026-12-10T06:04:01.688755+00:00",
+      "finishedAt": "2026-12-10T06:04:30.152997+00:00",
+      "seconds": 28.4642411729983
+    }
+  ],
+  "selectionSHA256": "e8edfb6d6b6df4dad0f66acf779f74f9acd0d91e25177dfb916b3fc8082ba257",
+  "sourceInventorySHA256": "c639908e4f01eac98e182811d742ecaa1c2bbf6a75e8ea5662b8d11376040799",
+  "wrapperSHA256": "800258ec2c550f85a14a1a9dc71b906ff65cbe6d4ad52e9a57279c28e1ab9fb1",
+  "bun": {
+    "tests": 945,
+    "failures": 0,
+    "assertions": 21253
+  },
+  "python": {
+    "discovered": 1147,
+    "selected": 1100,
+    "executed": 1100,
+    "successful": 1100,
+    "excludedHistorical": 47,
+    "receiptSHA256": "17a95f8d5db0058b564d770167d8e8c4dac07b34169303b15ff088b6478e424a"
+  },
+  "sourceAndDistributionUnchanged": true,
+  "javascriptSHA256": {
+    "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "index.js": "741394f3d0a32275efcefd9d2a3f4282f8fb48dce3b8e57b462d2e43ada42019",
+    "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+    "zugumi.js": "95922f382a667dfacc1d77198f6bae397e4bfc0d16eafbbbabfda8cced005160"
+  },
+  "finishedAt": "2026-12-10T06:04:30.736093+00:00"
+}

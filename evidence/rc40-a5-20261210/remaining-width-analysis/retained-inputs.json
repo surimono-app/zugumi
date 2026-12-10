@@ -1,0 +1,31 @@
+{
+  "kind": "zugumi-exploratory-width-inputs",
+  "inputSourceCommit": "65378d1f1452d66067fae2e9f27baa8ddf956345",
+  "completeAcceptance": false,
+  "files": {
+    "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/chromium/svg/long-word-A5-fixed-8-after.svg": {
+      "file": "inputs/1a0a0817149e-long-word-A5-fixed-8-after.svg",
+      "sha256": "1a0a0817149ef1cb5f2219c46d0ebe6584ccd3b4f5eb69f2382c5e4381360f2f",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "historicalReceiptSHA256": "9628d9de4dbbab647cd6bc43d8ebb0e3f1c5e4c1ee2736ec5dfdc8a4f966d8f8"
+    },
+    "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/chromium/svg/long-word-A5-fixed-8-after.svg": {
+      "file": "inputs/906c43b48e55-long-word-A5-fixed-8-after.svg",
+      "sha256": "906c43b48e557bbeafe8135b5cf3ca4cc1a2f02fe04c8e122bda06d6bebbe89c",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "historicalReceiptSHA256": "14d1c20bfa06d06a84affb418e0e463c644ca5997ac3e2a6b4157c3e9819a583"
+    },
+    "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/webkit/svg/long-word-A5-fixed-8-after.svg": {
+      "file": "inputs/38f966318c53-long-word-A5-fixed-8-after.svg",
+      "sha256": "38f966318c5313ab373f7cd22fc109374fb02b7cbb28cc7415dc1f1742ea14cd",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "historicalReceiptSHA256": "aec2882f2a2fa5e65e79f8db250d3216a8ac6593a4e7253fc848a081fda7ea4a"
+    },
+    "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/webkit/svg/long-word-A5-fixed-8-after.svg": {
+      "file": "inputs/59e57d794d1b-long-word-A5-fixed-8-after.svg",
+      "sha256": "59e57d794d1bd02707b66c5a65b2c7d9e0db2fe8bbe2a109c1a5a535ef436a11",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "historicalReceiptSHA256": "64f42f2bacd9a538aef4d6c9cbda23df84221b15e2c1c857a2778bf366156265"
+    }
+  }
+}

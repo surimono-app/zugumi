@@ -1,0 +1,68 @@
+{
+  "kind": "zugumi-rc40-a5-representative-visual-review",
+  "sourceCommit": "8889bc74dd5bc28b7e9450afcea50c90b39f2580",
+  "completeAcceptance": false,
+  "pdfPagesReviewed": 0,
+  "images": [
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/er-compound-branch/chromium/compound-A4-auto-8-after.png",
+      "selectedFile": "selected/er-compound-branch/chromium-compound-A4-auto-8-after.png",
+      "sha256": "b5ab9b0a8e24965d2d15aee8f3f9166cde4cdf1c6a0056817709f79c636c84f0",
+      "observation": "The ordinary A4 column layout remains legible. The three entity tables, PK/FK labels and relation labels are visible without clipping or overlap."
+    },
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/er-compound-branch/chromium/compound-A5-auto-8-after.png",
+      "selectedFile": "selected/er-compound-branch/chromium-compound-A5-auto-8-after.png",
+      "sha256": "955adc1ce3ad736d05d5c88701141a6bfaa8953a764f57f7f07e9163ade0285d",
+      "observation": "The A5 compound-key layout uses stacked attribute rows. Entity titles, identifiers, both compound-key labels and relation endpoints remain visible; no table, label or marker overlap is visible."
+    },
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/er-compound-branch/chromium/compound-A5-auto-10-after.png",
+      "selectedFile": "selected/er-compound-branch/chromium-compound-A5-auto-10-after.png",
+      "sha256": "d7a5c27af5e540dd7882f471778ae7ae8bb268c05bb6a6acbd4a6e20c2bb2615",
+      "observation": "The 10 pt A5 variant retains separated attribute cells and readable key labels. The final identifier wraps within its cell without clipping, while relation labels and endpoints stay clear."
+    },
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/sequence-critical-activation-clearance/chromium/critical-narrow-A4-auto-after.png",
+      "selectedFile": "selected/sequence-critical-activation-clearance/chromium-critical-narrow-A4-auto-after.png",
+      "sha256": "814781097605ef6de24c670060263aa0eebbbbec09e65cbcc14bee422f0908b1",
+      "observation": "The existing A4 arrangement retains readable participant headings and separate keyword, condition and message text. The critical tab, incoming arrow and activation are visibly distinct."
+    },
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/sequence-critical-activation-clearance/chromium/critical-narrow-A5-auto-after.png",
+      "selectedFile": "selected/sequence-critical-activation-clearance/chromium-critical-narrow-A5-auto-after.png",
+      "sha256": "89fcaecca53a28d6dfcb1f5a9fdd6133b08b746c7337c488a01e807738de7f82",
+      "observation": "The narrow A5 participant headings and critical conditions stay readable. The incoming arrow remains above the critical tab, the tab stays left of the activation, and the message/condition arrangement is preserved without visible clipping."
+    },
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/sequence-critical-activation-clearance/webkit/critical-narrow-A4-auto-after.png",
+      "selectedFile": "selected/sequence-critical-activation-clearance/webkit-critical-narrow-A4-auto-after.png",
+      "sha256": "9eca1ce49646adb2d4013e9a168ee83e3ca9f882a811091165c48381151c80bc",
+      "observation": "The WebKit A4 rendering retains readable Japanese participant headings, separate critical keyword and conditions, and clear activation/message geometry. No clipping or new overlap is visible."
+    },
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/sequence-critical-activation-clearance/webkit/critical-narrow-A5-auto-after.png",
+      "selectedFile": "selected/sequence-critical-activation-clearance/webkit-critical-narrow-A5-auto-after.png",
+      "sha256": "8e358dc57d7631f6e45fcf957265ed8393133d9a628a285c8dba24e9769890e4",
+      "observation": "The WebKit A5 header clears both the preceding arrow and the activation. The complete conditions remain readable, and participant headings, message lines and the lower frame boundary stay visible."
+    },
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/er-compound-branch/webkit/compound-A4-auto-8-after.png",
+      "selectedFile": "selected/er-compound-branch/webkit-compound-A4-auto-8-after.png",
+      "sha256": "3b23489749db238cf4446b753d6dd4405cf9246950e69b3e1b38cb742a284327",
+      "observation": "The WebKit A4 drawing retains the ordinary column arrangement. Entity names, full identifiers and PK/FK fields are visible in separate cells; relation labels and endpoints remain clear."
+    },
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/er-compound-branch/webkit/compound-A5-auto-8-after.png",
+      "selectedFile": "selected/er-compound-branch/webkit-compound-A5-auto-8-after.png",
+      "sha256": "5175fa51f9cf8b26c037bd7c074107273f3a0c9e060a0ffda7abff1a63ef1ee3",
+      "observation": "The WebKit A5 drawing uses stacked attribute rows with visible complete compound-key labels. All three entities and relation captions fit within the image without visible clipping or overlap."
+    },
+    {
+      "observedFile": "/tmp/zugumi-a5-published-focus-20261210/er-compound-branch/webkit/compound-A5-auto-10-after.png",
+      "selectedFile": "selected/er-compound-branch/webkit-compound-A5-auto-10-after.png",
+      "sha256": "06801cec57ad3101aba7aedc745f2f7d6d0fbc87c74adf7cc2cccd51662bc3e0",
+      "observation": "The WebKit 10 pt A5 drawing retains legible key/type fields, separate attribute cells and complete identifiers. The wrapped final identifier stays inside its row, and relation captions and markers remain clear."
+    }
+  ]
+}

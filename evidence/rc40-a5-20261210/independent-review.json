@@ -1,0 +1,18 @@
+{
+  "kind": "zugumi-rc40-a5-independent-code-review",
+  "sourceCommit": "8889bc74dd5bc28b7e9450afcea50c90b39f2580",
+  "sourceTree": "8e5df98f51c138e954c789f6e5cf2b017b2b0f0f",
+  "production": {
+    "er": {
+      "result": "LGTM",
+      "must": 0
+    },
+    "sequence": {
+      "result": "LGTM",
+      "must": 0,
+      "should": 0
+    }
+  },
+  "resolvedEvidenceFinding": "ER flow controls now bind fixed input and probe source, parse the saved flow-script literal without executing it, validate actual stacked table XML and reject incomplete namespace rollback.",
+  "reviewScope": "Read-only production, source-bound receipt and failure-recovery review; does not grant full release approval."
+}

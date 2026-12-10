@@ -1,0 +1,2259 @@
+{
+  "kind": "exploratory-er-width-decomposition",
+  "completeAcceptance": false,
+  "probeSHA256": "f5fa2bb7f16deb554ca174a3a1afef04922d858784c94f669e851323634adfac",
+  "compiledProbeSHA256": "51c857321b0f71af8945d9e4f00910cf762cf1688baf3cccf37ebfd93baa4dfb",
+  "driverSHA256": "9b4fe5c241ddcbd47f598e8b95faf06c1ea2c92c5513c161d6817e9a4ac41e54",
+  "gutterMeasurementSHA256": "59b9365e907ba4282f78bbd05a7f516e2943fe9e37b16918198898a3c5d8e8e5",
+  "sourceSHA256": {
+    "src/output.ts": "3872f3d389220fb0e3ba2905a724325b9d6e94c68a7e51fde97e445aa7b9f5c3",
+    "src/native-sequence-identifier.ts": "745d182e4d618a8c1448ece87b298af1532a739959d7a278c42d689b1a36c663",
+    "src/standard-diagram.ts": "4c43da8068e4ca790f298a374a2d43b5e9cea5a1455b5f472c66c7027c265192",
+    "src/native-er-cell-space.ts": "8973cd1944de9d1ec34fecdaf078c8b71dc7068fa814d3c2a0279fab30e249f5",
+    "src/native-sequence-self-clearance.ts": "e5be52a039dd72c39aab641b234851ab612254099f9d04d5cb428ddd009e7c90",
+    "src/native-state-labels.ts": "52acc9e7e47ff482926653c1da04489624eeefb016757d4902f117742dbe1430",
+    "src/native-class-title.ts": "ba4be64cfafea87bd2474bd8d7bde1eecf2ab99a253aaee11abefc394f9a12ca",
+    "src/native-sequence-caption-columns.ts": "a9e9323e011818dbb6552f9cddb8151aa687709ace5f4a0cacd7199c312a9555",
+    "src/contract.ts": "2a9ba579eac0dffe9c9d01c1e7d184be8dcc7c3ccb9f9f9f78872af892c7c68d",
+    "src/native-sequence-reading.ts": "daeb750c46603896e4292d12ef39d6ce054b2461fc2313b8b056b5e16260fe05",
+    "src/c4-boundaries.ts": "d1dff6b51edad348729d4ed954556ef755cb63a8bc07d239203dd36f322c2ea9",
+    "src/native-er-single-table.ts": "6438050a2723afe480ca18f59a4318a770eae4a7f6fab9bcda60d490d80e3326",
+    "src/native-sequence-candidate.ts": "5d3810594999a0f83a752ca4879ed695761c8af21f21232aec546b5b127bd718",
+    "src/native-profiles.ts": "fc9171cec1b033d71fb021482810e613e9b592b93962da3764d427828ac2f346",
+    "src/native-label-readability.ts": "3a77a584072b2a20e489190d55dd296d1c605b85e13ebec57295f368e8c20dd8",
+    "src/c4-occurrences.ts": "e8b6d5391f1daffb3a2b3b5dd7aa242a606e249a88f505ffce96a9050330f4ea",
+    "src/native-print.ts": "afadcd4cee6cd8cff5592024d33ad4f27a32b869f09fbb65a0e4a5d0dd2bb10b",
+    "src/native-sequence-participants.ts": "db9e393257708815850152938a08cc82c443ae3fe1feebd54269decca82c5d10",
+    "src/native-chart-profiles.ts": "b47c2baa82a5d48a883d4b7a1257e4579057ef4f33e3d99a6e242988dc6ac0e9",
+    "src/c4-geometry.ts": "5e0dca4841052e3c2590aa0fb90cdd2447fe047a83a6eddf0195f4565be5bf87",
+    "src/native-sequence-caption-repair.ts": "1ca2b8763741a57374d53a0f0c86fd3c1748dafcdae96a850ef3898ccd3ee35c",
+    "src/native-er.ts": "b860a5d2be3120718d38acbbbbb5e1ab4f4e5f1f93fbb39ef695d057732164f9",
+    "src/native-sequence-caption-ink.ts": "f96200ee991cebc97baaee0194bf71292645f580446a0dd32ec3c4dfeb6de792",
+    "src/index.ts": "4e119e7800090a1f870a21357adae89cf06a1cd871ff3a3956b244bb8f55f31b",
+    "src/native-sequence-tab-clearance.ts": "51c38442c9bbe25fbc795998b3549618256bd38d88a187ba185e222f9dd258a5",
+    "src/native-state-terminals.ts": "c4b4397d4c6de734219a8e58aeb9c6f5fb565b57b438fe4487c810b072949642",
+    "src/native-theme.ts": "a967726ef3713479c3140034f67f3fe0378f443e18ade729c9ed205d441d5159",
+    "src/native-er-cycle.ts": "3f70fa0bdd02222a62e0da32f84d770cc5c3dd4bca0b14b52a2a8716d2999522",
+    "src/manuscript-options.ts": "93b10c68b69c6b776adf71fec7c6800d4bbdfe8389ddca6ecebd669f36739278",
+    "src/native-sequence-self-heading.ts": "f7322e4f2040f93a47ece8a6ad0bf74de56c1b94f839a40ebf477bd7e7a2c0dd",
+    "src/native-sequence-critical-activation.ts": "33b2e5bb001fc344b751fd41e713e6c4792fc44c25a1785423bcc917f1ba940c",
+    "src/native-class-padding.ts": "a74ea61cb429e89e5597b5d407b4a0c68d51c2a07041dfb32459afe1767fc125",
+    "src/native-sequence-caption-border.ts": "b24178213e16b64935f3fb68dd0cbd972243d4073c1c266c5e58d213a5cc3f86",
+    "src/native-er-record-graph.ts": "1613b652b0a4bf9a93556d022daca718991d8708c25eba05092da88a3cb8e5db",
+    "src/native-sequence-caption-frame.ts": "563459bbbb7a647310defe2146ac3cbac84cd1e87f5c68930a5b2696507c3ca9",
+    "src/native-sequence-caption-lane.ts": "1c71ca91455d7e9e4710b6a23a84b04de7ec7bcaf31aa48fede4a13656f8c726",
+    "src/c4-authored-captions.ts": "a774df4cc5efc9ed9eb735d30d39ad5157548f74fe9bc09ed37733f5a5c6c901",
+    "src/native-paper.ts": "57216d4e2ce2ee0dc2ba6e19684fd9569d672c9636e10fbd180f7fae6d29d577",
+    "src/native-sequence-height.ts": "e2ad026a4abedec48e4cda1de0dc2feb2caec26ca7c04be452266aab2530e922",
+    "src/native-sequence-self-label.ts": "08ed07468ab914996c654bc47ff3267ce70c88276aa5249e52e154e507a0160e",
+    "src/native-state-label-background.ts": "307e56a9f1ec74b74a1731ae0c1187ac7b5d409b3bb8579c248afaa2d486d9ec",
+    "src/native-marker-ink.ts": "81b4d2b610b8f7833b7f2df812a6eabcaed9c60d310c1376dbc21cea2896c590",
+    "src/cancel.ts": "9b26d35f26c5ad1f89f32aa25bc91e6e1e4a93b2ada060669852edda4fec91d8",
+    "src/surimono-bridge.ts": "73dd9992380eb49ab6a4b5572cb6435d92be223e3b85d9881440e04e6d814641",
+    "src/native-state-reading.ts": "9c03069a8b09a5afc2709b32a7f2fd477979dd654d4a8490233117c904227483",
+    "src/native-sequence-frame-ink.ts": "003f8f272f64e690a49302809e5ff958a5af19915f308d1de719410b4088476c",
+    "src/native-sequence-tabs.ts": "0e88c2a9b1bdcc813b437897b81c0e6ad37f6f48a17c512713ff4091f057820f",
+    "src/native-sequence-message-clearance.ts": "65e41d89674e5da415eefb73fb9136c8cd0f89df094e51630591b3ea7675b369",
+    "src/c4-source.ts": "ced26a2fbf181441579cbbdf3b305864f253d282cdb60d4c905c70fb1a7726d9",
+    "src/native-trials.ts": "883d9b5acbe7e3d94c695d28fbd233a94cf2a8cebd56bad3d81c6a3517a13535",
+    "src/native-sequence.ts": "fb0e6a759a9afa0a9df98984671cb52559a7037544900be84295739a6daad295",
+    "src/native-state-geometry.ts": "23fc495888504c7c67b6c09d79f0a83c40f2cbe03a2873d7132f2f55ffe15300",
+    "src/native-er-title.ts": "0e187d47a5b021e245ec600b2627ac73b6a394df1768b211324bc1e5378a3884",
+    "src/native-er-rank-width.ts": "52e77fda75d9358d83dbffa2bcecad045e1937b26058bdea1f043459c5ad5d88",
+    "src/native-er-clearance.ts": "2574c108399bc18a5d7362716db1ed859a3d323e15f8a8e632811ef0e9688589",
+    "src/native-sequence-blank-lines.ts": "4f57dc56d8f05a5ca8a473284d6f8efa5b85be1755cb4446c83e6da294817f07",
+    "src/array-validation.ts": "7f09dcbbdfdcf8ccd65fdb751c7c40272861bd0c36e2693f22beb70f7c204f51",
+    "src/native-sequence-caption.ts": "cd056345c2795c0c5728921e3e29c069a06b0f23bc1aaa9c4bbde502f58b516d",
+    "src/native-er-visibility.ts": "1efd30d4f2d7b528193c17920922cb1f09c7307fc1c92d8335e063c9cca9b01b",
+    "src/request.ts": "3abec5101b7a7591f2e016015a790aaf91c65d35654430951aec59c59dcfc752",
+    "src/native-er-branch.ts": "81f74f6329b9422be76e5a5ca8eba5abef84deb2ac91717e309427aeb5f7ea79",
+    "src/c4-occurrence-routes.ts": "6531fcc8d7da79d829777390bc2f9c367408b467a35c7709741f51626603255a",
+    "src/browser.ts": "6e59e9cba1946c0b8941aa52a0832e1a9c8baa2461929be6eeffc5a7dc5647a3",
+    "src/native-orientation.ts": "07f76acaeec1f7ba566b2e36a3072ff48e0b33960c77227ad4ac79811107eae3",
+    "src/native-er-four-table.ts": "4ae061c0b5a3980632d97d994e787c6c482912446389bfc5cf212f6da4e63b9f",
+    "src/native-sequence-readability.ts": "f0bdf1307e4f781d582f6154db658e0ac17ec5f9583e05fe0c9dbcffb878f931",
+    "src/fonts.ts": "c0fdc63da7f86f5c1927e8e77abe49279d4feff02f6244ca5df6a5edd8b9fdf1",
+    "src/native-er-plain-branch.ts": "d5c1e962f5f90757d9b49b4553afa415811ceb7b7447cdf2ecb6e9319827ae9f",
+    "src/native-timeline-title.ts": "1bd522f3ea582972bf26d450fc192406a2a9cc988a3a1be3a9e232fc18958ef3",
+    "src/candidate.ts": "97108ef7ea9a563e0f7e4d008135d394431427cf522178b2847e7f2b732ddefd",
+    "src/native-state.ts": "037247013ce97e184268d651fad88dd2462d6329c219e71a1c335c85acaabf38",
+    "src/native-er-padding.ts": "36398b27a25f966d3660770c620eba5d547d3e801ac631e7f1cf41df4c59df9e",
+    "src/native-er-comments.ts": "a27f5329e7f02cc28a9c3eea1ccc9ab04b6ec425ff10a561f23e92102e894a67",
+    "src/native-sequence-header-clearance.ts": "9845caf811748e614af976b7d719f1985569084fa507cdd2f3ad5edf77ba6d7b",
+    "src/font-registration.ts": "4e4ebdb28176d0b9aebac70ecfdc06a00d7148e5eeba15e7273a17e04a334371",
+    "src/native-sequence-caption-messages.ts": "4b4f67a60dec7563faf06afb6e87c34f02979ba196e09d78896a9e22319716bc",
+    "src/native-sequence-activation.ts": "7716a18c199e1b1903c86e09d021bf53a55591ba47e53315139953b2afd357b5",
+    "src/c4-routes.ts": "ee6f218546d98c22d59ea92dfc2e6cfb5b99f43973d55756156881e428f4a30e",
+    "src/paper/index.ts": "716b4363fa45e40bb344f26bc0ac42128c48a9b6e5a45936a03bfcd8eaa117dd",
+    "src/layout/print-assessment.ts": "7ba2a2d4ef5cfaddcd9ae224f81d865bed4f087cdde10fcf2928cbc309db0e02",
+    "src/layout/svg.ts": "8aa24320206c7c3f01a46473ea05a023805dbd67f6f91de7bb5791844b981db8",
+    "src/layout/bypass-lanes.ts": "ca1b76ba820d64cc525b7d2591a01a3e6b4c886870e03a097041757e3fe5df56",
+    "src/layout/component-layout.ts": "0f2ecddf789735961549b1587e24c4a86b2e14714ed9dab3e67125078d90661a",
+    "src/layout/place.ts": "1f04cc554dd2c13892157ab51aeb4ee9b6e8b908734bfd6e57796a4d9148d451",
+    "src/layout/serial-pack.ts": "313aebcb45fc9c4efd2679902632c2e07c99861b59adb98b50a89e75a38ba726",
+    "src/layout/merge-rails.ts": "d101528e4bba75c032957b158a289b954d690dfc12b361b339a5af9a466c396b",
+    "src/layout/serial-routing.ts": "5f04319c1cb749f4673b0362df9ca4c6fa68f5a33d16a17817a2de87bae03b8c",
+    "src/layout/ports.ts": "56dd6c15a3cdb01258b5d7ed33341f980fafb25bcc67645f0ace2871dcaedd52",
+    "src/layout/fold-return.ts": "38fe1267975a9396ea2d187667a5f57492c4d01ad36ce6b9f343b2a58f100df9",
+    "src/layout/fold-policy.ts": "d00b97e20653dc9884ee63a935d3dbd856a6c1096e321a4dc0f61af913c74f7f",
+    "src/layout/index.ts": "e39f670f55d79d4a37d81fa63d1ea40c7b345db3ce1491a41ec912c72de7eb21",
+    "src/layout/self-loop-layout.ts": "6f5485d154976dbd732c76aa6d72f1d07beb03dca7697836c437b99cdd955ab9",
+    "src/layout/graph.ts": "ba567854d4e7e1828a027c4c8f934375734972457b10fb4a373623db5a3fac78",
+    "src/layout/serial-combinations.ts": "a4b4f04882af58c15ab263fccbf25913cc2aeb9115dde712a3cf5739193e0ace",
+    "src/layout/independent-frames.ts": "5539723f6471074b5c3b276cb0b17fa574a1b21c6ea888a916f49c8d43308731",
+    "src/layout/orthogonal.ts": "5f3e9fab7194102c38145dd20793ddf28a6c29cdcf7a8608580e992d12fe603f",
+    "src/layout/folding.ts": "54048531284fd52e1143267d3011b2dfeab18fd385bc0886b54f8a3191538804",
+    "src/layout/horizontal-fit.ts": "3952a6504973c09b3549c386a02631a3d4e6d80f1873dd1baeb798192bdd465d",
+    "src/layout/serial-text.ts": "ace1efabc4c0940677b0c7c7c4d69b886a6236a216d59b570b175561581cf1a1",
+    "src/layout/serial-ranks.ts": "99cb34cee89ce39a53890a8df4769467c70fc7614db29427f38bbca46370124f",
+    "src/layout/straight-captions.ts": "eb7743ec247032315d98537403a11c09e3afff28503e8f4557f809e34aa70ea7",
+    "src/layout/spatial.ts": "beb237aea15899722d1b658244d4e6c7ee2d3153a2beb39aabe599573fe10f06",
+    "src/layout/plugin.ts": "31574089ea723448a3aedd42c50f3d5258e9319708eb387b3ca5a9c3a06c1456",
+    "src/layout/rank-order.ts": "68c943e1fb088a178a3da865371283d297ba884fbf4871a252a0b9f7caa75375",
+    "src/layout/fold-lanes.ts": "5d0c0ebcd786fbcf1a69a0de9c2e3a550e67910366dbdc23848bcaf070368de5",
+    "src/layout/hierarchy.ts": "fa6cf1d43db0dc68ddf5859128e338c7651c13e2737bad9762eee0f9ad57793c",
+    "src/layout/symbols.ts": "49038e3587c6e296cc4eb60f369be3ab3b8c6e1c7511ad2f4b3b9c6e25dd3a6c",
+    "src/layout/packing.ts": "7aca3cd0dd5435195b706c1dbb6f9b561f8a5fe3dd36e39816f95993bc581505",
+    "src/layout/elbow-clearance.ts": "f4f8822ff022bb57db407efc7ad53270ed885a1ecde282087e908ffbf7d65c89",
+    "src/layout/print-fit.ts": "0dc47fdf40689f6c2ad7f077cadb58b4f0ec19ae44e1896b8deeeb4167a70596",
+    "src/layout/balance.ts": "f7f4645244d5a8889ea4b0daf716fc46d384e658b830bd2aed979551f6f5ae69",
+    "src/layout/fold-blocks.ts": "d0a251d9739042afc5d36c1b5d396aeb9304fa14aca9d049a40483caf3c902f2",
+    "src/layout/decision-fit.ts": "6f8ae6b05c80895bcdfb3d31d2096df9774e756a858d1e99d35d7c831b590e02",
+    "src/layout/measure.ts": "aa9e75a57916d8ccf31f616a80c413a417f7ca37233a7bb88bbe309677caf4c3",
+    "src/layout/serial-frames.ts": "beb3ac11f7cd1932a67cd3214f8356df502a62398d3bcc94a395940c021486b5",
+    "src/layout/rhythm.ts": "ad34a2decb001fa2004f9b7704c402382419890fd1a91a017d2a1f3fe4c4ac24",
+    "src/layout/returns.ts": "1304b41e8c1ca1b7f822c72f538f05732c7b4cd689d99b7d1b55915e3d3cc1f8",
+    "src/layout/serial-enclosures.ts": "2394a2b082f53e3f6830ed939c9be61176942901f363bf85fa600b85443abb5e",
+    "src/layout/geometry.ts": "bb796843a438ba09051873601dd35dc7298ad79f847853faa7a56fb920241a53",
+    "src/layout/fold-components.ts": "05ac368c32937e848a3a1884226f77af933ea943c69224942a425c63894c0104",
+    "src/layout/connected-frames.ts": "5cbba09d87f96f38b6cacc296f79fa5b73af2528a63cc66d49ea72f99e28e7e9",
+    "src/layout/types.ts": "de269eee4b49bfb32cb128905b589097df70846f402346854e0e57162ffd47e8",
+    "src/layout/router.ts": "abf0789030b057b69564362d446c2aa4a1f6916e0a82c650be18aa071e54c934",
+    "src/theme/validation.ts": "d8ec819b98cd549f9d28cf0afdac29b78a698c4f7bda4ea16f01f82af5715e52",
+    "src/theme/presets.ts": "0b30e3fc1734002ce9cdb97a7e41e5ba35a46232c0c5505b3f53a6b0d986fb52",
+    "src/theme/styles.ts": "971caba5932e2d661dc1a58e53162e334e116088c31eafa0cdd55b31aaaec449",
+    "src/theme/index.ts": "a84a6fffdcd0096feebab22c474351cc581a4ea22c9475a548053d48335eb8d7",
+    "src/theme/glyphs.ts": "6d5be8d79b80104fc28f0fb4d63977a83cb49675765bd18ff3def1f6d5f73399",
+    "src/theme/glyph-probe.ts": "88a3b6ba4f3249bf2147b29f2aa6fda8f59276853fa860fa88760d2a3e8d2105",
+    "src/theme/probe-font-data.ts": "7b11111cb4d5bd8c18de944d3f0d449f29270339e0b60b6544a072bc1c29c9fb",
+    "src/theme/readability.ts": "389eb6b576e7b1b08259e787b26cb3aa54049da15f0475326eafce7f7147c350",
+    "src/theme/fonts.ts": "b484566134a4e7af3fd4e1d77d7b8d289fc6971026541b8fdf857086d422b834",
+    "src/theme/types.ts": "5abfff7aafa0d9b39b1df223a02d06da7f94f67eacdfeacfc85be98083e965c9",
+    "src/engines/er-comment-branch-reflow.ts": "316c2bf10509f33f0b627cd721826a0f52653f4529725ee323b202b6ad60cd7d",
+    "src/engines/svg.ts": "8ea5e24b9ef139091af087a29b05899f818f894b0c57762a2fba1f86c83fa8d3",
+    "src/engines/class-reflow.ts": "e5dcda8f1c2b9c6fbaa6bd0de4c86236e0fb31dfce78ca86c112440eb946903c",
+    "src/engines/index.ts": "d75d0e9fd01be5fcae4f3584df3010a28d91903f667f76fdfeb3fb50289aaa4b",
+    "src/engines/er-reflow.ts": "7e016749580b3e9ddbcd0749becc9cbbdcb52e504c7d4398e60fee2827f65d06",
+    "src/engines/er-cell-padding.ts": "c4f6cbc9943a639f874d2509ce6a0ce96206bd98aa6ddcb50c7e5d1acc1df4a1",
+    "src/engines/presentation.ts": "c2b9198cbb452d0b32a3dbea742fe6ff5f1741ac774ae16e688df22e80616f87",
+    "src/engines/er-comment-branch-identity.ts": "3dc5f484925ff2792d295dc7686f6331ece9cefe185d92e15903e98d107fa635",
+    "src/engines/er-layout-paint.ts": "f5c629a3e9e826f903fbdb5dbc866d8533faa7d2e9c6837e6acf35fd2a108d32",
+    "src/engines/html-label.ts": "9e99dd7dfa2c3c3a996fe263c80fff8c4d436257b4110eefd399e2f8816a5d95",
+    "src/engines/native-paint.ts": "09e21aff128229b0354a77be748c90755dea5051585a8a8b8ce25ba31c3d00b0",
+    "src/engines/class-labels.ts": "cc9e09adf63a0bf123b44dd75114910848364ddecd669d005e13b6a1cc2bd91c",
+    "src/engines/official.ts": "c7133fcd824e1eedd384995823f5bf2a8da51a868fed2e1141d5c7affdef9a71",
+    "src/engines/journey-labels.ts": "1671edc3e2532b552ed322e74cb135145f60439ad568c94494d14679bca5c29d",
+    "src/engines/er-cycle-reflow.ts": "e2dd461013bee4d0b22a2d99176d4c146b0a0babfcf0f1d2c9e171104ac6d987",
+    "src/engines/source.ts": "e9bd059dee536762e547e035da4d4455c2ea9e83a5509806e684528a398dc329",
+    "src/engines/git-labels.ts": "ce4a5537a104ab5d3ce8979af46f7c148018d90a8434ea2f34ce99c9f9966fb5",
+    "src/engines/svg-geometry.ts": "805f774fb57d2d18b6a11510a4fe5f94022c512c5a7c48d174bcc40cd31243b5",
+    "src/engines/er-four-table-reflow.ts": "58e00a3dd9dc0992701d3828f092b440552f0a316fb5b085399beee9efa3c031",
+    "src/engines/timeline-labels.ts": "a10951831a7045b497f9049e24b88926ed814d16b401131d55919d9e6481c25c",
+    "src/engines/er-plain-branch-reflow.ts": "8d2e7985f61bd2a2e9ffc9aa671a5b10a34654dc286a7f8ca5d5291230dc27d1",
+    "src/engines/er-branch-reflow.ts": "5bbf02f4c2bf07060a8fb57e8213a7bb5dbc5426a4096c09262422686af3bc7d",
+    "src/engines/native-svg.ts": "596ecd7d14131de14c44238d09b005dfbe5286cf9bc3043de281609481f153c6",
+    "src/engines/gantt-labels.ts": "eaee461a2a003b777c013c56a2fecd651f5d274c1e19246a1ec240b11e77775e",
+    "src/engines/er-record-graph.ts": "a084ecd0199b826b76daf59582778a1cd4ee962642bb039a0a03706810cda315",
+    "src/engines/types.ts": "3f311d60bcf94572cfcb9a5edd4f69a76904013bef0d3dc2178715f1a2d0a40a"
+  },
+  "cases": {
+    "er-plain-branch-width-chromium-body-9": {
+      "scope": "local allocator decomposition, not release acceptance",
+      "paper": {
+        "widthPt": 334.48818897637796,
+        "heightPt": 510.23622047244095,
+        "plannedScale": 1
+      },
+      "nativeBodyPt": 9,
+      "actualPaintBodyPt": 8.999954073579497,
+      "available": 445.98425196850394,
+      "stroke": 1.3,
+      "pad": 8,
+      "gapParts": [
+        {
+          "floor": 88,
+          "caption": 119.91184463500977,
+          "markers": 73.99999999999989
+        }
+      ],
+      "gaps": [
+        119.91184463500977
+      ],
+      "minima": [
+        {
+          "name": "OPERATOR",
+          "minimumWidth": 356.1904296875,
+          "minimumHeight": 115.00043869018555,
+          "identifierWord": 346.1904296875,
+          "dominant": {
+            "kind": "identifier",
+            "text": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+            "width": 356.1904296875
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+              "width": 356.1904296875
+            },
+            {
+              "kind": "title",
+              "text": "OPERATOR",
+              "width": 71.09245300292969
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705413818359375
+            },
+            {
+              "kind": "identifier",
+              "text": "operatorIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "string FK",
+              "width": 60.73467540740967
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "AUDIT_EVENT",
+          "minimumWidth": 64.68437194824219,
+          "minimumHeight": 196.0004425048828,
+          "identifierWord": 54.68437194824219,
+          "dominant": {
+            "kind": "identifier",
+            "text": "operationRecordedAt",
+            "width": 64.68437194824219
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "operationRecordedAt",
+              "width": 64.68437194824219
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705413818359375
+            },
+            {
+              "kind": "identifier",
+              "text": "auditEventIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "datetime ",
+              "width": 58.75486755371094
+            },
+            {
+              "kind": "title",
+              "text": "AUDIT_EVENT",
+              "width": 51.41229248046875
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "DOCUMENT",
+          "minimumWidth": 75.96446228027344,
+          "minimumHeight": 163.6004409790039,
+          "identifierWord": 57.72039794921875,
+          "dominant": {
+            "kind": "title",
+            "text": "DOCUMENT",
+            "width": 75.96446228027344
+          },
+          "components": [
+            {
+              "kind": "title",
+              "text": "DOCUMENT",
+              "width": 75.96446228027344
+            },
+            {
+              "kind": "identifier",
+              "text": "documentIdentifier",
+              "width": 67.72039794921875
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705413818359375
+            },
+            {
+              "kind": "identifier",
+              "text": "currentRevisionNumber",
+              "width": 57.256317138671875
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            },
+            {
+              "kind": "type and key",
+              "text": "int ",
+              "width": 23.60623550415039
+            }
+          ]
+        }
+      ],
+      "rankMinimum": [
+        356.1904296875,
+        75.96446228027344
+      ],
+      "rankWord": [
+        346.1904296875,
+        57.72039794921875
+      ],
+      "markerWidths": [
+        {
+          "from": "OPERATOR",
+          "to": "AUDIT_EVENT",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            6.25,
+            6.249999999999886
+          ],
+          "width": 73.99999999999989
+        },
+        {
+          "from": "OPERATOR",
+          "to": "DOCUMENT",
+          "forward": 36.5,
+          "backward": 17,
+          "endpointGaps": [
+            6.25,
+            6.2499847412109375
+          ],
+          "width": 73.99998474121094
+        }
+      ],
+      "physical": {
+        "availablePt": 334.48818897637796,
+        "minimumRanksPt": 324.1161689758301,
+        "corridorPt": 89.93388347625734,
+        "outerAllowancePt": 15.75,
+        "requiredPt": 429.80005245208736,
+        "deficitPt": 95.31186347570943,
+        "identifierOnlyPt": 302.93312072753906,
+        "markerOnlyCorridorPt": 55.499999999999915,
+        "optimisticCurrentRecordsWithMarkerCorridorsPt": 395.36616897582996
+      },
+      "measuredGutters": {
+        "complete": true,
+        "minimumClearancePt": {
+          "left": 2.5124871788742165,
+          "right": 4.056799404814433,
+          "top": 2.5124852119310215,
+          "bottom": 2.512486463622188
+        },
+        "minimumTitleClearancePt": {
+          "left": 3.290046306112635,
+          "right": 3.290046306112635,
+          "top": 2.5124850331180038,
+          "bottom": 2.512486463622188
+        }
+      },
+      "minimumProbeGuttersPass": true,
+      "inputSVG": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/chromium/svg/long-word-A5-fixed-8-after.svg",
+      "inputSVGSHA256": "1a0a0817149ef1cb5f2219c46d0ebe6584ccd3b4f5eb69f2382c5e4381360f2f",
+      "inputReceipt": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/chromium/er-plain-branch-width-chromium.json",
+      "inputReceiptSHA256": "9628d9de4dbbab647cd6bc43d8ebb0e3f1c5e4c1ee2736ec5dfdc8a4f966d8f8",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    },
+    "er-plain-branch-width-chromium-body-8": {
+      "scope": "local allocator decomposition, not release acceptance",
+      "paper": {
+        "widthPt": 334.48818897637796,
+        "heightPt": 510.23622047244095,
+        "plannedScale": 0.8888888888888888
+      },
+      "nativeBodyPt": 9,
+      "actualPaintBodyPt": 7.999768946395564,
+      "available": 501.73228346456693,
+      "stroke": 1.3,
+      "pad": 8,
+      "gapParts": [
+        {
+          "floor": 88,
+          "caption": 119.91184463500977,
+          "markers": 73.99999999999989
+        }
+      ],
+      "gaps": [
+        119.91184463500977
+      ],
+      "minima": [
+        {
+          "name": "OPERATOR",
+          "minimumWidth": 356.1904296875,
+          "minimumHeight": 115.00043869018555,
+          "identifierWord": 346.1904296875,
+          "dominant": {
+            "kind": "identifier",
+            "text": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+            "width": 356.1904296875
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+              "width": 356.1904296875
+            },
+            {
+              "kind": "title",
+              "text": "OPERATOR",
+              "width": 71.09245300292969
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705413818359375
+            },
+            {
+              "kind": "identifier",
+              "text": "operatorIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "string FK",
+              "width": 60.73467540740967
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "AUDIT_EVENT",
+          "minimumWidth": 64.68437194824219,
+          "minimumHeight": 196.0004425048828,
+          "identifierWord": 54.68437194824219,
+          "dominant": {
+            "kind": "identifier",
+            "text": "operationRecordedAt",
+            "width": 64.68437194824219
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "operationRecordedAt",
+              "width": 64.68437194824219
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705413818359375
+            },
+            {
+              "kind": "identifier",
+              "text": "auditEventIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "datetime ",
+              "width": 58.75486755371094
+            },
+            {
+              "kind": "title",
+              "text": "AUDIT_EVENT",
+              "width": 51.41229248046875
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "DOCUMENT",
+          "minimumWidth": 75.96446228027344,
+          "minimumHeight": 163.6004409790039,
+          "identifierWord": 57.72039794921875,
+          "dominant": {
+            "kind": "title",
+            "text": "DOCUMENT",
+            "width": 75.96446228027344
+          },
+          "components": [
+            {
+              "kind": "title",
+              "text": "DOCUMENT",
+              "width": 75.96446228027344
+            },
+            {
+              "kind": "identifier",
+              "text": "documentIdentifier",
+              "width": 67.72039794921875
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705413818359375
+            },
+            {
+              "kind": "identifier",
+              "text": "currentRevisionNumber",
+              "width": 57.256317138671875
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            },
+            {
+              "kind": "type and key",
+              "text": "int ",
+              "width": 23.60623550415039
+            }
+          ]
+        }
+      ],
+      "rankMinimum": [
+        356.1904296875,
+        75.96446228027344
+      ],
+      "rankWord": [
+        346.1904296875,
+        57.72039794921875
+      ],
+      "markerWidths": [
+        {
+          "from": "OPERATOR",
+          "to": "AUDIT_EVENT",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            6.25,
+            6.249999999999886
+          ],
+          "width": 73.99999999999989
+        },
+        {
+          "from": "OPERATOR",
+          "to": "DOCUMENT",
+          "forward": 36.5,
+          "backward": 17,
+          "endpointGaps": [
+            6.25,
+            6.2499847412109375
+          ],
+          "width": 73.99998474121094
+        }
+      ],
+      "physical": {
+        "availablePt": 334.48818897637796,
+        "minimumRanksPt": 288.10326131184894,
+        "corridorPt": 79.94122975667318,
+        "outerAllowancePt": 14,
+        "requiredPt": 382.0444910685221,
+        "deficitPt": 47.556302092144165,
+        "identifierOnlyPt": 269.2738850911458,
+        "markerOnlyCorridorPt": 49.33333333333326,
+        "optimisticCurrentRecordsWithMarkerCorridorsPt": 351.4365946451822
+      },
+      "measuredGutters": {
+        "complete": true,
+        "minimumClearancePt": {
+          "left": 2.233268830868761,
+          "right": 3.599882801976131,
+          "top": 2.566378602209239,
+          "bottom": 1.9832188324875322
+        },
+        "minimumTitleClearancePt": {
+          "left": 2.924416064422795,
+          "right": 2.4543673847607668,
+          "top": 2.566377648562467,
+          "bottom": 1.9832213755456043
+        }
+      },
+      "minimumProbeGuttersPass": true,
+      "inputSVG": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/chromium/svg/long-word-A5-fixed-8-after.svg",
+      "inputSVGSHA256": "1a0a0817149ef1cb5f2219c46d0ebe6584ccd3b4f5eb69f2382c5e4381360f2f",
+      "inputReceipt": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/chromium/er-plain-branch-width-chromium.json",
+      "inputReceiptSHA256": "9628d9de4dbbab647cd6bc43d8ebb0e3f1c5e4c1ee2736ec5dfdc8a4f966d8f8",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    },
+    "er-rank-width-chromium-body-9": {
+      "scope": "local allocator decomposition, not release acceptance",
+      "paper": {
+        "widthPt": 334.48818897637796,
+        "heightPt": 510.23622047244095,
+        "plannedScale": 1
+      },
+      "nativeBodyPt": 9,
+      "actualPaintBodyPt": 8.999930246076342,
+      "available": 445.98425196850394,
+      "stroke": 1.3,
+      "pad": 8,
+      "gapParts": [
+        {
+          "floor": 64,
+          "caption": 61.233154296875,
+          "markers": 74.00003051757801
+        },
+        {
+          "floor": 64,
+          "caption": 71.62546157836914,
+          "markers": 73.99996948242176
+        }
+      ],
+      "gaps": [
+        74.00003051757801,
+        73.99996948242176
+      ],
+      "minima": [
+        {
+          "name": "ACCOUNT",
+          "minimumWidth": 305.4420471191406,
+          "minimumHeight": 115.00065803527832,
+          "identifierWord": 295.4420471191406,
+          "dominant": {
+            "kind": "identifier",
+            "text": "organizationidentifierwithoutanylegalwordboundary",
+            "width": 305.4420471191406
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "organizationidentifierwithoutanylegalwordboundary",
+              "width": 305.4420471191406
+            },
+            {
+              "kind": "title",
+              "text": "ACCOUNT",
+              "width": 65.12837219238281
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705538749694824
+            },
+            {
+              "kind": "identifier",
+              "text": "accountIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "string FK",
+              "width": 60.73479747772217
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "LEDGER",
+          "minimumWidth": 68.51239013671875,
+          "minimumHeight": 147.4006633758545,
+          "identifierWord": 58.51239013671875,
+          "dominant": {
+            "kind": "identifier",
+            "text": "reconciledAt",
+            "width": 68.51239013671875
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "reconciledAt",
+              "width": 68.51239013671875
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705538749694824
+            },
+            {
+              "kind": "identifier",
+              "text": "ledgerIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "datetime ",
+              "width": 58.755001068115234
+            },
+            {
+              "kind": "title",
+              "text": "LEDGER",
+              "width": 54.79632568359375
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "ARCHIVE",
+          "minimumWidth": 61.705538749694824,
+          "minimumHeight": 86.20039749145508,
+          "identifierWord": 51.252349853515625,
+          "dominant": {
+            "kind": "type and key",
+            "text": "string PK",
+            "width": 61.705538749694824
+          },
+          "components": [
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705538749694824
+            },
+            {
+              "kind": "identifier",
+              "text": "archiveIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "title",
+              "text": "ARCHIVE",
+              "width": 58.7923583984375
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "REVIEW",
+          "minimumWidth": 61.705538749694824,
+          "minimumHeight": 86.20039749145508,
+          "identifierWord": 51.252349853515625,
+          "dominant": {
+            "kind": "type and key",
+            "text": "string PK",
+            "width": 61.705538749694824
+          },
+          "components": [
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705538749694824
+            },
+            {
+              "kind": "identifier",
+              "text": "reviewIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "title",
+              "text": "REVIEW",
+              "width": 52.70831298828125
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        }
+      ],
+      "rankMinimum": [
+        305.4420471191406,
+        68.51239013671875,
+        61.705538749694824
+      ],
+      "rankWord": [
+        295.4420471191406,
+        58.51239013671875,
+        51.252349853515625
+      ],
+      "markerWidths": [
+        {
+          "from": "ACCOUNT",
+          "to": "LEDGER",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            6.25,
+            6.249999999999886
+          ],
+          "width": 73.99999999999989
+        },
+        {
+          "from": "ACCOUNT",
+          "to": "ARCHIVE",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            6.25,
+            6.250030517578011
+          ],
+          "width": 74.00003051757801
+        },
+        {
+          "from": "LEDGER",
+          "to": "REVIEW",
+          "forward": 36.5,
+          "backward": 17,
+          "endpointGaps": [
+            6.250000000000114,
+            6.249969482421648
+          ],
+          "width": 73.99996948242176
+        }
+      ],
+      "physical": {
+        "availablePt": 334.48818897637796,
+        "minimumRanksPt": 326.74498200416565,
+        "corridorPt": 110.99999999999983,
+        "outerAllowancePt": 15.75,
+        "requiredPt": 453.4949820041655,
+        "deficitPt": 119.00679302778752,
+        "identifierOnlyPt": 303.90509033203125,
+        "markerOnlyCorridorPt": 110.99999999999983,
+        "optimisticCurrentRecordsWithMarkerCorridorsPt": 453.4949820041655
+      },
+      "measuredGutters": {
+        "complete": true,
+        "minimumClearancePt": {
+          "left": 2.512480527029623,
+          "right": 2.512481242279733,
+          "top": 2.512480348217093,
+          "bottom": 2.5124812422798395
+        },
+        "minimumTitleClearancePt": {
+          "left": 4.376511222994536,
+          "right": 4.376511222994536,
+          "top": 2.5124790965292756,
+          "bottom": 2.5124805270296338
+        }
+      },
+      "minimumProbeGuttersPass": true,
+      "inputSVG": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/chromium/svg/long-word-A5-fixed-8-after.svg",
+      "inputSVGSHA256": "906c43b48e557bbeafe8135b5cf3ca4cc1a2f02fe04c8e122bda06d6bebbe89c",
+      "inputReceipt": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/chromium/er-rank-width-chromium.json",
+      "inputReceiptSHA256": "14d1c20bfa06d06a84affb418e0e463c644ca5997ac3e2a6b4157c3e9819a583",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    },
+    "er-rank-width-chromium-body-8": {
+      "scope": "local allocator decomposition, not release acceptance",
+      "paper": {
+        "widthPt": 334.48818897637796,
+        "heightPt": 510.23622047244095,
+        "plannedScale": 0.8888888888888888
+      },
+      "nativeBodyPt": 9,
+      "actualPaintBodyPt": 7.999600638977636,
+      "available": 501.73228346456693,
+      "stroke": 1.3,
+      "pad": 8,
+      "gapParts": [
+        {
+          "floor": 64,
+          "caption": 61.233154296875,
+          "markers": 74.00003051757801
+        },
+        {
+          "floor": 64,
+          "caption": 71.62546157836914,
+          "markers": 73.99996948242176
+        }
+      ],
+      "gaps": [
+        74.00003051757801,
+        73.99996948242176
+      ],
+      "minima": [
+        {
+          "name": "ACCOUNT",
+          "minimumWidth": 305.4420471191406,
+          "minimumHeight": 115.00065803527832,
+          "identifierWord": 295.4420471191406,
+          "dominant": {
+            "kind": "identifier",
+            "text": "organizationidentifierwithoutanylegalwordboundary",
+            "width": 305.4420471191406
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "organizationidentifierwithoutanylegalwordboundary",
+              "width": 305.4420471191406
+            },
+            {
+              "kind": "title",
+              "text": "ACCOUNT",
+              "width": 65.12837219238281
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705538749694824
+            },
+            {
+              "kind": "identifier",
+              "text": "accountIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "string FK",
+              "width": 60.73479747772217
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "LEDGER",
+          "minimumWidth": 68.51239013671875,
+          "minimumHeight": 147.4006633758545,
+          "identifierWord": 58.51239013671875,
+          "dominant": {
+            "kind": "identifier",
+            "text": "reconciledAt",
+            "width": 68.51239013671875
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "reconciledAt",
+              "width": 68.51239013671875
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705538749694824
+            },
+            {
+              "kind": "identifier",
+              "text": "ledgerIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "datetime ",
+              "width": 58.755001068115234
+            },
+            {
+              "kind": "title",
+              "text": "LEDGER",
+              "width": 54.79632568359375
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "ARCHIVE",
+          "minimumWidth": 61.705538749694824,
+          "minimumHeight": 86.20039749145508,
+          "identifierWord": 51.252349853515625,
+          "dominant": {
+            "kind": "type and key",
+            "text": "string PK",
+            "width": 61.705538749694824
+          },
+          "components": [
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705538749694824
+            },
+            {
+              "kind": "identifier",
+              "text": "archiveIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "title",
+              "text": "ARCHIVE",
+              "width": 58.7923583984375
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "REVIEW",
+          "minimumWidth": 61.705538749694824,
+          "minimumHeight": 86.20039749145508,
+          "identifierWord": 51.252349853515625,
+          "dominant": {
+            "kind": "type and key",
+            "text": "string PK",
+            "width": 61.705538749694824
+          },
+          "components": [
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.705538749694824
+            },
+            {
+              "kind": "identifier",
+              "text": "reviewIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "title",
+              "text": "REVIEW",
+              "width": 52.70831298828125
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        }
+      ],
+      "rankMinimum": [
+        305.4420471191406,
+        68.51239013671875,
+        61.705538749694824
+      ],
+      "rankWord": [
+        295.4420471191406,
+        58.51239013671875,
+        51.252349853515625
+      ],
+      "markerWidths": [
+        {
+          "from": "ACCOUNT",
+          "to": "LEDGER",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            6.25,
+            6.249999999999886
+          ],
+          "width": 73.99999999999989
+        },
+        {
+          "from": "ACCOUNT",
+          "to": "ARCHIVE",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            6.25,
+            6.250030517578011
+          ],
+          "width": 74.00003051757801
+        },
+        {
+          "from": "LEDGER",
+          "to": "REVIEW",
+          "forward": 36.5,
+          "backward": 17,
+          "endpointGaps": [
+            6.250000000000114,
+            6.249969482421648
+          ],
+          "width": 73.99996948242176
+        }
+      ],
+      "physical": {
+        "availablePt": 334.48818897637796,
+        "minimumRanksPt": 290.43998400370276,
+        "corridorPt": 98.66666666666652,
+        "outerAllowancePt": 14,
+        "requiredPt": 403.1066506703693,
+        "deficitPt": 68.61846169399135,
+        "identifierOnlyPt": 270.13785807291663,
+        "markerOnlyCorridorPt": 98.66666666666652,
+        "optimisticCurrentRecordsWithMarkerCorridorsPt": 403.1066506703693
+      },
+      "measuredGutters": {
+        "complete": true,
+        "minimumClearancePt": {
+          "left": 2.233221845047882,
+          "right": 2.314410444284806,
+          "top": 2.566160981630839,
+          "bottom": 1.9831370551555834
+        },
+        "minimumTitleClearancePt": {
+          "left": 3.890068147053017,
+          "right": 3.8704692109324013,
+          "top": 2.5661609021619567,
+          "bottom": 1.9831364194044196
+        }
+      },
+      "minimumProbeGuttersPass": true,
+      "inputSVG": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/chromium/svg/long-word-A5-fixed-8-after.svg",
+      "inputSVGSHA256": "906c43b48e557bbeafe8135b5cf3ca4cc1a2f02fe04c8e122bda06d6bebbe89c",
+      "inputReceipt": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/chromium/er-rank-width-chromium.json",
+      "inputReceiptSHA256": "14d1c20bfa06d06a84affb418e0e463c644ca5997ac3e2a6b4157c3e9819a583",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    },
+    "er-plain-branch-width-webkit-body-9": {
+      "scope": "local allocator decomposition, not release acceptance",
+      "paper": {
+        "widthPt": 334.48818897637796,
+        "heightPt": 510.23622047244095,
+        "plannedScale": 1
+      },
+      "nativeBodyPt": 9,
+      "actualPaintBodyPt": 9,
+      "available": 445.98425196850394,
+      "stroke": 1.3,
+      "pad": 8,
+      "gapParts": [
+        {
+          "floor": 88,
+          "caption": 119.525,
+          "markers": 61.5
+        }
+      ],
+      "gaps": [
+        119.525
+      ],
+      "minima": [
+        {
+          "name": "OPERATOR",
+          "minimumWidth": 356.19036865234375,
+          "minimumHeight": 115.03125,
+          "identifierWord": 346.19036865234375,
+          "dominant": {
+            "kind": "identifier",
+            "text": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+            "width": 356.19036865234375
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+              "width": 356.19036865234375
+            },
+            {
+              "kind": "title",
+              "text": "OPERATOR",
+              "width": 71.09245300292969
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "operatorIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "string FK",
+              "width": 60.3125
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "AUDIT_EVENT",
+          "minimumWidth": 64.68437194824219,
+          "minimumHeight": 196.046875,
+          "identifierWord": 54.68437194824219,
+          "dominant": {
+            "kind": "identifier",
+            "text": "operationRecordedAt",
+            "width": 64.68437194824219
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "operationRecordedAt",
+              "width": 64.68437194824219
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "auditEventIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "datetime ",
+              "width": 58.46875
+            },
+            {
+              "kind": "title",
+              "text": "AUDIT_EVENT",
+              "width": 51.41229248046875
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "DOCUMENT",
+          "minimumWidth": 75.96446228027344,
+          "minimumHeight": 163.640625,
+          "identifierWord": 57.72039794921875,
+          "dominant": {
+            "kind": "title",
+            "text": "DOCUMENT",
+            "width": 75.96446228027344
+          },
+          "components": [
+            {
+              "kind": "title",
+              "text": "DOCUMENT",
+              "width": 75.96446228027344
+            },
+            {
+              "kind": "identifier",
+              "text": "documentIdentifier",
+              "width": 67.72039794921875
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "currentRevisionNumber",
+              "width": 57.256317138671875
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            },
+            {
+              "kind": "type and key",
+              "text": "int ",
+              "width": 23.15625
+            }
+          ]
+        }
+      ],
+      "rankMinimum": [
+        356.19036865234375,
+        75.96446228027344
+      ],
+      "rankWord": [
+        346.19036865234375,
+        57.72039794921875
+      ],
+      "markerWidths": [
+        {
+          "from": "OPERATOR",
+          "to": "AUDIT_EVENT",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        },
+        {
+          "from": "OPERATOR",
+          "to": "DOCUMENT",
+          "forward": 36.5,
+          "backward": 17,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        }
+      ],
+      "physical": {
+        "availablePt": 334.48818897637796,
+        "minimumRanksPt": 324.1161231994629,
+        "corridorPt": 89.64375000000001,
+        "outerAllowancePt": 15.75,
+        "requiredPt": 429.50987319946285,
+        "deficitPt": 95.02168422308492,
+        "identifierOnlyPt": 302.9330749511719,
+        "markerOnlyCorridorPt": 46.125,
+        "optimisticCurrentRecordsWithMarkerCorridorsPt": 385.9911231994629
+      },
+      "measuredGutters": {
+        "complete": true,
+        "minimumClearancePt": {
+          "left": 2.5125,
+          "right": 4.002932739257812,
+          "top": 2.5125,
+          "bottom": 2.5125
+        },
+        "minimumTitleClearancePt": {
+          "left": 3.260892105102539,
+          "right": 3.260892105102539,
+          "top": 2.5125,
+          "bottom": 2.5125
+        }
+      },
+      "minimumProbeGuttersPass": true,
+      "inputSVG": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/webkit/svg/long-word-A5-fixed-8-after.svg",
+      "inputSVGSHA256": "38f966318c5313ab373f7cd22fc109374fb02b7cbb28cc7415dc1f1742ea14cd",
+      "inputReceipt": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/webkit/er-plain-branch-width-webkit.json",
+      "inputReceiptSHA256": "aec2882f2a2fa5e65e79f8db250d3216a8ac6593a4e7253fc848a081fda7ea4a",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    },
+    "er-plain-branch-width-webkit-body-8": {
+      "scope": "local allocator decomposition, not release acceptance",
+      "paper": {
+        "widthPt": 334.48818897637796,
+        "heightPt": 510.23622047244095,
+        "plannedScale": 0.8888888888888888
+      },
+      "nativeBodyPt": 9,
+      "actualPaintBodyPt": 7.999595796281326,
+      "available": 501.73228346456693,
+      "stroke": 1.3,
+      "pad": 8,
+      "gapParts": [
+        {
+          "floor": 88,
+          "caption": 119.525,
+          "markers": 61.5
+        }
+      ],
+      "gaps": [
+        119.525
+      ],
+      "minima": [
+        {
+          "name": "OPERATOR",
+          "minimumWidth": 356.19036865234375,
+          "minimumHeight": 115.03125,
+          "identifierWord": 346.19036865234375,
+          "dominant": {
+            "kind": "identifier",
+            "text": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+            "width": 356.19036865234375
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+              "width": 356.19036865234375
+            },
+            {
+              "kind": "title",
+              "text": "OPERATOR",
+              "width": 71.09245300292969
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "operatorIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "string FK",
+              "width": 60.3125
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "AUDIT_EVENT",
+          "minimumWidth": 64.68437194824219,
+          "minimumHeight": 196.046875,
+          "identifierWord": 54.68437194824219,
+          "dominant": {
+            "kind": "identifier",
+            "text": "operationRecordedAt",
+            "width": 64.68437194824219
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "operationRecordedAt",
+              "width": 64.68437194824219
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "auditEventIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "datetime ",
+              "width": 58.46875
+            },
+            {
+              "kind": "title",
+              "text": "AUDIT_EVENT",
+              "width": 51.41229248046875
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "DOCUMENT",
+          "minimumWidth": 75.96446228027344,
+          "minimumHeight": 163.640625,
+          "identifierWord": 57.72039794921875,
+          "dominant": {
+            "kind": "title",
+            "text": "DOCUMENT",
+            "width": 75.96446228027344
+          },
+          "components": [
+            {
+              "kind": "title",
+              "text": "DOCUMENT",
+              "width": 75.96446228027344
+            },
+            {
+              "kind": "identifier",
+              "text": "documentIdentifier",
+              "width": 67.72039794921875
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "currentRevisionNumber",
+              "width": 57.256317138671875
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            },
+            {
+              "kind": "type and key",
+              "text": "int ",
+              "width": 23.15625
+            }
+          ]
+        }
+      ],
+      "rankMinimum": [
+        356.19036865234375,
+        75.96446228027344
+      ],
+      "rankWord": [
+        346.19036865234375,
+        57.72039794921875
+      ],
+      "markerWidths": [
+        {
+          "from": "OPERATOR",
+          "to": "AUDIT_EVENT",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        },
+        {
+          "from": "OPERATOR",
+          "to": "DOCUMENT",
+          "forward": 36.5,
+          "backward": 17,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        }
+      ],
+      "physical": {
+        "availablePt": 334.48818897637796,
+        "minimumRanksPt": 288.10322062174475,
+        "corridorPt": 79.68333333333334,
+        "outerAllowancePt": 14,
+        "requiredPt": 381.7865539550781,
+        "deficitPt": 47.29836497870015,
+        "identifierOnlyPt": 269.27384440104163,
+        "markerOnlyCorridorPt": 41,
+        "optimisticCurrentRecordsWithMarkerCorridorsPt": 343.10322062174475
+      },
+      "measuredGutters": {
+        "complete": true,
+        "minimumClearancePt": {
+          "left": 2.2332204931284374,
+          "right": 3.59564961778022,
+          "top": 2.556120844280502,
+          "bottom": 1.9728169841350103
+        },
+        "minimumTitleClearancePt": {
+          "left": 2.898424308456095,
+          "right": 2.9400888698951015,
+          "top": 2.5561208442805126,
+          "bottom": 1.9728169841349996
+        }
+      },
+      "minimumProbeGuttersPass": false,
+      "inputSVG": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/webkit/svg/long-word-A5-fixed-8-after.svg",
+      "inputSVGSHA256": "38f966318c5313ab373f7cd22fc109374fb02b7cbb28cc7415dc1f1742ea14cd",
+      "inputReceipt": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-plain-branch-width/webkit/er-plain-branch-width-webkit.json",
+      "inputReceiptSHA256": "aec2882f2a2fa5e65e79f8db250d3216a8ac6593a4e7253fc848a081fda7ea4a",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    },
+    "er-rank-width-webkit-body-9": {
+      "scope": "local allocator decomposition, not release acceptance",
+      "paper": {
+        "widthPt": 334.48818897637796,
+        "heightPt": 510.23622047244095,
+        "plannedScale": 1
+      },
+      "nativeBodyPt": 9,
+      "actualPaintBodyPt": 9,
+      "available": 445.98425196850394,
+      "stroke": 1.3,
+      "pad": 8,
+      "gapParts": [
+        {
+          "floor": 64,
+          "caption": 60.84375,
+          "markers": 61.5
+        },
+        {
+          "floor": 64,
+          "caption": 71.6875,
+          "markers": 61.5
+        }
+      ],
+      "gaps": [
+        64,
+        71.6875
+      ],
+      "minima": [
+        {
+          "name": "ACCOUNT",
+          "minimumWidth": 305.4420471191406,
+          "minimumHeight": 115.03125,
+          "identifierWord": 295.4420471191406,
+          "dominant": {
+            "kind": "identifier",
+            "text": "organizationidentifierwithoutanylegalwordboundary",
+            "width": 305.4420471191406
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "organizationidentifierwithoutanylegalwordboundary",
+              "width": 305.4420471191406
+            },
+            {
+              "kind": "title",
+              "text": "ACCOUNT",
+              "width": 65.12837219238281
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "accountIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "string FK",
+              "width": 60.3125
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "LEDGER",
+          "minimumWidth": 68.51239013671875,
+          "minimumHeight": 147.4375,
+          "identifierWord": 58.51239013671875,
+          "dominant": {
+            "kind": "identifier",
+            "text": "reconciledAt",
+            "width": 68.51239013671875
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "reconciledAt",
+              "width": 68.51239013671875
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "ledgerIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "datetime ",
+              "width": 58.46875
+            },
+            {
+              "kind": "title",
+              "text": "LEDGER",
+              "width": 54.79632568359375
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "ARCHIVE",
+          "minimumWidth": 61.28125,
+          "minimumHeight": 86.21875,
+          "identifierWord": 51.252349853515625,
+          "dominant": {
+            "kind": "type and key",
+            "text": "string PK",
+            "width": 61.28125
+          },
+          "components": [
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "archiveIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "title",
+              "text": "ARCHIVE",
+              "width": 58.7923583984375
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "REVIEW",
+          "minimumWidth": 61.28125,
+          "minimumHeight": 86.21875,
+          "identifierWord": 51.252349853515625,
+          "dominant": {
+            "kind": "type and key",
+            "text": "string PK",
+            "width": 61.28125
+          },
+          "components": [
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "reviewIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "title",
+              "text": "REVIEW",
+              "width": 52.70831298828125
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        }
+      ],
+      "rankMinimum": [
+        305.4420471191406,
+        68.51239013671875,
+        61.28125
+      ],
+      "rankWord": [
+        295.4420471191406,
+        58.51239013671875,
+        51.252349853515625
+      ],
+      "markerWidths": [
+        {
+          "from": "ACCOUNT",
+          "to": "LEDGER",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        },
+        {
+          "from": "ACCOUNT",
+          "to": "ARCHIVE",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        },
+        {
+          "from": "LEDGER",
+          "to": "REVIEW",
+          "forward": 36.5,
+          "backward": 17,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        }
+      ],
+      "physical": {
+        "availablePt": 334.48818897637796,
+        "minimumRanksPt": 326.42676544189453,
+        "corridorPt": 101.765625,
+        "outerAllowancePt": 15.75,
+        "requiredPt": 443.94239044189453,
+        "deficitPt": 109.45420146551658,
+        "identifierOnlyPt": 303.90509033203125,
+        "markerOnlyCorridorPt": 92.25,
+        "optimisticCurrentRecordsWithMarkerCorridorsPt": 434.42676544189453
+      },
+      "measuredGutters": {
+        "complete": true,
+        "minimumClearancePt": {
+          "left": 2.5125,
+          "right": 2.5125,
+          "top": 2.5125,
+          "bottom": 2.5125
+        },
+        "minimumTitleClearancePt": {
+          "left": 4.194140624999999,
+          "right": 4.194140624999999,
+          "top": 2.5125,
+          "bottom": 2.5125
+        }
+      },
+      "minimumProbeGuttersPass": true,
+      "inputSVG": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/webkit/svg/long-word-A5-fixed-8-after.svg",
+      "inputSVGSHA256": "59e57d794d1bd02707b66c5a65b2c7d9e0db2fe8bbe2a109c1a5a535ef436a11",
+      "inputReceipt": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/webkit/er-rank-width-webkit.json",
+      "inputReceiptSHA256": "64f42f2bacd9a538aef4d6c9cbda23df84221b15e2c1c857a2778bf366156265",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    },
+    "er-rank-width-webkit-body-8": {
+      "scope": "local allocator decomposition, not release acceptance",
+      "paper": {
+        "widthPt": 334.48818897637796,
+        "heightPt": 510.23622047244095,
+        "plannedScale": 0.8888888888888888
+      },
+      "nativeBodyPt": 9,
+      "actualPaintBodyPt": 7.999931492772488,
+      "available": 501.73228346456693,
+      "stroke": 1.3,
+      "pad": 8,
+      "gapParts": [
+        {
+          "floor": 64,
+          "caption": 60.84375,
+          "markers": 61.5
+        },
+        {
+          "floor": 64,
+          "caption": 71.6875,
+          "markers": 61.5
+        }
+      ],
+      "gaps": [
+        64,
+        71.6875
+      ],
+      "minima": [
+        {
+          "name": "ACCOUNT",
+          "minimumWidth": 305.4420471191406,
+          "minimumHeight": 115.03125,
+          "identifierWord": 295.4420471191406,
+          "dominant": {
+            "kind": "identifier",
+            "text": "organizationidentifierwithoutanylegalwordboundary",
+            "width": 305.4420471191406
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "organizationidentifierwithoutanylegalwordboundary",
+              "width": 305.4420471191406
+            },
+            {
+              "kind": "title",
+              "text": "ACCOUNT",
+              "width": 65.12837219238281
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "accountIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "string FK",
+              "width": 60.3125
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "LEDGER",
+          "minimumWidth": 68.51239013671875,
+          "minimumHeight": 147.4375,
+          "identifierWord": 58.51239013671875,
+          "dominant": {
+            "kind": "identifier",
+            "text": "reconciledAt",
+            "width": 68.51239013671875
+          },
+          "components": [
+            {
+              "kind": "identifier",
+              "text": "reconciledAt",
+              "width": 68.51239013671875
+            },
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "ledgerIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "type and key",
+              "text": "datetime ",
+              "width": 58.46875
+            },
+            {
+              "kind": "title",
+              "text": "LEDGER",
+              "width": 54.79632568359375
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "ARCHIVE",
+          "minimumWidth": 61.28125,
+          "minimumHeight": 86.21875,
+          "identifierWord": 51.252349853515625,
+          "dominant": {
+            "kind": "type and key",
+            "text": "string PK",
+            "width": 61.28125
+          },
+          "components": [
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "archiveIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "title",
+              "text": "ARCHIVE",
+              "width": 58.7923583984375
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        },
+        {
+          "name": "REVIEW",
+          "minimumWidth": 61.28125,
+          "minimumHeight": 86.21875,
+          "identifierWord": 51.252349853515625,
+          "dominant": {
+            "kind": "type and key",
+            "text": "string PK",
+            "width": 61.28125
+          },
+          "components": [
+            {
+              "kind": "type and key",
+              "text": "string PK",
+              "width": 61.28125
+            },
+            {
+              "kind": "identifier",
+              "text": "reviewIdentifier",
+              "width": 61.252349853515625
+            },
+            {
+              "kind": "title",
+              "text": "REVIEW",
+              "width": 52.70831298828125
+            },
+            {
+              "kind": "fixed minimum",
+              "text": "",
+              "width": 48
+            }
+          ]
+        }
+      ],
+      "rankMinimum": [
+        305.4420471191406,
+        68.51239013671875,
+        61.28125
+      ],
+      "rankWord": [
+        295.4420471191406,
+        58.51239013671875,
+        51.252349853515625
+      ],
+      "markerWidths": [
+        {
+          "from": "ACCOUNT",
+          "to": "LEDGER",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        },
+        {
+          "from": "ACCOUNT",
+          "to": "ARCHIVE",
+          "forward": 17,
+          "backward": 36.5,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        },
+        {
+          "from": "LEDGER",
+          "to": "REVIEW",
+          "forward": 36.5,
+          "backward": 17,
+          "endpointGaps": [
+            0,
+            -0.0
+          ],
+          "width": 61.5
+        }
+      ],
+      "physical": {
+        "availablePt": 334.48818897637796,
+        "minimumRanksPt": 290.15712483723956,
+        "corridorPt": 90.45833333333333,
+        "outerAllowancePt": 14,
+        "requiredPt": 394.6154581705729,
+        "deficitPt": 60.12726919419496,
+        "identifierOnlyPt": 270.13785807291663,
+        "markerOnlyCorridorPt": 82,
+        "optimisticCurrentRecordsWithMarkerCorridorsPt": 386.15712483723956
+      },
+      "measuredGutters": {
+        "complete": true,
+        "minimumClearancePt": {
+          "left": 2.2333142083989252,
+          "right": 2.243730785863536,
+          "top": 2.5562281097999553,
+          "bottom": 1.9728997717852814
+        },
+        "minimumTitleClearancePt": {
+          "left": 3.7280930745615444,
+          "right": 3.7593428069552055,
+          "top": 2.556228109799934,
+          "bottom": 1.972899771785292
+        }
+      },
+      "minimumProbeGuttersPass": false,
+      "inputSVG": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/webkit/svg/long-word-A5-fixed-8-after.svg",
+      "inputSVGSHA256": "59e57d794d1bd02707b66c5a65b2c7d9e0db2fe8bbe2a109c1a5a535ef436a11",
+      "inputReceipt": "/workspace/scratch/3d05207f6543/cycle2/results/acceptance-rc40-v2/er-rank-width/webkit/er-rank-width-webkit.json",
+      "inputReceiptSHA256": "64f42f2bacd9a538aef4d6c9cbda23df84221b15e2c1c857a2778bf366156265",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    }
+  }
+}
