@@ -13,7 +13,8 @@ from sequence_header_contract import (JOINT_HEADER_OWNERS, validate_joint_header
                                       validate_joint_header_controls, validate_initial_owned_keyword_contact)
 from sequence_keyword_geometry import validate_keyword_geometry
 from sequence_critical_activation_receipts import (normalize_critical_frame_extension,
-                                                   same_critical_frame_measurement)
+                                                   same_critical_frame_measurement,
+                                                   validate_critical_frame_bevel_pair)
 from verify_rc24 import canonical_svg_signature, compare_sequence_semantics
 
 SAME_ROW_CONTROLS = {
@@ -41,6 +42,7 @@ ORDINARY_TAB_CONTROLS = {
     for kind in SAME_ROW_TAB_CONTROLS
 }
 TAB_POSITIVES = {"alt-six", "critical-wide", "opt-six", "break-six", "par-six", "nested-short", "nested-repeated", "sibling", "nested-four"}
+COMPACT_CRITICAL_CASE = "critical-narrow-control-sumikei-A5-auto"
 
 
 def tab_surroundings(root):
@@ -318,6 +320,47 @@ def joint_header_after_svg(name, pair, roots, require):
     return normalized
 
 
+def validate_compact_critical_tab(name, pair, roots, require):
+    """Admit only the A5 bevel repair; it has no condition-y normalization."""
+    require(name == COMPACT_CRITICAL_CASE and pair.get("request") ==
+            dict(paper="A5", paperFit="auto", theme="sumikei", plannedScale=1, appearance=None),
+            "Compact critical normalization is outside the admitted automatic A5 request")
+    require("shiftedHeaders" not in pair, "Compact critical repair cannot move a source condition")
+    before, after = pair["before"], pair["after"]
+    keywords = []
+    body = dict(widthPt=118 * 72 / 25.4, heightPt=180 * 72 / 25.4, plannedScale=1)
+    for phase in ("before", "after"):
+        row = pair[phase]
+        require(isinstance(row.get("criticalFrameGeometry"), dict)
+                and same_critical_frame_measurement(row["criticalFrameGeometry"], row.get("reopenedCriticalFrameGeometry")),
+                "Compact critical frame live and reopened geometry differ")
+        keywords.append(validate_keyword_geometry(roots[phase], row.get("keywordGeometry"), require))
+        measured = keywords[-1]
+        require(abs(measured["minimumFontPt"] - 9) < .01 and measured["minimumInsetPx"] >= 3.18
+                and abs(measured["minimumInsetPt"]-row["fragmentTabInsetPt"]) < .02,
+                "Compact critical tab changed its 9 pt type or keyword gutter")
+        require(same_json(row.get("paperBounds"), body) and row.get("fits") is True
+                and row["widthPt"] <= body["widthPt"] + .01 and row["heightPt"] <= body["heightPt"] + .01,
+                "Compact critical tab no longer fits its original A5 body")
+        selected = [trial.get("strategy") for trial in row["native"].get("trials", []) if trial.get("selected") is True]
+        require(row["native"].get("profile") == "compact" and selected == ["sequence-tab-padding"],
+                "Compact critical tab replaced its selected native candidate")
+    summary = validate_critical_frame_bevel_pair(roots["before"], roots["after"],
+        before["criticalFrameGeometry"], after["criticalFrameGeometry"], require)
+    require(same_json(summary, pair.get("criticalFrameExtension")), "Compact critical frame has a stale extension summary")
+    require(abs(keywords[0]["minimumInsetPx"]-keywords[1]["minimumInsetPx"]) < .001,
+            "Compact critical bevel changed its original keyword rectangle inset")
+    require(before["tabEventContacts"] == [["i8", 5, "activation", 0], ["i8", 6, "activation", 0]]
+            and after["tabEventContacts"] == [] and before["allCaptionContacts"] == after["allCaptionContacts"] == [],
+            "Compact critical tab did not clear exactly the owned activation contacts")
+    for field in ("widthPt", "heightPt", "minPaintPt", "fragmentTabInsetPt", "keywordSizePt"):
+        require(finite(before.get(field)) and finite(after.get(field)) and abs(before[field]-after[field]) < .001,
+                "Compact critical tab changed its physical placement: " + field)
+    for field in ("eventGeometry", "frameMembers", "actorRows", "fragmentRows", "blankRows", "providerCalls"):
+        require(same_json(before.get(field), after.get(field)), "Compact critical tab changed protected geometry or provider work: " + field)
+    return summary
+
+
 def validate_tabs(data, cases, roots, require, read):
     improvements = set()
     for name, pair in cases.items():
@@ -348,6 +391,7 @@ def validate_tabs(data, cases, roots, require, read):
         case_name = name.rsplit("-" + request["theme"] + "-", 1)[0]
         positive = case_name in TAB_POSITIVES
         joint = automatic and case_name in JOINT_HEADER_OWNERS and request["paper"] == "A4"
+        compact_critical = name == COMPACT_CRITICAL_CASE
         target = automatic and ((positive and (request["paper"] == "A4" or case_name == "nested-four")) or joint)
         if target:
             measured = validate_keyword_geometry(roots[name]["after"], after.get("keywordGeometry"), require)
@@ -374,7 +418,9 @@ def validate_tabs(data, cases, roots, require, read):
             else:
                 require(tab_surroundings(roots[name]["before"]) == tab_surroundings(roots[name]["after"]),
                         "Keyword repair changed saved content outside its tab geometry")
-        if not target:
+        if compact_critical:
+            validate_compact_critical_tab(name, pair, roots[name], require)
+        if not target and not compact_critical:
             require(isinstance(before.get("canonicalSHA256"), str) and before["canonicalSHA256"] == after.get("canonicalSHA256"),
                     "Protected keyword presentation changed")
     require(set(data.get("improved", [])) == improvements, "Keyword improvement list differs from measurements")

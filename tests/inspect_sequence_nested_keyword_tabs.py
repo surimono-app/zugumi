@@ -24,7 +24,8 @@ from sequence_keyword_measurement import KEYWORD_GEOMETRY
 from sequence_header_measurement import HEADER_GEOMETRY
 from sequence_critical_activation_measurement import CRITICAL_FRAME_GEOMETRY
 from sequence_critical_activation_receipts import (normalize_critical_frame_extension,
-                                                   same_critical_frame_measurement)
+                                                   same_critical_frame_measurement,
+                                                   validate_critical_frame_bevel_pair)
 from sequence_header_contract import JOINT_HEADER_OWNERS, validate_joint_header_pair
 from sequence_header_controls import JOINT_CONTROLS, JOINT_DIRECT, INITIAL_CONTACT_CONTROLS
 from verify_rc24 import compare_sequence_semantics
@@ -41,6 +42,7 @@ CASES = (
 )
 JOINT_TARGETS = set(JOINT_HEADER_OWNERS)
 CRITICAL_TARGET = "critical-narrow-control-sumikei-A4-auto"
+COMPACT_CRITICAL_TARGET = "critical-narrow-control-sumikei-A5-auto"
 # The existing tab probe already exports the identical native ink reader.
 CRITICAL_GEOMETRY = CRITICAL_FRAME_GEOMETRY.replace("ZugumiCriticalActivationProbe", "ZugumiSequenceKeywordTabProbe")
 CONTROLS = (
@@ -206,7 +208,7 @@ def run(args):
                         row["keywordSizePt"] = max(item["sizePt"] for item in row["textSizes"] if item["class"] == "labelText")
                         row["keywordGeometry"] = saved.evaluate(KEYWORD_GEOMETRY)
                         row["headerGeometry"] = saved.evaluate(HEADER_GEOMETRY)
-                        if key == CRITICAL_TARGET:
+                        if key in (CRITICAL_TARGET, COMPACT_CRITICAL_TARGET):
                             row["criticalFrameGeometry"] = page.evaluate(CRITICAL_GEOMETRY)
                             row["reopenedCriticalFrameGeometry"] = saved.evaluate(CRITICAL_GEOMETRY)
                         pair = cases.setdefault(key, {**manuscript, "sourceSHA256": sha256(manuscript["source"].encode()).hexdigest()})
@@ -271,7 +273,28 @@ def run(args):
                                         before["headerGeometry"], row["headerGeometry"], require)
                                 except ValueError as error:
                                     failures.append([key, "joint-header-saved-contract", str(error)])
-                        if not target:
+                        compact_critical = key == COMPACT_CRITICAL_TARGET
+                        if compact_critical:
+                            import xml.etree.ElementTree as ET
+                            def require(condition, reason):
+                                if not condition:
+                                    raise ValueError(reason)
+                            try:
+                                for observed in (before, row):
+                                    require(same_critical_frame_measurement(observed["criticalFrameGeometry"],
+                                        observed["reopenedCriticalFrameGeometry"]), "Compact critical live and reopened geometry differ")
+                                pair["criticalFrameExtension"] = validate_critical_frame_bevel_pair(
+                                    ET.fromstring((args.output / before["svgFile"]).read_text()), ET.fromstring(svg),
+                                    before["criticalFrameGeometry"], row["criticalFrameGeometry"], require)
+                            except ValueError as error:
+                                failures.append([key, "compact-critical-saved-contract", str(error)])
+                            check([list(contact) for contact in before["tabEventContacts"]] == [["i8", 5, "activation", 0], ["i8", 6, "activation", 0]]
+                                  and row["tabEventContacts"] == [], "compact-critical-activation-clearance")
+                            for field in ("widthPt", "heightPt", "minPaintPt", "fragmentTabInsetPt", "keywordSizePt"):
+                                check(abs(before[field]-row[field]) < .001, "compact-critical-unchanged-" + field)
+                            for field in ("eventGeometry", "providerCalls"):
+                                check(before[field] == row[field], "compact-critical-unchanged-" + field)
+                        if not target and not compact_critical:
                             check(before["canonicalSHA256"] == row["canonicalSHA256"], "protected-presentation-control")
             target = cases.get("nested-repeated-sumikei-A4-auto")
             if target:

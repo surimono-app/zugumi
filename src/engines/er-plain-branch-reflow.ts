@@ -19,6 +19,7 @@ function applyPlainBranch(
   svg: SVGSVGElement,
   paper: PaperInput,
   source: string,
+  mode: "long-hub" | "compound-key",
 ) {
   const graph = inspectErRecordGraph(
     svg,
@@ -40,6 +41,17 @@ function applyPlainBranch(
     side !== 1 ||
     tables.some((table) =>
       table.rows.some((row) => row[3].text.textContent !== ""),
+    )
+  )
+    return false;
+  if (
+    mode === "compound-key" &&
+    !tables.some((table) =>
+      table.rows.some((row) =>
+        /^(?:PK|FK|UK)(?:\s*,\s*(?:PK|FK|UK))+$/u.test(
+          row[2].text.textContent ?? "",
+        ),
+      ),
     )
   )
     return false;
@@ -117,10 +129,10 @@ function applyPlainBranch(
     throw Error("ER plain branch source, ownership or paint changed");
   const hub = tables[branch.hub];
   const leaves = branch.leaves.map((id) => tables[id]);
-  // Existing successful short-record layouts remain on their original path.
-  // Only a hub whose indivisible contents exceed an equal rank share enters
-  // this additional, source-bound allocation.
-  if (hub.width <= equalBudget + 0.05) return false;
+  // The ordinary entry only admits a long hub. A compound key may instead
+  // spend height after the complete column-layout attempt has refused; that
+  // separate entry cannot replace an already successful short-record layout.
+  if (mode === "long-hub" && hub.width <= equalBudget + 0.05) return false;
   const widths = allocateErPlainBranchWidths(
     [hub.width, Math.max(...leaves.map((table) => table.width))],
     available - gap - 21,
@@ -364,19 +376,20 @@ function applyPlainBranch(
   return true;
 }
 
-/** Stack a source-bound plain LR branch only when its long hub prevents an
- * equal rank allocation. Refused candidates restore the complete input SVG. */
+/** Stack a source-bound plain LR branch with a long hub, or a compound key
+ * after column-layout refusal. Refused candidates restore the complete SVG. */
 export function reflowErPlainBranch(
   svg: SVGSVGElement,
   paper: PaperInput,
   source: string,
+  mode: "long-hub" | "compound-key" = "long-hub",
 ) {
   const original = svg.innerHTML;
   const attributes = [...svg.attributes].map(
     (attribute) => attribute.cloneNode() as Attr,
   );
   try {
-    if (applyPlainBranch(svg, paper, source)) return true;
+    if (applyPlainBranch(svg, paper, source, mode)) return true;
   } catch {
     // This optional candidate must not leak mutations after any failed audit.
   }

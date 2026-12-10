@@ -13,7 +13,11 @@ paper background below an enlarged keyword tab when the unchanged header has
 room, and tries nonuniform widths for a bounded comment-free four-table LR
 continuation. An additional two-rank, three-table branch can keep its ordinary
 A4 type, and an eligible critical frame can clear its unchanged activation by
-using measured room to its left. RC39 remains accepted.
+using measured room to its left. A bounded A5 critical repair also lowers the
+keyword tab and frame top clear of the first marker while preserving the
+condition, its paper background and all event coordinates. A separate
+compound-key ER fallback spends height to retain ordinary or requested type on
+A5 after the ordinary column layout refuses. RC39 remains accepted.
 Exchange-1 focused results are not complete release acceptance.
 
 ## Candidate behavior
@@ -26,6 +30,7 @@ Exchange-1 focused results are not complete release acceptance.
 | Joint condition and keyword placement | [Design](sequence-joint-header-clearance.md); stay before the first event and nested frame |
 | Nonuniform ER rank widths | [Design](er-rank-width.md); retain A4 body type and authored LR direction |
 | Plain LR branch allocation | [Design](er-plain-branch-width.md); retain ordinary or requested type and the original relationship corridor |
+| Compound-key LR branch | [Design](er-compound-key-branch.md); fit A5 after column refusal while preserving complete keys and identifiers |
 | Critical frame and activation | [Design](sequence-critical-activation-clearance.md); preserve event positions and the frame's right boundary |
 | Authored-LR ER branches | [Design](er-comment-branch-fit.md); reflow only a supported wrapped candidate |
 | Focused measurements | [Current exchange-1 record](../evidence/rc40-implementation-20261210/README.md); selected drawings and build identities |
@@ -42,8 +47,8 @@ alternative presentation is impossible.
 
 ## Full gate prepared for exchange 2
 
-`scripts/reproduce_rc40.py` defines **82 ordered stages**: all 66 inherited RC39
-stages plus these eight families in Chromium and WebKit.
+`scripts/reproduce_rc40.py` defines **84 ordered stages**: all 66 inherited RC39
+stages plus these nine families in Chromium and WebKit.
 
 | New family | Public API conditions per engine | Direct controls per engine |
 | --- | ---: | ---: |
@@ -54,17 +59,20 @@ stages plus these eight families in Chromium and WebKit.
 | Authored-LR width limits | 12 | 0 |
 | Nonuniform ER rank widths | 22 | 26 |
 | Plain LR branch width | 24 | 28 |
-| Critical frame and activation | 19 | 34 |
+| Critical frame and activation | 24 | 71 |
+| Compound-key ER branch | 32 | 31 |
 
-The eight families contain 247 public requests and 460 direct controls per
-engine. The original six retain 204 public requests and 398 direct controls;
-the two incremental families add 43 public requests and 62 direct controls.
+The nine families contain 284 public requests and 528 direct or flow controls
+per engine. The original six retain 204 public requests and 398 direct controls;
+the three incremental families add 80 public requests and 130 controls.
 The same-row direct total includes 84 heading transactions, 38
 post-heading keyword transactions and 19 ordinary-keyword transactions. The
 nested-tab total includes 25 tab controls and 83 joint header controls. The
 branch total includes 32 two-leaf, 40 three-leaf, eight mixed-record and eleven
-mixed-table transactions. Older focused receipts keep their historical counts
-and cannot authorize this expanded contract.
+mixed-table transactions. The critical family separately verifies 34 A4 and
+37 compact A5 transactions. The compound-key family verifies 28 direct
+transactions and three full-adapter ordering controls. Older focused receipts
+keep their historical counts and cannot authorize this expanded contract.
 
 The inherited catalogue stages each render 360 manuscripts on A4 and A5:
 **1,440 total browser/paper conditions**. They use the accepted RC39 catalogue
@@ -79,8 +87,23 @@ the additional changes. Rebuild it in a separate clean checkout with Bun
 1.3.14 and its frozen dependency lock. Copy its four shipping JavaScript files
 to a separate read-only distribution and verify every hash against
 `CHECKPOINT_JS` in `scripts/reproduce_rc40.py`. Set
-`ZUGUMI_RC40_CHECKPOINT_DIST` to that directory. The unchanged fixed asset ZIP
-continues to contain RC29–RC38 only; it does not need a new upload.
+`ZUGUMI_RC40_CHECKPOINT_DIST` to that directory.
+
+The compound-key family additionally compares against public work commit
+`65378d1f1452d66067fae2e9f27baa8ddf956345`, with the separate role
+`rc40-pre-a5`. Rebuild that exact source with the same pinned toolchain and
+verify its four shipping files against `PRE_A5_JS`. Set
+`ZUGUMI_RC40_PRE_A5_DIST` to its separate distribution. The complete runner
+requires `--pre-a5-dist`; both focused tools require `--pre-a5`. Neither new
+input can substitute for the earlier checkpoint, accepted RC39, or RC29–RC38.
+The unchanged fixed asset ZIP continues to contain RC29–RC38 only; it does not
+need a new upload.
+
+The recovered 82-stage acceptance and 64-page review at `65378d1` remain
+historical evidence for that exact source and its recorded build hashes.
+Their original runners and receipts are retained under that commit. They do
+not authorize this expanded 84-stage source or its 72-page proof review; the
+current readers reject the old plan and source identities.
 
 Commit the reviewed source, run lint/type checking/Bun tests, build and audit
 the distribution, and execute the maintained
@@ -104,6 +127,7 @@ python scripts/package_runtime.py "$ZUGUMI_RESULTS/zugumi-runtime-rc40.zip"
 python scripts/reproduce_rc40.py \
   --previous-dist "$ZUGUMI_RC39_DIST" \
   --checkpoint-dist "$ZUGUMI_RC40_CHECKPOINT_DIST" \
+  --pre-a5-dist "$ZUGUMI_RC40_PRE_A5_DIST" \
   --previous-catalogue-dir "$ZUGUMI_SOURCE/evidence/rc39/acceptance-2" \
   --rc38-regression-dist "$ZUGUMI_ASSETS/baselines/rc38/dist" \
   --rc37-regression-dist "$ZUGUMI_ASSETS/baselines/rc37/dist" \
@@ -130,25 +154,28 @@ order regardless of CLI option order.
 The runtime archive is a temporary regression input, not a recurring delivery
 pack. One engine or `--only` can aid development but cannot produce complete
 acceptance. The report reader rejects incomplete or stale source-bound receipts.
-The report requires all eight families, including joint nested headers and
-nonuniform ER rank widths. Its specimen inventory determines the proof-page
+The report requires all nine families, including joint nested headers,
+nonuniform ER rank widths and the compound-key A5 fallback. Its specimen inventory determines the proof-page
 count: each paper contains one current page per specimen and drawing engine.
-The current sixteen specimens produce thirty-two pages per paper and
-sixty-four pages across A4 and A5.
+The current eighteen specimens produce thirty-six pages per paper and
+seventy-two pages across A4 and A5. The complete 72-page visual review belongs
+to exchange 2 and must use the final frozen renderer and current report.
 Inspect every generated PDF page before recording visual approval; generation
 does not establish inspection.
 
 ## First-exchange verification
 
-`scripts/run_rc40_focus.py` selects 32 related stages from the maintained
-82-stage plan. It includes the new rank-width, plain-branch and critical-frame
+`scripts/run_rc40_focus.py` selects 34 related stages from the maintained
+84-stage plan. It includes the new rank-width, plain-branch, compound-key and critical-frame
 comparisons plus the affected historical branch and four-table comparisons.
 The accepted, historical and unaccepted-checkpoint roles remain distinct.
 The catalogue is not selected.
 `scripts/verify_rc40_focus.py` independently requires the exact ordered focus,
 committed source, frozen build, all ten fixed historical inputs, saved output
-hashes, all four checkpoint shipping files and the additional joint header,
-plain-branch and critical-frame controls. Neither script authorizes
+hashes, all eight shipping files across both unaccepted checkpoints and the
+additional joint header, plain-branch, compound-key and compact critical-frame
+controls. Pass `--pre-a5 "$ZUGUMI_RC40_PRE_A5_DIST"` to both focused tools in
+addition to the existing `--checkpoint` input. Neither script authorizes
 complete release acceptance. Historical evidence and its earlier runners are
 retained unchanged.
 
@@ -162,3 +189,11 @@ before removing deployment files. The thirteen-file delivery pack is not part
 of this cycle. This first exchange does not update the shared Site; its current
 accepted renderer remains RC39. Native macOS and physical printing remain
 separate checks.
+
+The recovered Site preparation helpers still describe the historical
+82-stage / 64-page payload. Before exchange-2 deployment, update their exact
+acceptance and report identities, required family and baseline inventories,
+proof-page counts and archive route manifests for 84 stages / 72 pages.
+Rebuild the compact payload from the newly verified evidence, preserve existing
+public route bytes and content types, and rerun preview, production HTTP and
+browser checks. An old helper receipt is not current deployment evidence.

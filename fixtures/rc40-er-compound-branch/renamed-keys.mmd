@@ -1,0 +1,16 @@
+erDiagram
+ direction LR
+ DIRECTOR |o..o{ AUDIT_TRAIL : executes
+ DIRECTOR }o..o| ARTIFACT : targets
+ DIRECTOR {
+  string operatorIdentifier PK, UK
+  string organizationIdentifier FK
+ }
+ AUDIT_TRAIL {
+  string auditEventIdentifier PK
+  datetime operationRecordedAt
+ }
+ ARTIFACT {
+  string documentIdentifier PK
+  int currentRevisionNumber
+ }

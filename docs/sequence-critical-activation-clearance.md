@@ -1,25 +1,28 @@
 # Keep a critical frame keyword clear of its activation
 
-The narrow critical/option specimen has a readable, fitting A4 layout, but its
-keyword tab covers the activation of the first participant inside the frame.
+The narrow critical/option specimen has readable, fitting A4 and A5 layouts, but
+its keyword tab covers the activation of the first participant inside the frame.
 The activation begins before the frame and continues through both branches.
 Clearing the condition caption alone cannot expose that activation.
 
-The new bounded operation extends the frame into the unused space on its left
-and moves the tab and keyword by the same amount. The activation, participant
-columns, message times, conditions and frame's right edge stay in place. The
+The bounded operation extends the frame into the unused space on its left
+and moves the tab and keyword by the same amount. A5 also shortens only the
+unused sloping end of the tab and lowers the header below the preceding arrow.
+The activation, participant columns, message times, conditions and frame's right
+edge stay in place. The
 left neighbour remains outside the frame. This is an independent frame
 transaction; the existing keyword-padding and condition-y contracts remain
 unchanged.
 
 ## Eligible presentation
 
-The first supported request is
+The supported request is
 `fixtures/sequence-caption-cases/seq-caption-critical-six.mmd`, automatic print
-layout, the A4 portrait body with 15 mm margins, and planned scale 1. The native
+layout, A4 or A5 portrait with 15 mm margins, and planned scale 1. A4's native
 `compact` candidate must already fit without scaling and retain 16 px keyword
-type, approximately 12 physical points. The operation does not request another
-Mermaid render or introduce another candidate.
+type, approximately 12 physical points. A5's `sequence-tab-padding` candidate
+must fit at 12 px, approximately 9 physical points. The operation does not
+request another Mermaid render or introduce another candidate.
 
 The source must have six explicitly aliased participants, one critical/option
 frame, two conditions, six messages and one activation owned by the second
@@ -31,11 +34,11 @@ Authored HTML breaks, unsupported configuration, actor shapes and nested frames
 remain outside this operation.
 
 The public caller also preserves fixed layout, explicit appearance, explicit
-minimum type, required theme properties and nondefault planned scales. A5 and
-other body dimensions retain their existing output. Built-in and user themes
+minimum type, required theme properties and nondefault planned scales. Other
+body dimensions retain their existing output. Built-in and user themes
 share these geometry and presentation checks; no theme ID selects the repair.
 
-## Permitted geometry
+## A4 geometry
 
 The planner uses the complete stroke envelope. It moves the tab until its right
 ink edge is 2.25 native pixels to the left of the activation's left ink edge.
@@ -61,6 +64,35 @@ one for the polygon and one for the keyword. The production tab/event audit
 combines these into one source event identity. Both representations must become
 empty. Condition-caption clearance is measured separately and must remain empty.
 
+## A5 geometry
+
+A5 has too little horizontal space for the complete A4 translation. The compact
+planner uses the available gap while retaining the same 4 px lifeline and 2 px
+viewport gutters. It then shortens the tab's two rightmost polygon vertices by
+the minimum distance needed to leave 2.25 px beside the activation. The lower
+bevel vertex and the rectangular area containing the keyword keep their relative
+positions. At least 2.4 px of bevel must remain; a smaller remainder rejects the
+transaction.
+
+This horizontal change alone would expose the activation while leaving the tab
+against the preceding arrowhead. The A5 planner therefore lowers the header by
+the minimum distance required to leave 2.25 px below that marker's ink envelope.
+Only the tab, keyword, top horizontal rule and the top endpoints of the two
+vertical rules move down. The condition text and its paper patches do not move.
+Neither do the divider, lower frame edge, event labels, message lines, markers,
+activation or participant columns.
+
+The proposed header must still end at least 2.25 px before the first branch's
+event ink and divider. The upper rule must remain at least 2.25 px above every
+condition and its paper patch. The transaction rejects insufficient space. It
+does not move events or compress type to manufacture that space.
+
+Before modification, A5 must have exactly the source-owned activation and
+incoming-marker contacts. Both must be absent after modification. This stronger
+check is necessary because the older tab/event overlap count records the two
+activation overlaps but does not include marker paint. The complete paint audit
+also rejects any new contact with other graphics or arrowheads.
+
 ## Atomic mutation and candidate protection
 
 The helper captures the original complete SVG and namespaced root attributes.
@@ -72,7 +104,7 @@ computed paint, caption clearance and contact sets. A last markup check follows
 the final live measurement. Every refusal or fault restores the full original
 SVG, including namespaced root attributes.
 
-The public integration runs only inside the eligible compact candidate, after
+The public integration runs only inside the eligible candidate, after
 the existing keyword/condition operation. The focused receipt protects the
 selected native profile, provider parse/render counts, fit, physical dimensions
 and minimum type. A changed local collision score cannot silently select a
@@ -80,19 +112,22 @@ different smaller or wider candidate.
 
 ## Focused evidence contract
 
-`tests/inspect_sequence_critical_activation_clearance.py` renders 19 public
+`tests/inspect_sequence_critical_activation_clearance.py` renders 24 public
 requests per browser against the unaccepted RC40 checkpoint at source
 `4b1ca871fca5d8a34eb637a7e1d45376a435ac37`, core
 `0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df`.
 This checkpoint is a comparison input, not an accepted release. Its baseline
 role is `rc40-checkpoint` / `unaccepted-checkpoint`.
 
-The matrix contains the A4 improvement, A5, fixed and explicit-presentation
-controls, planned scales 0.75 and 1.25, and eight related source controls. Both
+The matrix contains both paper improvements, fixed and explicit-presentation
+controls on each paper, planned scales 0.75 and 1.25, and eight related source controls. Both
 A4 and A5 public outputs have before/after SVG and PNG files. The 34 direct
-controls exercise success, idempotence, source/owner/shape/paper refusal,
+controls on A4 and 37 on A5 exercise success, idempotence, source/owner/shape/paper refusal,
 insufficient space, a newly occupied gap, partial and ineffective writes,
 initial and final measurement faults, paint changes and namespace rollback.
+A5 additionally checks an insufficient bevel, a late bevel collapse, and an
+unauthorized keyword displacement. Required group type uses a valid 12 pt A4
+or 9 pt A5 control; unsupported required sizes remain diagnostic rejections.
 
 `scripts/sequence_critical_activation_receipts.py` independently rereads every
 saved SVG and binds the public source, request, candidate/checkpoint modules,
@@ -113,9 +148,13 @@ that identity; a future change to either source requires an explicit scope
 decision. The distinct authored-break, inline-activation and long-condition
 manuscripts each have an executed A4 protection control.
 
-The reader also exposes `normalize_critical_frame_extension`. The inherited
+The reader also exposes `normalize_critical_frame_extension` and
+`normalize_critical_frame_bevel_extension`. The inherited
 RC39 nested-keyword family first audits the final source-owned frame extension,
-then uses the returned copy with the existing condition-y reader. This permits
+then uses the returned copy with the existing condition-y reader. The A5 reader
+independently reconstructs the horizontal shift, bevel budget, minimum vertical
+shift, branch-event ceiling and unchanged conditions from the saved geometry.
+This permits
 the two independently audited transactions to compose without allowing an
 arbitrary moved border or relaxing the old surrounding-content comparison.
 
@@ -127,9 +166,8 @@ WKWebView PDFs and actual paper review.
 
 ## Remaining boundary
 
-The A5 candidate retains approximately 9 pt type and its existing two
-tab/activation contacts. Its unused horizontal gap is too small for this
-conservative frame extension. It remains a fitting, readable diagram, with no
-condition-caption contact. Extending this work to A5 requires a new placement
-decision and its own physical-type, participant-ownership and candidate
-selection evidence; the A4 transaction does not authorize it.
+This transaction covers the bounded six-participant, one-frame source shape.
+It does not generalize critical-frame movement to arbitrary participant counts,
+nested frames, authored HTML breaks or different body dimensions. A refusal
+preserves the complete preceding drawing. Broader coverage requires separate
+ownership, event-space, physical-type and candidate-selection evidence.

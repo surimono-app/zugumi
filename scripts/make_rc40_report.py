@@ -1,7 +1,7 @@
-"""Build the RC40 reader only from complete, frozen 82-stage acceptance.
+"""Build the RC40 reader only from complete, frozen 84-stage acceptance.
 
-Six comparison families retain RC39; two incremental families use the exact
-unaccepted RC40 checkpoint in addition to those retained tests. Representative
+Six comparison families retain RC39; three incremental families use two exact
+unaccepted RC40 checkpoints in addition to those retained tests. Representative
 drawings keep their accepted physical dimensions, and optional proof books use
 diagnostic pages for overflow. Focused exchange-one results cannot authorize a
 release reader. This producer and its dependencies must exist before acceptance
@@ -18,6 +18,7 @@ import shutil
 from browser_env import ROOT, write_json
 from er_rank_width_receipts import rank_width_conditions
 from er_plain_branch_receipts import plain_branch_conditions
+from er_compound_branch_receipts import compound_branch_conditions
 from sequence_critical_activation_receipts import critical_activation_conditions
 from make_rc28_report import font_css
 from make_rc33_report import STYLE, digest, finite, require, within
@@ -32,14 +33,15 @@ BASELINE_VERSION = release.BASELINE_VERSION
 BASELINE_CORE = release.BASELINE_CORE
 ENGINES = release.ENGINES
 PAPERS = ("A4", "A5")
-EXPECTED_STAGE_COUNT = 82
+EXPECTED_STAGE_COUNT = 84
 REPORT_FAMILIES = (*FEATURE_PRODUCERS, "er-rank-width", "er-plain-branch-width",
-                   "sequence-critical-activation-clearance")
+                   "sequence-critical-activation-clearance", "er-compound-branch")
 GENERATOR = "scripts/make_rc40_report.py"
 GENERATOR_DEPENDENCIES = (
     "scripts/reproduce_rc40.py", "scripts/verify_frozen_acceptance.py",
     "scripts/rc40_feature_conditions.py", "scripts/er_rank_width_receipts.py",
-    "scripts/er_plain_branch_receipts.py", "scripts/sequence_critical_activation_receipts.py", "scripts/release_proofs.py",
+    "scripts/er_plain_branch_receipts.py", "scripts/er_compound_branch_receipts.py",
+    "scripts/sequence_critical_activation_receipts.py", "scripts/release_proofs.py",
     "scripts/make_rc36_report.py", "scripts/make_rc33_report.py",
     "scripts/make_rc30_report.py", "scripts/make_rc28_report.py",
     "scripts/make_development_reader.py", "scripts/make_systems_fonts.py",
@@ -70,7 +72,7 @@ SPECS = (
     dict(id="joint-critical-narrow", family="sequence-nested-keyword-tabs", case="critical-narrow-control-sumikei-{paper}-auto",
          source="fixtures/sequence-caption-cases/seq-caption-critical-six.mmd",
          title="A narrow critical header keeps both its keyword and condition",
-         note="The condition can move within its existing A4 header when its complete text and background clear the wider critical tab before the first event. Event coordinates, frame ownership and physical type remain fixed. The saved A5 condition is reported independently."),
+         note="The supported A4 header may place its complete condition within the available header. A bounded A5 repair moves the keyword tab and frame top clear of the unchanged activation and first marker while preserving the existing condition and paper background. Event coordinates, frame ownership and physical type remain fixed; saved geometry is checked for each paper."),
     dict(id="joint-nested-caption", family="sequence-nested-keyword-tabs", case="nested-caption-control-sumikei-{paper}-auto",
          source="fixtures/sequence-caption-cases/seq-caption-nested-six.mmd",
          title="An existing nested caption retains its source ownership",
@@ -110,14 +112,23 @@ SPECS = (
     dict(id="critical-activation-clearance", family="sequence-critical-activation-clearance", case="critical-narrow-{paper}-auto",
          source="fixtures/sequence-caption-cases/seq-caption-critical-six.mmd",
          title="A critical frame can release room beside an unchanged activation",
-         note="An eligible A4 critical frame uses measured space to its left so that its keyword tab clears the existing activation. Its right boundary, condition, events, participants and physical type remain fixed. A5 and protected requests retain their preceding drawing. The comparison identifies the unaccepted RC40 checkpoint and reports remaining contacts separately."),
+         note="Eligible A4 and A5 critical frames use measured room beside the existing activation. The bounded A5 repair also lowers the keyword tab and frame top enough to clear the first message marker. The condition and its paper background remain unchanged, as do all events, participants, activation geometry, physical type, right boundary, dividers and frame bottom. Fixed and explicit-setting requests retain their preceding drawing; saved event contacts are reported separately."),
+    dict(id="compound-key-branch", family="er-compound-branch", case="compound-{paper}-auto-8",
+         source="fixtures/rc32-er-cases/branch-keys.mmd",
+         title="Compound keys can spend height to keep ordinary type on A5",
+         note="A source-owned three-table LR branch can stack its type and compound keys above each complete identifier after the ordinary column attempt refuses. A5 keeps ordinary approximately 9 pt body text, complete key roles, leaf order, marker geometry and measured gutters. A4 retains its preceding layout. The comparison uses the separate pre-A5 RC40 checkpoint."),
+    dict(id="compound-key-branch-floor10", family="er-compound-branch", case="compound-{paper}-auto-10",
+         source="fixtures/rc32-er-cases/branch-keys.mmd",
+         title="The compound-key A5 layout retains a requested 10 pt floor",
+         note="The same bounded fallback must fit both A5 dimensions at the separately requested 10 pt minimum. It preserves every source-owned field and relationship, and rejects insufficient room rather than reducing the type floor. A4, fixed layout and explicit settings retain their established behavior."),
 )
 
 
 def comparison_baseline(spec):
-    role = release.CHECKPOINT_ROLE if spec["family"] in release.CHECKPOINT_FAMILIES else "previous"
+    role = release.FOCUSED_BASELINES.get(spec["family"], "previous")
     baseline = release.stage_baseline(role, "unused")
-    label = "RC40 checkpoint (unaccepted)" if role == release.CHECKPOINT_ROLE else "RC39"
+    label = ("RC40 pre-A5 checkpoint (unaccepted)" if role == release.PRE_A5_ROLE else
+             "RC40 checkpoint (unaccepted)" if role == release.CHECKPOINT_ROLE else "RC39")
     return dict(label=label, **baseline)
 
 
@@ -135,19 +146,20 @@ def bind_report_source(receipt):
 def accepted_report_inputs(evidence):
     receipt = verify_acceptance(evidence, release=release)
     require(len(receipt["steps"]) == EXPECTED_STAGE_COUNT,
-            "The RC40 report requires all 82 accepted stages")
+            "The RC40 report requires all 84 accepted stages")
     require(isinstance(receipt.get("sourceCommit"), str)
             and re.fullmatch(r"[0-9a-f]{40}", receipt["sourceCommit"]),
             "The report requires the accepted source commit")
     families = {name for name, _ in release.NEW_FOCUSED_STAGES}
     require(families == set(REPORT_FAMILIES) == {spec["family"] for spec in SPECS},
-            "The report does not cover all eight RC40 families")
+            "The report does not cover all nine RC40 families")
     return receipt, bind_report_source(receipt)
 
 
 def selected_request(spec, paper):
     special = {"er-rank-width": rank_width_conditions,
                "er-plain-branch-width": plain_branch_conditions,
+               "er-compound-branch": compound_branch_conditions,
                "sequence-critical-activation-clearance": critical_activation_conditions}
     conditions = special[spec["family"]]() if spec["family"] in special else feature_conditions(spec["family"])
     source, request = conditions[spec["case"].format(paper=paper)]
@@ -255,7 +267,7 @@ def selected_measurements(spec, row):
                 and type(four) is int and count <= four <= len(tables),
                 "Saved rank-width allocation counts are incomplete or inconsistent")
         measured.update(rankWidthTables=count, fourTableLayoutTables=four)
-    elif family == "er-plain-branch-width":
+    elif family in ("er-plain-branch-width", "er-compound-branch"):
         measured.update(saved_er_gutters(row))
         count = row.get("plainBranchCount")
         tables = row.get("reopenedTables", {}).get("tables")
@@ -263,6 +275,8 @@ def selected_measurements(spec, row):
                 and type(count) is int and count in (0, 3),
                 "Saved three-table allocation counts are incomplete or inconsistent")
         measured.update(rankWidthTables=count, plainBranchTables=count)
+        if family == "er-compound-branch":
+            measured["compoundKeyTables"] = count
     elif family == "er-authored-width-limits":
         constraint = row.get("widthConstraint", {})
         require(constraint.get("status") in ("exceeds-page", "not-proven") and isinstance(constraint.get("model"), str),
@@ -328,7 +342,8 @@ def measurement_text(row):
     roles = values["minimumTypeByRolePt"]
     text = f'Type: body {roles["body"]:.3f} pt, heading {roles["heading"]:.3f} pt, relationship {roles["relationship"]:.3f} pt. '
     if "rankWidthTables" in values:
-        return text + (f'Rank-width allocation {values["rankWidthTables"]} tables; '
+        allocation = "Compound-key stacked allocation" if "compoundKeyTables" in values else "Rank-width allocation"
+        return text + (f'{allocation} {values["rankWidthTables"]} tables; '
                        f'saved vertical gutter {values["minimumVerticalClearancePt"]:.3f} pt; '
                        f'saved horizontal gutter {values["minimumHorizontalClearancePt"]:.3f} pt.')
     if "maximumCommentRows" in values:
@@ -351,7 +366,8 @@ def table(headers, rows):
 
 def focused_summary(evidence):
     control_groups = ("directControls", "tabDirectControls", "ordinaryTabDirectControls", "fanoutDirectControls",
-                      "mixedRowDirectControls", "mixedTableDirectControls", "jointDirectControls")
+                      "mixedRowDirectControls", "mixedTableDirectControls", "jointDirectControls",
+                      "directControlsCompact", "flowControls")
     return {engine: {family: dict(conditions=len(record["cases"]), directControls=sum(len(record.get(key, {})) for key in control_groups),
                                  receiptSHA256=digest(evidence / family / engine / f"{family}-{engine}.json"))
                     for family in REPORT_FAMILIES
@@ -422,15 +438,15 @@ def make_reader(evidence, output, receipt, selected, focused, proofs):
                   if proofs else "PDF proof books were not requested for this report. Saved SVGs retain their accepted physical dimensions.")
     body = f'''<main><p class="eyebrow">Zugumi · {VERSION} · MIT</p>
 <h1>Compact records and clearer sequences.<br>Preserved source and physical type.</h1>
-<p class="intro">RC40 integrates ER comment width with vertical layout, clears reduced-scale self calls under aligned headings, places supported nested keywords and conditions within their existing headers, and fits bounded authored-LR branches. Comment-free three- and four-table LR layouts can use nonuniform rank widths while preserving complete identifiers and physical type. A bounded critical frame can use room to its left while keeping activation and message positions fixed. Verified long-word width limits remain explicit. Every comparison is bound to complete frozen acceptance.</p>
+<p class="intro">RC40 integrates ER comment width with vertical layout, clears reduced-scale self calls under aligned headings, places supported nested keywords and conditions within their existing headers, and fits bounded authored-LR branches. Comment-free three- and four-table LR layouts can use nonuniform rank widths while preserving complete identifiers and physical type. A compound-key branch can stack complete records to fit A5 at ordinary or requested type. A bounded critical frame can use room beside an unchanged activation and lower its tab and frame top clear of the first marker while keeping its condition, background and event positions fixed. Verified long-word width limits remain explicit. Every comparison is bound to complete frozen acceptance.</p>
 <nav class="actions"><a href="https://github.com/surimono-app/zugumi">GitHub repository</a><a href="{source_url}/examples/browser.html">Browser example source</a>{links}<a href="{source_url}/docs/rc40-acceptance.md">Acceptance procedure</a></nav>
 <h2>Measured before and after</h2><p>Screen previews fit their columns. Downloadable SVGs keep the accepted sizes. {proof_note}</p>
 <form class="selectors" aria-label="Comparison view"><label>Paper <select id="paper"><option>A5</option><option>A4</option></select></label><label>Drawing engine <select id="engine"><option value="chromium">Chromium</option><option value="webkit">WebKit</option></select></label><span id="view-status" role="status" aria-live="polite"></span></form>
 <noscript><p>JavaScript is disabled; all comparisons remain visible.</p></noscript>{''.join(cards)}
-<h2>Eight focused comparison families</h2>{focus}
+<h2>Nine focused comparison families</h2>{focus}
 <p>Automatic, fixed and explicit-setting controls are distinct. Saved SVGs preserve complete identifiers, source ownership, marker paint and role-specific physical type. A refused candidate restores its input; passing an unchanged control is not counted as an improvement.</p>
 <h2>The unchanged 360-manuscript catalogue</h2>{catalogue}
-<p>The complete RC40 run contains {len(receipt['steps'])} stages: 66 retained stages and sixteen new focused stages. The catalogue covers 1,440 browser/paper conditions. Six new families and catalogue comparisons use RC39. Two incremental families additionally compare with the exact unaccepted RC40 checkpoint identified in each specimen; this checkpoint does not replace accepted release evidence. Inherited repairs retain their original RC29 through RC38 baselines.</p>
+<p>The complete RC40 run contains {len(receipt['steps'])} stages: 66 retained stages and eighteen new focused stages. The catalogue covers 1,440 browser/paper conditions. Six new families and catalogue comparisons use RC39. Three incremental families additionally compare with two exact unaccepted RC40 checkpoints identified in each specimen; neither checkpoint replaces accepted release evidence. Inherited repairs retain their original RC29 through RC38 baselines.</p>
 <h2>Remaining measured limits</h2>{remaining_controls(evidence)}
 <p>A fitting page does not prove zero contacts. Negative keyword insets and reported width bounds remain visible. The LR width bound applies to nonoverlapping authored ranks, the measured font and the specified type floor; it does not declare a branched or different layout impossible. The complete catalogue retains its measured diagnostics.</p>
 <p>Linux browser evidence and Chromium PDF conversion do not establish native macOS WKWebView or physical-printer acceptance.</p>

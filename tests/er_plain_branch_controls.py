@@ -18,7 +18,8 @@ NAMES = [
     'narrow-cell-gutter', 'late-measurement',
 ]
 
-SCRIPT = r'''({drawing, source, name}) => {
+SCRIPT = r'''({drawing, source, name, paperName = 'A4', probeName = 'ZugumiErPlainBranchProbe',
+  cardinalityFrom = 'OPERATOR ||--o{ AUDIT_EVENT', cardinalityTo = 'OPERATOR |o--o{ AUDIT_EVENT'}) => {
  document.body.innerHTML = drawing;
  const svg = document.querySelector('svg');
  const root = [...svg.children].find(g => g.localName === 'g' && /^scale\(/u.test(g.getAttribute('transform') || ''));
@@ -34,14 +35,18 @@ SCRIPT = r'''({drawing, source, name}) => {
  svg.querySelectorAll('rect[data-zg-role="paper"]').forEach(element => element.remove());
  if (name === 'missing-source') source = '';
  if (name === 'source-record') source = source.replace('operatorIdentifier', 'otherOperatorIdentifier');
- if (name === 'source-cardinality') source = source.replace('OPERATOR ||--o{ AUDIT_EVENT', 'OPERATOR |o--o{ AUDIT_EVENT');
+ if (name === 'source-cardinality') source = source.replace(cardinalityFrom, cardinalityTo);
  if (name === 'authored-comment') source = source.replace('operatorIdentifier PK', 'operatorIdentifier PK \"an authored comment\"');
  if (name === 'unknown-route') {
    const path = svg.querySelector('path.relationshipLine');
    path.setAttribute('d', path.getAttribute('d').replace(/^M/u, 'm'));
  }
  if (name === 'unknown-transform') svg.querySelector('g.node').setAttribute('transform', 'rotate(2)');
- if (name === 'unknown-marker') svg.querySelector('marker').remove();
+ if (name === 'unknown-marker') {
+   const path = svg.querySelector('path.relationshipLine');
+   const id = /^url\(#([^)]*)\)$/u.exec(path.getAttribute('marker-start'))[1];
+   svg.querySelector('[id="' + id + '"]').remove();
+ }
  if (name === 'namespace-final-write') svg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#preserved');
  const serialize = () => new XMLSerializer().serializeToString(svg);
  const attributes = () => [...svg.attributes].map(a => [a.name, a.value, a.namespaceURI]).sort();
@@ -109,9 +114,9 @@ SCRIPT = r'''({drawing, source, name}) => {
  };
  let accepted;
  try {
-   const paper = {...Zugumi.paperPreset('A4'), ...(name === 'width-limit' ? {widthPt: 200} : {}),
+   const paper = {...Zugumi.paperPreset(paperName), ...(name === 'width-limit' ? {widthPt: 200} : {}),
                  ...(name === 'height-limit' ? {heightPt: 30} : {})};
-   accepted = ZugumiErPlainBranchProbe(svg, paper, source);
+   accepted = globalThis[probeName](svg, paper, source);
  } finally {
    SVGGraphicsElement.prototype.getBBox = bbox;
    Element.prototype.setAttribute = set;
@@ -122,16 +127,19 @@ SCRIPT = r'''({drawing, source, name}) => {
    attributesRestored: JSON.stringify(beforeAttrs) === JSON.stringify(attributes()),
    restores, shapes, trips};
  if (name === 'positive') {
-   result.secondAccepted = ZugumiErPlainBranchProbe(svg, Zugumi.paperPreset('A4'), source);
+   result.secondAccepted = globalThis[probeName](svg, Zugumi.paperPreset(paperName), source);
    result.secondUnchanged = after === serialize();
  }
  return result;
 }'''
 
 
-def direct_controls(page, output, source, drawing):
+def direct_controls(page, output, source, drawing, *,
+                    probe_entry='tests/browser_er_plain_branch.ts', probe_name='ZugumiErPlainBranchProbe',
+                    paper='A4', cardinality_from='OPERATOR ||--o{ AUDIT_EVENT',
+                    cardinality_to='OPERATOR |o--o{ AUDIT_EVENT'):
     probe = output / 'er-plain-branch-probe.js'
-    subprocess.run(['bun', 'build', str(ROOT / 'tests/browser_er_plain_branch.ts'), '--target=browser',
+    subprocess.run(['bun', 'build', str(ROOT / probe_entry), '--target=browser',
                     '--format=iife', '--outfile=' + str(probe)], check=True, capture_output=True)
     local = Path(unquote(urlparse(page.url).path)).parent / probe.name
     local.write_bytes(probe.read_bytes())
@@ -140,17 +148,20 @@ def direct_controls(page, output, source, drawing):
     raw.write_text(drawing)
     results = {}
     for name in NAMES:
-        row = page.evaluate(SCRIPT, dict(drawing=drawing, source=source, name=name))
+        row = page.evaluate(SCRIPT, dict(drawing=drawing, source=source, name=name,
+                            paperName=paper, probeName=probe_name,
+                            cardinalityFrom=cardinality_from, cardinalityTo=cardinality_to))
+        summary = {key: value for key, value in row.items() if not key.endswith('SVG')}
         if name == 'positive':
-            assert row['accepted'] and not row['unchanged'] and row['restores'] == 0, (name, row)
-            assert row['shapes'] == 6, (name, row)
-            assert not row['secondAccepted'] and row['secondUnchanged'], (name, row)
+            assert row['accepted'] and not row['unchanged'] and row['restores'] == 0, (name, summary)
+            assert row['shapes'] == 6, (name, summary)
+            assert not row['secondAccepted'] and row['secondUnchanged'], (name, summary)
         else:
-            assert not row['accepted'] and row['unchanged'] and row['attributesRestored'], (name, row)
+            assert not row['accepted'] and row['unchanged'] and row['attributesRestored'], (name, summary)
             if name in NAMES[NAMES.index('first-content'):]:
-                assert row['trips'] == 1 and row['restores'] == 1, (name, row)
+                assert row['trips'] == 1 and row['restores'] == 1, (name, summary)
                 if name.startswith('first-'):
-                    assert row['shapes'] == 3, (name, row)
+                    assert row['shapes'] == 3, (name, summary)
         for phase in ('before', 'after'):
             value = row.pop(phase + 'SVG')
             path = output / f'plain-branch-control-{name}-{phase}.svg'
@@ -161,4 +172,6 @@ def direct_controls(page, output, source, drawing):
     return results, dict(probeFile=probe.name, probeSHA256=sha256(probe.read_bytes()).hexdigest(),
                          scriptSHA256=sha256(SCRIPT.encode()).hexdigest(),
                          rawSVGFile=raw.name, rawSVGSHA256=sha256(drawing.encode()).hexdigest(),
-                         sourceSHA256=sha256(source.encode()).hexdigest())
+                         sourceSHA256=sha256(source.encode()).hexdigest(),
+                         parameters=dict(paperName=paper, probeName=probe_name, probeEntry=probe_entry,
+                                         cardinalityFrom=cardinality_from, cardinalityTo=cardinality_to))

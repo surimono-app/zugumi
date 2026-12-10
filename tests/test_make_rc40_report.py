@@ -71,14 +71,14 @@ class FrozenReportTests(unittest.TestCase):
                 report.bind_report_source(dict(inputSHA256=hashes | {name: "0" * 64}))
 
     def test_complete_verification_uses_rc40_and_requires_the_full_plan_and_source_commit(self):
-        receipt = dict(steps=[{}] * 82, sourceCommit="1" * 40)
+        receipt = dict(steps=[{}] * 84, sourceCommit="1" * 40)
         with patch.object(report, "verify_acceptance", return_value=receipt) as verify, \
                 patch.object(report, "bind_report_source", return_value={}) as bind:
             self.assertEqual(report.accepted_report_inputs(Path("evidence")), (receipt, {}))
             verify.assert_called_once_with(Path("evidence"), release=report.release)
             bind.assert_called_once_with(receipt)
         for bad in (receipt | dict(steps=[{}] * 66), receipt | dict(steps=[{}] * 76),
-                    receipt | dict(steps=[{}] * 78), receipt | dict(steps=[{}] * 81), receipt | dict(steps=[{}] * 83),
+                    receipt | dict(steps=[{}] * 78), receipt | dict(steps=[{}] * 82), receipt | dict(steps=[{}] * 83),
                     receipt | dict(sourceCommit="main"), receipt | dict(sourceCommit=None)):
             with self.subTest(receipt=bad), patch.object(report, "verify_acceptance", return_value=bad), \
                     patch.object(report, "bind_report_source") as bind, self.assertRaises(ValueError):
@@ -86,7 +86,7 @@ class FrozenReportTests(unittest.TestCase):
             bind.assert_not_called()
 
     def test_full_stage_count_cannot_hide_an_omitted_family_or_representative(self):
-        receipt = dict(steps=[{}] * 82, sourceCommit="1" * 40)
+        receipt = dict(steps=[{}] * 84, sourceCommit="1" * 40)
         for family in report.REPORT_FAMILIES:
             incomplete_plan = tuple(stage for stage in report.release.NEW_FOCUSED_STAGES if stage[0] != family)
             incomplete_specs = tuple(spec for spec in report.SPECS if spec["family"] != family)
@@ -95,7 +95,7 @@ class FrozenReportTests(unittest.TestCase):
                 with self.subTest(family=family, omitted=name), patch.object(target, name, value), \
                         patch.object(report, "verify_acceptance", return_value=receipt), \
                         patch.object(report, "bind_report_source") as bind, \
-                        self.assertRaisesRegex(ValueError, "all eight"):
+                        self.assertRaisesRegex(ValueError, "all nine"):
                     report.accepted_report_inputs(Path("evidence"))
                 bind.assert_not_called()
 
@@ -113,7 +113,7 @@ class FrozenReportTests(unittest.TestCase):
             verify.assert_not_called()
 
     def test_reader_links_use_the_accepted_commit_and_local_receipt(self):
-        receipt = dict(steps=[{}] * 82, sourceCommit="a" * 40, coreSHA256="b" * 64)
+        receipt = dict(steps=[{}] * 84, sourceCommit="a" * 40, coreSHA256="b" * 64)
         comparison = dict(counts=dict(sharedDocuments=360, sharedConditions=720,
                                      retainedDiagnosticConditions=20), regressions=[], newPasses=[])
         with tempfile.TemporaryDirectory() as temp, \
@@ -128,8 +128,8 @@ class FrozenReportTests(unittest.TestCase):
         self.assertIn('href="' + prefix + '/examples/browser.html">Browser example source', html)
         self.assertIn('href="acceptance.json"', html)
         self.assertIn("PDF proof books were not requested", html)
-        self.assertIn("Eight focused comparison families", html)
-        self.assertIn("82 stages: 66 retained stages and sixteen new focused stages", html)
+        self.assertIn("Nine focused comparison families", html)
+        self.assertIn("84 stages: 66 retained stages and eighteen new focused stages", html)
         self.assertNotIn("/unused-evidence", html)
         self.assertNotIn("Offline playground", html)
 
@@ -153,10 +153,12 @@ class SelectedReportTests(unittest.TestCase):
         for spec in report.SPECS:
             with self.subTest(specimen=spec["id"]):
                 baseline = report.comparison_baseline(spec)
-                if spec["family"] in report.release.CHECKPOINT_FAMILIES:
+                if spec["family"] in report.release.FOCUSED_BASELINES:
+                    role = report.release.FOCUSED_BASELINES[spec["family"]]
+                    checkpoint = report.release.ADDITIONAL_BASELINES[role]
                     self.assertEqual(baseline["role"], "unaccepted-checkpoint")
-                    self.assertEqual(baseline["sourceCommit"], report.release.CHECKPOINT_COMMIT)
-                    self.assertEqual(baseline["coreSHA256"], report.release.CHECKPOINT_JS["zugumi.js"])
+                    self.assertEqual(baseline["sourceCommit"], checkpoint["sourceCommit"])
+                    self.assertEqual(baseline["coreSHA256"], checkpoint["javascriptSHA256"]["zugumi.js"])
                     self.assertIn("unaccepted", baseline["label"])
                     self.assertNotEqual(baseline["label"], "RC39")
                 else:
@@ -166,11 +168,13 @@ class SelectedReportTests(unittest.TestCase):
 
     def test_exact_representatives_cover_each_new_family_in_both_papers(self):
         self.assertEqual({spec["family"] for spec in report.SPECS}, set(report.REPORT_FAMILIES))
-        self.assertEqual(set(report.REPORT_FAMILIES), set(report.FEATURE_PRODUCERS) | {"er-rank-width", "er-plain-branch-width", "sequence-critical-activation-clearance"})
+        self.assertEqual(set(report.REPORT_FAMILIES), set(report.FEATURE_PRODUCERS) | {"er-rank-width", "er-plain-branch-width", "sequence-critical-activation-clearance", "er-compound-branch"})
         self.assertNotIn("er-rank-width", report.FEATURE_PRODUCERS)
-        self.assertEqual(len(report.SPECS), 16)
+        self.assertEqual(len(report.SPECS), 18)
         self.assertEqual({spec["case"] for spec in report.SPECS if spec["family"] == "er-rank-width"},
                          {"long-word-{paper}-auto-8", "long-word-{paper}-auto-10"})
+        self.assertEqual({spec["case"] for spec in report.SPECS if spec["family"] == "er-compound-branch"},
+                         {"compound-{paper}-auto-8", "compound-{paper}-auto-10"})
         self.assertLessEqual({name + "-sumikei-{paper}-auto" for name in
                              ("nested-triple-control", "critical-narrow-control", "nested-caption-control")},
                             {spec["case"] for spec in report.SPECS})
@@ -213,7 +217,7 @@ class SelectedReportTests(unittest.TestCase):
             lambda row: row["reopenedPadding"].update(complete=False),
         )
         for family, make_row in (("er-comment-density", er_row), ("er-rank-width", rank_row),
-                                ("er-plain-branch-width", plain_branch_row)):
+                                ("er-plain-branch-width", plain_branch_row), ("er-compound-branch", plain_branch_row)):
             for index, mutate in enumerate(mutations):
                 with self.subTest(family=family, mutation=index), self.assertRaises(ValueError):
                     row = make_row()
@@ -249,19 +253,30 @@ class SelectedReportTests(unittest.TestCase):
                 report.selected_measurements(dict(family="er-rank-width"), row)
 
     def test_three_table_allocation_requires_the_whole_branch(self):
-        for count in (0, 3):
-            _, measured = report.selected_measurements(dict(family="er-plain-branch-width"), plain_branch_row(count))
-            self.assertEqual(measured["plainBranchTables"], count)
-            self.assertEqual(measured["rankWidthTables"], count)
-            self.assertNotIn("widthConstraint", measured)
-        for mutate in (lambda row: row.pop("plainBranchCount"),
-                       lambda row: row.update(plainBranchCount=True),
-                       lambda row: row.update(plainBranchCount=2),
-                       lambda row: row["reopenedTables"]["tables"].pop()):
-            with self.assertRaisesRegex(ValueError, "three-table allocation"):
-                row = plain_branch_row()
-                mutate(row)
-                report.selected_measurements(dict(family="er-plain-branch-width"), row)
+        for family in ("er-plain-branch-width", "er-compound-branch"):
+            for count in (0, 3):
+                _, measured = report.selected_measurements(dict(family=family), plain_branch_row(count))
+                self.assertEqual(measured["plainBranchTables"], count)
+                self.assertEqual(measured["rankWidthTables"], count)
+                self.assertNotIn("widthConstraint", measured)
+                if family == "er-compound-branch":
+                    self.assertEqual(measured["compoundKeyTables"], count)
+                    self.assertIn(f"Compound-key stacked allocation {count} tables",
+                                  report.measurement_text(dict(measurements=measured)))
+            for mutate in (lambda row: row.pop("plainBranchCount"),
+                           lambda row: row.update(plainBranchCount=True),
+                           lambda row: row.update(plainBranchCount=2),
+                           lambda row: row["reopenedTables"]["tables"].pop()):
+                with self.subTest(family=family), self.assertRaisesRegex(ValueError, "three-table allocation"):
+                    row = plain_branch_row()
+                    mutate(row)
+                    report.selected_measurements(dict(family=family), row)
+
+    def test_critical_specimen_preserves_condition_and_background_on_both_papers(self):
+        spec = next(item for item in report.SPECS if item["id"] == "critical-activation-clearance")
+        self.assertIn("A4 and A5", spec["note"])
+        self.assertIn("condition and its paper background remain unchanged", spec["note"])
+        self.assertNotIn("A5 and protected requests retain", spec["note"])
 
     def test_critical_contact_count_remains_separate_from_caption_clearance(self):
         contacts = [dict(tab="critical", event="activation", kind="keyword"),
@@ -282,7 +297,9 @@ class SelectedReportTests(unittest.TestCase):
         def read(path):
             family = path.parent.parent.name
             return dict(cases={"a": {}, "b": {}}, directControls={"a": {}, "b": {}},
-                        jointDirectControls={"j1": {}, "j2": {}, "j3": {}} if family == "sequence-nested-keyword-tabs" else {})
+                        jointDirectControls={"j1": {}, "j2": {}, "j3": {}} if family == "sequence-nested-keyword-tabs" else {},
+                        flowControls={"f1": {}, "f2": {}, "f3": {}} if family == "er-compound-branch" else {},
+                        directControlsCompact={"c1": {}, "c2": {}} if family == "sequence-critical-activation-clearance" else {})
         with patch.object(report, "checked_json", side_effect=read), patch.object(report, "digest", return_value="a" * 64):
             focused = report.focused_summary(Path("evidence"))
         for engine in report.ENGINES:
@@ -290,6 +307,8 @@ class SelectedReportTests(unittest.TestCase):
             self.assertEqual(focused[engine]["er-rank-width"]["conditions"], 2)
             self.assertEqual(focused[engine]["er-rank-width"]["directControls"], 2)
             self.assertEqual(focused[engine]["sequence-nested-keyword-tabs"]["directControls"], 5)
+            self.assertEqual(focused[engine]["er-compound-branch"]["directControls"], 5)
+            self.assertEqual(focused[engine]["sequence-critical-activation-clearance"]["directControls"], 4)
 
     def test_saved_heading_rows_and_keyword_insets_must_match_live_values(self):
         headings = dict(applied=True, rows=[dict(lines=["Complete", "heading"])])

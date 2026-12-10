@@ -54,6 +54,11 @@ identifier, leaf rank, marker corridor and gutters exceed the available width.
 The extreme long-word chain is also an unchanged control. This change does not
 introduce arbitrary table counts, mirrored reflow or automatic direction changes.
 
+The separate [compound-key fallback](er-compound-key-branch.md) now handles an
+A5 branch whose short identifiers fit but whose compound key expands the column
+layout. It runs only after the ordinary column attempt refuses. The long-word
+A5 controls described above remain unchanged.
+
 ## Evidence contract
 
 `tests/inspect_er_plain_branch_width.py` declares 24 public conditions per
@@ -98,7 +103,9 @@ python tests/inspect_er_plain_branch_width.py --browser webkit \
 
 `scripts/er_plain_branch_receipts.py` independently checks the complete request
 matrix, source and bundle identities, saved XML, the stricter A4 geometry
-contract, protected drawings and the reached transaction controls. Its negative
+contract, protected drawings and the reached transaction controls. The exact
+`keys-A5` request additionally requires the compound-key geometry contract.
+Its negative
 unit tests reject stale path/transform measurements, false fit or font-size
 claims, altered identifiers, missing gutters and incomplete restoration.
 

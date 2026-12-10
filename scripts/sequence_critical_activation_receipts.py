@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 import math
 import re
+import struct
 import xml.etree.ElementTree as ET
 
 from rc37_receipts import same_json
@@ -28,6 +29,7 @@ CONTROL_NAMES = {
     "late-frame-paint", "late-marker-paint", "late-source-owner", "late-root-namespace", "namespace-write-failure",
     "late-final-audit",
 }
+COMPACT_CONTROL_NAMES = CONTROL_NAMES | {"insufficient-bevel", "late-bevel-collapse", "late-keyword-x"}
 MEASUREMENT_INPUTS = {
     TARGET_ALIAS,
     PRODUCER, "tests/sequence_critical_activation_measurement.py", "tests/sequence_critical_activation_controls.py",
@@ -58,18 +60,19 @@ def critical_activation_conditions():
         req = request(paper)
         req["appearance"] = {"paddingPt": 8}
         result[f"critical-narrow-{paper}-padding"] = (TARGET, req)
-    req = request()
-    req["appearance"] = {"rulePt": 1.5}
-    result["critical-narrow-A4-rule"] = (TARGET, req)
-    result["critical-narrow-A4-font-floor"] = (TARGET, request(minFontSizePt=10))
-    req = request()
-    req["theme"] = {"schemaVersion": 1, "id": "critical-frame-protected", "version": "1",
-                    "sizes": {"groupPt": 12}, "requiredProperties": ["sizes.groupPt"]}
-    result["critical-narrow-A4-required-type"] = (TARGET, req)
-    for scale in (.75, 1.25):
-        req = request()
-        req["plannedScale"] = scale
-        result[f"critical-narrow-A4-scale-{scale}"] = (TARGET, req)
+    for paper in ("A4", "A5"):
+        req = request(paper)
+        req["appearance"] = {"rulePt": 1.5}
+        result[f"critical-narrow-{paper}-rule"] = (TARGET, req)
+        result[f"critical-narrow-{paper}-font-floor"] = (TARGET, request(paper, minFontSizePt=10))
+        req = request(paper)
+        req["theme"] = {"schemaVersion": 1, "id": "critical-frame-protected", "version": "1",
+                        "sizes": {"groupPt": 9 if paper == "A5" else 12}, "requiredProperties": ["sizes.groupPt"]}
+        result[f"critical-narrow-{paper}-required-type"] = (TARGET, req)
+        for scale in (.75, 1.25):
+            req = request(paper)
+            req["plannedScale"] = scale
+            result[f"critical-narrow-{paper}-scale-{scale}"] = (TARGET, req)
     others = {
         "nested-triple": "fixtures/rc40-sequence-tab-cases/nested-triple.mmd",
         "nested-caption": "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd",
@@ -243,33 +246,90 @@ def normalize_critical_frame_extension(before, after, after_geometry, require):
     final saved geometry here, then pass the returned copy to the existing
     condition-y reader. No arbitrary border or tab movement is ignored.
     """
-    old_nodes, _, old_frame, old_lines, _, _, _, _, old_bounds = _critical_frame_parts(before, require)
-    nodes, _, frame, lines, tab, word, activation, lifelines, bounds = _critical_frame_parts(after, require)
+    return _normalize_critical_frame_change(before, after, after_geometry, require, bevel=False)
+
+
+def normalize_critical_frame_bevel_extension(before, after, after_geometry, require):
+    """Audit the compact tab's right bevel without changing its text rectangle.
+
+    The ordinary A4 transaction remains translation-only. The compact branch
+    requires the 12 px keyword, maximal available left displacement, and only
+    the minimum right-edge trim needed for the original activation clearance.
+    The complete header moves down just enough to clear the incoming arrow;
+    conditions, their paper patches and event coordinates remain unchanged.
+    """
+    return _normalize_critical_frame_change(before, after, after_geometry, require, bevel=True)
+
+
+def _normalize_critical_frame_change(before, after, after_geometry, require, *, bevel):
+    old_nodes, old_parents, old_frame, old_lines, old_tab, old_word, _, _, old_bounds = _critical_frame_parts(before, require)
+    nodes, parents, frame, lines, tab, word, activation, lifelines, bounds = _critical_frame_parts(after, require)
     validate_saved_keyword_tabs(after, require)
     measured = critical_frame_measurements(after, after_geometry, require)
     require(len(old_nodes) == len(nodes) and old_frame.get("data-id") == frame.get("data-id")
-            and all(close(a, b, .00001) for a, b in zip(old_bounds[1:], bounds[1:])),
+            and all(close(a, b, .00001) for a, b in zip(old_bounds[2 if bevel else 1:], bounds[2 if bevel else 1:])),
             "Critical extension changed its frame owner, right boundary or event times")
     shift = bounds[0] - old_bounds[0]
     require(math.isfinite(shift) and shift < -.04, "Critical frame did not extend left")
+    header_shift = bounds[1] - old_bounds[1] if bevel else 0
+    trim = 0
+    if bevel:
+        require(math.isfinite(header_shift) and header_shift > .04,
+                "Compact critical header did not clear the incoming arrow vertically")
+        old_points = [float(value) for value in re.split(r"[\s,]+", old_tab.get("points", "").strip())]
+        points = [float(value) for value in re.split(r"[\s,]+", tab.get("points", "").strip())]
+        old_shape, shape = tab_bounds(old_tab, require), tab_bounds(tab, require)
+        trim = old_shape[2] + shift - shape[2]
+        font_px = scalar(inherited(word, "font-size", parents, "16px"), require, "font size")
+        old_font_px = scalar(inherited(old_word, "font-size", old_parents, "16px"), require, "font size")
+        require(close(font_px, 12, .001) and close(old_font_px, 12, .001),
+                "Compact critical bevel requires the original 12 px keyword")
+        require(trim > .04 and shape[2] - shape[4] >= font_px * .2 - .0001,
+                "Compact critical bevel lost its minimum visible width")
+        require(len(old_points) == len(points) == 10 and all(close(current-old,
+                    shift - (trim if index in (2, 4) else 0) if index % 2 == 0 else header_shift, .00002)
+                    for index, (old, current) in enumerate(zip(old_points, points)))
+                and close(float(word.get("x"))-float(old_word.get("x")), shift, .00002)
+                and close(float(word.get("y"))-float(old_word.get("y")), header_shift, .00002),
+                "Compact critical bevel moved its text rectangle or keyword inset")
     changed = {}
+    vertical_changed = {}
     for old_line, line in zip(old_lines, lines):
         require(old_nodes.index(old_line) == nodes.index(line), "Critical extension reordered frame rules")
         for key in ("x1", "x2"):
             old = float(old_line.get(key))
             expected = old + shift if close(old, old_bounds[0], .00001) else old
             require(close(float(line.get(key)), expected, .00001), "Critical extension moved an unrelated border endpoint")
-        require(all(line.get(key) == old_line.get(key) for key in ("y1", "y2", "transform")),
-                "Critical extension changed a frame time or transform")
+        if bevel:
+            for key in ("y1", "y2"):
+                old_y = float(old_line.get(key))
+                expected = old_y + header_shift if close(old_y, old_bounds[1], .00001) else old_y
+                require(close(float(line.get(key)), expected, .00001),
+                        "Compact critical header changed an unrelated frame time")
+            require(line.get("transform") == old_line.get("transform"), "Compact critical header changed its time transform")
+            if any(close(float(old_line.get(key)), old_bounds[1], .00001) for key in ("y1", "y2")):
+                horizontal = close(float(old_line.get("y1")), float(old_line.get("y2")), .00001)
+                vertical_changed[nodes.index(line)] = (header_shift, header_shift if horizontal else 0)
+        else:
+            require(all(line.get(key) == old_line.get(key) for key in ("y1", "y2", "transform")),
+                    "Critical extension changed a frame time or transform")
         if close(float(old_line.get("x1")), old_bounds[0]) or close(float(old_line.get("x2")), old_bounds[0]):
             changed[nodes.index(line)] = (close(float(line.get("x1")), float(line.get("x2"))))
     require(len(changed) == 4, "Critical extension changed an incomplete border")
     changed[nodes.index(tab)] = changed[nodes.index(word)] = True
+    if bevel:
+        require(len(vertical_changed) == 3, "Compact critical header changed an incomplete upper frame")
+        vertical_changed[nodes.index(tab)] = vertical_changed[nodes.index(word)] = (header_shift, header_shift)
+    affected = set(changed) | set(vertical_changed)
     activation_box = measured[nodes.index(activation)]["inkBounds"]
     tab_box, word_box = [measured[nodes.index(node)]["inkBounds"] for node in (tab, word)]
     require(all(box["right"] <= activation_box["left"] - 2.25 + .04 for box in (tab_box, word_box)),
             "Critical keyword still covers activation ink or lost its required clearance")
     old_tab_boxes = [{**box, "left": box["left"]-shift, "right": box["right"]-shift} for box in (tab_box, word_box)]
+    old_tab_boxes[0]["right"] += trim
+    for box in old_tab_boxes:
+        box["top"] -= header_shift
+        box["bottom"] -= header_shift
     require(all(touches(box, activation_box) for box in old_tab_boxes), "Critical extension did not reproduce both owned activation contacts")
     old_members = {line.get("data-id") or line.get("name") for line in lifelines if old_bounds[0] < float(line.get("x1")) < old_bounds[2]}
     members = {line.get("data-id") or line.get("name") for line in lifelines if bounds[0] < float(line.get("x1")) < bounds[2]}
@@ -279,13 +339,33 @@ def normalize_critical_frame_extension(before, after, after_geometry, require):
     left_rule = next(line for line in lines if close(float(line.get("x1")), bounds[0]) and close(float(line.get("x2")), bounds[0]))
     require(measured[nodes.index(left_rule)]["inkBounds"]["left"] >= measured[nodes.index(preceding[0])]["inkBounds"]["right"] + 4 - .04,
             "Critical extension lost the preceding lifeline gutter")
+    view = [float(value) for value in re.split(r"[\s,]+", after.get("viewBox", "").strip())]
+    require(len(view) == 4 and all(math.isfinite(value) for value in view),
+            "Critical extension has an invalid viewport")
+    if bevel:
+        old_left_ink = measured[nodes.index(left_rule)]["inkBounds"]["left"] - shift
+        preceding_right = measured[nodes.index(preceding[0])]["inkBounds"]["right"]
+        available_shift = max(preceding_right + 4 - old_left_ink,
+                              view[0] + 2 - old_left_ink, view[0] + 2 - old_tab_boxes[0]["left"])
+        clearance_limit = activation_box["left"] - 2.25
+        ordinary_shift = clearance_limit - max(box["right"] for box in old_tab_boxes)
+        require(close(shift, available_shift, .0001) and ordinary_shift < available_shift - .04
+                and close(trim, old_tab_boxes[0]["right"] + shift - clearance_limit, .0001),
+                "Compact critical bevel is not the minimum trim at the available left boundary")
+        _validate_compact_header_interval(nodes, parents, frame, lines, tab, word, old_bounds,
+                                         measured, after_geometry["markers"], header_shift, require)
     virtual = {index: dict(row["inkBounds"]) for index, row in measured.items()}
     for index, move_right in changed.items():
         virtual[index]["left"] -= shift
         if move_right:
             virtual[index]["right"] -= shift
+        if index == nodes.index(tab):
+            virtual[index]["right"] += trim
+    for index, (top_shift, bottom_shift) in vertical_changed.items():
+        virtual[index]["top"] -= top_shift
+        virtual[index]["bottom"] -= bottom_shift
     markers = after_geometry["markers"]
-    for index in changed:
+    for index in affected:
         for other in measured:
             if index != other:
                 require(not touches(measured[index]["inkBounds"], measured[other]["inkBounds"])
@@ -293,9 +373,8 @@ def normalize_critical_frame_extension(before, after, after_geometry, require):
         for marker in markers:
             require(not touches(measured[index]["inkBounds"], marker["inkBounds"])
                     or touches(virtual[index], marker["inkBounds"]), "Critical extension introduced a marker contact")
-    view = [float(value) for value in re.split(r"[\s,]+", after.get("viewBox", "").strip())]
     require(len(view) == 4 and all(math.isfinite(value) for value in view)
-            and all(measured[index]["inkBounds"]["left"] >= view[0] + 2 - .04 for index in changed),
+            and all(measured[index]["inkBounds"]["left"] >= view[0] + 2 - .04 for index in affected),
             "Critical extension escaped its existing viewport")
     normalized = deepcopy(after)
     copy_nodes = list(normalized.iter())[1:]
@@ -303,27 +382,104 @@ def normalize_critical_frame_extension(before, after, after_geometry, require):
         copy = copy_nodes[nodes.index(line)]
         for key in ("x1", "x2"):
             copy.set(key, old_line.get(key))
+        if bevel:
+            for key in ("y1", "y2"):
+                copy.set(key, old_line.get(key))
     points = [float(value) for value in re.split(r"[\s,]+", tab.get("points").strip())]
-    copy_nodes[nodes.index(tab)].set("points", " ".join(str(value-shift if index % 2 == 0 else value) for index, value in enumerate(points)))
+    copy_nodes[nodes.index(tab)].set("points", " ".join(str(value-shift + (trim if index in (2, 4) else 0)
+        if index % 2 == 0 else value-header_shift) for index, value in enumerate(points)))
     copy_nodes[nodes.index(word)].set("x", str(float(word.get("x"))-shift))
-    return normalized, dict(frame=frame.get("data-id"), shiftPx=shift, clearedActivationContacts=2,
-                            activationClearancePx=activation_box["left"]-max(tab_box["right"], word_box["right"]))
+    if bevel:
+        copy_nodes[nodes.index(word)].set("y", str(float(word.get("y"))-header_shift))
+    summary = dict(frame=frame.get("data-id"), shiftPx=shift, clearedActivationContacts=2,
+                   activationClearancePx=activation_box["left"]-max(tab_box["right"], word_box["right"]))
+    if bevel:
+        retained = [marker for marker in markers if any(touches(box, marker["inkBounds"]) for box in (tab_box, word_box))]
+        require(retained == [], "Compact critical header still covers marker ink")
+        summary.update(bevelTrimPx=trim, remainingBevelPx=tab_bounds(tab, require)[2]-tab_bounds(tab, require)[4],
+                       retainedMarkerContacts=0, headerShiftPx=header_shift)
+    return normalized, summary
+
+
+def _validate_compact_header_interval(nodes, parents, frame, lines, tab, word, old_bounds,
+                                      measured, markers, header_shift, require):
+    """Reconstruct the incoming arrow and first branch from the saved scene."""
+    events = [node for node in nodes if node.get("data-et") == "message"]
+    require(events and all(node.tag == SVG + "line" for node in events),
+            "Compact critical header has an unknown event inventory")
+    incoming = [marker for marker in markers if marker["index"] == nodes.index(events[0]) and marker["end"] == "marker-end"]
+    require(len(incoming) == 1, "Compact critical header has no single incoming arrow marker")
+    tab_box = measured[nodes.index(tab)]["inkBounds"]
+    horizontal_before = {**tab_box, "top": tab_box["top"]-header_shift, "bottom": tab_box["bottom"]-header_shift}
+    require(touches(horizontal_before, incoming[0]["inkBounds"])
+            and close(header_shift, incoming[0]["inkBounds"]["bottom"] + 2.25 - horizontal_before["top"], .0001),
+            "Compact critical header did not use the minimum incoming-arrow clearance")
+    horizontal = [node for node in lines if close(float(node.get("y1")), float(node.get("y2")), .00001)]
+    require(len(horizontal) == 3, "Compact critical header has an unknown branch divider")
+    top_rule, divider, bottom_rule = sorted(horizontal, key=lambda node: float(node.get("y1")))
+    branch_end = float(divider.get("y1"))
+    owned = [node for node in events if old_bounds[1] < float(node.get("y1")) < branch_end]
+    require(owned and float(events[0].get("y1")) < old_bounds[1],
+            "Compact critical header did not retain its preceding arrow and first branch")
+    limits = [measured[nodes.index(node)]["inkBounds"]["top"] for node in (divider, bottom_rule)]
+    for event in owned:
+        index = nodes.index(event)
+        limits.append(measured[index]["inkBounds"]["top"])
+        siblings = list(parents[event])
+        position = siblings.index(event) - 1
+        labels = []
+        while position >= 0 and "messageText" in siblings[position].get("class", "").split():
+            labels.append(siblings[position])
+            position -= 1
+        require(labels, "Compact critical header lost a first-branch event label")
+        limits.extend(measured[nodes.index(node)]["inkBounds"]["top"] for node in labels)
+        limits.extend(marker["inkBounds"]["top"] for marker in markers if marker["index"] == index)
+    captions = [node for node in frame.iter() if set(node.get("class", "").split()) & {"loopText", "sectionTitle"}]
+    require(captions, "Compact critical header has no source conditions")
+    caption_members = list(captions)
+    for condition in captions:
+        siblings = list(parents[condition])
+        position = siblings.index(condition)
+        patch = siblings[position-1] if position else None
+        if patch is not None and patch.get("data-zg-sequence-caption-background") is not None:
+            require(patch.tag == SVG + "rect" and patch.get("data-zg-sequence-caption-background") == "paper"
+                    and parents[patch] is frame, "Compact critical header has an unknown condition paper patch")
+            caption_members.append(patch)
+    condition_top = min(measured[nodes.index(node)]["inkBounds"]["top"] for node in caption_members)
+    require(tab_box["bottom"] <= min(limits) - 2.25 + .04
+            and measured[nodes.index(top_rule)]["inkBounds"]["bottom"] <= condition_top - 2.25 + .04,
+            "Compact critical header crossed its unchanged first branch or condition interval")
 
 
 def validate_critical_frame_pair(before, after, before_geometry, after_geometry, require):
+    return _validate_critical_frame_pair(before, after, before_geometry, after_geometry, require, bevel=False)
+
+
+def validate_critical_frame_bevel_pair(before, after, before_geometry, after_geometry, require):
+    """Bind the compact bevel change to every original glyph and saved member."""
+    return _validate_critical_frame_pair(before, after, before_geometry, after_geometry, require, bevel=True)
+
+
+def _validate_critical_frame_pair(before, after, before_geometry, after_geometry, require, *, bevel):
     old = critical_frame_measurements(before, before_geometry, require)
-    normalized, summary = normalize_critical_frame_extension(before, after, after_geometry, require)
+    normalizer = normalize_critical_frame_bevel_extension if bevel else normalize_critical_frame_extension
+    normalized, summary = normalizer(before, after, after_geometry, require)
     old_nodes, _, _, old_lines, old_tab, old_word, _, _, old_bounds = _critical_frame_parts(before, require)
     nodes, _, _, lines, tab, word, _, _, _ = _critical_frame_parts(after, require)
     copy_nodes = list(normalized.iter())[1:]
     old_points = [float(value) for value in re.split(r"[\s,]+", old_tab.get("points").strip())]
     points = [float(value) for value in re.split(r"[\s,]+", tab.get("points").strip())]
-    require(len(points) == len(old_points) and all(close(current-old, summary["shiftPx"] if index % 2 == 0 else 0, .00002)
+    trim = summary.get("bevelTrimPx", 0)
+    header_shift = summary.get("headerShiftPx", 0)
+    require(len(points) == len(old_points) and all(close(current-old,
+            summary["shiftPx"] - (trim if index in (2, 4) else 0) if index % 2 == 0 else header_shift, .00002)
             for index, (old, current) in enumerate(zip(old_points, points)))
             and close(float(word.get("x"))-float(old_word.get("x")), summary["shiftPx"], .00002),
             "Critical extension resized its tab or displaced the keyword independently")
     copy_nodes[nodes.index(tab)].set("points", old_tab.get("points"))
     copy_nodes[nodes.index(word)].set("x", old_word.get("x"))
+    if bevel:
+        copy_nodes[nodes.index(word)].set("y", old_word.get("y"))
     require(canonical_svg_signature(ET.tostring(before, encoding="unicode")) ==
             canonical_svg_signature(ET.tostring(normalized, encoding="unicode")),
             "Critical extension changed saved content outside its declared x transaction")
@@ -340,10 +496,18 @@ def validate_critical_frame_pair(before, after, before_geometry, after_geometry,
         if node in (old_tab, old_word):
             expected_box["left"] += summary["shiftPx"]
             expected_box["right"] += summary["shiftPx"]
+            if node is old_tab:
+                expected_box["right"] -= trim
+            expected_box["top"] += header_shift
+            expected_box["bottom"] += header_shift
         elif node in old_lines and (close(float(node.get("x1")), old_bounds[0]) or close(float(node.get("x2")), old_bounds[0])):
             expected_box["left"] += summary["shiftPx"]
             if close(float(node.get("x1")), float(node.get("x2"))):
                 expected_box["right"] += summary["shiftPx"]
+        if bevel and node in old_lines and any(close(float(node.get(key)), old_bounds[1], .00001) for key in ("y1", "y2")):
+            expected_box["top"] += header_shift
+            if close(float(node.get("y1")), float(node.get("y2")), .00001):
+                expected_box["bottom"] += header_shift
         require(all(close(current[index]["inkBounds"][key], value) for key, value in expected_box.items()),
                 "Critical extension changed unrelated measured glyph, event or frame geometry")
     return summary
@@ -355,7 +519,7 @@ def _control_source(source, kind):
     return source.replace(*changes[kind], 1) if kind in changes else source
 
 
-def validate_critical_control_input(public_before, available_after, control_before, paper, target_paper, kind, require):
+def validate_critical_control_input(public_before, available_after, control_before, paper, target_paper, kind, require, *, compact=False):
     """Admit only the declared setup mutation of the measured public target."""
     expected = deepcopy(available_after if kind == "idempotent" else public_before)
     expected_paper = {**target_paper, **({"widthPt": 200} if kind == "paper-width" else
@@ -391,9 +555,20 @@ def validate_critical_control_input(public_before, available_after, control_befo
     elif kind == "occupied-gap":
         tab = next(node for node in nodes if has(node, "labelBox"))
         top = tab_bounds(tab, require)[1]
-        ET.SubElement(expected, SVG + "rect", dict(x="60", y=number_text(top-2), width="20", height="5", fill="#000"))
+        ET.SubElement(expected, SVG + "rect", dict(x="24" if compact else "60", y=number_text(top+10 if compact else top-2), width="20", height="5", fill="#000"))
     elif kind == "small-keyword":
-        next(node for node in nodes if has(node, "labelText")).set("font-size", "12px")
+        next(node for node in nodes if has(node, "labelText")).set("font-size", "16px" if compact else "12px")
+    elif kind == "insufficient-bevel":
+        require(compact, "The translation-only critical control has no bevel mutation")
+        tab = next(node for node in nodes if has(node, "labelBox"))
+        points = [float(value) for value in re.split(r"[\s,]+", tab.get("points", "").strip())]
+        require(len(points) == 10, "Compact critical control has an unknown tab")
+        # SVGPointList exposes each coordinate as a 32-bit float. The browser
+        # control copies every point before changing the two bevel vertices;
+        # reconstruct that exact conversion instead of relaxing SVG equality.
+        points = [struct.unpack("!f", struct.pack("!f", value))[0] for value in points]
+        points[2] = points[4] = points[6] + 1
+        tab.set("points", " ".join(number_text(value) for value in points))
     elif kind == "namespace-write-failure":
         expected.set("{urn:zugumi-critical-control}state", "retain")
     require(canonical_svg_signature(ET.tostring(expected, encoding="unicode")) ==
@@ -402,11 +577,19 @@ def validate_critical_control_input(public_before, available_after, control_befo
 
 
 def validate_critical_activation_controls(data, cases, public_roots, require, read):
-    controls = data.get("directControls")
-    require(isinstance(controls, dict) and set(controls) == CONTROL_NAMES, "Critical-frame direct matrix is incomplete")
-    source = cases["critical-narrow-A4-auto"]["source"]
+    for compact in (False, True):
+        _validate_critical_activation_controls(data, cases, public_roots, require, read, compact=compact)
+
+
+def _validate_critical_activation_controls(data, cases, public_roots, require, read, *, compact):
+    field = "directControlsCompact" if compact else "directControls"
+    target = "critical-narrow-A5-auto" if compact else "critical-narrow-A4-auto"
+    names = COMPACT_CONTROL_NAMES if compact else CONTROL_NAMES
+    controls = data.get(field)
+    require(isinstance(controls, dict) and set(controls) == names, "Critical-frame direct matrix is incomplete: " + field)
+    source = cases[target]["source"]
     available_after = None
-    for kind in ["available", *sorted(CONTROL_NAMES - {"available"})]:
+    for kind in ["available", *sorted(names - {"available"})]:
         row = controls[kind]
         expected_source = _control_source(source, kind)
         require(isinstance(row, dict) and row.get("kind") == kind and row.get("passed") is True
@@ -429,15 +612,26 @@ def validate_critical_activation_controls(data, cases, public_roots, require, re
         roots = {phase: read(row.get(phase + "SVGFile"), row.get(phase + "SVGSHA256")) for phase in ("before", "after")}
         if kind == "available":
             available_after = roots["after"]
-        validate_critical_control_input(public_roots["critical-narrow-A4-auto"]["before"], available_after,
-            roots["before"], row.get("paper"), cases["critical-narrow-A4-auto"]["before"]["paperBounds"], kind, require)
+        validate_critical_control_input(public_roots[target]["before"], available_after,
+            roots["before"], row.get("paper"), cases[target]["before"]["paperBounds"], kind, require, compact=compact)
         require((row["beforeSVGSHA256"] == row["afterSVGSHA256"]) is row["unchanged"],
                 "Critical-frame saved rollback differs from its reported outcome")
         if kind == "available":
-            validate_critical_frame_pair(roots["before"], roots["after"], row.get("inputGeometry"), row.get("criticalFrameGeometry"), require)
+            validator = validate_critical_frame_bevel_pair if compact else validate_critical_frame_pair
+            summary = validator(roots["before"], roots["after"], row.get("inputGeometry"), row.get("criticalFrameGeometry"), require)
             keyword = validate_keyword_geometry(roots["after"], row.get("keywordGeometry"), require)
-            require(keyword["minimumInsetPx"] >= 3.18 and row.get("tabs", {}).get("ink", {}).get("contacts") == [],
-                    "Critical-frame direct result lost keyword or activation clearance")
+            contacts = row.get("tabs", {}).get("ink", {}).get("contacts")
+            require(keyword["minimumInsetPx"] >= 3.18 and isinstance(contacts, list),
+                    "Critical-frame direct result lost keyword or contact measurements")
+            if compact:
+                require(contacts == [] and summary["retainedMarkerContacts"] == 0,
+                        "Compact critical direct result retained marker or activation contact")
+                original_keyword = validate_keyword_geometry(roots["before"], row.get("inputKeywordGeometry"), require)
+                require(close(original_keyword["minimumInsetPx"], keyword["minimumInsetPx"], .001)
+                        and close(original_keyword["minimumFontPt"], keyword["minimumFontPt"], .001),
+                        "Compact critical control changed the original keyword inset or type")
+            else:
+                require(contacts == [], "Critical-frame direct result lost activation clearance")
         if kind == "namespace-write-failure":
             require(roots["before"].get("{urn:zugumi-critical-control}state") == "retain"
                     and roots["after"].get("{urn:zugumi-critical-control}state") == "retain",
@@ -533,18 +727,21 @@ def validate_critical_activation_data(data, identities, require, read):
                     "Critical-frame reopened keyword inset differs")
             if name in ("critical-narrow-A4-auto", "critical-narrow-A5-auto"):
                 read(row.get("pngFile"), row.get("pngSHA256"), svg=False)
-        target = name == "critical-narrow-A4-auto"
+        target = name in ("critical-narrow-A4-auto", "critical-narrow-A5-auto")
         require(pair.get("improved") is target and pair.get("changed") is target, "Critical-frame changed its declared target set")
         if not target:
             require(before["canonicalSHA256"] == after["canonicalSHA256"], "Protected critical-frame presentation changed")
             continue
+        compact = name == "critical-narrow-A5-auto"
+        minimum_font_pt = 9 if compact else 12
         for phase in ("before", "after"):
             _saved_source_text(roots[name][phase], pair["source"], require)
             measured = validate_keyword_geometry(roots[name][phase], pair[phase].get("keywordGeometry"), require)
-            require(measured["minimumFontPt"] >= 11.99 and measured["minimumInsetPx"] >= 3.18
+            require(measured["minimumFontPt"] >= minimum_font_pt - .01 and measured["minimumInsetPx"] >= 3.18
                     and close(measured["minimumInsetPt"], pair[phase]["fragmentTabInsetPt"], .02),
                     "Critical-frame type or keyword gutter changed")
-        summary = validate_critical_frame_pair(roots[name]["before"], roots[name]["after"],
+        validator = validate_critical_frame_bevel_pair if compact else validate_critical_frame_pair
+        summary = validator(roots[name]["before"], roots[name]["after"],
             before.get("criticalFrameGeometry"), after.get("criticalFrameGeometry"), require)
         require(same_json(summary, pair.get("frameExtension")), "Critical-frame extension summary is stale")
         require(before["tabEventContacts"] == [["i8", 5, "activation", 0], ["i8", 6, "activation", 0]]
@@ -552,16 +749,20 @@ def validate_critical_activation_data(data, identities, require, read):
                 "Critical-frame activation clearance was not reproduced independently of caption clearance")
         require(before["fits"] is after["fits"] is True and before["native"].get("profile") == after["native"].get("profile") == "compact"
                 and same_json(before["providerCalls"], after["providerCalls"]), "Critical-frame changed the selected public candidate or render budget")
-        body = dict(widthPt=180 * 72 / 25.4, heightPt=267 * 72 / 25.4, plannedScale=1)
+        body = dict(widthPt=(118 if compact else 180) * 72 / 25.4,
+                    heightPt=(180 if compact else 267) * 72 / 25.4, plannedScale=1)
         for row in (before, after):
             require(same_json(row.get("paperBounds"), body) and row["widthPt"] <= body["widthPt"] + .01
-                    and row["heightPt"] <= body["heightPt"] + .01 and row["minPaintPt"] >= 11.99,
-                    "Critical-frame output exceeds its declared A4 body or lost physical type")
+                    and row["heightPt"] <= body["heightPt"] + .01 and row["minPaintPt"] >= minimum_font_pt - .01,
+                    "Critical-frame output exceeds its declared paper body or lost physical type")
+            if compact:
+                selected = [trial.get("strategy") for trial in row["native"].get("trials", []) if trial.get("selected") is True]
+                require(selected == ["sequence-tab-padding"], "Compact critical repair replaced its selected public candidate")
         for field in ("widthPt", "heightPt", "minPaintPt", "fragmentTabInsetPt"):
             require(close(before.get(field), after.get(field), .001), "Critical-frame changed physical placement: " + field)
         for field in ("eventGeometry", "frameMembers", "actorRows", "fragmentRows", "blankRows"):
             require(same_json(before.get(field), after.get(field)), "Critical-frame changed protected event or text geometry: " + field)
-    require(data.get("improved") == ["critical-narrow-A4-auto"], "Critical-frame improvement inventory differs")
+    require(data.get("improved") == ["critical-narrow-A4-auto", "critical-narrow-A5-auto"], "Critical-frame improvement inventory differs")
     validate_critical_activation_controls(data, cases, roots, require, read)
     return True
 

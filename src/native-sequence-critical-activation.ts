@@ -49,16 +49,99 @@ export function planCriticalFrameLeftShift(
   return shift;
 }
 
+/** A compact tab may spend only its unused bevel width when the full tab
+ * cannot fit before the activation. Its text rectangle and vertical shape
+ * remain unchanged; the same frame/lifeline and activation gutters apply. */
+export function planCriticalFrameBevelShift(
+  tab: SequenceMessageBox,
+  word: SequenceMessageBox,
+  activation: SequenceMessageBox,
+  frameLeftInk: number,
+  precedingLifelineRight: number,
+  viewportLeft: number,
+  bevelWidth: number,
+  minimumBevelWidth: number,
+): { shift: number; trim: number } | undefined {
+  if (
+    !valid(tab) ||
+    !valid(word) ||
+    !valid(activation) ||
+    ![
+      frameLeftInk,
+      precedingLifelineRight,
+      viewportLeft,
+      bevelWidth,
+      minimumBevelWidth,
+    ].every(Number.isFinite) ||
+    minimumBevelWidth <= 0 ||
+    bevelWidth <= minimumBevelWidth ||
+    !touches(tab, activation) ||
+    !touches(word, activation) ||
+    planCriticalFrameLeftShift(
+      tab,
+      activation,
+      frameLeftInk,
+      precedingLifelineRight,
+      viewportLeft,
+    ) !== undefined
+  )
+    return;
+  const shift = Math.max(
+    precedingLifelineRight + 4 - frameLeftInk,
+    viewportLeft + 2 - frameLeftInk,
+    viewportLeft + 2 - tab.left,
+  );
+  const trim = tab.right + shift - (activation.left - 2.25);
+  if (
+    ![shift, trim].every(Number.isFinite) ||
+    shift >= -0.04 ||
+    trim <= 0.04 ||
+    bevelWidth - trim < minimumBevelWidth ||
+    word.right + shift > activation.left - 2.25
+  )
+    return;
+  return { shift, trim };
+}
+
+/** Keep the compact header below its preceding arrow without crossing the
+ * first owned event or moving any condition, participant or event. */
+export function planCriticalFrameHeaderShift(
+  tab: SequenceMessageBox,
+  marker: SequenceMessageBox,
+  firstEventTop: number,
+  topRuleBottom: number,
+  conditionTop: number,
+): number | undefined {
+  if (
+    !valid(tab) ||
+    !valid(marker) ||
+    ![firstEventTop, topRuleBottom, conditionTop].every(Number.isFinite) ||
+    !touches(tab, marker)
+  )
+    return;
+  const shift = marker.bottom + 2.25 - tab.top;
+  if (
+    !Number.isFinite(shift) ||
+    shift <= 0.04 ||
+    tab.bottom + shift > firstEventTop - 2.25 ||
+    topRuleBottom + shift > conditionTop - 2.25
+  )
+    return;
+  return shift;
+}
+
 /** Preserve one critical/option frame's events while exposing its activation.
  * This is a separate transaction from keyword padding and caption placement.
- * It permits exactly the left border, the connected horizontal endpoints, the
- * polygon and its plain keyword to shift. Every other serialized attribute,
- * source identity, measured ink box and computed paint remains unchanged.
+ * Ordinary mode shifts the left border, connected endpoints, tab and keyword.
+ * Compact mode may additionally shorten the unused bevel and lower only the
+ * header, including both vertical top endpoints, below the preceding arrow.
+ * Conditions, events, participant ownership, viewport and paint stay fixed.
  * Unsupported geometry or any failed final audit restores the complete SVG. */
 export function clearSequenceCriticalActivation(
   svg: SVGSVGElement,
   source: string,
   paper: PaperInput,
+  mode: "ordinary" | "compact-bevel" = "ordinary",
 ): boolean {
   const originalMarkup = svg.outerHTML;
   const original = svg.innerHTML;
@@ -67,11 +150,12 @@ export function clearSequenceCriticalActivation(
   );
   let applied = false;
   try {
+    const compactBevel = mode === "compact-bevel";
     if (
       source.length > 8192 ||
       paper.plannedScale !== 1 ||
-      Math.abs(paper.widthPt - mmToPt(180)) > 0.000001 ||
-      Math.abs(paper.heightPt - mmToPt(267)) > 0.000001
+      Math.abs(paper.widthPt - mmToPt(compactBevel ? 118 : 180)) > 0.000001 ||
+      Math.abs(paper.heightPt - mmToPt(compactBevel ? 180 : 267)) > 0.000001
     )
       return false;
     const parsed = sequenceMessageSource(source);
@@ -136,12 +220,42 @@ export function clearSequenceCriticalActivation(
     const before = measureSequenceMessageInk(svg),
       tabs = measureSequenceTabInsets(svg, source),
       frameContacts = sequenceTabFrameContacts(svg, source);
+    const life = parsed.activationEvents[0],
+      first = parsed.messages[0];
+    const activationContact = JSON.stringify([
+      parsed.frames[0].id,
+      JSON.stringify([
+        "activation",
+        0,
+        life.start,
+        life.end,
+        life.owner,
+        life.depth,
+      ]),
+    ]);
+    const markerContact = JSON.stringify([
+      parsed.frames[0].id,
+      JSON.stringify([
+        "marker-end",
+        JSON.stringify(["message", first.id, first.from, first.to]),
+      ]),
+    ]);
+    // The compact drawing also touches the incoming arrow's marker envelope.
+    // Bind that initial contact to its source before planning a header move;
+    // both the activation and marker contacts must be absent afterwards.
+    const expectedContacts = compactBevel
+      ? [activationContact, markerContact].sort()
+      : [activationContact];
     if (
       !before ||
       !tabs?.ink ||
       tabs.count !== 1 ||
       tabs.minimumInsetPx < 3.18 ||
-      tabs.ink.contacts.length !== 1 ||
+      JSON.stringify(tabs.ink.contacts) !== JSON.stringify(expectedContacts) ||
+      (compactBevel &&
+        (first.frames.length !== 0 ||
+          first.from !== parsed.participants[0] ||
+          first.to !== life.owner)) ||
       !frameContacts ||
       sequenceCaptionsAvoidSequenceInk(svg) !== true
     )
@@ -165,8 +279,10 @@ export function clearSequenceCriticalActivation(
       lines.length !== 5 ||
       keyword.children.length ||
       keyword.textContent !== "critical" ||
-      Math.abs(Number.parseFloat(getComputedStyle(keyword).fontSize) - 16) >
-        0.01
+      Math.abs(
+        Number.parseFloat(getComputedStyle(keyword).fontSize) -
+          (compactBevel ? 12 : 16),
+      ) > 0.01
     )
       return false;
     const conditions = [
@@ -237,15 +353,134 @@ export function clearSequenceCriticalActivation(
       ),
       leftRuleBox = leftRule && before.ink.get(leftRule);
     if (!leftRuleBox) return false;
-    const shift = planCriticalFrameLeftShift(
-      union,
-      activationBox,
-      leftRuleBox.left,
-      precedingBox.right,
-      view.x,
-    );
+    const points = [...polygon.points];
+    const bevelPlan = compactBevel
+      ? planCriticalFrameBevelShift(
+          tabBox,
+          wordBox,
+          activationBox,
+          leftRuleBox.left,
+          precedingBox.right,
+          view.x,
+          points[1].x - points[3].x,
+          2.4,
+        )
+      : undefined;
+    const shift = compactBevel
+      ? bevelPlan?.shift
+      : planCriticalFrameLeftShift(
+          union,
+          activationBox,
+          leftRuleBox.left,
+          precedingBox.right,
+          view.x,
+        );
+    const trim = bevelPlan?.trim ?? 0;
     if (shift === undefined) return false;
-    const changed: SVGGraphicsElement[] = [...borders, polygon, keyword];
+    const top = Math.min(
+      ...lines.flatMap((line) => [scalar(line, "y1"), scalar(line, "y2")]),
+    );
+    const topLines = lines.filter(
+      (line) => same(scalar(line, "y1"), top) || same(scalar(line, "y2"), top),
+    );
+    const topRule = topLines.find((line) =>
+      same(scalar(line, "y1"), scalar(line, "y2")),
+    );
+    let headerShift = 0;
+    if (compactBevel) {
+      const incoming = before.markerOwners.filter(
+        (marker) =>
+          marker.end === "marker-end" &&
+          marker.element.getAttribute("data-id") === first.id,
+      );
+      const owned = parsed.messages.filter((message) =>
+        message.frames.some(
+          (member) => member.id === parsed.frames[0].id && member.branch === 0,
+        ),
+      );
+      const events = owned.map((message) =>
+        svg.querySelector<SVGGraphicsElement>(
+          `[data-et="message"][data-id="${message.id}"]`,
+        ),
+      );
+      if (
+        incoming.length !== 1 ||
+        !topRule ||
+        topLines.length !== 3 ||
+        !events.length ||
+        events.some((event) => !event)
+      )
+        return false;
+      const eventInk: SequenceMessageBox[] = [];
+      for (const event of events as SVGGraphicsElement[]) {
+        const box = before.ink.get(event);
+        if (!box) return false;
+        eventInk.push(box);
+        for (
+          let row = event.previousElementSibling;
+          row?.matches("text.messageText");
+          row = row.previousElementSibling
+        ) {
+          const rowBox = before.ink.get(row as SVGGraphicsElement);
+          if (!rowBox) return false;
+          eventInk.push(rowBox);
+        }
+        eventInk.push(
+          ...before.markerOwners
+            .filter((marker) => marker.element === event)
+            .map((marker) => marker.box),
+        );
+      }
+      for (const line of lines) {
+        if (
+          same(scalar(line, "y1"), scalar(line, "y2")) &&
+          scalar(line, "y1") > top + 0.04
+        ) {
+          const box = before.ink.get(line);
+          if (!box) return false;
+          eventInk.push(box);
+        }
+      }
+      const captionMembers: SVGGraphicsElement[] = [];
+      for (const condition of conditions) {
+        captionMembers.push(condition as SVGTextElement);
+        const patch = condition.previousElementSibling;
+        if (patch?.hasAttribute("data-zg-sequence-caption-background")) {
+          if (
+            !patch.matches(
+              'rect[data-zg-sequence-caption-background="paper"]',
+            ) ||
+            patch.parentNode !== frame
+          )
+            return false;
+          captionMembers.push(patch as SVGRectElement);
+        }
+      }
+      const captionInk = captionMembers.map((member) => before.ink.get(member));
+      const ruleInk = before.ink.get(topRule);
+      if (!ruleInk || captionInk.some((box) => !box)) return false;
+      const planned = planCriticalFrameHeaderShift(
+        {
+          ...tabBox,
+          left: tabBox.left + shift,
+          right: tabBox.right + shift - trim,
+        },
+        incoming[0].box,
+        Math.min(...eventInk.map((box) => box.top)),
+        ruleInk.bottom,
+        Math.min(...(captionInk as SequenceMessageBox[]).map((box) => box.top)),
+      );
+      if (planned === undefined) return false;
+      headerShift = planned;
+    }
+    const changed: SVGGraphicsElement[] = [
+      ...new Set([
+        ...borders,
+        ...(compactBevel ? topLines : []),
+        polygon,
+        keyword,
+      ]),
+    ];
     if (
       changed.some((element) => {
         const matrix = before.matrix(element);
@@ -274,11 +509,23 @@ export function clearSequenceCriticalActivation(
             name,
             value: String(scalar(line, name) + shift),
           });
+    if (compactBevel)
+      for (const line of topLines)
+        for (const name of ["y1", "y2"])
+          if (same(scalar(line, name), top))
+            writes.push({
+              node: line,
+              name,
+              value: String(scalar(line, name) + headerShift),
+            });
     writes.push({
       node: polygon,
       name: "points",
-      value: [...polygon.points]
-        .map((point) => `${point.x + shift} ${point.y}`)
+      value: points
+        .map(
+          (point, index) =>
+            `${point.x + shift - (index === 1 || index === 2 ? trim : 0)} ${point.y + headerShift}`,
+        )
         .join(" "),
     });
     writes.push({
@@ -286,6 +533,12 @@ export function clearSequenceCriticalActivation(
       name: "x",
       value: String(scalar(keyword, "x") + shift),
     });
+    if (compactBevel)
+      writes.push({
+        node: keyword,
+        name: "y",
+        value: String(scalar(keyword, "y") + headerShift),
+      });
     // Compute the complete permitted final tree before touching live nodes.
     // Fault-injected writes to the live SVG cannot edit this independent copy.
     for (const write of writes)
@@ -337,16 +590,26 @@ export function clearSequenceCriticalActivation(
     for (const [node, old] of before.ink) {
       const current = after.ink.get(node);
       if (!current) throw Error("A critical frame lost measured ink.");
-      const expectedBox = changed.includes(node)
-        ? {
-            ...old,
-            left: old.left + shift,
-            right:
-              node === polygon || node === keyword || node === leftRule
-                ? old.right + shift
-                : old.right,
-          }
-        : old;
+      const expectedBox = { ...old };
+      if (
+        node === polygon ||
+        node === keyword ||
+        borders.includes(node as SVGLineElement)
+      ) {
+        expectedBox.left += shift;
+        if (node === polygon || node === keyword || node === leftRule)
+          expectedBox.right += shift - (node === polygon ? trim : 0);
+      }
+      if (
+        compactBevel &&
+        (node === polygon ||
+          node === keyword ||
+          topLines.includes(node as SVGLineElement))
+      ) {
+        expectedBox.top += headerShift;
+        if (node === polygon || node === keyword || node === topRule)
+          expectedBox.bottom += headerShift;
+      }
       if (
         Object.keys(old).some(
           (key) =>

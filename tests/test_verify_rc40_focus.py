@@ -9,10 +9,63 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import verify_rc40_focus as reader
+import run_rc40_focus as producer
+import reproduce_rc40 as release
+from verify_frozen_acceptance import expected_stages
+
+
+class FocusPlanTests(unittest.TestCase):
+    def test_complete_focus_adds_both_compound_key_stages_without_dropping_prior_families(self):
+        prior = {"er-comment-density", "er-comment-branch", "sequence-same-row-headings",
+                 "sequence-nested-keyword-tabs", "er-authored-width-limits", "sequence-scaled-clearance",
+                 "er-horizontal-clearance", "sequence-keyword-tab-clearance", "sequence-self-label-variants",
+                 "er-identifier-clearance", "er-unbroken-padding", "er-rank-width", "er-four-table-fit",
+                 "er-plain-branch-width", "er-branch-fit", "sequence-critical-activation-clearance"}
+        self.assertEqual(set(reader.FAMILIES), prior | {"er-compound-branch"})
+        self.assertEqual(producer.FAMILIES, reader.FAMILIES)
+        stages = expected_stages(Path("/source"), Path("/evidence"), release)
+        selected = [stage for stage in stages if stage.name.rsplit("-", 1)[0] in reader.FAMILIES]
+        self.assertEqual(len(stages), 84)
+        self.assertEqual(len(selected), 34)
+        self.assertFalse(any(stage.name.startswith("catalogue-") for stage in selected))
+
+    def test_control_inventory_counts_both_compact_and_flow_transactions(self):
+        cases = (
+            ("sequence-critical-activation-clearance", {"directControls": [None] * 34, "directControlsCompact": [None] * 37},
+             {"directControls": 34, "directControlsCompact": 37}),
+            ("er-compound-branch", {"directControls": [None] * 28, "flowControls": [None] * 3},
+             {"directControls": 28, "flowControls": 3}),
+        )
+        for family, data, expected in cases:
+            with self.subTest(family=family):
+                self.assertEqual(reader.control_counts(family, data), expected)
+                for key in data:
+                    with self.assertRaisesRegex(ValueError, "missing or unvalidated"):
+                        reader.control_counts(family, {name: value for name, value in data.items() if name != key})
+                with self.assertRaisesRegex(ValueError, "missing or unvalidated"):
+                    reader.control_counts(family, data | {"unverifiedControls": []})
+
+    def test_focus_cli_binds_the_explicit_pre_a5_dist_without_requesting_release_acceptance(self):
+        for extra, count in (([], 34), (["--stage", "er-compound-branch-chromium"], 1)):
+            with tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                argv = ["run_rc40_focus.py", "--source", str(ROOT)]
+                for option in ("assets", "reference", "checkpoint", "pre-a5", "runtime", "output"):
+                    argv += ["--" + option, str(root / option)]
+                with patch.object(sys, "argv", argv + extra), \
+                        patch("frozen_acceptance.run_frozen_acceptance", return_value=0) as run:
+                    self.assertEqual(producer.main(), 0)
+                options = run.call_args.kwargs
+                self.assertFalse(options["full_requested"])
+                self.assertEqual(len(options["required"]), 84)
+                self.assertEqual(len(options["selected"]), count)
+                target = next(stage for stage in options["selected"] if stage.name == "er-compound-branch-chromium")
+                self.assertEqual(target.command[target.command.index("--previous-dist") + 1], root / "pre-a5")
 
 
 class FocusProducerIdentityTests(unittest.TestCase):

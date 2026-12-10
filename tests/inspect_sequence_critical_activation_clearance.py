@@ -1,7 +1,8 @@
 """Reproduce the critical tab/activation overlap through the public API.
 
 The target must remove the two existing A4 contacts at unchanged type, event
-times, columns and page dimensions. A5 and explicit presentation stay exact.
+times, columns and page dimensions. A5 may use a shorter bevel at unchanged
+keyword insets; explicit presentation remains protected.
 """
 
 import argparse
@@ -24,8 +25,8 @@ from inspect_sequence_lanes import INK
 from sequence_keyword_measurement import KEYWORD_GEOMETRY
 from sequence_critical_activation_measurement import CRITICAL_FRAME_GEOMETRY
 from sequence_critical_activation_controls import DIRECT
-from sequence_critical_activation_receipts import (BASELINE_CORE, BASELINE_SOURCE, CONTROL_NAMES,
-    critical_activation_conditions, critical_activation_inputs, validate_critical_frame_pair)
+from sequence_critical_activation_receipts import (BASELINE_CORE, BASELINE_SOURCE, CONTROL_NAMES, COMPACT_CONTROL_NAMES,
+    critical_activation_conditions, critical_activation_inputs, validate_critical_frame_pair, validate_critical_frame_bevel_pair)
 
 
 def require(condition, message):
@@ -44,7 +45,7 @@ def run(args):
     assert hashes["before"] == BASELINE_CORE, "Expected the unaccepted RC40 source checkpoint."
     inputs = critical_activation_inputs(ROOT)
     frozen = {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in inputs}
-    cases, controls, failures, errors, versions = {}, {}, [], [], {}
+    cases, controls, compact_controls, failures, errors, versions = {}, {}, {}, [], [], {}
     with tempfile.TemporaryDirectory(prefix="zugumi-critical-activation-") as temp:
         temporary = Path(temp)
         for entry, output in (("browser_native_readability.ts", "audit.js"), ("browser_sequence_critical_activation.ts", "critical.js")):
@@ -88,7 +89,7 @@ def run(args):
                         row["keywordSizePt"] = min(text["sizePt"] for text in row["textSizes"] if text["class"] == "labelText")
                         pair = cases.setdefault(key, dict(source=source, sourceFile=source_file,
                             sourceSHA256=sha256(source.encode()).hexdigest(), request=request,
-                            improved=key == "critical-narrow-A4-auto"))
+                            improved=key in ("critical-narrow-A4-auto", "critical-narrow-A5-auto")))
                         pair[phase] = row
                         if key in ("critical-narrow-A4-auto", "critical-narrow-A5-auto"):
                             path = args.output / f"{key}-{phase}.png"
@@ -108,26 +109,32 @@ def run(args):
                                 if row["native"]["profile"] != before["native"]["profile"]:
                                     failures.append([key, "changed-candidate"])
                                 try:
-                                    pair["frameExtension"] = validate_critical_frame_pair(
+                                    validator = validate_critical_frame_bevel_pair if key == "critical-narrow-A5-auto" else validate_critical_frame_pair
+                                    pair["frameExtension"] = validator(
                                         ET.fromstring((args.output / before["svgFile"]).read_text()), ET.fromstring(svg),
                                         before["criticalFrameGeometry"], row["criticalFrameGeometry"], require)
                                 except ValueError as error:
                                     failures.append([key, "saved-critical-frame", str(error)])
                             elif pair["changed"]:
                                 failures.append([key, "protected-final-svg"])
-            if "critical-narrow-A4-auto" in cases:
-                target = cases["critical-narrow-A4-auto"]
+            for target_key, compact, names, destination in (
+                ("critical-narrow-A4-auto", False, CONTROL_NAMES, controls),
+                ("critical-narrow-A5-auto", True, COMPACT_CONTROL_NAMES, compact_controls),
+            ):
+                if target_key not in cases:
+                    continue
+                target = cases[target_key]
                 markup = (args.output / target["before"]["svgFile"]).read_text()
                 last_box_call = None
-                for kind in ["available", *sorted(CONTROL_NAMES - {"available"})]:
+                for kind in ["available", *sorted(names - {"available"})]:
                     row = saved.evaluate(DIRECT, dict(svg=markup, source=target["source"], kind=kind,
-                        paper=target["before"]["paperBounds"], lastBoxCall=last_box_call))
+                        paper=target["before"]["paperBounds"], lastBoxCall=last_box_call, compact=compact))
                     if kind == "available":
                         last_box_call = row["lateBoxCalls"]
                     row["sourceSHA256"] = sha256(row["source"].encode()).hexdigest()
                     for phase, field in (("before", "inputSVG"), ("after", "svg")):
                         text = row.pop(field)
-                        path = args.output / "svg" / f"direct-{kind}-{phase}.svg"
+                        path = args.output / "svg" / f"direct-{'compact-' if compact else ''}{kind}-{phase}.svg"
                         path.write_text(text)
                         row[phase + "SVGFile"] = path.relative_to(args.output).as_posix()
                         row[phase + "SVGSHA256"] = sha256(text.encode()).hexdigest()
@@ -135,9 +142,9 @@ def run(args):
                     row["passed"] = (row["applied"] is (kind == "available") and row["unchanged"] is (kind != "available")
                         and not row["thrown"] and (not injected or row["trips"] > 0)
                         and (kind != "idempotent" or row["firstApplied"]))
-                    controls[kind] = row
+                    destination[kind] = row
                     if not row["passed"]:
-                        failures.append([kind, "direct-control", row["applied"], row["unchanged"], row["trips"], row["thrown"]])
+                        failures.append([target_key, kind, "direct-control", row["applied"], row["unchanged"], row["trips"], row["thrown"]])
             failures.extend([["page-error", str(error)] for error in errors] + [["external-request", item] for item in network])
     version = json.loads((ROOT / "package.json").read_text())["version"]
     if frozen != {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in inputs}:
@@ -153,13 +160,13 @@ def run(args):
         baselineRole="unaccepted-checkpoint", baselineSourceCommit=BASELINE_SOURCE,
         browser=args.browser, strictEnvironment=args.strict_environment, environment=environment,
         cases=cases, conditions=len(cases), passed=not failures, failures=failures, pageErrors=errors,
-        externalRequests=network, developmentOnly=bool(args.focus), directControls=controls,
+        externalRequests=network, developmentOnly=bool(args.focus), directControls=controls, directControlsCompact=compact_controls,
         inputSHA256=frozen, producerSHA256=frozen["tests/inspect_sequence_critical_activation_clearance.py"],
         probeSHA256=frozen["tests/browser_sequence_critical_activation.ts"], compiledProbeSHA256=compiled,
         compiledProbeFiles={name: "probes/" + name for name in compiled}, improved=[name for name, pair in cases.items() if pair["improved"]],
         distributionSHA256=distribution_hashes["after"], baselineDistributionSHA256=distribution_hashes["before"])
     write_json(args.output / f"sequence-critical-activation-clearance-{args.browser}.json", receipt)
-    print(json.dumps(dict(passed=not failures, cases=len(cases), directControls=len(controls), failures=failures), ensure_ascii=False))
+    print(json.dumps(dict(passed=not failures, cases=len(cases), directControls=len(controls), directControlsCompact=len(compact_controls), failures=failures), ensure_ascii=False))
     return not failures
 
 

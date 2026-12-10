@@ -102,6 +102,12 @@ def validate_pair(pair, improved):
         assert upper['y'] + upper['height'] < lower['y']
         long_name = tables['OPERATOR']['rows'][1]['cells'][1]
         assert long_name['lines'] == ['UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS']
+    elif (pair['sourceFile'] == 'fixtures/rc32-er-cases/branch-keys.mmd'
+          and request == dict(paper='A5', fit='auto', orientation='preserve', minFontSizePt=8)):
+        from er_compound_branch_receipts import validate_compound_branch_geometry
+        def require(condition, message):
+            assert condition, message
+        validate_compound_branch_geometry(before, after, require)
     else:
         for field in ('tables', 'captions', 'routes', 'dimensions', 'fits', 'diagnostics'):
             assert same_geometry(before[field], after[field]), 'Protected drawing changed: ' + field

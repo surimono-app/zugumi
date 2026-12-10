@@ -298,8 +298,10 @@ export function reflowErBranch(
   const attributes = [...svg.attributes].map(
     (attribute) => attribute.cloneNode() as Attr,
   );
+  let refused = false;
   try {
     if (applyBranch(svg, paper, source)) return true;
+    refused = true;
   } catch {
     // An optional paper-fit candidate must never leak a partial transformation.
   }
@@ -307,5 +309,12 @@ export function reflowErBranch(
   for (const attribute of [...svg.attributes])
     svg.removeAttributeNode(attribute);
   for (const attribute of attributes) svg.setAttributeNodeNS(attribute);
-  return false;
+  // A short compound key can make side-by-side columns too wide even though
+  // stacked records fit. Retain successful column layouts, and never retry
+  // after an exception or without the existing explicit-setting permission.
+  return (
+    refused &&
+    allowStackedLayout &&
+    reflowErPlainBranch(svg, paper, source, "compound-key")
+  );
 }

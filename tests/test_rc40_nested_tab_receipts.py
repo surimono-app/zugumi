@@ -15,7 +15,8 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from rc40_feature_conditions import TAB_CONTROLS
 from rc40_receipt_common import canonical_checksum
-from rc40_sequence_receipts import control_source, joint_header_after_svg, validate_tabs
+from rc40_sequence_receipts import (COMPACT_CRITICAL_CASE, control_source, joint_header_after_svg,
+                                   validate_compact_critical_tab, validate_tabs)
 from sequence_keyword_geometry import signature
 from verify_rc24 import sequence_semantics
 
@@ -106,7 +107,89 @@ def fixture():
     return dict(improved=[CASE], directControls=controls), cases, roots, files
 
 
+def compact_observation():
+    root = drawing()
+    snapshot = dict(rootAttributes=dict(root.attrib), members=[], markers=[])
+    row = dict(criticalFrameGeometry=snapshot, reopenedCriticalFrameGeometry=deepcopy(snapshot),
+        paperBounds=dict(widthPt=118 * 72 / 25.4, heightPt=180 * 72 / 25.4, plannedScale=1),
+        fits=True, widthPt=225, heightPt=300, minPaintPt=9, fragmentTabInsetPt=3, keywordSizePt=9,
+        native=dict(profile="compact", trials=[dict(strategy="sequence-tab-padding", selected=True)]),
+        keywordGeometry={}, allCaptionContacts=[], eventGeometry=[], frameMembers=[], actorRows=[],
+        fragmentRows=[], blankRows=[], providerCalls=dict(parse=1, render=4))
+    before, after = deepcopy(row), deepcopy(row)
+    before["tabEventContacts"] = [["i8", 5, "activation", 0], ["i8", 6, "activation", 0]]
+    after["tabEventContacts"] = []
+    summary = dict(frame="i8", shiftPx=-55, bevelTrimPx=4.75, remainingBevelPx=4.25,
+                   clearedActivationContacts=2, activationClearancePx=2.25, retainedMarkerContacts=0,
+                   headerShiftPx=7.25)
+    pair = dict(request=dict(paper="A5", paperFit="auto", theme="sumikei", plannedScale=1, appearance=None),
+                before=before, after=after, criticalFrameExtension=summary)
+    return pair, dict(before=root, after=root), summary
+
+
 class NestedKeywordReceiptTests(unittest.TestCase):
+    def test_compact_repair_is_limited_to_the_exact_automatic_a5_request(self):
+        pair, roots, _ = compact_observation()
+        for change in (dict(paper="A4"), dict(paperFit="fixed"), dict(theme="benigara"),
+                       dict(plannedScale=.75), dict(appearance={"paddingPt": 8})):
+            changed = deepcopy(pair)
+            changed["request"].update(change)
+            with self.subTest(change=change), patch("rc40_sequence_receipts.validate_critical_frame_bevel_pair") as validate:
+                with self.assertRaisesRegex(ValueError, "outside the admitted"):
+                    validate_compact_critical_tab(COMPACT_CRITICAL_CASE, changed, roots, require)
+                validate.assert_not_called()
+        with self.assertRaisesRegex(ValueError, "outside the admitted"):
+            validate_compact_critical_tab("nested-triple-control-sumikei-A5-auto", pair, roots, require)
+
+    def test_compact_repair_keeps_its_own_summary_without_normalizing_condition_time(self):
+        pair, roots, summary = compact_observation()
+        measured = dict(minimumFontPt=9, minimumInsetPx=4, minimumInsetPt=3)
+        # The geometric reader is exercised by its separate saved-shape tests.
+        # This boundary must retain that reader's result and cannot borrow the
+        # A4 header-y exception to accept a different compact request.
+        with patch("rc40_sequence_receipts.validate_critical_frame_bevel_pair", return_value=summary), \
+                patch("rc40_sequence_receipts.validate_keyword_geometry", return_value=measured), \
+                patch("rc40_sequence_receipts.normalize_critical_frame_extension") as normalize:
+            self.assertEqual(validate_compact_critical_tab(COMPACT_CRITICAL_CASE, pair, roots, require), summary)
+            normalize.assert_not_called()
+            changed = deepcopy(pair)
+            changed["criticalFrameExtension"]["bevelTrimPx"] = 5
+            with self.assertRaisesRegex(ValueError, "stale extension"):
+                validate_compact_critical_tab(COMPACT_CRITICAL_CASE, changed, roots, require)
+            changed = deepcopy(pair)
+            changed["shiftedHeaders"] = {"i8": 1}
+            with self.assertRaisesRegex(ValueError, "cannot move a source condition"):
+                validate_compact_critical_tab(COMPACT_CRITICAL_CASE, changed, roots, require)
+
+    def test_compact_repair_rejects_missing_readback_or_changed_public_candidate(self):
+        for mutation in ("criticalFrameGeometry", "reopenedCriticalFrameGeometry", "candidate", "provider", "contact", "physical"):
+            pair, roots, summary = compact_observation()
+            if mutation.endswith("Geometry"):
+                pair["after"].pop(mutation)
+            elif mutation == "candidate":
+                pair["after"]["native"]["trials"][0]["strategy"] = "wrapped"
+            elif mutation == "provider":
+                pair["after"]["providerCalls"]["render"] += 1
+            elif mutation == "contact":
+                pair["after"]["tabEventContacts"] = deepcopy(pair["before"]["tabEventContacts"])
+            else:
+                pair["after"]["widthPt"] += 1
+            with self.subTest(mutation=mutation), \
+                    patch("rc40_sequence_receipts.validate_critical_frame_bevel_pair", return_value=summary), \
+                    patch("rc40_sequence_receipts.validate_keyword_geometry",
+                          return_value=dict(minimumFontPt=9, minimumInsetPx=4, minimumInsetPt=3)):
+                with self.assertRaises(ValueError):
+                    validate_compact_critical_tab(COMPACT_CRITICAL_CASE, pair, roots, require)
+
+    def test_compact_bevel_cannot_trade_keyword_inset_for_activation_clearance(self):
+        pair, roots, summary = compact_observation()
+        with patch("rc40_sequence_receipts.validate_critical_frame_bevel_pair", return_value=summary), \
+                patch("rc40_sequence_receipts.validate_keyword_geometry", side_effect=[
+                    dict(minimumFontPt=9, minimumInsetPx=4, minimumInsetPt=3),
+                    dict(minimumFontPt=9, minimumInsetPx=3.9, minimumInsetPt=3)]):
+            with self.assertRaisesRegex(ValueError, "rectangle inset"):
+                validate_compact_critical_tab(COMPACT_CRITICAL_CASE, pair, roots, require)
+
     def test_frame_normalization_is_limited_to_the_exact_automatic_a4_request(self):
         name = "critical-narrow-control-sumikei-A4-auto"
         request = dict(paper="A4", paperFit="auto", theme="sumikei", plannedScale=1, appearance=None)

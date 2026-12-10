@@ -2,10 +2,10 @@
 
 The inherited 66 stages retain their historical comparison builds. Their two
 catalogue comparisons move to the latest accepted RC39 records; each browser
-still renders the 360-manuscript A4/A5 catalogue once. Eight focused comparisons
+still renders the 360-manuscript A4/A5 catalogue once. Nine focused comparisons
 per browser exercise the new behavior and the retained authored-LR limits.
-The last two also preserve an exact unaccepted RC40 checkpoint; this additional
-comparison never replaces the accepted RC39 or historical regression inputs.
+Three families also preserve two exact unaccepted RC40 checkpoints; these
+comparisons never replace the accepted RC39 or historical regression inputs.
 """
 
 import argparse
@@ -30,10 +30,21 @@ CHECKPOINT_JS = {
     "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
     "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
 }
-ADDITIONAL_BASELINES = {CHECKPOINT_ROLE: dict(
-    version=VERSION, sourceCommit=CHECKPOINT_COMMIT, javascriptSHA256=CHECKPOINT_JS,
-)}
+PRE_A5_ROLE = "rc40-pre-a5"
+PRE_A5_COMMIT = "65378d1f1452d66067fae2e9f27baa8ddf956345"
+PRE_A5_JS = {
+    "zugumi.js": "ac86aa56086a4296dded17341ec91f03630041d7e48fa6d4c16cabe7cd9d82c3",
+    "index.js": "b31cea570bdf1de6d3f3b61f3ed1f0333cf33d05dd00690e58a09af5873c0cce",
+    "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+}
+ADDITIONAL_BASELINES = {
+    CHECKPOINT_ROLE: dict(version=VERSION, sourceCommit=CHECKPOINT_COMMIT, javascriptSHA256=CHECKPOINT_JS),
+    PRE_A5_ROLE: dict(version=VERSION, sourceCommit=PRE_A5_COMMIT, javascriptSHA256=PRE_A5_JS),
+}
 CHECKPOINT_FAMILIES = {"er-plain-branch-width", "sequence-critical-activation-clearance"}
+FOCUSED_BASELINES = {**{family: CHECKPOINT_ROLE for family in CHECKPOINT_FAMILIES},
+                     "er-compound-branch": PRE_A5_ROLE}
 CATALOGUE_PATH = "evidence/rc39/acceptance-2"
 CATALOGUE_SHA256 = {
     "chromium": "6ca45dbedf705480cb971e1be4d25cd86e8a6e0078458a5848c844a5f5b9e87d",
@@ -51,6 +62,7 @@ NEW_FOCUSED_STAGES = (
     ("er-rank-width", "tests/inspect_er_rank_width.py"),
     ("er-plain-branch-width", "tests/inspect_er_plain_branch_width.py"),
     ("sequence-critical-activation-clearance", "tests/inspect_sequence_critical_activation_clearance.py"),
+    ("er-compound-branch", "tests/inspect_er_compound_branch.py"),
 )
 
 
@@ -71,9 +83,10 @@ def stage_baseline(role, current_core):
     if role in HISTORICAL_CORES:
         return dict(role="historical-regression", version="0.1.0-rc." + role[2:],
                     coreSHA256=HISTORICAL_CORES[role])
-    if role == CHECKPOINT_ROLE:
-        return dict(role="unaccepted-checkpoint", version=VERSION,
-                    sourceCommit=CHECKPOINT_COMMIT, coreSHA256=CHECKPOINT_JS["zugumi.js"])
+    if role in ADDITIONAL_BASELINES:
+        checkpoint = ADDITIONAL_BASELINES[role]
+        return dict(role="unaccepted-checkpoint", version=checkpoint["version"],
+                    sourceCommit=checkpoint["sourceCommit"], coreSHA256=checkpoint["javascriptSHA256"]["zugumi.js"])
     if role == "current":
         return dict(role="current-build", version=VERSION, coreSHA256=current_core)
     raise ValueError("Unknown baseline role: " + role)
@@ -84,7 +97,7 @@ def stages(distributions, output, engines, runtime, catalogue_directory):
                 **{role: distributions[role] for role in previous.HISTORICAL_CORES}}
     for engine in engines:
         for family, script in NEW_FOCUSED_STAGES:
-            role = CHECKPOINT_ROLE if family in CHECKPOINT_FAMILIES else "previous"
+            role = FOCUSED_BASELINES.get(family, "previous")
             yield Stage(f"{family}-{engine}", (
                 sys.executable, ROOT / script, "--browser", engine,
                 "--previous-dist", distributions[role], "--dist", ROOT / "dist",
@@ -109,16 +122,18 @@ def bind_baselines(distributions, engines, catalogue_directory, paths, identitie
         for asset in sorted(distributions[role].rglob("*.js")):
             key = "baseline-" + role + "/" + asset.relative_to(distributions[role]).as_posix()
             paths[key], identities[key] = asset, digest(asset)
-    checkpoint = distributions[CHECKPOINT_ROLE]
-    assets = {asset.relative_to(checkpoint).as_posix(): asset for asset in checkpoint.rglob("*.js")}
-    if set(assets) != set(CHECKPOINT_JS):
-        raise ValueError("The RC40 checkpoint requires exactly its four shipping JavaScript files")
-    for name, expected in CHECKPOINT_JS.items():
-        asset = assets[name]
-        if digest(asset) != expected:
-            raise ValueError("The pinned RC40 checkpoint differs: " + name)
-        key = "baseline-" + CHECKPOINT_ROLE + "/" + name
-        paths[key], identities[key] = asset, expected
+    for role, definition in ADDITIONAL_BASELINES.items():
+        checkpoint = distributions[role]
+        assets = {asset.relative_to(checkpoint).as_posix(): asset for asset in checkpoint.rglob("*.js")}
+        expected_files = definition["javascriptSHA256"]
+        if set(assets) != set(expected_files):
+            raise ValueError("The " + role + " checkpoint requires exactly its four shipping JavaScript files")
+        for name, expected in expected_files.items():
+            asset = assets[name]
+            if digest(asset) != expected:
+                raise ValueError("The pinned " + role + " checkpoint differs: " + name)
+            key = "baseline-" + role + "/" + name
+            paths[key], identities[key] = asset, expected
     for engine in engines:
         path = catalogue_directory / f"development-{engine}.json"
         if digest(path) != CATALOGUE_SHA256[engine]:
@@ -143,6 +158,8 @@ def main():
     parser.add_argument("--previous-dist", type=Path, required=True, help="Exact reconstructed RC39 distribution")
     parser.add_argument("--checkpoint-dist", type=Path, required=True,
                         help="Exact reconstructed unaccepted RC40 source at " + CHECKPOINT_COMMIT)
+    parser.add_argument("--pre-a5-dist", type=Path, required=True,
+                        help="Exact reconstructed unaccepted RC40 source before A5 improvements at " + PRE_A5_COMMIT)
     parser.add_argument("--previous-catalogue-dir", type=Path, default=ROOT / CATALOGUE_PATH)
     for release in HISTORICAL_CORES:
         parser.add_argument("--" + release + "-regression-dist", type=Path, required=True)
@@ -158,6 +175,7 @@ def main():
         release: getattr(args, release + "_regression_dist").resolve() for release in HISTORICAL_CORES
     }}
     distributions[CHECKPOINT_ROLE] = args.checkpoint_dist.resolve()
+    distributions[PRE_A5_ROLE] = args.pre_a5_dist.resolve()
     runtime, catalogue = args.runtime.resolve(), args.previous_catalogue_dir.resolve()
     # CLI option order must not turn a complete run into an incomplete receipt.
     requested_engines = set(args.browser or ENGINES)
@@ -183,7 +201,7 @@ def main():
         full_requested=not args.only and set(engines) == set(ENGINES),
         prepare_inputs=prepare, source_paths=source_input_paths, baseline_for=stage_baseline,
         validate_receipt=validate,
-        scope="Six focused families compare with accepted RC39; two incremental families additionally preserve the exact unaccepted RC40 checkpoint. All 66 inherited stages retain RC29 through RC38, and the catalogue compares once per browser with RC39. Browser evidence does not establish native macOS or physical printing.",
+        scope="Six focused families compare with accepted RC39; three incremental families additionally preserve two exact unaccepted RC40 checkpoints. All 66 inherited stages retain RC29 through RC38, and the catalogue compares once per browser with RC39. Browser evidence does not establish native macOS or physical printing.",
     )
 
 

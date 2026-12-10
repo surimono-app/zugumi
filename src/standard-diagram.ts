@@ -1022,6 +1022,16 @@ export async function drawStandardDiagram(
                       !refine
                     )
                       clearSequenceCriticalActivation(svg, source, paper);
+                    else if (
+                      allowSequenceFrameClearance &&
+                      strategy === "sequence-tab-padding"
+                    )
+                      clearSequenceCriticalActivation(
+                        svg,
+                        source,
+                        paper,
+                        "compact-bevel",
+                      );
                   }
                   if (type.startsWith("C4")) {
                     if (authoredC4) {

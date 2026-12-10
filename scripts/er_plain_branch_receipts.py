@@ -135,7 +135,7 @@ def validate_plain_branch_geometry(before, after, require, *, floor=8):
             and same_geometry(branch, after.get("reopenedBranchRoutes")), "Plain-branch route geometry is unproved")
 
 
-def validate_plain_branch_controls(data, require, read):
+def validate_plain_branch_controls(data, require, read, *, case_name="long-word-A4-fixed-8"):
     controls = data.get("directControls")
     require(isinstance(controls, dict) and set(controls) == CONTROL_NAMES, "Plain-branch fault matrix is incomplete")
     for name, row in controls.items():
@@ -159,9 +159,9 @@ def validate_plain_branch_controls(data, require, read):
         require((row["beforeSVGSHA256"] == row["afterSVGSHA256"]) is row["unchanged"],
                 "Plain-branch rollback differs from its saved bytes")
     inputs = data.get("directControlInputs")
-    require(isinstance(inputs, dict) and inputs.get("sourceSHA256") == data["cases"]["long-word-A4-fixed-8"]["sourceSHA256"],
+    require(isinstance(inputs, dict) and inputs.get("sourceSHA256") == data["cases"][case_name]["sourceSHA256"],
             "Plain-branch control source differs")
-    require(inputs.get("rawSVGSHA256") == data["cases"]["long-word-A4-fixed-8"]["before"]["svgSHA256"],
+    require(inputs.get("rawSVGSHA256") == data["cases"][case_name]["before"]["svgSHA256"],
             "Plain-branch control input differs from the original fixed drawing")
     read(inputs.get("rawSVGFile"), inputs.get("rawSVGSHA256"))
     read(inputs.get("probeFile"), inputs.get("probeSHA256"), svg=False)
@@ -217,6 +217,9 @@ def validate_plain_branch_data(data, identities, require, read):
                         "Plain-branch layout claim differs from saved SVG")
         if name in TARGETS:
             validate_plain_branch_geometry(before, after, require, floor=pair["request"]["minFontSizePt"])
+        elif name == "keys-A5":
+            from er_compound_branch_receipts import validate_compound_branch_geometry
+            validate_compound_branch_geometry(before, after, require)
         else:
             require(after["plainBranchCount"] == 0, "Protected control used the new allocation")
             for field in ("tables", "captions", "routes", "dimensions", "fits", "diagnostics"):
