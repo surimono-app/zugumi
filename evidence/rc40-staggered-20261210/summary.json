@@ -1,0 +1,178 @@
+{
+  "kind": "zugumi-rc40-focused-implementation-summary",
+  "schemaVersion": 1,
+  "finalizedAtUTC": "2026-12-10T10:47:35.508419+00:00",
+  "sourceCommit": "2c4dfff95480cf2ac1bf33c8980a5efe76f6df1b",
+  "sourceTree": "09fde67c763e1ce6792a0d2633f4aa590ad8c4d1",
+  "coreSHA256": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+  "moduleSHA256": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+  "shippingJavaScriptSHA256": {
+    "zugumi.js": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+    "index.js": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+    "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+  },
+  "passed": true,
+  "completeAcceptance": false,
+  "fullAcceptanceRequested": false,
+  "focusedStages": 36,
+  "publicConditions": 1224,
+  "directControls": 1580,
+  "perEngine": {
+    "chromium": {
+      "stages": 18,
+      "publicConditions": 612,
+      "directControls": 790
+    },
+    "webkit": {
+      "stages": 18,
+      "publicConditions": 612,
+      "directControls": 790
+    }
+  },
+  "sourceGates": {
+    "passed": true,
+    "gates": 6,
+    "bunTests": 972,
+    "bunAssertions": 21357,
+    "pythonDiscovered": 1206,
+    "pythonSelected": 1159,
+    "pythonExecuted": 1159,
+    "pythonHistoricalExcluded": 47,
+    "historicalExclusionsStatus": "excluded-not-run",
+    "lintWarnings": 26,
+    "lintInfos": 22,
+    "sourceAndDistributionUnchanged": true
+  },
+  "defaultEquivalence": {
+    "passed": true,
+    "baselineCommit": "8889bc74dd5bc28b7e9450afcea50c90b39f2580",
+    "conditions": 100,
+    "savedSVGs": 200,
+    "reopenedSVGs": 200,
+    "defaultErRankPolicy": "separate",
+    "comparisonRulesFile": "default-equivalence-summary.json"
+  },
+  "visualReview": {
+    "reviewCompleted": true,
+    "reviewedPNGCount": 8,
+    "reviewer": "root",
+    "record": "visual-review.json",
+    "selectedViews": 8,
+    "selectedSVGs": 8,
+    "selectedPNGs": 8
+  },
+  "focusedExecution": {
+    "acceptedAttempt": 3,
+    "earlierFailedAttempts": 2,
+    "earlierPassesIncludedInAcceptedCount": false,
+    "earlierFailureCause": "Not established",
+    "finalMonitorExitCode": 0,
+    "browserTimeoutMs": 60000,
+    "acceptanceSHA256": "a63e6372c6005a80cc47d4223fb8a645624e319ca09c2e888bc91c161af87c77",
+    "frozenInputInventorySHA256": "3ed8baddd4b836970053f8b2e41827698232c92c10e2e03c3ea6cdbf20890f15",
+    "evidenceInventorySHA256": "1a1382328bed1e285d311ab335c880f260919d6ce717cd6e0d07baeb80d06645",
+    "savedFileCount": 6229
+  },
+  "featureScope": {
+    "defaultErRankPolicy": "separate",
+    "explicitStaggeredPolicy": "supported three-table LR branches only",
+    "preserveFixedAndExplicitOrRequiredPadding": true,
+    "fourTableStaggeredShipping": false,
+    "widthBudgetScope": "Measured refused separate-rank attempt; not global layout impossibility"
+  },
+  "assetRestoration": {
+    "freshProjectDownloadCompleted": false,
+    "method": "Recovered a pre-existing local archive with the pinned identical SHA256",
+    "archiveSHA256": "f0743fe2b8ce49382f38930e4f30b35100d0f121a61562145d8564fbd797d137",
+    "checksumEntriesVerified": 1517,
+    "extractedCopyVerified": true
+  },
+  "prototypeFourTable": {
+    "productionPolicyChanged": false,
+    "completeAcceptance": false,
+    "selectedFiles": 40,
+    "selectedBytes": 1411213,
+    "manifestSHA256": "dc640426d50c765b46eda93cad8f3f03f407bc30fc45a7b650ea51e382318b96",
+    "originalChromium9PtStrictFailureRetained": true,
+    "measuredPort9PtStrictSampleChecksPassed": true,
+    "requestedWidthPhaseExercised": false,
+    "remainingMaximumMarkerLocalClipDeltaSVGUnits": 1.5258789176186838e-05
+  },
+  "nextExchange": {
+    "fullReleaseStages": 86,
+    "catalogueSVGs": 1440,
+    "proofPDFPages": 80,
+    "completeAcceptancePerformed": false,
+    "mainIntegrated": false,
+    "sharedSiteUpdated": false,
+    "distributionPackFiles": 13,
+    "distributionPackRequiredInNormalSecondExchange": false,
+    "distributionPackPolicy": "Only for a formal release or explicit request; not required in a normal second exchange"
+  },
+  "evidence": [
+    {
+      "file": "source-gates-summary.json",
+      "bytes": 7076,
+      "sha256": "fb5e0baaf642bd824cbfe35832e8f0b6d4b48f7893036c7843592be06a60abcd"
+    },
+    {
+      "file": "default-equivalence-summary.json",
+      "bytes": 8390,
+      "sha256": "6d92e2d50e45749a49289fa2e064244b7fc6bd4d384e3596a2e73878ee82f134"
+    },
+    {
+      "file": "default-equivalence-summary.md",
+      "bytes": 6629,
+      "sha256": "480c984e0dbee88120edc33b72f665d75858763f144b7995e60e7ea2b0f7bbee"
+    },
+    {
+      "file": "focused-verification.json",
+      "bytes": 9124,
+      "sha256": "73940b3bec4dd47f6cec92260b6057b828d773018eeaadfd2f8067e744e72bdd"
+    },
+    {
+      "file": "focused-execution-history.json",
+      "bytes": 26890,
+      "sha256": "41c57754ea954214555664782caf4ae75e755d76ed40387010241d5a29147bdb"
+    },
+    {
+      "file": "asset-restoration-summary.json",
+      "bytes": 4705,
+      "sha256": "7b5a2b6730b15d3601b4522438cd736bb38323870395066c148ff848cfd7f140"
+    },
+    {
+      "file": "prototype-four-table/save-manifest.json",
+      "bytes": 8971,
+      "sha256": "dc640426d50c765b46eda93cad8f3f03f407bc30fc45a7b650ea51e382318b96"
+    },
+    {
+      "file": "width-budget-examples.json",
+      "bytes": 49159,
+      "sha256": "206f0b366f4bee4378c95566b9f09e8b87aaa4e0e9d80f5fce49a01afb23ba56"
+    },
+    {
+      "file": "visual-review.json",
+      "bytes": 6882,
+      "sha256": "d5f4d856b80b16b39f5b027a9e7210086b47f4fc99a3b7c42e453e951e84bc10"
+    },
+    {
+      "file": "selected-examples/metrics.json",
+      "bytes": 22141,
+      "sha256": "7e42de37cf1d38c67b6ad20d05fc7770eba493ee7254f7a90917df167cc61740"
+    },
+    {
+      "file": "README.md",
+      "bytes": 6168,
+      "sha256": "458f7933e85e317a0d658f144209a2e22493e7d76a8e9567541b6200c5d8ebdf"
+    }
+  ],
+  "widthBudgetExamples": {
+    "file": "width-budget-examples.json",
+    "sha256": "206f0b366f4bee4378c95566b9f09e8b87aaa4e0e9d80f5fce49a01afb23ba56",
+    "bytes": 49159,
+    "sourceCommit": "2c4dfff95480cf2ac1bf33c8980a5efe76f6df1b",
+    "acceptanceSHA256": "a63e6372c6005a80cc47d4223fb8a645624e319ca09c2e888bc91c161af87c77",
+    "scope": "Breakdown of measured, refused separate-horizontal-ranks attempts. These are not final-drawing minimum widths or general impossibility proofs."
+  }
+}

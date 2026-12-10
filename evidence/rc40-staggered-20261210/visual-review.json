@@ -1,0 +1,85 @@
+{
+  "kind": "zugumi-selected-image-visual-review",
+  "schemaVersion": 1,
+  "sourceCommit": "2c4dfff95480cf2ac1bf33c8980a5efe76f6df1b",
+  "sourceTree": "09fde67c763e1ce6792a0d2633f4aa590ad8c4d1",
+  "reviewCompleted": true,
+  "reviewedPNGCount": 8,
+  "reviewer": "root",
+  "reviewed": [
+    {
+      "file": "selected-examples/chromium/long-word-A5-auto-10-after.png",
+      "sha256": "ac8bba9adbfc872472b99a0f487840a4a39332a35489c017c5aab315e7298b81",
+      "reviewer": "root",
+      "observedAtUTC": "2026-12-10T10:27:32.933184+00:00",
+      "observation": "The three complete tables occupy upper, middle and lower bands. The long identifier, keys, captions and side-port marker shapes are visible. Relationship routes do not visibly cross the records, and the image has no visible clipping.",
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/chromium/long-word-A5-auto-10-after.png",
+      "viewedPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/chromium/long-word-A5-auto-10-after.png"
+    },
+    {
+      "file": "selected-examples/chromium/long-word-A5-auto-10-candidateControl.png",
+      "sha256": "7502a537f1059ab8df44f44c968057a519a95806d41b91908fffeb902e5f8b79",
+      "reviewer": "root",
+      "observedAtUTC": "2026-12-10T10:27:32.933145+00:00",
+      "observation": "The three complete tables retain their side-by-side layout. The unbroken identifier, record borders, captions and relationship markers are visible. This control remains wider than the A5 body according to its measured receipt; the PNG is not treated as a paper-fit result.",
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/chromium/long-word-A5-auto-10-candidateControl.png",
+      "viewedPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/chromium/long-word-A5-auto-10-candidateControl.png"
+    },
+    {
+      "file": "selected-examples/chromium/long-word-A5-auto-8-after.png",
+      "sha256": "ecba64fedb02b22333cfd2ad5f5550484446339ff74577ab09c2edf9b95d75d5",
+      "reviewer": "root",
+      "observedAtUTC": "2026-12-10T10:27:32.933077+00:00",
+      "observation": "The three complete tables occupy upper, middle and lower bands. The long identifier, keys, captions and side-port marker shapes are visible. Relationship routes do not visibly cross the records, and the image has no visible clipping.",
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/chromium/long-word-A5-auto-8-after.png",
+      "viewedPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/chromium/long-word-A5-auto-8-after.png"
+    },
+    {
+      "file": "selected-examples/chromium/long-word-A5-auto-8-candidateControl.png",
+      "sha256": "52ceddd4b39babf484c317265d411d056126c42cfead9362e03787fa7e52d7ab",
+      "reviewer": "root",
+      "observedAtUTC": "2026-12-10T10:27:32.933016+00:00",
+      "observation": "The three complete tables retain their side-by-side layout. The unbroken identifier, record borders, captions and relationship markers are visible. This control remains wider than the A5 body according to its measured receipt; the PNG is not treated as a paper-fit result.",
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/chromium/long-word-A5-auto-8-candidateControl.png",
+      "viewedPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/chromium/long-word-A5-auto-8-candidateControl.png"
+    },
+    {
+      "file": "selected-examples/webkit/long-word-A5-auto-10-after.png",
+      "sha256": "9843478505cd820d03d644a1efbe7ff8ebe3f10826cbfa6df631099f0e6cafdf",
+      "reviewer": "root",
+      "observedAtUTC": "2026-12-10T10:37:37.016873+00:00",
+      "observation": "The complete tables occupy three vertical bands. The long identifier, record separators, keys and both captions are readable; the relationship routes and side-port markers remain distinct. No visible clipping or record-crossing route was observed.",
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/webkit/long-word-A5-auto-10-after.png",
+      "viewedPath": "/tmp/zugumi-staggered-public-records-20261210/selected-examples/webkit/long-word-A5-auto-10-after.png"
+    },
+    {
+      "file": "selected-examples/webkit/long-word-A5-auto-10-candidateControl.png",
+      "sha256": "dc6b95631c40f6132820d55369557d61ecf6984d27fcd24a5189af324a3da591",
+      "reviewer": "root",
+      "observedAtUTC": "2026-12-10T10:37:37.016821+00:00",
+      "observation": "The separate layout retains all three tables, the long identifier and both relationships. The image is wider than the paper body according to its receipt, so this PNG is an unchanged control rather than a fitting result.",
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/webkit/long-word-A5-auto-10-candidateControl.png",
+      "viewedPath": "/tmp/zugumi-staggered-public-records-20261210/selected-examples/webkit/long-word-A5-auto-10-candidateControl.png"
+    },
+    {
+      "file": "selected-examples/webkit/long-word-A5-auto-8-after.png",
+      "sha256": "a5e23a76712e6ac532dc71914c44392cb054b19c3772a0799601f46e72b4d77e",
+      "reviewer": "root",
+      "observedAtUTC": "2026-12-10T10:37:37.016779+00:00",
+      "observation": "The complete tables occupy three vertical bands. The long identifier, record separators, keys and both captions are readable; the relationship routes and side-port markers remain distinct. No visible clipping or record-crossing route was observed.",
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/webkit/long-word-A5-auto-8-after.png",
+      "viewedPath": "/tmp/zugumi-staggered-public-records-20261210/selected-examples/webkit/long-word-A5-auto-8-after.png"
+    },
+    {
+      "file": "selected-examples/webkit/long-word-A5-auto-8-candidateControl.png",
+      "sha256": "d5e049147c95dafb5546c90fe3ab8f59154d39c0ec25828da0f1a06c09c6bd80",
+      "reviewer": "root",
+      "observedAtUTC": "2026-12-10T10:37:37.016680+00:00",
+      "observation": "The separate layout retains all three tables, the long identifier and both relationships. The image is wider than the paper body according to its receipt, so this PNG is an unchanged control rather than a fitting result.",
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/webkit/long-word-A5-auto-8-candidateControl.png",
+      "viewedPath": "/tmp/zugumi-staggered-public-records-20261210/selected-examples/webkit/long-word-A5-auto-8-candidateControl.png"
+    }
+  ],
+  "sourceReviewRecordSHA256": "1c4bead6a467bc263b3febb9c5e291d5bcb23b0c5868dd53a7a894ae70738b08",
+  "scope": "Visual observations of the eight exact saved PNGs. Physical font sizes, fit, ownership and paint-clearance acceptance rely on the independently verified measurements and SVG evidence."
+}

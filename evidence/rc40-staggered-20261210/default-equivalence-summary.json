@@ -1,0 +1,171 @@
+{
+  "kind": "er-default-policy-equivalence-summary",
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "status": "passed",
+  "scope": "Focused exchange-1 comparison of the existing default ER rank policy; not a complete release acceptance.",
+  "baseline": {
+    "commit": "8889bc74dd5bc28b7e9450afcea50c90b39f2580",
+    "tree": "8e5df98f51c138e954c789f6e5cf2b017b2b0f0f",
+    "publicCommitURL": "https://github.com/surimono-app/zugumi/commit/8889bc74dd5bc28b7e9450afcea50c90b39f2580",
+    "sourceInputCount": 161,
+    "sourceInputClosureSHA256": "d0959654938884ba376d2404f9aff5273c95133135499db5f0cd85078c898a34",
+    "sourceInputScope": "Every src/**/*.ts file, package.json and bun.lock; SHA256 per file, then sorted compact JSON of the path/hash map.",
+    "trackedSourceMatchesCommit": true,
+    "javaScriptSHA256": {
+      "zugumi.js": "95922f382a667dfacc1d77198f6bae397e4bfc0d16eafbbbabfda8cced005160",
+      "index.js": "741394f3d0a32275efcefd9d2a3f4282f8fb48dce3b8e57b462d2e43ada42019",
+      "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+      "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+    }
+  },
+  "candidate": {
+    "commit": "2c4dfff95480cf2ac1bf33c8980a5efe76f6df1b",
+    "tree": "09fde67c763e1ce6792a0d2633f4aa590ad8c4d1",
+    "publicCommitURL": "https://github.com/surimono-app/zugumi/commit/2c4dfff95480cf2ac1bf33c8980a5efe76f6df1b",
+    "sourceInputCount": 165,
+    "sourceInputClosureSHA256": "6b46f448afcc5fed94672597966e7244e7a1a15bdc506efb0895ccb69e0d2ac6",
+    "sourceInputScope": "Every src/**/*.ts file, package.json and bun.lock; SHA256 per file, then sorted compact JSON of the path/hash map.",
+    "trackedSourceMatchesCommit": true,
+    "javaScriptSHA256": {
+      "zugumi.js": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+      "index.js": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+      "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+      "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+    }
+  },
+  "conditionsPerBrowser": 50,
+  "browsers": {
+    "chromium": {
+      "conditions": 50,
+      "comparisonRenders": 100,
+      "savedSVGs": 100,
+      "reopenedSVGs": 100,
+      "widthBudgets": 13,
+      "passed": true,
+      "failures": [],
+      "pageErrors": [],
+      "externalRequests": [],
+      "browserVersion": "158.0.8127.0",
+      "playwrightPython": "1.62.0",
+      "receiptPath": "/tmp/zugumi-width-public-final-sequential-20261210/chromium/er-width-budget-public-chromium.json",
+      "receiptSHA256": "b10251257f2e42dd37874b249f3fa43de0bd80bc08fb75c50a2e599ba2f12ef5",
+      "stdoutLogPath": "/tmp/zugumi-width-public-final-sequential-20261210/chromium.log",
+      "stdoutLogSHA256": "3b8eead421b6cc9d900d264335edec0666de3f35aab8b973179dbc6211db3822",
+      "measurementInputCount": 294,
+      "measurementInputClosureSHA256": "ac79603fb9a39902d050c07f4df4028f77c6fe5e2de620750c8fed005cd4edc8",
+      "rawSVGByteHashesRechecked": 100
+    },
+    "webkit": {
+      "conditions": 50,
+      "comparisonRenders": 100,
+      "savedSVGs": 100,
+      "reopenedSVGs": 100,
+      "widthBudgets": 13,
+      "passed": true,
+      "failures": [],
+      "pageErrors": [],
+      "externalRequests": [],
+      "browserVersion": "26.5",
+      "playwrightPython": "1.62.0",
+      "receiptPath": "/tmp/zugumi-width-public-final-sequential-20261210/webkit/er-width-budget-public-webkit.json",
+      "receiptSHA256": "cb6795756e8d4f786c4c42119c437f1eac590decd8f097ca9cb9bf600d7c1e4d",
+      "stdoutLogPath": "/tmp/zugumi-width-public-final-sequential-20261210/webkit.log",
+      "stdoutLogSHA256": "f56e8381ab921956feedfce37377c04ce44d432c612983c9ddd5e8c7888ee2dd",
+      "measurementInputCount": 294,
+      "measurementInputClosureSHA256": "ac79603fb9a39902d050c07f4df4028f77c6fe5e2de620750c8fed005cd4edc8",
+      "rawSVGByteHashesRechecked": 100
+    }
+  },
+  "totalComparisons": 100,
+  "totalRenderings": 200,
+  "totalSavedSVGs": 200,
+  "totalReopenedSVGs": 200,
+  "totalWidthBudgets": 26,
+  "conditionInventory": {
+    "threeAndFourTables_A4A5_8And10pt_autoAndFixed": 16,
+    "threeAndFourTables_A4A5_8And10pt_scales075And125": 16,
+    "explicitPadding_requiredThemePadding_automaticOrientation": 6,
+    "reverseDirection_styledSource_comments_onBothPaperSizes": 12,
+    "erRankPolicy": "omitted in every request; the default separate policy is exercised"
+  },
+  "comparedFields": [
+    "ok",
+    "sourcePreserved",
+    "fits",
+    "diagnostics",
+    "dimensions",
+    "edges",
+    "broken",
+    "text",
+    "routes",
+    "coordinateSpace",
+    "tables",
+    "captions",
+    "textFloors",
+    "actualSmallestTextPt"
+  ],
+  "comparisonRules": {
+    "observableMeasurements": "same_geometry: exact structural/string equality, numeric tolerance 0.0001, generated nodeId values ignored.",
+    "existingNativeTrialMetadata": "All fields compared after removing only trials[].erWidthBudget. Selected candidate, source/selected direction and pre-existing trial metadata remain unchanged.",
+    "completeSVG": "Canonical full SVG equality. Normalize generated IDs and references, proven straight monotone cubic controls, and known inherited Japanese host language. No source text, paint, ownership, or other geometry is removed.",
+    "savedSVGReopening": "Each of the 200 SVGs is reopened. Geometry attribute SHA256 must match; table/caption and role-specific physical font measurements must match.",
+    "newWidthBudgets": "26 attached budgets pass source ownership, requested/observed font, units, paper budget and arithmetic validation. Separate focused families validate actual refused-trial snapshots.",
+    "excluded": "Performance/timing measurements and the explicit staggered policy are outside this default-policy comparison."
+  },
+  "provenance": {
+    "producerPath": "tests/inspect_er_layout_width_budget_public.py",
+    "producerSHA256": "93c8b1b78f44b8af0c0740bdb5ee7b8353f48959bda71e6dd2451bf5d5025fe3",
+    "measurementClosureEqualAcrossBrowsers": true,
+    "measurementClosureRecheckedAgainstFrozenSource": true,
+    "beforeAndAfterAllFourJavaScriptOutputsCheckedAtStartAndEnd": true,
+    "sourceAndMeasurementInputBytesCheckedAtEnd": true,
+    "closureEncoding": "SHA256 of UTF-8 JSON with sorted keys and compact separators for the complete path/SHA256 map.",
+    "fontAssets": {
+      "Noto Sans CJK JP": {
+        "family": "Noto Sans CJK JP",
+        "index": 0,
+        "postScriptName": "NotoSansCJKjp-Regular",
+        "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+        "filename": "NotoSansCJK-Regular.ttc"
+      },
+      "Noto Serif CJK JP": {
+        "family": "Noto Serif CJK JP",
+        "index": 0,
+        "postScriptName": "NotoSerifCJKjp-Regular",
+        "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+        "filename": "NotoSerifCJK-Regular.ttc"
+      }
+    }
+  },
+  "executionHistory": [
+    {
+      "attempt": 1,
+      "mode": "simultaneous browsers during other browser-dependent source tests",
+      "complete": false,
+      "acceptedAsEvidence": false,
+      "failures": [
+        "Chromium Target crashed during saved-SVG reopening",
+        "WebKit Target crashed during baseline rendering"
+      ],
+      "savedSVGsBeforeInterruption": {
+        "chromium": 17,
+        "webkit": 10
+      },
+      "rawTemporaryRoot": "/tmp/zugumi-width-public-final-20261210",
+      "interruptionRecordPath": "/tmp/zugumi-width-public-final-20261210/interruption.json",
+      "interruptionRecordSHA256": "342e68a332016024f4bda3a2a5b7b27555d11b34da4db5bf05313c0e8f480b04",
+      "cause": "Unconfirmed. Concurrent browser resource pressure is suspected; /tmp and /dev/shm had sufficient free space."
+    },
+    {
+      "attempt": 2,
+      "mode": "Chromium then WebKit, after the browser-dependent source gate finished",
+      "complete": true,
+      "acceptedAsEvidence": true,
+      "passed": true,
+      "rawTemporaryRoot": "/tmp/zugumi-width-public-final-sequential-20261210"
+    }
+  ],
+  "rawDataPolicy": "Existing receipt/SVG/log files are referenced in place. No second copy of the 200 raw SVGs was created.",
+  "releaseBoundary": "The complete acceptance catalogue, main integration, publication and shared Sites update remain exchange-2 work."
+}

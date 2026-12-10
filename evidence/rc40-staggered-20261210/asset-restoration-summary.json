@@ -1,0 +1,105 @@
+{
+  "kind": "zugumi-immutable-assets-restoration-summary",
+  "schemaVersion": 1,
+  "passed": true,
+  "checkedAtUTC": "2026-12-10T09:06:03.961066+00:00",
+  "completeAcceptance": false,
+  "restoration": {
+    "method": "Verified pre-existing archive and extracted local assets",
+    "freshProjectDownloadCompleted": false,
+    "statement": "The current project attachment was unavailable for a fresh materialization. A pre-existing local archive and extracted copy matched the pinned immutable identities."
+  },
+  "archive": {
+    "name": "zugumi-immutable-assets-rc29-rc38-v1.zip",
+    "rawPath": "/workspace/scratch/014e45bff3af/project_sources/01-zugumi-immutable-assets-rc29-rc38-v1.zip",
+    "bytes": 60445766,
+    "sha256": "f0743fe2b8ce49382f38930e4f30b35100d0f121a61562145d8564fbd797d137",
+    "expectedIdentityMatches": true,
+    "manifestSHA256": "773a41b0698da8f0794b973649425c33f279ffbb2e9b2a2faa9214e3d1def456",
+    "expectedManifestMatches": true,
+    "checksumIndexFile": "SHA256SUMS.txt",
+    "checksumIndexSHA256": "2a0d9dc8733982cf995d02e4505f5c8158c8be948b6fb71c9bb64654cfa84821",
+    "files": 1518,
+    "expandedBytes": 88768898,
+    "checksumEntriesVerified": 1517,
+    "internalMismatchCount": 0
+  },
+  "extractedAssets": {
+    "rawPath": "/workspace/scratch/3d05207f6543/cycle2/assets",
+    "checksumEntriesVerified": 1517,
+    "checksumIndexSHA256": "2a0d9dc8733982cf995d02e4505f5c8158c8be948b6fb71c9bb64654cfa84821",
+    "mismatchCount": 0
+  },
+  "environment": {
+    "envScript": "/workspace/scratch/3d05207f6543/cycle2/toolchain/env.sh",
+    "bun": "1.3.14",
+    "python": "3.12.16",
+    "pythonPackages": {
+      "playwright": "1.62.0",
+      "pillow": "13.0.0",
+      "fonttools": "4.61.1",
+      "pypdf": "6.21.4",
+      "pymupdf": "1.26.6",
+      "reportlab": "4.4.9"
+    },
+    "pythonOptimization": 0,
+    "chromium": {
+      "version": "158.0.8127.0",
+      "executableSHA256": "1f698044a68e18c1ce0cce74be25413f176806f19f15a44de5bb02cd578996af"
+    },
+    "webkit": {
+      "version": "26.5",
+      "revision": "2336"
+    },
+    "chromiumAndWebKitLaunchSmokePassed": true,
+    "japaneseFontFaces": {
+      "Noto Sans CJK JP": {
+        "file": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "face_index": "0",
+        "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+      },
+      "Noto Serif CJK JP": {
+        "file": "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
+        "face_index": "0",
+        "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d"
+      }
+    },
+    "coldInstallPerformed": false
+  },
+  "rebuiltReferences": {
+    "rc39": {
+      "source_path": "/workspace/scratch/3d05207f6543/cycle2/reference-rc39",
+      "source_commit": "6c7ccfb0dd962f0cf78210da69df93ec1a88e26a",
+      "dist_path": "/tmp/zugumi-baseline-rc39-dist-20261210",
+      "rebuilt_this_session": true,
+      "javascript_sha256": {
+        "zugumi.js": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+        "index.js": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd",
+        "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+        "surimono-bridge.js": "8bc0e00fb962a86ead0dafeae7a45430f6b1428a4959845a68efe1539a30db29"
+      },
+      "matches_recorded_four_outputs": true
+    },
+    "starting_candidate": {
+      "source_path": "/tmp/zugumi-baseline-start-20261210",
+      "source_commit": "8889bc74dd5bc28b7e9450afcea50c90b39f2580",
+      "dist_path": "/tmp/zugumi-baseline-start-dist-20261210",
+      "rebuilt_this_session": true,
+      "javascript_sha256": {
+        "zugumi.js": "95922f382a667dfacc1d77198f6bae397e4bfc0d16eafbbbabfda8cced005160",
+        "index.js": "741394f3d0a32275efcefd9d2a3f4282f8fb48dce3b8e57b462d2e43ada42019",
+        "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+        "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+      },
+      "matches_recorded_four_outputs": true
+    }
+  },
+  "sourceRecord": {
+    "file": "zugumi-session-assets.json",
+    "rawPath": "/tmp/zugumi-session-assets.json",
+    "bytes": 4028,
+    "sha256": "ae71814fc2c2a8a94f380ac1350f2cd2d375a09ec777ec830ea3d03a5c2aac4f"
+  },
+  "scope": "Asset integrity, pinned tool availability, basic browser launch and deterministic JavaScript reference rebuilds only. No release acceptance or renderer behavior test is claimed.",
+  "rawDataPolicy": "The immutable archive, extracted assets and rebuilt reference distributions remain at their existing local paths; this summary contains no attachment identifiers or private API details."
+}

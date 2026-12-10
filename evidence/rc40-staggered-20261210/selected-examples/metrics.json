@@ -1,0 +1,608 @@
+{
+  "kind": "zugumi-selected-staggered-examples",
+  "schemaVersion": 1,
+  "sourceCommit": "2c4dfff95480cf2ac1bf33c8980a5efe76f6df1b",
+  "sourceTree": "09fde67c763e1ce6792a0d2633f4aa590ad8c4d1",
+  "coreSHA256": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+  "moduleSHA256": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+  "selectionIntegrityVerified": true,
+  "completeAcceptance": false,
+  "visualReview": {
+    "reviewCompleted": true,
+    "reviewer": "root",
+    "reviewedPNGCount": 8,
+    "record": "../visual-review.json",
+    "recordSHA256": "d5f4d856b80b16b39f5b027a9e7210086b47f4fc99a3b7c42e453e951e84bc10"
+  },
+  "scope": "A5 automatic fitting at 8 pt and 10 pt, current separate control and explicit staggered output, Chromium and WebKit",
+  "receipts": {
+    "chromium": {
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/chromium/er-staggered-branch-chromium.json",
+      "sha256": "d514cc80050200646b5eada9e3ecb6a1fcdaf3777f928950f57d7686e2850da5",
+      "bytes": 16129020,
+      "inputFiles": 294,
+      "inputSHA256Closure": "3ab75ab33fa954a18e0ccb58dab9327fcf42e50ac9505048f09659a5963eae4c",
+      "browser": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    },
+    "webkit": {
+      "rawPath": "/tmp/zugumi-staggered-focus-memory-20261210/er-staggered-branch/webkit/er-staggered-branch-webkit.json",
+      "sha256": "a88c0a6ad6486f78755c29504fcf8d5e5711087042befd339faa582d6ea02958",
+      "bytes": 15844235,
+      "inputFiles": 294,
+      "inputSHA256Closure": "3ab75ab33fa954a18e0ccb58dab9327fcf42e50ac9505048f09659a5963eae4c",
+      "browser": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      }
+    }
+  },
+  "views": [
+    {
+      "browser": "chromium",
+      "case": "long-word-A5-auto-8",
+      "phase": "candidateControl",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8,
+        "erRankPolicy": "separate"
+      },
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "files": {
+        "svg": {
+          "file": "chromium/long-word-A5-auto-8-candidateControl.svg",
+          "sha256": "bab244a4b0e69adf3deb14237b85489fc6e609b2cf0349fe19b982655a4d0943",
+          "bytes": 48515
+        },
+        "png": {
+          "file": "chromium/long-word-A5-auto-8-candidateControl.png",
+          "sha256": "52ceddd4b39babf484c317265d411d056126c42cfead9362e03787fa7e52d7ab",
+          "bytes": 20529
+        }
+      },
+      "fits": false,
+      "dimensionsPt": {
+        "widthPt": 501.01350911458326,
+        "heightPt": 125.33333333333333
+      },
+      "actualSmallestTextPt": 7.999916249139824,
+      "minimumTextPtByRole": {
+        "body": 7.999916249139824,
+        "heading": 7.999916249139824,
+        "relationship": 9.333235623996462
+      },
+      "minimumBodyClearancePt": {
+        "left": 0.39999581245690585,
+        "right": 0.06644217551290235,
+        "top": 0.23323766991139475,
+        "bottom": 2.3166173801246597
+      },
+      "minimumTitleClearancePt": {
+        "left": 38.123940684778375,
+        "right": 37.72200295742992,
+        "top": 0.23323766991140674,
+        "bottom": 2.3166173801246703
+      },
+      "selectedDirection": "LR",
+      "staggeredBranchCount": 0,
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 501.01350911458326,
+          "message": "配置の幅は 176.7 mm、本文は 118.0 mmです。超過は 58.7 mmです。",
+          "engine": "print"
+        }
+      ],
+      "paintContactSummary": null,
+      "visualReview": {
+        "reviewCompleted": true,
+        "reviewer": "root",
+        "observedAtUTC": "2026-12-10T10:27:32.933016+00:00",
+        "observation": "The three complete tables retain their side-by-side layout. The unbroken identifier, record borders, captions and relationship markers are visible. This control remains wider than the A5 body according to its measured receipt; the PNG is not treated as a paper-fit result."
+      }
+    },
+    {
+      "browser": "chromium",
+      "case": "long-word-A5-auto-8",
+      "phase": "after",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8,
+        "erRankPolicy": "staggered"
+      },
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "files": {
+        "svg": {
+          "file": "chromium/long-word-A5-auto-8-after.svg",
+          "sha256": "ad85a41dbda34ed005ad197352e6f99efd61bd6732b34f28f00e615d3e9d0fcb",
+          "bytes": 26849
+        },
+        "png": {
+          "file": "chromium/long-word-A5-auto-8-after.png",
+          "sha256": "ecba64fedb02b22333cfd2ad5f5550484446339ff74577ab09c2edf9b95d75d5",
+          "bytes": 24312
+        }
+      },
+      "fits": true,
+      "dimensionsPt": {
+        "widthPt": 316.174072265625,
+        "heightPt": 365.43875885009766
+      },
+      "actualSmallestTextPt": 8.999937454104053,
+      "minimumTextPtByRole": {
+        "body": 8.999937454104053,
+        "heading": 8.999937454104053,
+        "relationship": 10.499927029788063
+      },
+      "minimumBodyClearancePt": {
+        "left": 2.6062318877509796,
+        "right": 4.434710391508361,
+        "top": 2.606222768303681,
+        "bottom": 2.6062290267478545
+      },
+      "minimumTitleClearancePt": {
+        "left": 30.1800759053084,
+        "right": 30.180030129259293,
+        "top": 2.606224019992524,
+        "bottom": 2.6062297419986624
+      },
+      "selectedDirection": "LR",
+      "staggeredBranchCount": 3,
+      "diagnostics": [],
+      "paintContactSummary": {
+        "visibleTextContacts": 0,
+        "visibleOtherRouteContacts": 0,
+        "visibleOtherMarkerContacts": 0,
+        "outsideViewBox": 0
+      },
+      "visualReview": {
+        "reviewCompleted": true,
+        "reviewer": "root",
+        "observedAtUTC": "2026-12-10T10:27:32.933077+00:00",
+        "observation": "The three complete tables occupy upper, middle and lower bands. The long identifier, keys, captions and side-port marker shapes are visible. Relationship routes do not visibly cross the records, and the image has no visible clipping."
+      }
+    },
+    {
+      "browser": "chromium",
+      "case": "long-word-A5-auto-10",
+      "phase": "candidateControl",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10,
+        "erRankPolicy": "separate"
+      },
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "files": {
+        "svg": {
+          "file": "chromium/long-word-A5-auto-10-candidateControl.svg",
+          "sha256": "a574b0f9ba282350bda0bf9267412484d04e3027e7a8e1b79e25ad74d41596e9",
+          "bytes": 48784
+        },
+        "png": {
+          "file": "chromium/long-word-A5-auto-10-candidateControl.png",
+          "sha256": "7502a537f1059ab8df44f44c968057a519a95806d41b91908fffeb902e5f8b79",
+          "bytes": 25723
+        }
+      },
+      "fits": false,
+      "dimensionsPt": {
+        "widthPt": 612.1198031705154,
+        "heightPt": 149.99925000374998
+      },
+      "actualSmallestTextPt": 9.999269032176564,
+      "minimumTextPtByRole": {
+        "body": 9.999269032176564,
+        "heading": 9.999269032176564,
+        "relationship": 10.499179987885453
+      },
+      "minimumBodyClearancePt": {
+        "left": 0.4499648566236104,
+        "right": 0.4274446428521955,
+        "top": 0.1366611794868945,
+        "bottom": 2.6370092520148645
+      },
+      "minimumTitleClearancePt": {
+        "left": 47.07661418425366,
+        "right": 47.07152196111949,
+        "top": 0.1366611794868945,
+        "bottom": 2.637009252014875
+      },
+      "selectedDirection": "LR",
+      "staggeredBranchCount": 0,
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 612.1198031705154,
+          "message": "配置の幅は 215.9 mm、本文は 118.0 mmです。超過は 97.9 mmです。",
+          "engine": "print"
+        }
+      ],
+      "paintContactSummary": null,
+      "visualReview": {
+        "reviewCompleted": true,
+        "reviewer": "root",
+        "observedAtUTC": "2026-12-10T10:27:32.933145+00:00",
+        "observation": "The three complete tables retain their side-by-side layout. The unbroken identifier, record borders, captions and relationship markers are visible. This control remains wider than the A5 body according to its measured receipt; the PNG is not treated as a paper-fit result."
+      }
+    },
+    {
+      "browser": "chromium",
+      "case": "long-word-A5-auto-10",
+      "phase": "after",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10,
+        "erRankPolicy": "staggered"
+      },
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "files": {
+        "svg": {
+          "file": "chromium/long-word-A5-auto-10-after.svg",
+          "sha256": "037582f545935ec57e0ba61afe1567d24186ba804cf84f51d1dfad55bcfde146",
+          "bytes": 27055
+        },
+        "png": {
+          "file": "chromium/long-word-A5-auto-10-after.png",
+          "sha256": "ac8bba9adbfc872472b99a0f487840a4a39332a35489c017c5aab315e7298b81",
+          "bytes": 27189
+        }
+      },
+      "fits": true,
+      "dimensionsPt": {
+        "widthPt": 334.4073944091797,
+        "heightPt": 381.93951416015625
+      },
+      "actualSmallestTextPt": 9.9999972646806,
+      "minimumTextPtByRole": {
+        "body": 9.9999972646806,
+        "heading": 9.9999972646806,
+        "relationship": 10.49994462819149
+      },
+      "minimumBodyClearancePt": {
+        "left": 2.606236255926099,
+        "right": 4.062374817165157,
+        "top": 2.606281942645392,
+        "bottom": 2.6062498457134424
+      },
+      "minimumTitleClearancePt": {
+        "left": 26.888748658439674,
+        "right": 26.88901187116293,
+        "top": 2.6062806015479296,
+        "bottom": 2.606249130461457
+      },
+      "selectedDirection": "LR",
+      "staggeredBranchCount": 3,
+      "diagnostics": [],
+      "paintContactSummary": {
+        "visibleTextContacts": 0,
+        "visibleOtherRouteContacts": 0,
+        "visibleOtherMarkerContacts": 0,
+        "outsideViewBox": 0
+      },
+      "visualReview": {
+        "reviewCompleted": true,
+        "reviewer": "root",
+        "observedAtUTC": "2026-12-10T10:27:32.933184+00:00",
+        "observation": "The three complete tables occupy upper, middle and lower bands. The long identifier, keys, captions and side-port marker shapes are visible. Relationship routes do not visibly cross the records, and the image has no visible clipping."
+      }
+    },
+    {
+      "browser": "webkit",
+      "case": "long-word-A5-auto-8",
+      "phase": "candidateControl",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8,
+        "erRankPolicy": "separate"
+      },
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "files": {
+        "svg": {
+          "file": "webkit/long-word-A5-auto-8-candidateControl.svg",
+          "sha256": "919952ee83b7c12211f03347a2fb0e069425fa095f91c4216143cfdc9c2b64cd",
+          "bytes": 54834
+        },
+        "png": {
+          "file": "webkit/long-word-A5-auto-8-candidateControl.png",
+          "sha256": "d5e049147c95dafb5546c90fe3ab8f59154d39c0ec25828da0f1a06c09c6bd80",
+          "bytes": 24346
+        }
+      },
+      "fits": false,
+      "dimensionsPt": {
+        "widthPt": 498.0416666666667,
+        "heightPt": 125.39583333333331
+      },
+      "actualSmallestTextPt": 7.9996673231927735,
+      "minimumTextPtByRole": {
+        "body": 7.9996673231927735,
+        "heading": 7.9996673231927735,
+        "relationship": 9.33294521039157
+      },
+      "minimumBodyClearancePt": {
+        "left": 0.39998336615964214,
+        "right": 0.4103995996533849,
+        "top": 0.2229073967660471,
+        "bottom": 2.316570329007895
+      },
+      "minimumTitleClearancePt": {
+        "left": 37.77342914170088,
+        "right": 37.82551030916964,
+        "top": 0.22290739676605242,
+        "bottom": 2.316570329007895
+      },
+      "selectedDirection": "LR",
+      "staggeredBranchCount": 0,
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 498.0416666666667,
+          "message": "配置の幅は 175.7 mm、本文は 118.0 mmです。超過は 57.7 mmです。",
+          "engine": "print"
+        }
+      ],
+      "paintContactSummary": null,
+      "visualReview": {
+        "reviewCompleted": true,
+        "reviewer": "root",
+        "observedAtUTC": "2026-12-10T10:37:37.016680+00:00",
+        "observation": "The separate layout retains all three tables, the long identifier and both relationships. The image is wider than the paper body according to its receipt, so this PNG is an unchanged control rather than a fitting result."
+      }
+    },
+    {
+      "browser": "webkit",
+      "case": "long-word-A5-auto-8",
+      "phase": "after",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8,
+        "erRankPolicy": "staggered"
+      },
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "files": {
+        "svg": {
+          "file": "webkit/long-word-A5-auto-8-after.svg",
+          "sha256": "a1065710cb32ff2fa1b1288d6fc1f36289a67aeaaab4f5e6418540e2d8cfad24",
+          "bytes": 33234
+        },
+        "png": {
+          "file": "webkit/long-word-A5-auto-8-after.png",
+          "sha256": "a5e23a76712e6ac532dc71914c44392cb054b19c3772a0799601f46e72b4d77e",
+          "bytes": 29471
+        }
+      },
+      "fits": true,
+      "dimensionsPt": {
+        "widthPt": 315.7052764892578,
+        "heightPt": 365.5078125
+      },
+      "actualSmallestTextPt": 8.999938666203063,
+      "minimumTextPtByRole": {
+        "body": 8.999938666203063,
+        "heading": 8.999938666203063,
+        "relationship": 10.499928443903574
+      },
+      "minimumBodyClearancePt": {
+        "left": 2.606232238754622,
+        "right": 4.436496254922866,
+        "top": 2.5945135686163288,
+        "bottom": 2.5945135686163288
+      },
+      "minimumTitleClearancePt": {
+        "left": 30.139247728655825,
+        "right": 30.221278419623836,
+        "top": 2.5945135686163288,
+        "bottom": 2.59451356861635
+      },
+      "selectedDirection": "LR",
+      "staggeredBranchCount": 3,
+      "diagnostics": [],
+      "paintContactSummary": {
+        "visibleTextContacts": 0,
+        "visibleOtherRouteContacts": 0,
+        "visibleOtherMarkerContacts": 0,
+        "outsideViewBox": 0
+      },
+      "visualReview": {
+        "reviewCompleted": true,
+        "reviewer": "root",
+        "observedAtUTC": "2026-12-10T10:37:37.016779+00:00",
+        "observation": "The complete tables occupy three vertical bands. The long identifier, record separators, keys and both captions are readable; the relationship routes and side-port markers remain distinct. No visible clipping or record-crossing route was observed."
+      }
+    },
+    {
+      "browser": "webkit",
+      "case": "long-word-A5-auto-10",
+      "phase": "candidateControl",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10,
+        "erRankPolicy": "separate"
+      },
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "files": {
+        "svg": {
+          "file": "webkit/long-word-A5-auto-10-candidateControl.svg",
+          "sha256": "2e497fbe757a607a4f6080ce04a687c496a65001dcba7756efb8b736048a02f1",
+          "bytes": 55286
+        },
+        "png": {
+          "file": "webkit/long-word-A5-auto-10-candidateControl.png",
+          "sha256": "dc6b95631c40f6132820d55369557d61ecf6984d27fcd24a5189af324a3da591",
+          "bytes": 31247
+        }
+      },
+      "fits": false,
+      "dimensionsPt": {
+        "widthPt": 609.2782036089819,
+        "heightPt": 150.06956215218923
+      },
+      "actualSmallestTextPt": 9.999269374626985,
+      "minimumTextPtByRole": {
+        "body": 9.999269374626985,
+        "heading": 9.999269374626985,
+        "relationship": 10.499180347456598
+      },
+      "minimumBodyClearancePt": {
+        "left": 0.44996487203377356,
+        "right": 0.4382470368246193,
+        "top": 0.1335833213850418,
+        "bottom": 2.6412000561570457
+      },
+      "minimumTitleClearancePt": {
+        "left": 46.93461714698964,
+        "right": 46.922899311780355,
+        "top": 0.13358332138505247,
+        "bottom": 2.6412000561570457
+      },
+      "selectedDirection": "LR",
+      "staggeredBranchCount": 0,
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 334.48818897637796,
+          "actual": 609.2782036089819,
+          "message": "配置の幅は 214.9 mm、本文は 118.0 mmです。超過は 96.9 mmです。",
+          "engine": "print"
+        }
+      ],
+      "paintContactSummary": null,
+      "visualReview": {
+        "reviewCompleted": true,
+        "reviewer": "root",
+        "observedAtUTC": "2026-12-10T10:37:37.016821+00:00",
+        "observation": "The separate layout retains all three tables, the long identifier and both relationships. The image is wider than the paper body according to its receipt, so this PNG is an unchanged control rather than a fitting result."
+      }
+    },
+    {
+      "browser": "webkit",
+      "case": "long-word-A5-auto-10",
+      "phase": "after",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10,
+        "erRankPolicy": "staggered"
+      },
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "files": {
+        "svg": {
+          "file": "webkit/long-word-A5-auto-10-after.svg",
+          "sha256": "d4a84788be01636ff76506e062863cfa2c2b1733621c6981dc8e5de831663e9f",
+          "bytes": 33388
+        },
+        "png": {
+          "file": "webkit/long-word-A5-auto-10-after.png",
+          "sha256": "9843478505cd820d03d644a1efbe7ff8ebe3f10826cbfa6df631099f0e6cafdf",
+          "bytes": 33292
+        }
+      },
+      "fits": true,
+      "dimensionsPt": {
+        "widthPt": 333.9383239746094,
+        "heightPt": 382.0546875
+      },
+      "actualSmallestTextPt": 10.00002532542179,
+      "minimumTextPtByRole": {
+        "body": 10.00002532542179,
+        "heading": 10.00002532542179,
+        "relationship": 10.49997409182242
+      },
+      "minimumBodyClearancePt": {
+        "left": 2.606243569220166,
+        "right": 4.09534511954362,
+        "top": 2.606243569220198,
+        "bottom": 2.5945248481355323
+      },
+      "minimumTitleClearancePt": {
+        "left": 26.89329301710184,
+        "right": 26.89329301710184,
+        "top": 2.594524848135575,
+        "bottom": 2.5945248481355323
+      },
+      "selectedDirection": "LR",
+      "staggeredBranchCount": 3,
+      "diagnostics": [],
+      "paintContactSummary": {
+        "visibleTextContacts": 0,
+        "visibleOtherRouteContacts": 0,
+        "visibleOtherMarkerContacts": 0,
+        "outsideViewBox": 0
+      },
+      "visualReview": {
+        "reviewCompleted": true,
+        "reviewer": "root",
+        "observedAtUTC": "2026-12-10T10:37:37.016873+00:00",
+        "observation": "The complete tables occupy three vertical bands. The long identifier, record separators, keys and both captions are readable; the relationship routes and side-port markers remain distinct. No visible clipping or record-crossing route was observed."
+      }
+    }
+  ]
+}

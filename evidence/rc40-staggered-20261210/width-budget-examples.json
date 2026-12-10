@@ -1,0 +1,1550 @@
+{
+  "kind": "zugumi-selected-er-width-budget-examples",
+  "schemaVersion": 1,
+  "sourceCommit": "2c4dfff95480cf2ac1bf33c8980a5efe76f6df1b",
+  "coreSHA256": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+  "moduleSHA256": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+  "completeAcceptance": false,
+  "focusVerificationSHA256": "73940b3bec4dd47f6cec92260b6057b828d773018eeaadfd2f8067e744e72bdd",
+  "acceptanceSHA256": "a63e6372c6005a80cc47d4223fb8a645624e319ca09c2e888bc91c161af87c77",
+  "examples": [
+    {
+      "family": "er-plain-branch-width",
+      "browser": "chromium",
+      "case": "long-word-A5-auto-8",
+      "receiptPath": "er-plain-branch-width/chromium/er-plain-branch-width-chromium.json",
+      "receiptSHA256": "56672391ec7cf0c336715c3d7374e2ddcefb4fd46ef8ecfe4e0d76f7c537a801",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "nativeTrialIndex": 2,
+      "selectedOutputFits": false,
+      "selectedOutputDimensionsPt": {
+        "widthPt": 501.01350911458326,
+        "heightPt": 125.33333333333333
+      },
+      "measuredRefusedTrialWidthBudget": {
+        "topology": "three-table-branch",
+        "source": "erDiagram\n direction LR\n OPERATOR ||--o{ AUDIT_EVENT : executes\n OPERATOR }o--|| DOCUMENT : targets\n OPERATOR {\n  string operatorIdentifier PK\n  string UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS FK\n }\n AUDIT_EVENT {\n  string auditEventIdentifier PK\n  datetime operationRecordedAt\n }\n DOCUMENT {\n  string documentIdentifier PK\n  int currentRevisionNumber\n }\n",
+        "plannedScale": 1,
+        "requestedMinFontSizePt": 8,
+        "measuredMinBodyPt": 9,
+        "tables": [
+          {
+            "name": "OPERATOR",
+            "rank": 0,
+            "minimumWidthPt": 267.142822265625,
+            "wholeWordMinimumPt": 259.642822265625,
+            "records": [
+              {
+                "type": "string",
+                "name": "operatorIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+                "keys": "FK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "AUDIT_EVENT",
+            "rank": 1,
+            "minimumWidthPt": 48.51327896118164,
+            "wholeWordMinimumPt": 41.01327896118164,
+            "records": [
+              {
+                "type": "string",
+                "name": "auditEventIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "datetime",
+                "name": "operationRecordedAt",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "DOCUMENT",
+            "rank": 1,
+            "minimumWidthPt": 56.97334671020508,
+            "wholeWordMinimumPt": 49.47334671020508,
+            "records": [
+              {
+                "type": "string",
+                "name": "documentIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "int",
+                "name": "currentRevisionNumber",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          }
+        ],
+        "corridors": [
+          {
+            "index": 0,
+            "minimumWidthPt": 89.93392925262452,
+            "policyMinimumPt": 66,
+            "captionMinimumPt": 89.93392925262452,
+            "markerMinimumPt": 47.06250572205681
+          }
+        ],
+        "outerAllowancePt": 15.75,
+        "availableWidthPt": 334.48818897637796,
+        "version": 1,
+        "model": "separate-horizontal-ranks",
+        "scope": "refused-stacked-record-trial",
+        "direction": "LR",
+        "units": "pt",
+        "ranks": [
+          {
+            "index": 0,
+            "tableNames": [
+              "OPERATOR"
+            ],
+            "minimumWidthPt": 267.142822265625
+          },
+          {
+            "index": 1,
+            "tableNames": [
+              "AUDIT_EVENT",
+              "DOCUMENT"
+            ],
+            "minimumWidthPt": 56.97334671020508
+          }
+        ],
+        "requiredWidthPt": 429.8000982284546,
+        "shortfallPt": 95.31190925207665
+      }
+    },
+    {
+      "family": "er-plain-branch-width",
+      "browser": "chromium",
+      "case": "long-word-A5-auto-10",
+      "receiptPath": "er-plain-branch-width/chromium/er-plain-branch-width-chromium.json",
+      "receiptSHA256": "56672391ec7cf0c336715c3d7374e2ddcefb4fd46ef8ecfe4e0d76f7c537a801",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10
+      },
+      "nativeTrialIndex": 2,
+      "selectedOutputFits": false,
+      "selectedOutputDimensionsPt": {
+        "widthPt": 612.1198031705154,
+        "heightPt": 149.99925000374998
+      },
+      "measuredRefusedTrialWidthBudget": {
+        "topology": "three-table-branch",
+        "source": "erDiagram\n direction LR\n OPERATOR ||--o{ AUDIT_EVENT : executes\n OPERATOR }o--|| DOCUMENT : targets\n OPERATOR {\n  string operatorIdentifier PK\n  string UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS FK\n }\n AUDIT_EVENT {\n  string auditEventIdentifier PK\n  datetime operationRecordedAt\n }\n DOCUMENT {\n  string documentIdentifier PK\n  int currentRevisionNumber\n }\n",
+        "plannedScale": 1,
+        "requestedMinFontSizePt": 10,
+        "measuredMinBodyPt": 10.00005,
+        "tables": [
+          {
+            "name": "OPERATOR",
+            "rank": 0,
+            "minimumWidthPt": 295.8761444091797,
+            "wholeWordMinimumPt": 288.3761444091797,
+            "records": [
+              {
+                "type": "string",
+                "name": "operatorIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+                "keys": "FK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "AUDIT_EVENT",
+            "rank": 1,
+            "minimumWidthPt": 53.05198287963867,
+            "wholeWordMinimumPt": 45.55198287963867,
+            "records": [
+              {
+                "type": "string",
+                "name": "auditEventIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "datetime",
+                "name": "operationRecordedAt",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "DOCUMENT",
+            "rank": 1,
+            "minimumWidthPt": 62.44831466674805,
+            "wholeWordMinimumPt": 54.94831466674805,
+            "records": [
+              {
+                "type": "string",
+                "name": "documentIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "int",
+                "name": "currentRevisionNumber",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          }
+        ],
+        "corridors": [
+          {
+            "index": 0,
+            "minimumWidthPt": 90.59296875000001,
+            "policyMinimumPt": 66,
+            "captionMinimumPt": 90.59296875000001,
+            "markerMinimumPt": 47.0625114440918
+          }
+        ],
+        "outerAllowancePt": 15.75,
+        "availableWidthPt": 334.48818897637796,
+        "version": 1,
+        "model": "separate-horizontal-ranks",
+        "scope": "refused-stacked-record-trial",
+        "direction": "LR",
+        "units": "pt",
+        "ranks": [
+          {
+            "index": 0,
+            "tableNames": [
+              "OPERATOR"
+            ],
+            "minimumWidthPt": 295.8761444091797
+          },
+          {
+            "index": 1,
+            "tableNames": [
+              "AUDIT_EVENT",
+              "DOCUMENT"
+            ],
+            "minimumWidthPt": 62.44831466674805
+          }
+        ],
+        "requiredWidthPt": 464.66742782592775,
+        "shortfallPt": 130.1792388495498
+      }
+    },
+    {
+      "family": "er-plain-branch-width",
+      "browser": "webkit",
+      "case": "long-word-A5-auto-8",
+      "receiptPath": "er-plain-branch-width/webkit/er-plain-branch-width-webkit.json",
+      "receiptSHA256": "3524d9837c4c9c3920a5b607ae2925ab893298b324aa35ef65560c0db0a1ef37",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "nativeTrialIndex": 2,
+      "selectedOutputFits": false,
+      "selectedOutputDimensionsPt": {
+        "widthPt": 498.0416666666667,
+        "heightPt": 125.39583333333331
+      },
+      "measuredRefusedTrialWidthBudget": {
+        "topology": "three-table-branch",
+        "source": "erDiagram\n direction LR\n OPERATOR ||--o{ AUDIT_EVENT : executes\n OPERATOR }o--|| DOCUMENT : targets\n OPERATOR {\n  string operatorIdentifier PK\n  string UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS FK\n }\n AUDIT_EVENT {\n  string auditEventIdentifier PK\n  datetime operationRecordedAt\n }\n DOCUMENT {\n  string documentIdentifier PK\n  int currentRevisionNumber\n }\n",
+        "plannedScale": 1,
+        "requestedMinFontSizePt": 8,
+        "measuredMinBodyPt": 9,
+        "tables": [
+          {
+            "name": "OPERATOR",
+            "rank": 0,
+            "minimumWidthPt": 267.1427764892578,
+            "wholeWordMinimumPt": 259.6427764892578,
+            "records": [
+              {
+                "type": "string",
+                "name": "operatorIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+                "keys": "FK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "AUDIT_EVENT",
+            "rank": 1,
+            "minimumWidthPt": 48.51327896118164,
+            "wholeWordMinimumPt": 41.01327896118164,
+            "records": [
+              {
+                "type": "string",
+                "name": "auditEventIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "datetime",
+                "name": "operationRecordedAt",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "DOCUMENT",
+            "rank": 1,
+            "minimumWidthPt": 56.97334671020508,
+            "wholeWordMinimumPt": 49.47334671020508,
+            "records": [
+              {
+                "type": "string",
+                "name": "documentIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "int",
+                "name": "currentRevisionNumber",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          }
+        ],
+        "corridors": [
+          {
+            "index": 0,
+            "minimumWidthPt": 89.64375000000001,
+            "policyMinimumPt": 66,
+            "captionMinimumPt": 89.64375000000001,
+            "markerMinimumPt": 46.125
+          }
+        ],
+        "outerAllowancePt": 15.75,
+        "availableWidthPt": 334.48818897637796,
+        "version": 1,
+        "model": "separate-horizontal-ranks",
+        "scope": "refused-stacked-record-trial",
+        "direction": "LR",
+        "units": "pt",
+        "ranks": [
+          {
+            "index": 0,
+            "tableNames": [
+              "OPERATOR"
+            ],
+            "minimumWidthPt": 267.1427764892578
+          },
+          {
+            "index": 1,
+            "tableNames": [
+              "AUDIT_EVENT",
+              "DOCUMENT"
+            ],
+            "minimumWidthPt": 56.97334671020508
+          }
+        ],
+        "requiredWidthPt": 429.5098731994629,
+        "shortfallPt": 95.02168422308495
+      }
+    },
+    {
+      "family": "er-plain-branch-width",
+      "browser": "webkit",
+      "case": "long-word-A5-auto-10",
+      "receiptPath": "er-plain-branch-width/webkit/er-plain-branch-width-webkit.json",
+      "receiptSHA256": "3524d9837c4c9c3920a5b607ae2925ab893298b324aa35ef65560c0db0a1ef37",
+      "sourceFile": "fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10
+      },
+      "nativeTrialIndex": 2,
+      "selectedOutputFits": false,
+      "selectedOutputDimensionsPt": {
+        "widthPt": 609.2782036089819,
+        "heightPt": 150.06956215218923
+      },
+      "measuredRefusedTrialWidthBudget": {
+        "topology": "three-table-branch",
+        "source": "erDiagram\n direction LR\n OPERATOR ||--o{ AUDIT_EVENT : executes\n OPERATOR }o--|| DOCUMENT : targets\n OPERATOR {\n  string operatorIdentifier PK\n  string UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS FK\n }\n AUDIT_EVENT {\n  string auditEventIdentifier PK\n  datetime operationRecordedAt\n }\n DOCUMENT {\n  string documentIdentifier PK\n  int currentRevisionNumber\n }\n",
+        "plannedScale": 1,
+        "requestedMinFontSizePt": 10,
+        "measuredMinBodyPt": 10.00005,
+        "tables": [
+          {
+            "name": "OPERATOR",
+            "rank": 0,
+            "minimumWidthPt": 295.8758239746094,
+            "wholeWordMinimumPt": 288.3758239746094,
+            "records": [
+              {
+                "type": "string",
+                "name": "operatorIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "UNINTERRUPTEDORGANIZATIONIDENTIFIERWITHOUTBREAKS",
+                "keys": "FK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "AUDIT_EVENT",
+            "rank": 1,
+            "minimumWidthPt": 53.0518798828125,
+            "wholeWordMinimumPt": 45.5518798828125,
+            "records": [
+              {
+                "type": "string",
+                "name": "auditEventIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "datetime",
+                "name": "operationRecordedAt",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "DOCUMENT",
+            "rank": 1,
+            "minimumWidthPt": 62.448280334472656,
+            "wholeWordMinimumPt": 54.948280334472656,
+            "records": [
+              {
+                "type": "string",
+                "name": "documentIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "int",
+                "name": "currentRevisionNumber",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          }
+        ],
+        "corridors": [
+          {
+            "index": 0,
+            "minimumWidthPt": 90.60468750000001,
+            "policyMinimumPt": 66,
+            "captionMinimumPt": 90.60468750000001,
+            "markerMinimumPt": 46.125
+          }
+        ],
+        "outerAllowancePt": 15.75,
+        "availableWidthPt": 334.48818897637796,
+        "version": 1,
+        "model": "separate-horizontal-ranks",
+        "scope": "refused-stacked-record-trial",
+        "direction": "LR",
+        "units": "pt",
+        "ranks": [
+          {
+            "index": 0,
+            "tableNames": [
+              "OPERATOR"
+            ],
+            "minimumWidthPt": 295.8758239746094
+          },
+          {
+            "index": 1,
+            "tableNames": [
+              "AUDIT_EVENT",
+              "DOCUMENT"
+            ],
+            "minimumWidthPt": 62.448280334472656
+          }
+        ],
+        "requiredWidthPt": 464.67879180908204,
+        "shortfallPt": 130.1906028327041
+      }
+    },
+    {
+      "family": "er-rank-width",
+      "browser": "chromium",
+      "case": "long-word-A5-auto-8",
+      "receiptPath": "er-rank-width/chromium/er-rank-width-chromium.json",
+      "receiptSHA256": "3ef3fcc0380b21bcc369e9faed4d68337f94cb87ea2cd893e4f34a380b351e20",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "nativeTrialIndex": 2,
+      "selectedOutputFits": false,
+      "selectedOutputDimensionsPt": {
+        "widthPt": 630.0061442057294,
+        "heightPt": 110.66666666666669
+      },
+      "measuredRefusedTrialWidthBudget": {
+        "topology": "four-table-continuation",
+        "source": "erDiagram\n direction LR\n ACCOUNT ||--o{ LEDGER : records\n ACCOUNT ||--o{ ARCHIVE : records\n LEDGER }o--|| REVIEW : reviewed\n ACCOUNT {\n  string accountIdentifier PK\n  string organizationidentifierwithoutanylegalwordboundary FK\n }\n LEDGER {\n  string ledgerIdentifier PK\n  datetime reconciledAt\n }\n ARCHIVE {\n  string archiveIdentifier PK\n }\n REVIEW {\n  string reviewIdentifier PK\n }\n",
+        "plannedScale": 1,
+        "requestedMinFontSizePt": 8,
+        "measuredMinBodyPt": 9,
+        "tables": [
+          {
+            "name": "ACCOUNT",
+            "rank": 0,
+            "minimumWidthPt": 229.08153533935547,
+            "wholeWordMinimumPt": 221.58153533935547,
+            "records": [
+              {
+                "type": "string",
+                "name": "accountIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "organizationidentifierwithoutanylegalwordboundary",
+                "keys": "FK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "LEDGER",
+            "rank": 1,
+            "minimumWidthPt": 51.38429260253906,
+            "wholeWordMinimumPt": 43.88429260253906,
+            "records": [
+              {
+                "type": "string",
+                "name": "ledgerIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "datetime",
+                "name": "reconciledAt",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "ARCHIVE",
+            "rank": 1,
+            "minimumWidthPt": 46.279226303100586,
+            "wholeWordMinimumPt": 38.43926239013672,
+            "records": [
+              {
+                "type": "string",
+                "name": "archiveIdentifier",
+                "keys": "PK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "REVIEW",
+            "rank": 2,
+            "minimumWidthPt": 46.279226303100586,
+            "wholeWordMinimumPt": 38.43926239013672,
+            "records": [
+              {
+                "type": "string",
+                "name": "reviewIdentifier",
+                "keys": "PK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          }
+        ],
+        "corridors": [
+          {
+            "index": 0,
+            "minimumWidthPt": 48,
+            "policyMinimumPt": 48,
+            "captionMinimumPt": 45.92494010925293,
+            "markerMinimumPt": 47.062522888183594
+          },
+          {
+            "index": 1,
+            "minimumWidthPt": 53.71918773651123,
+            "policyMinimumPt": 48,
+            "captionMinimumPt": 53.71918773651123,
+            "markerMinimumPt": 47.06247711182732
+          }
+        ],
+        "outerAllowancePt": 15.75,
+        "availableWidthPt": 334.48818897637796,
+        "version": 1,
+        "model": "separate-horizontal-ranks",
+        "scope": "refused-stacked-record-trial",
+        "direction": "LR",
+        "units": "pt",
+        "ranks": [
+          {
+            "index": 0,
+            "tableNames": [
+              "ACCOUNT"
+            ],
+            "minimumWidthPt": 229.08153533935547
+          },
+          {
+            "index": 1,
+            "tableNames": [
+              "LEDGER",
+              "ARCHIVE"
+            ],
+            "minimumWidthPt": 51.38429260253906
+          },
+          {
+            "index": 2,
+            "tableNames": [
+              "REVIEW"
+            ],
+            "minimumWidthPt": 46.279226303100586
+          }
+        ],
+        "requiredWidthPt": 444.21424198150635,
+        "shortfallPt": 109.72605300512839
+      }
+    },
+    {
+      "family": "er-rank-width",
+      "browser": "chromium",
+      "case": "long-word-A5-auto-10",
+      "receiptPath": "er-rank-width/chromium/er-rank-width-chromium.json",
+      "receiptSHA256": "3ef3fcc0380b21bcc369e9faed4d68337f94cb87ea2cd893e4f34a380b351e20",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10
+      },
+      "nativeTrialIndex": 2,
+      "selectedOutputFits": false,
+      "selectedOutputDimensionsPt": {
+        "widthPt": 763.5213136190179,
+        "heightPt": 131.99934000329998
+      },
+      "measuredRefusedTrialWidthBudget": {
+        "topology": "four-table-continuation",
+        "source": "erDiagram\n direction LR\n ACCOUNT ||--o{ LEDGER : records\n ACCOUNT ||--o{ ARCHIVE : records\n LEDGER }o--|| REVIEW : reviewed\n ACCOUNT {\n  string accountIdentifier PK\n  string organizationidentifierwithoutanylegalwordboundary FK\n }\n LEDGER {\n  string ledgerIdentifier PK\n  datetime reconciledAt\n }\n ARCHIVE {\n  string archiveIdentifier PK\n }\n REVIEW {\n  string reviewIdentifier PK\n }\n",
+        "plannedScale": 1,
+        "requestedMinFontSizePt": 10,
+        "measuredMinBodyPt": 10.00005,
+        "tables": [
+          {
+            "name": "ACCOUNT",
+            "rank": 0,
+            "minimumWidthPt": 253.60281372070312,
+            "wholeWordMinimumPt": 246.10281372070312,
+            "records": [
+              {
+                "type": "string",
+                "name": "accountIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "organizationidentifierwithoutanylegalwordboundary",
+                "keys": "FK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "LEDGER",
+            "rank": 1,
+            "minimumWidthPt": 56.24073028564453,
+            "wholeWordMinimumPt": 48.74073028564453,
+            "records": [
+              {
+                "type": "string",
+                "name": "ledgerIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "datetime",
+                "name": "reconciledAt",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "ARCHIVE",
+            "rank": 1,
+            "minimumWidthPt": 50.52930307388306,
+            "wholeWordMinimumPt": 42.69316864013672,
+            "records": [
+              {
+                "type": "string",
+                "name": "archiveIdentifier",
+                "keys": "PK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "REVIEW",
+            "rank": 2,
+            "minimumWidthPt": 50.52930307388306,
+            "wholeWordMinimumPt": 42.69316864013672,
+            "records": [
+              {
+                "type": "string",
+                "name": "reviewIdentifier",
+                "keys": "PK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "\"Noto Sans CJK JP\"",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          }
+        ],
+        "corridors": [
+          {
+            "index": 0,
+            "minimumWidthPt": 48,
+            "policyMinimumPt": 48,
+            "captionMinimumPt": 46.875,
+            "markerMinimumPt": 47.0625057220459
+          },
+          {
+            "index": 1,
+            "minimumWidthPt": 54.62109375,
+            "policyMinimumPt": 48,
+            "captionMinimumPt": 54.62109375,
+            "markerMinimumPt": 47.0624942779541
+          }
+        ],
+        "outerAllowancePt": 15.75,
+        "availableWidthPt": 334.48818897637796,
+        "version": 1,
+        "model": "separate-horizontal-ranks",
+        "scope": "refused-stacked-record-trial",
+        "direction": "LR",
+        "units": "pt",
+        "ranks": [
+          {
+            "index": 0,
+            "tableNames": [
+              "ACCOUNT"
+            ],
+            "minimumWidthPt": 253.60281372070312
+          },
+          {
+            "index": 1,
+            "tableNames": [
+              "LEDGER",
+              "ARCHIVE"
+            ],
+            "minimumWidthPt": 56.24073028564453
+          },
+          {
+            "index": 2,
+            "tableNames": [
+              "REVIEW"
+            ],
+            "minimumWidthPt": 50.52930307388306
+          }
+        ],
+        "requiredWidthPt": 478.7439408302307,
+        "shortfallPt": 144.25575185385276
+      }
+    },
+    {
+      "family": "er-rank-width",
+      "browser": "webkit",
+      "case": "long-word-A5-auto-8",
+      "receiptPath": "er-rank-width/webkit/er-rank-width-webkit.json",
+      "receiptSHA256": "4f24fc4b3c7a512677d38fa5a81065d5531d129aa789177c9b716893553435fd",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 8
+      },
+      "nativeTrialIndex": 2,
+      "selectedOutputFits": false,
+      "selectedOutputDimensionsPt": {
+        "widthPt": 625.2604166666666,
+        "heightPt": 110.71875
+      },
+      "measuredRefusedTrialWidthBudget": {
+        "topology": "four-table-continuation",
+        "source": "erDiagram\n direction LR\n ACCOUNT ||--o{ LEDGER : records\n ACCOUNT ||--o{ ARCHIVE : records\n LEDGER }o--|| REVIEW : reviewed\n ACCOUNT {\n  string accountIdentifier PK\n  string organizationidentifierwithoutanylegalwordboundary FK\n }\n LEDGER {\n  string ledgerIdentifier PK\n  datetime reconciledAt\n }\n ARCHIVE {\n  string archiveIdentifier PK\n }\n REVIEW {\n  string reviewIdentifier PK\n }\n",
+        "plannedScale": 1,
+        "requestedMinFontSizePt": 8,
+        "measuredMinBodyPt": 9,
+        "tables": [
+          {
+            "name": "ACCOUNT",
+            "rank": 0,
+            "minimumWidthPt": 229.08153533935547,
+            "wholeWordMinimumPt": 221.58153533935547,
+            "records": [
+              {
+                "type": "string",
+                "name": "accountIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "organizationidentifierwithoutanylegalwordboundary",
+                "keys": "FK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "LEDGER",
+            "rank": 1,
+            "minimumWidthPt": 51.38429260253906,
+            "wholeWordMinimumPt": 43.88429260253906,
+            "records": [
+              {
+                "type": "string",
+                "name": "ledgerIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "datetime",
+                "name": "reconciledAt",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "ARCHIVE",
+            "rank": 1,
+            "minimumWidthPt": 45.9609375,
+            "wholeWordMinimumPt": 38.43926239013672,
+            "records": [
+              {
+                "type": "string",
+                "name": "archiveIdentifier",
+                "keys": "PK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "REVIEW",
+            "rank": 2,
+            "minimumWidthPt": 45.9609375,
+            "wholeWordMinimumPt": 38.43926239013672,
+            "records": [
+              {
+                "type": "string",
+                "name": "reviewIdentifier",
+                "keys": "PK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 9,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          }
+        ],
+        "corridors": [
+          {
+            "index": 0,
+            "minimumWidthPt": 48,
+            "policyMinimumPt": 48,
+            "captionMinimumPt": 45.6328125,
+            "markerMinimumPt": 46.125
+          },
+          {
+            "index": 1,
+            "minimumWidthPt": 53.765625,
+            "policyMinimumPt": 48,
+            "captionMinimumPt": 53.765625,
+            "markerMinimumPt": 46.125
+          }
+        ],
+        "outerAllowancePt": 15.75,
+        "availableWidthPt": 334.48818897637796,
+        "version": 1,
+        "model": "separate-horizontal-ranks",
+        "scope": "refused-stacked-record-trial",
+        "direction": "LR",
+        "units": "pt",
+        "ranks": [
+          {
+            "index": 0,
+            "tableNames": [
+              "ACCOUNT"
+            ],
+            "minimumWidthPt": 229.08153533935547
+          },
+          {
+            "index": 1,
+            "tableNames": [
+              "LEDGER",
+              "ARCHIVE"
+            ],
+            "minimumWidthPt": 51.38429260253906
+          },
+          {
+            "index": 2,
+            "tableNames": [
+              "REVIEW"
+            ],
+            "minimumWidthPt": 45.9609375
+          }
+        ],
+        "requiredWidthPt": 443.94239044189453,
+        "shortfallPt": 109.45420146551658
+      }
+    },
+    {
+      "family": "er-rank-width",
+      "browser": "webkit",
+      "case": "long-word-A5-auto-10",
+      "receiptPath": "er-rank-width/webkit/er-rank-width-webkit.json",
+      "receiptSHA256": "4f24fc4b3c7a512677d38fa5a81065d5531d129aa789177c9b716893553435fd",
+      "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "request": {
+        "paper": "A5",
+        "fit": "auto",
+        "orientation": "preserve",
+        "minFontSizePt": 10
+      },
+      "nativeTrialIndex": 2,
+      "selectedOutputFits": false,
+      "selectedOutputDimensionsPt": {
+        "widthPt": 757.8477732611336,
+        "heightPt": 132.0579334603327
+      },
+      "measuredRefusedTrialWidthBudget": {
+        "topology": "four-table-continuation",
+        "source": "erDiagram\n direction LR\n ACCOUNT ||--o{ LEDGER : records\n ACCOUNT ||--o{ ARCHIVE : records\n LEDGER }o--|| REVIEW : reviewed\n ACCOUNT {\n  string accountIdentifier PK\n  string organizationidentifierwithoutanylegalwordboundary FK\n }\n LEDGER {\n  string ledgerIdentifier PK\n  datetime reconciledAt\n }\n ARCHIVE {\n  string archiveIdentifier PK\n }\n REVIEW {\n  string reviewIdentifier PK\n }\n",
+        "plannedScale": 1,
+        "requestedMinFontSizePt": 10,
+        "measuredMinBodyPt": 10.00005,
+        "tables": [
+          {
+            "name": "ACCOUNT",
+            "rank": 0,
+            "minimumWidthPt": 253.60263061523438,
+            "wholeWordMinimumPt": 246.10263061523438,
+            "records": [
+              {
+                "type": "string",
+                "name": "accountIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "string",
+                "name": "organizationidentifierwithoutanylegalwordboundary",
+                "keys": "FK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "LEDGER",
+            "rank": 1,
+            "minimumWidthPt": 56.240638732910156,
+            "wholeWordMinimumPt": 48.740638732910156,
+            "records": [
+              {
+                "type": "string",
+                "name": "ledgerIdentifier",
+                "keys": "PK",
+                "comment": ""
+              },
+              {
+                "type": "datetime",
+                "name": "reconciledAt",
+                "keys": "",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "ARCHIVE",
+            "rank": 1,
+            "minimumWidthPt": 50.19316864013672,
+            "wholeWordMinimumPt": 42.69316864013672,
+            "records": [
+              {
+                "type": "string",
+                "name": "archiveIdentifier",
+                "keys": "PK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          },
+          {
+            "name": "REVIEW",
+            "rank": 2,
+            "minimumWidthPt": 50.19316864013672,
+            "wholeWordMinimumPt": 42.69316864013672,
+            "records": [
+              {
+                "type": "string",
+                "name": "reviewIdentifier",
+                "keys": "PK",
+                "comment": ""
+              }
+            ],
+            "fonts": [
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "heading"
+              },
+              {
+                "family": "Noto Sans CJK JP",
+                "sizePt": 10.00005,
+                "weight": "400",
+                "style": "normal",
+                "role": "body"
+              }
+            ]
+          }
+        ],
+        "corridors": [
+          {
+            "index": 0,
+            "minimumWidthPt": 48,
+            "policyMinimumPt": 48,
+            "captionMinimumPt": 46.875,
+            "markerMinimumPt": 46.125
+          },
+          {
+            "index": 1,
+            "minimumWidthPt": 54.6328125,
+            "policyMinimumPt": 48,
+            "captionMinimumPt": 54.6328125,
+            "markerMinimumPt": 46.125
+          }
+        ],
+        "outerAllowancePt": 15.75,
+        "availableWidthPt": 334.48818897637796,
+        "version": 1,
+        "model": "separate-horizontal-ranks",
+        "scope": "refused-stacked-record-trial",
+        "direction": "LR",
+        "units": "pt",
+        "ranks": [
+          {
+            "index": 0,
+            "tableNames": [
+              "ACCOUNT"
+            ],
+            "minimumWidthPt": 253.60263061523438
+          },
+          {
+            "index": 1,
+            "tableNames": [
+              "LEDGER",
+              "ARCHIVE"
+            ],
+            "minimumWidthPt": 56.240638732910156
+          },
+          {
+            "index": 2,
+            "tableNames": [
+              "REVIEW"
+            ],
+            "minimumWidthPt": 50.19316864013672
+          }
+        ],
+        "requiredWidthPt": 478.41925048828125,
+        "shortfallPt": 143.9310615119033
+      }
+    }
+  ],
+  "scope": "Measured, refused separate-horizontal-ranks attempts; not a universal lower bound or the minimum width of the selected final drawing.",
+  "verification": "The final independent focus verifier validated each complete stage receipt, saved attempted SVG and rollback bindings. This file only selects that existing metadata."
+}

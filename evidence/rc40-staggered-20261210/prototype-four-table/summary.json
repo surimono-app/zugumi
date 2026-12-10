@@ -1,0 +1,2703 @@
+{
+  "kind": "four-band-continuation-exploration-summary",
+  "productionPolicyChanged": false,
+  "completeAcceptance": false,
+  "sourceCommit": "2c4dfff95480cf2ac1bf33c8980a5efe76f6df1b",
+  "runtimeCoreSHA256": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+  "runtimeModuleSHA256": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+  "sourceFile": "fixtures/rc33-er-cases/four-table-unbroken-control.mmd",
+  "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+  "inputSource": "erDiagram\n direction LR\n ACCOUNT ||--o{ LEDGER : records\n ACCOUNT ||--o{ ARCHIVE : records\n LEDGER }o--|| REVIEW : reviewed\n ACCOUNT {\n  string accountIdentifier PK\n  string organizationidentifierwithoutanylegalwordboundary FK\n }\n LEDGER {\n  string ledgerIdentifier PK\n  datetime reconciledAt\n }\n ARCHIVE {\n  string archiveIdentifier PK\n }\n REVIEW {\n  string reviewIdentifier PK\n }\n",
+  "runtimeSourcesUnchanged": true,
+  "initialReceiptSHA256": "49f3e1a71d87a9b70325086febc65b6be4961f11316418dc4e9d0d19196fac81",
+  "boundaryReceiptSHA256": "9ec59e5dd7ffce5dc6911f33bbf0f257a8c76a99325fa9e18d007e2f3277ff95",
+  "sidePortReceiptSHA256": "f361681701a6b4b3d194288f3442d7c722f877a35fcee37fd74cd83b5e24eb65",
+  "cases": {
+    "chromium-9-ordinary": {
+      "bodyPt": 9,
+      "physical": {
+        "widthPt": 305.76903533935547,
+        "heightPt": 429.37669372558594,
+        "availableWidthPt": 334.48818897637796,
+        "availableHeightPt": 510.23622047244095
+      },
+      "rawPrototypePassed": false,
+      "rawFailedChecks": [
+        "exactOwnMarkerInk"
+      ],
+      "actualMinimumTextPt": 8.999899620135945,
+      "minimumGlyphGutterPt": 2.6061849904644387,
+      "minimumHeadingGutterPt": 2.6061837387808553,
+      "minimumRecordWidths": [
+        {
+          "name": "ACCOUNT",
+          "width": 305.6920471191406,
+          "height": 115.75065803527832,
+          "widthPt": 229.26903533935547,
+          "heightPt": 86.81299352645874
+        },
+        {
+          "name": "LEDGER",
+          "width": 68.76239013671875,
+          "height": 148.1506633758545,
+          "widthPt": 51.57179260253906,
+          "heightPt": 111.11299753189087
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 61.955538749694824,
+          "height": 86.70039749145508,
+          "widthPt": 46.46665406227112,
+          "heightPt": 65.02529811859131
+        },
+        {
+          "name": "REVIEW",
+          "width": 61.955538749694824,
+          "height": 86.70039749145508,
+          "widthPt": 46.46665406227112,
+          "heightPt": 65.02529811859131
+        }
+      ],
+      "tables": [
+        {
+          "name": "ACCOUNT",
+          "width": 305.6920471191406,
+          "height": 115.75065803527832,
+          "widthPt": 229.26903533935547,
+          "heightPt": 86.81299352645874,
+          "center": {
+            "x": 162.8460235595703,
+            "y": 374.126503944397
+          },
+          "box": {
+            "x": 10.000000000000028,
+            "y": 316.2511672973633,
+            "width": 305.6920471191406,
+            "height": 115.75065612792969
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "LEDGER",
+          "width": 160,
+          "height": 115.75065803527832,
+          "widthPt": 120,
+          "heightPt": 86.81299352645874,
+          "center": {
+            "x": 266.9420471191406,
+            "y": 198.3757848739624
+          },
+          "box": {
+            "x": 186.94204711914062,
+            "y": 140.50045013427734,
+            "width": 160,
+            "height": 115.75065612792969
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 160,
+          "height": 70.50039482116699,
+          "widthPt": 120,
+          "heightPt": 52.875296115875244,
+          "center": {
+            "x": 266.9420471191406,
+            "y": 527.2520914077759
+          },
+          "box": {
+            "x": 186.94204711914062,
+            "y": 492.0018768310547,
+            "width": 160,
+            "height": 70.50039672851562
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "REVIEW",
+          "width": 160,
+          "height": 70.50039482116699,
+          "widthPt": 120,
+          "heightPt": 52.875296115875244,
+          "center": {
+            "x": 317.69204711914074,
+            "y": 45.250197410583496
+          },
+          "box": {
+            "x": 237.69204711914062,
+            "y": 10,
+            "width": 160,
+            "height": 70.50039672851562
+          },
+          "ruleWidth": 1.3
+        }
+      ],
+      "centerAdvancesPt": {
+        "ACCOUNT->LEDGER": 78.07201766967773,
+        "ACCOUNT->ARCHIVE": 78.07201766967773,
+        "LEDGER->REVIEW": 38.0625,
+        "ARCHIVE->REVIEW": 38.0625
+      },
+      "bandOrder": [
+        "REVIEW",
+        "LEDGER",
+        "ACCOUNT",
+        "ARCHIVE"
+      ],
+      "gapPt": 45.00004577636719,
+      "boundaryDiagnosticPassed": true,
+      "maximumMarkerLocalClipDelta": 1.5258789176186838e-05,
+      "boundaryDifferences": [
+        {
+          "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "side": "end",
+          "part": 1,
+          "checks": {
+            "edge": true,
+            "side": true,
+            "part": true,
+            "sourceOwner": true,
+            "samples": true,
+            "boundarySamples": true,
+            "stableVisible": true,
+            "stableOwnOccluded": true,
+            "stableVisibleSamples": true,
+            "stableOwnOccludedSamples": true,
+            "maskClipWithin1e4": true,
+            "allDifferencesInBothBoundaryBands": true
+          },
+          "maxMaskClipDelta": 1.5258789176186838e-05,
+          "beforeRawVisible": 222,
+          "afterRawVisible": 218,
+          "boundarySamples": [
+            {
+              "x": 45.25,
+              "y": 9.75
+            },
+            {
+              "x": 45.25,
+              "y": 10.25
+            },
+            {
+              "x": 45.25,
+              "y": 25.75
+            },
+            {
+              "x": 45.25,
+              "y": 26.25
+            }
+          ],
+          "differenceSamples": [
+            "45.25,10.25",
+            "45.25,25.75",
+            "45.25,26.25",
+            "45.25,9.75"
+          ],
+          "maxMaskClipRootDelta": 1.5258789176186838e-05,
+          "maxMaskClipDeltaPt": 1.1444091882140128e-05,
+          "stableVisible": 218,
+          "stableOwnOccluded": 114
+        },
+        {
+          "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "side": "start",
+          "part": 1,
+          "checks": {
+            "edge": true,
+            "side": true,
+            "part": true,
+            "sourceOwner": true,
+            "samples": true,
+            "boundarySamples": true,
+            "stableVisible": true,
+            "stableOwnOccluded": true,
+            "stableVisibleSamples": true,
+            "stableOwnOccludedSamples": true,
+            "maskClipWithin1e4": true,
+            "allDifferencesInBothBoundaryBands": true
+          },
+          "maxMaskClipDelta": 1.5258788948813162e-05,
+          "beforeRawVisible": 222,
+          "afterRawVisible": 218,
+          "boundarySamples": [
+            {
+              "x": 11.75,
+              "y": 9.75
+            },
+            {
+              "x": 11.75,
+              "y": 10.25
+            },
+            {
+              "x": 11.75,
+              "y": 25.75
+            },
+            {
+              "x": 11.75,
+              "y": 26.25
+            }
+          ],
+          "differenceSamples": [
+            "11.75,10.25",
+            "11.75,25.75",
+            "11.75,26.25",
+            "11.75,9.75"
+          ],
+          "maxMaskClipRootDelta": 1.5258788948813162e-05,
+          "maxMaskClipDeltaPt": 1.1444091711609872e-05,
+          "stableVisible": 218,
+          "stableOwnOccluded": 112
+        }
+      ],
+      "clearance": {
+        "outsideInkPt": 7.01248855590822,
+        "routePair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "segments": [
+            0,
+            0
+          ],
+          "distancePt": 22.791363434913848
+        },
+        "captionToRoute": {
+          "caption": 2,
+          "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "segment": 2,
+          "distancePt": 2.6249842643737793
+        },
+        "captionToTable": {
+          "caption": 1,
+          "table": "ARCHIVE",
+          "distancePt": 2.512474250793474
+        },
+        "captionToMarker": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "side": "end",
+          "part": 1,
+          "distancePt": 24.445926547847954
+        },
+        "markerToUnrelatedRoute": {
+          "markerEdge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "side": "end",
+          "part": 0,
+          "otherEdge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "segment": 3,
+          "distancePt": 5.624999999999744
+        },
+        "markerPair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "distancePt": 7.0413665771484375
+        },
+        "tablePair": {
+          "tables": [
+            "LEDGER",
+            "REVIEW"
+          ],
+          "distancePt": 44.02504005432128
+        },
+        "allAtLeast2Pt": true
+      },
+      "sourcePortMeasurement": {
+        "passed": true,
+        "ports": [
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 5.684341886080802e-14,
+            "relativeYDelta": 4.404411060865421e-08,
+            "gapDeltaPt": 4.263256414560601e-14,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "end",
+            "owner": "LEDGER",
+            "gapDelta": 1.5258788948813162e-05,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 1.1444091711609872e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 5.684341886080802e-14,
+            "relativeYDelta": 2.7092435683773175e-08,
+            "gapDeltaPt": 4.263256414560601e-14,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "end",
+            "owner": "ARCHIVE",
+            "gapDelta": 1.5258788948813162e-05,
+            "relativeYDelta": 3.9750642560005605e-16,
+            "gapDeltaPt": 1.1444091711609872e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "start",
+            "owner": "LEDGER",
+            "gapDelta": 1.5258789176186838e-05,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 1.1444091882140128e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "end",
+            "owner": "REVIEW",
+            "gapDelta": 1.5258789289873675e-05,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 1.1444091967405257e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          }
+        ],
+        "maximumGapDelta": 1.5258789289873675e-05,
+        "maximumRelativeYDelta": 4.404411060865421e-08
+      },
+      "sourceIdentity": true,
+      "savedGeometryReopened": true,
+      "savedMarkerPaintReopened": true,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "inputFile": "initial/chromium-9-input.svg",
+      "inputSHA256": "594a97058d211b8786831b2680acd8cc6439b3ac08ae4c549636a10323975249",
+      "svgFile": "initial/chromium-9-ordinary.svg",
+      "svgSHA256": "c10b3fcbd79a32f337a9f70f2af18ff9a1c45f62d350b4afcc2d8c3905d627d5",
+      "pngFile": "initial/chromium-9-ordinary.png",
+      "pngSHA256": "422828781b1132b53db66bc206374d0dbf377c7a04fa4be97bc8de1bb2d384cb"
+    },
+    "chromium-10-ordinary": {
+      "bodyPt": 10,
+      "physical": {
+        "widthPt": 321.8512044646808,
+        "heightPt": 457.89294368957843,
+        "availableWidthPt": 334.48818897637796,
+        "availableHeightPt": 510.23622047244095
+      },
+      "rawPrototypePassed": true,
+      "rawFailedChecks": [],
+      "actualMinimumTextPt": 9.999768387858197,
+      "minimumGlyphGutterPt": 2.6061766052024886,
+      "minimumHeadingGutterPt": 2.606358275043622,
+      "minimumRecordWidths": [
+        {
+          "name": "ACCOUNT",
+          "width": 338.3870849609375,
+          "height": 125.7584400177002,
+          "widthPt": 253.78904477547925,
+          "heightPt": 94.31835842148304
+        },
+        {
+          "name": "LEDGER",
+          "width": 75.23764038085938,
+          "height": 161.75861930847168,
+          "widthPt": 56.427948145903805,
+          "heightPt": 121.31835788956431
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 67.62702560424805,
+          "height": 94.50515365600586,
+          "widthPt": 50.720015603108024,
+          "heightPt": 70.87851084945015
+        },
+        {
+          "name": "REVIEW",
+          "width": 67.62702560424805,
+          "height": 94.50515365600586,
+          "widthPt": 50.720015603108024,
+          "heightPt": 70.87851084945015
+        }
+      ],
+      "tables": [
+        {
+          "name": "ACCOUNT",
+          "width": 338.3870849609375,
+          "height": 125.7584400177002,
+          "widthPt": 253.78904477547925,
+          "heightPt": 94.31835842148304,
+          "center": {
+            "x": 179.19354248046875,
+            "y": 399.1427240371704
+          },
+          "box": {
+            "x": 10,
+            "y": 336.2635116577148,
+            "width": 338.3870849609375,
+            "height": 125.75843811035156
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "LEDGER",
+          "width": 160,
+          "height": 125.7584400177002,
+          "widthPt": 119.99940000299999,
+          "heightPt": 94.31835842148304,
+          "center": {
+            "x": 294.0120849609375,
+            "y": 211.38428401947021
+          },
+          "box": {
+            "x": 214.01208496093744,
+            "y": 148.5050582885742,
+            "width": 160,
+            "height": 125.75843811035156
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 160,
+          "height": 76.50506401062012,
+          "widthPt": 119.99940000299999,
+          "heightPt": 57.37851111540951,
+          "center": {
+            "x": 294.0120849609375,
+            "y": 562.2744760513306
+          },
+          "box": {
+            "x": 214.01208496093744,
+            "y": 524.0219421386719,
+            "width": 160,
+            "height": 76.50506591796875
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "REVIEW",
+          "width": 160,
+          "height": 76.50506401062012,
+          "widthPt": 119.99940000299999,
+          "heightPt": 57.37851111540951,
+          "center": {
+            "x": 339.1370849609376,
+            "y": 48.25253200531006
+          },
+          "box": {
+            "x": 259.13708496093744,
+            "y": 9.999999999999993,
+            "width": 160,
+            "height": 76.50506591796875
+          },
+          "ruleWidth": 1.3
+        }
+      ],
+      "centerAdvancesPt": {
+        "ACCOUNT->LEDGER": 86.11347629297005,
+        "ACCOUNT->ARCHIVE": 86.11347629297005,
+        "LEDGER->REVIEW": 33.84358078209609,
+        "ARCHIVE->REVIEW": 33.84358078209609
+      },
+      "bandOrder": [
+        "REVIEW",
+        "LEDGER",
+        "ACCOUNT",
+        "ARCHIVE"
+      ],
+      "gapPt": 46.499767501162495,
+      "boundaryDiagnosticPassed": true,
+      "maximumMarkerLocalClipDelta": 3.814697262782829e-05,
+      "boundaryDifferences": [],
+      "clearance": {
+        "outsideInkPt": 7.012442049606175,
+        "routePair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "segments": [
+            0,
+            0
+          ],
+          "distancePt": 21.95627522181974
+        },
+        "captionToRoute": {
+          "caption": 0,
+          "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "segment": 2,
+          "distancePt": 2.624979007291853
+        },
+        "captionToTable": {
+          "caption": 2,
+          "table": "REVIEW",
+          "distancePt": 2.5124838613020133
+        },
+        "captionToMarker": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "side": "end",
+          "part": 1,
+          "distancePt": 25.332571668941597
+        },
+        "markerToUnrelatedRoute": {
+          "markerEdge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "side": "end",
+          "part": 0,
+          "otherEdge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "segment": 3,
+          "distancePt": 5.624966153123144
+        },
+        "markerPair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "distancePt": 6.206351719706245
+        },
+        "tablePair": {
+          "tables": [
+            "LEDGER",
+            "REVIEW"
+          ],
+          "distancePt": 45.52476665412081
+        },
+        "allAtLeast2Pt": true
+      },
+      "sourcePortMeasurement": {
+        "passed": true,
+        "ports": [
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 2.9803122743032873e-06,
+            "relativeYDelta": 1.0680775931748432e-07,
+            "gapDeltaPt": 2.2352341525397705e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "end",
+            "owner": "LEDGER",
+            "gapDelta": 4.524000547689866e-05,
+            "relativeYDelta": 4.520048094977817e-16,
+            "gapDeltaPt": 3.393000330030504e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 2.9803122743032873e-06,
+            "relativeYDelta": 9.612384528623341e-08,
+            "gapDeltaPt": 2.2352341525397705e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "end",
+            "owner": "ARCHIVE",
+            "gapDelta": 5.2869361809371185e-05,
+            "relativeYDelta": 1.3907820140340083e-07,
+            "gapDeltaPt": 3.965202041350327e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "start",
+            "owner": "LEDGER",
+            "gapDelta": 5.271666299222488e-05,
+            "relativeYDelta": 4.520048094977817e-16,
+            "gapDeltaPt": 3.9537496303368666e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "end",
+            "owner": "REVIEW",
+            "gapDelta": 3.9279502686895285e-05,
+            "relativeYDelta": 9.28752530612767e-17,
+            "gapDeltaPt": 2.9459626314175724e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          }
+        ],
+        "maximumGapDelta": 5.2869361809371185e-05,
+        "maximumRelativeYDelta": 1.3907820140340083e-07
+      },
+      "sourceIdentity": true,
+      "savedGeometryReopened": true,
+      "savedMarkerPaintReopened": true,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "inputFile": "initial/chromium-10-input.svg",
+      "inputSHA256": "b09bba0d1dac13ee0c8905c4567657e418a2a2927c15288aa2bf1c83f20e0191",
+      "svgFile": "initial/chromium-10-ordinary.svg",
+      "svgSHA256": "59350225525e29c7cdc1fcec3a53bf258beb0ea157fc50f2e1d23a2758075986",
+      "pngFile": "initial/chromium-10-ordinary.png",
+      "pngSHA256": "575fb612c3577a630ea9688b55ce53443f9439c0a660c70c2c2ce0614bac1477"
+    },
+    "chromium-11-ordinary": {
+      "bodyPt": 11,
+      "physical": {
+        "widthPt": 346.37765363499346,
+        "heightPt": 490.895033011111,
+        "availableWidthPt": 334.48818897637796,
+        "availableHeightPt": 510.23622047244095
+      },
+      "rawPrototypePassed": false,
+      "rawFailedChecks": [
+        "paperFit"
+      ],
+      "actualMinimumTextPt": 10.499777282262107,
+      "minimumGlyphGutterPt": 2.6061947182757557,
+      "minimumHeadingGutterPt": 2.606382111303997,
+      "minimumRecordWidths": [
+        {
+          "name": "ACCOUNT",
+          "width": 371.08795166015625,
+          "height": 135.75882148742676,
+          "widthPt": 278.3153312102735,
+          "heightPt": 101.8188847090139
+        },
+        {
+          "name": "LEDGER",
+          "width": 81.71403503417969,
+          "height": 175.3589153289795,
+          "widthPt": 61.28538699066433,
+          "heightPt": 131.51888759017191
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 73.25192070007324,
+          "height": 102.30533981323242,
+          "widthPt": 54.93881566411024,
+          "heightPt": 76.72883047621868
+        },
+        {
+          "name": "REVIEW",
+          "width": 73.25192070007324,
+          "height": 102.30533981323242,
+          "widthPt": 54.93881566411024,
+          "heightPt": 76.72883047621868
+        }
+      ],
+      "tables": [
+        {
+          "name": "ACCOUNT",
+          "width": 371.08795166015625,
+          "height": 135.75882148742676,
+          "widthPt": 278.3153312102735,
+          "heightPt": 101.8188847090139,
+          "center": {
+            "x": 195.54397583007812,
+            "y": 428.1435251235962
+          },
+          "box": {
+            "x": 10,
+            "y": 360.2641143798828,
+            "width": 371.08795166015625,
+            "height": 135.75881958007812
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "LEDGER",
+          "width": 160,
+          "height": 135.75882148742676,
+          "widthPt": 119.99972727334709,
+          "heightPt": 101.8188847090139,
+          "center": {
+            "x": 326.71295166015625,
+            "y": 226.38470363616943
+          },
+          "box": {
+            "x": 246.7129516601562,
+            "y": 158.5052947998047,
+            "width": 160,
+            "height": 135.75881958007812
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 160,
+          "height": 82.50529289245605,
+          "widthPt": 119.99972727334709,
+          "heightPt": 61.87882903563968,
+          "center": {
+            "x": 326.71295166015625,
+            "y": 603.2755823135376
+          },
+          "box": {
+            "x": 246.7129516601562,
+            "y": 562.0229263305664,
+            "width": 160,
+            "height": 82.50529479980469
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "REVIEW",
+          "width": 160,
+          "height": 82.50529289245605,
+          "widthPt": 119.99972727334709,
+          "heightPt": 61.87882903563968,
+          "center": {
+            "x": 371.83792877197266,
+            "y": 51.25264644622803
+          },
+          "box": {
+            "x": 291.83792114257807,
+            "y": 9.999999999999993,
+            "width": 160,
+            "height": 82.50529479980469
+          },
+          "ruleWidth": 1.3
+        }
+      ],
+      "centerAdvancesPt": {
+        "ACCOUNT->LEDGER": 98.37650828958516,
+        "ACCOUNT->ARCHIVE": 98.37650828958516,
+        "LEDGER->REVIEW": 33.8436501944296,
+        "ARCHIVE->REVIEW": 33.8436501944296
+      },
+      "bandOrder": [
+        "REVIEW",
+        "LEDGER",
+        "ACCOUNT",
+        "ARCHIVE"
+      ],
+      "gapPt": 49.49988750025568,
+      "boundaryDiagnosticPassed": true,
+      "maximumMarkerLocalClipDelta": 2.288818365059342e-05,
+      "boundaryDifferences": [],
+      "clearance": {
+        "outsideInkPt": 7.012466896437556,
+        "routePair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "segments": [
+            0,
+            0
+          ],
+          "distancePt": 24.48716116233133
+        },
+        "captionToRoute": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "segment": 2,
+          "distancePt": 2.6249682849564455
+        },
+        "captionToTable": {
+          "caption": 2,
+          "table": "REVIEW",
+          "distancePt": 2.512492859277477
+        },
+        "captionToMarker": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "side": "end",
+          "part": 1,
+          "distancePt": 26.854368711022317
+        },
+        "markerToUnrelatedRoute": {
+          "markerEdge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "side": "end",
+          "part": 0,
+          "otherEdge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "segment": 3,
+          "distancePt": 5.624981493905251
+        },
+        "markerPair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "distancePt": 8.737178018753792
+        },
+        "tablePair": {
+          "tables": [
+            "ACCOUNT",
+            "ARCHIVE"
+          ],
+          "distancePt": 48.524883994126874
+        },
+        "allAtLeast2Pt": true
+      },
+      "sourcePortMeasurement": {
+        "passed": true,
+        "ports": [
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 1.4028846692326624e-05,
+            "relativeYDelta": 9.877623152743098e-08,
+            "gapDeltaPt": 1.0521634491056754e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "end",
+            "owner": "LEDGER",
+            "gapDelta": 2.1016566677189985e-05,
+            "relativeYDelta": 3.8208193532344485e-09,
+            "gapDeltaPt": 1.5762424216615553e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 1.4028846692326624e-05,
+            "relativeYDelta": 1.0565370651971495e-07,
+            "gapDeltaPt": 1.0521634491056754e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "end",
+            "owner": "ARCHIVE",
+            "gapDelta": 1.3387083470206562e-05,
+            "relativeYDelta": 6.877474999793791e-08,
+            "gapDeltaPt": 1.004031209862919e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "start",
+            "owner": "LEDGER",
+            "gapDelta": 2.411620130260417e-07,
+            "relativeYDelta": 3.8208193532344485e-09,
+            "gapDeltaPt": 1.8087150068974472e-07,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "end",
+            "owner": "REVIEW",
+            "gapDelta": 5.306681083538933e-05,
+            "relativeYDelta": 5.731229029851672e-09,
+            "gapDeltaPt": 3.980010612856849e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          }
+        ],
+        "maximumGapDelta": 5.306681083538933e-05,
+        "maximumRelativeYDelta": 1.0565370651971495e-07
+      },
+      "sourceIdentity": true,
+      "savedGeometryReopened": true,
+      "savedMarkerPaintReopened": true,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "inputFile": "initial/chromium-11-input.svg",
+      "inputSHA256": "39f13ca1fc9e7011ebea6d2a743a63953557ab2887148c602bd0fcd291ce7b91",
+      "svgFile": "initial/chromium-11-ordinary.svg",
+      "svgSHA256": "6897bfc2cbbbec22cd80d1cbf26cf7af7112f226b5b15c3361eeb446302417e5",
+      "pngFile": "initial/chromium-11-ordinary.png",
+      "pngSHA256": "5623f7d970c2b8a7c86de1377e5a2760792060c16cf456e838afb62fa0312003"
+    },
+    "chromium-12-ordinary": {
+      "bodyPt": 12,
+      "physical": {
+        "widthPt": 371.1905822753906,
+        "heightPt": 540.3751831054688,
+        "availableWidthPt": 334.48818897637796,
+        "availableHeightPt": 510.23622047244095
+      },
+      "rawPrototypePassed": false,
+      "rawFailedChecks": [
+        "paperFit"
+      ],
+      "actualMinimumTextPt": 10.49969181561423,
+      "minimumGlyphGutterPt": 2.605764211150586,
+      "minimumHeadingGutterPt": 2.6057643899592766,
+      "minimumRecordWidths": [
+        {
+          "name": "ACCOUNT",
+          "width": 404.1707458496094,
+          "height": 150.7500762939453,
+          "widthPt": 303.12805938720703,
+          "heightPt": 113.06255722045898
+        },
+        {
+          "name": "LEDGER",
+          "width": 88.26614379882812,
+          "height": 193.95008087158203,
+          "widthPt": 66.1996078491211,
+          "heightPt": 145.46256065368652
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 78.58612060546875,
+          "height": 113.10004806518555,
+          "widthPt": 58.93959045410156,
+          "heightPt": 84.82503604888916
+        },
+        {
+          "name": "REVIEW",
+          "width": 78.58612060546875,
+          "height": 113.10004806518555,
+          "widthPt": 58.93959045410156,
+          "heightPt": 84.82503604888916
+        }
+      ],
+      "tables": [
+        {
+          "name": "ACCOUNT",
+          "width": 404.1707458496094,
+          "height": 150.7500762939453,
+          "widthPt": 303.12805938720703,
+          "heightPt": 113.06255722045898,
+          "center": {
+            "x": 212.0853729248047,
+            "y": 471.62516021728516
+          },
+          "box": {
+            "x": 9.999999999999972,
+            "y": 396.25011444091797,
+            "width": 404.1707458496094,
+            "height": 150.7500762939453
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "LEDGER",
+          "width": 160,
+          "height": 150.7500762939453,
+          "widthPt": 120,
+          "heightPt": 113.06255722045898,
+          "center": {
+            "x": 359.7957458496094,
+            "y": 248.87508392333984
+          },
+          "box": {
+            "x": 279.7957458496094,
+            "y": 173.50003814697263,
+            "width": 160,
+            "height": 150.7500762939453
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 160,
+          "height": 91.50004577636719,
+          "widthPt": 120,
+          "heightPt": 68.62503433227539,
+          "center": {
+            "x": 359.7957458496094,
+            "y": 664.7502212524414
+          },
+          "box": {
+            "x": 279.7957458496094,
+            "y": 619.0002212524413,
+            "width": 160,
+            "height": 91.50004577636719
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "REVIEW",
+          "width": 160,
+          "height": 91.50004577636719,
+          "widthPt": 120,
+          "heightPt": 68.62503433227539,
+          "center": {
+            "x": 404.92076110839844,
+            "y": 55.750022888183594
+          },
+          "box": {
+            "x": 324.9207763671875,
+            "y": 10,
+            "width": 160,
+            "height": 91.50004577636719
+          },
+          "ruleWidth": 1.3
+        }
+      ],
+      "centerAdvancesPt": {
+        "ACCOUNT->LEDGER": 110.78277969360352,
+        "ACCOUNT->ARCHIVE": 110.78277969360352,
+        "LEDGER->REVIEW": 33.843772888183594,
+        "ARCHIVE->REVIEW": 33.843772888183594
+      },
+      "bandOrder": [
+        "REVIEW",
+        "LEDGER",
+        "ACCOUNT",
+        "ARCHIVE"
+      ],
+      "gapPt": 54.0,
+      "boundaryDiagnosticPassed": true,
+      "maximumMarkerLocalClipDelta": 3.814697265625e-05,
+      "boundaryDifferences": [],
+      "clearance": {
+        "outsideInkPt": 7.012482833862407,
+        "routePair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "segments": [
+            0,
+            0
+          ],
+          "distancePt": 28.490316522532524
+        },
+        "captionToRoute": {
+          "caption": 0,
+          "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "segment": 2,
+          "distancePt": 2.6250007152557373
+        },
+        "captionToTable": {
+          "caption": 1,
+          "table": "ARCHIVE",
+          "distancePt": 2.512483549118059
+        },
+        "captionToMarker": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "side": "end",
+          "part": 1,
+          "distancePt": 29.699312125900523
+        },
+        "markerToUnrelatedRoute": {
+          "markerEdge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "side": "start",
+          "part": 0,
+          "otherEdge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "segment": 1,
+          "distancePt": 5.624988555908203
+        },
+        "markerPair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "distancePt": 12.740318298339844
+        },
+        "tablePair": {
+          "tables": [
+            "LEDGER",
+            "REVIEW"
+          ],
+          "distancePt": 53.02499427795407
+        },
+        "allAtLeast2Pt": true
+      },
+      "sourcePortMeasurement": {
+        "passed": true,
+        "ports": [
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 0.0,
+            "relativeYDelta": 9.336590628405972e-08,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "end",
+            "owner": "LEDGER",
+            "gapDelta": 1.52587890625e-05,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 1.1444091796875e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 0.0,
+            "relativeYDelta": 1.0907232045331838e-07,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "end",
+            "owner": "ARCHIVE",
+            "gapDelta": 3.814697265625e-05,
+            "relativeYDelta": 1.2424784791854093e-15,
+            "gapDeltaPt": 2.86102294921875e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "start",
+            "owner": "LEDGER",
+            "gapDelta": 1.52587890625e-05,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 1.1444091796875e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "end",
+            "owner": "REVIEW",
+            "gapDelta": 1.52587890625e-05,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 1.1444091796875e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          }
+        ],
+        "maximumGapDelta": 3.814697265625e-05,
+        "maximumRelativeYDelta": 1.0907232045331838e-07
+      },
+      "sourceIdentity": true,
+      "savedGeometryReopened": true,
+      "savedMarkerPaintReopened": true,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "inputFile": "initial/chromium-12-input.svg",
+      "inputSHA256": "955f6a7de81be7d2856bcff41b66720d23734d0f93afea80c3f27eed311f318b",
+      "svgFile": "initial/chromium-12-ordinary.svg",
+      "svgSHA256": "8abc8224ac7cdd989e890c12ea0457e22e338ea96585f32b38f0da732553e0ed",
+      "pngFile": "initial/chromium-12-ordinary.png",
+      "pngSHA256": "829f9cd1617cdd3d22fb1c6a77c46d5ad031723fc2fff018791bfd6a98b27a4d"
+    },
+    "webkit-9-ordinary": {
+      "bodyPt": 9,
+      "physical": {
+        "widthPt": 296.39403533935547,
+        "heightPt": 429.4453125,
+        "availableWidthPt": 334.48818897637796,
+        "availableHeightPt": 510.23622047244095
+      },
+      "rawPrototypePassed": true,
+      "rawFailedChecks": [],
+      "actualMinimumTextPt": 8.999896445101657,
+      "minimumGlyphGutterPt": 2.594501397064414,
+      "minimumHeadingGutterPt": 2.594501397064414,
+      "minimumRecordWidths": [
+        {
+          "name": "ACCOUNT",
+          "width": 305.6920471191406,
+          "height": 115.78125,
+          "widthPt": 229.26903533935547,
+          "heightPt": 86.8359375
+        },
+        {
+          "name": "LEDGER",
+          "width": 68.76239013671875,
+          "height": 148.1875,
+          "widthPt": 51.57179260253906,
+          "heightPt": 111.140625
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 61.53125,
+          "height": 86.71875,
+          "widthPt": 46.1484375,
+          "heightPt": 65.0390625
+        },
+        {
+          "name": "REVIEW",
+          "width": 61.53125,
+          "height": 86.71875,
+          "widthPt": 46.1484375,
+          "heightPt": 65.0390625
+        }
+      ],
+      "tables": [
+        {
+          "name": "ACCOUNT",
+          "width": 305.6920471191406,
+          "height": 115.78125,
+          "widthPt": 229.26903533935547,
+          "heightPt": 86.8359375,
+          "center": {
+            "x": 162.8460235595703,
+            "y": 374.1875
+          },
+          "box": {
+            "x": 9.999999999999972,
+            "y": 316.296875,
+            "width": 305.6920471191406,
+            "height": 115.78125
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "LEDGER",
+          "width": 160,
+          "height": 115.78125,
+          "widthPt": 120,
+          "heightPt": 86.8359375,
+          "center": {
+            "x": 260.6920471191406,
+            "y": 198.40625
+          },
+          "box": {
+            "x": 180.69204711914062,
+            "y": 140.51562499999997,
+            "width": 160,
+            "height": 115.78125
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 160,
+          "height": 70.515625,
+          "widthPt": 120,
+          "heightPt": 52.88671875,
+          "center": {
+            "x": 260.6920471191406,
+            "y": 527.3359375
+          },
+          "box": {
+            "x": 180.69204711914062,
+            "y": 492.078125,
+            "width": 160,
+            "height": 70.515625
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "REVIEW",
+          "width": 160,
+          "height": 70.515625,
+          "widthPt": 120,
+          "heightPt": 52.88671875,
+          "center": {
+            "x": 305.1920471191406,
+            "y": 45.2578125
+          },
+          "box": {
+            "x": 225.19204711914062,
+            "y": 9.999999999999993,
+            "width": 160,
+            "height": 70.515625
+          },
+          "ruleWidth": 1.3
+        }
+      ],
+      "centerAdvancesPt": {
+        "ACCOUNT->LEDGER": 73.38451766967776,
+        "ACCOUNT->ARCHIVE": 73.38451766967776,
+        "LEDGER->REVIEW": 33.375,
+        "ARCHIVE->REVIEW": 33.375
+      },
+      "bandOrder": [
+        "REVIEW",
+        "LEDGER",
+        "ACCOUNT",
+        "ARCHIVE"
+      ],
+      "gapPt": 45.0,
+      "boundaryDiagnosticPassed": true,
+      "maximumMarkerLocalClipDelta": 1.1368683772161603e-13,
+      "boundaryDifferences": [],
+      "clearance": {
+        "outsideInkPt": 7.012499999999999,
+        "routePair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "segments": [
+            0,
+            0
+          ],
+          "distancePt": 22.79994334316298
+        },
+        "captionToRoute": {
+          "caption": 0,
+          "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "segment": 2,
+          "distancePt": 2.6132812499999574
+        },
+        "captionToTable": {
+          "caption": 1,
+          "table": "ARCHIVE",
+          "distancePt": 2.5007812500000597
+        },
+        "captionToMarker": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "side": "end",
+          "part": 1,
+          "distancePt": 23.431877987826223
+        },
+        "markerToUnrelatedRoute": {
+          "markerEdge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "side": "start",
+          "part": 0,
+          "otherEdge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "segment": 1,
+          "distancePt": 5.625
+        },
+        "markerPair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "distancePt": 7.0499267578125
+        },
+        "tablePair": {
+          "tables": [
+            "LEDGER",
+            "REVIEW"
+          ],
+          "distancePt": 44.02499999999998
+        },
+        "allAtLeast2Pt": true
+      },
+      "sourcePortMeasurement": {
+        "passed": true,
+        "ports": [
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 5.684341886080802e-14,
+            "relativeYDelta": 7.179637151466522e-08,
+            "gapDeltaPt": 4.263256414560601e-14,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "end",
+            "owner": "LEDGER",
+            "gapDelta": 0,
+            "relativeYDelta": 4.909553046007711e-16,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 5.684341886080802e-14,
+            "relativeYDelta": 1.4290183969478676e-07,
+            "gapDeltaPt": 4.263256414560601e-14,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "end",
+            "owner": "ARCHIVE",
+            "gapDelta": 0,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "start",
+            "owner": "LEDGER",
+            "gapDelta": 0,
+            "relativeYDelta": 4.909553046007711e-16,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "end",
+            "owner": "REVIEW",
+            "gapDelta": 0,
+            "relativeYDelta": 1.0076387123564463e-16,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          }
+        ],
+        "maximumGapDelta": 5.684341886080802e-14,
+        "maximumRelativeYDelta": 1.4290183969478676e-07
+      },
+      "sourceIdentity": true,
+      "savedGeometryReopened": true,
+      "savedMarkerPaintReopened": true,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "inputFile": "initial/webkit-9-input.svg",
+      "inputSHA256": "e05579d51f374d683f6822551bb71a76b933181e5acbaf607e287d855ec81515",
+      "svgFile": "initial/webkit-9-ordinary.svg",
+      "svgSHA256": "b274edd51a4a66bd3f991a73890492ee0bb348d716c2371090f4cce606c22ec3",
+      "pngFile": "initial/webkit-9-ordinary.png",
+      "pngSHA256": "16045bc6d347aeba25445a9b3560f7aec4774abeda55ea71de8fe008448f2f0c"
+    },
+    "webkit-10-ordinary": {
+      "bodyPt": 10,
+      "physical": {
+        "widthPt": 320.91352604760414,
+        "heightPt": 458.2477087614562,
+        "availableWidthPt": 334.48818897637796,
+        "availableHeightPt": 510.23622047244095
+      },
+      "rawPrototypePassed": true,
+      "rawFailedChecks": [],
+      "actualMinimumTextPt": 9.999773270771918,
+      "minimumGlyphGutterPt": 2.6061778778054903,
+      "minimumHeadingGutterPt": 2.606177877805533,
+      "minimumRecordWidths": [
+        {
+          "name": "ACCOUNT",
+          "width": 338.3868408203125,
+          "height": 125.875,
+          "widthPt": 253.78886167092602,
+          "heightPt": 94.40577797111014
+        },
+        {
+          "name": "LEDGER",
+          "width": 75.23751831054688,
+          "height": 161.875,
+          "widthPt": 56.42785659362719,
+          "heightPt": 121.40564297178514
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 67.17422485351562,
+          "height": 94.578125,
+          "widthPt": 50.38041673805303,
+          "heightPt": 70.93323908380458
+        },
+        {
+          "name": "REVIEW",
+          "width": 67.17422485351562,
+          "height": 94.578125,
+          "widthPt": 50.38041673805303,
+          "heightPt": 70.93323908380458
+        }
+      ],
+      "tables": [
+        {
+          "name": "ACCOUNT",
+          "width": 338.3868408203125,
+          "height": 125.875,
+          "widthPt": 253.78886167092602,
+          "heightPt": 94.40577797111014,
+          "center": {
+            "x": 179.19342041015625,
+            "y": 399.453125
+          },
+          "box": {
+            "x": 9.999999999999972,
+            "y": 336.51562499999994,
+            "width": 338.3868408203125,
+            "height": 125.875
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "LEDGER",
+          "width": 160,
+          "height": 125.875,
+          "widthPt": 119.99940000299999,
+          "heightPt": 94.40577797111014,
+          "center": {
+            "x": 293.3868408203125,
+            "y": 211.546875
+          },
+          "box": {
+            "x": 213.38684082031244,
+            "y": 148.60937499999997,
+            "width": 160,
+            "height": 125.875
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 160,
+          "height": 76.578125,
+          "widthPt": 119.99940000299999,
+          "heightPt": 57.433306583467086,
+          "center": {
+            "x": 293.3868408203125,
+            "y": 562.7109375
+          },
+          "box": {
+            "x": 213.38684082031244,
+            "y": 524.4218749999999,
+            "width": 160,
+            "height": 76.578125
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "REVIEW",
+          "width": 160,
+          "height": 76.578125,
+          "widthPt": 119.99940000299999,
+          "heightPt": 57.433306583467086,
+          "center": {
+            "x": 337.8868408203127,
+            "y": 48.2890625
+          },
+          "box": {
+            "x": 257.8868408203125,
+            "y": 9.999999999999993,
+            "width": 160,
+            "height": 76.578125
+          },
+          "ruleWidth": 1.3
+        }
+      ],
+      "centerAdvancesPt": {
+        "ACCOUNT->LEDGER": 85.64463708443174,
+        "ACCOUNT->ARCHIVE": 85.64463708443174,
+        "LEDGER->REVIEW": 33.374833125834414,
+        "ARCHIVE->REVIEW": 33.374833125834414
+      },
+      "bandOrder": [
+        "REVIEW",
+        "LEDGER",
+        "ACCOUNT",
+        "ARCHIVE"
+      ],
+      "gapPt": 46.52320488397558,
+      "boundaryDiagnosticPassed": true,
+      "maximumMarkerLocalClipDelta": 1.9895196601282805e-13,
+      "boundaryDifferences": [],
+      "clearance": {
+        "outsideInkPt": 7.012464937675311,
+        "routePair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "segments": [
+            0,
+            0
+          ],
+          "distancePt": 21.983007901052456
+        },
+        "captionToRoute": {
+          "caption": 0,
+          "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "segment": 2,
+          "distancePt": 2.624986875065582
+        },
+        "captionToTable": {
+          "caption": 1,
+          "table": "ARCHIVE",
+          "distancePt": 2.512487437562744
+        },
+        "captionToMarker": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "side": "end",
+          "part": 1,
+          "distancePt": 25.270037491238377
+        },
+        "markerToUnrelatedRoute": {
+          "markerEdge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "side": "end",
+          "part": 0,
+          "otherEdge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+          "segment": 3,
+          "distancePt": 5.624971875140347
+        },
+        "markerPair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "distancePt": 6.233107872546575
+        },
+        "tablePair": {
+          "tables": [
+            "LEDGER",
+            "REVIEW"
+          ],
+          "distancePt": 45.54820975895119
+        },
+        "allAtLeast2Pt": true
+      },
+      "sourcePortMeasurement": {
+        "passed": true,
+        "ports": [
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 1.0740012044152536e-05,
+            "relativeYDelta": 1.10428022170872e-07,
+            "gapDeltaPt": 8.055009141523975e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "end",
+            "owner": "LEDGER",
+            "gapDelta": 2.8740614823163924e-05,
+            "relativeYDelta": 1.6287617234429074e-09,
+            "gapDeltaPt": 2.1555461407480416e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 1.0740012044152536e-05,
+            "relativeYDelta": 1.4416667017125295e-07,
+            "gapDeltaPt": 8.055009141523975e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "end",
+            "owner": "ARCHIVE",
+            "gapDelta": 2.8740614709477086e-05,
+            "relativeYDelta": 1.324726670000135e-07,
+            "gapDeltaPt": 2.1555461322215288e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "start",
+            "owner": "LEDGER",
+            "gapDelta": 2.1085141383991868e-06,
+            "relativeYDelta": 1.6287617234429074e-09,
+            "gapDeltaPt": 1.5813856250827105e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "end",
+            "owner": "REVIEW",
+            "gapDelta": 2.5138258934020996e-05,
+            "relativeYDelta": 2.4431431697570858e-09,
+            "gapDeltaPt": 1.885369445426108e-05,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          }
+        ],
+        "maximumGapDelta": 2.8740614823163924e-05,
+        "maximumRelativeYDelta": 1.4416667017125295e-07
+      },
+      "sourceIdentity": true,
+      "savedGeometryReopened": true,
+      "savedMarkerPaintReopened": true,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "inputFile": "initial/webkit-10-input.svg",
+      "inputSHA256": "680ce396ae65540bbf2988414b63927ad9f748ee3eecd529ea567eae2b2261ca",
+      "svgFile": "initial/webkit-10-ordinary.svg",
+      "svgSHA256": "5123eef00398cfc9504afe4fd261846ae542087c8715017eed2f2b295820fe43",
+      "pngFile": "initial/webkit-10-ordinary.png",
+      "pngSHA256": "ea8984bbce4046610358f9d7f83c6be0716531d04a016f54d6f0666a4d03abfb"
+    },
+    "webkit-11-ordinary": {
+      "bodyPt": 11,
+      "physical": {
+        "widthPt": 345.4397208911705,
+        "heightPt": 491.24888352526466,
+        "availableWidthPt": 334.48818897637796,
+        "availableHeightPt": 510.23622047244095
+      },
+      "rawPrototypePassed": false,
+      "rawFailedChecks": [
+        "paperFit"
+      ],
+      "actualMinimumTextPt": 10.499749522900762,
+      "minimumGlyphGutterPt": 2.606187828005719,
+      "minimumHeadingGutterPt": 2.606187828005655,
+      "minimumRecordWidths": [
+        {
+          "name": "ACCOUNT",
+          "width": 371.08734130859375,
+          "height": 135.875,
+          "widthPt": 278.314873447642,
+          "heightPt": 101.90601839541273
+        },
+        {
+          "name": "LEDGER",
+          "width": 81.71379089355469,
+          "height": 175.46875,
+          "widthPt": 61.28520388561172,
+          "heightPt": 131.60126340621952
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 72.84709167480469,
+          "height": 102.375,
+          "widthPt": 54.635194585206726,
+          "heightPt": 76.78107549755568
+        },
+        {
+          "name": "REVIEW",
+          "width": 72.84709167480469,
+          "height": 102.375,
+          "widthPt": 54.635194585206726,
+          "heightPt": 76.78107549755568
+        }
+      ],
+      "tables": [
+        {
+          "name": "ACCOUNT",
+          "width": 371.08734130859375,
+          "height": 135.875,
+          "widthPt": 278.314873447642,
+          "heightPt": 101.90601839541273,
+          "center": {
+            "x": 195.54367065429688,
+            "y": 428.453125
+          },
+          "box": {
+            "x": 10,
+            "y": 360.515625,
+            "width": 371.08734130859375,
+            "height": 135.875
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "LEDGER",
+          "width": 160,
+          "height": 135.875,
+          "widthPt": 119.99972727334709,
+          "heightPt": 101.90601839541273,
+          "center": {
+            "x": 326.08734130859375,
+            "y": 226.546875
+          },
+          "box": {
+            "x": 246.08734130859375,
+            "y": 158.60937499999997,
+            "width": 160,
+            "height": 135.875
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 160,
+          "height": 82.578125,
+          "widthPt": 119.99972727334709,
+          "heightPt": 61.93345299215228,
+          "center": {
+            "x": 326.08734130859375,
+            "y": 603.7109375
+          },
+          "box": {
+            "x": 246.08734130859375,
+            "y": 562.421875,
+            "width": 160,
+            "height": 82.578125
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "REVIEW",
+          "width": 160,
+          "height": 82.578125,
+          "widthPt": 119.99972727334709,
+          "heightPt": 61.93345299215228,
+          "center": {
+            "x": 370.58734130859375,
+            "y": 51.2890625
+          },
+          "box": {
+            "x": 290.58734130859375,
+            "y": 10,
+            "width": 160,
+            "height": 82.578125
+          },
+          "ruleWidth": 1.3
+        }
+      ],
+      "centerAdvancesPt": {
+        "ACCOUNT->LEDGER": 97.90753047360793,
+        "ACCOUNT->ARCHIVE": 97.90753047360793,
+        "LEDGER->REVIEW": 33.37492414789966,
+        "ARCHIVE->REVIEW": 33.37492414789966
+      },
+      "bandOrder": [
+        "REVIEW",
+        "LEDGER",
+        "ACCOUNT",
+        "ARCHIVE"
+      ],
+      "gapPt": 49.52332494698875,
+      "boundaryDiagnosticPassed": true,
+      "maximumMarkerLocalClipDelta": 0,
+      "boundaryDifferences": [],
+      "clearance": {
+        "outsideInkPt": 7.01248406253622,
+        "routePair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "segments": [
+            0,
+            0
+          ],
+          "distancePt": 24.5139895816826
+        },
+        "captionToRoute": {
+          "caption": 0,
+          "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "segment": 2,
+          "distancePt": 2.6249940341044677
+        },
+        "captionToTable": {
+          "caption": 2,
+          "table": "REVIEW",
+          "distancePt": 2.5124942897857006
+        },
+        "captionToMarker": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "side": "end",
+          "part": 1,
+          "distancePt": 26.827775166776274
+        },
+        "markerToUnrelatedRoute": {
+          "markerEdge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "side": "start",
+          "part": 0,
+          "otherEdge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "segment": 1,
+          "distancePt": 5.624987215938145
+        },
+        "markerPair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "distancePt": 8.764002908960007
+        },
+        "tablePair": {
+          "tables": [
+            "LEDGER",
+            "REVIEW"
+          ],
+          "distancePt": 48.548327162892775
+        },
+        "allAtLeast2Pt": true
+      },
+      "sourcePortMeasurement": {
+        "passed": true,
+        "ports": [
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 1.1304393410682678e-05,
+            "relativeYDelta": 1.1670195178281606e-07,
+            "gapDeltaPt": 8.47829476819419e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "end",
+            "owner": "LEDGER",
+            "gapDelta": 1.0279938578605652e-05,
+            "relativeYDelta": 4.516598696894941e-09,
+            "gapDeltaPt": 7.709953670401011e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 1.1304393410682678e-05,
+            "relativeYDelta": 1.2613490098234426e-07,
+            "gapDeltaPt": 8.47829476819419e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "end",
+            "owner": "ARCHIVE",
+            "gapDelta": 1.0279938578605652e-05,
+            "relativeYDelta": 6.594114768571056e-08,
+            "gapDeltaPt": 7.709953670401011e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "start",
+            "owner": "LEDGER",
+            "gapDelta": 1.2788921594619751e-05,
+            "relativeYDelta": 4.516598696894941e-09,
+            "gapDeltaPt": 9.591690868087216e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "end",
+            "owner": "REVIEW",
+            "gapDelta": 1.2870877981185913e-05,
+            "relativeYDelta": 6.7748980453424115e-09,
+            "gapDeltaPt": 9.65315815591067e-06,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          }
+        ],
+        "maximumGapDelta": 1.2870877981185913e-05,
+        "maximumRelativeYDelta": 1.2613490098234426e-07
+      },
+      "sourceIdentity": true,
+      "savedGeometryReopened": true,
+      "savedMarkerPaintReopened": true,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "inputFile": "initial/webkit-11-input.svg",
+      "inputSHA256": "71f583333fb5db5e6dd154ce504f9cc343e35fabf1470a12751e126ea561c459",
+      "svgFile": "initial/webkit-11-ordinary.svg",
+      "svgSHA256": "0516e94cf2c4c67b3689604983a89248f6b7efff15d760a232c9e5146c0e937c",
+      "pngFile": "initial/webkit-11-ordinary.png",
+      "pngSHA256": "efb5d409a7538d0c89e2304c79a76489b31b113cff6eeafc4cc29e362e9e9bc1"
+    },
+    "webkit-12-ordinary": {
+      "bodyPt": 12,
+      "physical": {
+        "widthPt": 370.25299072265625,
+        "heightPt": 540.375,
+        "availableWidthPt": 334.48818897637796,
+        "availableHeightPt": 510.23622047244095
+      },
+      "rawPrototypePassed": false,
+      "rawFailedChecks": [
+        "paperFit"
+      ],
+      "actualMinimumTextPt": 10.499693631541856,
+      "minimumGlyphGutterPt": 2.5944555469009893,
+      "minimumHeadingGutterPt": 2.5944555469010746,
+      "minimumRecordWidths": [
+        {
+          "name": "ACCOUNT",
+          "width": 404.170654296875,
+          "height": 150.75,
+          "widthPt": 303.12799072265625,
+          "heightPt": 113.0625
+        },
+        {
+          "name": "LEDGER",
+          "width": 88.26614379882812,
+          "height": 193.96875,
+          "widthPt": 66.1996078491211,
+          "heightPt": 145.4765625
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 78.58612060546875,
+          "height": 113.109375,
+          "widthPt": 58.93959045410156,
+          "heightPt": 84.83203125
+        },
+        {
+          "name": "REVIEW",
+          "width": 78.58612060546875,
+          "height": 113.109375,
+          "widthPt": 58.93959045410156,
+          "heightPt": 84.83203125
+        }
+      ],
+      "tables": [
+        {
+          "name": "ACCOUNT",
+          "width": 404.170654296875,
+          "height": 150.75,
+          "widthPt": 303.12799072265625,
+          "heightPt": 113.0625,
+          "center": {
+            "x": 212.0853271484375,
+            "y": 471.625
+          },
+          "box": {
+            "x": 10,
+            "y": 396.25,
+            "width": 404.170654296875,
+            "height": 150.75
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "LEDGER",
+          "width": 160,
+          "height": 150.75,
+          "widthPt": 120,
+          "heightPt": 113.0625,
+          "center": {
+            "x": 359.170654296875,
+            "y": 248.875
+          },
+          "box": {
+            "x": 279.170654296875,
+            "y": 173.5,
+            "width": 160,
+            "height": 150.75
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "ARCHIVE",
+          "width": 160,
+          "height": 91.5,
+          "widthPt": 120,
+          "heightPt": 68.625,
+          "center": {
+            "x": 359.170654296875,
+            "y": 664.75
+          },
+          "box": {
+            "x": 279.170654296875,
+            "y": 618.9999999999999,
+            "width": 160,
+            "height": 91.5
+          },
+          "ruleWidth": 1.3
+        },
+        {
+          "name": "REVIEW",
+          "width": 160,
+          "height": 91.5,
+          "widthPt": 120,
+          "heightPt": 68.625,
+          "center": {
+            "x": 403.670654296875,
+            "y": 55.75
+          },
+          "box": {
+            "x": 323.670654296875,
+            "y": 10,
+            "width": 160,
+            "height": 91.5
+          },
+          "ruleWidth": 1.3
+        }
+      ],
+      "centerAdvancesPt": {
+        "ACCOUNT->LEDGER": 110.31399536132812,
+        "ACCOUNT->ARCHIVE": 110.31399536132812,
+        "LEDGER->REVIEW": 33.375,
+        "ARCHIVE->REVIEW": 33.375
+      },
+      "bandOrder": [
+        "REVIEW",
+        "LEDGER",
+        "ACCOUNT",
+        "ARCHIVE"
+      ],
+      "gapPt": 54.0,
+      "boundaryDiagnosticPassed": true,
+      "maximumMarkerLocalClipDelta": 0,
+      "boundaryDifferences": [],
+      "clearance": {
+        "outsideInkPt": 7.012499999999999,
+        "routePair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "segments": [
+            0,
+            0
+          ],
+          "distancePt": 28.490301724137908
+        },
+        "captionToRoute": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "segment": 2,
+          "distancePt": 2.6249999999999147
+        },
+        "captionToTable": {
+          "caption": 2,
+          "table": "REVIEW",
+          "distancePt": 2.512499999999985
+        },
+        "captionToMarker": {
+          "caption": 1,
+          "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+          "side": "end",
+          "part": 1,
+          "distancePt": 29.651920496995828
+        },
+        "markerToUnrelatedRoute": {
+          "markerEdge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "side": "start",
+          "part": 0,
+          "otherEdge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+          "segment": 1,
+          "distancePt": 5.625
+        },
+        "markerPair": {
+          "edges": [
+            "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1"
+          ],
+          "distancePt": 12.74029541015625
+        },
+        "tablePair": {
+          "tables": [
+            "ACCOUNT",
+            "ARCHIVE"
+          ],
+          "distancePt": 53.02499999999995
+        },
+        "allAtLeast2Pt": true
+      },
+      "sourcePortMeasurement": {
+        "passed": true,
+        "ports": [
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 0,
+            "relativeYDelta": 2.7922528178514483e-08,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-LEDGER-1_0",
+            "side": "end",
+            "owner": "LEDGER",
+            "gapDelta": 0,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "start",
+            "owner": "ACCOUNT",
+            "gapDelta": 0,
+            "relativeYDelta": 2.7922528178514483e-08,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-ACCOUNT-0_entity-ARCHIVE-2_1",
+            "side": "end",
+            "owner": "ARCHIVE",
+            "gapDelta": 0,
+            "relativeYDelta": 1.2424791007826888e-15,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "start",
+            "owner": "LEDGER",
+            "gapDelta": 0,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          },
+          {
+            "edge": "id_entity-LEDGER-1_entity-REVIEW-3_2",
+            "side": "end",
+            "owner": "REVIEW",
+            "gapDelta": 0,
+            "relativeYDelta": 0,
+            "gapDeltaPt": 0.0,
+            "checks": {
+              "edge": true,
+              "side": true,
+              "owner": true,
+              "nearest": true,
+              "gap": true,
+              "relativeY": true,
+              "horizontalForward": true
+            }
+          }
+        ],
+        "maximumGapDelta": 0,
+        "maximumRelativeYDelta": 2.7922528178514483e-08
+      },
+      "sourceIdentity": true,
+      "savedGeometryReopened": true,
+      "savedMarkerPaintReopened": true,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "inputFile": "initial/webkit-12-input.svg",
+      "inputSHA256": "6d5c1a39295b524ccadb858da34f60c823d92a784dc2b003b35d8fef8248cdd6",
+      "svgFile": "initial/webkit-12-ordinary.svg",
+      "svgSHA256": "50282a0f6e5bf9f4741d315f3deaa4a1922783e97e7f98758c02855f11123bfc",
+      "pngFile": "initial/webkit-12-ordinary.png",
+      "pngSHA256": "7b9f3c670679c4bab4dc0f9561a6208fc5ab20c9ba58ab2a3b94a4eb1b74ff42"
+    }
+  },
+  "negativeControls": {
+    "chromium-start-gap-shift-001": {
+      "correctlyRejected": true,
+      "mutation": {
+        "edge": "LEDGER->REVIEW",
+        "side": "start",
+        "deltaSvgUnits": 0.01
+      },
+      "svgFile": "port-controls/chromium-start-gap-shift-001.svg",
+      "svgSHA256": "1d1067155337b427147143ba24b61843520fcdf2e679f4ad3fded41ace58646e",
+      "maximumGapDelta": 0.010009765625,
+      "maskComparisonPassed": false
+    },
+    "chromium-end-gap-shift-001": {
+      "correctlyRejected": true,
+      "mutation": {
+        "edge": "ACCOUNT->LEDGER",
+        "side": "end",
+        "deltaSvgUnits": -0.01
+      },
+      "svgFile": "port-controls/chromium-end-gap-shift-001.svg",
+      "svgSHA256": "02da0500299859f7e9fcb0c4d371522ca2f4ab9db712b7b7bae81294ca41a6b3",
+      "maximumGapDelta": 0.0099945068359375,
+      "maskComparisonPassed": false
+    },
+    "webkit-start-gap-shift-001": {
+      "correctlyRejected": true,
+      "mutation": {
+        "edge": "LEDGER->REVIEW",
+        "side": "start",
+        "deltaSvgUnits": 0.01
+      },
+      "svgFile": "port-controls/webkit-start-gap-shift-001.svg",
+      "svgSHA256": "e73a699da61b676960e51d7a0a10af5cbd854a1d06eea72a84d0cdc9709a4460",
+      "maximumGapDelta": 0.010009765625,
+      "maskComparisonPassed": false
+    },
+    "webkit-end-gap-shift-001": {
+      "correctlyRejected": true,
+      "mutation": {
+        "edge": "ACCOUNT->LEDGER",
+        "side": "end",
+        "deltaSvgUnits": -0.01
+      },
+      "svgFile": "port-controls/webkit-end-gap-shift-001.svg",
+      "svgSHA256": "a9dc6640d4c3480a431926b781c37f5a492a9e0dd52f2c6ed90b51e10ec9c927",
+      "maximumGapDelta": 0.0099945068359375,
+      "maskComparisonPassed": false
+    }
+  },
+  "scopeNotes": [
+    "The original Chromium 9 pt strict ink failure remains a failure.",
+    "Boundary-aware observations explain rounding; they do not change any production or accepted receipt rule.",
+    "11 and 12 pt overflow bounds apply only to this fixed placement and band policy.",
+    "The manuscript and indivisible word differ from the three-table example; table-count comparisons are not valid."
+  ],
+  "coordinateConstruction": {
+    "receiptSHA256": "6261de6fd9f27f92889eb5d4fa6e547985d6ced0cbbbf14a49fe9feead6bee6a",
+    "threeTableAdapterGuard": {
+      "accepted": false,
+      "unchanged": true,
+      "beforeSHA256": "594a97058d211b8786831b2680acd8cc6439b3ac08ae4c549636a10323975249",
+      "afterSHA256": "594a97058d211b8786831b2680acd8cc6439b3ac08ae4c549636a10323975249"
+    },
+    "cases": {
+      "measured-ports": {
+        "passed": true,
+        "requestedWidthPhaseApplied": true,
+        "actualWidthExtra": 0,
+        "experimentOutcome": "measured-port raw ink restored",
+        "failedChecks": [],
+        "exactRawInk": true,
+        "exactRawSampleSets": true,
+        "maximumMarkerLocalClipDelta": 1.5258789176186838e-05,
+        "sourcePortMaximumDelta": 1.5258789289873675e-05,
+        "throughWidthExtra": 0,
+        "physical": {
+          "widthPt": 305.76903533935547,
+          "heightPt": 429.37669372558594,
+          "availableWidthPt": 334.48818897637796,
+          "availableHeightPt": 510.23622047244095
+        },
+        "svgFile": "precision/measured-ports.svg",
+        "svgSHA256": "df018280d62106a1c56dcf76bcb10a1bacec43a3906b82b68a6cdac246b754c8",
+        "pngFile": "precision/measured-ports.png",
+        "pngSHA256": "422828781b1132b53db66bc206374d0dbf377c7a04fa4be97bc8de1bb2d384cb"
+      },
+      "measured-ports-width-phase": {
+        "passed": true,
+        "requestedWidthPhaseApplied": false,
+        "actualWidthExtra": 0,
+        "experimentOutcome": "width request clamped by existing 160-unit shaper cap; phase not exercised",
+        "failedChecks": [],
+        "exactRawInk": true,
+        "exactRawSampleSets": true,
+        "maximumMarkerLocalClipDelta": 1.5258789176186838e-05,
+        "sourcePortMaximumDelta": 1.5258789289873675e-05,
+        "throughWidthExtra": 3.0517578125e-05,
+        "physical": {
+          "widthPt": 305.76903533935547,
+          "heightPt": 429.37669372558594,
+          "availableWidthPt": 334.48818897637796,
+          "availableHeightPt": 510.23622047244095
+        },
+        "svgFile": "precision/measured-ports-width-phase.svg",
+        "svgSHA256": "df018280d62106a1c56dcf76bcb10a1bacec43a3906b82b68a6cdac246b754c8",
+        "pngFile": "precision/measured-ports-width-phase.png",
+        "pngSHA256": "422828781b1132b53db66bc206374d0dbf377c7a04fa4be97bc8de1bb2d384cb"
+      }
+    }
+  }
+}
