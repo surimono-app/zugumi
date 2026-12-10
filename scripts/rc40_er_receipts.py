@@ -208,6 +208,7 @@ BRANCH_CONTROLS = {
     "late-cardinality-rollback", "late-marker-definition-rollback", "late-route-owner-rollback",
     "late-caption-owner-rollback", "late-paint-rollback", "late-root-opacity-rollback",
     "last-measurement-caption-rollback", "last-write-caption-rollback", "last-write-route-rollback",
+    "route-write-rollback", "record-measurement-route-rollback",
 }
 
 

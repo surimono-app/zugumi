@@ -199,6 +199,7 @@ function applyCommentBranch(
   )
     throw Error("ER comment branch marker lanes overlap");
   const markerInk = [];
+  const finalPaths = new Map<SVGPathElement, string>();
   for (const { route, points } of routed) {
     const path = erBranchRoute(
       { x: points[0].x - route.matrix.e, y: points[0].y - route.matrix.f },
@@ -206,6 +207,9 @@ function applyCommentBranch(
     );
     if (!path) throw Error("ER comment branch route unavailable");
     route.path.setAttribute("d", path);
+    if (route.path.getAttribute("d") !== path)
+      throw Error("ER comment branch route write changed");
+    finalPaths.set(route.path, path);
     route.path.removeAttribute("data-points");
     const starts = erRelationshipMarkerBounds(
       svg,
@@ -249,6 +253,15 @@ function applyCommentBranch(
       `translate(${(points[0].x + points[1].x) / 2 - label.box.x - label.box.width / 2},${y - center(label.box)}) ${label.group.getAttribute("transform") ?? ""}`,
     );
   }
+  // Layout-owned attributes are excluded from the source identity snapshot.
+  // Bind them before any geometry audit so a measurement cannot silently
+  // replace a relationship, nor let a later padding retry hide that change.
+  const drawnContent = svg.innerHTML;
+  const geometryUnchanged = () =>
+    svg.innerHTML === drawnContent &&
+    [...finalPaths].every(
+      ([path, expected]) => path.getAttribute("d") === expected,
+    );
   const box = (element: SVGGraphicsElement, padding = 0) => {
     const b = nativeRootBox(element, svg);
     if (!b || !Object.values(b).every(Number.isFinite))
@@ -273,8 +286,8 @@ function applyCommentBranch(
   ) {
     // A new padding trial may recover geometry, but must never hide a source,
     // ownership or paint mutation that happened before this contact audit.
-    if (!identityUnchanged())
-      throw Error("ER comment branch source, ownership or paint changed");
+    if (!identityUnchanged() || !geometryUnchanged())
+      throw Error("ER comment branch source, paint or geometry changed");
     throw new CommentBranchCaptionContact(
       "ER comment branch caption touches ink",
     );
@@ -304,9 +317,7 @@ function applyCommentBranch(
       }
     }
   }
-  // Nothing except the root viewBox may change after the geometry audit.
-  // This also detects a mutation inside the last measurement or final write.
-  const finishedContent = svg.innerHTML;
+  // Keep the same geometry snapshot through the final bounds and root write.
   const bounds = svg.getBBox();
   if (
     ![bounds.x, bounds.y, bounds.width, bounds.height].every(Number.isFinite) ||
@@ -320,7 +331,7 @@ function applyCommentBranch(
   svg.setAttribute("viewBox", viewBox);
   if (
     !identityUnchanged() ||
-    svg.innerHTML !== finishedContent ||
+    !geometryUnchanged() ||
     svg.getAttribute("viewBox") !== viewBox
   )
     throw Error("ER comment branch source, ownership or paint changed");

@@ -78,8 +78,11 @@ translations, row-layout markers and automatic whitespace presentation may
 change. Root opacity, marker definitions, identifiers, descriptions, caption
 owners and type sizes remain part of the invariant.
 
-The body is also compared across the final root measurement and viewBox write.
-This catches a late mutation after the earlier geometry measurements. Any
+Each generated relationship path is read back immediately after its write and
+checked again before acceptance. The body snapshot precedes the geometry audit,
+so a route changed during a cell measurement cannot be mistaken for the intended
+layout or hidden by the mixed-comment padding retry. The same snapshot remains
+in force through the final root measurement and viewBox write. Any
 failed check or write restores the complete original body and root attributes,
 including their namespaces. Reapplying the successful helper refuses without
 changing the drawing.
@@ -107,13 +110,17 @@ at least 7.5 pt, and physical record gutters of at least 1.48 pt. Every saved
 SVG is reopened to compare tables, identifiers, physical type, record gutters
 and branch routes. Representative A4/A5 images are saved for visual review.
 
-Thirty-two direct controls for two leaves and forty for three leaves
+Thirty-four direct controls for two leaves and forty-two for three leaves
 replay real unmodified RC39 renderer inputs through the candidate helper.
 They cover source and paint admission, disabled and
 insufficient-height controls, idempotence, and faults after mutation starts.
 Late record, comment, caption, type, cardinality, marker-definition, ownership,
 paint, opacity and final-measurement/write mutations must be rejected and
 restore byte-identical SVGs.
+Two route controls shorten a relationship within the existing drawing bounds,
+once during the path write and once during a later record measurement. Both
+must reach the mutation and restore the input; the page-width check alone cannot
+detect this lost connection.
 
 Eight mixed-record controls and eleven mixed-table controls additionally preserve
 empty fields and complete source ownership. The four-table matrix injects an
@@ -123,7 +130,7 @@ original input, so a later successful-looking trial cannot hide that mutation.
 A final-write fault after retry also verifies the original viewport and every
 root attribute. Restoration attaches fresh attribute clones, keeping the
 original snapshot immutable across trials. The complete branch focus contains
-91 direct controls per browser.
+95 direct controls per browser.
 
 The third relationship is independently exercised for endpoint, cardinality
 and dashed-style mismatches. A write failure after the third table changes,

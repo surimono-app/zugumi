@@ -52,6 +52,13 @@ alternative presentation is impossible.
 
 ## Full gate prepared for exchange 2
 
+When a browser producer stops before writing a receipt, preserve that failed
+run and use the [standalone ER density diagnostic](er-density-diagnostics.md)
+to collect native stderr, source/input hashes and shared-host observations.
+Its passes never resume a terminal failure or contribute to full acceptance.
+The shared [browser resource cleanup](browser-resource-lifecycle.md) retains
+the original setup/rendering error when a later cleanup operation also fails.
+
 `scripts/reproduce_rc40.py` defines **86 ordered stages**: all 66 inherited RC39
 stages plus these ten families in Chromium and WebKit.
 
@@ -64,7 +71,7 @@ Older receipts and a changed source must start again from stage one.
 | New family | Public API conditions per engine | Direct controls per engine |
 | --- | ---: | ---: |
 | ER comment density | 11 | 32 |
-| ER comment branch | 33 | 91 |
+| ER comment branch | 33 | 95 |
 | Same-row participant headings | 36 | 141 |
 | Nested keyword tabs | 90 | 108 |
 | Authored-LR width limits | 12 | 0 |
@@ -74,7 +81,7 @@ Older receipts and a changed source must start again from stage one.
 | Compound-key ER branch | 32 | 31 |
 | Explicit staggered ER branch | 18 | 38 |
 
-The ten families contain 302 public conditions and 626 direct or flow controls
+The ten families contain 302 public conditions and 630 direct or flow controls
 per engine. The two width families retain their original layout controls and
 each add 30 diagnostic measurement/rollback controls. The new staggered family
 retains three observations per condition: accepted RC39, the current separate
@@ -84,7 +91,7 @@ policy so that unrelated improvements since RC39 cannot mask a regression.
 The same-row direct total includes 84 heading transactions, 38
 post-heading keyword transactions and 19 ordinary-keyword transactions. The
 nested-tab total includes 25 tab controls and 83 joint header controls. The
-branch total includes 32 two-leaf, 40 three-leaf, eight mixed-record and eleven
+branch total includes 34 two-leaf, 42 three-leaf, eight mixed-record and eleven
 mixed-table transactions. The critical family separately verifies 34 A4 and
 37 compact A5 transactions. The compound-key family verifies 28 direct
 transactions and three full-adapter ordering controls. Older focused receipts

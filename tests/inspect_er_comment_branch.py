@@ -166,6 +166,22 @@ def direct_controls(page, output, source, table_count=3, *, prefix=None, control
       if(control==='middle-caption-contact-rollback')Element.prototype.setAttribute=function(...args){
         const result=write.apply(this,args);if(args[0]==='data-zg-er-comment-branch')trips++;return result;
       };
+      const shortenRoute=()=>{
+        const start=/^M([\d.e+-]+),([\d.e+-]+)/u.exec(path.getAttribute('d'));
+        if(!start)throw Error('Comment branch control did not reach a generated route');
+        write.call(path,'d',`M${start[1]},${start[2]} L${Number(start[1])+1},${start[2]}`);
+        trips++;
+      };
+      if(control==='route-write-rollback')Element.prototype.setAttribute=function(...args){
+        const result=write.apply(this,args);
+        if(!trips&&this===path&&args[0]==='d'&&svg.querySelector('[data-zg-er-comment-branch]'))shortenRoute();
+        return result;
+      };
+      if(control==='record-measurement-route-rollback')SVGGraphicsElement.prototype.getBBox=function(...args){
+        const result=native.apply(this,args);
+        if(!trips&&this.matches('g.row-rect-even,g.row-rect-odd')&&svg.querySelector('[data-zg-er-comment-branch]'))shortenRoute();
+        return result;
+      };
       const corrupt=()=>{
         if(trips)return;
         const caption=svg.querySelector('g.edgeLabel');
@@ -226,7 +242,8 @@ def direct_controls(page, output, source, table_count=3, *, prefix=None, control
              'late-record-rollback', 'late-comment-rollback', 'late-caption-rollback', 'late-font-rollback',
              'late-cardinality-rollback', 'late-marker-definition-rollback', 'late-route-owner-rollback',
              'late-caption-owner-rollback', 'late-paint-rollback', 'late-root-opacity-rollback',
-             'last-measurement-caption-rollback', 'last-write-caption-rollback', 'last-write-route-rollback']
+             'last-measurement-caption-rollback', 'last-write-caption-rollback', 'last-write-route-rollback',
+             'route-write-rollback', 'record-measurement-route-rollback']
     if table_count == 4:
         names += ['third-record-mismatch', 'third-endpoint-mismatch', 'third-cardinality-mismatch', 'third-dash-mismatch',
                   'third-table-write-rollback', 'late-third-caption-rollback', 'late-third-marker-rollback',
