@@ -58,7 +58,7 @@ class CheckpointBaselineTests(unittest.TestCase):
     def test_new_comparisons_use_an_explicit_unaccepted_checkpoint(self):
         root = Path("/source")
         stages = verifier.expected_stages(root, Path("/evidence"), release)
-        self.assertEqual(len(stages), 84)
+        self.assertEqual(len(stages), 86)
         incremental = [stage for stage in stages if stage.baseline == release.CHECKPOINT_ROLE]
         self.assertEqual({stage.name.rsplit("-", 1)[0] for stage in incremental}, release.CHECKPOINT_FAMILIES)
         self.assertEqual(len(incremental), 4)

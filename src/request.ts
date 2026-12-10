@@ -45,6 +45,7 @@ export function snapshotRequest(
     fillPaperHeight: options.fillPaperHeight,
     paperFit: options.paperFit,
     nativeOrientation: options.nativeOrientation,
+    erRankPolicy: options.erRankPolicy,
     minFontSizePt: options.minFontSizePt,
     paperFold: options.paperFold,
     paperFoldWhen: options.paperFoldWhen,
@@ -187,6 +188,11 @@ export function invalidInput(
     !["auto", "preserve"].includes(options.nativeOrientation)
   )
     return "nativeOrientation";
+  if (
+    options.erRankPolicy !== undefined &&
+    !["separate", "staggered"].includes(options.erRankPolicy)
+  )
+    return "erRankPolicy";
   if (
     options.paperFit !== undefined &&
     !["auto", "fixed"].includes(options.paperFit)

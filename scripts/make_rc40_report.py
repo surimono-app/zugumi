@@ -1,6 +1,6 @@
-"""Build the RC40 reader only from complete, frozen 84-stage acceptance.
+"""Build the RC40 reader only from complete, frozen 86-stage acceptance.
 
-Six comparison families retain RC39; three incremental families use two exact
+Seven comparison families retain RC39; three incremental families use two exact
 unaccepted RC40 checkpoints in addition to those retained tests. Representative
 drawings keep their accepted physical dimensions, and optional proof books use
 diagnostic pages for overflow. Focused exchange-one results cannot authorize a
@@ -19,6 +19,7 @@ from browser_env import ROOT, write_json
 from er_rank_width_receipts import rank_width_conditions
 from er_plain_branch_receipts import plain_branch_conditions
 from er_compound_branch_receipts import compound_branch_conditions
+from er_staggered_branch_receipts import staggered_branch_conditions
 from sequence_critical_activation_receipts import critical_activation_conditions
 from make_rc28_report import font_css
 from make_rc33_report import STYLE, digest, finite, require, within
@@ -33,14 +34,16 @@ BASELINE_VERSION = release.BASELINE_VERSION
 BASELINE_CORE = release.BASELINE_CORE
 ENGINES = release.ENGINES
 PAPERS = ("A4", "A5")
-EXPECTED_STAGE_COUNT = 84
+EXPECTED_STAGE_COUNT = 86
 REPORT_FAMILIES = (*FEATURE_PRODUCERS, "er-rank-width", "er-plain-branch-width",
-                   "sequence-critical-activation-clearance", "er-compound-branch")
+                   "sequence-critical-activation-clearance", "er-compound-branch", "er-staggered-branch")
 GENERATOR = "scripts/make_rc40_report.py"
 GENERATOR_DEPENDENCIES = (
     "scripts/reproduce_rc40.py", "scripts/verify_frozen_acceptance.py",
     "scripts/rc40_feature_conditions.py", "scripts/er_rank_width_receipts.py",
     "scripts/er_plain_branch_receipts.py", "scripts/er_compound_branch_receipts.py",
+    "scripts/er_staggered_branch_receipts.py", "scripts/er_layout_width_budget_receipts.py",
+    "scripts/er_width_trial_receipts.py",
     "scripts/sequence_critical_activation_receipts.py", "scripts/release_proofs.py",
     "scripts/make_rc36_report.py", "scripts/make_rc33_report.py",
     "scripts/make_rc30_report.py", "scripts/make_rc28_report.py",
@@ -121,6 +124,14 @@ SPECS = (
          source="fixtures/rc32-er-cases/branch-keys.mmd",
          title="The compound-key A5 layout retains a requested 10 pt floor",
          note="The same bounded fallback must fit both A5 dimensions at the separately requested 10 pt minimum. It preserves every source-owned field and relationship, and rejects insufficient room rather than reducing the type floor. A4, fixed layout and explicit settings retain their established behavior."),
+    dict(id="staggered-plain-branch", family="er-staggered-branch", case="long-word-{paper}-auto-8",
+         source="fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+         title="An explicit staggered LR policy can fit the long three-table branch on A5",
+         note="The opt-in policy preserves source direction and the order of table centers, while placing complete tables in disjoint vertical bands. Side ports and source-owned markers remain intact; orthogonal routes use measured free space around the tables. The default separate-rank policy, fixed layout and explicit padding keep their preceding presentation. An 8 pt request retains the selected trial's actual approximately 9 pt body text."),
+    dict(id="staggered-plain-branch-floor10", family="er-staggered-branch", case="long-word-{paper}-auto-10",
+         source="fixtures/rc32-er-cases/branch-unbroken-control.mmd",
+         title="The opt-in staggered branch retains a requested 10 pt floor",
+         note="The bounded fallback also measures a smaller outer allowance and shorter straight marker legs when the ordinary margins do not fit. It must retain at least 2 pt of physical cell clearance and keep every painted marker, rule and label within the actual paper body. It never replaces the requested font floor with a smaller value; unsupported or unsafe trials restore their complete preceding SVG."),
 )
 
 
@@ -146,13 +157,13 @@ def bind_report_source(receipt):
 def accepted_report_inputs(evidence):
     receipt = verify_acceptance(evidence, release=release)
     require(len(receipt["steps"]) == EXPECTED_STAGE_COUNT,
-            "The RC40 report requires all 84 accepted stages")
+            "The RC40 report requires all 86 accepted stages")
     require(isinstance(receipt.get("sourceCommit"), str)
             and re.fullmatch(r"[0-9a-f]{40}", receipt["sourceCommit"]),
             "The report requires the accepted source commit")
     families = {name for name, _ in release.NEW_FOCUSED_STAGES}
     require(families == set(REPORT_FAMILIES) == {spec["family"] for spec in SPECS},
-            "The report does not cover all nine RC40 families")
+            "The report does not cover all ten RC40 families")
     return receipt, bind_report_source(receipt)
 
 
@@ -160,6 +171,7 @@ def selected_request(spec, paper):
     special = {"er-rank-width": rank_width_conditions,
                "er-plain-branch-width": plain_branch_conditions,
                "er-compound-branch": compound_branch_conditions,
+               "er-staggered-branch": staggered_branch_conditions,
                "sequence-critical-activation-clearance": critical_activation_conditions}
     conditions = special[spec["family"]]() if spec["family"] in special else feature_conditions(spec["family"])
     source, request = conditions[spec["case"].format(paper=paper)]
@@ -277,6 +289,14 @@ def selected_measurements(spec, row):
         measured.update(rankWidthTables=count, plainBranchTables=count)
         if family == "er-compound-branch":
             measured["compoundKeyTables"] = count
+    elif family == "er-staggered-branch":
+        measured.update(saved_er_gutters(row))
+        count = row.get("staggeredBranchCount")
+        tables = row.get("reopenedTables", {}).get("tables")
+        require(isinstance(tables, list) and len(tables) == 3
+                and type(count) is int and count in (0, 3),
+                "Saved staggered allocation counts are incomplete or inconsistent")
+        measured.update(staggeredBranchTables=count)
     elif family == "er-authored-width-limits":
         constraint = row.get("widthConstraint", {})
         require(constraint.get("status") in ("exceeds-page", "not-proven") and isinstance(constraint.get("model"), str),
@@ -292,6 +312,22 @@ def selected_measurements(spec, row):
             minimumIdentifierWidthPt=lower, availableWidthPt=available, requestedFontFloorPt=floor)
     else:
         raise ValueError("Unknown report measurement family: " + family)
+    if family in ("er-rank-width", "er-plain-branch-width", "er-staggered-branch"):
+        budgets = []
+        for trial in row.get("native", {}).get("trials", []):
+            budget = trial.get("erWidthBudget")
+            if budget is None:
+                continue
+            require(budget.get("scope") == "refused-stacked-record-trial"
+                    and budget.get("model") == "separate-horizontal-ranks" and budget.get("units") == "pt",
+                    "Refused trial width scope differs")
+            summary = {key: finite(budget.get(key), "refused width " + key, positive=True) for key in (
+                "requestedMinFontSizePt", "measuredMinBodyPt", "availableWidthPt", "requiredWidthPt", "shortfallPt")}
+            require(abs(summary["requiredWidthPt"] - summary["availableWidthPt"] - summary["shortfallPt"]) < .0002,
+                    "Refused trial width total differs")
+            budgets.append(dict(strategy=trial["strategy"], **summary))
+        if budgets:
+            measured["refusedWidthTrials"] = budgets
     return minimum, measured
 
 
@@ -341,6 +377,14 @@ def measurement_text(row):
         return text
     roles = values["minimumTypeByRolePt"]
     text = f'Type: body {roles["body"]:.3f} pt, heading {roles["heading"]:.3f} pt, relationship {roles["relationship"]:.3f} pt. '
+    for trial in values.get("refusedWidthTrials", []):
+        text += (f'Refused separate-rank {trial["strategy"]} attempt: {trial["requiredWidthPt"]:.2f} pt required, '
+                 f'{trial["availableWidthPt"]:.2f} pt available, {trial["shortfallPt"]:.2f} pt excess; '
+                 f'measured body {trial["measuredMinBodyPt"]:.2f} pt, requested floor {trial["requestedMinFontSizePt"]:g} pt. ')
+    if "staggeredBranchTables" in values:
+        return text + (f'Explicit staggered allocation {values["staggeredBranchTables"]} tables; '
+                       f'saved vertical gutter {values["minimumVerticalClearancePt"]:.3f} pt; '
+                       f'saved horizontal gutter {values["minimumHorizontalClearancePt"]:.3f} pt.')
     if "rankWidthTables" in values:
         allocation = "Compound-key stacked allocation" if "compoundKeyTables" in values else "Rank-width allocation"
         return text + (f'{allocation} {values["rankWidthTables"]} tables; '
@@ -367,7 +411,7 @@ def table(headers, rows):
 def focused_summary(evidence):
     control_groups = ("directControls", "tabDirectControls", "ordinaryTabDirectControls", "fanoutDirectControls",
                       "mixedRowDirectControls", "mixedTableDirectControls", "jointDirectControls",
-                      "directControlsCompact", "flowControls")
+                      "directControlsCompact", "flowControls", "widthBudgetControls")
     return {engine: {family: dict(conditions=len(record["cases"]), directControls=sum(len(record.get(key, {})) for key in control_groups),
                                  receiptSHA256=digest(evidence / family / engine / f"{family}-{engine}.json"))
                     for family in REPORT_FAMILIES
@@ -438,15 +482,15 @@ def make_reader(evidence, output, receipt, selected, focused, proofs):
                   if proofs else "PDF proof books were not requested for this report. Saved SVGs retain their accepted physical dimensions.")
     body = f'''<main><p class="eyebrow">Zugumi · {VERSION} · MIT</p>
 <h1>Compact records and clearer sequences.<br>Preserved source and physical type.</h1>
-<p class="intro">RC40 integrates ER comment width with vertical layout, clears reduced-scale self calls under aligned headings, places supported nested keywords and conditions within their existing headers, and fits bounded authored-LR branches. Comment-free three- and four-table LR layouts can use nonuniform rank widths while preserving complete identifiers and physical type. A compound-key branch can stack complete records to fit A5 at ordinary or requested type. A bounded critical frame can use room beside an unchanged activation and lower its tab and frame top clear of the first marker while keeping its condition, background and event positions fixed. Verified long-word width limits remain explicit. Every comparison is bound to complete frozen acceptance.</p>
+<p class="intro">RC40 integrates ER comment width with vertical layout, clears reduced-scale self calls under aligned headings, places supported nested keywords and conditions within their existing headers, and fits bounded authored-LR branches. Comment-free three- and four-table LR layouts can use nonuniform rank widths while preserving complete identifiers and physical type. A compound-key branch can stack complete records to fit A5 at ordinary or requested type. A bounded critical frame can use room beside an unchanged activation and lower its tab and frame top clear of the first marker while keeping its condition, background and event positions fixed. An explicit staggered LR policy can fit the supported long three-table branch on A5 while preserving its body floor. Refused separate-rank attempts retain measured width explanations, and verified long-word width limits remain explicit. Every comparison is bound to complete frozen acceptance.</p>
 <nav class="actions"><a href="https://github.com/surimono-app/zugumi">GitHub repository</a><a href="{source_url}/examples/browser.html">Browser example source</a>{links}<a href="{source_url}/docs/rc40-acceptance.md">Acceptance procedure</a></nav>
 <h2>Measured before and after</h2><p>Screen previews fit their columns. Downloadable SVGs keep the accepted sizes. {proof_note}</p>
 <form class="selectors" aria-label="Comparison view"><label>Paper <select id="paper"><option>A5</option><option>A4</option></select></label><label>Drawing engine <select id="engine"><option value="chromium">Chromium</option><option value="webkit">WebKit</option></select></label><span id="view-status" role="status" aria-live="polite"></span></form>
 <noscript><p>JavaScript is disabled; all comparisons remain visible.</p></noscript>{''.join(cards)}
-<h2>Nine focused comparison families</h2>{focus}
+<h2>Ten focused comparison families</h2>{focus}
 <p>Automatic, fixed and explicit-setting controls are distinct. Saved SVGs preserve complete identifiers, source ownership, marker paint and role-specific physical type. A refused candidate restores its input; passing an unchanged control is not counted as an improvement.</p>
 <h2>The unchanged 360-manuscript catalogue</h2>{catalogue}
-<p>The complete RC40 run contains {len(receipt['steps'])} stages: 66 retained stages and eighteen new focused stages. The catalogue covers 1,440 browser/paper conditions. Six new families and catalogue comparisons use RC39. Three incremental families additionally compare with two exact unaccepted RC40 checkpoints identified in each specimen; neither checkpoint replaces accepted release evidence. Inherited repairs retain their original RC29 through RC38 baselines.</p>
+<p>The complete RC40 run contains {len(receipt['steps'])} stages: 66 retained stages and twenty new focused stages. The catalogue covers 1,440 browser/paper conditions. Seven new families and catalogue comparisons use RC39. Three incremental families additionally compare with two exact unaccepted RC40 checkpoints identified in each specimen; neither checkpoint replaces accepted release evidence. Inherited repairs retain their original RC29 through RC38 baselines.</p>
 <h2>Remaining measured limits</h2>{remaining_controls(evidence)}
 <p>A fitting page does not prove zero contacts. Negative keyword insets and reported width bounds remain visible. The LR width bound applies to nonoverlapping authored ranks, the measured font and the specified type floor; it does not declare a branched or different layout impossible. The complete catalogue retains its measured diagnostics.</p>
 <p>Linux browser evidence and Chromium PDF conversion do not establish native macOS WKWebView or physical-printer acceptance.</p>

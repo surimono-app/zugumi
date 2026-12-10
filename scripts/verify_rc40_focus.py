@@ -1,8 +1,8 @@
-"""Independently verify the complete 34-stage RC40 implementation focus.
+"""Independently verify the complete 36-stage RC40 implementation focus.
 
 This reader never runs browsers and never grants complete release acceptance.
-It requires one successful frozen focus, all 84 maintained plan entries, the
-exact ordered 34-stage selection, current committed source, audited build and
+It requires one successful frozen focus, all 86 maintained plan entries, the
+exact ordered 36-stage selection, current committed source, audited build and
 runtime bytes, all historical comparison inputs, and every saved result file.
 The summary must be written outside both the evidence and source directories.
 """
@@ -25,7 +25,7 @@ FAMILIES = (
     "er-identifier-clearance", "er-unbroken-padding",
     "er-rank-width", "er-four-table-fit", "er-plain-branch-width", "er-branch-fit",
     "sequence-critical-activation-clearance",
-    "er-compound-branch",
+    "er-compound-branch", "er-staggered-branch",
 )
 FOCUS_RUNNER = "scripts/run_rc40_focus.py"
 JS_FILES = {"zugumi.js", "index.js", "beautiful-1.1.3.js", "surimono-bridge.js"}
@@ -49,6 +49,8 @@ CONTROL_COLLECTIONS["sequence-same-row-headings"] = {
 }
 CONTROL_COLLECTIONS["sequence-critical-activation-clearance"] = {"directControls", "directControlsCompact"}
 CONTROL_COLLECTIONS["er-compound-branch"] = {"directControls", "flowControls"}
+for family in ("er-plain-branch-width", "er-rank-width"):
+    CONTROL_COLLECTIONS[family] = {"directControls", "widthBudgetControls"}
 
 
 def require(condition, message):
@@ -167,12 +169,12 @@ def verify(args):
     required = list(release.stages(distributions, evidence, release.ENGINES, runtime, catalogue))
     selected = [stage for stage in required if stage.name.rsplit("-", 1)[0] in FAMILIES]
     required_names, names = [stage.name for stage in required], [stage.name for stage in selected]
-    require(len(required_names) == len(set(required_names)) == 84
-            and len(names) == len(set(names)) == 34, "The expected 84-stage release or 34-stage focus plan differs")
+    require(len(required_names) == len(set(required_names)) == 86
+            and len(names) == len(set(names)) == 36, "The expected 86-stage release or 36-stage focus plan differs")
     require(receipt.get("requiredStages") == required_names and receipt.get("selectedStages") == names,
             "Focused execution does not contain the exact ordered release and focus plans")
     steps = receipt.get("steps")
-    require(isinstance(steps, list) and len(steps) == 34, "Focused execution is missing or truncates one of its 34 stages")
+    require(isinstance(steps, list) and len(steps) == 36, "Focused execution is missing or truncates one of its 36 stages")
     for stage, step in zip(selected, steps):
         require(isinstance(step, dict) and step.get("name") == stage.name and step.get("status") == "passed"
                 and type(step.get("exitCode")) is int and step["exitCode"] == 0 and not step.get("error"),
@@ -256,7 +258,7 @@ def verify(args):
     require(digest(receipt_path) == receipt_hash, "Focused execution receipt changed during verification")
     return dict(
         kind="zugumi-rc40-focused-verification", passed=True, completeAcceptance=False, fullAcceptanceRequested=False,
-        requiredReleaseStages=84, verifiedFocusedStages=34, sourceCommit=receipt["sourceCommit"],
+        requiredReleaseStages=86, verifiedFocusedStages=36, sourceCommit=receipt["sourceCommit"],
         coreSHA256=core, moduleSHA256=identities["dist/index.js"], acceptanceSHA256=receipt_hash,
         focusRunnerSHA256=identities["focusRunner"], verifierSHA256=digest(Path(__file__)),
         frozenInputCount=len(identities), sourceInputCount=len(sources),

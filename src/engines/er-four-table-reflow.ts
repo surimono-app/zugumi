@@ -7,11 +7,16 @@ import {
 import { erFourTableBranch } from "../native-er-four-table";
 import { allocateErRankWidths } from "../native-er-rank-width";
 import { erRelationshipMarkerBounds } from "../native-er-visibility";
+import type {
+  ErWidthBudget,
+  ErWidthBudgetObserver,
+} from "../native-er-width-budget";
 import type { PaperInput } from "../paper";
 import { nativeRelativeMatrix, nativeRootBox } from "./class-reflow";
 import { erCommentBranchIdentity } from "./er-comment-branch-identity";
 import { inspectErRecordGraph } from "./er-record-graph";
 import { erTableRuleWidth, reshapeErRecords } from "./er-reflow";
+import { measureErWidthBudget } from "./er-width-budget";
 
 const center = (box: { y: number; height: number }) => box.y + box.height / 2;
 const MARK = "data-zg-er-four-table-reflow";
@@ -23,6 +28,7 @@ function applyFourTable(
   paper: PaperInput,
   source: string,
   allocateRanks = false,
+  widthBudget?: ErWidthBudgetObserver,
 ) {
   const graph = inspectErRecordGraph(
     svg,
@@ -141,7 +147,43 @@ function applyFourTable(
       minimum,
       available - gaps[0] - gaps[1] - 21,
     );
-    if (!widths) return false;
+    if (!widths) {
+      if (widthBudget) {
+        const measured = measureErWidthBudget(
+          source,
+          paper,
+          widthBudget.requestedMinFontSizePt,
+          "four-table-continuation",
+          tables,
+          tables.map((_, index) =>
+            index === branch.hub ? 0 : index === branch.end ? 2 : 1,
+          ),
+          gaps.map((gap, index) => ({
+            index,
+            minimumWidthPt: gap,
+            policyMinimumPt: 64,
+            captionMinimumPt: Math.max(
+              0,
+              ...captions
+                .filter(
+                  (label) => (label.edge === continuation) === (index === 1),
+                )
+                .map((label) => label.box.width + 12),
+            ),
+            markerMinimumPt: Math.max(
+              0,
+              ...markerWidths
+                .filter(
+                  (item) => (item.route === continuation) === (index === 1),
+                )
+                .map((item) => item.width),
+            ),
+          })),
+        );
+        if (measured && identityUnchanged()) widthBudget.record(measured);
+      }
+      return false;
+    }
     for (const [index, table] of tables.entries())
       reshapeErRecords(
         table,
@@ -414,16 +456,34 @@ export function reflowErFourTable(
   svg: SVGSVGElement,
   paper: PaperInput,
   source: string,
+  widthBudget?: ErWidthBudgetObserver,
 ) {
   const original = svg.innerHTML;
+  const serialized = widthBudget ? svg.outerHTML : undefined;
+  let refusedBudget: ErWidthBudget | undefined;
   const attributes = [...svg.attributes].map(
     (attribute) => attribute.cloneNode() as Attr,
   );
   for (const allocateRanks of [false, true]) {
     let retry = false;
     try {
-      if (applyFourTable(svg, paper, source, allocateRanks)) return true;
+      if (
+        applyFourTable(
+          svg,
+          paper,
+          source,
+          allocateRanks,
+          widthBudget && {
+            requestedMinFontSizePt: widthBudget.requestedMinFontSizePt,
+            record: (budget) => {
+              refusedBudget = budget;
+            },
+          },
+        )
+      )
+        return true;
     } catch (error) {
+      refusedBudget = undefined;
       retry = !allocateRanks && error instanceof FourTableWidthOverflow;
     }
     svg.innerHTML = original;
@@ -434,6 +494,12 @@ export function reflowErFourTable(
     for (const attribute of attributes)
       svg.setAttributeNodeNS(attribute.cloneNode() as Attr);
     if (!retry) break;
+  }
+  try {
+    if (refusedBudget && svg.outerHTML === serialized)
+      widthBudget?.record(refusedBudget);
+  } catch {
+    // Width explanations are optional and cannot invalidate the retained SVG.
   }
   return false;
 }

@@ -26,12 +26,12 @@ class FocusPlanTests(unittest.TestCase):
                  "er-horizontal-clearance", "sequence-keyword-tab-clearance", "sequence-self-label-variants",
                  "er-identifier-clearance", "er-unbroken-padding", "er-rank-width", "er-four-table-fit",
                  "er-plain-branch-width", "er-branch-fit", "sequence-critical-activation-clearance"}
-        self.assertEqual(set(reader.FAMILIES), prior | {"er-compound-branch"})
+        self.assertEqual(set(reader.FAMILIES), prior | {"er-compound-branch", "er-staggered-branch"})
         self.assertEqual(producer.FAMILIES, reader.FAMILIES)
         stages = expected_stages(Path("/source"), Path("/evidence"), release)
         selected = [stage for stage in stages if stage.name.rsplit("-", 1)[0] in reader.FAMILIES]
-        self.assertEqual(len(stages), 84)
-        self.assertEqual(len(selected), 34)
+        self.assertEqual(len(stages), 86)
+        self.assertEqual(len(selected), 36)
         self.assertFalse(any(stage.name.startswith("catalogue-") for stage in selected))
 
     def test_control_inventory_counts_both_compact_and_flow_transactions(self):
@@ -51,7 +51,7 @@ class FocusPlanTests(unittest.TestCase):
                     reader.control_counts(family, data | {"unverifiedControls": []})
 
     def test_focus_cli_binds_the_explicit_pre_a5_dist_without_requesting_release_acceptance(self):
-        for extra, count in (([], 34), (["--stage", "er-compound-branch-chromium"], 1)):
+        for extra, count in (([], 36), (["--stage", "er-compound-branch-chromium"], 1)):
             with tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
                 argv = ["run_rc40_focus.py", "--source", str(ROOT)]
@@ -62,7 +62,7 @@ class FocusPlanTests(unittest.TestCase):
                     self.assertEqual(producer.main(), 0)
                 options = run.call_args.kwargs
                 self.assertFalse(options["full_requested"])
-                self.assertEqual(len(options["required"]), 84)
+                self.assertEqual(len(options["required"]), 86)
                 self.assertEqual(len(options["selected"]), count)
                 target = next(stage for stage in options["selected"] if stage.name == "er-compound-branch-chromium")
                 self.assertEqual(target.command[target.command.index("--previous-dist") + 1], root / "pre-a5")

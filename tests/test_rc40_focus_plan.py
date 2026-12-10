@@ -19,8 +19,8 @@ class FocusPlanTests(unittest.TestCase):
         plan = list(release.stages(roots, Path("/results"), release.ENGINES,
                                   Path("/runtime.zip"), Path("/catalogue")))
         selected = [stage for stage in plan if stage.name.rsplit("-", 1)[0] in focus.FAMILIES]
-        self.assertEqual(len(plan), 84)
-        self.assertEqual(len(selected), 34)
+        self.assertEqual(len(plan), 86)
+        self.assertEqual(len(selected), 36)
         self.assertEqual(focus.FAMILIES, reader.FAMILIES)
         self.assertFalse(any(stage.name.startswith("catalogue-") for stage in selected))
         for engine in release.ENGINES:
@@ -40,8 +40,8 @@ class FocusPlanTests(unittest.TestCase):
                 with patch.object(sys, "argv", argv), patch("frozen_acceptance.run_frozen_acceptance", return_value=0) as run:
                     self.assertEqual(focus.main(), 0)
                 self.assertIs(run.call_args.kwargs["full_requested"], False)
-                self.assertEqual(len(run.call_args.kwargs["required"]), 84)
-                self.assertEqual(len(run.call_args.kwargs["selected"]), 1 if extra else 34)
+                self.assertEqual(len(run.call_args.kwargs["required"]), 86)
+                self.assertEqual(len(run.call_args.kwargs["selected"]), 1 if extra else 36)
 
     def test_joint_controls_must_be_counted_and_unvalidated_collections_are_rejected(self):
         data = {"directControls": dict.fromkeys(range(25)), "jointDirectControls": dict.fromkeys(range(50))}

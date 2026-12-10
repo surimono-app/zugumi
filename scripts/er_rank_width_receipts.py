@@ -3,6 +3,8 @@
 import json
 import math
 
+from er_layout_width_budget_receipts import validate_stage_width_budgets
+
 from rc39_receipts import same_geometry
 from rc40_er_receipts import records_equal
 from rc40_er_saved import validate_saved_er_phase
@@ -202,4 +204,8 @@ def validate_rank_width_stage(stage, output, identities):
     def require(condition, message):
         if not condition:
             raise ValueError(stage.name + ": " + message)
-    return validate_rank_width_data(json.loads(path.read_text()), identities, require, file_reader(path.parent, require))
+    data = json.loads(path.read_text())
+    read = file_reader(path.parent, require)
+    result = validate_rank_width_data(data, identities, require, read)
+    validate_stage_width_budgets(data, identities, require, read, "four-table-continuation")
+    return result

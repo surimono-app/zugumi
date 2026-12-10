@@ -9,6 +9,9 @@ import sys
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'scripts'), str(Path(__file__).resolve().parent)]
 from browser_env import ROOT, browser_session, clean_consumer, write_json
 from er_evidence_inputs import er_input_hashes
+from er_layout_width_budget_receipts import validate_pair_width_budgets
+from er_width_budget_controls import direct_controls as width_budget_controls
+from er_width_budget_measurements import capture_width_budget_trials, verify_captured_trials
 from inspect_er_cell_padding import MEASURE
 from inspect_er_four_table_fit import PADDING, BRANCH_ROUTES
 from inspect_er_paper_fit import TABLES, actual_floor, inspect_pair, same_geometry
@@ -126,9 +129,10 @@ def run(args):
     core = sha256((args.dist / 'zugumi.js').read_bytes()).hexdigest()
     module = sha256((args.dist / 'index.js').read_bytes()).hexdigest()
     inputs = er_input_hashes(ROOT, [row['sourceFile'] for row in rows])
-    for name in ('tests/inspect_er_plain_branch_width.py', 'tests/er_plain_branch_controls.py', 'tests/browser_er_plain_branch.ts', 'tests/inspect_er_four_table_fit.py'):
+    for name in ('tests/inspect_er_plain_branch_width.py', 'tests/er_plain_branch_controls.py', 'tests/browser_er_plain_branch.ts', 'tests/inspect_er_four_table_fit.py', 'tests/browser_er_width_budget.ts', 'tests/er_width_budget_controls.py', 'scripts/er_layout_width_budget_receipts.py', 'tests/er_width_budget_measurements.py', 'scripts/er_width_trial_receipts.py'):
         inputs[name] = sha256((ROOT / name).read_bytes()).hexdigest()
     cases, failures, errors, controls, control_inputs, versions = {}, [], [], {}, {}, {}
+    width_controls, width_control_inputs = {}, {}
     with browser_session(engine=args.browser, strict=True) as (context, environment, network):
         for phase, dist in (('before', args.previous_dist), ('after', args.dist)):
             with clean_consumer(context, dist=dist, with_beautiful=False) as page:
@@ -143,7 +147,13 @@ def run(args):
                     request = {k: v for k, v in case.items() if k not in ('id', 'sourceFile', 'improve')}
                     pair = cases.setdefault(case['id'], dict(source=source, sourceFile=case['sourceFile'],
                         sourceSHA256=sha256(source.encode()).hexdigest(), request=request))
-                    row = page.evaluate(MEASURE, dict(source=source, **request))
+                    if phase == 'after':
+                        with capture_width_budget_trials(page) as captured:
+                            row = page.evaluate(MEASURE, dict(source=source, **request))
+                        row['widthBudgetMeasurements'] = verify_captured_trials(
+                            context, args.output, case['id'], row, captured, source, request)
+                    else:
+                        row = page.evaluate(MEASURE, dict(source=source, **request))
                     assert row['ok'], (case['id'], phase, row['diagnostics'])
                     svg = row.pop('svg')
                     row.update(page.evaluate(TABLES))
@@ -174,11 +184,16 @@ def run(args):
                     if phase == 'after':
                         try:
                             validate_pair(pair, case['improve'])
+                            def require(condition, message):
+                                assert condition, message
+                            validate_pair_width_budgets(pair, require, required=case['id'] in ('long-word-A5-auto-8', 'long-word-A5-auto-10'))
                         except AssertionError as error:
                             failures.append(dict(case=case['id'], reason=str(error)))
                 if phase == 'after' and not args.target_only:
                     drawing = (args.output / cases['long-word-A4-fixed-8']['before']['svgFile']).read_text()
                     controls, control_inputs = direct_controls(page, args.output, (ROOT / TARGET).read_text(), drawing)
+                    width_controls, width_control_inputs = width_budget_controls(
+                        page, args.output, (ROOT / TARGET).read_text(), drawing, topology='three-table-branch')
     assert sha256((args.dist / 'zugumi.js').read_bytes()).hexdigest() == core
     assert sha256((args.dist / 'index.js').read_bytes()).hexdigest() == module
     assert sha256((args.previous_dist / 'zugumi.js').read_bytes()).hexdigest() == baseline
@@ -190,7 +205,8 @@ def run(args):
         inputSHA256=inputs, browser=environment, strictEnvironment=True,
         conditions=len(rows), targetOnly=args.target_only, passed=not failures and not errors and not network,
         cases=cases, failures=failures, pageErrors=errors, externalRequests=network,
-        directControls=controls, directControlInputs=control_inputs)
+        directControls=controls, directControlInputs=control_inputs,
+        widthBudgetControls=width_controls, widthBudgetControlInputs=width_control_inputs)
     write_json(args.output / f'er-plain-branch-width-{args.browser}.json', result)
     print(json.dumps(dict(browser=args.browser, conditions=len(rows), controls=len(controls), passed=result['passed'], failures=failures,
         target={name: dict(before=pair['before']['dimensions'], after=pair['after']['dimensions'],

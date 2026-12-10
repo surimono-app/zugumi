@@ -37,6 +37,8 @@ packaging, not the per-exchange handoff workflow.
 | Same-row self-call headings | Wrap eligible headings upward at scale 0.75 with a common top and the original bottom; clear their remaining keyword tab | Event times, lifelines, activations, readable type and authored rows |
 | Broader keyword tabs | Repair supported alternative, optional, parallel, critical, break and nested tabs; use bounded header space for existing conditions; clear a compact A5 critical tab from its unchanged activation and first marker by moving only the tab, keyword and frame top | Source/frame identity, unchanged A5 condition and background, member events, physical type and conservative fallback |
 | Authored-LR ER width | Fit bounded comment branches and comment-free three- and four-table A4 layouts using measured nonuniform rank widths; fit a compound-key branch on A5 after the ordinary column layout refuses | Explicit LR direction, complete keys and identifiers, requested type floors and accurate diagnostics |
+| Explicit staggered LR branch | Fit the supported long, plain three-table branch on A5 by placing tables in separate vertical bands, with a measured 8–10 pt request floor | Explicit API opt-in, LR center order, original side ports, physical gutters, marker paint and complete rollback |
+| Refused ER width explanation | Report the measured table, word, caption and marker budget of a failed separate-rank trial | Source/font/scale identity; an explanation is published only after the original SVG is restored |
 
 See [the RC40 acceptance plan](rc40-acceptance.md) for implementation documents
 and selected measurements. Failed transactions restore the preceding SVG,
@@ -50,14 +52,14 @@ diagram is collision-free or that every LR manuscript can fit.
 2. Run maintained source gates and the reviewed current-source Python selection.
    Keep the 47 named historical exclusions explicit; the distribution ZIP does
    not recover their missing original inputs.
-3. Run all 84 RC40 stages: 66 inherited stages with their historical baselines
-   plus nine new families in both engines. The 1,440 catalogue conditions are
+3. Run all 86 RC40 stages: 66 inherited stages with their historical baselines
+   plus ten new families in both engines. The 1,440 catalogue conditions are
    already included, compared with RC39, and must not be counted twice.
 4. Validate source-bound receipts and inspect A4/A5 saved drawings and all
-   72 final PDF pages: 18 specimens in two engines for each paper. A source change requires rebuilding and repeating affected
+   80 final PDF pages: 20 specimens in two engines for each paper. A source change requires rebuilding and repeating affected
    checks; passes from different source trees cannot form complete acceptance.
 5. Update the historical 82-stage / 64-page Site preparation helpers for the
-   exact new source, 84-stage plan, two checkpoint inputs and 72-page report,
+   exact new source, 86-stage plan, two checkpoint inputs and 80-page report,
    then complete the compact Site migration. The saved preparation code does not
    establish that the original bytes have a verified archive URL or that the
    deployed payload is smaller. Archive and checksum originals, preserve the

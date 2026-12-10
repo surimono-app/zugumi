@@ -6,11 +6,16 @@ import {
 } from "../native-er-clearance";
 import { allocateErPlainBranchWidths } from "../native-er-plain-branch";
 import { erRelationshipMarkerBounds } from "../native-er-visibility";
+import type {
+  ErWidthBudget,
+  ErWidthBudgetObserver,
+} from "../native-er-width-budget";
 import type { PaperInput } from "../paper";
 import { nativeRelativeMatrix, nativeRootBox } from "./class-reflow";
 import { erCommentBranchIdentity } from "./er-comment-branch-identity";
 import { inspectErRecordGraph } from "./er-record-graph";
 import { erTableRuleWidth, reshapeErRecords } from "./er-reflow";
+import { measureErWidthBudget } from "./er-width-budget";
 
 const center = (box: { y: number; height: number }) => box.y + box.height / 2;
 const MARK = "data-zg-er-plain-branch";
@@ -20,6 +25,7 @@ function applyPlainBranch(
   paper: PaperInput,
   source: string,
   mode: "long-hub" | "compound-key",
+  widthBudget?: ErWidthBudgetObserver,
 ) {
   const graph = inspectErRecordGraph(
     svg,
@@ -137,7 +143,37 @@ function applyPlainBranch(
     [hub.width, Math.max(...leaves.map((table) => table.width))],
     available - gap - 21,
   );
-  if (!widths) return false;
+  if (!widths) {
+    if (widthBudget) {
+      const budget = measureErWidthBudget(
+        source,
+        paper,
+        widthBudget.requestedMinFontSizePt,
+        "three-table-branch",
+        tables,
+        tables.map((_, index) => (index === branch.hub ? 0 : 1)),
+        [
+          {
+            index: 0,
+            minimumWidthPt: gap,
+            policyMinimumPt: 88,
+            captionMinimumPt: Math.max(
+              0,
+              ...captions.map(
+                (label) => label.box.width + 48 * Math.max(1, stroke),
+              ),
+            ),
+            markerMinimumPt: Math.max(
+              0,
+              ...markerWidths.map((item) => item.width),
+            ),
+          },
+        ],
+      );
+      if (budget && identityUnchanged()) widthBudget.record(budget);
+    }
+    return false;
+  }
   for (const [index, table] of tables.entries())
     reshapeErRecords(table, widths[index === branch.hub ? 0 : 1], pad);
   if (!identityUnchanged())
@@ -383,20 +419,46 @@ export function reflowErPlainBranch(
   paper: PaperInput,
   source: string,
   mode: "long-hub" | "compound-key" = "long-hub",
+  widthBudget?: ErWidthBudgetObserver,
 ) {
   const original = svg.innerHTML;
+  const serialized = widthBudget ? svg.outerHTML : undefined;
+  let refusedBudget: ErWidthBudget | undefined;
   const attributes = [...svg.attributes].map(
     (attribute) => attribute.cloneNode() as Attr,
   );
   try {
-    if (applyPlainBranch(svg, paper, source, mode)) return true;
+    if (
+      applyPlainBranch(
+        svg,
+        paper,
+        source,
+        mode,
+        widthBudget && {
+          requestedMinFontSizePt: widthBudget.requestedMinFontSizePt,
+          record: (budget) => {
+            refusedBudget = budget;
+          },
+        },
+      )
+    )
+      return true;
   } catch {
     // This optional candidate must not leak mutations after any failed audit.
+    refusedBudget = undefined;
   }
   svg.innerHTML = original;
   for (const attribute of [...svg.attributes])
     svg.removeAttributeNode(attribute);
   for (const attribute of attributes)
     svg.setAttributeNodeNS(attribute.cloneNode() as Attr);
+  try {
+    // Measurements describe only a safely refused trial. A later restore
+    // failure or mutation cannot leave behind a credible-looking record.
+    if (refusedBudget && svg.outerHTML === serialized)
+      widthBudget?.record(refusedBudget);
+  } catch {
+    // An optional diagnostic observer cannot turn a refusal into a failure.
+  }
   return false;
 }

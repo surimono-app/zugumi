@@ -34,6 +34,11 @@ export type {
 } from "./manuscript-options";
 export { readManuscriptOptions } from "./manuscript-options";
 export type {
+  ErWidthBudget,
+  ErWidthBudgetCorridor,
+  ErWidthBudgetTable,
+} from "./native-er-width-budget";
+export type {
   NativeLabelReadabilityAudit,
   NativeLabelReadabilityDetail,
   NativeLabelReadabilityRole,
@@ -156,6 +161,24 @@ export async function renderDiagram(
           : { ...options.appearance },
     };
     const type = standardDiagramType(options.source);
+    if (options.erRankPolicy === "staggered") {
+      if (type !== "erDiagram" || engine !== "print")
+        return failure([
+          {
+            code: "er-rank-policy-unsupported",
+            path: "erRankPolicy",
+            message: "段差を付ける表配置は印刷エンジンのER図で使用できます。",
+          },
+        ]);
+      if (options.nativeOrientation === "auto")
+        return failure([
+          {
+            code: "request.invalid",
+            path: "erRankPolicy",
+            message: "段差を付ける表配置では原稿のLR方向を維持してください。",
+          },
+        ]);
+    }
     if (
       options.nativeOrientation === "auto" &&
       !supportsNativeOrientation(type)

@@ -28,6 +28,7 @@ import { padErTableCells, padErTableRows } from "./engines/er-cell-padding";
 import { reflowErCycle } from "./engines/er-cycle-reflow";
 import { reflowErFourTable } from "./engines/er-four-table-reflow";
 import { reflowErChain } from "./engines/er-reflow";
+import { reflowErStaggeredBranch } from "./engines/er-staggered-branch-reflow";
 import {
   fitGanttLabels,
   type GanttLabelPlan,
@@ -59,6 +60,7 @@ import {
   erRelationCandidate,
 } from "./native-er";
 import { protectErRelationshipLabels } from "./native-er-visibility";
+import type { ErWidthBudget } from "./native-er-width-budget";
 import {
   inspectNativeLabelReadability,
   type NativeLabelReadabilityAudit,
@@ -199,6 +201,8 @@ export interface StandardDiagramRequest {
   /** Physical body floor for optional print candidates (7–12 pt); absent keeps 8 pt. */
   minFontSizePt?: number;
   nativeOrientation?: NativeOrientation;
+  /** A print-only explicit alternative; the reference renderer retains separate ranks. */
+  erRankPolicy?: "separate" | "staggered";
   signal?: AbortSignal;
 }
 export type StandardDiagramResult =
@@ -222,6 +226,8 @@ export type StandardDiagramResult =
         orientationStatus?: NativeOrientationStatus;
         sourceDirection?: NativeDirection;
         selectedDirection?: NativeDirection;
+        erRankPolicy?: "staggered";
+        erStaggeredApplied?: boolean;
       };
       svg: string;
       viewBox: [number, number, number, number];
@@ -443,6 +449,21 @@ export async function drawStandardDiagram(
         "紙面の組版は auto または fixed を指定してください。",
       );
     const minFontSizePt = request.minFontSizePt;
+    const requestedErRankPolicy = request.erRankPolicy;
+    const erRankPolicy =
+      requestedErRankPolicy === undefined ? "separate" : requestedErRankPolicy;
+    if (!["separate", "staggered"].includes(erRankPolicy))
+      throw new EngineError(
+        "request.invalid",
+        "erRankPolicy",
+        "ER図の表配置には separate または staggered を指定してください。",
+      );
+    if (erRankPolicy === "staggered" && (!print || type !== "erDiagram"))
+      throw new EngineError(
+        "er-rank-policy-unsupported",
+        "erRankPolicy",
+        "段差を付ける表配置は印刷エンジンのER図で使用できます。",
+      );
     if (minFontSizePt !== undefined && !validFontSizeMinimum(minFontSizePt))
       throw new EngineError(
         "request.invalid",
@@ -478,6 +499,12 @@ export async function drawStandardDiagram(
         "nativeOrientation",
         "向きの自動比較はクラス図・状態図・ER図で使用できます。この図種は元の配置を使用してください。",
       );
+    if (erRankPolicy === "staggered" && orientation !== "preserve")
+      throw new EngineError(
+        "request.invalid",
+        "erRankPolicy",
+        "段差を付ける表配置では原稿のLR方向を維持してください。",
+      );
     const directionCandidate = nativeOrientationCandidate(source, type);
     const actor =
       type === "sequenceDiagram" &&
@@ -499,6 +526,7 @@ export async function drawStandardDiagram(
       paperFit: fit,
       minFontSizePt,
       nativeOrientation: orientation,
+      erRankPolicy,
       signal,
     };
     const queued = () =>
@@ -838,6 +866,28 @@ export async function drawStandardDiagram(
             let sequenceTabInsets: SequenceTabInsets | undefined;
             let c4AuthoredNative: C4AuthoredSnapshot | undefined;
             let c4AuthoredFinal: C4AuthoredSnapshot | undefined;
+            let erWidthBudget: ErWidthBudget | undefined;
+            let erStaggeredApplied = false;
+            const tryErStaggeredBranch = (svg: SVGSVGElement) => {
+              if (
+                !paper ||
+                erRankPolicy !== "staggered" ||
+                orientation !== "preserve" ||
+                strategy !== "wrapped"
+              )
+                return false;
+              erStaggeredApplied = reflowErStaggeredBranch(svg, paper, source);
+              return erStaggeredApplied;
+            };
+            const observeErWidthBudget =
+              type === "erDiagram" && orientation === "preserve"
+                ? {
+                    requestedMinFontSizePt: request.minFontSizePt ?? 8,
+                    record: (budget: ErWidthBudget) => {
+                      erWidthBudget = budget;
+                    },
+                  }
+                : undefined;
             const normalized = normalizeSvg(drawing.svg, {
               nativeType: type,
               measureNative: !!print,
@@ -888,8 +938,15 @@ export async function drawStandardDiagram(
                         paper,
                         source,
                         orientation === "preserve" && strategy === "wrapped",
+                        observeErWidthBudget,
                       ) &&
-                      !reflowErFourTable(svg, paper, source) &&
+                      !tryErStaggeredBranch(svg) &&
+                      !reflowErFourTable(
+                        svg,
+                        paper,
+                        source,
+                        observeErWidthBudget,
+                      ) &&
                       !reflowErCycle(svg, paper, source)
                     ) {
                       const padded = padErTableCells(svg, source, paper);
@@ -1177,6 +1234,7 @@ export async function drawStandardDiagram(
                 ...(retainedSequenceRender && {
                   sequenceCaptionRepairRejected: true,
                 }),
+                ...(erWidthBudget && { erWidthBudget }),
               };
             return {
               ...normalized,
@@ -1193,6 +1251,7 @@ export async function drawStandardDiagram(
               sequenceCaptionsCrowded,
               sequenceTabInsets,
               c4AuthoredFinal,
+              erStaggeredApplied,
               trialIndex,
               sequenceRender:
                 sequenceRenderKey === undefined
@@ -1882,6 +1941,10 @@ export async function drawStandardDiagram(
                     selected: index === drawing.trialIndex,
                   })),
                   profile,
+                  ...(erRankPolicy === "staggered" && {
+                    erRankPolicy,
+                    erStaggeredApplied: drawing.erStaggeredApplied,
+                  }),
                   ...(stateLayout && { stateLayout }),
                   ...(geometry.stateAudit && {
                     stateGeometry: {

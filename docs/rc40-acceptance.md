@@ -17,7 +17,9 @@ using measured room to its left. A bounded A5 critical repair also lowers the
 keyword tab and frame top clear of the first marker while preserving the
 condition, its paper background and all event coordinates. A separate
 compound-key ER fallback spends height to retain ordinary or requested type on
-A5 after the ordinary column layout refuses. RC39 remains accepted.
+A5 after the ordinary column layout refuses. The latest candidate adds an
+explicit staggered policy for a long plain three-table LR branch on A5 and
+source-bound width explanations for refused separate-rank attempts. RC39 remains accepted.
 Exchange-1 focused results are not complete release acceptance.
 
 ## Candidate behavior
@@ -31,9 +33,12 @@ Exchange-1 focused results are not complete release acceptance.
 | Nonuniform ER rank widths | [Design](er-rank-width.md); retain A4 body type and authored LR direction |
 | Plain LR branch allocation | [Design](er-plain-branch-width.md); retain ordinary or requested type and the original relationship corridor |
 | Compound-key LR branch | [Design](er-compound-key-branch.md); fit A5 after column refusal while preserving complete keys and identifiers |
+| Explicit staggered LR branch | [Design](er-staggered-branch.md); spend height while preserving LR center order, side ports and physical text floors |
+| Refused ER width budget | [Design](er-width-budget.md); bind measured table, word, caption and marker widths to actual refused and restored SVGs |
 | Critical frame and activation | [Design](sequence-critical-activation-clearance.md); preserve event positions and the frame's right boundary |
 | Authored-LR ER branches | [Design](er-comment-branch-fit.md); reflow only a supported wrapped candidate |
-| Focused measurements | [Current exchange-1 record](../evidence/rc40-implementation-20261210/README.md); selected drawings and build identities |
+| Focused measurements | [Current exchange-1 record](../evidence/rc40-staggered-20261210/README.md); selected drawings and build identities |
+| Earlier A5 measurements | [Previous A5 candidate record](../evidence/rc40-a5-20261210/README.md); retained at its original source identity |
 | Earlier focused measurements | [Historical resumed-work record](../evidence/rc40-resumed-work/README.md); retained under its original source and verification scope |
 
 Unknown geometry or an unexpected change to text, ownership, time coordinates,
@@ -47,8 +52,8 @@ alternative presentation is impossible.
 
 ## Full gate prepared for exchange 2
 
-`scripts/reproduce_rc40.py` defines **84 ordered stages**: all 66 inherited RC39
-stages plus these nine families in Chromium and WebKit.
+`scripts/reproduce_rc40.py` defines **86 ordered stages**: all 66 inherited RC39
+stages plus these ten families in Chromium and WebKit.
 
 | New family | Public API conditions per engine | Direct controls per engine |
 | --- | ---: | ---: |
@@ -57,14 +62,19 @@ stages plus these nine families in Chromium and WebKit.
 | Same-row participant headings | 36 | 141 |
 | Nested keyword tabs | 90 | 108 |
 | Authored-LR width limits | 12 | 0 |
-| Nonuniform ER rank widths | 22 | 26 |
-| Plain LR branch width | 24 | 28 |
+| Nonuniform ER rank widths | 22 | 56 |
+| Plain LR branch width | 24 | 58 |
 | Critical frame and activation | 24 | 71 |
 | Compound-key ER branch | 32 | 31 |
+| Explicit staggered ER branch | 18 | 38 |
 
-The nine families contain 284 public requests and 528 direct or flow controls
-per engine. The original six retain 204 public requests and 398 direct controls;
-the three incremental families add 80 public requests and 130 controls.
+The ten families contain 302 public conditions and 626 direct or flow controls
+per engine. The two width families retain their original layout controls and
+each add 30 diagnostic measurement/rollback controls. The new staggered family
+retains three observations per condition: accepted RC39, the current separate
+policy and the requested current policy. Those observations do not inflate the
+condition count. Its protected settings compare against the current separate
+policy so that unrelated improvements since RC39 cannot mask a regression.
 The same-row direct total includes 84 heading transactions, 38
 post-heading keyword transactions and 19 ordinary-keyword transactions. The
 nested-tab total includes 25 tab controls and 83 joint header controls. The
@@ -102,14 +112,14 @@ need a new upload.
 The recovered 82-stage acceptance and 64-page review at `65378d1` remain
 historical evidence for that exact source and its recorded build hashes.
 Their original runners and receipts are retained under that commit. They do
-not authorize this expanded 84-stage source or its 72-page proof review; the
+not authorize this expanded 86-stage source or its 80-page proof review; the
 current readers reject the old plan and source identities.
 
 Commit the reviewed source, run lint/type checking/Bun tests, build and audit
 the distribution, and execute the maintained
 [current-source Python selection](python-source-checks.md). Regenerate that
 selection after test changes, retaining the same 47 historical exclusions.
-The complete selected Python execution belongs to exchange 2.
+Repeat the selected execution on the final frozen source during exchange 2.
 
 Use fresh output directories outside the source checkout, including after
 resolving symlinked parents. Configure absolute source, asset, accepted
@@ -154,27 +164,30 @@ order regardless of CLI option order.
 The runtime archive is a temporary regression input, not a recurring delivery
 pack. One engine or `--only` can aid development but cannot produce complete
 acceptance. The report reader rejects incomplete or stale source-bound receipts.
-The report requires all nine families, including joint nested headers,
-nonuniform ER rank widths and the compound-key A5 fallback. Its specimen inventory determines the proof-page
+The report requires all ten families, including joint nested headers,
+nonuniform ER rank widths, the compound-key A5 fallback and the explicit
+staggered branch. Its specimen inventory determines the proof-page
 count: each paper contains one current page per specimen and drawing engine.
-The current eighteen specimens produce thirty-six pages per paper and
-seventy-two pages across A4 and A5. The complete 72-page visual review belongs
+The current twenty specimens produce forty pages per paper and
+eighty pages across A4 and A5. The complete 80-page visual review belongs
 to exchange 2 and must use the final frozen renderer and current report.
 Inspect every generated PDF page before recording visual approval; generation
 does not establish inspection.
 
 ## First-exchange verification
 
-`scripts/run_rc40_focus.py` selects 34 related stages from the maintained
-84-stage plan. It includes the new rank-width, plain-branch, compound-key and critical-frame
+`scripts/run_rc40_focus.py` selects 36 related stages from the maintained
+86-stage plan. It includes the new rank-width, plain-branch, compound-key,
+staggered-branch and critical-frame
 comparisons plus the affected historical branch and four-table comparisons.
 The accepted, historical and unaccepted-checkpoint roles remain distinct.
 The catalogue is not selected.
 `scripts/verify_rc40_focus.py` independently requires the exact ordered focus,
 committed source, frozen build, all ten fixed historical inputs, saved output
 hashes, all eight shipping files across both unaccepted checkpoints and the
-additional joint header, plain-branch, compound-key and compact critical-frame
-controls. Pass `--pre-a5 "$ZUGUMI_RC40_PRE_A5_DIST"` to both focused tools in
+additional joint header, plain-branch, compound-key, refused-width,
+staggered-branch and compact critical-frame controls.
+Pass `--pre-a5 "$ZUGUMI_RC40_PRE_A5_DIST"` to both focused tools in
 addition to the existing `--checkpoint` input. Neither script authorizes
 complete release acceptance. Historical evidence and its earlier runners are
 retained unchanged.
@@ -193,7 +206,7 @@ separate checks.
 The recovered Site preparation helpers still describe the historical
 82-stage / 64-page payload. Before exchange-2 deployment, update their exact
 acceptance and report identities, required family and baseline inventories,
-proof-page counts and archive route manifests for 84 stages / 72 pages.
+proof-page counts and archive route manifests for 86 stages / 80 pages.
 Rebuild the compact payload from the newly verified evidence, preserve existing
 public route bytes and content types, and rerun preview, production HTTP and
 browser checks. An old helper receipt is not current deployment evidence.

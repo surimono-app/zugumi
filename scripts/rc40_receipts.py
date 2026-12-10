@@ -13,6 +13,7 @@ from rc40_sequence_receipts import validate_same_row, validate_tabs
 from er_rank_width_receipts import validate_rank_width_stage
 from er_plain_branch_receipts import validate_plain_branch_stage
 from er_compound_branch_receipts import validate_compound_branch_stage
+from er_staggered_branch_receipts import validate_staggered_branch_stage
 from sequence_critical_activation_receipts import validate_critical_activation_stage
 from sequence_tab_legacy_contract import NATIVE_HEADER_CASES, validate_native_header_pair
 
@@ -63,6 +64,9 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
         return
     if family == "er-compound-branch":
         validate_compound_branch_stage(stage, output, identities)
+        return
+    if family == "er-staggered-branch":
+        validate_staggered_branch_stage(stage, output, identities)
         return
     if family == "sequence-critical-activation-clearance":
         validate_critical_activation_stage(stage, output, identities)

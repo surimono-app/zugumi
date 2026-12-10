@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "95922f382a667dfacc1d77198f6bae397e4bfc0d16eafbbbabfda8cced005160",
-      "bytes": 586734,
+      "sha256": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+      "bytes": 604109,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -62,6 +62,8 @@
         "src/engines/er-plain-branch-reflow.ts",
         "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
+        "src/engines/er-staggered-branch-reflow.ts",
+        "src/engines/er-width-budget.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/git-labels.ts",
         "src/engines/html-label.ts",
@@ -138,8 +140,10 @@
         "src/native-er-rank-width.ts",
         "src/native-er-record-graph.ts",
         "src/native-er-single-table.ts",
+        "src/native-er-staggered-branch.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
+        "src/native-er-width-budget.ts",
         "src/native-er.ts",
         "src/native-label-readability.ts",
         "src/native-marker-ink.ts",
@@ -201,8 +205,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "741394f3d0a32275efcefd9d2a3f4282f8fb48dce3b8e57b462d2e43ada42019",
-      "bytes": 586469,
+      "sha256": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+      "bytes": 603844,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -226,6 +230,8 @@
         "src/engines/er-plain-branch-reflow.ts",
         "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
+        "src/engines/er-staggered-branch-reflow.ts",
+        "src/engines/er-width-budget.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/git-labels.ts",
         "src/engines/html-label.ts",
@@ -302,8 +308,10 @@
         "src/native-er-rank-width.ts",
         "src/native-er-record-graph.ts",
         "src/native-er-single-table.ts",
+        "src/native-er-staggered-branch.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
+        "src/native-er-width-budget.ts",
         "src/native-er.ts",
         "src/native-label-readability.ts",
         "src/native-marker-ink.ts",

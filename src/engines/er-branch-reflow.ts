@@ -2,6 +2,7 @@ import { erBranchHub, erBranchRoute } from "../native-er-branch";
 import { erMonotoneHorizontalEnds } from "../native-er-clearance";
 import { plainErCellRecords } from "../native-er-comments";
 import { knownErRelationshipPaint } from "../native-er-visibility";
+import type { ErWidthBudgetObserver } from "../native-er-width-budget";
 import type { PaperInput } from "../paper";
 import { nativeRelativeMatrix, nativeRootBox } from "./class-reflow";
 import { reflowErCommentBranch } from "./er-comment-branch-reflow";
@@ -289,10 +290,14 @@ export function reflowErBranch(
   paper: PaperInput,
   source: string,
   allowStackedLayout = false,
+  widthBudget?: ErWidthBudgetObserver,
 ) {
   if (allowStackedLayout && reflowErCommentBranch(svg, paper, source))
     return true;
-  if (allowStackedLayout && reflowErPlainBranch(svg, paper, source))
+  if (
+    allowStackedLayout &&
+    reflowErPlainBranch(svg, paper, source, "long-hub", widthBudget)
+  )
     return true;
   const original = svg.innerHTML;
   const attributes = [...svg.attributes].map(
@@ -315,6 +320,6 @@ export function reflowErBranch(
   return (
     refused &&
     allowStackedLayout &&
-    reflowErPlainBranch(svg, paper, source, "compound-key")
+    reflowErPlainBranch(svg, paper, source, "compound-key", widthBudget)
   );
 }

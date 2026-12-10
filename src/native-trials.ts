@@ -1,4 +1,5 @@
 import type { C4GeometryAudit } from "./c4-geometry";
+import type { ErWidthBudget } from "./native-er-width-budget";
 import type { NativeLabelReadabilityAudit } from "./native-label-readability";
 import type { StateGeometryAudit } from "./native-state-geometry";
 import type { PaperInput } from "./paper";
@@ -42,6 +43,10 @@ export interface NativeCandidateTrial {
   /** Optional caption repair was declined; this profile retains the original
    * native SVG under its established normalization rules, without rerendering. */
   sequenceCaptionRepairRejected?: boolean;
+  /** A source-matched refused ER allocator trial at its measured type and host
+   * scale. This is not a lower bound for every possible presentation or the
+   * selected SVG. Absence means that no complete explanation was collected. */
+  erWidthBudget?: ErWidthBudget;
 }
 
 export function describeNativeTrial(

@@ -99,12 +99,23 @@ This validates the recorded edge-text and rule minimums and the available text a
 | `paperFoldLanes` | Unspecified | Request an integer number of rows or columns, at least 2 |
 | `paperFoldWhen` | Depends on fold mode | `overflow`, or also slender charts with `elongated`; auto folding considers slender charts by default |
 | `nativeOrientation` | `"preserve"` | Opt into an orthogonal candidate with `auto` for class, state, and ER diagrams only |
+| `erRankPolicy` | `"separate"` | Print ER: opt into the bounded staggered LR branch with `"staggered"`; requires preserved direction |
 | `minFontSizePt` | 8 | Automatic body and heading floor, from 7 to 12 pt |
 | `fillPaperHeight` | `false` | Expand vertical flowchart rank spacing toward available height without enlarging ink |
 | `useManuscriptOptions` | `true` | Read supported preamble comments |
 | `signal` | None | `AbortSignal`; an aborted request returns the original source and `aborted` |
 
 The workbench chooses `paperFold: "auto"` initially; the API itself defaults to `off`. Explicit padding and mandatory theme dimensions restrict automatic changes. The renderer does not move authored content merely because an unmeasured structure appears to have spare room.
+
+The [staggered ER policy](er-staggered-branch.md) is an API opt-in. Fixed fitting
+and explicit padding retain their preceding drawing. An explicit staggered
+request reports `nativeLayout.erRankPolicy` and whether the selected candidate
+used it in `nativeLayout.erStaggeredApplied`.
+
+A refused plain ER allocator can report a source-bound
+[`erWidthBudget`](er-width-budget.md) on its native trial. This describes the
+actual failed candidate at its measured font size and placement scale, not the
+selected SVG or a proof that all layouts at the requested minimum are impossible.
 
 ## Themes and one-off appearance
 

@@ -54,6 +54,9 @@ export interface NativeLayout {
   orientationStatus?: NativeOrientationStatus;
   sourceDirection?: NativeDirection;
   selectedDirection?: NativeDirection;
+  /** Present only for an explicitly requested staggered ER policy. */
+  erRankPolicy?: "staggered";
+  erStaggeredApplied?: boolean;
 }
 
 function fitDrawing(
@@ -175,6 +178,7 @@ async function renderNativePrint(
         paperFit: auto ? "auto" : "fixed",
         minFontSizePt: options.minFontSizePt,
         nativeOrientation: options.nativeOrientation,
+        erRankPolicy: options.erRankPolicy,
         signal: options.signal,
       },
       config.engine,
@@ -273,6 +277,10 @@ async function renderNativePrint(
       ...(summary.stateLayout && { stateLayout: summary.stateLayout }),
       ...(summary.stateGeometry && { stateGeometry: summary.stateGeometry }),
       layoutScale: scale,
+      ...(summary.erRankPolicy && {
+        erRankPolicy: summary.erRankPolicy,
+        erStaggeredApplied: summary.erStaggeredApplied,
+      }),
       ...(summary.orientationPolicy && {
         orientationPolicy: summary.orientationPolicy,
         orientationStatus: summary.orientationStatus,

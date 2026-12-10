@@ -116,6 +116,13 @@ Other graph shapes and unfamiliar graphics keep their existing guarded paths.
 A long identifier with no permitted word break may still require a wider page.
 [Supported diagrams and limits](compatibility.md)
 
+If a plain three-table LR star remains too wide on A5, an explicit
+`erRankPolicy: "staggered"` can spend height while keeping LR center order and
+source-owned side ports. Keep `nativeOrientation: "preserve"` and inspect
+`nativeLayout.erStaggeredApplied`, the final dimensions and all diagnostics.
+This is a different arrangement from separate horizontal ranks and is therefore
+not enabled by default. See [the policy and boundaries](er-staggered-branch.md).
+
 ## Keep a fourth ER table and its complete records
 
 A supported LR/RL branch can include one continuation: `ACCOUNT` connects to
