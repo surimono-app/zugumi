@@ -1,9 +1,0 @@
-flowchart TB
-  subgraph archive["写真係"]
-    direction TB
-    receive["写真を受領"]
-    note["資料番号 A-17<br/>を台帳に記す"]
-    verify["確認済みの写真を収蔵庫へ移す"]
-  end
-  receive --> note
-  note -.->|撮影日の記載（年月日）がある場合| verify

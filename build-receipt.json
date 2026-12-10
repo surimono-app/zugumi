@@ -1,0 +1,32 @@
+{
+  "deduplicatedRoutes": 464,
+  "gzip": {
+    "independentMembers": true,
+    "level": 9,
+    "mtime": 0
+  },
+  "historicalFiles": 4042,
+  "kind": "site-gzip-pack-build",
+  "largestMemberBytes": 1566718,
+  "largestPackBytes": 4194245,
+  "manifestSHA256": "468588e94480e1797ace3729a0ff63691c7e2485be25ec9b058745e6628579c6",
+  "originalFilesSHA256": "f1c1cf864b0884615db85d3f21076d7070570845621de43b614bfcd5f6b49ad6",
+  "originalHistorySHA256": "a0c9ed800403b46b8f28e0e4486af74a3bf9f13903a7f609ead678b6bfd52831",
+  "oversizePacks": [],
+  "packCount": 33,
+  "packTargetBytes": 4194304,
+  "packedBytes": 132836794,
+  "passed": true,
+  "producerSHA256": "7ca432090a12cd59ff732c5e47f89bb01c5b91603256f75a0309e0cff8d7bfa5",
+  "pythonVersion": "3.12.16",
+  "restorationVerified": false,
+  "schemaVersion": 1,
+  "sourceBytes": 261894153,
+  "sourceDirectory": "dist",
+  "sourceFiles": 5312,
+  "sourceInstallationSHA256": "d187c7bcbcf40596d0667b2dba60770129cc3c0241ed2b10a18bb1621560f623",
+  "sourceInventorySHA256": "fa8481c6f82333954f3e0c599c60dd5b9d8647bcb2758e52aa01691493f80e04",
+  "sourceModified": false,
+  "sourceSiteCommit": "655a55d7db45754a28a08ed486688ad7854712b1",
+  "uniqueMembers": 4848
+}

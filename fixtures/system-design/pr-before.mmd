@@ -1,5 +1,0 @@
-flowchart LR
-  %% zugumi: lanes=2 style=snake
-  req[購入を受付] --> save[注文を登録]
-  save --> send[配送先へ送信] --> wait[配送先の応答待ち]
-  wait --> reply[購入完了を返す]

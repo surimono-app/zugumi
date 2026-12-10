@@ -1,7 +1,0 @@
-stateDiagram-v2
- direction TB
- state "AuthenticationServiceAccountRegistration" as Auth
- state "AccountTokenValidation" as Check
- [*] --> Auth
- Auth --> Check : request accepted
- Check --> [*]

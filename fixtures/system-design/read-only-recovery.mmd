@@ -1,9 +1,0 @@
-stateDiagram-v2
-  state "通常運転" as Normal
-  state "照会のみ" as Reads
-  state "書込試験" as Trial
-  [*] --> Normal
-  Normal --> Reads: 保存障害
-  Reads --> Trial: 主系復旧
-  Trial --> Normal: 照合成功
-  Trial --> Reads: 照合失敗

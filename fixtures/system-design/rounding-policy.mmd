@@ -1,9 +1,0 @@
-classDiagram
-  direction TB
-  class RoundRule {
-    <<interface>>
-    +apply(total) Money
-  }
-  Invoice ..> RoundRule : uses
-  HalfUp ..|> RoundRule
-  RoundDown ..|> RoundRule
