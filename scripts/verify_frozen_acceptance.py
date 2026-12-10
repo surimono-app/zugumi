@@ -201,7 +201,13 @@ def verify_acceptance(evidence: Path, root: Path = ROOT, *, release=release) -> 
                 "Stage log identity is missing: " + stage.name)
         require(stage.artifact in files and step.get("artifactsSHA256") == {stage.artifact: files[stage.artifact]},
                 "Stage receipt identity is missing: " + stage.name)
+        if "resumeProtocol" in receipt:
+            from reproduce_rc34 import artifact_identity
+            require(artifact_identity(evidence, stage.artifact) == step["artifactsSHA256"],
+                    "Resumed stage generic receipt differs: " + stage.name)
         release.validate_stage_receipt(stage, evidence, identities, baselines[stage.name], release.VERSION, lock)
+    from frozen_acceptance_resume import validate_completed_resume
+    validate_completed_resume(receipt, root, release)
     observed = inventory(evidence)
     require(observed == {**recorded, "acceptance.json": receipt_sha},
             "Saved evidence inventory or bytes changed after acceptance")

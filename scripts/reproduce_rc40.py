@@ -165,13 +165,21 @@ def main():
     for release in HISTORICAL_CORES:
         parser.add_argument("--" + release + "-regression-dist", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True, help="Fresh evidence directory outside the source checkout")
+    parser.add_argument("--output", type=Path, required=True, help="Evidence directory outside source; fresh unless --resume is explicit")
     parser.add_argument("--browser", choices=ENGINES, action="append")
     parser.add_argument("--only", help="Run one named stage; this cannot receive complete acceptance")
+    parser.add_argument("--resume", action="store_true", help="Resume the same committed full RC40 plan after validating every completed stage")
+    parser.add_argument("--max-stages", type=int, help="Pause after this many new stages; exit 75 is incomplete, not acceptance")
     args = parser.parse_args()
+    if args.max_stages is not None and args.max_stages <= 0:
+        parser.error("--max-stages must be a positive integer")
+    if (args.resume or args.max_stages is not None) and (args.only or set(args.browser or ENGINES) != set(ENGINES)):
+        parser.error("--resume and --max-stages require the full two-browser plan without --only")
+    from frozen_acceptance_resume import plain_path
     output = args.output.resolve()
     if output == ROOT or ROOT in output.parents:
         raise ValueError("Acceptance evidence must remain outside the source checkout")
+    plain_path(args.output)
     distributions = {"previous": args.previous_dist.resolve(), **{
         release: getattr(args, release + "_regression_dist").resolve() for release in HISTORICAL_CORES
     }}
@@ -202,6 +210,10 @@ def main():
         full_requested=not args.only and set(engines) == set(ENGINES),
         prepare_inputs=prepare, source_paths=source_input_paths, baseline_for=stage_baseline,
         validate_receipt=validate,
+        resumable=not args.only and set(engines) == set(ENGINES), resume=args.resume, max_stages=args.max_stages,
+        plan_context={"source": str(ROOT), "output": str(output), "python": sys.executable,
+                      "runtime": str(runtime), "catalogue": str(catalogue),
+                      "distributions": {role: str(path) for role, path in distributions.items()}},
         scope="Seven focused families compare with accepted RC39; three incremental families additionally preserve two exact unaccepted RC40 checkpoints. All 66 inherited stages retain RC29 through RC38, and the catalogue compares once per browser with RC39. Browser evidence does not establish native macOS or physical printing.",
     )
 

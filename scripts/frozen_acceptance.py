@@ -37,8 +37,22 @@ def output_hashes(output, receipt):
 
 def run_frozen_acceptance(*, root, version, previous_version, previous_core,
                           runner_path, output, required, selected, full_requested,
-                          prepare_inputs, source_paths, baseline_for, validate_receipt, scope):
+                          prepare_inputs, source_paths, baseline_for, validate_receipt, scope,
+                          resumable=False, resume=False, max_stages=None, plan_context=None):
     """Execute a bounded plan and preserve failures in their own directory."""
+    if resumable:
+        from acceptance_environment import execution_environment
+        from frozen_acceptance_resume import run_resumable_acceptance
+        return run_resumable_acceptance(
+            root=root, version=version, previous_version=previous_version, previous_core=previous_core,
+            runner_path=runner_path, output=output, required=required, selected=selected,
+            full_requested=full_requested, prepare_inputs=prepare_inputs, source_paths=source_paths,
+            baseline_for=baseline_for, validate_receipt=validate_receipt, scope=scope,
+            environment_fingerprint=execution_environment, plan_context=plan_context,
+            resume=resume, max_stages=max_stages,
+        )
+    if resume or max_stages is not None:
+        raise ValueError("Resume and execution bounds require the full RC40 resumable protocol")
     if output.exists() or output.is_symlink():
         raise ValueError("Choose a new output directory; existing evidence is never overwritten")
     output = output.resolve()

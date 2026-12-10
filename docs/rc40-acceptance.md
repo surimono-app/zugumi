@@ -55,6 +55,12 @@ alternative presentation is impossible.
 `scripts/reproduce_rc40.py` defines **86 ordered stages**: all 66 inherited RC39
 stages plus these ten families in Chromium and WebKit.
 
+The full runner supports [verified interruption recovery](acceptance-resume.md).
+`--max-stages N` pauses only at a completed-stage boundary with exit code 75;
+`--resume` continues the same committed source, inputs, environment and complete
+86-stage plan after rechecking its saved prefix. A pause remains incomplete.
+Older receipts and a changed source must start again from stage one.
+
 | New family | Public API conditions per engine | Direct controls per engine |
 | --- | ---: | ---: |
 | ER comment density | 11 | 32 |

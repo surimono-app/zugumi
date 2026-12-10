@@ -1,6 +1,8 @@
 """The next candidate must keep every historical stage and exact baseline."""
 
+from contextlib import redirect_stderr
 from hashlib import sha256
+import io
 from pathlib import Path
 import sys
 import tempfile
@@ -129,6 +131,61 @@ class ReleasePlanTests(unittest.TestCase):
                     self.assertEqual(release.main(), 0)
                 self.assertTrue(run.call_args.kwargs["full_requested"])
                 self.assertEqual(run.call_args.kwargs["selected"], run.call_args.kwargs["required"])
+
+    def cli(self, root):
+        argv = ["reproduce_rc40.py", "--previous-dist", str(root / "rc39"),
+                "--checkpoint-dist", str(root / "rc40-checkpoint"),
+                "--pre-a5-dist", str(root / "rc40-pre-a5"),
+                "--runtime", str(root / "runtime.zip"), "--output", str(root / "results")]
+        for role in release.HISTORICAL_CORES:
+            argv += ["--" + role + "-regression-dist", str(root / role)]
+        return argv
+
+    def test_full_run_enables_new_protocol_without_changing_the_plan(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(sys, "argv", self.cli(root)), patch.object(release, "run_frozen_acceptance", return_value=0) as run:
+                self.assertEqual(release.main(), 0)
+            options = run.call_args.kwargs
+            self.assertIs(options["resumable"], True)
+            self.assertIs(options["resume"], False)
+            self.assertIsNone(options["max_stages"])
+            self.assertEqual(options["required"], options["selected"])
+            self.assertEqual(len(options["required"]), 86)
+
+    def test_resume_and_bound_are_scheduling_options_for_the_same_full_plan(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(sys, "argv", self.cli(root) + ["--resume", "--max-stages", "10"]), patch.object(release, "run_frozen_acceptance", return_value=75) as run:
+                self.assertEqual(release.main(), 75)
+            options = run.call_args.kwargs
+            self.assertIs(options["resumable"], True)
+            self.assertIs(options["resume"], True)
+            self.assertEqual(options["max_stages"], 10)
+            self.assertIs(options["full_requested"], True)
+            self.assertEqual(len(options["selected"]), 86)
+            self.assertEqual(options["plan_context"]["output"], str(root / "results"))
+            self.assertEqual(set(options["plan_context"]["distributions"]),
+                             {"previous", *release.HISTORICAL_CORES, *release.ADDITIONAL_BASELINES})
+
+    def test_resume_and_bound_cannot_reclassify_a_focused_subset(self):
+        for scheduling in (["--resume"], ["--max-stages", "10"]):
+            for subset in (["--only", "er-staggered-branch-chromium"], ["--browser", "chromium"]):
+                with self.subTest(scheduling=scheduling, subset=subset), tempfile.TemporaryDirectory() as directory:
+                    with patch.object(sys, "argv", self.cli(Path(directory)) + scheduling + subset), patch.object(release, "run_frozen_acceptance") as run, redirect_stderr(io.StringIO()):
+                        with self.assertRaises(SystemExit) as error:
+                            release.main()
+                        self.assertEqual(error.exception.code, 2)
+                        run.assert_not_called()
+
+    def test_zero_negative_and_noninteger_execution_bounds_are_rejected(self):
+        for limit in ("0", "-1", "1.0", "true", "nan"):
+            with self.subTest(limit=limit), tempfile.TemporaryDirectory() as directory:
+                with patch.object(sys, "argv", self.cli(Path(directory)) + ["--max-stages", limit]), patch.object(release, "run_frozen_acceptance") as run, redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit) as error:
+                        release.main()
+                    self.assertEqual(error.exception.code, 2)
+                    run.assert_not_called()
 
     def test_unknown_baseline_role_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unknown baseline"):
