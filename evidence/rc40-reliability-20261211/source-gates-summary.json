@@ -1,0 +1,105 @@
+{
+  "kind": "zugumi-current-source-gates-summary",
+  "schemaVersion": 1,
+  "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+  "sourceTree": "77ca4744b5861126e82857155be0e3c014e2824f",
+  "passed": true,
+  "completeAcceptance": false,
+  "gates": {
+    "lint": {
+      "passed": true,
+      "checkedFiles": 524,
+      "warnings": 26,
+      "infos": 22,
+      "fixesApplied": false
+    },
+    "typecheck": {
+      "passed": true
+    },
+    "bun": {
+      "passed": true,
+      "tests": 972,
+      "assertions": 21357,
+      "failures": 0,
+      "files": 126
+    },
+    "python": {
+      "discoveredTests": 1312,
+      "selectedTests": 1265,
+      "testsRun": 1265,
+      "successfulTests": 1265,
+      "failures": [],
+      "errors": [],
+      "skipped": [],
+      "expectedFailures": [],
+      "unexpectedSuccesses": [],
+      "sourceAndDistributionUnchanged": true,
+      "selectionSHA256": "7b747ea109a1d4fc93a2d10a634d29c608801229611e3f237d91c13063b36711",
+      "exclusionsSHA256": "7db3feec6cb1a24dd45f3c3e630203eaf35e956cc40031ccff9d5e3d79d1c1d0",
+      "runnerSHA256": "6353673d05c73ff16f26f673cc825646b7351c9efbc0118b854d61afc742b89e",
+      "seconds": 29.43222776699986,
+      "originalFullHistoryRecovered": false,
+      "completeHistoricalSuitePassed": false
+    },
+    "build": {
+      "passed": true,
+      "shippingJavaScriptSHA256": {
+        "zugumi.js": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+        "index.js": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
+        "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+        "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+      },
+      "scope": "Built from the identical prepublication implementation tree. The API-published implementation has exactly that same Git tree; current shipping files and committed bundle audit were checked before frozen browser execution."
+    },
+    "bundleAudit": {
+      "passed": true,
+      "shippingBytesIdentical": true,
+      "coreInputsIsolated": true,
+      "vendorPackages": [
+        "beautiful-mermaid",
+        "elkjs",
+        "entities"
+      ]
+    }
+  },
+  "historicalPythonExcluded": 47,
+  "historicalExclusionsStatus": "excluded-not-run",
+  "inputReceipts": [
+    {
+      "file": "source-check-published.log",
+      "bytes": 121418,
+      "sha256": "5990401ea4cf0cfbc1ee8eca6b19bfc9c51d9322bfd875bbee5624095a440ca0",
+      "rawLocationScope": "External workspace output; this summary does not claim durable publication of the complete raw file."
+    },
+    {
+      "file": "python-source-published.json",
+      "bytes": 452466,
+      "sha256": "1d92d7d5d6dcc4503337cfc1941bcd3ea6991bb3e131e34a8144ffeb7f061e15",
+      "rawLocationScope": "External workspace output; this summary does not claim durable publication of the complete raw file."
+    },
+    {
+      "file": "python-source-published.inventory.json",
+      "bytes": 752459,
+      "sha256": "9171505a2d6775df732c9f9463ce44fc0fc78d43a7e004db781f6c7424dc2a49",
+      "rawLocationScope": "External workspace output; this summary does not claim durable publication of the complete raw file."
+    },
+    {
+      "file": "python-source-published.log",
+      "bytes": 222623,
+      "sha256": "35cf05a6bf9e019b2e864b40c996b75552372daf57bb2d3a7ff734d931098313",
+      "rawLocationScope": "External workspace output; this summary does not claim durable publication of the complete raw file."
+    },
+    {
+      "file": "build-candidate.log",
+      "bytes": 201,
+      "sha256": "eceeb9481bf73f00ad5188cf464253dbe68b63d096cb8c55b0b1048beb5f553d",
+      "rawLocationScope": "External workspace output; this summary does not claim durable publication of the complete raw file."
+    },
+    {
+      "file": "bundle-candidate.log",
+      "bytes": 108,
+      "sha256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3",
+      "rawLocationScope": "External workspace output; this summary does not claim durable publication of the complete raw file."
+    }
+  ]
+}

@@ -1,0 +1,561 @@
+{
+  "kind": "saved-sequence-joint-visual-review",
+  "schemaVersion": 1,
+  "status": "complete",
+  "completeAcceptance": false,
+  "acceptedStageContribution": 0,
+  "fullPdfGateContribution": 0,
+  "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+  "candidateCoreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+  "sourceBefore": {
+    "head": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+    "status": ""
+  },
+  "captureScriptSHA256": "ee7b2f08ad5b2c837da8d7d21b6fca499f0f6891318babc8ca3d9d0bbbae2aec",
+  "browserEnvironmentHelperSHA256": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+  "browserLockSHA256": "095c0a3cd1a82d4fb15dfcc55b6a61edd4fd8557b241ba7c6db131908bf3e1e7",
+  "method": "Insert the original saved SVG into an empty Japanese HTML document, await local fonts, and screenshot only the SVG at DPR 1. No Mermaid rendering or layout helper is called.",
+  "receipts": [
+    {
+      "browser": "chromium",
+      "path": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/sequence-nested-keyword-tabs-chromium.json",
+      "sha256": "08d8506bbc5b6265833c36986091f71b43074ef382ff200b76bf3a7b606c2a06",
+      "producerSHA256": "a67d653cd1e44bc79aeb201466b1ff775e7c7ad90124aa97329d436935363c9b",
+      "inputSHA256": {
+        "tests/inspect_sequence_nested_keyword_tabs.py": "a67d653cd1e44bc79aeb201466b1ff775e7c7ad90124aa97329d436935363c9b",
+        "tests/browser_sequence_keyword_tabs.ts": "78936f79f6c9c255103ef382336bf1716553cf3e57294650e9dfadf2548c5c9f",
+        "tests/browser_native_readability.ts": "4ef98f9874293caeb5cf394b133b4d89a18b607900014805569443c3923e86f2",
+        "tests/browser_sequence_participants.ts": "694b3b5f604cf27020cd2660383ae86152d370267a957e2c450dac4e981d9457",
+        "src/native-sequence-tab-clearance.ts": "51c38442c9bbe25fbc795998b3549618256bd38d88a187ba185e222f9dd258a5",
+        "src/native-sequence-participants.ts": "db9e393257708815850152938a08cc82c443ae3fe1feebd54269decca82c5d10",
+        "src/native-sequence-tabs.ts": "0e88c2a9b1bdcc813b437897b81c0e6ad37f6f48a17c512713ff4091f057820f",
+        "src/native-sequence-message-clearance.ts": "65e41d89674e5da415eefb73fb9136c8cd0f89df094e51630591b3ea7675b369",
+        "src/native-sequence-self-clearance.ts": "e5be52a039dd72c39aab641b234851ab612254099f9d04d5cb428ddd009e7c90",
+        "src/native-sequence-height.ts": "e2ad026a4abedec48e4cda1de0dc2feb2caec26ca7c04be452266aab2530e922",
+        "src/native-sequence-caption-ink.ts": "f96200ee991cebc97baaee0194bf71292645f580446a0dd32ec3c4dfeb6de792",
+        "src/standard-diagram.ts": "3121a5c55f536cb823cd20cf785a19b0ef91619b28fa2a4cab42e9f821cb1562",
+        "scripts/browser_env.py": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+        "tests/inspect_sequence_participant_wrap.py": "71680c52bca0f8094ffdfcce3c059d68192abf7003425d21a19c26db6590737b",
+        "tests/inspect_sequence_tab_padding.py": "f057a813a50a8db50a88632cdc1d757b37c31b1e8a96adf709160b5cb94cddf6",
+        "tests/sequence_keyword_measurement.py": "c6e20572c7085117995f588e946e9ba331c855628447b57fac4521a9e119e7af",
+        "scripts/sequence_keyword_geometry.py": "efa56aa91a0dc098af6566b7d9b128cd21a19686abc2d8d484dec1843b758480",
+        "scripts/sequence_tab_contract.py": "5bca8c96808c85dc5afb0b241bb0bd0e6acdde053a54b4dabed8c268190ec74b",
+        "tests/sequence_header_measurement.py": "7317e6bcdaea7ddb0caf4d0b25ea03be27d846505d41037a95e90884f5746775",
+        "scripts/sequence_header_contract.py": "38b701d8a39b05fb22973381f46ae6422237036c06e417d73d96059738e33447",
+        "src/native-sequence-header-clearance.ts": "9845caf811748e614af976b7d719f1985569084fa507cdd2f3ad5edf77ba6d7b",
+        "tests/sequence_header_controls.py": "70cf37eae08dacf331e23ae08a982fb9c7b560537b3f0a1771989999c59f6918",
+        "tests/sequence_critical_activation_measurement.py": "31587fe6d36fe1c4e9d77337e669ea159b73c073f0794b5aef1c83fe9d354eaa",
+        "scripts/sequence_critical_activation_receipts.py": "7b248eff5f223904771ff21db0014470db9703052f9bb44e5ba81e07e6dd28e1",
+        "src/native-sequence-critical-activation.ts": "b9adb2bfe67e0cea4114744b0f25c3070f5796f468aa305197cf401b9ee698b5",
+        "src/native-print.ts": "626d0e1e40858cb3c34e6cbd8c2d924c86ce98882161a37e30a7212707a6e2da",
+        "tests/inspect_sequence_lanes.py": "8c835fdf8fd189b37f5f74cef813b6882d8d63e01c991c91ca175830dbba8f3d",
+        "tests/inspect_native_refinements.py": "ddab4e5c17379c80fad2d752d6c822ef663f6dd1724ed6acf49ccc281d0155f5",
+        "tests/inspect_sequence_fragments.py": "bc9930867adea822b3045d20ee8726057fcdfd1f12f1eaa2ed299cde25791db5",
+        "tests/inspect_native_label_readability.py": "becd4512a31a3e0dd31520c9c898b60c667af2a572994ef5d028e3d604f984c3",
+        "tests/inspect_sequence_caption_replies.py": "ea7bf87d2a5b30d2da7b493868e4c918d7cd20445091558b6dc963ebf6ad422f",
+        "tests/inspect_sequence_self_label_clearance.py": "4e72d62619e27a6089ec62e036899357d9ef1520da6d3d154bad4f2454c2d325",
+        "scripts/verify_rc24.py": "13310690eaf478d4453800cab4646a11c91e708168a70015a68eeb46d90b3254",
+        "fixtures/sequence-caption-cases/seq-caption-alt-six.mmd": "66f7cc6a22a97d88693a090ffe3078d01f58701d120bdb193c66cc82ebc23328",
+        "fixtures/rc40-sequence-tab-cases/critical-wide.mmd": "8599b70936bde059636654698550238609e08757fbccca9443a5848f55f67873",
+        "fixtures/rc40-sequence-tab-cases/opt-six.mmd": "5dadb33cb68ae5a6fdda582f693ea4e91d4badf211dce17a9b3761e7909ed92c",
+        "fixtures/rc40-sequence-tab-cases/break-six.mmd": "91fbe5c1c62736ca533a1e22941d28a1c94ade3077c330548c1cfb08b58171ad",
+        "fixtures/rc40-sequence-tab-cases/par-six.mmd": "4cae11b6e8ad9c3292c6f8898cb7192813c6888112d129a4df3f28e671072f6f",
+        "fixtures/rc40-sequence-tab-cases/nested-short.mmd": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+        "fixtures/rc40-sequence-tab-cases/nested-four.mmd": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+        "fixtures/rc40-sequence-tab-cases/nested-repeated.mmd": "ee844aadde33b8e0fa6bd9cbb12355d5e1e179e3575937f851db7a597ab6ec04",
+        "fixtures/rc40-sequence-tab-cases/sibling.mmd": "bd627e761471197884aff30faf84abab97a33c53b9c624cd4de27d352e956d7e",
+        "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+        "fixtures/rc40-sequence-tab-cases/nested-triple.mmd": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+        "fixtures/sequence-caption-cases/seq-caption-critical-six.mmd": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e"
+      },
+      "environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "moduleSHA256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c"
+    },
+    {
+      "browser": "webkit",
+      "path": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/sequence-nested-keyword-tabs-webkit.json",
+      "sha256": "90a4d8157e44cfe5edeff33ba8631d4a5a21c2cfb4c5afdc82e6a1700f782c93",
+      "producerSHA256": "a67d653cd1e44bc79aeb201466b1ff775e7c7ad90124aa97329d436935363c9b",
+      "inputSHA256": {
+        "tests/inspect_sequence_nested_keyword_tabs.py": "a67d653cd1e44bc79aeb201466b1ff775e7c7ad90124aa97329d436935363c9b",
+        "tests/browser_sequence_keyword_tabs.ts": "78936f79f6c9c255103ef382336bf1716553cf3e57294650e9dfadf2548c5c9f",
+        "tests/browser_native_readability.ts": "4ef98f9874293caeb5cf394b133b4d89a18b607900014805569443c3923e86f2",
+        "tests/browser_sequence_participants.ts": "694b3b5f604cf27020cd2660383ae86152d370267a957e2c450dac4e981d9457",
+        "src/native-sequence-tab-clearance.ts": "51c38442c9bbe25fbc795998b3549618256bd38d88a187ba185e222f9dd258a5",
+        "src/native-sequence-participants.ts": "db9e393257708815850152938a08cc82c443ae3fe1feebd54269decca82c5d10",
+        "src/native-sequence-tabs.ts": "0e88c2a9b1bdcc813b437897b81c0e6ad37f6f48a17c512713ff4091f057820f",
+        "src/native-sequence-message-clearance.ts": "65e41d89674e5da415eefb73fb9136c8cd0f89df094e51630591b3ea7675b369",
+        "src/native-sequence-self-clearance.ts": "e5be52a039dd72c39aab641b234851ab612254099f9d04d5cb428ddd009e7c90",
+        "src/native-sequence-height.ts": "e2ad026a4abedec48e4cda1de0dc2feb2caec26ca7c04be452266aab2530e922",
+        "src/native-sequence-caption-ink.ts": "f96200ee991cebc97baaee0194bf71292645f580446a0dd32ec3c4dfeb6de792",
+        "src/standard-diagram.ts": "3121a5c55f536cb823cd20cf785a19b0ef91619b28fa2a4cab42e9f821cb1562",
+        "scripts/browser_env.py": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+        "tests/inspect_sequence_participant_wrap.py": "71680c52bca0f8094ffdfcce3c059d68192abf7003425d21a19c26db6590737b",
+        "tests/inspect_sequence_tab_padding.py": "f057a813a50a8db50a88632cdc1d757b37c31b1e8a96adf709160b5cb94cddf6",
+        "tests/sequence_keyword_measurement.py": "c6e20572c7085117995f588e946e9ba331c855628447b57fac4521a9e119e7af",
+        "scripts/sequence_keyword_geometry.py": "efa56aa91a0dc098af6566b7d9b128cd21a19686abc2d8d484dec1843b758480",
+        "scripts/sequence_tab_contract.py": "5bca8c96808c85dc5afb0b241bb0bd0e6acdde053a54b4dabed8c268190ec74b",
+        "tests/sequence_header_measurement.py": "7317e6bcdaea7ddb0caf4d0b25ea03be27d846505d41037a95e90884f5746775",
+        "scripts/sequence_header_contract.py": "38b701d8a39b05fb22973381f46ae6422237036c06e417d73d96059738e33447",
+        "src/native-sequence-header-clearance.ts": "9845caf811748e614af976b7d719f1985569084fa507cdd2f3ad5edf77ba6d7b",
+        "tests/sequence_header_controls.py": "70cf37eae08dacf331e23ae08a982fb9c7b560537b3f0a1771989999c59f6918",
+        "tests/sequence_critical_activation_measurement.py": "31587fe6d36fe1c4e9d77337e669ea159b73c073f0794b5aef1c83fe9d354eaa",
+        "scripts/sequence_critical_activation_receipts.py": "7b248eff5f223904771ff21db0014470db9703052f9bb44e5ba81e07e6dd28e1",
+        "src/native-sequence-critical-activation.ts": "b9adb2bfe67e0cea4114744b0f25c3070f5796f468aa305197cf401b9ee698b5",
+        "src/native-print.ts": "626d0e1e40858cb3c34e6cbd8c2d924c86ce98882161a37e30a7212707a6e2da",
+        "tests/inspect_sequence_lanes.py": "8c835fdf8fd189b37f5f74cef813b6882d8d63e01c991c91ca175830dbba8f3d",
+        "tests/inspect_native_refinements.py": "ddab4e5c17379c80fad2d752d6c822ef663f6dd1724ed6acf49ccc281d0155f5",
+        "tests/inspect_sequence_fragments.py": "bc9930867adea822b3045d20ee8726057fcdfd1f12f1eaa2ed299cde25791db5",
+        "tests/inspect_native_label_readability.py": "becd4512a31a3e0dd31520c9c898b60c667af2a572994ef5d028e3d604f984c3",
+        "tests/inspect_sequence_caption_replies.py": "ea7bf87d2a5b30d2da7b493868e4c918d7cd20445091558b6dc963ebf6ad422f",
+        "tests/inspect_sequence_self_label_clearance.py": "4e72d62619e27a6089ec62e036899357d9ef1520da6d3d154bad4f2454c2d325",
+        "scripts/verify_rc24.py": "13310690eaf478d4453800cab4646a11c91e708168a70015a68eeb46d90b3254",
+        "fixtures/sequence-caption-cases/seq-caption-alt-six.mmd": "66f7cc6a22a97d88693a090ffe3078d01f58701d120bdb193c66cc82ebc23328",
+        "fixtures/rc40-sequence-tab-cases/critical-wide.mmd": "8599b70936bde059636654698550238609e08757fbccca9443a5848f55f67873",
+        "fixtures/rc40-sequence-tab-cases/opt-six.mmd": "5dadb33cb68ae5a6fdda582f693ea4e91d4badf211dce17a9b3761e7909ed92c",
+        "fixtures/rc40-sequence-tab-cases/break-six.mmd": "91fbe5c1c62736ca533a1e22941d28a1c94ade3077c330548c1cfb08b58171ad",
+        "fixtures/rc40-sequence-tab-cases/par-six.mmd": "4cae11b6e8ad9c3292c6f8898cb7192813c6888112d129a4df3f28e671072f6f",
+        "fixtures/rc40-sequence-tab-cases/nested-short.mmd": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+        "fixtures/rc40-sequence-tab-cases/nested-four.mmd": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+        "fixtures/rc40-sequence-tab-cases/nested-repeated.mmd": "ee844aadde33b8e0fa6bd9cbb12355d5e1e179e3575937f851db7a597ab6ec04",
+        "fixtures/rc40-sequence-tab-cases/sibling.mmd": "bd627e761471197884aff30faf84abab97a33c53b9c624cd4de27d352e956d7e",
+        "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+        "fixtures/rc40-sequence-tab-cases/nested-triple.mmd": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+        "fixtures/sequence-caption-cases/seq-caption-critical-six.mmd": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e"
+      },
+      "environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "moduleSHA256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c"
+    }
+  ],
+  "cases": [
+    {
+      "browser": "chromium",
+      "caseId": "nested-triple-control-sumikei-A4-auto",
+      "phase": "after",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-triple.mmd",
+      "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+      "svgPath": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-triple-control-sumikei-A4-auto-after.svg",
+      "svgSHA256": "ba8bbf75f0df898feaab6a13af7c87e5028becdd4e47cd53464c18a457faf0d5",
+      "pngPath": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/chromium-nested-triple-control-sumikei-A4-auto-after.png",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "widthPt": 451.5,
+        "heightPt": 432.75,
+        "minTextPt": 12,
+        "fragmentTabInsetPt": 3.0,
+        "fits": true
+      },
+      "visualReviewCompleted": true,
+      "pngSHA256": "d5e5831c68b3c33fca894cd111fae3edfeb0688b997f854dd3b7ea6066f41f3a",
+      "displayedMarkupSHA256": "210866c1938b175aa69e8a1c5770aed0371c3bb11c4ef25bcdbb439854797780",
+      "displayedSize": {
+        "widthCssPx": 602,
+        "heightCssPx": 577
+      },
+      "captured": true,
+      "visualObservations": [
+        "All six single-line participant names are readable and aligned. The loop, opt and critical words sit inside distinct nested tabs.",
+        "The first ready condition for critical is below its tab with visible vertical separation. The opt condition remains beside its own tab; the verify and result messages are below both conditions.",
+        "No visible clipping, fragmented words or new tab-to-condition/event collision was found in this after image."
+      ],
+      "visualFinding": "No blocking visual defect found in this selected after image."
+    },
+    {
+      "browser": "chromium",
+      "caseId": "nested-triple-control-sumikei-A5-auto",
+      "phase": "after",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-triple.mmd",
+      "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+      "svgPath": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-triple-control-sumikei-A5-auto-after.svg",
+      "svgSHA256": "fc6f4425c853f2ea35e0b82499272d4e735743deb3423a2e2d3a0a933e0e3e5a",
+      "pngPath": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/chromium-nested-triple-control-sumikei-A5-auto-after.png",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "widthPt": 249.00137329101562,
+        "heightPt": 329.25,
+        "minTextPt": 8.999950363249095,
+        "fragmentTabInsetPt": 2.9999677359225636,
+        "fits": true
+      },
+      "visualReviewCompleted": true,
+      "pngSHA256": "5e134ca6e1697e57ce546a5f7a07285dd0200c779e53d0a0850b50a86815f22c",
+      "displayedMarkupSHA256": "2b0e4097631da89ec035006a33158b8ab05c3c9e052eda8ed02a9e3d3634b44d",
+      "displayedSize": {
+        "widthCssPx": 332,
+        "heightCssPx": 439
+      },
+      "captured": true,
+      "visualObservations": [
+        "The protected narrow alternative has six participant names in aligned two-line boxes. The loop, opt and critical words and both ready conditions remain legible.",
+        "The ready conditions are below their respective tabs, before verify and result. Nested frame rules and arrowheads remain distinguishable.",
+        "This is an after-only view of the protected A5 output; no new A5 joint-repair claim is inferred from this image."
+      ],
+      "visualFinding": "No blocking visual defect found in this selected after image."
+    },
+    {
+      "browser": "chromium",
+      "caseId": "nested-caption-control-sumikei-A4-auto",
+      "phase": "after",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "sourceFile": "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd",
+      "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+      "svgPath": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-caption-control-sumikei-A4-auto-after.svg",
+      "svgSHA256": "200b5ac8750c504226e1745e9e806759f1192d13c6206c8375e632d60c4cbb84",
+      "pngPath": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/chromium-nested-caption-control-sumikei-A4-auto-after.png",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "widthPt": 451.5,
+        "heightPt": 442.5,
+        "minTextPt": 12,
+        "fragmentTabInsetPt": 3.0,
+        "fits": true
+      },
+      "visualReviewCompleted": true,
+      "pngSHA256": "0592bd3d610a751ca959033f8c7e9be99a87c15aee1f29545cafb4ed557677bd",
+      "displayedMarkupSHA256": "413d69bcfab6b390197e8b7f1ce6564b5d844d404df697364bde986aa0587f55",
+      "displayedSize": {
+        "widthCssPx": 602,
+        "heightCssPx": 590
+      },
+      "captured": true,
+      "visualObservations": [
+        "The loop processing-remains condition is clear of the loop tab. In the inner opt frame, the complete AuthenticationService word occupies the first condition row and is ready occupies the second.",
+        "The first condition row is visibly below the opt tab with a clear gap. It remains inside the left/right frame rules and above verify; the message and reply labels remain readable.",
+        "No visible clipping, word fragmentation or tab-to-condition/event collision was found in this after image.",
+        "The blank interval before verify is visibly shorter than in Chromium. This image comes from the retained WebKit SVG; its receipt records 424.5 pt height versus Chromium 442.5 pt. Both after images remain legible; no cross-engine pixel identity is claimed."
+      ],
+      "visualFinding": "No blocking visual defect found in this selected after image."
+    },
+    {
+      "browser": "chromium",
+      "caseId": "nested-caption-control-sumikei-A5-auto",
+      "phase": "after",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "sourceFile": "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd",
+      "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+      "svgPath": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-caption-control-sumikei-A5-auto-after.svg",
+      "svgSHA256": "93017538aeb1d04e19c31261d9e11b287c65bb26e704bbcf41b0894fda4d077e",
+      "pngPath": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/chromium-nested-caption-control-sumikei-A5-auto-after.png",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "widthPt": 249.00137329101562,
+        "heightPt": 327,
+        "minTextPt": 8.999950363249095,
+        "fragmentTabInsetPt": 2.9999791800143605,
+        "fits": true
+      },
+      "visualReviewCompleted": true,
+      "pngSHA256": "f884faddaa34cb814f962d8b3c4785913a888cd22024119c040e9d579952b884",
+      "displayedMarkupSHA256": "86d50e7912163c68a81cdefc8ee4a5377c86c84e2b5c598ab7c3c13698b9fc0a",
+      "displayedSize": {
+        "widthCssPx": 332,
+        "heightCssPx": 436
+      },
+      "captured": true,
+      "visualObservations": [
+        "The protected narrow alternative retains aligned two-line participant names and complete processing-remains and AuthenticationService conditions.",
+        "The two-line inner condition sits below opt and above verify with no visible overlap. The verify/result arrowheads and checked reply remain distinct.",
+        "This is an after-only view of the protected A5 output; it does not claim a new A5 repair."
+      ],
+      "visualFinding": "No blocking visual defect found in this selected after image."
+    },
+    {
+      "browser": "webkit",
+      "caseId": "nested-triple-control-sumikei-A4-auto",
+      "phase": "after",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-triple.mmd",
+      "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+      "svgPath": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-triple-control-sumikei-A4-auto-after.svg",
+      "svgSHA256": "fef84b7d2aab2261c7fc1c99b37e7ba9ec37c2914b6561459ec8ee4416791d6a",
+      "pngPath": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/webkit-nested-triple-control-sumikei-A4-auto-after.png",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "widthPt": 451.5,
+        "heightPt": 432.75,
+        "minTextPt": 12,
+        "fragmentTabInsetPt": 3.0,
+        "fits": true
+      },
+      "visualReviewCompleted": true,
+      "pngSHA256": "2bebe4482067778adababdae3c9dde81990978d52ae53c1ee3204270c1af6dea",
+      "displayedMarkupSHA256": "5beb142217aac72a1ef4f6cae815a63069732714bf275f9738059a0fff2a968c",
+      "displayedSize": {
+        "widthCssPx": 602,
+        "heightCssPx": 577
+      },
+      "captured": true,
+      "visualObservations": [
+        "All six single-line participant names are readable and aligned. The loop, opt and critical words sit inside distinct nested tabs.",
+        "The first ready condition for critical is below its tab with visible vertical separation. The opt condition remains beside its own tab; the verify and result messages are below both conditions.",
+        "No visible clipping, fragmented words or new tab-to-condition/event collision was found in this after image."
+      ],
+      "visualFinding": "No blocking visual defect found in this selected after image."
+    },
+    {
+      "browser": "webkit",
+      "caseId": "nested-triple-control-sumikei-A5-auto",
+      "phase": "after",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-triple.mmd",
+      "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+      "svgPath": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-triple-control-sumikei-A5-auto-after.svg",
+      "svgSHA256": "f64c429fb44c08cd03e2dccd8871ff9a353861bffc04809d25fe979d0e39c332",
+      "pngPath": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/webkit-nested-triple-control-sumikei-A5-auto-after.png",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "widthPt": 249.00137329101562,
+        "heightPt": 329.25,
+        "minTextPt": 8.999950363249095,
+        "fragmentTabInsetPt": 2.9996415793063527,
+        "fits": true
+      },
+      "visualReviewCompleted": true,
+      "pngSHA256": "66512eca91bc2d8125f0a5666a3926c4a86b11320977b497c550adf0b59711eb",
+      "displayedMarkupSHA256": "7de94c1cd4f6032cf56af0137ae2cbe71af409792cb8f62f327fa0a762b389d6",
+      "displayedSize": {
+        "widthCssPx": 332,
+        "heightCssPx": 439
+      },
+      "captured": true,
+      "visualObservations": [
+        "The protected narrow alternative has six participant names in aligned two-line boxes. The loop, opt and critical words and both ready conditions remain legible.",
+        "The ready conditions are below their respective tabs, before verify and result. Nested frame rules and arrowheads remain distinguishable.",
+        "This is an after-only view of the protected A5 output; no new A5 joint-repair claim is inferred from this image."
+      ],
+      "visualFinding": "No blocking visual defect found in this selected after image."
+    },
+    {
+      "browser": "webkit",
+      "caseId": "nested-caption-control-sumikei-A4-auto",
+      "phase": "after",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "sourceFile": "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd",
+      "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+      "svgPath": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-caption-control-sumikei-A4-auto-after.svg",
+      "svgSHA256": "d83acd55bb3b6ab97460bda10ccf3673d149d8b54ddfd9beec08996361859b65",
+      "pngPath": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/webkit-nested-caption-control-sumikei-A4-auto-after.png",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "widthPt": 451.5,
+        "heightPt": 424.5,
+        "minTextPt": 12,
+        "fragmentTabInsetPt": 3.0,
+        "fits": true
+      },
+      "visualReviewCompleted": true,
+      "pngSHA256": "f1b49adb3836c05863f9dc25ceeb2bce3c3adf1e4970a46a5ebda57fd932fd76",
+      "displayedMarkupSHA256": "1e1253aae3613f5012a9ce3516ac1462aa6f88cf9f7942d7779401dc6e614467",
+      "displayedSize": {
+        "widthCssPx": 602,
+        "heightCssPx": 566
+      },
+      "captured": true,
+      "visualObservations": [
+        "The loop processing-remains condition is clear of the loop tab. In the inner opt frame, the complete AuthenticationService word occupies the first condition row and is ready occupies the second.",
+        "The first condition row is visibly below the opt tab with a clear gap. It remains inside the left/right frame rules and above verify; the message and reply labels remain readable.",
+        "No visible clipping, word fragmentation or tab-to-condition/event collision was found in this after image.",
+        "The blank interval before verify is visibly shorter than in Chromium. This image comes from the retained WebKit SVG; its receipt records 424.5 pt height versus Chromium 442.5 pt. Both after images remain legible; no cross-engine pixel identity is claimed."
+      ],
+      "visualFinding": "No blocking visual defect found in this selected after image."
+    },
+    {
+      "browser": "webkit",
+      "caseId": "nested-caption-control-sumikei-A5-auto",
+      "phase": "after",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "sourceFile": "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd",
+      "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+      "svgPath": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-caption-control-sumikei-A5-auto-after.svg",
+      "svgSHA256": "2e7aa09919902709b64a0f80a8db4714c2971f0a96d2f555b1e8bdc8cb4a7a63",
+      "pngPath": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/webkit-nested-caption-control-sumikei-A5-auto-after.png",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "widthPt": 249.00137329101562,
+        "heightPt": 327,
+        "minTextPt": 8.999950363249095,
+        "fragmentTabInsetPt": 2.9999791800143605,
+        "fits": true
+      },
+      "visualReviewCompleted": true,
+      "pngSHA256": "48135416714ce392580a8968ae566732cfa213096a4f04c9eb8753998cdf3cad",
+      "displayedMarkupSHA256": "89718ebafe81359efd2da7ac22b48a92fa718b66e832f26a09b154ca7576d5a5",
+      "displayedSize": {
+        "widthCssPx": 332,
+        "heightCssPx": 436
+      },
+      "captured": true,
+      "visualObservations": [
+        "The protected narrow alternative retains aligned two-line participant names and complete processing-remains and AuthenticationService conditions.",
+        "The two-line inner condition sits below opt and above verify with no visible overlap. The verify/result arrowheads and checked reply remain distinct.",
+        "This is an after-only view of the protected A5 output; it does not claim a new A5 repair."
+      ],
+      "visualFinding": "No blocking visual defect found in this selected after image."
+    }
+  ],
+  "visualReviewCompleted": true,
+  "scope": "Eight after images only. A4 joint repairs and their protected A5 alternatives; visual evidence does not add release or PDF acceptance stages.",
+  "startedAt": "2026-12-10T23:15:32.701141+00:00",
+  "strictEnvironment": true,
+  "deviceScaleFactor": 1,
+  "viewport": {
+    "width": 1440,
+    "height": 1050
+  },
+  "environments": {
+    "chromium": {
+      "engine": "chromium",
+      "chromium": "158.0.8127.0",
+      "fonts": {
+        "Noto Sans CJK JP": {
+          "family": "Noto Sans CJK JP",
+          "index": 0,
+          "postScriptName": "NotoSansCJKjp-Regular",
+          "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+          "filename": "NotoSansCJK-Regular.ttc"
+        },
+        "Noto Serif CJK JP": {
+          "family": "Noto Serif CJK JP",
+          "index": 0,
+          "postScriptName": "NotoSerifCJKjp-Regular",
+          "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+          "filename": "NotoSerifCJK-Regular.ttc"
+        }
+      },
+      "playwrightPython": "1.62.0",
+      "pillowPython": "13.0.0"
+    },
+    "webkit": {
+      "engine": "webkit",
+      "webkit": "26.5",
+      "fonts": {
+        "Noto Sans CJK JP": {
+          "family": "Noto Sans CJK JP",
+          "index": 0,
+          "postScriptName": "NotoSansCJKjp-Regular",
+          "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+          "filename": "NotoSansCJK-Regular.ttc"
+        },
+        "Noto Serif CJK JP": {
+          "family": "Noto Serif CJK JP",
+          "index": 0,
+          "postScriptName": "NotoSerifCJKjp-Regular",
+          "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+          "filename": "NotoSerifCJK-Regular.ttc"
+        }
+      },
+      "playwrightPython": "1.62.0",
+      "pillowPython": "13.0.0"
+    }
+  },
+  "pageErrors": [],
+  "externalRequests": [],
+  "sourceAfter": {
+    "head": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+    "status": ""
+  },
+  "originalInputsUnchanged": true,
+  "captureFinishedAt": "2026-12-10T23:15:35.821771+00:00",
+  "reviewedImageCount": 8,
+  "visualReviewMethod": "Each of the eight generated PNG files was displayed with functions.view_image and inspected independently.",
+  "reviewedAt": "2026-12-10T23:16:33.706108+00:00",
+  "findingCounts": {
+    "must": 0,
+    "should": 0,
+    "want": 0,
+    "nits": 0
+  },
+  "findings": [],
+  "conclusion": "The two joint-sequence targets and protected A5 alternatives are legible in the selected eight after images. No blocking clipping, word fragmentation or tab/condition/event collision was observed.",
+  "limitations": [
+    "These are new screenshots of existing saved SVGs, not new Mermaid renders or reruns of layout selection.",
+    "Only after images were captured; the images alone do not establish before/after improvement or event-coordinate identity.",
+    "Receipt geometry is recorded as prior producer evidence and was not revalidated by the full acceptance verifier here.",
+    "Only Sumikei automatic scale-1 A4/A5 cases were selected. Fixed, explicit-padding and other theme/scale combinations remain outside this visual supplement.",
+    "The screenshots show SVG regions, not complete printed pages. Physical printer, macOS WKWebView and full/PDF acceptance remain unverified by this supplement."
+  ]
+}

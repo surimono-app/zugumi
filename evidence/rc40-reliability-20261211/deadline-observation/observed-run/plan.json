@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+  "sourceClean": true,
+  "diagnosticScriptSHA256": "7dcf5579433f0a0e7d84b530fa507ef8a877c5e4748e70d597335c01195f7bfe",
+  "playwrightVersion": "1.62.0",
+  "playwrightPythonTransportSHA256": "edac83a94c76c0f7cda78b58beaed30432fd43f611bb65480e52e160da54425b",
+  "playwrightCoreBundleSHA256": "3258d1cf334c6afc95f22aa9c292436cb976b391e0437f1359c83b84f0cb9d66",
+  "observerScriptSHA256": "e0c97cfcf6f9ffec2b94663c459d7ab66387af3946cb78500340ba276d1f99ca",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/3c49ac5bde33/zugumi-source/scripts/diagnose_er_density.py",
+    "--browser",
+    "webkit",
+    "--previous-dist",
+    "/workspace/scratch/3c49ac5bde33/reference-rc39/dist",
+    "--output",
+    "/workspace/scratch/3c49ac5bde33/results/deadline-contract-webkit-observation/diagnostic",
+    "--target-only",
+    "--max-seconds",
+    "5.0"
+  ],
+  "engine": "webkit",
+  "producerDeadlineSeconds": 5.0,
+  "unassistedPostExitObservationSeconds": 5.0,
+  "watchdogSeconds": 240.0,
+  "pollIntervalSeconds": 0.05,
+  "browserRunsPerformed": 0,
+  "completeAcceptance": false,
+  "acceptedStageContribution": 0
+}

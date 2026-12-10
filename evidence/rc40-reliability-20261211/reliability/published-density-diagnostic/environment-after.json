@@ -1,0 +1,125 @@
+{
+  "browserTimeoutMs": 30000,
+  "browsers": {
+    "chromium": {
+      "distribution": {
+        "files": 10,
+        "filesSHA256": "c16472be96ecd9e4684535f1e0d05b9b2d1d2c37c3ef0cf2efbb3f3e73c0fbbd"
+      },
+      "executableSHA256": "1f698044a68e18c1ce0cce74be25413f176806f19f15a44de5bb02cd578996af",
+      "metadata": {
+        "chromium": "158.0.8127.0",
+        "engine": "chromium",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "filename": "NotoSansCJK-Regular.ttc",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "filename": "NotoSerifCJK-Regular.ttc",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d"
+          }
+        },
+        "pillowPython": "13.0.0",
+        "playwrightPython": "1.62.0"
+      }
+    },
+    "webkit": {
+      "distribution": {
+        "files": 39,
+        "filesSHA256": "c920151d8122259cbfeb0043517b0d9fe231c3420d7966d69be7e8389f688321"
+      },
+      "executableSHA256": "a85baad3d8c07173ac387a59b41500c382b21ed692afe0964d29aac247ccc63b",
+      "metadata": {
+        "engine": "webkit",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "filename": "NotoSansCJK-Regular.ttc",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "filename": "NotoSerifCJK-Regular.ttc",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d"
+          }
+        },
+        "pillowPython": "13.0.0",
+        "playwrightPython": "1.62.0",
+        "webkit": "26.5"
+      }
+    }
+  },
+  "libraryOverrides": [
+    {
+      "files": 8,
+      "filesSHA256": "4d387bfc010b21620b110419704e9f907dec8de24497008afa8a2362221c36b7"
+    }
+  ],
+  "packages": {
+    "Pillow": {
+      "files": 141,
+      "filesSHA256": "232fc8e16099bee7e0e7755ccdd70edfff3869685d5aafcf305aa55274b168da",
+      "version": "13.0.0"
+    },
+    "playwright": {
+      "files": 190,
+      "filesSHA256": "cdca11ca571ea83604067237c9697e639a48c05a4bb429d32911597bb48a49c5",
+      "version": "1.62.0"
+    }
+  },
+  "platform": {
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "python": {
+    "executableSHA256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "implementation": "CPython",
+    "version": "3.12.16"
+  },
+  "schemaVersion": 1,
+  "settings": {
+    "BUN_OPTIONS": null,
+    "DISPLAY": null,
+    "FONTCONFIG_FILE": null,
+    "FONTCONFIG_PATH": null,
+    "GDK_BACKEND": null,
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LC_CTYPE": "C.UTF-8",
+    "LD_AUDIT": null,
+    "LD_PRELOAD": null,
+    "LIBGL_ALWAYS_SOFTWARE": null,
+    "NODE_OPTIONS": null,
+    "PYTHONHASHSEED": null,
+    "PYTHONPATH": null,
+    "TZ": null,
+    "WAYLAND_DISPLAY": null,
+    "WEBKIT_DISABLE_COMPOSITING_MODE": null,
+    "WEBKIT_FORCE_COMPLEX_TEXT": null
+  },
+  "tools": {
+    "bun": {
+      "sha256": "a8f9ebd1770ddc8e55dab7a68d4ec1ec1eebf374bb97cc65cf2c3cb373fc6791",
+      "version": "1.3.14"
+    },
+    "fc-match": {
+      "sha256": "44177d6f896e58485f9b361363b4c5e3d6031afe55d26d4091d3489b9fe5aedb",
+      "version": "fontconfig version 2.15.0"
+    }
+  }
+}

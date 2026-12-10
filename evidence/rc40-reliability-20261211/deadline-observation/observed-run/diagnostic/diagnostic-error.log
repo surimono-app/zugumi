@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/3c49ac5bde33/zugumi-source/scripts/diagnose_er_density.py", line 262, in run
+    raise RuntimeError(label + " failed with exit code " + str(step["exitCode"]))
+RuntimeError: producer failed with exit code 124

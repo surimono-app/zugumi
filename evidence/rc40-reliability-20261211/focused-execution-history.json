@@ -1,0 +1,66 @@
+{
+  "kind": "zugumi-focused-execution-history",
+  "schemaVersion": 1,
+  "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+  "sourceTree": "77ca4744b5861126e82857155be0e3c014e2824f",
+  "scope": "One fresh 36-stage implementation focus in this exchange. This is not the 86-stage complete acceptance run.",
+  "currentAttempt": {
+    "attempt": 1,
+    "startedAtUTC": "2026-12-10T22:48:05.706674+00:00",
+    "finishedAtUTC": "2026-12-10T23:14:37.932082+00:00",
+    "status": "passed",
+    "exitCode": 0,
+    "passedStages": 36,
+    "recordedStages": 36,
+    "publicConditions": 1224,
+    "directAndFlowControls": 1588,
+    "perEngine": {
+      "chromium": {
+        "stages": 18,
+        "publicConditions": 612,
+        "directControls": 794
+      },
+      "webkit": {
+        "stages": 18,
+        "publicConditions": 612,
+        "directControls": 794
+      }
+    },
+    "automaticRetries": 0,
+    "independentVerificationPassed": true,
+    "independentVerificationSHA256": "1d41d0ed196c2d64f31d42cfaffdec6b3e1a744719d0edcfd20d594fe9897482",
+    "acceptanceSHA256": "8300753898d8b0237ce15aca0faf64c6da8b0dd953f0824a5c9fe98df6779996",
+    "frozenInputInventorySHA256": "59846437dbf1385e090071c3e834af3a57b5ba1553418aa06d54a7fa58479af6",
+    "sourceInputInventorySHA256": "5ca29e52844fa41b92bad716d179816cdc29ec5e99bce58d7315764e54391eab",
+    "evidenceInventorySHA256": "9409204aaa4a6c2b1a7335cdf9d3a1e6c0f3bad386341897991c0b3a01a45619",
+    "frozenInputCount": 1707,
+    "sourceInputCount": 1644,
+    "savedFileCount": 6245,
+    "savedBytes": 594973178,
+    "rawOutputLocation": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc",
+    "rawOutputPreservation": "External workspace output. Selected records and images are published separately; complete raw focus evidence is not claimed as durably published by this record."
+  },
+  "completeAcceptance": false,
+  "fullAcceptanceRequested": false,
+  "earlierFailedPassesCounted": false,
+  "previousSourceHistory": {
+    "sourceCommit": "0c68ecfe05fd88a81358f30d7db78bda581e309e",
+    "fullRunId": "0ac472b6c14147dfbfbd7d4fdd23263b",
+    "status": "terminal-failure",
+    "passedStages": 43,
+    "recordedStages": 44,
+    "exitCode": 1,
+    "failedStage": "er-comment-density-webkit",
+    "observation": "Page.evaluate: Target crashed",
+    "causeEstablished": false,
+    "resumable": false,
+    "rawEvidenceRestoredOnThisHost": false,
+    "acceptedStageContribution": 0
+  },
+  "olderFocusedHistory": {
+    "sourceCommit": "2c4dfff95480cf2ac1bf33c8980a5efe76f6df1b",
+    "recordsCommit": "6e6357fb9ed1d41e0e29d7bd335a15d9d8c74b0a",
+    "path": "evidence/rc40-staggered-20261210/focused-execution-history.json",
+    "scope": "Historical focus with its own attempts; never counted in the current focus."
+  }
+}

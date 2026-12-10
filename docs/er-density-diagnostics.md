@@ -58,8 +58,11 @@ The resource samples describe the shared host. They are not a measurement of
 memory owned exclusively by Zugumi. Missing cgroup counters are `null`, not
 zero. Low available memory, filesystem capacity or a browser stderr message
 may guide further investigation, but none alone establishes the cause of a
-native crash. A timeout stops only the new process group created for this
-diagnostic, including its browser descendants.
+native crash. On POSIX, deadline cleanup sends SIGTERM and then SIGKILL to the new process
+group created for the diagnostic producer. Playwright can start browsers in
+separate process groups. Their shutdown depends on Playwright's driver
+shutdown handling or pipe closure; this wrapper does not independently track
+and verify termination of those separate groups.
 
 `passed: true` requires successful producer execution, a receipt matching the
 requested conditions and pinned environment, and unchanged input identities.

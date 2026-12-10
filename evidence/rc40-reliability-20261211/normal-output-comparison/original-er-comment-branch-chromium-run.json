@@ -1,0 +1,43 @@
+{
+  "kind": "original-er-comment-branch-run",
+  "schemaVersion": 1,
+  "engine": "chromium",
+  "sourceHead": "0c68ecfe05fd88a81358f30d7db78bda581e309e",
+  "sourceTree": "90418ac82c05a8957e0d2be7ab832eee9a23eefc",
+  "sourceClean": true,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/3c49ac5bde33/diagnostic-rc40-source/tests/inspect_er_comment_branch.py",
+    "--browser",
+    "chromium",
+    "--dist",
+    "/workspace/scratch/3c49ac5bde33/diagnostic-rc40-source/dist",
+    "--previous-dist",
+    "/workspace/scratch/3c49ac5bde33/reference-rc39/dist",
+    "--output",
+    "/workspace/scratch/3c49ac5bde33/results/original-er-comment-branch-chromium"
+  ],
+  "startedAtUTC": "2026-12-10T23:16:25.031680+00:00",
+  "status": "passed",
+  "completeAcceptance": false,
+  "acceptedStageContribution": 0,
+  "automaticRetry": false,
+  "inputsBeforeFile": "original-er-comment-branch-chromium-inputs-before.json",
+  "inputsBeforeSHA256": "4bf2c475d452e68d2082ba0b88626a6a4302268903af1f5af374729475ef1196",
+  "producerSHA256": "65aa6705e8546005fcc0ce23707c2074170c3c90cf91ec63e53cc05abec89d79",
+  "finishedAtUTC": "2026-12-10T23:17:07.704162+00:00",
+  "durationSeconds": 42.66783545399994,
+  "exitCode": 0,
+  "inputsUnchanged": true,
+  "inputsAfterFile": "original-er-comment-branch-chromium-inputs-after.json",
+  "inputsAfterSHA256": "4bf2c475d452e68d2082ba0b88626a6a4302268903af1f5af374729475ef1196",
+  "logFile": "original-er-comment-branch-chromium.log",
+  "logSHA256": "6301fe15836a09b9ee5b9e9c38daf8d496d5e778d53ca9faad5c78774730309d",
+  "producerReceipt": {
+    "path": "original-er-comment-branch-chromium/er-comment-branch-chromium.json",
+    "sha256": "1b6df21534b435d697e69ad8c905d8b50662324c1f4f11da16127d6e6f564573",
+    "conditions": 33,
+    "passed": true,
+    "controls": 91
+  }
+}

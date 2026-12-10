@@ -1,0 +1,510 @@
+{
+  "kind": "zugumi-reliability-evidence-review",
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-10T22:58:54.508414+00:00",
+  "reviewScope": "Read-only review of completed output records. No source reads or edits, browser launches, active focus results, full acceptance replay or new visual/PDF inspection.",
+  "status": "consistent-for-stated-standalone-and-component-scopes",
+  "sourceCandidate": {
+    "head": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+    "tree": "77ca4744b5861126e82857155be0e3c014e2824f",
+    "clean": true,
+    "changedEntries": 0,
+    "statusSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification": "HEAD identifies exact diagnostic source only when clean; input hashes always bind the actual measured files."
+  },
+  "completeAcceptance": false,
+  "acceptedStageContribution": 0,
+  "checks": [
+    {
+      "id": "published_source_clean_and_unchanged",
+      "passed": true
+    },
+    {
+      "id": "published_diagnostic_passed_not_acceptance",
+      "passed": true
+    },
+    {
+      "id": "exactly_one_producer_invocation",
+      "passed": true
+    },
+    {
+      "id": "all_three_diagnostic_processes_exit_zero",
+      "passed": true
+    },
+    {
+      "id": "published_input_inventory_unchanged_and_counted",
+      "passed": true
+    },
+    {
+      "id": "published_input_inventory_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "id": "published_environment_unchanged",
+      "passed": true
+    },
+    {
+      "id": "published_producer_receipt_hash_matches",
+      "passed": true
+    },
+    {
+      "id": "published_producer_subset_matches_bound_source",
+      "passed": true
+    },
+    {
+      "id": "published_producer_browser_matches_strict_probe",
+      "passed": true
+    },
+    {
+      "id": "published_candidate_core_and_module_match",
+      "passed": true
+    },
+    {
+      "id": "published_target_is_one_condition_and_zero_controls",
+      "passed": true
+    },
+    {
+      "id": "published_producer_has_no_reported_failures_or_network",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:environment-after-resources.jsonl",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:environment-after.json",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:environment-after.log",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:environment-before-resources.jsonl",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:environment-before.json",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:environment-before.log",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:inputs-after.json",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:inputs-before.json",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:producer-resources.jsonl",
+      "passed": true
+    },
+    {
+      "id": "published_evidence:producer.log",
+      "passed": true
+    },
+    {
+      "id": "original_family_success_is_partial_only",
+      "passed": true
+    },
+    {
+      "id": "original_family_log_hash_matches",
+      "passed": true
+    },
+    {
+      "id": "original_family_has_no_reported_failures_or_network",
+      "passed": true
+    },
+    {
+      "id": "original_family_used_unmodified_old_lifecycle_helper",
+      "passed": true
+    },
+    {
+      "id": "same_density_producer_in_original_and_current_diagnostics",
+      "passed": true
+    },
+    {
+      "id": "lifecycle19_log_binding",
+      "passed": true
+    },
+    {
+      "id": "lifecycle_old_red_log_binding",
+      "passed": true
+    },
+    {
+      "id": "wrapper40_log_binding",
+      "passed": true
+    },
+    {
+      "id": "lifecycle19_passed",
+      "passed": true
+    },
+    {
+      "id": "lifecycle19_code_and_test_match_published_inputs",
+      "passed": true
+    },
+    {
+      "id": "lifecycle_red_uses_same_test_bytes",
+      "passed": true
+    },
+    {
+      "id": "wrapper40_passed_and_input_bytes_unchanged",
+      "passed": true
+    },
+    {
+      "id": "wrapper40_code_and_test_match_published_inputs",
+      "passed": true
+    },
+    {
+      "id": "smoke6_all_pass_and_closed_offline",
+      "passed": true
+    },
+    {
+      "id": "smoke6_inputs_unchanged",
+      "passed": true
+    },
+    {
+      "id": "smoke6_helper_matches_published_helper",
+      "passed": true
+    },
+    {
+      "id": "smoke6_renderer_is_the_old_renderer_not_published_candidate",
+      "passed": true
+    },
+    {
+      "id": "originalFamily_saved_artifacts_bound",
+      "passed": true
+    },
+    {
+      "id": "publishedTarget_saved_artifacts_bound",
+      "passed": true
+    }
+  ],
+  "checkCounts": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0
+  },
+  "originalFrozenSourceDiagnostic": {
+    "sourceCommit": "0c68ecfe05fd88a81358f30d7db78bda581e309e",
+    "receipt": {
+      "path": "original-webkit-density-all/er-comment-density-webkit.json",
+      "bytes": 2962906,
+      "sha256": "9ac57c55df13bb12ec47294f43cba7d59f74902e1e369be60e0120270bf70550"
+    },
+    "runRecord": {
+      "path": "original-webkit-density-all-run.json",
+      "bytes": 694,
+      "sha256": "9aa8093f85b6ada203d14c450e587565b0d378f3aba1abe93dc6f115a587aad9"
+    },
+    "exitCode": 0,
+    "conditions": 11,
+    "directControls": 32,
+    "durationSeconds": 66.42419184699997,
+    "coreSHA256": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+    "moduleSHA256": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+    "producerSHA256": "fcfb3808c75796ef09ab476ab3f2ad3610d6574de00108ab07e15897e9c22960",
+    "lifecycleHelperSHA256": "42f4ca11efd2f91a7ebd3f00e72e4ad46d62153a4232095b76089c877af565dd",
+    "strictBrowser": {
+      "engine": "webkit",
+      "webkit": "26.5",
+      "fonts": {
+        "Noto Sans CJK JP": {
+          "family": "Noto Sans CJK JP",
+          "index": 0,
+          "postScriptName": "NotoSansCJKjp-Regular",
+          "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+          "filename": "NotoSansCJK-Regular.ttc"
+        },
+        "Noto Serif CJK JP": {
+          "family": "Noto Serif CJK JP",
+          "index": 0,
+          "postScriptName": "NotoSerifCJKjp-Regular",
+          "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+          "filename": "NotoSerifCJK-Regular.ttc"
+        }
+      },
+      "playwrightPython": "1.62.0",
+      "pillowPython": "13.0.0"
+    },
+    "qualification": "One standalone density family run of the unchanged old renderer and old lifecycle helper passed on the new host. It does not reconstitute the earlier failed acceptance run or its preceding workload."
+  },
+  "publishedCandidateDiagnostic": {
+    "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+    "receipt": {
+      "path": "published-density-diagnostic/diagnostic.json",
+      "bytes": 6535,
+      "sha256": "c0f2412fbe2771cb16e8074d5b49d42ee4594939a05d41d53631e71014ce3483"
+    },
+    "producerReceipt": {
+      "path": "published-density-diagnostic/producer/er-comment-density-webkit.json",
+      "bytes": 301725,
+      "sha256": "74375e97ae47a0e345db90fde4039cef8dce4eb3142a323c2c68948578efacf3"
+    },
+    "inputInventorySHA256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795",
+    "inputCount": 1653,
+    "conditions": 1,
+    "directControls": 0,
+    "shippingInputs": {
+      "candidate/beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+      "candidate/index.js": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
+      "candidate/surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+      "candidate/zugumi.js": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+      "rc39/beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+      "rc39/index.js": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd",
+      "rc39/surimono-bridge.js": "8bc0e00fb962a86ead0dafeae7a45430f6b1428a4959845a68efe1539a30db29",
+      "rc39/zugumi.js": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2"
+    },
+    "environmentSHA256": "4660b5275d5d2d491d4c4ea86981e0c69a37cc2577077019d733f68c7ebd9e1d",
+    "browserTimeoutMs": 30000,
+    "qualification": "One reduced-A5 WebKit condition with exact current source/build and strict pre/post environment binding. All phases exited zero; this contributes zero accepted release stages."
+  },
+  "componentBindings": {
+    "lifecycle19": {
+      "record": {
+        "path": "browser-lifecycle-final-validation.json",
+        "bytes": 742,
+        "sha256": "4a204c826b3e3a52f652dd1d0499e7e607ff2030fe4ae84994546b4e87ab45b4"
+      },
+      "methods": 19,
+      "matchesPublishedCodeAndTest": true,
+      "qualification": "Executed before the publication commit; code and test bytes match the published input inventory. The documentation hash is recorded locally but is outside that input inventory."
+    },
+    "wrapper40": {
+      "record": {
+        "path": "diagnostic-wrapper-final-validation.json",
+        "bytes": 1070,
+        "sha256": "b8bfcbd995fdfdf9ca49238c21732478c4806d617abd7f7d27220a8e2dbf33a3"
+      },
+      "methods": 40,
+      "matchesPublishedCodeAndTest": true,
+      "qualification": "Unit and short subprocess tests only. Not forty browser conditions."
+    },
+    "lifecycle6Real": {
+      "record": {
+        "path": "browser-lifecycle-real-smoke.json",
+        "bytes": 8572,
+        "sha256": "91e5c41256298a9bde88c4c4644e32421612df0e5769b1e21dcb984dd26f6a4e"
+      },
+      "scenarios": 6,
+      "engines": [
+        "chromium",
+        "webkit"
+      ],
+      "helperMatchesPublished": true,
+      "rendererMatchesPublished": false,
+      "rendererCoreSHA256": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+      "qualification": "The six smoke scenarios use the new lifecycle helper and the prior renderer. They establish cleanup and clean restart behavior after an intentional JavaScript exception, not native-crash recovery or complete current-renderer validation."
+    },
+    "countsAreNotAdditiveToLaterSourceGatesOrFocus": true
+  },
+  "savedArtifactVerification": {
+    "originalFamily": {
+      "declaredFiles": 92,
+      "bySuffix": {
+        ".js": 1,
+        ".png": 4,
+        ".svg": 87
+      },
+      "mismatches": [],
+      "conflictingClaims": [],
+      "visualReviewPerformed": false
+    },
+    "publishedTarget": {
+      "declaredFiles": 4,
+      "bySuffix": {
+        ".png": 2,
+        ".svg": 2
+      },
+      "mismatches": [],
+      "conflictingClaims": [],
+      "visualReviewPerformed": false
+    }
+  },
+  "resourceObservations": {
+    "samples": 11,
+    "scope": "Shared-host observations during the current short successful diagnostic; not attributed to this producer alone.",
+    "memAvailableBytes": {
+      "availableSamples": 11,
+      "minimum": 7923286016,
+      "maximum": 8429613056
+    },
+    "filesystemAvailableBytes": {
+      "output": {
+        "availableSamples": 11,
+        "minimum": 6215606272,
+        "maximum": 6217969664
+      },
+      "temporary": {
+        "availableSamples": 11,
+        "minimum": 5216890880,
+        "maximum": 5222998016
+      },
+      "sharedMemory": {
+        "availableSamples": 11,
+        "minimum": 5225701376,
+        "maximum": 5225701376
+      }
+    },
+    "cgroupMemoryEventsAvailable": false,
+    "qualification": "Unavailable cgroup counters are unknown, not zero. These snapshots do not explain the earlier failed host."
+  },
+  "causalConclusions": {
+    "established": [
+      "The earlier failure was not reproduced by the unchanged old density family in a standalone run on this new host.",
+      "The current published candidate passed the single reduced-A5 density diagnostic without retry.",
+      "Resource ownership and exception-preservation defects are demonstrated independently by controlled failure tests; the corrected bytes match the published candidate."
+    ],
+    "notEstablished": [
+      "The cause of the previous native WebKit target crash.",
+      "That lifecycle cleanup changes repaired or caused the previous native crash.",
+      "That memory pressure, disk capacity, timeout choice, renderer logic, or a specific browser defect caused the old failure.",
+      "That a short standalone pass predicts a complete 86-stage run after its preceding workload.",
+      "That all 1,440 catalogue conditions or 80 final PDF pages have passed.",
+      "That previous failed43/failed44/failed51 raw outputs are available in this session."
+    ],
+    "priorFailedRawAvailability": "Not inspected or assumed by this output-only review. Preserve earlier failure identities as historical pointers, not newly recovered bytes."
+  },
+  "recommendedDurableRecords": {
+    "publicWorkBranchSmallRecords": {
+      "purpose": "Publish a concise reliability summary, exact raw execution summaries, unit provenance and native stderr/resource observations with a manifest. Preserve their original scope and timestamps.",
+      "items": [
+        {
+          "path": "original-webkit-density-all-run.json",
+          "bytes": 694,
+          "sha256": "9aa8093f85b6ada203d14c450e587565b0d378f3aba1abe93dc6f115a587aad9"
+        },
+        {
+          "path": "original-webkit-density-all.log",
+          "bytes": 7282,
+          "sha256": "e3cff99bf7e33aade3a17a39bc2c6741da0cf8521f0e7bf10d5c1d17260f0f3f"
+        },
+        {
+          "path": "published-density-diagnostic/diagnostic.json",
+          "bytes": 6535,
+          "sha256": "c0f2412fbe2771cb16e8074d5b49d42ee4594939a05d41d53631e71014ce3483"
+        },
+        {
+          "path": "published-density-diagnostic/environment-before.json",
+          "bytes": 3792,
+          "sha256": "4660b5275d5d2d491d4c4ea86981e0c69a37cc2577077019d733f68c7ebd9e1d"
+        },
+        {
+          "path": "published-density-diagnostic/environment-after.json",
+          "bytes": 3792,
+          "sha256": "4660b5275d5d2d491d4c4ea86981e0c69a37cc2577077019d733f68c7ebd9e1d"
+        },
+        {
+          "path": "published-density-diagnostic/environment-before.log",
+          "bytes": 3327,
+          "sha256": "f9c65cc8ad44cefc54ceac957e89f349d6898c79c5c16b763653ccb70169ac42"
+        },
+        {
+          "path": "published-density-diagnostic/producer.log",
+          "bytes": 1818,
+          "sha256": "3f4ffbdcec77d2901c451bfdfcd509fd0dfdf2bd5e253b0d132d767bb745c618"
+        },
+        {
+          "path": "published-density-diagnostic/environment-after.log",
+          "bytes": 3335,
+          "sha256": "3309be8e37044b89b85a562c6fb262aeac127e79f002a113d4f6095a5f25025f"
+        },
+        {
+          "path": "published-density-diagnostic/environment-before-resources.jsonl",
+          "bytes": 3575,
+          "sha256": "ab0f97da8fb43a5ba53d50138207a8213f4c10d5d7ac1f441334ccf6b10bb65a"
+        },
+        {
+          "path": "published-density-diagnostic/producer-resources.jsonl",
+          "bytes": 7865,
+          "sha256": "9dd05be3a04d53a407af9fff799984373003b757e49c27a30e4187f0c7b17c1c"
+        },
+        {
+          "path": "published-density-diagnostic/environment-after-resources.jsonl",
+          "bytes": 2860,
+          "sha256": "d64abab4edb8a3c90121007c8ddd60e6af5f120a50693535a990b91a53ce45a3"
+        },
+        {
+          "path": "browser-lifecycle-original-final-validation.json",
+          "bytes": 664,
+          "sha256": "d2301da81ef19dfabdd626854cf855b37e32c0a474d04a914221bcfc63dc1339"
+        },
+        {
+          "path": "browser-lifecycle-original-final-tests.log",
+          "bytes": 23437,
+          "sha256": "0ddf11cd403a9c79f487de1fb8f8ae4845a413338301e535a8a0f5c3f5e7430d"
+        },
+        {
+          "path": "browser-lifecycle-final-validation.json",
+          "bytes": 742,
+          "sha256": "4a204c826b3e3a52f652dd1d0499e7e607ff2030fe4ae84994546b4e87ab45b4"
+        },
+        {
+          "path": "browser-lifecycle-final.log",
+          "bytes": 118,
+          "sha256": "0b68510907f9ad579d241f21dd3bc6f4d64fe03da5eff6763e99122667bbc30a"
+        },
+        {
+          "path": "browser-lifecycle-real-smoke.json",
+          "bytes": 8572,
+          "sha256": "91e5c41256298a9bde88c4c4644e32421612df0e5769b1e21dcb984dd26f6a4e"
+        },
+        {
+          "path": "browser-lifecycle-chromium-intentional-traceback.log",
+          "bytes": 1636,
+          "sha256": "d910f16ab13263873532507d42e906132fbbf80c97fb922c9102ac89af6f62dd"
+        },
+        {
+          "path": "browser-lifecycle-webkit-intentional-traceback.log",
+          "bytes": 1474,
+          "sha256": "54d766f7fefbe307fbf723998536a84fe4ed29251c955df472dc85dc9d060339"
+        },
+        {
+          "path": "diagnostic-wrapper-final-validation.json",
+          "bytes": 1070,
+          "sha256": "b8bfcbd995fdfdf9ca49238c21732478c4806d617abd7f7d27220a8e2dbf33a3"
+        },
+        {
+          "path": "diagnostic-wrapper-final-tests.log",
+          "bytes": 139,
+          "sha256": "2ae9e48ced0c619664955ba8cc183d733d6c55cb8ac006e065478f1428034682"
+        }
+      ],
+      "totalBytes": 82727,
+      "alsoInclude": "This review JSON, with the final publication manifest assigning its immutable commit/path."
+    },
+    "durableRawEvidenceOnce": {
+      "purpose": "Retain the original 11-condition receipt and its 92 declared artifacts, and the complete new target diagnostic directory including input inventories and 4 saved visual artifacts, at one durable public evidence location if original raw evidence is retained. Use commit/path/hash pointers from small records; do not place this raw evidence in the private handoff.",
+      "originalReceipt": {
+        "path": "original-webkit-density-all/er-comment-density-webkit.json",
+        "bytes": 2962906,
+        "sha256": "9ac57c55df13bb12ec47294f43cba7d59f74902e1e369be60e0120270bf70550"
+      },
+      "currentInputInventories": [
+        {
+          "path": "published-density-diagnostic/inputs-before.json",
+          "bytes": 196032,
+          "sha256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795"
+        },
+        {
+          "path": "published-density-diagnostic/inputs-after.json",
+          "bytes": 196032,
+          "sha256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795"
+        }
+      ],
+      "currentProducerReceipt": {
+        "path": "published-density-diagnostic/producer/er-comment-density-webkit.json",
+        "bytes": 301725,
+        "sha256": "74375e97ae47a0e345db90fde4039cef8dce4eb3142a323c2c68948578efacf3"
+      },
+      "mustPreserveRelativeLayoutForReadback": true
+    },
+    "privateHandoff": "Store candidate branch/SHA, selected counts, scope qualifications, unknown original crash cause, and immutable public record pointers only. Keep previous failed attempts separate and mark complete acceptance pending.",
+    "notDurablyVerifiedByThisReview": true,
+    "activeFocus": "The running 36-stage focus is outside this review; add its own completed source-bound receipt and independent verification only after it finishes."
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "kind": "er-comment-branch-transaction-repair-targeted-evidence",
+  "baseline_source_commit": "0c68ecfe05fd88a81358f30d7db78bda581e309e",
+  "fixture": "fixtures/rc36-er-cases/unbroken-lr.mmd",
+  "before_scope": "Unmodified 0c68 source compiled as direct browser probe; real RC39 input captured without fixture geometry fabrication.",
+  "after_scope": "Current uncommitted source compiled as direct browser probe; not full public API acceptance.",
+  "observed_defect": "An in-bounds relationship shortened during its d write or a later record measurement was accepted and retained.",
+  "repair": "Read back generated paths and bind the intended layout body before geometry inspection; reject changes before padding retry or final acceptance.",
+  "normal_geometry_changed": false,
+  "conditions_per_browser": 3,
+  "browser_records": [
+    {
+      "state": "before",
+      "browser": "chromium",
+      "path": "/workspace/scratch/3c49ac5bde33/review-comment-branch/before-chromium-short-route/result.json",
+      "sha256": "14945ef5f70cdf39bd4a8886219f8a3847530463cb66d21d3957809b3f151730",
+      "results": [
+        {
+          "mode": "positive",
+          "accepted": true,
+          "trips": 0,
+          "unchanged": false,
+          "corruptRoutePresent": false,
+          "tableCount": 3
+        },
+        {
+          "mode": "route-write",
+          "accepted": true,
+          "trips": 1,
+          "unchanged": false,
+          "corruptRoutePresent": true,
+          "tableCount": 3
+        },
+        {
+          "mode": "record-measurement",
+          "accepted": true,
+          "trips": 1,
+          "unchanged": false,
+          "corruptRoutePresent": true,
+          "tableCount": 3
+        }
+      ]
+    },
+    {
+      "state": "before",
+      "browser": "webkit",
+      "path": "/workspace/scratch/3c49ac5bde33/review-comment-branch/before-webkit-short-route/result.json",
+      "sha256": "fb04d05eb8b35300c0a632b4a330930728cdda3a082378338968b0eda90fb484",
+      "results": [
+        {
+          "mode": "positive",
+          "accepted": true,
+          "trips": 0,
+          "unchanged": false,
+          "corruptRoutePresent": false,
+          "tableCount": 3
+        },
+        {
+          "mode": "route-write",
+          "accepted": true,
+          "trips": 1,
+          "unchanged": false,
+          "corruptRoutePresent": true,
+          "tableCount": 3
+        },
+        {
+          "mode": "record-measurement",
+          "accepted": true,
+          "trips": 1,
+          "unchanged": false,
+          "corruptRoutePresent": true,
+          "tableCount": 3
+        }
+      ]
+    },
+    {
+      "state": "after",
+      "browser": "chromium",
+      "path": "/workspace/scratch/3c49ac5bde33/review-comment-branch/after-chromium/result.json",
+      "sha256": "c6ed90dada19781db629dc3bf429b3e3d695d537876d6cba45ab4794ba84176d",
+      "results": [
+        {
+          "mode": "positive",
+          "accepted": true,
+          "trips": 0,
+          "unchanged": false,
+          "corruptRoutePresent": false,
+          "tableCount": 3
+        },
+        {
+          "mode": "route-write",
+          "accepted": false,
+          "trips": 1,
+          "unchanged": true,
+          "corruptRoutePresent": false,
+          "tableCount": 0
+        },
+        {
+          "mode": "record-measurement",
+          "accepted": false,
+          "trips": 1,
+          "unchanged": true,
+          "corruptRoutePresent": false,
+          "tableCount": 0
+        }
+      ]
+    },
+    {
+      "state": "after",
+      "browser": "webkit",
+      "path": "/workspace/scratch/3c49ac5bde33/review-comment-branch/after-webkit/result.json",
+      "sha256": "ee7718bfeff36edccfc97903f8c9fb59a79ac40e1e268f38fa89cbf4d763724e",
+      "results": [
+        {
+          "mode": "positive",
+          "accepted": true,
+          "trips": 0,
+          "unchanged": false,
+          "corruptRoutePresent": false,
+          "tableCount": 3
+        },
+        {
+          "mode": "route-write",
+          "accepted": false,
+          "trips": 1,
+          "unchanged": true,
+          "corruptRoutePresent": false,
+          "tableCount": 0
+        },
+        {
+          "mode": "record-measurement",
+          "accepted": false,
+          "trips": 1,
+          "unchanged": true,
+          "corruptRoutePresent": false,
+          "tableCount": 0
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "Biome targeted source file",
+      "passed": true,
+      "files": 1
+    },
+    {
+      "name": "test_er_comment_branch_receipts",
+      "passed": true,
+      "methods": 6
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "src/engines/er-comment-branch-reflow.ts",
+      "sha256": "9dc5472fc3b2bef43432065f3a1cff49414ee504c22b5f626e005b0e61e7f418"
+    },
+    {
+      "path": "tests/inspect_er_comment_branch.py",
+      "sha256": "9c5a1b91b8e3e32c62270151eb1109858c5aa52e798363ebb6daa79e180d9760"
+    },
+    {
+      "path": "scripts/rc40_er_receipts.py",
+      "sha256": "29d3002f76edd63224432fd04950c531aa6f144e3a752634a21f7fb9ad838ad7"
+    },
+    {
+      "path": "docs/er-comment-branch-fit.md",
+      "sha256": "a17475c2d0590afa785083aefa4ef36e0adf0bcdee05ef8b4dd0a3ccd131218f"
+    },
+    {
+      "path": "docs/rc40-acceptance.md",
+      "sha256": "7f0493d2895f61ce197806dd5cee3e5a36929c4ec7d36b7871f2e720c64be83b"
+    }
+  ],
+  "full_acceptance": false,
+  "source_commit_after": null,
+  "public_distribution_tested_after": false,
+  "notes": [
+    "The first scratch launch used a nonexistent baseline-dist and stopped before rendering; the valid runs use reference-rc39/dist.",
+    "An initial M0,0 replacement was correctly rejected by the existing paper budget. The retained reproduction instead shortens the actual route in place.",
+    "Committed public probes and their reader require 95 comment-branch controls per engine; root focused acceptance still needs to execute that expanded matrix."
+  ]
+}

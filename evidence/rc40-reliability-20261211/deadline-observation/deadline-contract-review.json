@@ -1,0 +1,142 @@
+{
+  "kind": "diagnostic-deadline-contract-review",
+  "schemaVersion": 1,
+  "reviewedAtUTC": "2026-12-10T23:21:28.062533+00:00",
+  "status": "one-observed-timeout-path-passed-with-limited-claim",
+  "completeAcceptance": false,
+  "acceptedStageContribution": 0,
+  "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+  "observed": {
+    "wrapperExitCode": 124,
+    "producerDurationSeconds": 5.008486196999911,
+    "actualSeparateBrowserGroupObserved": true,
+    "producerProcessIdentities": [
+      "141:370669"
+    ],
+    "separatelyGroupedBrowserIdentities": [
+      "154:370829"
+    ],
+    "ownedProcessCount": 25,
+    "ownedLiveAtWrapperExit": [],
+    "ownedLiveAfterFiveSeconds": [],
+    "observerCleanupNeeded": false,
+    "watchdogExpired": false,
+    "nativeDriverCloseSequence": [
+      "gracefully close start",
+      "forcefully close",
+      "kill",
+      "will force kill"
+    ],
+    "failureReceiptStatus": "failed",
+    "failureReceiptPassed": false,
+    "inputCount": 1653,
+    "inputsUnchanged": true,
+    "gitUnchanged": true,
+    "checks": {
+      "wrapperExit124": true,
+      "failureReceiptPreserved": true,
+      "singleProducerStep": true,
+      "singleProducerProcessObserved": true,
+      "producerDeadlinePreserved": true,
+      "nativeBrowserLaunchLogPreserved": true,
+      "actualSeparateBrowserGroupObserved": true,
+      "inputAfterPreservedAndExact": true,
+      "gitUnchanged": true,
+      "failureTracebackPreserved": true,
+      "producerResourceSamplesPreserved": true,
+      "receiptEvidenceHashesExact": true,
+      "zeroAcceptanceContribution": true,
+      "noObserverCleanupNeeded": true,
+      "ownedDescendantsTerminatedWithinObservationWindow": true,
+      "noObserverWatchdog": true
+    }
+  },
+  "staticAnalysis": {
+    "pythonDriver": "PipeTransport creates its Node child without start_new_session; it inherits the producer group.",
+    "nativeBrowser": "Playwright launchProcess uses detached:true on POSIX, creating a separate browser process group.",
+    "wrapper": "stop_process directly sends TERM then KILL only to process.pid group, waiting for the producer process rather than independently verifying detached browser groups.",
+    "nativeCleanup": "Playwright handles signals/transport close and may kill its own separate browser group. That occurred in the observed run.",
+    "pinnedFiles": {
+      "pythonTransportSHA256": "edac83a94c76c0f7cda78b58beaed30432fd43f611bb65480e52e160da54425b",
+      "nodeCoreBundleSHA256": "3258d1cf334c6afc95f22aa9c292436cb976b391e0437f1359c83b84f0cb9d66",
+      "diagnosticScriptSHA256": "7dcf5579433f0a0e7d84b530fa507ef8a877c5e4748e70d597335c01195f7bfe"
+    }
+  },
+  "conclusion": "Observed source-bound failure preservation and termination of owned live descendants in one intentional WebKit deadline. This does not prove a general detached-descendant cleanup guarantee, establish a leak, or explain the historical native crash.",
+  "documentationRecommendation": {
+    "changeRequiredForAccurateClaim": true,
+    "scope": "Replace the broad browser-descendant sentence with the precise producer-group signal scope and explicit Playwright-dependent separate-group cleanup.",
+    "proposal": {
+      "path": "results/deadline-contract-documentation-proposal.md",
+      "sha256": "5c319c679cc90e86b5c3b3fa066412dfd74e2001e004be3c65192670b5a1ad69",
+      "sizeBytes": 3453
+    },
+    "sourceEdited": false
+  },
+  "records": [
+    {
+      "path": "results/deadline-contract-webkit-observation/observation.json",
+      "sha256": "8cc65e653b39aebee7a1e19378c988968d4a85a424bc2755b1bcf6bdd1134e65",
+      "sizeBytes": 28385
+    },
+    {
+      "path": "results/deadline-contract-webkit-observation/plan.json",
+      "sha256": "7436e97eaafe55ee1995cbaaa560a4ea65b67fe7e6aa4fd1368b2d958c6d15a7",
+      "sizeBytes": 1232
+    },
+    {
+      "path": "results/deadline-contract-webkit-observation/ownership-events.jsonl",
+      "sha256": "decfab57412bd02e4c0a13c930e8b450020ee07c2bd78bb6fa59603c4844b76a",
+      "sizeBytes": 28612
+    },
+    {
+      "path": "results/deadline-contract-webkit-observation/wrapper-console.log",
+      "sha256": "5fbd7522c962c8755561b907417ad92b1f52c59006ba7400f215610222dcb7af",
+      "sizeBytes": 163
+    },
+    {
+      "path": "results/deadline-contract-webkit-observation/diagnostic/diagnostic.json",
+      "sha256": "92cd74e372db02fec416fdaeb490e51bb96eccb5bb89ffd504a04a5681db2017",
+      "sizeBytes": 5052
+    },
+    {
+      "path": "results/observe_density_deadline.py",
+      "sha256": "e0c97cfcf6f9ffec2b94663c459d7ab66387af3946cb78500340ba276d1f99ca",
+      "sizeBytes": 17595
+    },
+    {
+      "path": "results/test_observe_density_deadline.py",
+      "sha256": "10c6a417740d7e743b850783062ada2fa8fd37ecf94969b0159e5107a3831749",
+      "sizeBytes": 2839
+    },
+    {
+      "path": "results/deadline-observer-ownership-tests.log",
+      "sha256": "53318166c1932a02f5c163e43b18e004195ab88925eefd4da3a351346929e93b",
+      "sizeBytes": 811
+    }
+  ],
+  "ownershipTests": {
+    "count": 5,
+    "passed": true,
+    "browserRuns": 0
+  },
+  "limitations": [
+    "Only one real diagnostic invocation; no retry. Environment preflight itself launches its pinned environment probes.",
+    "Dedicated observer uses subreaper attribution and PID/starttime; final live states are scoped to owned observations.",
+    "No source code modified, no full acceptance or historical crash conclusion."
+  ],
+  "independentReview": {
+    "reviewer": "sequence_review",
+    "verdict": "LGTM",
+    "must": 0,
+    "should": 0,
+    "confirmed": [
+      "Both branch after phases retain 33 exact measurement records and 12 exact PNG pairs.",
+      "WebKit before differences remain explicit and separate.",
+      "All diagnostic evidence hashes and 113 journal entries match.",
+      "Observer cleanup signal count is zero; no unrelated process was signaled.",
+      "One-run observation does not establish general cleanup or historical cause."
+    ],
+    "qualification": "plan.browserRunsPerformed=0 belongs to preflight only. The real observation launched the wrapper and its producer once, in addition to the wrapper environment preflight."
+  }
+}

@@ -1,0 +1,1413 @@
+{
+  "kind": "focused-sequence-visual-review",
+  "schemaVersion": 1,
+  "createdAt": "2026-12-10T22:57:06.050476+00:00",
+  "status": "complete",
+  "reviewer": "sequence_review",
+  "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+  "candidateCoreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+  "completeAcceptance": false,
+  "acceptedStageContribution": 0,
+  "method": {
+    "imageViewer": "functions.view_image",
+    "browserLaunchedForThisReview": false,
+    "sourceEditedForThisReview": false,
+    "generatedEvidenceChanged": false,
+    "scope": "Independent inspection of existing full SVG screenshots; receipt measurements are cited separately and are not fresh measurements."
+  },
+  "selectionReason": "Cover self-message repair at planned scale 0.75 in both A4/A5 and both themes; inspect nested keyword tabs on A4/A5, a second font theme, and an unchanged six-participant A5 fallback.",
+  "receiptSnapshots": [
+    {
+      "browser": "chromium",
+      "family": "sequence-same-row-headings",
+      "path": "results/focus-1b03ebc/sequence-same-row-headings/chromium/sequence-same-row-headings-chromium.json",
+      "sha256": "ecae9ec1a8723b3cdc34a477c3a868c73f35308f61937f54df559271135dd711",
+      "producerSHA256": "817be3f1cd5162adcd3a7b36efdf486d5b9015ef7e5a718e67142cd50b2734d5",
+      "coreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+      "moduleSHA256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
+      "baselineCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "baselineModuleSHA256": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd",
+      "inputSHA256": {
+        "tests/inspect_sequence_same_row_headings.py": "817be3f1cd5162adcd3a7b36efdf486d5b9015ef7e5a718e67142cd50b2734d5",
+        "tests/browser_sequence_same_row_headings.ts": "1ca536ec39a97b98f9fd3f2551341dc4ff984846f8a88ac7b52bab5d52d78b70",
+        "tests/browser_native_readability.ts": "4ef98f9874293caeb5cf394b133b4d89a18b607900014805569443c3923e86f2",
+        "tests/browser_sequence_participants.ts": "694b3b5f604cf27020cd2660383ae86152d370267a957e2c450dac4e981d9457",
+        "scripts/sequence_same_row_contract.py": "0fd6788a2bbfcfaf953c84399c74b110832fa0d5e2f8bf500ac7c1043d996335",
+        "tests/sequence_keyword_measurement.py": "c6e20572c7085117995f588e946e9ba331c855628447b57fac4521a9e119e7af",
+        "scripts/browser_env.py": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+        "scripts/browser-lock.json": "095c0a3cd1a82d4fb15dfcc55b6a61edd4fd8557b241ba7c6db131908bf3e1e7",
+        "scripts/verify_rc24.py": "13310690eaf478d4453800cab4646a11c91e708168a70015a68eeb46d90b3254",
+        "tests/inspect_sequence_participant_wrap.py": "71680c52bca0f8094ffdfcce3c059d68192abf7003425d21a19c26db6590737b",
+        "tests/inspect_sequence_scaled_clearance.py": "46ba982d1864eedf37f80d997b22b2a7bfd94d719d5ce49b409cb95e2a054758",
+        "tests/inspect_sequence_lanes.py": "8c835fdf8fd189b37f5f74cef813b6882d8d63e01c991c91ca175830dbba8f3d",
+        "tests/inspect_sequence_density.py": "ba0887c9e828cb4c15830e29a1326c439001384e5b9ead09cea0ea5d2cb50a09",
+        "tests/inspect_native_refinements.py": "ddab4e5c17379c80fad2d752d6c822ef663f6dd1724ed6acf49ccc281d0155f5",
+        "tests/inspect_sequence_fragments.py": "bc9930867adea822b3045d20ee8726057fcdfd1f12f1eaa2ed299cde25791db5",
+        "tests/inspect_native_label_readability.py": "becd4512a31a3e0dd31520c9c898b60c667af2a572994ef5d028e3d604f984c3",
+        "tests/inspect_sequence_caption_replies.py": "ea7bf87d2a5b30d2da7b493868e4c918d7cd20445091558b6dc963ebf6ad422f",
+        "tests/inspect_sequence_self_label_clearance.py": "4e72d62619e27a6089ec62e036899357d9ef1520da6d3d154bad4f2454c2d325",
+        "tests/inspect_sequence_message_themes.py": "0e9f857b6fb2134ecb3132965510433da61e772da7dc92dd50e1f5d2488a1d21",
+        "tests/inspect_sequence_tab_padding.py": "f057a813a50a8db50a88632cdc1d757b37c31b1e8a96adf709160b5cb94cddf6",
+        "src/native-sequence-tab-clearance.ts": "51c38442c9bbe25fbc795998b3549618256bd38d88a187ba185e222f9dd258a5",
+        "src/native-paper.ts": "57216d4e2ce2ee0dc2ba6e19684fd9569d672c9636e10fbd180f7fae6d29d577",
+        "src/native-sequence-header-clearance.ts": "9845caf811748e614af976b7d719f1985569084fa507cdd2f3ad5edf77ba6d7b",
+        "scripts/sequence_keyword_geometry.py": "efa56aa91a0dc098af6566b7d9b128cd21a19686abc2d8d484dec1843b758480",
+        "scripts/sequence_tab_contract.py": "5bca8c96808c85dc5afb0b241bb0bd0e6acdde053a54b4dabed8c268190ec74b",
+        "src/native-sequence-self-heading.ts": "f7322e4f2040f93a47ece8a6ad0bf74de56c1b94f839a40ebf477bd7e7a2c0dd",
+        "src/native-sequence-caption-columns.ts": "a9e9323e011818dbb6552f9cddb8151aa687709ace5f4a0cacd7199c312a9555",
+        "src/native-sequence-self-label.ts": "08ed07468ab914996c654bc47ff3267ce70c88276aa5249e52e154e507a0160e",
+        "src/standard-diagram.ts": "3121a5c55f536cb823cd20cf785a19b0ef91619b28fa2a4cab42e9f821cb1562",
+        "src/native-label-readability.ts": "3a77a584072b2a20e489190d55dd296d1c605b85e13ebec57295f368e8c20dd8",
+        "src/native-sequence-activation.ts": "7716a18c199e1b1903c86e09d021bf53a55591ba47e53315139953b2afd357b5",
+        "src/native-sequence-caption-ink.ts": "f96200ee991cebc97baaee0194bf71292645f580446a0dd32ec3c4dfeb6de792",
+        "src/native-sequence-caption-messages.ts": "4b4f67a60dec7563faf06afb6e87c34f02979ba196e09d78896a9e22319716bc",
+        "src/native-sequence-frame-ink.ts": "003f8f272f64e690a49302809e5ff958a5af19915f308d1de719410b4088476c",
+        "src/native-sequence-height.ts": "e2ad026a4abedec48e4cda1de0dc2feb2caec26ca7c04be452266aab2530e922",
+        "src/native-sequence-identifier.ts": "745d182e4d618a8c1448ece87b298af1532a739959d7a278c42d689b1a36c663",
+        "src/native-sequence-message-clearance.ts": "65e41d89674e5da415eefb73fb9136c8cd0f89df094e51630591b3ea7675b369",
+        "src/native-sequence-participants.ts": "db9e393257708815850152938a08cc82c443ae3fe1feebd54269decca82c5d10",
+        "src/native-sequence-readability.ts": "f0bdf1307e4f781d582f6154db658e0ac17ec5f9583e05fe0c9dbcffb878f931",
+        "src/native-sequence-self-clearance.ts": "e5be52a039dd72c39aab641b234851ab612254099f9d04d5cb428ddd009e7c90",
+        "src/native-sequence-tabs.ts": "0e88c2a9b1bdcc813b437897b81c0e6ad37f6f48a17c512713ff4091f057820f",
+        "src/engines/types.ts": "3f311d60bcf94572cfcb9a5edd4f69a76904013bef0d3dc2178715f1a2d0a40a",
+        "src/layout/measure.ts": "aa9e75a57916d8ccf31f616a80c413a417f7ca37233a7bb88bbe309677caf4c3",
+        "src/layout/types.ts": "de269eee4b49bfb32cb128905b589097df70846f402346854e0e57162ffd47e8",
+        "src/theme/types.ts": "5abfff7aafa0d9b39b1df223a02d06da7f94f67eacdfeacfc85be98083e965c9",
+        "fixtures/rc37-sequence-self-cases/self-tight.mmd": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a"
+      },
+      "environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "producerReportedPassed": true
+    },
+    {
+      "browser": "chromium",
+      "family": "sequence-nested-keyword-tabs",
+      "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/sequence-nested-keyword-tabs-chromium.json",
+      "sha256": "08d8506bbc5b6265833c36986091f71b43074ef382ff200b76bf3a7b606c2a06",
+      "producerSHA256": "a67d653cd1e44bc79aeb201466b1ff775e7c7ad90124aa97329d436935363c9b",
+      "coreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+      "moduleSHA256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
+      "baselineCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "baselineModuleSHA256": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd",
+      "inputSHA256": {
+        "tests/inspect_sequence_nested_keyword_tabs.py": "a67d653cd1e44bc79aeb201466b1ff775e7c7ad90124aa97329d436935363c9b",
+        "tests/browser_sequence_keyword_tabs.ts": "78936f79f6c9c255103ef382336bf1716553cf3e57294650e9dfadf2548c5c9f",
+        "tests/browser_native_readability.ts": "4ef98f9874293caeb5cf394b133b4d89a18b607900014805569443c3923e86f2",
+        "tests/browser_sequence_participants.ts": "694b3b5f604cf27020cd2660383ae86152d370267a957e2c450dac4e981d9457",
+        "src/native-sequence-tab-clearance.ts": "51c38442c9bbe25fbc795998b3549618256bd38d88a187ba185e222f9dd258a5",
+        "src/native-sequence-participants.ts": "db9e393257708815850152938a08cc82c443ae3fe1feebd54269decca82c5d10",
+        "src/native-sequence-tabs.ts": "0e88c2a9b1bdcc813b437897b81c0e6ad37f6f48a17c512713ff4091f057820f",
+        "src/native-sequence-message-clearance.ts": "65e41d89674e5da415eefb73fb9136c8cd0f89df094e51630591b3ea7675b369",
+        "src/native-sequence-self-clearance.ts": "e5be52a039dd72c39aab641b234851ab612254099f9d04d5cb428ddd009e7c90",
+        "src/native-sequence-height.ts": "e2ad026a4abedec48e4cda1de0dc2feb2caec26ca7c04be452266aab2530e922",
+        "src/native-sequence-caption-ink.ts": "f96200ee991cebc97baaee0194bf71292645f580446a0dd32ec3c4dfeb6de792",
+        "src/standard-diagram.ts": "3121a5c55f536cb823cd20cf785a19b0ef91619b28fa2a4cab42e9f821cb1562",
+        "scripts/browser_env.py": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+        "tests/inspect_sequence_participant_wrap.py": "71680c52bca0f8094ffdfcce3c059d68192abf7003425d21a19c26db6590737b",
+        "tests/inspect_sequence_tab_padding.py": "f057a813a50a8db50a88632cdc1d757b37c31b1e8a96adf709160b5cb94cddf6",
+        "tests/sequence_keyword_measurement.py": "c6e20572c7085117995f588e946e9ba331c855628447b57fac4521a9e119e7af",
+        "scripts/sequence_keyword_geometry.py": "efa56aa91a0dc098af6566b7d9b128cd21a19686abc2d8d484dec1843b758480",
+        "scripts/sequence_tab_contract.py": "5bca8c96808c85dc5afb0b241bb0bd0e6acdde053a54b4dabed8c268190ec74b",
+        "tests/sequence_header_measurement.py": "7317e6bcdaea7ddb0caf4d0b25ea03be27d846505d41037a95e90884f5746775",
+        "scripts/sequence_header_contract.py": "38b701d8a39b05fb22973381f46ae6422237036c06e417d73d96059738e33447",
+        "src/native-sequence-header-clearance.ts": "9845caf811748e614af976b7d719f1985569084fa507cdd2f3ad5edf77ba6d7b",
+        "tests/sequence_header_controls.py": "70cf37eae08dacf331e23ae08a982fb9c7b560537b3f0a1771989999c59f6918",
+        "tests/sequence_critical_activation_measurement.py": "31587fe6d36fe1c4e9d77337e669ea159b73c073f0794b5aef1c83fe9d354eaa",
+        "scripts/sequence_critical_activation_receipts.py": "7b248eff5f223904771ff21db0014470db9703052f9bb44e5ba81e07e6dd28e1",
+        "src/native-sequence-critical-activation.ts": "b9adb2bfe67e0cea4114744b0f25c3070f5796f468aa305197cf401b9ee698b5",
+        "src/native-print.ts": "626d0e1e40858cb3c34e6cbd8c2d924c86ce98882161a37e30a7212707a6e2da",
+        "tests/inspect_sequence_lanes.py": "8c835fdf8fd189b37f5f74cef813b6882d8d63e01c991c91ca175830dbba8f3d",
+        "tests/inspect_native_refinements.py": "ddab4e5c17379c80fad2d752d6c822ef663f6dd1724ed6acf49ccc281d0155f5",
+        "tests/inspect_sequence_fragments.py": "bc9930867adea822b3045d20ee8726057fcdfd1f12f1eaa2ed299cde25791db5",
+        "tests/inspect_native_label_readability.py": "becd4512a31a3e0dd31520c9c898b60c667af2a572994ef5d028e3d604f984c3",
+        "tests/inspect_sequence_caption_replies.py": "ea7bf87d2a5b30d2da7b493868e4c918d7cd20445091558b6dc963ebf6ad422f",
+        "tests/inspect_sequence_self_label_clearance.py": "4e72d62619e27a6089ec62e036899357d9ef1520da6d3d154bad4f2454c2d325",
+        "scripts/verify_rc24.py": "13310690eaf478d4453800cab4646a11c91e708168a70015a68eeb46d90b3254",
+        "fixtures/sequence-caption-cases/seq-caption-alt-six.mmd": "66f7cc6a22a97d88693a090ffe3078d01f58701d120bdb193c66cc82ebc23328",
+        "fixtures/rc40-sequence-tab-cases/critical-wide.mmd": "8599b70936bde059636654698550238609e08757fbccca9443a5848f55f67873",
+        "fixtures/rc40-sequence-tab-cases/opt-six.mmd": "5dadb33cb68ae5a6fdda582f693ea4e91d4badf211dce17a9b3761e7909ed92c",
+        "fixtures/rc40-sequence-tab-cases/break-six.mmd": "91fbe5c1c62736ca533a1e22941d28a1c94ade3077c330548c1cfb08b58171ad",
+        "fixtures/rc40-sequence-tab-cases/par-six.mmd": "4cae11b6e8ad9c3292c6f8898cb7192813c6888112d129a4df3f28e671072f6f",
+        "fixtures/rc40-sequence-tab-cases/nested-short.mmd": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+        "fixtures/rc40-sequence-tab-cases/nested-four.mmd": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+        "fixtures/rc40-sequence-tab-cases/nested-repeated.mmd": "ee844aadde33b8e0fa6bd9cbb12355d5e1e179e3575937f851db7a597ab6ec04",
+        "fixtures/rc40-sequence-tab-cases/sibling.mmd": "bd627e761471197884aff30faf84abab97a33c53b9c624cd4de27d352e956d7e",
+        "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+        "fixtures/rc40-sequence-tab-cases/nested-triple.mmd": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+        "fixtures/sequence-caption-cases/seq-caption-critical-six.mmd": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e"
+      },
+      "environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "producerReportedPassed": true
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-same-row-headings",
+      "path": "results/focus-1b03ebc/sequence-same-row-headings/webkit/sequence-same-row-headings-webkit.json",
+      "sha256": "a9aca76487a727b19ae8dde86e6391a55ed997e3c47bcd3f80fcafb1258bbb3c",
+      "producerSHA256": "817be3f1cd5162adcd3a7b36efdf486d5b9015ef7e5a718e67142cd50b2734d5",
+      "coreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+      "moduleSHA256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
+      "baselineCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "baselineModuleSHA256": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd",
+      "inputSHA256": {
+        "tests/inspect_sequence_same_row_headings.py": "817be3f1cd5162adcd3a7b36efdf486d5b9015ef7e5a718e67142cd50b2734d5",
+        "tests/browser_sequence_same_row_headings.ts": "1ca536ec39a97b98f9fd3f2551341dc4ff984846f8a88ac7b52bab5d52d78b70",
+        "tests/browser_native_readability.ts": "4ef98f9874293caeb5cf394b133b4d89a18b607900014805569443c3923e86f2",
+        "tests/browser_sequence_participants.ts": "694b3b5f604cf27020cd2660383ae86152d370267a957e2c450dac4e981d9457",
+        "scripts/sequence_same_row_contract.py": "0fd6788a2bbfcfaf953c84399c74b110832fa0d5e2f8bf500ac7c1043d996335",
+        "tests/sequence_keyword_measurement.py": "c6e20572c7085117995f588e946e9ba331c855628447b57fac4521a9e119e7af",
+        "scripts/browser_env.py": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+        "scripts/browser-lock.json": "095c0a3cd1a82d4fb15dfcc55b6a61edd4fd8557b241ba7c6db131908bf3e1e7",
+        "scripts/verify_rc24.py": "13310690eaf478d4453800cab4646a11c91e708168a70015a68eeb46d90b3254",
+        "tests/inspect_sequence_participant_wrap.py": "71680c52bca0f8094ffdfcce3c059d68192abf7003425d21a19c26db6590737b",
+        "tests/inspect_sequence_scaled_clearance.py": "46ba982d1864eedf37f80d997b22b2a7bfd94d719d5ce49b409cb95e2a054758",
+        "tests/inspect_sequence_lanes.py": "8c835fdf8fd189b37f5f74cef813b6882d8d63e01c991c91ca175830dbba8f3d",
+        "tests/inspect_sequence_density.py": "ba0887c9e828cb4c15830e29a1326c439001384e5b9ead09cea0ea5d2cb50a09",
+        "tests/inspect_native_refinements.py": "ddab4e5c17379c80fad2d752d6c822ef663f6dd1724ed6acf49ccc281d0155f5",
+        "tests/inspect_sequence_fragments.py": "bc9930867adea822b3045d20ee8726057fcdfd1f12f1eaa2ed299cde25791db5",
+        "tests/inspect_native_label_readability.py": "becd4512a31a3e0dd31520c9c898b60c667af2a572994ef5d028e3d604f984c3",
+        "tests/inspect_sequence_caption_replies.py": "ea7bf87d2a5b30d2da7b493868e4c918d7cd20445091558b6dc963ebf6ad422f",
+        "tests/inspect_sequence_self_label_clearance.py": "4e72d62619e27a6089ec62e036899357d9ef1520da6d3d154bad4f2454c2d325",
+        "tests/inspect_sequence_message_themes.py": "0e9f857b6fb2134ecb3132965510433da61e772da7dc92dd50e1f5d2488a1d21",
+        "tests/inspect_sequence_tab_padding.py": "f057a813a50a8db50a88632cdc1d757b37c31b1e8a96adf709160b5cb94cddf6",
+        "src/native-sequence-tab-clearance.ts": "51c38442c9bbe25fbc795998b3549618256bd38d88a187ba185e222f9dd258a5",
+        "src/native-paper.ts": "57216d4e2ce2ee0dc2ba6e19684fd9569d672c9636e10fbd180f7fae6d29d577",
+        "src/native-sequence-header-clearance.ts": "9845caf811748e614af976b7d719f1985569084fa507cdd2f3ad5edf77ba6d7b",
+        "scripts/sequence_keyword_geometry.py": "efa56aa91a0dc098af6566b7d9b128cd21a19686abc2d8d484dec1843b758480",
+        "scripts/sequence_tab_contract.py": "5bca8c96808c85dc5afb0b241bb0bd0e6acdde053a54b4dabed8c268190ec74b",
+        "src/native-sequence-self-heading.ts": "f7322e4f2040f93a47ece8a6ad0bf74de56c1b94f839a40ebf477bd7e7a2c0dd",
+        "src/native-sequence-caption-columns.ts": "a9e9323e011818dbb6552f9cddb8151aa687709ace5f4a0cacd7199c312a9555",
+        "src/native-sequence-self-label.ts": "08ed07468ab914996c654bc47ff3267ce70c88276aa5249e52e154e507a0160e",
+        "src/standard-diagram.ts": "3121a5c55f536cb823cd20cf785a19b0ef91619b28fa2a4cab42e9f821cb1562",
+        "src/native-label-readability.ts": "3a77a584072b2a20e489190d55dd296d1c605b85e13ebec57295f368e8c20dd8",
+        "src/native-sequence-activation.ts": "7716a18c199e1b1903c86e09d021bf53a55591ba47e53315139953b2afd357b5",
+        "src/native-sequence-caption-ink.ts": "f96200ee991cebc97baaee0194bf71292645f580446a0dd32ec3c4dfeb6de792",
+        "src/native-sequence-caption-messages.ts": "4b4f67a60dec7563faf06afb6e87c34f02979ba196e09d78896a9e22319716bc",
+        "src/native-sequence-frame-ink.ts": "003f8f272f64e690a49302809e5ff958a5af19915f308d1de719410b4088476c",
+        "src/native-sequence-height.ts": "e2ad026a4abedec48e4cda1de0dc2feb2caec26ca7c04be452266aab2530e922",
+        "src/native-sequence-identifier.ts": "745d182e4d618a8c1448ece87b298af1532a739959d7a278c42d689b1a36c663",
+        "src/native-sequence-message-clearance.ts": "65e41d89674e5da415eefb73fb9136c8cd0f89df094e51630591b3ea7675b369",
+        "src/native-sequence-participants.ts": "db9e393257708815850152938a08cc82c443ae3fe1feebd54269decca82c5d10",
+        "src/native-sequence-readability.ts": "f0bdf1307e4f781d582f6154db658e0ac17ec5f9583e05fe0c9dbcffb878f931",
+        "src/native-sequence-self-clearance.ts": "e5be52a039dd72c39aab641b234851ab612254099f9d04d5cb428ddd009e7c90",
+        "src/native-sequence-tabs.ts": "0e88c2a9b1bdcc813b437897b81c0e6ad37f6f48a17c512713ff4091f057820f",
+        "src/engines/types.ts": "3f311d60bcf94572cfcb9a5edd4f69a76904013bef0d3dc2178715f1a2d0a40a",
+        "src/layout/measure.ts": "aa9e75a57916d8ccf31f616a80c413a417f7ca37233a7bb88bbe309677caf4c3",
+        "src/layout/types.ts": "de269eee4b49bfb32cb128905b589097df70846f402346854e0e57162ffd47e8",
+        "src/theme/types.ts": "5abfff7aafa0d9b39b1df223a02d06da7f94f67eacdfeacfc85be98083e965c9",
+        "fixtures/rc37-sequence-self-cases/self-tight.mmd": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a"
+      },
+      "environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "producerReportedPassed": true
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-nested-keyword-tabs",
+      "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/sequence-nested-keyword-tabs-webkit.json",
+      "sha256": "90a4d8157e44cfe5edeff33ba8631d4a5a21c2cfb4c5afdc82e6a1700f782c93",
+      "producerSHA256": "a67d653cd1e44bc79aeb201466b1ff775e7c7ad90124aa97329d436935363c9b",
+      "coreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+      "moduleSHA256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
+      "baselineCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "baselineModuleSHA256": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd",
+      "inputSHA256": {
+        "tests/inspect_sequence_nested_keyword_tabs.py": "a67d653cd1e44bc79aeb201466b1ff775e7c7ad90124aa97329d436935363c9b",
+        "tests/browser_sequence_keyword_tabs.ts": "78936f79f6c9c255103ef382336bf1716553cf3e57294650e9dfadf2548c5c9f",
+        "tests/browser_native_readability.ts": "4ef98f9874293caeb5cf394b133b4d89a18b607900014805569443c3923e86f2",
+        "tests/browser_sequence_participants.ts": "694b3b5f604cf27020cd2660383ae86152d370267a957e2c450dac4e981d9457",
+        "src/native-sequence-tab-clearance.ts": "51c38442c9bbe25fbc795998b3549618256bd38d88a187ba185e222f9dd258a5",
+        "src/native-sequence-participants.ts": "db9e393257708815850152938a08cc82c443ae3fe1feebd54269decca82c5d10",
+        "src/native-sequence-tabs.ts": "0e88c2a9b1bdcc813b437897b81c0e6ad37f6f48a17c512713ff4091f057820f",
+        "src/native-sequence-message-clearance.ts": "65e41d89674e5da415eefb73fb9136c8cd0f89df094e51630591b3ea7675b369",
+        "src/native-sequence-self-clearance.ts": "e5be52a039dd72c39aab641b234851ab612254099f9d04d5cb428ddd009e7c90",
+        "src/native-sequence-height.ts": "e2ad026a4abedec48e4cda1de0dc2feb2caec26ca7c04be452266aab2530e922",
+        "src/native-sequence-caption-ink.ts": "f96200ee991cebc97baaee0194bf71292645f580446a0dd32ec3c4dfeb6de792",
+        "src/standard-diagram.ts": "3121a5c55f536cb823cd20cf785a19b0ef91619b28fa2a4cab42e9f821cb1562",
+        "scripts/browser_env.py": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+        "tests/inspect_sequence_participant_wrap.py": "71680c52bca0f8094ffdfcce3c059d68192abf7003425d21a19c26db6590737b",
+        "tests/inspect_sequence_tab_padding.py": "f057a813a50a8db50a88632cdc1d757b37c31b1e8a96adf709160b5cb94cddf6",
+        "tests/sequence_keyword_measurement.py": "c6e20572c7085117995f588e946e9ba331c855628447b57fac4521a9e119e7af",
+        "scripts/sequence_keyword_geometry.py": "efa56aa91a0dc098af6566b7d9b128cd21a19686abc2d8d484dec1843b758480",
+        "scripts/sequence_tab_contract.py": "5bca8c96808c85dc5afb0b241bb0bd0e6acdde053a54b4dabed8c268190ec74b",
+        "tests/sequence_header_measurement.py": "7317e6bcdaea7ddb0caf4d0b25ea03be27d846505d41037a95e90884f5746775",
+        "scripts/sequence_header_contract.py": "38b701d8a39b05fb22973381f46ae6422237036c06e417d73d96059738e33447",
+        "src/native-sequence-header-clearance.ts": "9845caf811748e614af976b7d719f1985569084fa507cdd2f3ad5edf77ba6d7b",
+        "tests/sequence_header_controls.py": "70cf37eae08dacf331e23ae08a982fb9c7b560537b3f0a1771989999c59f6918",
+        "tests/sequence_critical_activation_measurement.py": "31587fe6d36fe1c4e9d77337e669ea159b73c073f0794b5aef1c83fe9d354eaa",
+        "scripts/sequence_critical_activation_receipts.py": "7b248eff5f223904771ff21db0014470db9703052f9bb44e5ba81e07e6dd28e1",
+        "src/native-sequence-critical-activation.ts": "b9adb2bfe67e0cea4114744b0f25c3070f5796f468aa305197cf401b9ee698b5",
+        "src/native-print.ts": "626d0e1e40858cb3c34e6cbd8c2d924c86ce98882161a37e30a7212707a6e2da",
+        "tests/inspect_sequence_lanes.py": "8c835fdf8fd189b37f5f74cef813b6882d8d63e01c991c91ca175830dbba8f3d",
+        "tests/inspect_native_refinements.py": "ddab4e5c17379c80fad2d752d6c822ef663f6dd1724ed6acf49ccc281d0155f5",
+        "tests/inspect_sequence_fragments.py": "bc9930867adea822b3045d20ee8726057fcdfd1f12f1eaa2ed299cde25791db5",
+        "tests/inspect_native_label_readability.py": "becd4512a31a3e0dd31520c9c898b60c667af2a572994ef5d028e3d604f984c3",
+        "tests/inspect_sequence_caption_replies.py": "ea7bf87d2a5b30d2da7b493868e4c918d7cd20445091558b6dc963ebf6ad422f",
+        "tests/inspect_sequence_self_label_clearance.py": "4e72d62619e27a6089ec62e036899357d9ef1520da6d3d154bad4f2454c2d325",
+        "scripts/verify_rc24.py": "13310690eaf478d4453800cab4646a11c91e708168a70015a68eeb46d90b3254",
+        "fixtures/sequence-caption-cases/seq-caption-alt-six.mmd": "66f7cc6a22a97d88693a090ffe3078d01f58701d120bdb193c66cc82ebc23328",
+        "fixtures/rc40-sequence-tab-cases/critical-wide.mmd": "8599b70936bde059636654698550238609e08757fbccca9443a5848f55f67873",
+        "fixtures/rc40-sequence-tab-cases/opt-six.mmd": "5dadb33cb68ae5a6fdda582f693ea4e91d4badf211dce17a9b3761e7909ed92c",
+        "fixtures/rc40-sequence-tab-cases/break-six.mmd": "91fbe5c1c62736ca533a1e22941d28a1c94ade3077c330548c1cfb08b58171ad",
+        "fixtures/rc40-sequence-tab-cases/par-six.mmd": "4cae11b6e8ad9c3292c6f8898cb7192813c6888112d129a4df3f28e671072f6f",
+        "fixtures/rc40-sequence-tab-cases/nested-short.mmd": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+        "fixtures/rc40-sequence-tab-cases/nested-four.mmd": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+        "fixtures/rc40-sequence-tab-cases/nested-repeated.mmd": "ee844aadde33b8e0fa6bd9cbb12355d5e1e179e3575937f851db7a597ab6ec04",
+        "fixtures/rc40-sequence-tab-cases/sibling.mmd": "bd627e761471197884aff30faf84abab97a33c53b9c624cd4de27d352e956d7e",
+        "fixtures/sequence-caption-cases/seq-caption-nested-six.mmd": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+        "fixtures/rc40-sequence-tab-cases/nested-triple.mmd": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+        "fixtures/sequence-caption-cases/seq-caption-critical-six.mmd": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e"
+      },
+      "environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "producerReportedPassed": true
+    }
+  ],
+  "cases": [
+    {
+      "browser": "chromium",
+      "family": "sequence-same-row-headings",
+      "caseId": "sumikei-A4-0.75-auto",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "currentFixtureSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "sumikei",
+        "paper": "A4",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-same-row-headings/chromium/sumikei-A4-0.75-auto-after.png",
+          "sha256": "a70243ead9a02482a1dcabee9950d1700ec89e833db7a75ff4d8338f300c57bb",
+          "receiptSHA256": "a70243ead9a02482a1dcabee9950d1700ec89e833db7a75ff4d8338f300c57bb",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "All six Japanese participant names are visible in aligned boxes; the two long InventoryTransaction self-message names remain unbroken and clear of their own activation bar. The loop keyword is enclosed."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 291.9378089904785,
+          "heightPt": 322.3125,
+          "minTextPt": 8.999990474292055,
+          "fragmentTabInsetPt": 2.2543919679054243,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/chromium/svg/sumikei-A4-0.75-auto-before.svg",
+          "svgSHA256": "23688eb5c787c9e93c5a572f9e28a1888eccfc551471d58a88c62c0b96a22d46"
+        },
+        "after": {
+          "widthPt": 291.9378089904785,
+          "heightPt": 322.3125,
+          "minTextPt": 8.999990474292055,
+          "fragmentTabInsetPt": 2.2543919679054243,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/chromium/svg/sumikei-A4-0.75-auto-after.svg",
+          "svgSHA256": "acdc2773d77ec527fc8e6a962c8f17b285e481e1cdd6d54b022327ef8b18b2bf"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "family": "sequence-same-row-headings",
+      "caseId": "sumikei-A5-0.75-auto",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "currentFixtureSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "sumikei",
+        "paper": "A5",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-same-row-headings/chromium/sumikei-A5-0.75-auto-after.png",
+          "sha256": "f3749fcfc6ffc8d4290b42509b38f2dc0a85b7733d1ebef65c38d154e9bebbbe",
+          "receiptSHA256": "f3749fcfc6ffc8d4290b42509b38f2dc0a85b7733d1ebef65c38d154e9bebbbe",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "All participant boxes share a top row and two-line names. Both long InventoryTransaction labels fit to the right of the activation bar and left of the next active column without visible ink overlap. The loop keyword and two-line condition are legible."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 331.05267333984375,
+          "heightPt": 314.4375,
+          "minTextPt": 8.999736170961217,
+          "fragmentTabInsetPt": -1.4064420269489835,
+          "fits": true,
+          "messageInkContactCount": 6,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/chromium/svg/sumikei-A5-0.75-auto-before.svg",
+          "svgSHA256": "46d83d788f000b9b04b35638fc4a7661b58f9b0e4acedaa683c2122abb808c38"
+        },
+        "after": {
+          "widthPt": 331.05267333984375,
+          "heightPt": 328.5003089904785,
+          "minTextPt": 8.999736170961217,
+          "fragmentTabInsetPt": 2.254308362150138,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/chromium/svg/sumikei-A5-0.75-auto-after.svg",
+          "svgSHA256": "b4402bbf898897b1371fcb4a0552ae82ba825e64f760b23f2c7b000ebd0f9667"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "family": "sequence-same-row-headings",
+      "caseId": "benigara-A4-0.75-auto",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "currentFixtureSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "benigara",
+        "paper": "A4",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-same-row-headings/chromium/benigara-A4-0.75-auto-after.png",
+          "sha256": "1a7f15d18b7d4db6c44deb6dc4940f2f3b5330ff845b5a5b742f1706b121c5d8",
+          "receiptSHA256": "1a7f15d18b7d4db6c44deb6dc4940f2f3b5330ff845b5a5b742f1706b121c5d8",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The six participant names remain on one text line in boxes with a common top and height. Both long self-message names, loop keyword and the condition are clear; red-brown line and text styling is coherent."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 377.2346305847168,
+          "heightPt": 301.6875915527344,
+          "minTextPt": 9.249833415470222,
+          "fragmentTabInsetPt": -1.7004140750299601,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/chromium/svg/benigara-A4-0.75-auto-before.svg",
+          "svgSHA256": "50504bf0596c18d6f3657ea8efb104a011dbaf8f21a413d7a26135577f834915"
+        },
+        "after": {
+          "widthPt": 377.2346305847168,
+          "heightPt": 301.6875915527344,
+          "minTextPt": 9.249833415470222,
+          "fragmentTabInsetPt": 2.119103060590157,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/chromium/svg/benigara-A4-0.75-auto-after.svg",
+          "svgSHA256": "c5e9bf1563ce7ef9e5b599b7ad795ab23f135d301099cd681ac35997aaf03f83"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "family": "sequence-same-row-headings",
+      "caseId": "benigara-A5-0.75-auto",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "currentFixtureSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "benigara",
+        "paper": "A5",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-same-row-headings/chromium/benigara-A5-0.75-auto-after.png",
+          "sha256": "f740f6cf6c6ee02f4d6771987901e3d5fa3c883ad9db211cbee64ce806cf7272",
+          "receiptSHA256": "f740f6cf6c6ee02f4d6771987901e3d5fa3c883ad9db211cbee64ce806cf7272",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "All six participant names use two aligned rows, with no visible clipping. The two long self-message labels are whole and clear of activation and lifelines. The loop word remains inside its tab."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 334.488188976378,
+          "heightPt": 298.78103081304573,
+          "minTextPt": 9.160561235816866,
+          "fragmentTabInsetPt": -1.7858251913108236,
+          "fits": true,
+          "messageInkContactCount": 6,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/chromium/svg/benigara-A5-0.75-auto-before.svg",
+          "svgSHA256": "41ed2e5d6f7830af14b3559037148c89c34c35a05746eae43f6a3977b2267462"
+        },
+        "after": {
+          "widthPt": 334.488188976378,
+          "heightPt": 312.96843144848526,
+          "minTextPt": 9.16059476883454,
+          "fragmentTabInsetPt": 2.139142420318076,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/chromium/svg/benigara-A5-0.75-auto-after.svg",
+          "svgSHA256": "50710655e3898adf7b745309f8d60e53b007bd2e870b9c0981a9e09ab4613f81"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-four-sumikei-A4-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "currentFixtureSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A4-auto-before.png",
+          "sha256": "4a3991c188ee556b40b1b5121ea6f9377b6d81dbf4c56be4a55c1da0dfc8d7ac",
+          "receiptSHA256": "4a3991c188ee556b40b1b5121ea6f9377b6d81dbf4c56be4a55c1da0dfc8d7ac",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A4-auto-after.png",
+          "sha256": "7baa48e0a0319320a962d9059f1c6c2aa4b9c6025c58b0f0895c830407696198",
+          "receiptSHA256": "7baa48e0a0319320a962d9059f1c6c2aa4b9c6025c58b0f0895c830407696198",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The outer loop and inner opt tab both gain visible lower space around their words. The processing/ready conditions and start/audit/verify/result/checked messages remain separated from the enlarged tabs. Actor boxes and event ordering look unchanged."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 415.5,
+          "heightPt": 357.75,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": -2.1328125,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A4-auto-before.svg",
+          "svgSHA256": "31d7c6097cd302466924748732a2a83f834d39476b9a285c1b982c04af8d48aa"
+        },
+        "after": {
+          "widthPt": 415.5,
+          "heightPt": 357.75,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": 3.0,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A4-auto-after.svg",
+          "svgSHA256": "606c1b58386b40a7d0e40fbb499eaf15f57e753669c37260eaf390a0329d09ed"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-four-sumikei-A5-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "currentFixtureSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A5-auto-before.png",
+          "sha256": "511a4e3c6da3509cf47df6e72318d6cd9b8377dada00aee7356c8c133aaf3c9c",
+          "receiptSHA256": "511a4e3c6da3509cf47df6e72318d6cd9b8377dada00aee7356c8c133aaf3c9c",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A5-auto-after.png",
+          "sha256": "39c8dbad5617e99a256bd518fcb40add12fe169d53abd14177c7a8f4ad1f6fb4",
+          "receiptSHA256": "39c8dbad5617e99a256bd518fcb40add12fe169d53abd14177c7a8f4ad1f6fb4",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The narrower four-participant layout retains readable names and complete condition/message words. Both nested tabs gain lower space; neither tab visibly covers its condition or the next message."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": -2.1328125,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A5-auto-before.svg",
+          "svgSHA256": "6428484310d22d2101d118f503e0036b16aa2d9ebe0e3d87f3da28c6e67b7a76"
+        },
+        "after": {
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": 3.0,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A5-auto-after.svg",
+          "svgSHA256": "ae256e5cf84878c5ba925be711e328f11668a3b11708b172547f81b741bd065f"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-four-benigara-A5-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "currentFixtureSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "benigara",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-four-benigara-A5-auto-before.png",
+          "sha256": "70c1ffff360e2a28dfd88b4862f9e6d5b312edfaced52530d48aab1a927151d4",
+          "receiptSHA256": "70c1ffff360e2a28dfd88b4862f9e6d5b312edfaced52530d48aab1a927151d4",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-four-benigara-A5-auto-after.png",
+          "sha256": "d03a2107ab8fcc586415dfdf8216b9d4abaa0918190b71f85cf75b05bb6e12b2",
+          "receiptSHA256": "d03a2107ab8fcc586415dfdf8216b9d4abaa0918190b71f85cf75b05bb6e12b2",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The red-brown loop and opt tabs both enlarge vertically, leaving clear space below their words. The nearby ready condition stays to the right of the opt tab; messages and enclosing frame remain readable."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 304.5,
+          "heightPt": 360.75,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": -1.95703125,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-four-benigara-A5-auto-before.svg",
+          "svgSHA256": "fc3538c8469696877a5d9b1f72d3b5ab2987ac0663be2438d941dc7628275706"
+        },
+        "after": {
+          "widthPt": 304.5,
+          "heightPt": 360.75,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": 3.0,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-four-benigara-A5-auto-after.svg",
+          "svgSHA256": "66e9757ffd572fdfc00cfec95359f5d13068288efe6703d2ac52a8d19fd44e9f"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-short-sumikei-A4-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-short.mmd",
+      "sourceSHA256": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+      "currentFixtureSHA256": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A4-auto-before.png",
+          "sha256": "8ec86841a2266f6cf823394cd4c11b609c070e0caf9a478700f57c760e67b8d7",
+          "receiptSHA256": "8ec86841a2266f6cf823394cd4c11b609c070e0caf9a478700f57c760e67b8d7",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A4-auto-after.png",
+          "sha256": "3a3a822601dcd74d649e20d399a117d44076d3377679b7228035b5daf98cc6b8",
+          "receiptSHA256": "3a3a822601dcd74d649e20d399a117d44076d3377679b7228035b5daf98cc6b8",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The six-participant layout retains the same visible positions and event ordering while loop/opt words gain lower space in their tabs. No new condition, message or arrow contact is visible."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 451.5,
+          "heightPt": 370.5,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": -2.1328125,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A4-auto-before.svg",
+          "svgSHA256": "74497b4e31b576a9819ce649dc6ce710f6dffe05f3b89b455fa6899a3ce653ea"
+        },
+        "after": {
+          "widthPt": 451.5,
+          "heightPt": 370.5,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": 3.0,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A4-auto-after.svg",
+          "svgSHA256": "8ebfcaf05a0d18742471fe9fc2e7503bd61fd09a9a2ecda7e4026dbcd311fd27"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-short-sumikei-A5-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-short.mmd",
+      "sourceSHA256": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+      "currentFixtureSHA256": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A5-auto-before.png",
+          "sha256": "5e9f6864da7aa1da57389aadd0f1f4e2fa53bcbc73d63d8b6ab6e710b7908f83",
+          "receiptSHA256": "5e9f6864da7aa1da57389aadd0f1f4e2fa53bcbc73d63d8b6ab6e710b7908f83",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A5-auto-after.png",
+          "sha256": "5e9f6864da7aa1da57389aadd0f1f4e2fa53bcbc73d63d8b6ab6e710b7908f83",
+          "receiptSHA256": "5e9f6864da7aa1da57389aadd0f1f4e2fa53bcbc73d63d8b6ab6e710b7908f83",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The protected narrower six-participant alternative appears identical before and after: Japanese actor names use two lines, the ready condition sits below opt, and all message labels remain visible. This is an unchanged fallback, not a claimed new joint repair."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 249.00137329101562,
+          "heightPt": 278.25,
+          "minTextPt": 8.999950363249095,
+          "fragmentTabInsetPt": 2.9999791800143605,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A5-auto-before.svg",
+          "svgSHA256": "ec031dbbe0df794cbaf0718bacac2489d53d1466ca111c5bb34994a6fd7b9739"
+        },
+        "after": {
+          "widthPt": 249.00137329101562,
+          "heightPt": 278.25,
+          "minTextPt": 8.999950363249095,
+          "fragmentTabInsetPt": 2.9999791800143605,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A5-auto-after.svg",
+          "svgSHA256": "1024d1166e05b508650ca5f92504976676ddf93bcaa2fab9d4b26dd92b6eca7a"
+        }
+      },
+      "protectedPngIdentityConfirmed": true
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-same-row-headings",
+      "caseId": "sumikei-A4-0.75-auto",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "currentFixtureSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "sumikei",
+        "paper": "A4",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-same-row-headings/webkit/sumikei-A4-0.75-auto-after.png",
+          "sha256": "0f867c3c3152c627ad6e7aa72e194b07f0a82588c38fc7a3599d1469845ee4b2",
+          "receiptSHA256": "0f867c3c3152c627ad6e7aa72e194b07f0a82588c38fc7a3599d1469845ee4b2",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "All six Japanese participant names are visible in aligned boxes; the two long InventoryTransaction self-message names remain unbroken and clear of their own activation bar. The loop keyword is enclosed."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 291.9378089904785,
+          "heightPt": 322.3125,
+          "minTextPt": 8.999990474292055,
+          "fragmentTabInsetPt": 2.258769333017729,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/webkit/svg/sumikei-A4-0.75-auto-before.svg",
+          "svgSHA256": "ecdddeedbce04ad03249f62460414b5e909c8c7c541d846f065c86bcb46dc657"
+        },
+        "after": {
+          "widthPt": 291.9378089904785,
+          "heightPt": 322.3125,
+          "minTextPt": 8.999990474292055,
+          "fragmentTabInsetPt": 2.258769333017729,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/webkit/svg/sumikei-A4-0.75-auto-after.svg",
+          "svgSHA256": "73ab6f833b8459477fa782cae854d5daf1836980075f0652d6e24736ae0ba76b"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-same-row-headings",
+      "caseId": "sumikei-A5-0.75-auto",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "currentFixtureSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "sumikei",
+        "paper": "A5",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-same-row-headings/webkit/sumikei-A5-0.75-auto-after.png",
+          "sha256": "a7e3d8afa02a6822566a7939460920ba30d3c2a17373991afe8e2b52b215469a",
+          "receiptSHA256": "a7e3d8afa02a6822566a7939460920ba30d3c2a17373991afe8e2b52b215469a",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "All participant boxes share a top row and two-line names. Both long InventoryTransaction labels fit to the right of the activation bar and left of the next active column without visible ink overlap. The loop keyword and two-line condition are legible."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 331.05267333984375,
+          "heightPt": 314.4375,
+          "minTextPt": 8.999736170961217,
+          "fragmentTabInsetPt": -1.4032777355671475,
+          "fits": true,
+          "messageInkContactCount": 6,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/webkit/svg/sumikei-A5-0.75-auto-before.svg",
+          "svgSHA256": "ac1f780a14862ad49349a15f3610aa28c78d2c82096823bd4332508fb8069af5"
+        },
+        "after": {
+          "widthPt": 331.05267333984375,
+          "heightPt": 328.53515625,
+          "minTextPt": 8.999736170961217,
+          "fragmentTabInsetPt": 2.251613029189459,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/webkit/svg/sumikei-A5-0.75-auto-after.svg",
+          "svgSHA256": "1e8ad78ee02b1681471020c6e7b3010a3153b500b2ab5ecd96bc113ffc4bbb7a"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-same-row-headings",
+      "caseId": "benigara-A4-0.75-auto",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "currentFixtureSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "benigara",
+        "paper": "A4",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-same-row-headings/webkit/benigara-A4-0.75-auto-after.png",
+          "sha256": "39f51e8eb15a6e2c8c97fb61428988c1498945c057a293ac84956af74c44f302",
+          "receiptSHA256": "39f51e8eb15a6e2c8c97fb61428988c1498945c057a293ac84956af74c44f302",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The six participant names remain on one text line in boxes with a common top and height. Both long self-message names, loop keyword and the condition are clear; red-brown line and text styling is coherent."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 376.0363311767578,
+          "heightPt": 301.6875915527344,
+          "minTextPt": 9.24990625930123,
+          "fragmentTabInsetPt": -1.7090456765008621,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/webkit/svg/benigara-A4-0.75-auto-before.svg",
+          "svgSHA256": "ab09a5f1b5785918bcee475cd93de38b14245ce8ab4a6fb93124373ff21fa835"
+        },
+        "after": {
+          "widthPt": 376.0363311767578,
+          "heightPt": 301.6875915527344,
+          "minTextPt": 9.24990625930123,
+          "fragmentTabInsetPt": 2.1240956504034347,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/webkit/svg/benigara-A4-0.75-auto-after.svg",
+          "svgSHA256": "3d81163d5c15cd2416e974eedc03911dfa81760bcfd207fb11d0c69379681514"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-same-row-headings",
+      "caseId": "benigara-A5-0.75-auto",
+      "sourceFile": "fixtures/rc37-sequence-self-cases/self-tight.mmd",
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "currentFixtureSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "request": {
+        "theme": "benigara",
+        "paper": "A5",
+        "plannedScale": 0.75,
+        "paperFit": "auto",
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-same-row-headings/webkit/benigara-A5-0.75-auto-after.png",
+          "sha256": "a42c74e992dd31ba8f6b6fe66076dee5c79536d03588fb125a513a300cc52354",
+          "receiptSHA256": "a42c74e992dd31ba8f6b6fe66076dee5c79536d03588fb125a513a300cc52354",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "All six participant names use two aligned rows, with no visible clipping. The two long self-message labels are whole and clear of activation and lifelines. The loop word remains inside its tab."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 334.488188976378,
+          "heightPt": 298.78103081304573,
+          "minTextPt": 9.160561235816866,
+          "fragmentTabInsetPt": -1.7882856710471517,
+          "fits": true,
+          "messageInkContactCount": 6,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/webkit/svg/benigara-A5-0.75-auto-before.svg",
+          "svgSHA256": "ebea80b8b011f719ab84a1115e4c887b09eeb20b73c7ff15a4fffd038986a1af"
+        },
+        "after": {
+          "widthPt": 334.488188976378,
+          "heightPt": 313.0028409731512,
+          "minTextPt": 9.16059476883454,
+          "fragmentTabInsetPt": 2.292352899306949,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-same-row-headings/webkit/svg/benigara-A5-0.75-auto-after.svg",
+          "svgSHA256": "8dad1089622125c631a1f0a96065894b9ba67f2fe96404e62cfc1258c74efcfb"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-four-sumikei-A4-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "currentFixtureSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A4-auto-before.png",
+          "sha256": "dcc832f4f7a0e5c732934464a1dbbd7680d10ca8808d540624b5558828fbb009",
+          "receiptSHA256": "dcc832f4f7a0e5c732934464a1dbbd7680d10ca8808d540624b5558828fbb009",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A4-auto-after.png",
+          "sha256": "d04a43dd0a4f8b9037c459426671621cacd73bade862f4ab11d3fc82ca64a934",
+          "receiptSHA256": "d04a43dd0a4f8b9037c459426671621cacd73bade862f4ab11d3fc82ca64a934",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The outer loop and inner opt tab both gain visible lower space around their words. The processing/ready conditions and start/audit/verify/result/checked messages remain separated from the enlarged tabs. Actor boxes and event ordering look unchanged."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 415.5,
+          "heightPt": 357.75,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": -2.14453125,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A4-auto-before.svg",
+          "svgSHA256": "1973cc8901d2bf4dde70fa302d041acefa2fbf9121b7bbb45d204c6865377f2c"
+        },
+        "after": {
+          "widthPt": 415.5,
+          "heightPt": 357.75,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": 3.0,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A4-auto-after.svg",
+          "svgSHA256": "8858ffc01a90f21bb5f4b3fef72330a0087e4b99f0c5436c31c3f588e6aace0b"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-four-sumikei-A5-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "currentFixtureSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A5-auto-before.png",
+          "sha256": "4f12e85445a91d282d9c73f251bcb7c04b69d2e93d969a6c2485c81e435d3592",
+          "receiptSHA256": "4f12e85445a91d282d9c73f251bcb7c04b69d2e93d969a6c2485c81e435d3592",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A5-auto-after.png",
+          "sha256": "bf8e6be426e69aea665c4a9441d96a08b867cf6db7472e6f8fca77a53a4e7b3c",
+          "receiptSHA256": "bf8e6be426e69aea665c4a9441d96a08b867cf6db7472e6f8fca77a53a4e7b3c",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The narrower four-participant layout retains readable names and complete condition/message words. Both nested tabs gain lower space; neither tab visibly covers its condition or the next message."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": -2.14453125,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A5-auto-before.svg",
+          "svgSHA256": "56f955854025e87df523a760edd9d70f59ccdfddaa894e45ec00dfb21127764e"
+        },
+        "after": {
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": 3.0,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A5-auto-after.svg",
+          "svgSHA256": "b5bd4fe42f59be3d7b843c92e788f3e7f2b76143b7ad54da0365b5cde59d8fab"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-four-benigara-A5-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-four.mmd",
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "currentFixtureSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "benigara",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-four-benigara-A5-auto-before.png",
+          "sha256": "a7436d1cb6aa9bac87b826cd7a9191ab663b53873c0d6102fee27ec64dd7fcc0",
+          "receiptSHA256": "a7436d1cb6aa9bac87b826cd7a9191ab663b53873c0d6102fee27ec64dd7fcc0",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-four-benigara-A5-auto-after.png",
+          "sha256": "7e4a398fad6bff55c70e8d9629d5346814173f08942ef74d170b326408cacd74",
+          "receiptSHA256": "7e4a398fad6bff55c70e8d9629d5346814173f08942ef74d170b326408cacd74",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The red-brown loop and opt tabs both enlarge vertically, leaving clear space below their words. The nearby ready condition stays to the right of the opt tab; messages and enclosing frame remain readable."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 304.5,
+          "heightPt": 360.75,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": -1.96875,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-four-benigara-A5-auto-before.svg",
+          "svgSHA256": "f464fcdd759e67c50494f37154c0bf35c0e9ea6326587d569703d3038ca33626"
+        },
+        "after": {
+          "widthPt": 304.5,
+          "heightPt": 360.75,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": 3.0,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-four-benigara-A5-auto-after.svg",
+          "svgSHA256": "aa4973b35b5d02677afbc1118a4d00b5da7878a39b9c66aa870290f944b6736a"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-short-sumikei-A4-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-short.mmd",
+      "sourceSHA256": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+      "currentFixtureSHA256": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+      "request": {
+        "paper": "A4",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A4-auto-before.png",
+          "sha256": "e1da02f82a8fef8833ca028abe8720563276d9bf00622a83788cbc9c5991731d",
+          "receiptSHA256": "e1da02f82a8fef8833ca028abe8720563276d9bf00622a83788cbc9c5991731d",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A4-auto-after.png",
+          "sha256": "db58b6b7ac011aa2239a2ca5fe13da8ecd4837a07c04018a85cf09a924732862",
+          "receiptSHA256": "db58b6b7ac011aa2239a2ca5fe13da8ecd4837a07c04018a85cf09a924732862",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The six-participant layout retains the same visible positions and event ordering while loop/opt words gain lower space in their tabs. No new condition, message or arrow contact is visible."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 451.5,
+          "heightPt": 370.5,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": -2.14453125,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A4-auto-before.svg",
+          "svgSHA256": "e520c1d77d07a13453076dfe265fea17b56550741450c9551d2a9f9722830e6d"
+        },
+        "after": {
+          "widthPt": 451.5,
+          "heightPt": 370.5,
+          "minTextPt": 12,
+          "fragmentTabInsetPt": 3.0,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A4-auto-after.svg",
+          "svgSHA256": "f9ca2edefe2a61eed6a5f3d71255410f1e7472dcfb7462186a9cd60e2fdafe82"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "family": "sequence-nested-keyword-tabs",
+      "caseId": "nested-short-sumikei-A5-auto",
+      "sourceFile": "fixtures/rc40-sequence-tab-cases/nested-short.mmd",
+      "sourceSHA256": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+      "currentFixtureSHA256": "e728f1aae19a10c0d5ebe89b96db25a7c9c1a90fb11e7325575c6a4c0d3c1411",
+      "request": {
+        "paper": "A5",
+        "paperFit": "auto",
+        "theme": "sumikei",
+        "plannedScale": 1,
+        "appearance": null
+      },
+      "images": [
+        {
+          "phase": "before",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A5-auto-before.png",
+          "sha256": "7107414f382c19f7ad030a6621185ed9cdd489f218032249446289ad9d8864cd",
+          "receiptSHA256": "7107414f382c19f7ad030a6621185ed9cdd489f218032249446289ad9d8864cd",
+          "viewed": true
+        },
+        {
+          "phase": "after",
+          "path": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A5-auto-after.png",
+          "sha256": "7107414f382c19f7ad030a6621185ed9cdd489f218032249446289ad9d8864cd",
+          "receiptSHA256": "7107414f382c19f7ad030a6621185ed9cdd489f218032249446289ad9d8864cd",
+          "viewed": true
+        }
+      ],
+      "visualObservations": [
+        "The protected narrower six-participant alternative appears identical before and after: Japanese actor names use two lines, the ready condition sits below opt, and all message labels remain visible. This is an unchanged fallback, not a claimed new joint repair."
+      ],
+      "visualFinding": "No new visible clipping or collision found in the selected images.",
+      "receiptMeasurementsNotFreshlyRecomputed": {
+        "before": {
+          "widthPt": 249.00137329101562,
+          "heightPt": 278.25,
+          "minTextPt": 8.999950363249095,
+          "fragmentTabInsetPt": 2.9999791800143605,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A5-auto-before.svg",
+          "svgSHA256": "fda369cfd9bf37a56adc5e420fac544677962325114970ac3a5e0e0b64531670"
+        },
+        "after": {
+          "widthPt": 249.00137329101562,
+          "heightPt": 278.25,
+          "minTextPt": 8.999950363249095,
+          "fragmentTabInsetPt": 2.9999791800143605,
+          "fits": true,
+          "messageInkContactCount": 0,
+          "captionContactCount": 0,
+          "tabEventContactCount": 0,
+          "svgPath": "results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A5-auto-after.svg",
+          "svgSHA256": "6499766dcef912eb42b190769d8e9ddc9f2a67e2934bc47509ccaeb70c81e454"
+        }
+      },
+      "protectedPngIdentityConfirmed": true
+    }
+  ],
+  "unverified": [
+    "The saved same-row family provides only after PNGs for these selected cases; before-image improvement was not visually rechecked.",
+    "Nested triple and nested-caption joint targets have saved SVGs and receipt metrics but no PNGs from this producer; they were not visually inspected here.",
+    "Fixed, explicit-padding, scale 1 and scale 1.25 controls were not visually inspected here; their verification belongs to the focused reader.",
+    "SVG screenshots show the diagram, not a complete physical paper page. Physical printing and macOS WKWebView remain unverified.",
+    "This visual review does not replace the independent receipt verifier or full release acceptance."
+  ],
+  "pending": [],
+  "findings": [],
+  "reviewedCaseCount": 18,
+  "viewedImageCount": 28,
+  "updatedAt": "2026-12-10T23:03:57.817204+00:00",
+  "completedAt": "2026-12-10T23:03:57.817204+00:00",
+  "conclusion": "No new visible clipping, word fragmentation or ink collision was found in the 18 selected cases (28 existing PNGs) across Chromium and WebKit. This is a bounded visual observation, not release acceptance.",
+  "findingCounts": {
+    "must": 0,
+    "should": 0,
+    "want": 0,
+    "nits": 0
+  }
+}

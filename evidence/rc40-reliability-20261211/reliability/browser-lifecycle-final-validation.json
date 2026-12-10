@@ -1,0 +1,14 @@
+{
+  "scope": "focused mock-based resource ownership tests; no browser acceptance",
+  "started_at_utc": "2026-12-10T22:29:01.043804+00:00",
+  "finished_at_utc": "2026-12-10T22:29:01.192003+00:00",
+  "exit_code": 0,
+  "methods": 19,
+  "source_commit_before_changes": "0c68ecfe05fd88a81358f30d7db78bda581e309e",
+  "source_files": {
+    "scripts/browser_env.py": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+    "tests/test_browser_resource_lifecycle.py": "46e4d704d5a295aa102e74fb6304ab20a5696c19e4a0c342139dcb58f674987b",
+    "docs/browser-resource-lifecycle.md": "1c201a212ac251b3aaeeb9bc20d407e4c2f04678d853d7b526371d0d4c82348a"
+  },
+  "log_sha256": "0b68510907f9ad579d241f21dd3bc6f4d64fe03da5eff6763e99122667bbc30a"
+}

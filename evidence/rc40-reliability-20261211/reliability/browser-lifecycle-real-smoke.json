@@ -1,0 +1,222 @@
+{
+  "scope": "targeted real-browser resource lifecycle smoke; intentional JavaScript error is not a native browser crash and is not release acceptance",
+  "started_at_utc": "2026-12-10T22:30:34.173423+00:00",
+  "inputs_before": {
+    "scripts/browser_env.py": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+    "dist/zugumi.js": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+    "dist/index.js": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+    "dist/beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "dist/surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+    "comparison/vendor/mermaid-12.2.0.min.js": "a8a6a6f805b074a8261a2825c86f99c8054acb3b35f50bb7e24a4f9f2c3c3b9f"
+  },
+  "runs": [
+    {
+      "engine": "chromium",
+      "scenario": "initial_render",
+      "strict_environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "started_at_utc": "2026-12-10T22:30:34.188763+00:00",
+      "finished_at_utc": "2026-12-10T22:30:35.387595+00:00",
+      "page_closed": true,
+      "browser_disconnected": true,
+      "external_requests": 0,
+      "expected_error_observed": false,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "scenario": "intentional_javascript_error",
+      "strict_environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "started_at_utc": "2026-12-10T22:30:35.387655+00:00",
+      "finished_at_utc": "2026-12-10T22:30:36.265076+00:00",
+      "page_closed": true,
+      "browser_disconnected": true,
+      "external_requests": 0,
+      "expected_error_observed": true,
+      "passed": true
+    },
+    {
+      "engine": "chromium",
+      "scenario": "fresh_render_after_error",
+      "strict_environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "started_at_utc": "2026-12-10T22:30:36.265261+00:00",
+      "finished_at_utc": "2026-12-10T22:30:37.058678+00:00",
+      "page_closed": true,
+      "browser_disconnected": true,
+      "external_requests": 0,
+      "expected_error_observed": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "scenario": "initial_render",
+      "strict_environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "started_at_utc": "2026-12-10T22:30:37.058732+00:00",
+      "finished_at_utc": "2026-12-10T22:30:38.348242+00:00",
+      "page_closed": true,
+      "browser_disconnected": true,
+      "external_requests": 0,
+      "expected_error_observed": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "scenario": "intentional_javascript_error",
+      "strict_environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "started_at_utc": "2026-12-10T22:30:38.348295+00:00",
+      "finished_at_utc": "2026-12-10T22:30:39.218650+00:00",
+      "page_closed": true,
+      "browser_disconnected": true,
+      "external_requests": 0,
+      "expected_error_observed": true,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "scenario": "fresh_render_after_error",
+      "strict_environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "started_at_utc": "2026-12-10T22:30:39.218696+00:00",
+      "finished_at_utc": "2026-12-10T22:30:40.380742+00:00",
+      "page_closed": true,
+      "browser_disconnected": true,
+      "external_requests": 0,
+      "expected_error_observed": false,
+      "passed": true
+    }
+  ],
+  "inputs_after": {
+    "scripts/browser_env.py": "4f3fcac31f448d0cc72d3f289c84c3cf539f4b779c21cd8f5d126e9b47f6180a",
+    "dist/zugumi.js": "c8568c4f26cccd5f10603c4e2f2de2a399c1e9c7481a265f66dc104081913c43",
+    "dist/index.js": "b8c87dd8894949d097996bef856a22661994ef44cb825cb9268d1ca7e20bfd8f",
+    "dist/beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+    "dist/surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+    "comparison/vendor/mermaid-12.2.0.min.js": "a8a6a6f805b074a8261a2825c86f99c8054acb3b35f50bb7e24a4f9f2c3c3b9f"
+  },
+  "passed": true,
+  "finished_at_utc": "2026-12-10T22:30:40.388164+00:00"
+}

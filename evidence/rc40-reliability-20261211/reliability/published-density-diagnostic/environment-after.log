@@ -1,0 +1,16 @@
+2026-12-10T22:47:49.373Z pw:browser <launching> /workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --disable-dev-shm-usage --font-render-hinting=none --user-data-dir=/tmp/playwright_chromiumdev_profile-uUR34D --remote-debugging-pipe --no-startup-window
+2026-12-10T22:47:49.378Z pw:browser <launched> pid=387
+2026-12-10T22:47:49.389Z pw:browser [pid=387][err] [1211/074749.388614:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T22:47:49.407Z pw:browser [pid=387][err] [1211/074749.403914:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+2026-12-10T22:47:50.035Z pw:browser [pid=387] <gracefully close start>
+2026-12-10T22:47:50.052Z pw:browser [pid=387] <process did exit: exitCode=0, signal=null>
+2026-12-10T22:47:50.052Z pw:browser [pid=387] starting temporary directories cleanup
+2026-12-10T22:47:50.055Z pw:browser [pid=387] finished temporary directories cleanup
+2026-12-10T22:47:50.056Z pw:browser [pid=387] <gracefully close end>
+2026-12-10T22:47:50.348Z pw:browser <launching> /workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/pw_run.sh --inspector-pipe --headless --no-startup-window
+2026-12-10T22:47:50.352Z pw:browser <launched> pid=461
+2026-12-10T22:47:50.898Z pw:browser [pid=461] <gracefully close start>
+2026-12-10T22:47:50.904Z pw:browser [pid=461] <process did exit: exitCode=0, signal=null>
+2026-12-10T22:47:50.905Z pw:browser [pid=461] starting temporary directories cleanup
+2026-12-10T22:47:50.905Z pw:browser [pid=461] finished temporary directories cleanup
+2026-12-10T22:47:50.905Z pw:browser [pid=461] <gracefully close end>

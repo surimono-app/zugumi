@@ -1,0 +1,897 @@
+{
+  "kind": "single-real-diagnostic-deadline-observation",
+  "schemaVersion": 1,
+  "startedAtUTC": "2026-12-10T23:19:19.157729+00:00",
+  "plan": {
+    "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+    "sourceClean": true,
+    "diagnosticScriptSHA256": "7dcf5579433f0a0e7d84b530fa507ef8a877c5e4748e70d597335c01195f7bfe",
+    "playwrightVersion": "1.62.0",
+    "playwrightPythonTransportSHA256": "edac83a94c76c0f7cda78b58beaed30432fd43f611bb65480e52e160da54425b",
+    "playwrightCoreBundleSHA256": "3258d1cf334c6afc95f22aa9c292436cb976b391e0437f1359c83b84f0cb9d66",
+    "observerScriptSHA256": "e0c97cfcf6f9ffec2b94663c459d7ab66387af3946cb78500340ba276d1f99ca",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/3c49ac5bde33/zugumi-source/scripts/diagnose_er_density.py",
+      "--browser",
+      "webkit",
+      "--previous-dist",
+      "/workspace/scratch/3c49ac5bde33/reference-rc39/dist",
+      "--output",
+      "/workspace/scratch/3c49ac5bde33/results/deadline-contract-webkit-observation/diagnostic",
+      "--target-only",
+      "--max-seconds",
+      "5.0"
+    ],
+    "engine": "webkit",
+    "producerDeadlineSeconds": 5.0,
+    "unassistedPostExitObservationSeconds": 5.0,
+    "watchdogSeconds": 240.0,
+    "pollIntervalSeconds": 0.05,
+    "browserRunsPerformed": 0,
+    "completeAcceptance": false,
+    "acceptedStageContribution": 0
+  },
+  "completeAcceptance": false,
+  "acceptedStageContribution": 0,
+  "automaticRetry": false,
+  "observationPassed": true,
+  "watchdogExpired": false,
+  "observerCleanupNeeded": false,
+  "limitation": "One observed deadline does not guarantee termination of all possible detached browser descendants or explain a historical native crash.",
+  "wrapperExitCode": 124,
+  "ownedLiveAtWrapperExit": [],
+  "survivorsAfterUnassistedWindow": [],
+  "survivorsAfterObserverCleanup": [],
+  "checks": {
+    "wrapperExit124": true,
+    "failureReceiptPreserved": true,
+    "singleProducerStep": true,
+    "singleProducerProcessObserved": true,
+    "producerDeadlinePreserved": true,
+    "nativeBrowserLaunchLogPreserved": true,
+    "actualSeparateBrowserGroupObserved": true,
+    "inputAfterPreservedAndExact": true,
+    "gitUnchanged": true,
+    "failureTracebackPreserved": true,
+    "producerResourceSamplesPreserved": true,
+    "receiptEvidenceHashesExact": true,
+    "zeroAcceptanceContribution": true,
+    "noObserverCleanupNeeded": true,
+    "ownedDescendantsTerminatedWithinObservationWindow": true,
+    "noObserverWatchdog": true
+  },
+  "diagnosticReceiptSHA256": "92cd74e372db02fec416fdaeb490e51bb96eccb5bb89ffd504a04a5681db2017",
+  "evidenceFiles": {
+    "diagnostic-error.log": {
+      "sizeBytes": 270,
+      "sha256": "f4698518447b5c6b74c2160cb027276c5545b37821962eb04220ab8af2205dd9"
+    },
+    "diagnostic.json": {
+      "sizeBytes": 5052,
+      "sha256": "92cd74e372db02fec416fdaeb490e51bb96eccb5bb89ffd504a04a5681db2017"
+    },
+    "environment-before-resources.jsonl": {
+      "sizeBytes": 3575,
+      "sha256": "528216d5de89715027a8e6493d28ead1e2df1d362f8cb7a23394d5bf58b577d9"
+    },
+    "environment-before.json": {
+      "sizeBytes": 3792,
+      "sha256": "4660b5275d5d2d491d4c4ea86981e0c69a37cc2577077019d733f68c7ebd9e1d"
+    },
+    "environment-before.log": {
+      "sizeBytes": 3327,
+      "sha256": "1e21f3ea66c5fd4e2caf0c027e6cfc87cef69b7dacc9feccaeb6fb8c872681bc"
+    },
+    "inputs-after.json": {
+      "sizeBytes": 196032,
+      "sha256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795"
+    },
+    "inputs-before.json": {
+      "sizeBytes": 196032,
+      "sha256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795"
+    },
+    "producer-resources.jsonl": {
+      "sizeBytes": 5005,
+      "sha256": "222eaecc5ba48cf6500f2394038049651d3d6f12826a3b2a2841d861911ca30e"
+    },
+    "producer.log": {
+      "sizeBytes": 1308,
+      "sha256": "2c66ceb56e1f0e0b1a761eef048213b63da683ad298a4a4a82f9a70f0a30e2cc"
+    }
+  },
+  "producerProcessIdentities": [
+    "141:370669"
+  ],
+  "nativeLoggedBrowserLaunchPids": [
+    154
+  ],
+  "separatelyGroupedBrowserIdentities": [
+    "154:370829"
+  ],
+  "ownedProcesses": [
+    {
+      "pid": 13,
+      "state": "R",
+      "ppid": 5,
+      "pgrp": 13,
+      "session": 13,
+      "starttime": 370193,
+      "command": [],
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "ownership": "spawned-wrapper",
+      "firstObservedPhase": "preparing",
+      "firstObservedAtUTC": "2026-12-10T23:19:19.158666+00:00",
+      "lastObserved": {
+        "pid": 13,
+        "state": "Z",
+        "ppid": 5,
+        "pgrp": 13,
+        "session": 13,
+        "starttime": 370193
+      },
+      "observedProcessGroups": [
+        13
+      ]
+    },
+    {
+      "pid": 22,
+      "state": "R",
+      "ppid": 13,
+      "pgrp": 22,
+      "session": 22,
+      "starttime": 370337,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import json,sys; from pathlib import Path; sys.path.insert(0, str(Path(sys.argv[1])/'scripts')); from acceptance_environment import execution_environment; Path(sys.argv[2]).write_text(json.dumps(execution_environment(),sort_keys=True,indent=2)+'\\n')",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source",
+        "/workspace/scratch/3c49ac5bde33/results/deadline-contract-webkit-observation/diagnostic/environment-before.json"
+      ],
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "ownership": "child-of-13:370193",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:20.641327+00:00",
+      "lastObserved": {
+        "pid": 22,
+        "state": "Z",
+        "ppid": 13,
+        "pgrp": 22,
+        "session": 22,
+        "starttime": 370337
+      },
+      "observedProcessGroups": [
+        22
+      ]
+    },
+    {
+      "pid": 25,
+      "state": "R",
+      "ppid": 22,
+      "pgrp": 22,
+      "session": 22,
+      "starttime": 370369,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/driver/package/cli.js",
+        "run-driver"
+      ],
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "ownership": "child-of-22:370337",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:20.945387+00:00",
+      "lastObserved": {
+        "pid": 25,
+        "state": "R",
+        "ppid": 22,
+        "pgrp": 22,
+        "session": 22,
+        "starttime": 370369
+      },
+      "observedProcessGroups": [
+        22
+      ]
+    },
+    {
+      "pid": 37,
+      "state": "D",
+      "ppid": 25,
+      "pgrp": 37,
+      "session": 37,
+      "starttime": 370427,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium",
+        "--disable-field-trial-config",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-back-forward-cache",
+        "--disable-breakpad",
+        "--disable-client-side-phishing-detection",
+        "--disable-component-extensions-with-background-pages",
+        "--disable-component-update",
+        "--no-default-browser-check",
+        "--disable-default-apps",
+        "--disable-dev-shm-usage",
+        "--disable-edgeupdater",
+        "--disable-extensions",
+        "--disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion",
+        "--enable-features=CDPScreenshotNewSurface",
+        "--allow-pre-commit-input",
+        "--disable-hang-monitor",
+        "--disable-ipc-flooding-protection",
+        "--disable-popup-blocking",
+        "--disable-prompt-on-repost",
+        "--disable-renderer-backgrounding",
+        "--disable-updater-scheduler",
+        "--force-color-profile=srgb",
+        "--metrics-recording-only",
+        "--no-first-run",
+        "--password-store=basic",
+        "--use-mock-keychain",
+        "--no-service-autorun",
+        "--export-tagged-pdf",
+        "--disable-search-engine-choice-screen",
+        "--unsafely-disable-devtools-self-xss-warnings",
+        "--edge-skip-compat-layer-relaunch",
+        "--disable-infobars",
+        "--disable-search-engine-choice-screen",
+        "--disable-sync",
+        "--enable-unsafe-swiftshader",
+        "--headless",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4",
+        "--no-sandbox",
+        "--no-sandbox",
+        "--disable-gpu",
+        "--disable-dev-shm-usage",
+        "--font-render-hinting=none",
+        "--user-data-dir=/tmp/playwright_chromiumdev_profile-ySkpEi",
+        "--remote-debugging-pipe",
+        "--no-startup-window"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium",
+      "ownership": "child-of-25:370369",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:21.504657+00:00",
+      "lastObserved": {
+        "pid": 37,
+        "state": "S",
+        "ppid": 25,
+        "pgrp": 37,
+        "session": 37,
+        "starttime": 370427
+      },
+      "observedProcessGroups": [
+        37
+      ]
+    },
+    {
+      "pid": 39,
+      "state": "R",
+      "ppid": 37,
+      "pgrp": 37,
+      "session": 37,
+      "starttime": 370432,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium",
+        "--type=zygote",
+        "--no-zygote-sandbox",
+        "--no-sandbox",
+        "--headless"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium",
+      "ownership": "child-of-37:370427",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:21.555580+00:00",
+      "lastObserved": {
+        "pid": 39,
+        "state": "Z",
+        "ppid": 5,
+        "pgrp": 37,
+        "session": 37,
+        "starttime": 370432
+      },
+      "observedProcessGroups": [
+        37
+      ],
+      "reapedWaitStatus": 0
+    },
+    {
+      "pid": 40,
+      "state": "R",
+      "ppid": 37,
+      "pgrp": 37,
+      "session": 37,
+      "starttime": 370432,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium",
+        "--type=zygote",
+        "--no-sandbox",
+        "--headless"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium",
+      "ownership": "child-of-37:370427",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:21.555682+00:00",
+      "lastObserved": {
+        "pid": 40,
+        "state": "Z",
+        "ppid": 5,
+        "pgrp": 37,
+        "session": 37,
+        "starttime": 370432
+      },
+      "observedProcessGroups": [
+        37
+      ],
+      "reapedWaitStatus": 0
+    },
+    {
+      "pid": 62,
+      "state": "S",
+      "ppid": 39,
+      "pgrp": 37,
+      "session": 37,
+      "starttime": 370435,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --disable-dev-shm-usage --disable-breakpad --headless --ozone-platform=headless --use-angle=swiftshader-webgl --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAgAACBAAAAAAAAAAAAAGAASAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,11015177399762404804,13327822867198809781,262144 --enable-features=CDPScreenshotNewSurface --disable-features=AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7,i,12189916887974722947,10857171619042219816,4 --trace-process-track-uuid=3190708988185955192"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium",
+      "ownership": "child-of-39:370432",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:21.606588+00:00",
+      "lastObserved": {
+        "pid": 62,
+        "state": "S",
+        "ppid": 39,
+        "pgrp": 37,
+        "session": 37,
+        "starttime": 370435
+      },
+      "observedProcessGroups": [
+        37
+      ]
+    },
+    {
+      "pid": 64,
+      "state": "R",
+      "ppid": 37,
+      "pgrp": 37,
+      "session": 37,
+      "starttime": 370435,
+      "command": [
+        "/proc/self/exe",
+        "--type=utility",
+        "--utility-sub-type=network.mojom.NetworkService",
+        "--lang=en-US",
+        "--service-sandbox-type=none",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--use-angle=swiftshader-webgl",
+        "--use-gl=angle",
+        "--mute-audio",
+        "--headless=old",
+        "--shared-files",
+        "--field-trial-handle=3,i,11015177399762404804,13327822867198809781,262144",
+        "--enable-features=CDPScreenshotNewSurface",
+        "--disable-features=AutoDeElevate,AvoidUnnecessaryBeforeUnloadCheckSync,BlockOriginHeaderModificationOnRedirect,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,OptimizationHints,PaintHolding,ThirdPartyStoragePartitioning,Translate,msEdgeUpdateLaunchServicesPreferredVersion,msForceBrowserSignIn",
+        "--variations-seed-version",
+        "--pseudonymization-salt-handle=7,i,12189916887974722947,10857171619042219816,4",
+        "--trace-process-track-uuid=3190708989122997041"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/chromium-tmp/chromium",
+      "ownership": "child-of-37:370427",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:21.606692+00:00",
+      "lastObserved": {
+        "pid": 64,
+        "state": "S",
+        "ppid": 37,
+        "pgrp": 37,
+        "session": 37,
+        "starttime": 370435
+      },
+      "observedProcessGroups": [
+        37
+      ]
+    },
+    {
+      "pid": 99,
+      "state": "R",
+      "ppid": 22,
+      "pgrp": 22,
+      "session": 22,
+      "starttime": 370518,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/driver/package/cli.js",
+        "run-driver"
+      ],
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "ownership": "child-of-22:370337",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:22.422295+00:00",
+      "lastObserved": {
+        "pid": 99,
+        "state": "R",
+        "ppid": 22,
+        "pgrp": 22,
+        "session": 22,
+        "starttime": 370518
+      },
+      "observedProcessGroups": [
+        22
+      ]
+    },
+    {
+      "pid": 111,
+      "state": "S",
+      "ppid": 99,
+      "pgrp": 111,
+      "session": 111,
+      "starttime": 370554,
+      "command": [
+        "bash",
+        "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/pw_run.sh",
+        "--inspector-pipe",
+        "--headless",
+        "--no-startup-window"
+      ],
+      "executable": "/usr/bin/bash",
+      "ownership": "child-of-99:370518",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:22.785749+00:00",
+      "lastObserved": {
+        "pid": 111,
+        "state": "S",
+        "ppid": 99,
+        "pgrp": 111,
+        "session": 111,
+        "starttime": 370554
+      },
+      "observedProcessGroups": [
+        111
+      ]
+    },
+    {
+      "pid": 117,
+      "state": "S",
+      "ppid": 111,
+      "pgrp": 111,
+      "session": 111,
+      "starttime": 370555,
+      "command": [
+        "/bin/sh",
+        "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/MiniBrowser",
+        "--inspector-pipe",
+        "--headless",
+        "--no-startup-window"
+      ],
+      "executable": "/usr/bin/dash",
+      "ownership": "child-of-111:370554",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:22.785935+00:00",
+      "lastObserved": {
+        "pid": 117,
+        "state": "S",
+        "ppid": 111,
+        "pgrp": 111,
+        "session": 111,
+        "starttime": 370555
+      },
+      "observedProcessGroups": [
+        111
+      ]
+    },
+    {
+      "pid": 118,
+      "state": "R",
+      "ppid": 117,
+      "pgrp": 111,
+      "session": 111,
+      "starttime": 370555,
+      "command": [],
+      "executable": null,
+      "ownership": "child-of-117:370555",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:22.786011+00:00",
+      "lastObserved": {
+        "pid": 118,
+        "state": "R",
+        "ppid": 117,
+        "pgrp": 111,
+        "session": 111,
+        "starttime": 370555
+      },
+      "observedProcessGroups": [
+        111
+      ]
+    },
+    {
+      "pid": 125,
+      "state": "R",
+      "ppid": 22,
+      "pgrp": 22,
+      "session": 22,
+      "starttime": 370565,
+      "command": [
+        "fc-match",
+        "-f",
+        "%{file}",
+        "Noto Sans CJK JP"
+      ],
+      "executable": "/usr/bin/fc-match",
+      "ownership": "child-of-22:370337",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:22.888315+00:00",
+      "lastObserved": {
+        "pid": 125,
+        "state": "R",
+        "ppid": 22,
+        "pgrp": 22,
+        "session": 22,
+        "starttime": 370565
+      },
+      "observedProcessGroups": [
+        22
+      ]
+    },
+    {
+      "pid": 128,
+      "state": "R",
+      "ppid": 22,
+      "pgrp": 22,
+      "session": 22,
+      "starttime": 370571,
+      "command": [
+        "fc-match",
+        "-f",
+        "%{family[0]}|%{index}|%{postscriptname}",
+        "Noto Serif CJK JP"
+      ],
+      "executable": "/usr/bin/fc-match",
+      "ownership": "child-of-22:370337",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:22.939634+00:00",
+      "lastObserved": {
+        "pid": 128,
+        "state": "R",
+        "ppid": 22,
+        "pgrp": 22,
+        "session": 22,
+        "starttime": 370571
+      },
+      "observedProcessGroups": [
+        22
+      ]
+    },
+    {
+      "pid": 132,
+      "state": "R",
+      "ppid": 117,
+      "pgrp": 111,
+      "session": 111,
+      "starttime": 370578,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPENetworkProcess",
+        "2",
+        "13"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPENetworkProcess",
+      "ownership": "child-of-117:370555",
+      "firstObservedPhase": "environment-before",
+      "firstObservedAtUTC": "2026-12-10T23:19:23.041874+00:00",
+      "lastObserved": {
+        "pid": 132,
+        "state": "Z",
+        "ppid": 5,
+        "pgrp": 111,
+        "session": 111,
+        "starttime": 370578
+      },
+      "observedProcessGroups": [
+        111
+      ],
+      "reapedWaitStatus": 0
+    },
+    {
+      "pid": 141,
+      "state": "R",
+      "ppid": 13,
+      "pgrp": 141,
+      "session": 141,
+      "starttime": 370669,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source/tests/inspect_er_comment_density.py",
+        "--browser",
+        "webkit",
+        "--previous-dist",
+        "/workspace/scratch/3c49ac5bde33/reference-rc39/dist",
+        "--dist",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source/dist",
+        "--output",
+        "/workspace/scratch/3c49ac5bde33/results/deadline-contract-webkit-observation/diagnostic/producer",
+        "--target-only"
+      ],
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "ownership": "child-of-13:370193",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:23.959610+00:00",
+      "lastObserved": {
+        "pid": 141,
+        "state": "Z",
+        "ppid": 13,
+        "pgrp": 141,
+        "session": 141,
+        "starttime": 370669
+      },
+      "observedProcessGroups": [
+        141
+      ]
+    },
+    {
+      "pid": 142,
+      "state": "R",
+      "ppid": 141,
+      "pgrp": 141,
+      "session": 141,
+      "starttime": 370789,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/driver/package/cli.js",
+        "run-driver"
+      ],
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "ownership": "child-of-141:370669",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:25.124191+00:00",
+      "lastObserved": {
+        "pid": 142,
+        "state": "Z",
+        "ppid": 5,
+        "pgrp": 141,
+        "session": 141,
+        "starttime": 370789
+      },
+      "observedProcessGroups": [
+        141
+      ],
+      "reapedWaitStatus": 9
+    },
+    {
+      "pid": 154,
+      "state": "S",
+      "ppid": 142,
+      "pgrp": 154,
+      "session": 154,
+      "starttime": 370829,
+      "command": [
+        "bash",
+        "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/pw_run.sh",
+        "--inspector-pipe",
+        "--headless",
+        "--no-startup-window"
+      ],
+      "executable": "/usr/bin/bash",
+      "ownership": "child-of-142:370789",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:25.535110+00:00",
+      "lastObserved": {
+        "pid": 154,
+        "state": "Z",
+        "ppid": 5,
+        "pgrp": 154,
+        "session": 154,
+        "starttime": 370829
+      },
+      "observedProcessGroups": [
+        154
+      ],
+      "reapedWaitStatus": 9
+    },
+    {
+      "pid": 160,
+      "state": "R",
+      "ppid": 154,
+      "pgrp": 154,
+      "session": 154,
+      "starttime": 370830,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/MiniBrowser",
+        "--inspector-pipe",
+        "--headless",
+        "--no-startup-window"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/MiniBrowser",
+      "ownership": "child-of-154:370829",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:25.535264+00:00",
+      "lastObserved": {
+        "pid": 160,
+        "state": "Z",
+        "ppid": 5,
+        "pgrp": 154,
+        "session": 154,
+        "starttime": 370830
+      },
+      "observedProcessGroups": [
+        154
+      ],
+      "reapedWaitStatus": 9
+    },
+    {
+      "pid": 170,
+      "state": "R",
+      "ppid": 141,
+      "pgrp": 141,
+      "session": 141,
+      "starttime": 370846,
+      "command": [
+        "fc-match",
+        "-f",
+        "%{file}",
+        "Noto Serif CJK JP"
+      ],
+      "executable": "/usr/bin/fc-match",
+      "ownership": "child-of-141:370669",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:25.688345+00:00",
+      "lastObserved": {
+        "pid": 170,
+        "state": "R",
+        "ppid": 141,
+        "pgrp": 141,
+        "session": 141,
+        "starttime": 370846
+      },
+      "observedProcessGroups": [
+        141
+      ]
+    },
+    {
+      "pid": 175,
+      "state": "R",
+      "ppid": 160,
+      "pgrp": 154,
+      "session": 154,
+      "starttime": 370853,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPENetworkProcess",
+        "2",
+        "14"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPENetworkProcess",
+      "ownership": "child-of-160:370830",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:25.790783+00:00",
+      "lastObserved": {
+        "pid": 175,
+        "state": "Z",
+        "ppid": 5,
+        "pgrp": 154,
+        "session": 154,
+        "starttime": 370853
+      },
+      "observedProcessGroups": [
+        154
+      ],
+      "reapedWaitStatus": 9
+    },
+    {
+      "pid": 177,
+      "state": "R",
+      "ppid": 160,
+      "pgrp": 154,
+      "session": 154,
+      "starttime": 370855,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPEWebProcess",
+        "4",
+        "20"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPEWebProcess",
+      "ownership": "child-of-160:370830",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:25.790947+00:00",
+      "lastObserved": {
+        "pid": 177,
+        "state": "S",
+        "ppid": 160,
+        "pgrp": 154,
+        "session": 154,
+        "starttime": 370855
+      },
+      "observedProcessGroups": [
+        154
+      ]
+    },
+    {
+      "pid": 239,
+      "state": "R",
+      "ppid": 160,
+      "pgrp": 154,
+      "session": 154,
+      "starttime": 371121,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPEWebProcess",
+        "6",
+        "28"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPEWebProcess",
+      "ownership": "child-of-160:370830",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:28.463290+00:00",
+      "lastObserved": {
+        "pid": 239,
+        "state": "S",
+        "ppid": 160,
+        "pgrp": 154,
+        "session": 154,
+        "starttime": 371121
+      },
+      "observedProcessGroups": [
+        154
+      ]
+    },
+    {
+      "pid": 283,
+      "state": "R",
+      "ppid": 160,
+      "pgrp": 154,
+      "session": 154,
+      "starttime": 371159,
+      "command": [
+        "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPEWebProcess",
+        "8",
+        "24"
+      ],
+      "executable": "/workspace/scratch/3c49ac5bde33/toolchain/browsers/webkit-2336/minibrowser-wpe/bin/WPEWebProcess",
+      "ownership": "child-of-160:370830",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:28.826238+00:00",
+      "lastObserved": {
+        "pid": 283,
+        "state": "Z",
+        "ppid": 5,
+        "pgrp": 154,
+        "session": 154,
+        "starttime": 371159
+      },
+      "observedProcessGroups": [
+        154
+      ],
+      "reapedWaitStatus": 9
+    },
+    {
+      "pid": 316,
+      "state": "R",
+      "ppid": 13,
+      "pgrp": 13,
+      "session": 13,
+      "starttime": 371180,
+      "command": [],
+      "executable": null,
+      "ownership": "child-of-13:370193",
+      "firstObservedPhase": "producer",
+      "firstObservedAtUTC": "2026-12-10T23:19:29.034114+00:00",
+      "lastObserved": {
+        "pid": 316,
+        "state": "R",
+        "ppid": 13,
+        "pgrp": 13,
+        "session": 13,
+        "starttime": 371180
+      },
+      "observedProcessGroups": [
+        13
+      ]
+    }
+  ],
+  "ownershipEventCount": 113,
+  "remainingOwnedLiveProcesses": [],
+  "finishedAtUTC": "2026-12-10T23:19:34.152555+00:00",
+  "durationSeconds": 14.994874186000288
+}

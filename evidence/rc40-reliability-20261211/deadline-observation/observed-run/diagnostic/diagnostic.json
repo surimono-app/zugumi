@@ -1,0 +1,121 @@
+{
+  "kind": "er-density-execution-diagnostic",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-10T23:19:19.238916+00:00",
+  "status": "failed",
+  "passed": false,
+  "completeAcceptance": false,
+  "acceptedStageContribution": 0,
+  "browser": "webkit",
+  "targetOnly": true,
+  "steps": [
+    {
+      "label": "environment-before",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import json,sys; from pathlib import Path; sys.path.insert(0, str(Path(sys.argv[1])/'scripts')); from acceptance_environment import execution_environment; Path(sys.argv[2]).write_text(json.dumps(execution_environment(),sort_keys=True,indent=2)+'\\n')",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source",
+        "/workspace/scratch/3c49ac5bde33/results/deadline-contract-webkit-observation/diagnostic/environment-before.json"
+      ],
+      "status": "passed",
+      "startedAt": "2026-12-10T23:19:20.597979+00:00",
+      "finishedAt": "2026-12-10T23:19:23.916771+00:00",
+      "durationSeconds": 3.318781501000103,
+      "exitCode": 0,
+      "processReturnCode": 0,
+      "terminationReason": null,
+      "logFile": "environment-before.log",
+      "logSHA256": "1e21f3ea66c5fd4e2caf0c027e6cfc87cef69b7dacc9feccaeb6fb8c872681bc",
+      "resourceFile": "environment-before-resources.jsonl",
+      "resourceSHA256": "528216d5de89715027a8e6493d28ead1e2df1d362f8cb7a23394d5bf58b577d9"
+    },
+    {
+      "label": "producer",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source/tests/inspect_er_comment_density.py",
+        "--browser",
+        "webkit",
+        "--previous-dist",
+        "/workspace/scratch/3c49ac5bde33/reference-rc39/dist",
+        "--dist",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source/dist",
+        "--output",
+        "/workspace/scratch/3c49ac5bde33/results/deadline-contract-webkit-observation/diagnostic/producer",
+        "--target-only"
+      ],
+      "status": "failed",
+      "startedAt": "2026-12-10T23:19:23.922101+00:00",
+      "finishedAt": "2026-12-10T23:19:28.930593+00:00",
+      "durationSeconds": 5.008486196999911,
+      "exitCode": 124,
+      "processReturnCode": -15,
+      "terminationReason": "diagnostic-deadline",
+      "logFile": "producer.log",
+      "logSHA256": "2c66ceb56e1f0e0b1a761eef048213b63da683ad298a4a4a82f9a70f0a30e2cc",
+      "resourceFile": "producer-resources.jsonl",
+      "resourceSHA256": "222eaecc5ba48cf6500f2394038049651d3d6f12826a3b2a2841d861911ca30e"
+    }
+  ],
+  "inputsUnchanged": true,
+  "environmentUnchanged": null,
+  "gitUnchanged": true,
+  "scope": "One standalone diagnostic. No acceptance prefix, automatic retry or failure-cause inference.",
+  "source": {
+    "head": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+    "tree": "77ca4744b5861126e82857155be0e3c014e2824f",
+    "clean": true,
+    "changedEntries": 0,
+    "statusSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification": "HEAD identifies exact diagnostic source only when clean; input hashes always bind the actual measured files."
+  },
+  "inputCount": 1653,
+  "inputIdentitySHA256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795",
+  "activePhase": null,
+  "error": "RuntimeError: producer failed with exit code 124",
+  "tracebackFile": "diagnostic-error.log",
+  "sourceAfter": {
+    "head": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+    "tree": "77ca4744b5861126e82857155be0e3c014e2824f",
+    "clean": true,
+    "changedEntries": 0,
+    "statusSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification": "HEAD identifies exact diagnostic source only when clean; input hashes always bind the actual measured files."
+  },
+  "evidenceFiles": {
+    "diagnostic-error.log": {
+      "bytes": 270,
+      "sha256": "f4698518447b5c6b74c2160cb027276c5545b37821962eb04220ab8af2205dd9"
+    },
+    "environment-before-resources.jsonl": {
+      "bytes": 3575,
+      "sha256": "528216d5de89715027a8e6493d28ead1e2df1d362f8cb7a23394d5bf58b577d9"
+    },
+    "environment-before.json": {
+      "bytes": 3792,
+      "sha256": "4660b5275d5d2d491d4c4ea86981e0c69a37cc2577077019d733f68c7ebd9e1d"
+    },
+    "environment-before.log": {
+      "bytes": 3327,
+      "sha256": "1e21f3ea66c5fd4e2caf0c027e6cfc87cef69b7dacc9feccaeb6fb8c872681bc"
+    },
+    "inputs-after.json": {
+      "bytes": 196032,
+      "sha256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795"
+    },
+    "inputs-before.json": {
+      "bytes": 196032,
+      "sha256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795"
+    },
+    "producer-resources.jsonl": {
+      "bytes": 5005,
+      "sha256": "222eaecc5ba48cf6500f2394038049651d3d6f12826a3b2a2841d861911ca30e"
+    },
+    "producer.log": {
+      "bytes": 1308,
+      "sha256": "2c66ceb56e1f0e0b1a761eef048213b63da683ad298a4a4a82f9a70f0a30e2cc"
+    }
+  },
+  "finishedAt": "2026-12-10T23:19:29.038035+00:00"
+}

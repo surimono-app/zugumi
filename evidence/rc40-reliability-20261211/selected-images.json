@@ -1,0 +1,465 @@
+{
+  "kind": "zugumi-selected-representative-image-files",
+  "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+  "scope": "Saved PNGs actually reviewed in the accompanying visual records and their corresponding source SVGs. This is not the complete raw focus or final PDF evidence.",
+  "pngCount": 44,
+  "svgCount": 44,
+  "files": {
+    "selected-images/er-comment-density/chromium/reduced-A4-before.png": {
+      "source": "er-comment-density/chromium/reduced-A4-before.png",
+      "sha256": "e78b681fbc3efb0410b712b6833dad8c17a09c6fbf415698427eedd1795782f0",
+      "bytes": 33168
+    },
+    "selected-images/er-comment-density/chromium/svg/reduced-A4-before.svg": {
+      "source": "er-comment-density/chromium/svg/reduced-A4-before.svg",
+      "sha256": "879a71fcce5565048cfc6073e07d4c2c06918957d7a25ad661c787f262a7867d",
+      "bytes": 30616
+    },
+    "selected-images/er-comment-density/chromium/reduced-A4-after.png": {
+      "source": "er-comment-density/chromium/reduced-A4-after.png",
+      "sha256": "e78b681fbc3efb0410b712b6833dad8c17a09c6fbf415698427eedd1795782f0",
+      "bytes": 33168
+    },
+    "selected-images/er-comment-density/chromium/svg/reduced-A4-after.svg": {
+      "source": "er-comment-density/chromium/svg/reduced-A4-after.svg",
+      "sha256": "44f79cccdcf033aee72078ca415f683678b43127c41db916cb936bbfeb6721e8",
+      "bytes": 30616
+    },
+    "selected-images/er-comment-density/chromium/reduced-A5-before.png": {
+      "source": "er-comment-density/chromium/reduced-A5-before.png",
+      "sha256": "5cf7665fa54d6b35852bfd79387faf53807f627381c1edb51d8bd9ee833f1fc9",
+      "bytes": 29602
+    },
+    "selected-images/er-comment-density/chromium/svg/reduced-A5-before.svg": {
+      "source": "er-comment-density/chromium/svg/reduced-A5-before.svg",
+      "sha256": "01a026b454f4f774628cafa405a66014de0691ea528d9da7e4ca5c0305600cfd",
+      "bytes": 30898
+    },
+    "selected-images/er-comment-density/chromium/reduced-A5-after.png": {
+      "source": "er-comment-density/chromium/reduced-A5-after.png",
+      "sha256": "f040cd6e6edb8ac9cb47222857af418eb74b2aa20d73a433ac087aff279c5d3e",
+      "bytes": 29123
+    },
+    "selected-images/er-comment-density/chromium/svg/reduced-A5-after.svg": {
+      "source": "er-comment-density/chromium/svg/reduced-A5-after.svg",
+      "sha256": "34bd33c03a075d8867ae2518e237a9b18e7eeadc6bbcb3645a89fbe9cdf5cea0",
+      "bytes": 30102
+    },
+    "selected-images/er-comment-density/webkit/reduced-A4-before.png": {
+      "source": "er-comment-density/webkit/reduced-A4-before.png",
+      "sha256": "1ecc9b84d19b0ae91d6e472668e95ca25a726a616ea87bf96601db54d900e06c",
+      "bytes": 40291
+    },
+    "selected-images/er-comment-density/webkit/svg/reduced-A4-before.svg": {
+      "source": "er-comment-density/webkit/svg/reduced-A4-before.svg",
+      "sha256": "808df7680efccdaf6466f8a8748488953b14fd053d318d2905c6ff415ccec103",
+      "bytes": 34304
+    },
+    "selected-images/er-comment-density/webkit/reduced-A4-after.png": {
+      "source": "er-comment-density/webkit/reduced-A4-after.png",
+      "sha256": "1ecc9b84d19b0ae91d6e472668e95ca25a726a616ea87bf96601db54d900e06c",
+      "bytes": 40291
+    },
+    "selected-images/er-comment-density/webkit/svg/reduced-A4-after.svg": {
+      "source": "er-comment-density/webkit/svg/reduced-A4-after.svg",
+      "sha256": "237b443b9b5442f7ef2229d1a3e4824c78caa717d3bc017b8ea22a8816f06701",
+      "bytes": 34304
+    },
+    "selected-images/er-comment-density/webkit/reduced-A5-before.png": {
+      "source": "er-comment-density/webkit/reduced-A5-before.png",
+      "sha256": "7a8bf74599dc37304c8a4f815740d0e345fc32143d2f7a4a2bda702fe0eb76e4",
+      "bytes": 37084
+    },
+    "selected-images/er-comment-density/webkit/svg/reduced-A5-before.svg": {
+      "source": "er-comment-density/webkit/svg/reduced-A5-before.svg",
+      "sha256": "0dc0e1b63e677c8866f33e10e2e8e9ddc1a34002b2f0b0dcaecc8b61f5be1814",
+      "bytes": 37228
+    },
+    "selected-images/er-comment-density/webkit/reduced-A5-after.png": {
+      "source": "er-comment-density/webkit/reduced-A5-after.png",
+      "sha256": "2581a12e54c5c85933fed3fbabd4807da966ac21b2fdb4436643e59894e612b3",
+      "bytes": 35621
+    },
+    "selected-images/er-comment-density/webkit/svg/reduced-A5-after.svg": {
+      "source": "er-comment-density/webkit/svg/reduced-A5-after.svg",
+      "sha256": "f1884c99aab0e54a46e16a3e0c28cec11afe47a19c5f893963ad20d7708acb20",
+      "bytes": 36631
+    },
+    "selected-images/sequence-same-row-headings/chromium/sumikei-A4-0.75-auto-after.png": {
+      "source": "sequence-same-row-headings/chromium/sumikei-A4-0.75-auto-after.png",
+      "sha256": "a70243ead9a02482a1dcabee9950d1700ec89e833db7a75ff4d8338f300c57bb",
+      "bytes": 23810
+    },
+    "selected-images/sequence-same-row-headings/chromium/svg/sumikei-A4-0.75-auto-after.svg": {
+      "source": "sequence-same-row-headings/chromium/svg/sumikei-A4-0.75-auto-after.svg",
+      "sha256": "acdc2773d77ec527fc8e6a962c8f17b285e481e1cdd6d54b022327ef8b18b2bf",
+      "bytes": 32145
+    },
+    "selected-images/sequence-same-row-headings/chromium/sumikei-A5-0.75-auto-after.png": {
+      "source": "sequence-same-row-headings/chromium/sumikei-A5-0.75-auto-after.png",
+      "sha256": "f3749fcfc6ffc8d4290b42509b38f2dc0a85b7733d1ebef65c38d154e9bebbbe",
+      "bytes": 23102
+    },
+    "selected-images/sequence-same-row-headings/chromium/svg/sumikei-A5-0.75-auto-after.svg": {
+      "source": "sequence-same-row-headings/chromium/svg/sumikei-A5-0.75-auto-after.svg",
+      "sha256": "b4402bbf898897b1371fcb4a0552ae82ba825e64f760b23f2c7b000ebd0f9667",
+      "bytes": 31259
+    },
+    "selected-images/sequence-same-row-headings/chromium/benigara-A4-0.75-auto-after.png": {
+      "source": "sequence-same-row-headings/chromium/benigara-A4-0.75-auto-after.png",
+      "sha256": "1a7f15d18b7d4db6c44deb6dc4940f2f3b5330ff845b5a5b742f1706b121c5d8",
+      "bytes": 25121
+    },
+    "selected-images/sequence-same-row-headings/chromium/svg/benigara-A4-0.75-auto-after.svg": {
+      "source": "sequence-same-row-headings/chromium/svg/benigara-A4-0.75-auto-after.svg",
+      "sha256": "c5e9bf1563ce7ef9e5b599b7ad795ab23f135d301099cd681ac35997aaf03f83",
+      "bytes": 31435
+    },
+    "selected-images/sequence-same-row-headings/chromium/benigara-A5-0.75-auto-after.png": {
+      "source": "sequence-same-row-headings/chromium/benigara-A5-0.75-auto-after.png",
+      "sha256": "f740f6cf6c6ee02f4d6771987901e3d5fa3c883ad9db211cbee64ce806cf7272",
+      "bytes": 28353
+    },
+    "selected-images/sequence-same-row-headings/chromium/svg/benigara-A5-0.75-auto-after.svg": {
+      "source": "sequence-same-row-headings/chromium/svg/benigara-A5-0.75-auto-after.svg",
+      "sha256": "50710655e3898adf7b745309f8d60e53b007bd2e870b9c0981a9e09ab4613f81",
+      "bytes": 33728
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A4-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A4-auto-before.png",
+      "sha256": "4a3991c188ee556b40b1b5121ea6f9377b6d81dbf4c56be4a55c1da0dfc8d7ac",
+      "bytes": 18085
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A4-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A4-auto-before.svg",
+      "sha256": "31d7c6097cd302466924748732a2a83f834d39476b9a285c1b982c04af8d48aa",
+      "bytes": 26470
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A4-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A4-auto-after.png",
+      "sha256": "7baa48e0a0319320a962d9059f1c6c2aa4b9c6025c58b0f0895c830407696198",
+      "bytes": 18180
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A4-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A4-auto-after.svg",
+      "sha256": "606c1b58386b40a7d0e40fbb499eaf15f57e753669c37260eaf390a0329d09ed",
+      "bytes": 26526
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A5-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A5-auto-before.png",
+      "sha256": "511a4e3c6da3509cf47df6e72318d6cd9b8377dada00aee7356c8c133aaf3c9c",
+      "bytes": 17676
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A5-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A5-auto-before.svg",
+      "sha256": "6428484310d22d2101d118f503e0036b16aa2d9ebe0e3d87f3da28c6e67b7a76",
+      "bytes": 26537
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A5-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-four-sumikei-A5-auto-after.png",
+      "sha256": "39c8dbad5617e99a256bd518fcb40add12fe169d53abd14177c7a8f4ad1f6fb4",
+      "bytes": 17765
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A5-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-four-sumikei-A5-auto-after.svg",
+      "sha256": "ae256e5cf84878c5ba925be711e328f11668a3b11708b172547f81b741bd065f",
+      "bytes": 26593
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-four-benigara-A5-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-four-benigara-A5-auto-before.png",
+      "sha256": "70c1ffff360e2a28dfd88b4862f9e6d5b312edfaced52530d48aab1a927151d4",
+      "bytes": 19997
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-four-benigara-A5-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-four-benigara-A5-auto-before.svg",
+      "sha256": "fc3538c8469696877a5d9b1f72d3b5ab2987ac0663be2438d941dc7628275706",
+      "bytes": 27881
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-four-benigara-A5-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-four-benigara-A5-auto-after.png",
+      "sha256": "d03a2107ab8fcc586415dfdf8216b9d4abaa0918190b71f85cf75b05bb6e12b2",
+      "bytes": 20038
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-four-benigara-A5-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-four-benigara-A5-auto-after.svg",
+      "sha256": "66e9757ffd572fdfc00cfec95359f5d13068288efe6703d2ac52a8d19fd44e9f",
+      "bytes": 27917
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A4-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A4-auto-before.png",
+      "sha256": "8ec86841a2266f6cf823394cd4c11b609c070e0caf9a478700f57c760e67b8d7",
+      "bytes": 20787
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A4-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A4-auto-before.svg",
+      "sha256": "74497b4e31b576a9819ce649dc6ce710f6dffe05f3b89b455fa6899a3ce653ea",
+      "bytes": 28475
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A4-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A4-auto-after.png",
+      "sha256": "3a3a822601dcd74d649e20d399a117d44076d3377679b7228035b5daf98cc6b8",
+      "bytes": 20879
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A4-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A4-auto-after.svg",
+      "sha256": "8ebfcaf05a0d18742471fe9fc2e7503bd61fd09a9a2ecda7e4026dbcd311fd27",
+      "bytes": 28531
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A5-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A5-auto-before.png",
+      "sha256": "5e9f6864da7aa1da57389aadd0f1f4e2fa53bcbc73d63d8b6ab6e710b7908f83",
+      "bytes": 15307
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A5-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A5-auto-before.svg",
+      "sha256": "ec031dbbe0df794cbaf0718bacac2489d53d1466ca111c5bb34994a6fd7b9739",
+      "bytes": 33213
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A5-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/chromium/nested-short-sumikei-A5-auto-after.png",
+      "sha256": "5e9f6864da7aa1da57389aadd0f1f4e2fa53bcbc73d63d8b6ab6e710b7908f83",
+      "bytes": 15307
+    },
+    "selected-images/sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A5-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/chromium/svg/nested-short-sumikei-A5-auto-after.svg",
+      "sha256": "1024d1166e05b508650ca5f92504976676ddf93bcaa2fab9d4b26dd92b6eca7a",
+      "bytes": 33213
+    },
+    "selected-images/sequence-same-row-headings/webkit/sumikei-A4-0.75-auto-after.png": {
+      "source": "sequence-same-row-headings/webkit/sumikei-A4-0.75-auto-after.png",
+      "sha256": "0f867c3c3152c627ad6e7aa72e194b07f0a82588c38fc7a3599d1469845ee4b2",
+      "bytes": 28322
+    },
+    "selected-images/sequence-same-row-headings/webkit/svg/sumikei-A4-0.75-auto-after.svg": {
+      "source": "sequence-same-row-headings/webkit/svg/sumikei-A4-0.75-auto-after.svg",
+      "sha256": "73ab6f833b8459477fa782cae854d5daf1836980075f0652d6e24736ae0ba76b",
+      "bytes": 35283
+    },
+    "selected-images/sequence-same-row-headings/webkit/sumikei-A5-0.75-auto-after.png": {
+      "source": "sequence-same-row-headings/webkit/sumikei-A5-0.75-auto-after.png",
+      "sha256": "a7e3d8afa02a6822566a7939460920ba30d3c2a17373991afe8e2b52b215469a",
+      "bytes": 28448
+    },
+    "selected-images/sequence-same-row-headings/webkit/svg/sumikei-A5-0.75-auto-after.svg": {
+      "source": "sequence-same-row-headings/webkit/svg/sumikei-A5-0.75-auto-after.svg",
+      "sha256": "1e8ad78ee02b1681471020c6e7b3010a3153b500b2ab5ecd96bc113ffc4bbb7a",
+      "bytes": 34003
+    },
+    "selected-images/sequence-same-row-headings/webkit/benigara-A4-0.75-auto-after.png": {
+      "source": "sequence-same-row-headings/webkit/benigara-A4-0.75-auto-after.png",
+      "sha256": "39f51e8eb15a6e2c8c97fb61428988c1498945c057a293ac84956af74c44f302",
+      "bytes": 30454
+    },
+    "selected-images/sequence-same-row-headings/webkit/svg/benigara-A4-0.75-auto-after.svg": {
+      "source": "sequence-same-row-headings/webkit/svg/benigara-A4-0.75-auto-after.svg",
+      "sha256": "3d81163d5c15cd2416e974eedc03911dfa81760bcfd207fb11d0c69379681514",
+      "bytes": 33576
+    },
+    "selected-images/sequence-same-row-headings/webkit/benigara-A5-0.75-auto-after.png": {
+      "source": "sequence-same-row-headings/webkit/benigara-A5-0.75-auto-after.png",
+      "sha256": "a42c74e992dd31ba8f6b6fe66076dee5c79536d03588fb125a513a300cc52354",
+      "bytes": 34565
+    },
+    "selected-images/sequence-same-row-headings/webkit/svg/benigara-A5-0.75-auto-after.svg": {
+      "source": "sequence-same-row-headings/webkit/svg/benigara-A5-0.75-auto-after.svg",
+      "sha256": "8dad1089622125c631a1f0a96065894b9ba67f2fe96404e62cfc1258c74efcfb",
+      "bytes": 36515
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A4-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A4-auto-before.png",
+      "sha256": "dcc832f4f7a0e5c732934464a1dbbd7680d10ca8808d540624b5558828fbb009",
+      "bytes": 22232
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A4-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A4-auto-before.svg",
+      "sha256": "1973cc8901d2bf4dde70fa302d041acefa2fbf9121b7bbb45d204c6865377f2c",
+      "bytes": 28816
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A4-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A4-auto-after.png",
+      "sha256": "d04a43dd0a4f8b9037c459426671621cacd73bade862f4ab11d3fc82ca64a934",
+      "bytes": 22494
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A4-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A4-auto-after.svg",
+      "sha256": "8858ffc01a90f21bb5f4b3fef72330a0087e4b99f0c5436c31c3f588e6aace0b",
+      "bytes": 28912
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A5-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A5-auto-before.png",
+      "sha256": "4f12e85445a91d282d9c73f251bcb7c04b69d2e93d969a6c2485c81e435d3592",
+      "bytes": 22029
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A5-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A5-auto-before.svg",
+      "sha256": "56f955854025e87df523a760edd9d70f59ccdfddaa894e45ec00dfb21127764e",
+      "bytes": 28897
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A5-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-four-sumikei-A5-auto-after.png",
+      "sha256": "bf8e6be426e69aea665c4a9441d96a08b867cf6db7472e6f8fca77a53a4e7b3c",
+      "bytes": 22212
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A5-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-four-sumikei-A5-auto-after.svg",
+      "sha256": "b5bd4fe42f59be3d7b843c92e788f3e7f2b76143b7ad54da0365b5cde59d8fab",
+      "bytes": 28993
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-four-benigara-A5-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-four-benigara-A5-auto-before.png",
+      "sha256": "a7436d1cb6aa9bac87b826cd7a9191ab663b53873c0d6102fee27ec64dd7fcc0",
+      "bytes": 24532
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-four-benigara-A5-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-four-benigara-A5-auto-before.svg",
+      "sha256": "f464fcdd759e67c50494f37154c0bf35c0e9ea6326587d569703d3038ca33626",
+      "bytes": 30181
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-four-benigara-A5-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-four-benigara-A5-auto-after.png",
+      "sha256": "7e4a398fad6bff55c70e8d9629d5346814173f08942ef74d170b326408cacd74",
+      "bytes": 24581
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-four-benigara-A5-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-four-benigara-A5-auto-after.svg",
+      "sha256": "aa4973b35b5d02677afbc1118a4d00b5da7878a39b9c66aa870290f944b6736a",
+      "bytes": 30271
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A4-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A4-auto-before.png",
+      "sha256": "e1da02f82a8fef8833ca028abe8720563276d9bf00622a83788cbc9c5991731d",
+      "bytes": 25755
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A4-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A4-auto-before.svg",
+      "sha256": "e520c1d77d07a13453076dfe265fea17b56550741450c9551d2a9f9722830e6d",
+      "bytes": 31201
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A4-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A4-auto-after.png",
+      "sha256": "db58b6b7ac011aa2239a2ca5fe13da8ecd4837a07c04018a85cf09a924732862",
+      "bytes": 26030
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A4-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A4-auto-after.svg",
+      "sha256": "f9ca2edefe2a61eed6a5f3d71255410f1e7472dcfb7462186a9cd60e2fdafe82",
+      "bytes": 31301
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A5-auto-before.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A5-auto-before.png",
+      "sha256": "7107414f382c19f7ad030a6621185ed9cdd489f218032249446289ad9d8864cd",
+      "bytes": 18144
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A5-auto-before.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A5-auto-before.svg",
+      "sha256": "fda369cfd9bf37a56adc5e420fac544677962325114970ac3a5e0e0b64531670",
+      "bytes": 36295
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A5-auto-after.png": {
+      "source": "sequence-nested-keyword-tabs/webkit/nested-short-sumikei-A5-auto-after.png",
+      "sha256": "7107414f382c19f7ad030a6621185ed9cdd489f218032249446289ad9d8864cd",
+      "bytes": 18144
+    },
+    "selected-images/sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A5-auto-after.svg": {
+      "source": "sequence-nested-keyword-tabs/webkit/svg/nested-short-sumikei-A5-auto-after.svg",
+      "sha256": "6499766dcef912eb42b190769d8e9ddc9f2a67e2934bc47509ccaeb70c81e454",
+      "bytes": 36324
+    },
+    "selected-images/sequence-joint/chromium/nested-triple-control-sumikei-A4-auto-after.png": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/chromium-nested-triple-control-sumikei-A4-auto-after.png",
+      "sha256": "d5e5831c68b3c33fca894cd111fae3edfeb0688b997f854dd3b7ea6066f41f3a",
+      "bytes": 24315,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/chromium/nested-triple-control-sumikei-A4-auto-after.svg": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-triple-control-sumikei-A4-auto-after.svg",
+      "sha256": "ba8bbf75f0df898feaab6a13af7c87e5028becdd4e47cd53464c18a457faf0d5",
+      "bytes": 30056,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/chromium/nested-triple-control-sumikei-A5-auto-after.png": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/chromium-nested-triple-control-sumikei-A5-auto-after.png",
+      "sha256": "5e134ca6e1697e57ce546a5f7a07285dd0200c779e53d0a0850b50a86815f22c",
+      "bytes": 17452,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/chromium/nested-triple-control-sumikei-A5-auto-after.svg": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-triple-control-sumikei-A5-auto-after.svg",
+      "sha256": "fc6f4425c853f2ea35e0b82499272d4e735743deb3423a2e2d3a0a933e0e3e5a",
+      "bytes": 35112,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/chromium/nested-caption-control-sumikei-A4-auto-after.png": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/chromium-nested-caption-control-sumikei-A4-auto-after.png",
+      "sha256": "0592bd3d610a751ca959033f8c7e9be99a87c15aee1f29545cafb4ed557677bd",
+      "bytes": 25601,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/chromium/nested-caption-control-sumikei-A4-auto-after.svg": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-caption-control-sumikei-A4-auto-after.svg",
+      "sha256": "200b5ac8750c504226e1745e9e806759f1192d13c6206c8375e632d60c4cbb84",
+      "bytes": 29003,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/chromium/nested-caption-control-sumikei-A5-auto-after.png": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/chromium-nested-caption-control-sumikei-A5-auto-after.png",
+      "sha256": "f884faddaa34cb814f962d8b3c4785913a888cd22024119c040e9d579952b884",
+      "bytes": 18095,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/chromium/nested-caption-control-sumikei-A5-auto-after.svg": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/chromium/svg/nested-caption-control-sumikei-A5-auto-after.svg",
+      "sha256": "93017538aeb1d04e19c31261d9e11b287c65bb26e704bbcf41b0894fda4d077e",
+      "bytes": 33695,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/webkit/nested-triple-control-sumikei-A4-auto-after.png": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/webkit-nested-triple-control-sumikei-A4-auto-after.png",
+      "sha256": "2bebe4482067778adababdae3c9dde81990978d52ae53c1ee3204270c1af6dea",
+      "bytes": 30213,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/webkit/nested-triple-control-sumikei-A4-auto-after.svg": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-triple-control-sumikei-A4-auto-after.svg",
+      "sha256": "fef84b7d2aab2261c7fc1c99b37e7ba9ec37c2914b6561459ec8ee4416791d6a",
+      "bytes": 33063,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/webkit/nested-triple-control-sumikei-A5-auto-after.png": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/webkit-nested-triple-control-sumikei-A5-auto-after.png",
+      "sha256": "66512eca91bc2d8125f0a5666a3926c4a86b11320977b497c550adf0b59711eb",
+      "bytes": 20603,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/webkit/nested-triple-control-sumikei-A5-auto-after.svg": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-triple-control-sumikei-A5-auto-after.svg",
+      "sha256": "f64c429fb44c08cd03e2dccd8871ff9a353861bffc04809d25fe979d0e39c332",
+      "bytes": 38388,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/webkit/nested-caption-control-sumikei-A4-auto-after.png": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/webkit-nested-caption-control-sumikei-A4-auto-after.png",
+      "sha256": "f1b49adb3836c05863f9dc25ceeb2bce3c3adf1e4970a46a5ebda57fd932fd76",
+      "bytes": 31730,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/webkit/nested-caption-control-sumikei-A4-auto-after.svg": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-caption-control-sumikei-A4-auto-after.svg",
+      "sha256": "d83acd55bb3b6ab97460bda10ccf3673d149d8b54ddfd9beec08996361859b65",
+      "bytes": 31812,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/webkit/nested-caption-control-sumikei-A5-auto-after.png": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/visual-review-sequence-joint-images/webkit-nested-caption-control-sumikei-A5-auto-after.png",
+      "sha256": "48135416714ce392580a8968ae566732cfa213096a4f04c9eb8753998cdf3cad",
+      "bytes": 21628,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    },
+    "selected-images/sequence-joint/webkit/nested-caption-control-sumikei-A5-auto-after.svg": {
+      "source": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/sequence-nested-keyword-tabs/webkit/svg/nested-caption-control-sumikei-A5-auto-after.svg",
+      "sha256": "2e7aa09919902709b64a0f80a8db4714c2971f0a96d2f555b1e8bdc8cb4a7a63",
+      "bytes": 36810,
+      "scope": "Supplementary saved-SVG reopen; original focus outputs unchanged."
+    }
+  }
+}

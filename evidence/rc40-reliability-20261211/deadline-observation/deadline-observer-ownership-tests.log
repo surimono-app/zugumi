@@ -1,0 +1,10 @@
+test_current_process_identity_has_real_starttime_and_group (test_observe_density_deadline.OwnershipControls.test_current_process_identity_has_real_starttime_and_group) ... ok
+test_identity_is_rechecked_after_pidfd_open (test_observe_density_deadline.OwnershipControls.test_identity_is_rechecked_after_pidfd_open) ... ok
+test_owned_matching_identity_uses_bound_pidfd (test_observe_density_deadline.OwnershipControls.test_owned_matching_identity_uses_bound_pidfd) ... ok
+test_reused_pid_is_not_opened (test_observe_density_deadline.OwnershipControls.test_reused_pid_is_not_opened) ... ok
+test_unowned_pid_is_never_signaled (test_observe_density_deadline.OwnershipControls.test_unowned_pid_is_never_signaled) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

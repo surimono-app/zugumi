@@ -1,0 +1,154 @@
+{
+  "kind": "er-density-execution-diagnostic",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-10T22:47:34.467707+00:00",
+  "status": "passed",
+  "passed": true,
+  "completeAcceptance": false,
+  "acceptedStageContribution": 0,
+  "browser": "webkit",
+  "targetOnly": true,
+  "steps": [
+    {
+      "label": "environment-before",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import json,sys; from pathlib import Path; sys.path.insert(0, str(Path(sys.argv[1])/'scripts')); from acceptance_environment import execution_environment; Path(sys.argv[2]).write_text(json.dumps(execution_environment(),sort_keys=True,indent=2)+'\\n')",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source",
+        "/workspace/scratch/3c49ac5bde33/results/published-density-diagnostic/environment-before.json"
+      ],
+      "status": "passed",
+      "startedAt": "2026-12-10T22:47:35.589952+00:00",
+      "finishedAt": "2026-12-10T22:47:39.128485+00:00",
+      "durationSeconds": 3.538624008999932,
+      "exitCode": 0,
+      "processReturnCode": 0,
+      "terminationReason": null,
+      "logFile": "environment-before.log",
+      "logSHA256": "f9c65cc8ad44cefc54ceac957e89f349d6898c79c5c16b763653ccb70169ac42",
+      "resourceFile": "environment-before-resources.jsonl",
+      "resourceSHA256": "ab0f97da8fb43a5ba53d50138207a8213f4c10d5d7ac1f441334ccf6b10bb65a"
+    },
+    {
+      "label": "producer",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source/tests/inspect_er_comment_density.py",
+        "--browser",
+        "webkit",
+        "--previous-dist",
+        "/workspace/scratch/3c49ac5bde33/reference-rc39/dist",
+        "--dist",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source/dist",
+        "--output",
+        "/workspace/scratch/3c49ac5bde33/results/published-density-diagnostic/producer",
+        "--target-only"
+      ],
+      "status": "passed",
+      "startedAt": "2026-12-10T22:47:39.134523+00:00",
+      "finishedAt": "2026-12-10T22:47:48.861050+00:00",
+      "durationSeconds": 9.72652623099998,
+      "exitCode": 0,
+      "processReturnCode": 0,
+      "terminationReason": null,
+      "logFile": "producer.log",
+      "logSHA256": "3f4ffbdcec77d2901c451bfdfcd509fd0dfdf2bd5e253b0d132d767bb745c618",
+      "resourceFile": "producer-resources.jsonl",
+      "resourceSHA256": "9dd05be3a04d53a407af9fff799984373003b757e49c27a30e4187f0c7b17c1c"
+    },
+    {
+      "label": "environment-after",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import json,sys; from pathlib import Path; sys.path.insert(0, str(Path(sys.argv[1])/'scripts')); from acceptance_environment import execution_environment; Path(sys.argv[2]).write_text(json.dumps(execution_environment(),sort_keys=True,indent=2)+'\\n')",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source",
+        "/workspace/scratch/3c49ac5bde33/results/published-density-diagnostic/environment-after.json"
+      ],
+      "status": "passed",
+      "startedAt": "2026-12-10T22:47:48.864767+00:00",
+      "finishedAt": "2026-12-10T22:47:51.143055+00:00",
+      "durationSeconds": 2.2782855649998055,
+      "exitCode": 0,
+      "processReturnCode": 0,
+      "terminationReason": null,
+      "logFile": "environment-after.log",
+      "logSHA256": "3309be8e37044b89b85a562c6fb262aeac127e79f002a113d4f6095a5f25025f",
+      "resourceFile": "environment-after-resources.jsonl",
+      "resourceSHA256": "d64abab4edb8a3c90121007c8ddd60e6af5f120a50693535a990b91a53ce45a3"
+    }
+  ],
+  "inputsUnchanged": true,
+  "environmentUnchanged": true,
+  "gitUnchanged": true,
+  "scope": "One standalone diagnostic. No acceptance prefix, automatic retry or failure-cause inference.",
+  "source": {
+    "head": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+    "tree": "77ca4744b5861126e82857155be0e3c014e2824f",
+    "clean": true,
+    "changedEntries": 0,
+    "statusSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification": "HEAD identifies exact diagnostic source only when clean; input hashes always bind the actual measured files."
+  },
+  "inputCount": 1653,
+  "inputIdentitySHA256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795",
+  "activePhase": null,
+  "producerReceipt": {
+    "path": "producer/er-comment-density-webkit.json",
+    "sha256": "74375e97ae47a0e345db90fde4039cef8dce4eb3142a323c2c68948578efacf3",
+    "conditions": 1,
+    "directControls": 0
+  },
+  "sourceAfter": {
+    "head": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+    "tree": "77ca4744b5861126e82857155be0e3c014e2824f",
+    "clean": true,
+    "changedEntries": 0,
+    "statusSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification": "HEAD identifies exact diagnostic source only when clean; input hashes always bind the actual measured files."
+  },
+  "evidenceFiles": {
+    "environment-after-resources.jsonl": {
+      "bytes": 2860,
+      "sha256": "d64abab4edb8a3c90121007c8ddd60e6af5f120a50693535a990b91a53ce45a3"
+    },
+    "environment-after.json": {
+      "bytes": 3792,
+      "sha256": "4660b5275d5d2d491d4c4ea86981e0c69a37cc2577077019d733f68c7ebd9e1d"
+    },
+    "environment-after.log": {
+      "bytes": 3335,
+      "sha256": "3309be8e37044b89b85a562c6fb262aeac127e79f002a113d4f6095a5f25025f"
+    },
+    "environment-before-resources.jsonl": {
+      "bytes": 3575,
+      "sha256": "ab0f97da8fb43a5ba53d50138207a8213f4c10d5d7ac1f441334ccf6b10bb65a"
+    },
+    "environment-before.json": {
+      "bytes": 3792,
+      "sha256": "4660b5275d5d2d491d4c4ea86981e0c69a37cc2577077019d733f68c7ebd9e1d"
+    },
+    "environment-before.log": {
+      "bytes": 3327,
+      "sha256": "f9c65cc8ad44cefc54ceac957e89f349d6898c79c5c16b763653ccb70169ac42"
+    },
+    "inputs-after.json": {
+      "bytes": 196032,
+      "sha256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795"
+    },
+    "inputs-before.json": {
+      "bytes": 196032,
+      "sha256": "0031c19d2a6ff3a48e0a3edb99af798b16e74f4d3f7cd9ca23cdd765dc63b795"
+    },
+    "producer-resources.jsonl": {
+      "bytes": 7865,
+      "sha256": "9dd05be3a04d53a407af9fff799984373003b757e49c27a30e4187f0c7b17c1c"
+    },
+    "producer.log": {
+      "bytes": 1818,
+      "sha256": "3f4ffbdcec77d2901c451bfdfcd509fd0dfdf2bd5e253b0d132d767bb745c618"
+    }
+  },
+  "finishedAt": "2026-12-10T22:47:51.402378+00:00"
+}

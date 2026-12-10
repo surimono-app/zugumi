@@ -1,0 +1,18 @@
+{
+  "kind": "zugumi-project-reference-restoration-summary",
+  "schemaVersion": 1,
+  "filename": "zugumi-immutable-assets-rc29-rc38-v1.zip",
+  "bytes": 60445766,
+  "sha256": "f0743fe2b8ce49382f38930e4f30b35100d0f121a61562145d8564fbd797d137",
+  "archiveMembers": 1518,
+  "internalChecksumsVerified": 1517,
+  "expandedBytes": 88768898,
+  "manifestSHA256": "773a41b0698da8f0794b973649425c33f279ffbb2e9b2a2faa9214e3d1def456",
+  "source": "Workspace copy supplied with the project reference, verified unchanged despite its transport filename prefix.",
+  "observedAtUTC": "2026-12-10T22:27:41Z",
+  "allTenHistoricalDistributionsPreserved": true,
+  "fullJapaneseFontsPreserved": true,
+  "originalHistoricalPythonInputsRecovered": false,
+  "completeAcceptance": false,
+  "coldBootstrapProved": false
+}

@@ -1,0 +1,269 @@
+{
+  "kind": "independent-representative-png-visual-review",
+  "scope": "Exchange 1 focused representative Chromium PNG review; not full acceptance, PDF approval, physical print proof, or release approval.",
+  "sourceCommit": "1b03ebc851294c26ebe2e6ef7e059ce52c4a52ec",
+  "candidateVersion": "0.1.0-rc.40",
+  "baselineVersion": "0.1.0-rc.39",
+  "receiptFile": "/workspace/scratch/3c49ac5bde33/results/focus-1b03ebc/er-comment-density/chromium/er-comment-density-chromium.json",
+  "receiptSHA256": "d93e05203b61fad2d2ecee400bb70a5348410cd342ddc9e14f8c502565c0e150",
+  "candidateCoreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+  "candidateModuleSHA256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
+  "candidateBuildHashesMatched": true,
+  "receiptInputHashesMatched": 286,
+  "browserEngine": "chromium",
+  "browserVersion": "158.0.8127.0",
+  "strictEnvironment": true,
+  "japaneseFontReceipt": {
+    "family": "Noto Sans CJK JP",
+    "index": 0,
+    "postScriptName": "NotoSansCJKjp-Regular",
+    "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "filename": "NotoSansCJK-Regular.ttc"
+  },
+  "focusedReceiptPassed": true,
+  "focusedReceiptConditions": 11,
+  "reviewVerdict": "LGTM within the four inspected PNGs; no new must/should finding.",
+  "images": [
+    {
+      "case": "reduced-A4",
+      "phase": "before",
+      "file": "focus-1b03ebc/er-comment-density/chromium/reduced-A4-before.png",
+      "sha256": "e78b681fbc3efb0410b712b6833dad8c17a09c6fbf415698427eedd1795782f0",
+      "actualFileHashMatchedReceipt": true,
+      "displayedWith": "view_image",
+      "displayedAndInspected": true,
+      "pixelSize": [
+        652,
+        300
+      ],
+      "svgFile": "svg/reduced-A4-before.svg",
+      "svgSHA256": "879a71fcce5565048cfc6073e07d4c2c06918957d7a25ad661c787f262a7867d",
+      "svgHashMatchedReceipt": true,
+      "measuredSvgSizePt": {
+        "width": 488.91796875,
+        "height": 224.296875
+      },
+      "minFontPtByRole": {
+        "heading": 8.99981529465147,
+        "body": 8.99981529465147,
+        "relationship": 8.399827608341372
+      },
+      "verdict": "No new blocking visual problem observed in this representative raster",
+      "observations": [
+        "Japanese text is recognizable with no visible missing glyphs or clipped characters.",
+        "Identifiers, four attribute rows, relation captions and endpoint symbols are visible.",
+        "Narrow payment comment wraps over several lines; cell borders and text remain distinguishable.",
+        "The before and after PNG bytes are identical."
+      ]
+    },
+    {
+      "case": "reduced-A4",
+      "phase": "after",
+      "file": "focus-1b03ebc/er-comment-density/chromium/reduced-A4-after.png",
+      "sha256": "e78b681fbc3efb0410b712b6833dad8c17a09c6fbf415698427eedd1795782f0",
+      "actualFileHashMatchedReceipt": true,
+      "displayedWith": "view_image",
+      "displayedAndInspected": true,
+      "pixelSize": [
+        652,
+        300
+      ],
+      "svgFile": "svg/reduced-A4-after.svg",
+      "svgSHA256": "44f79cccdcf033aee72078ca415f683678b43127c41db916cb936bbfeb6721e8",
+      "svgHashMatchedReceipt": true,
+      "measuredSvgSizePt": {
+        "width": 488.91796875,
+        "height": 224.296875
+      },
+      "minFontPtByRole": {
+        "heading": 8.99981529465147,
+        "body": 8.99981529465147,
+        "relationship": 8.399827608341372
+      },
+      "verdict": "No new blocking visual problem observed in this representative raster",
+      "observations": [
+        "Japanese text is recognizable with no visible missing glyphs or clipped characters.",
+        "Identifiers, four attribute rows, relation captions and endpoint symbols are visible.",
+        "Narrow payment comment wraps over several lines; cell borders and text remain distinguishable.",
+        "The before and after PNG bytes are identical."
+      ]
+    },
+    {
+      "case": "reduced-A5",
+      "phase": "before",
+      "file": "focus-1b03ebc/er-comment-density/chromium/reduced-A5-before.png",
+      "sha256": "5cf7665fa54d6b35852bfd79387faf53807f627381c1edb51d8bd9ee833f1fc9",
+      "actualFileHashMatchedReceipt": true,
+      "displayedWith": "view_image",
+      "displayedAndInspected": true,
+      "pixelSize": [
+        446,
+        448
+      ],
+      "svgFile": "svg/reduced-A5-before.svg",
+      "svgSHA256": "01a026b454f4f774628cafa405a66014de0691ea528d9da7e4ca5c0305600cfd",
+      "svgHashMatchedReceipt": true,
+      "measuredSvgSizePt": {
+        "width": 334.4765625,
+        "height": 335.90625
+      },
+      "minFontPtByRole": {
+        "heading": 8.391018446242562,
+        "body": 8.391018446242562,
+        "relationship": 7.831617216493059
+      },
+      "verdict": "No new blocking visual problem observed in this representative raster",
+      "observations": [
+        "Japanese text is recognizable; no visible missing glyphs or clipped characters.",
+        "The payment comment occupies eight short lines and leaves tall empty space in the other cells.",
+        "Both relation captions and endpoint symbols are visible between the three tables."
+      ]
+    },
+    {
+      "case": "reduced-A5",
+      "phase": "after",
+      "file": "focus-1b03ebc/er-comment-density/chromium/reduced-A5-after.png",
+      "sha256": "f040cd6e6edb8ac9cb47222857af418eb74b2aa20d73a433ac087aff279c5d3e",
+      "actualFileHashMatchedReceipt": true,
+      "displayedWith": "view_image",
+      "displayedAndInspected": true,
+      "pixelSize": [
+        446,
+        314
+      ],
+      "svgFile": "svg/reduced-A5-after.svg",
+      "svgSHA256": "34bd33c03a075d8867ae2518e237a9b18e7eeadc6bbcb3645a89fbe9cdf5cea0",
+      "svgHashMatchedReceipt": true,
+      "measuredSvgSizePt": {
+        "width": 334.4765625,
+        "height": 235.1015625
+      },
+      "minFontPtByRole": {
+        "heading": 8.391018446242562,
+        "body": 8.391018446242562,
+        "relationship": 7.831617216493059
+      },
+      "verdict": "No new blocking visual problem observed in this representative raster",
+      "observations": [
+        "Japanese text is recognizable; no visible missing glyphs or clipped characters.",
+        "The payment comment occupies five lines, with all wording retained.",
+        "Height is visibly reduced without reducing text size; borders, captions and endpoint symbols remain distinguishable.",
+        "The diagram still has compact typography and narrow multiline comments, requiring later actual-size PDF judgment."
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case": "reduced-A4",
+      "fixture": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+      "fixtureSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "request": {
+        "fit": "auto",
+        "orientation": "auto",
+        "paper": "A4",
+        "plannedScale": 0.8
+      },
+      "sameText": true,
+      "sameRelationshipSemantics": true,
+      "tableNames": [
+        "PURCHASE",
+        "PAYMENT_ATTEMPT",
+        "CUSTOMER"
+      ],
+      "attributeRowCounts": [
+        2,
+        1,
+        1
+      ],
+      "heightReductionPt": 0.0,
+      "heightReductionPercent": 0.0,
+      "widthUnchanged": true,
+      "measuredComments": [
+        {
+          "phase": "before",
+          "table": "PAYMENT_ATTEMPT",
+          "text": "決済を再照会するための受付番号",
+          "lines": [
+            "決済を",
+            "再照会",
+            "するた",
+            "めの受",
+            "付番号"
+          ]
+        },
+        {
+          "phase": "after",
+          "table": "PAYMENT_ATTEMPT",
+          "text": "決済を再照会するための受付番号",
+          "lines": [
+            "決済を",
+            "再照会",
+            "するた",
+            "めの受",
+            "付番号"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "reduced-A5",
+      "fixture": "fixtures/rc31-er-cases/unbroken-name-control.mmd",
+      "fixtureSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "request": {
+        "fit": "auto",
+        "orientation": "auto",
+        "paper": "A5",
+        "plannedScale": 0.8
+      },
+      "sameText": true,
+      "sameRelationshipSemantics": true,
+      "tableNames": [
+        "PURCHASE",
+        "PAYMENT_ATTEMPT",
+        "CUSTOMER"
+      ],
+      "attributeRowCounts": [
+        2,
+        1,
+        1
+      ],
+      "heightReductionPt": 100.8046875,
+      "heightReductionPercent": 30.009768350544242,
+      "widthUnchanged": true,
+      "measuredComments": [
+        {
+          "phase": "before",
+          "table": "PAYMENT_ATTEMPT",
+          "text": "決済を再照会するための受付番号",
+          "lines": [
+            "決済",
+            "を再",
+            "照会",
+            "する",
+            "ため",
+            "の受",
+            "付番",
+            "号"
+          ]
+        },
+        {
+          "phase": "after",
+          "table": "PAYMENT_ATTEMPT",
+          "text": "決済を再照会するための受付番号",
+          "lines": [
+            "決済を",
+            "再照会",
+            "するた",
+            "めの受",
+            "付番号"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Only these four cropped SVG raster images were visually inspected; page margins, PDF embedding, other fixtures and other browser output were not approved by this review.",
+    "The A5 body text is about 8.391 pt and relation captions about 7.832 pt. Their actual-size print readability remains for the next acceptance exchange.",
+    "Narrow multiline Japanese comments remain visible in both paper layouts; this review does not claim that all density constraints are resolved."
+  ]
+}

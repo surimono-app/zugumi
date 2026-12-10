@@ -1,0 +1,55 @@
+{
+  "kind": "normal-output-comparison-tool-failure-controls",
+  "schemaVersion": 1,
+  "checkedAtUTC": "2026-12-10T23:10:48.463206+00:00",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s results -p test_compare_normal_render_outputs.py -v",
+  "tests": 10,
+  "passed": true,
+  "browserRunsPerformed": 0,
+  "completeAcceptance": false,
+  "acceptanceStageContribution": 0,
+  "files": {
+    "compare_normal_render_outputs.py": {
+      "sha256": "1eba577245cdefeffda4707d0ba6860738e971378eab21532819920d53c93ab8",
+      "sizeBytes": 22733
+    },
+    "test_compare_normal_render_outputs.py": {
+      "sha256": "0991309a4f425b0810519e51aad9c0ba1ab9f649a3906bce280a28289e01ad59",
+      "sizeBytes": 5285
+    },
+    "normal-output-comparison-method.md": {
+      "sha256": "18ddc0816cabb19c52b234daf2b8c3c60900d029e9671115a88ccffcecb60b50",
+      "sizeBytes": 9298
+    },
+    "normal-output-comparison-tool-tests.log": {
+      "sha256": "c2efbc9a21e3d2a0c912d8b880031fc10a77beed0bf2a03ec2d38397bab3e2de",
+      "sizeBytes": 1859
+    },
+    "normal-output-comparison-density-webkit.json": {
+      "sha256": "268f5aed24c54d074e3508ff7c1312b771963193769d902d2a2bba82630615f9",
+      "sizeBytes": 198275
+    }
+  },
+  "independentReview": {
+    "reviewer": "sequence_review",
+    "verdict": "LGTM",
+    "must": 0,
+    "should": 0,
+    "nits": 1,
+    "nitsResolved": 1,
+    "independentTestsPassed": 10,
+    "note": "Corrected method wording to locate validation after relation-path writes and during the final geometry audit. No result or tool change."
+  },
+  "additionalExecutedComparisons": [
+    {
+      "path": "results/normal-output-comparison-branch-chromium.json",
+      "sha256": "184ec26dc79a56eafa01e08115d696972a9b5d7c3a4979402c06e5a09c27ae1a",
+      "sizeBytes": 868788
+    },
+    {
+      "path": "results/normal-output-comparison-branch-webkit.json",
+      "sha256": "761f2c29413d242550bead5ed1a9feb77c8f73624aab86020865cc1ae55607ff",
+      "sizeBytes": 874082
+    }
+  ]
+}
