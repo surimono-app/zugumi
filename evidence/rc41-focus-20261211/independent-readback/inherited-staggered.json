@@ -1,0 +1,32 @@
+{
+  "kind": "rc41-inherited-staggered-independent-readback",
+  "version": "0.1.0-rc.41",
+  "passed": true,
+  "engines": [
+    {
+      "engine": "chromium",
+      "conditions": 18,
+      "directControls": 38,
+      "sourceReceiptSHA256": "f31bdf1092649cac8c2eae48a59a25d9280112ebe2d6470f4cc068ad08eaae8c",
+      "explicitRC41Passed": true,
+      "defaultRC40Rejected": true,
+      "inputInventorySHA256": "f7dee65bfe5758a1a2a70b8aed27b7fa738e22a3bdcd84b331878d4aa72b9207"
+    },
+    {
+      "engine": "webkit",
+      "conditions": 18,
+      "directControls": 38,
+      "sourceReceiptSHA256": "75921ccb7471fdc6cd4e5518797f77dcfa7386cf30bfabd451646539602b4e89",
+      "explicitRC41Passed": true,
+      "defaultRC40Rejected": true,
+      "inputInventorySHA256": "f7dee65bfe5758a1a2a70b8aed27b7fa738e22a3bdcd84b331878d4aa72b9207"
+    }
+  ],
+  "conditions": 36,
+  "directControls": 76,
+  "coreSHA256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2",
+  "moduleSHA256": "82a3c588871013c1e2f021d97137d24b63e8b10717adb0021fcd8782bbed5ee5",
+  "completeReleaseAcceptance": false,
+  "scriptSHA256": "3113c6b5897ac2c5e78b8662649ea128289f9292aca46c164258b51452eb2661",
+  "readerSHA256": "f11f9965fda80709737bbd136b072e6f00d50f312e8b26008c4f336760d26530"
+}

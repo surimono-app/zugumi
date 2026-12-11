@@ -1,0 +1,27 @@
+{
+  "kind": "er-staggered-continuation-independent-readback",
+  "passed": true,
+  "version": "0.1.0-rc.41",
+  "engine": "chromium",
+  "targetOnly": false,
+  "conditions": 26,
+  "applied": [
+    "upper-A4-10",
+    "upper-A5-10"
+  ],
+  "directControls": 45,
+  "sourceReceiptSHA256": "f5efdbd9174dfe49fb439c3f39c41ff27203d286a92802f88955b4db647f78da",
+  "readerSHA256": "9f600638c1a144d17f66a5566e48c4e8665efcf451a94eab48421b4ebda05615",
+  "coreSHA256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2",
+  "moduleSHA256": "82a3c588871013c1e2f021d97137d24b63e8b10717adb0021fcd8782bbed5ee5",
+  "baselineSourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+  "baselineAccepted": false,
+  "completeReleaseAcceptance": false,
+  "exactContinuousInkIdentityClaimed": false,
+  "directNumerics": {
+    "rawSampleSetsEqual": true,
+    "maximumEndpointRounding": 7.629396471922015e-06,
+    "maximumContinuousClipDifference": 7.62939453125e-06,
+    "exactContinuousInkIdentityClaimed": false
+  }
+}

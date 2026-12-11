@@ -1,0 +1,40 @@
+{
+  "kind": "zugumi-rc41-focused-representative-visual-review",
+  "reviewer": "root",
+  "sourceCommit": "4b6fc7437783950cd97d1006aa7e2996714a8acc",
+  "reviewedAtUTC": "2026-12-11T03:16:02.359716+00:00",
+  "files": [
+    {
+      "path": "/workspace/scratch/eb7a2bf3e947/results/continuation-matrix-4-chromium/upper-A5-10-after.png",
+      "sha256": "1362245e36953da84f6c9cda9f5e4da66f1bc740d4bec70bd8feb07e53e54233",
+      "engine": "chromium",
+      "case": "upper-A5-10",
+      "phase": "after",
+      "reviewed": true
+    },
+    {
+      "path": "/workspace/scratch/eb7a2bf3e947/results/continuation-matrix-4-webkit/upper-A5-10-after.png",
+      "sha256": "2cbc5ae933d52ef3e7fb83ec2cd39b792bba91ee832ef179aded5de1695dada2",
+      "engine": "webkit",
+      "case": "upper-A5-10",
+      "phase": "after",
+      "reviewed": true
+    },
+    {
+      "path": "/workspace/scratch/eb7a2bf3e947/results/continuation-matrix-4-chromium/upper-A5-10-control.png",
+      "sha256": "f1ac2409504d8dc7c1cebe65c992f7444980220bca48eb2357cca8d00eea1e1d",
+      "engine": "chromium",
+      "case": "upper-A5-10",
+      "phase": "control",
+      "reviewed": true
+    }
+  ],
+  "observations": [
+    "Both final after images retain four complete tables and all visible fields, keys, relation captions and cardinalities.",
+    "The A5 upper continuation uses three orthogonal routes with unchanged side ports; no visible table clipping or unrelated table intersection in the reviewed after images.",
+    "The Chromium control is a wide un-reflowed four-table diagram and is retained as the comparison, not counted as an improvement."
+  ],
+  "completeReleaseAcceptance": false,
+  "allPDFPagesReviewed": false,
+  "scope": "Three actual final focused PNGs only. Geometry and paint checks are independently recorded in the final readbacks. No formal proof books were generated."
+}

@@ -1,0 +1,191 @@
+{
+  "kind": "zugumi-rc41-first-exchange-focused-records",
+  "version": "0.1.0-rc.41",
+  "sourceCommit": "4b6fc7437783950cd97d1006aa7e2996714a8acc",
+  "sourceTree": "9d623ed9a65eca87c99ddd8473de17ff096ed434",
+  "sourceBranch": "work/rc41-er-four-table-upper",
+  "acceptedMainCommit": "bb6333c9852bd8957ac1d1d25a0fa82acd10684c",
+  "completeAcceptance": false,
+  "completeReleaseAcceptance": false,
+  "fullNinetyStageAcceptancePending": true,
+  "finalNinetyTwoPageProofReviewPending": true,
+  "sourceGates": {
+    "passed": true,
+    "bunTests": 982,
+    "bunAssertions": 21460,
+    "pythonSelected": 1339,
+    "pythonDiscovered": 1386,
+    "pythonHistoricalExclusions": 47,
+    "receiptSHA256": "031907792e9d44cbd282bb79fcfec216282db2decb702fb7ad0d03da9bab6e8b"
+  },
+  "focused": {
+    "chromium": {
+      "continuation": {
+        "conditions": 26,
+        "directControls": 45,
+        "rawReceiptPath": "final/continuation-matrix-4-chromium/er-staggered-continuation-chromium.json",
+        "rawReceiptSHA256": "f5efdbd9174dfe49fb439c3f39c41ff27203d286a92802f88955b4db647f78da",
+        "coreSHA256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2",
+        "baseline": {
+          "baselineVersion": "0.1.0-rc.40",
+          "baselineSourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+          "baselineAccepted": false,
+          "baselineCoreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+          "baselineModuleSHA256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c"
+        }
+      },
+      "inheritedStaggered": {
+        "conditions": 18,
+        "directControls": 38,
+        "rawReceiptPath": "final/retained-staggered-2-chromium/er-staggered-branch-chromium.json",
+        "rawReceiptSHA256": "f31bdf1092649cac8c2eae48a59a25d9280112ebe2d6470f4cc068ad08eaae8c",
+        "coreSHA256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2",
+        "baseline": {
+          "baselineVersion": "0.1.0-rc.39",
+          "baselineCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+          "baselineModuleSHA256": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd"
+        }
+      }
+    },
+    "webkit": {
+      "continuation": {
+        "conditions": 26,
+        "directControls": 45,
+        "rawReceiptPath": "final/continuation-matrix-4-webkit/er-staggered-continuation-webkit.json",
+        "rawReceiptSHA256": "a5ce46a0a3a600d16be02ca539ca8378bc812945dec65d83361ea0a57e899f73",
+        "coreSHA256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2",
+        "baseline": {
+          "baselineVersion": "0.1.0-rc.40",
+          "baselineSourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+          "baselineAccepted": false,
+          "baselineCoreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+          "baselineModuleSHA256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c"
+        }
+      },
+      "inheritedStaggered": {
+        "conditions": 18,
+        "directControls": 38,
+        "rawReceiptPath": "final/retained-staggered-2-webkit/er-staggered-branch-webkit.json",
+        "rawReceiptSHA256": "75921ccb7471fdc6cd4e5518797f77dcfa7386cf30bfabd451646539602b4e89",
+        "coreSHA256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2",
+        "baseline": {
+          "baselineVersion": "0.1.0-rc.39",
+          "baselineCoreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+          "baselineModuleSHA256": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd"
+        }
+      }
+    }
+  },
+  "representatives": {
+    "chromium": {
+      "control": {
+        "widthPt": 763.5213136190179,
+        "heightPt": 131.99934000329998,
+        "fits": false,
+        "actualSmallestTextPt": 9.999162428197263,
+        "continuationCount": 0,
+        "request": {
+          "paper": "A5",
+          "minFontSizePt": 10,
+          "fit": "auto",
+          "orientation": "preserve",
+          "erRankPolicy": "separate"
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 334.48818897637796,
+            "actual": 763.5213136190179,
+            "message": "\u914d\u7f6e\u306e\u5e45\u306f 269.4 mm\u3001\u672c\u6587\u306f 118.0 mm\u3067\u3059\u3002\u8d85\u904e\u306f 151.4 mm\u3067\u3059\u3002",
+            "engine": "print"
+          }
+        ],
+        "svgSHA256": "01568a090deb13fab605a7ef4332c002806417b77c9267568400aa79ab0e1fd9",
+        "pngSHA256": "f1ac2409504d8dc7c1cebe65c992f7444980220bca48eb2357cca8d00eea1e1d"
+      },
+      "after": {
+        "widthPt": 321.8528366088867,
+        "heightPt": 457.87550354003906,
+        "fits": true,
+        "actualSmallestTextPt": 9.999767676736502,
+        "continuationCount": 4,
+        "request": {
+          "paper": "A5",
+          "minFontSizePt": 10,
+          "fit": "auto",
+          "orientation": "preserve",
+          "erRankPolicy": "staggered-continuation"
+        },
+        "diagnostics": [],
+        "svgSHA256": "e2e13adf2d224247761a36e93dbde34482736a54e7169d1fe583105c6b8de320",
+        "pngSHA256": "1362245e36953da84f6c9cda9f5e4da66f1bc740d4bec70bd8feb07e53e54233"
+      }
+    },
+    "webkit": {
+      "control": {
+        "widthPt": 757.8477732611336,
+        "heightPt": 132.0579334603327,
+        "fits": false,
+        "actualSmallestTextPt": 9.999162799795393,
+        "continuationCount": 0,
+        "request": {
+          "paper": "A5",
+          "minFontSizePt": 10,
+          "fit": "auto",
+          "orientation": "preserve",
+          "erRankPolicy": "separate"
+        },
+        "diagnostics": [
+          {
+            "code": "paper.overflow",
+            "path": "paper.widthPt",
+            "expected": 334.48818897637796,
+            "actual": 757.8477732611336,
+            "message": "\u914d\u7f6e\u306e\u5e45\u306f 267.4 mm\u3001\u672c\u6587\u306f 118.0 mm\u3067\u3059\u3002\u8d85\u904e\u306f 149.4 mm\u3067\u3059\u3002",
+            "engine": "print"
+          }
+        ],
+        "svgSHA256": "1fd1aed8219fbda3bf027d82674550daa2e7f6f7823395c249ccabdd8db8d29f",
+        "pngSHA256": "c80095b586630c661911e5b00d42fb00dc8bcb43c19b8fd88c101c6720517707"
+      },
+      "after": {
+        "widthPt": 320.9151306152344,
+        "heightPt": 458.015625,
+        "fits": true,
+        "actualSmallestTextPt": 9.999773270771918,
+        "continuationCount": 4,
+        "request": {
+          "paper": "A5",
+          "minFontSizePt": 10,
+          "fit": "auto",
+          "orientation": "preserve",
+          "erRankPolicy": "staggered-continuation"
+        },
+        "diagnostics": [],
+        "svgSHA256": "410a60a06ee7f94c01fb06b1f4c98bc450878af93750f8b22e6818f1ee99fd93",
+        "pngSHA256": "2cbc5ae933d52ef3e7fb83ec2cd39b792bba91ee832ef179aded5de1695dada2"
+      }
+    }
+  },
+  "manuallyReviewedPNGs": 3,
+  "formalProofBooksGenerated": false,
+  "physicalPrinterChecked": false,
+  "macOSWKWebViewChecked": false,
+  "rawArchive": {
+    "branch": "archive/rc41-focus-4b6fc743-20261211",
+    "commit": "6f4a0d294880b9e39e60ac5d84aceaccbc76a277",
+    "tree": "0870757c82eae5024adf985561bf5fcfc4f28e87",
+    "baseURL": "https://raw.githubusercontent.com/surimono-app/zugumi/6f4a0d294880b9e39e60ac5d84aceaccbc76a277/",
+    "manifestSHA256": "ed71cb9481bb806ac9647fcc8d8bf3e73a309c7ecbd536e4ce57887a26099e40",
+    "originalFiles": 2286,
+    "originalBytes": 354123587,
+    "namespaces": 90,
+    "archiveObjects": 19,
+    "archiveBytes": 48848801,
+    "publicHTTPVerified": true,
+    "physicalRestorationCompared": true
+  },
+  "historyPolicy": "Failed and superseded runs remain in the raw history namespace and are not included in final pass counts.",
+  "copyPolicy": "Large raw matrices, all intermediate results, runtime assets and compact Site preparation are in the immutable raw archive."
+}

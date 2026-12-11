@@ -1,0 +1,309 @@
+{
+  "kind": "zugumi-immutable-public-archive-http",
+  "passed": true,
+  "commit": "6f4a0d294880b9e39e60ac5d84aceaccbc76a277",
+  "baseURL": "https://raw.githubusercontent.com/surimono-app/zugumi/6f4a0d294880b9e39e60ac5d84aceaccbc76a277/",
+  "inventorySHA256": "73fc6b402689163d54c49040eb752b7b5394c2e62204f437ca3828d2c131389c",
+  "downloadedFiles": 19,
+  "downloadedBytes": 48848801,
+  "checkedRequests": 31,
+  "allDownloadedFilesReadBack": true,
+  "publicGitBlobIdentitiesMatched": true,
+  "logicalSiteRoutesVerified": false,
+  "checks": [
+    {
+      "path": "README.md",
+      "method": "GET",
+      "status": 200,
+      "bytes": 5779,
+      "sha256": "db985288942b432ea367ad086d46201ffc91a9e00abb947c9d700ef5205adb25",
+      "gitBlobSHA1": "eafb637e72c0e11da3cced08b42a76a4499cfe77",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "SCOPE.md",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "52f3f11393cd26d8506a41c62080b90a471e8fbbc4aba875525cca55440c07bf",
+      "gitBlobSHA1": "3d5920e6ed6ab40cec79ff457539f0689c2f0c0f",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "build-receipt.json",
+      "method": "GET",
+      "status": 200,
+      "bytes": 815,
+      "sha256": "9b64c942429ecc5d8c59c32fdf4a4897a2db7ba6ddd5e59b7484c7670d1fc27c",
+      "gitBlobSHA1": "a60a04ebe2b718319ac2d1d17bee5bf75396dea2",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "indexes/files-0000.json.gz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 147600,
+      "sha256": "57c23561dac63cfd86c2c43f7fe8a7167ea56efb344306478f9ec4487b693db1",
+      "gitBlobSHA1": "9a4b9899cec73965fd471214fd96f830bce99b06",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "manifest.json",
+      "method": "GET",
+      "status": 200,
+      "bytes": 10476,
+      "sha256": "ed71cb9481bb806ac9647fcc8d8bf3e73a309c7ecbd536e4ce57887a26099e40",
+      "gitBlobSHA1": "e6f5c2fa646fd6a4873781e612e69023aae8b6c3",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4187474,
+      "sha256": "a1e871de9aa76527434da27403118c85a69bcf07c274304db6f33af94f124911",
+      "gitBlobSHA1": "d838533297669eadbad33d16ad4e53ea0a8e0134",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0001.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4191822,
+      "sha256": "e28c302b0dd69a2ccec56e5b72f079a5dd7a77d7ba1cd6863615d334a6b097ab",
+      "gitBlobSHA1": "a1380fbc0b6383d10035509a205974955a75bd48",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0002.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4096099,
+      "sha256": "2cc4cf68bfdd59abbadf3e201079d17f2bcebe38478f48e3d7a485363fa5a3dd",
+      "gitBlobSHA1": "03542a3f3e5544f4b32b86cdd6282e43c239e3b8",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0003.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4105162,
+      "sha256": "bfc891450298f8414ab81e11990bf788f942c79b5820614ae6695afc699d0e04",
+      "gitBlobSHA1": "053f9db6ae756cd694a3cdc26a2bfc452306f9ca",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0004.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4106331,
+      "sha256": "408bc9c3689f6cd83898c0137149958b0287739173b5aae886e23174b68a5a08",
+      "gitBlobSHA1": "f6fa03a1bbfe3d142ac4b93e618c0be51c153699",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0005.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4193657,
+      "sha256": "b8561e4a0c7171df0940da4767a3fdca42447abcdbc3848f2b5004a9349ec97a",
+      "gitBlobSHA1": "c58431c3247730565a6423174e10760d8601a880",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0006.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4184653,
+      "sha256": "eb373bfac76f5174a3636a5ea4cba4120a2f0ba16d97ee0c05e02d8d4911e63f",
+      "gitBlobSHA1": "c7e2c7cd8516f5b42e7de9c43523c241de5e5de4",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0007.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4191422,
+      "sha256": "e5c65353bd5ea95870c19b69461d40598c255d73f8c2c943d1abcaaf3d0ac826",
+      "gitBlobSHA1": "c9494a500f6317468eaaf9ff52ca2e943ae07626",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0008.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4188879,
+      "sha256": "5cd8ace058dba7e7b6b615a3573f8cbf5abe6614bac61125c6cbd8cc35e58c63",
+      "gitBlobSHA1": "db8e862c84be7962b0bb772005990d26d8d600f1",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0009.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3517081,
+      "sha256": "54929c01e63a098d279102771d1d7c341459962bb6cd8a17c8a195451cfd5e62",
+      "gitBlobSHA1": "251ed464c97c2a4160cd22be65264c87fdde7ebd",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0010.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3583561,
+      "sha256": "b0204a1322e42a0f652e2f6af24494270ead8c936c13cb1730acf7d9fd8f0e76",
+      "gitBlobSHA1": "2f8bddc5401d01f67dcb5870e36248c38133a058",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0011.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4114501,
+      "sha256": "3a13eb29d8c252012595f62dedc4191d20917e46efd2748cf15bfd6fc6d4c978",
+      "gitBlobSHA1": "290a562fefc1cfce0260475ee4a1ef4b50722465",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "publication.json",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3395,
+      "sha256": "efd0bdff042f1365b73bbdb0045e3bd3f2e8f1d81b72df7c58be249985e58bd3",
+      "gitBlobSHA1": "6123ea89d203312052afe9d821b23f4bfe6f2130",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "restore.py",
+      "method": "GET",
+      "status": 200,
+      "bytes": 16778,
+      "sha256": "ffa8c423c02b01188a4fe3b1e1e150f41a18f6371c7fe44add7910060ccdfe55",
+      "gitBlobSHA1": "3d05db282ab59c27b3afd2e513c2ede985cb0f27",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentLength": "4187474"
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "RANGE",
+      "range": "bytes=0-96",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "9ddd4fdd73207f5115a17a5e80ec26f346152ab051a1a3a3cca9c295ade11b2f",
+      "contentRange": "bytes 0-96/4187474"
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "RANGE",
+      "range": "bytes=2093689-2093785",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "dba53d27d77249ce79226ed69ebdd0fe1711b729b281e3b989bcbe8160789f7d",
+      "contentRange": "bytes 2093689-2093785/4187474"
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "RANGE",
+      "range": "bytes=4187377-4187473",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "76b313f7209b420f31cb5b9534011389c3d8b604b0af91fc43819a5dd29b4d42",
+      "contentRange": "bytes 4187377-4187473/4187474"
+    },
+    {
+      "path": "packs/pack-0006.bin",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentLength": "4184653"
+    },
+    {
+      "path": "packs/pack-0006.bin",
+      "method": "RANGE",
+      "range": "bytes=0-96",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "0f5c8df5b8afa071ebb0e704e778cfcb562e53e3da6fbeb44bf2501dd033ec8e",
+      "contentRange": "bytes 0-96/4184653"
+    },
+    {
+      "path": "packs/pack-0006.bin",
+      "method": "RANGE",
+      "range": "bytes=2092278-2092374",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "414d3052e486770d405874b5dc42b639ccd809f4ef6f0113863c471925ee842d",
+      "contentRange": "bytes 2092278-2092374/4184653"
+    },
+    {
+      "path": "packs/pack-0006.bin",
+      "method": "RANGE",
+      "range": "bytes=4184556-4184652",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "e0a336c5d58aba03610f9c8df58e296c86df9ffd4b871fa78e8dcdcf275c4a3b",
+      "contentRange": "bytes 4184556-4184652/4184653"
+    },
+    {
+      "path": "packs/pack-0011.bin",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentLength": "4114501"
+    },
+    {
+      "path": "packs/pack-0011.bin",
+      "method": "RANGE",
+      "range": "bytes=0-96",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "0adc66be1431515186b807af7d7c3fe8c2be4de7d457a4a676d38fca4673a4a2",
+      "contentRange": "bytes 0-96/4114501"
+    },
+    {
+      "path": "packs/pack-0011.bin",
+      "method": "RANGE",
+      "range": "bytes=2057202-2057298",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "4a96e41217a0aa0c117c8bf41d251ba003120fd39c83fb48e483b3901b564ebb",
+      "contentRange": "bytes 2057202-2057298/4114501"
+    },
+    {
+      "path": "packs/pack-0011.bin",
+      "method": "RANGE",
+      "range": "bytes=4114404-4114500",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "63d44c5f84da9044f4086210a99916acd880a7782306d675f94de78dfad39858",
+      "contentRange": "bytes 4114404-4114500/4114501"
+    }
+  ],
+  "verifiedAt": "2026-12-11T03:21:38.476006+00:00",
+  "validatorSHA256": "2e44fc96ad133a0a6ffde3043ff23ca0ec20f07d918e7ca35e91f5d363d0c89f"
+}

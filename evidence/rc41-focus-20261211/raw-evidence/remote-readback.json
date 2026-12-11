@@ -1,0 +1,124 @@
+{
+  "branch": "archive/rc41-focus-4b6fc743-20261211",
+  "commit": "6f4a0d294880b9e39e60ac5d84aceaccbc76a277",
+  "tree": "0870757c82eae5024adf985561bf5fcfc4f28e87",
+  "parent": "4b6fc7437783950cd97d1006aa7e2996714a8acc",
+  "completeTreeReadback": true,
+  "refReadback": true,
+  "files": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha": "eafb637e72c0e11da3cced08b42a76a4499cfe77",
+      "size": 5779
+    },
+    {
+      "path": "SCOPE.md",
+      "mode": "100644",
+      "sha": "3d5920e6ed6ab40cec79ff457539f0689c2f0c0f",
+      "size": 3316
+    },
+    {
+      "path": "build-receipt.json",
+      "mode": "100644",
+      "sha": "a60a04ebe2b718319ac2d1d17bee5bf75396dea2",
+      "size": 815
+    },
+    {
+      "path": "indexes/files-0000.json.gz",
+      "mode": "100644",
+      "sha": "9a4b9899cec73965fd471214fd96f830bce99b06",
+      "size": 147600
+    },
+    {
+      "path": "manifest.json",
+      "mode": "100644",
+      "sha": "e6f5c2fa646fd6a4873781e612e69023aae8b6c3",
+      "size": 10476
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "mode": "100644",
+      "sha": "d838533297669eadbad33d16ad4e53ea0a8e0134",
+      "size": 4187474
+    },
+    {
+      "path": "packs/pack-0001.bin",
+      "mode": "100644",
+      "sha": "a1380fbc0b6383d10035509a205974955a75bd48",
+      "size": 4191822
+    },
+    {
+      "path": "packs/pack-0002.bin",
+      "mode": "100644",
+      "sha": "03542a3f3e5544f4b32b86cdd6282e43c239e3b8",
+      "size": 4096099
+    },
+    {
+      "path": "packs/pack-0003.bin",
+      "mode": "100644",
+      "sha": "053f9db6ae756cd694a3cdc26a2bfc452306f9ca",
+      "size": 4105162
+    },
+    {
+      "path": "packs/pack-0004.bin",
+      "mode": "100644",
+      "sha": "f6fa03a1bbfe3d142ac4b93e618c0be51c153699",
+      "size": 4106331
+    },
+    {
+      "path": "packs/pack-0005.bin",
+      "mode": "100644",
+      "sha": "c58431c3247730565a6423174e10760d8601a880",
+      "size": 4193657
+    },
+    {
+      "path": "packs/pack-0006.bin",
+      "mode": "100644",
+      "sha": "c7e2c7cd8516f5b42e7de9c43523c241de5e5de4",
+      "size": 4184653
+    },
+    {
+      "path": "packs/pack-0007.bin",
+      "mode": "100644",
+      "sha": "c9494a500f6317468eaaf9ff52ca2e943ae07626",
+      "size": 4191422
+    },
+    {
+      "path": "packs/pack-0008.bin",
+      "mode": "100644",
+      "sha": "db8e862c84be7962b0bb772005990d26d8d600f1",
+      "size": 4188879
+    },
+    {
+      "path": "packs/pack-0009.bin",
+      "mode": "100644",
+      "sha": "251ed464c97c2a4160cd22be65264c87fdde7ebd",
+      "size": 3517081
+    },
+    {
+      "path": "packs/pack-0010.bin",
+      "mode": "100644",
+      "sha": "2f8bddc5401d01f67dcb5870e36248c38133a058",
+      "size": 3583561
+    },
+    {
+      "path": "packs/pack-0011.bin",
+      "mode": "100644",
+      "sha": "290a562fefc1cfce0260475ee4a1ef4b50722465",
+      "size": 4114501
+    },
+    {
+      "path": "publication.json",
+      "mode": "100644",
+      "sha": "6123ea89d203312052afe9d821b23f4bfe6f2130",
+      "size": 3395
+    },
+    {
+      "path": "restore.py",
+      "mode": "100644",
+      "sha": "3d05db282ab59c27b3afd2e513c2ede985cb0f27",
+      "size": 16778
+    }
+  ]
+}

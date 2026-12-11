@@ -1,0 +1,167 @@
+{
+  "kind": "zugumi-rc41-exchange1-source-gates",
+  "sourceCommit": "4b6fc7437783950cd97d1006aa7e2996714a8acc",
+  "sourceTree": "9d623ed9a65eca87c99ddd8473de17ff096ed434",
+  "version": "0.1.0-rc.41",
+  "startedAtUTC": "2026-12-11T03:05:04.421476+00:00",
+  "passed": true,
+  "completeReleaseAcceptance": false,
+  "steps": [
+    {
+      "name": "lint",
+      "command": [
+        "bun",
+        "run",
+        "lint"
+      ],
+      "startedAtUTC": "2026-12-11T03:05:04.421643+00:00",
+      "finishedAtUTC": "2026-12-11T03:05:04.765415+00:00",
+      "exitCode": 0,
+      "log": "lint.log",
+      "logSHA256": "6db37a21d7014a04c5f011569de7fb0b981942482517ad08caf24550572433ff",
+      "passed": true
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "startedAtUTC": "2026-12-11T03:05:04.776174+00:00",
+      "finishedAtUTC": "2026-12-11T03:05:06.011242+00:00",
+      "exitCode": 0,
+      "log": "typecheck.log",
+      "logSHA256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
+      "passed": true
+    },
+    {
+      "name": "bun-tests",
+      "command": [
+        "bun",
+        "run",
+        "test"
+      ],
+      "startedAtUTC": "2026-12-11T03:05:06.032310+00:00",
+      "finishedAtUTC": "2026-12-11T03:05:17.285658+00:00",
+      "exitCode": 0,
+      "log": "bun-tests.log",
+      "logSHA256": "09c6b431642a2b94b7dc8d41f424836f9436df0511bd53796a48a4133d569266",
+      "passed": true
+    },
+    {
+      "name": "build",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "startedAtUTC": "2026-12-11T03:05:17.299602+00:00",
+      "finishedAtUTC": "2026-12-11T03:05:18.603880+00:00",
+      "exitCode": 0,
+      "log": "build.log",
+      "logSHA256": "6140d3ead2431a11043972b9dc2d5e814e8429e04a51556911f36c0e6a9ea472",
+      "passed": true
+    },
+    {
+      "name": "bundle-audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tests/inspect_bundle.py"
+      ],
+      "startedAtUTC": "2026-12-11T03:05:18.616404+00:00",
+      "finishedAtUTC": "2026-12-11T03:05:19.271711+00:00",
+      "exitCode": 0,
+      "log": "bundle-audit.log",
+      "logSHA256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3",
+      "passed": true
+    },
+    {
+      "name": "python-selection",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "scripts/check_python_source.py",
+        "--source",
+        "/workspace/scratch/eb7a2bf3e947/zugumi",
+        "--write-selection",
+        "/workspace/scratch/eb7a2bf3e947/results/rc41-source-gates-final-2/python-selection.json"
+      ],
+      "startedAtUTC": "2026-12-11T03:05:19.289868+00:00",
+      "finishedAtUTC": "2026-12-11T03:05:20.116543+00:00",
+      "exitCode": 0,
+      "log": "python-selection.log",
+      "logSHA256": "b1e80cee542e7c9714cadb0236849f0049548f1289437f5956bec9dc6ca96500",
+      "passed": true
+    },
+    {
+      "name": "python-source",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "scripts/check_python_source.py",
+        "--source",
+        "/workspace/scratch/eb7a2bf3e947/zugumi",
+        "--selection",
+        "/workspace/scratch/eb7a2bf3e947/results/rc41-source-gates-final-2/python-selection.json",
+        "--output",
+        "/workspace/scratch/eb7a2bf3e947/results/rc41-source-gates-final-2/python-source-checks.json"
+      ],
+      "startedAtUTC": "2026-12-11T03:05:20.128322+00:00",
+      "finishedAtUTC": "2026-12-11T03:05:49.654075+00:00",
+      "exitCode": 0,
+      "log": "python-source.log",
+      "logSHA256": "e9976685c228eefc5b4f95804fceab425a34465119ea841fd34cf331ff4c550f",
+      "passed": true
+    }
+  ],
+  "shippingBefore": {
+    "zugumi.js": {
+      "bytes": 618356,
+      "sha256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2"
+    },
+    "beautiful-1.1.3.js": {
+      "bytes": 1573778,
+      "sha256": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8"
+    },
+    "index.js": {
+      "bytes": 618091,
+      "sha256": "82a3c588871013c1e2f021d97137d24b63e8b10717adb0021fcd8782bbed5ee5"
+    },
+    "surimono-bridge.js": {
+      "bytes": 8109,
+      "sha256": "338236956350cc8ccca3cd107538f246af4b89b9b197c312793a37a70aacc445"
+    }
+  },
+  "driverSHA256": "07c93dcae1a66f0596b8e8adb4980ce8cf107c39925c97923d9edffd6ad33ee0",
+  "counts": {
+    "bunTests": 982,
+    "bunAssertions": 21460,
+    "pythonSelected": 1339,
+    "pythonDiscovered": 1386,
+    "pythonHistoricalExclusions": 47
+  },
+  "shippingAfter": {
+    "zugumi.js": {
+      "bytes": 618356,
+      "sha256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2"
+    },
+    "beautiful-1.1.3.js": {
+      "bytes": 1573778,
+      "sha256": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8"
+    },
+    "index.js": {
+      "bytes": 618091,
+      "sha256": "82a3c588871013c1e2f021d97137d24b63e8b10717adb0021fcd8782bbed5ee5"
+    },
+    "surimono-bridge.js": {
+      "bytes": 8109,
+      "sha256": "338236956350cc8ccca3cd107538f246af4b89b9b197c312793a37a70aacc445"
+    }
+  },
+  "sourceUnchanged": true,
+  "finishedAtUTC": "2026-12-11T03:05:49.685278+00:00",
+  "pythonSelectionSHA256": "4b1ea6b0ed03575132575a9a03ed8cc3e5c8455f69ddab51000fecacd458192a",
+  "pythonReceiptSHA256": "8f37a7c6c5623257dd52b9abeca3e95df0741913a4b786e20d0de315e3c87da3"
+}

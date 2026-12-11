@@ -1,0 +1,31 @@
+{
+  "kind": "er-staggered-continuation-independent-readback",
+  "passed": true,
+  "version": "0.1.0-rc.41",
+  "engine": "webkit",
+  "targetOnly": false,
+  "conditions": 26,
+  "applied": [
+    "upper-A4-8",
+    "upper-A4-9",
+    "upper-A4-10",
+    "upper-A5-8",
+    "upper-A5-9",
+    "upper-A5-10"
+  ],
+  "directControls": 45,
+  "sourceReceiptSHA256": "a5ce46a0a3a600d16be02ca539ca8378bc812945dec65d83361ea0a57e899f73",
+  "readerSHA256": "9f600638c1a144d17f66a5566e48c4e8665efcf451a94eab48421b4ebda05615",
+  "coreSHA256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2",
+  "moduleSHA256": "82a3c588871013c1e2f021d97137d24b63e8b10717adb0021fcd8782bbed5ee5",
+  "baselineSourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+  "baselineAccepted": false,
+  "completeReleaseAcceptance": false,
+  "exactContinuousInkIdentityClaimed": false,
+  "directNumerics": {
+    "rawSampleSetsEqual": true,
+    "maximumEndpointRounding": 1.4630039737519008e-05,
+    "maximumContinuousClipDifference": 5.684341886080802e-14,
+    "exactContinuousInkIdentityClaimed": false
+  }
+}
