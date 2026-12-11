@@ -1,6 +1,0 @@
-C4Dynamic
-  Container(api, "Order API", "Web", "Accept requests")
-  Container(stock, "Stock service", "Worker", "Keep reservations")
-  Rel(api, stock, "Reserve stock", "HTTP")
-  Rel(api, stock, "Commit stock")
-  UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")

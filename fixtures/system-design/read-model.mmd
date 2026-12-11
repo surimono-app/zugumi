@@ -1,7 +1,0 @@
-flowchart TB
-api[更新API] --> main[正本]
-main --> stream[更新イベント]
-stream --> indexer[索引ワーカー]
-indexer --> idx[検索索引]
-query[検索API] --> idx
-idx --> result[検索結果]
