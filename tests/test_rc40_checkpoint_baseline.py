@@ -82,13 +82,15 @@ class CheckpointBaselineTests(unittest.TestCase):
     def test_compound_stage_runs_its_independent_saved_evidence_reader(self):
         stage = SimpleNamespace(name="er-compound-branch-chromium", baseline=release.PRE_A5_ROLE)
         output, identities, baseline, lock = Path("/evidence"), {}, {}, {}
-        with patch.object(receipts, "validate_retained_receipt") as retained, \
-                patch.object(receipts, "validate_retained_er_stage") as legacy, \
-                patch.object(receipts, "validate_compound_branch_stage") as compound:
-            receipts.validate_stage_receipt(stage, output, identities, baseline, release.VERSION, lock)
-        retained.assert_called_once_with(stage, output, identities, baseline, release.VERSION, lock)
-        legacy.assert_called_once_with(stage, output, identities)
-        compound.assert_called_once_with(stage, output, identities)
+        for version in (release.VERSION, "0.1.0-rc.41"):
+            with self.subTest(version=version), \
+                    patch.object(receipts, "validate_retained_receipt") as retained, \
+                    patch.object(receipts, "validate_retained_er_stage") as legacy, \
+                    patch.object(receipts, "validate_compound_branch_stage") as compound:
+                receipts.validate_stage_receipt(stage, output, identities, baseline, version, lock)
+            retained.assert_called_once_with(stage, output, identities, baseline, version, lock)
+            legacy.assert_called_once_with(stage, output, identities)
+            compound.assert_called_once_with(stage, output, identities, expected_version=version)
 
     def test_missing_or_modified_checkpoint_files_are_rejected_before_browser_work(self):
         with tempfile.TemporaryDirectory() as temp:
