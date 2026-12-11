@@ -1,5 +1,0 @@
-flowchart TB
-  build[版を固定] --> pilot[一部へ配信]
-  pilot --> watch[失敗率を観測] --> gate{許容範囲}
-  gate -->|範囲内| grow[対象を拡大] --> full[全体へ配信]
-  gate -->|超過| undo[旧版へ戻す] --> inspect[原因を確認]

@@ -1,7 +1,0 @@
-flowchart TB
-  invoke[残り時間を渡す] --> answer{呼出結果}
-  answer -->|正常| ok[応答を返す]
-  answer -->|一時障害| room{次回の余裕}
-  room -->|あり| wait[待って再試行]
-  room -->|なし| fail[期限切れを返す]
-  wait --> invoke

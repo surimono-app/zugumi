@@ -1,7 +1,0 @@
-stateDiagram-v2
-%% zugumi: orientation=auto
- direction LR
- [*] --> AuthenticationService
- AuthenticationService --> AccountTokenValidation : token received
- AccountTokenValidation --> AuditHistoryRecorder : token verified
- AuditHistoryRecorder --> [*]

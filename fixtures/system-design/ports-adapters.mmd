@@ -1,7 +1,0 @@
-flowchart TB
-http[HTTP受付] --> svc[注文サービス]
-cli[バッチ受付] --> svc
-svc --> ledger[注文保存契約]
-svc --> pay[決済契約]
-sql[SQL実装] -. 実装 .-> ledger
-adapter[決済アダプター] -. 実装 .-> pay

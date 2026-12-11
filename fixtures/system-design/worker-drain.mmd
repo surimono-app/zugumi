@@ -1,7 +1,0 @@
-flowchart TB
-  stop[停止を受信] --> pause[新規取得を停止]
-  pause --> check{猶予内に完了}
-  check -->|はい| ack[成功を記録]
-  check -->|いいえ| lease[期限後に再配信]
-  ack --> exit[停止完了]
-  lease --> retry[別の担当が再開]

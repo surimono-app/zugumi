@@ -1,6 +1,0 @@
-flowchart TB
-  arrive[売上を受信] --> seen{記録済み}
-  seen -->|はい| skip[重複を除外]
-  seen -->|いいえ| day[発生日を取得]
-  day --> append[取引を保存]
-  append --> sum[対象日を再集計]
