@@ -520,9 +520,9 @@ def validate_staggered_branch_controls(data, require, read):
                         "Staggered ER unsupported input reached a route rewrite")
 
 
-def validate_staggered_branch_data(data, identities, require, read):
+def validate_staggered_branch_data(data, identities, require, read, *, expected_version="0.1.0-rc.40"):
     require(data.get("kind") == "er-staggered-branch-comparison" and data.get("passed") is True
-            and data.get("version") == "0.1.0-rc.40" and data.get("strictEnvironment") is True
+            and data.get("version") == expected_version and data.get("strictEnvironment") is True
             and data.get("targetOnly") is False and data.get("failures") == []
             and data.get("pageErrors") == [] and data.get("externalRequests") == [],
             "Staggered ER execution did not complete")
@@ -603,7 +603,7 @@ def validate_staggered_branch_data(data, identities, require, read):
     return cases, roots
 
 
-def validate_staggered_branch_stage(stage, output, identities):
+def validate_staggered_branch_stage(stage, output, identities, *, expected_version="0.1.0-rc.40"):
     path = output / stage.artifact
 
     def require(condition, message):
@@ -612,5 +612,6 @@ def validate_staggered_branch_stage(stage, output, identities):
 
     require(stage.baseline == "previous", "Staggered ER stage has no accepted baseline role")
     data = json.loads(path.read_text())
-    return validate_staggered_branch_data(data, identities, require, file_reader(path.parent, require))
+    return validate_staggered_branch_data(data, identities, require, file_reader(path.parent, require),
+                                         expected_version=expected_version)
 

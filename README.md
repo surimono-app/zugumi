@@ -8,6 +8,10 @@ The project is a **v0.1 release candidate**. It runs offline after its JavaScrip
 
 [Host API](docs/api.md) · [Layout recipes](docs/layout-recipes.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC39 changes](docs/releases/rc39.md)
 
+This work branch develops the explicit four-table ER continuation policy for
+RC41. Complete RC41 acceptance is pending; RC39 remains the accepted release.
+See [current development and remaining gates](docs/next-steps.md).
+
 ## What it does
 
 - Measures the selected fonts in the browser and uses their actual dimensions for layout.

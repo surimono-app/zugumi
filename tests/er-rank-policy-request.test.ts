@@ -98,3 +98,53 @@ test("the direct reference renderer rejects the print-only staggered policy", as
     diagnostics: [{ code: "er-rank-policy-unsupported", path: "erRankPolicy" }],
   });
 });
+
+for (const erRankPolicy of ["staggered", "staggered-continuation"] as const) {
+  test(`${erRankPolicy} preserves the print ER and direction boundaries`, async () => {
+    for (const extra of [
+      { source: "flowchart LR\nA-->B" },
+      { source: "sequenceDiagram\nA->>B: Work" },
+      { source, engine: "mermaid" },
+      { source, engine: "beautiful" },
+    ]) {
+      expect(
+        await renderDiagram({ ...extra, erRankPolicy } as DiagramRequest),
+      ).toMatchObject({
+        ok: false,
+        diagnostics: [
+          { code: "er-rank-policy-unsupported", path: "erRankPolicy" },
+        ],
+      });
+    }
+    expect(
+      await renderDiagram({ source, erRankPolicy, nativeOrientation: "auto" }),
+    ).toMatchObject({
+      ok: false,
+      diagnostics: [{ code: "request.invalid", path: "erRankPolicy" }],
+    });
+    expect(await renderStandardDiagram({ source, erRankPolicy })).toMatchObject(
+      {
+        ok: false,
+        diagnostics: [
+          { code: "er-rank-policy-unsupported", path: "erRankPolicy" },
+        ],
+      },
+    );
+  });
+}
+
+test("the continuation request is snapshotted before asynchronous work", () => {
+  let reads = 0;
+  const captured = snapshotRequest(
+    {
+      source,
+      get erRankPolicy() {
+        reads++;
+        return reads === 1 ? "staggered-continuation" : "separate";
+      },
+    },
+    source,
+  );
+  expect(reads).toBe(1);
+  expect(captured.erRankPolicy).toBe("staggered-continuation");
+});

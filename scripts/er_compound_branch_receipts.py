@@ -217,10 +217,10 @@ def validate_compound_flow(data, require, read, *, raw_root, identities):
             require(flow_xml(before) == flow_xml(after), 'Compound-key refused flow changed saved XML')
 
 
-def validate_compound_branch_data(data, identities, require, read):
+def validate_compound_branch_data(data, identities, require, read, *, expected_version='0.1.0-rc.40'):
     from er_plain_branch_receipts import validate_plain_branch_controls, validate_saved_plain_branch_geometry
     require(data.get('kind') == 'er-compound-branch-comparison' and data.get('passed') is True
-            and data.get('version') == '0.1.0-rc.40' and data.get('baselineVersion') == '0.1.0-rc.40'
+            and data.get('version') == expected_version and data.get('baselineVersion') == '0.1.0-rc.40'
             and data.get('strictEnvironment') is True and data.get('targetOnly') is False
             and all(data.get(field) == [] for field in ('failures', 'pageErrors', 'externalRequests')),
             'Compound-key comparison did not complete')
@@ -276,13 +276,14 @@ def validate_compound_branch_data(data, identities, require, read):
     return cases, roots
 
 
-def validate_compound_branch_stage(stage, output, identities):
+def validate_compound_branch_stage(stage, output, identities, *, expected_version='0.1.0-rc.40'):
     path = output / stage.artifact
     def require(condition, message):
         if not condition:
             raise ValueError(stage.name + ': ' + message)
     require(stage.baseline == 'rc40-pre-a5', 'Compound-key stage has no pre-A5 checkpoint role')
-    return validate_compound_branch_data(json.loads(path.read_text()), identities, require, file_reader(path.parent, require))
+    return validate_compound_branch_data(json.loads(path.read_text()), identities, require,
+                                        file_reader(path.parent, require), expected_version=expected_version)
 
 
 if __name__ == '__main__':

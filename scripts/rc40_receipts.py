@@ -57,19 +57,19 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
         validate_retained_sequence_tabs(stage, output, identities)
         return
     if family == "er-rank-width":
-        validate_rank_width_stage(stage, output, identities)
+        validate_rank_width_stage(stage, output, identities, expected_version=version)
         return
     if family == "er-plain-branch-width":
-        validate_plain_branch_stage(stage, output, identities)
+        validate_plain_branch_stage(stage, output, identities, expected_version=version)
         return
     if family == "er-compound-branch":
-        validate_compound_branch_stage(stage, output, identities)
+        validate_compound_branch_stage(stage, output, identities, expected_version=version)
         return
     if family == "er-staggered-branch":
-        validate_staggered_branch_stage(stage, output, identities)
+        validate_staggered_branch_stage(stage, output, identities, expected_version=version)
         return
     if family == "sequence-critical-activation-clearance":
-        validate_critical_activation_stage(stage, output, identities)
+        validate_critical_activation_stage(stage, output, identities, expected_version=version)
         return
     if family not in FEATURE_PRODUCERS:
         return

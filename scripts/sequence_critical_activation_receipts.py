@@ -662,9 +662,10 @@ def _saved_source_text(root, source, require):
                 and compact("".join(label.itertext())) == compact(text), "Critical-frame saved event differs from source")
 
 
-def validate_critical_activation_data(data, identities, require, read):
+def validate_critical_activation_data(data, identities, require, read, *, expected_version="0.1.0-rc.40"):
     require(data.get("kind") == "sequence-critical-activation-clearance" and data.get("passed") is True
-            and data.get("version") == data.get("runtimeVersion") == data.get("baselineRuntimeVersion") == "0.1.0-rc.40"
+            and data.get("version") == data.get("runtimeVersion") == expected_version
+            and data.get("baselineRuntimeVersion") == "0.1.0-rc.40"
             and data.get("strictEnvironment") is True and data.get("developmentOnly") is False
             and all(data.get(field) == [] for field in ("failures", "pageErrors", "externalRequests")),
             "Critical-frame execution is incomplete, development-only or failed")
@@ -767,7 +768,7 @@ def validate_critical_activation_data(data, identities, require, read):
     return True
 
 
-def validate_critical_activation_stage(stage, output, identities):
+def validate_critical_activation_stage(stage, output, identities, *, expected_version="0.1.0-rc.40"):
     def require(condition, message):
         if not condition:
             raise ValueError(stage.name + ": " + message)
@@ -775,4 +776,5 @@ def validate_critical_activation_stage(stage, output, identities):
     path = output / stage.artifact
     data = json.loads(path.read_text())
     require(data.get("browser") == stage.name.rsplit("-", 1)[1], "Critical-frame receipt belongs to a different browser")
-    return validate_critical_activation_data(data, identities, require, file_reader(path.parent, require))
+    return validate_critical_activation_data(data, identities, require, file_reader(path.parent, require),
+                                            expected_version=expected_version)

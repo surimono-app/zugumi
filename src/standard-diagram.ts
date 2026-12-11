@@ -29,6 +29,7 @@ import { reflowErCycle } from "./engines/er-cycle-reflow";
 import { reflowErFourTable } from "./engines/er-four-table-reflow";
 import { reflowErChain } from "./engines/er-reflow";
 import { reflowErStaggeredBranch } from "./engines/er-staggered-branch-reflow";
+import { reflowErStaggeredContinuation } from "./engines/er-staggered-continuation-reflow";
 import {
   fitGanttLabels,
   type GanttLabelPlan,
@@ -202,7 +203,7 @@ export interface StandardDiagramRequest {
   minFontSizePt?: number;
   nativeOrientation?: NativeOrientation;
   /** A print-only explicit alternative; the reference renderer retains separate ranks. */
-  erRankPolicy?: "separate" | "staggered";
+  erRankPolicy?: "separate" | "staggered" | "staggered-continuation";
   signal?: AbortSignal;
 }
 export type StandardDiagramResult =
@@ -226,7 +227,7 @@ export type StandardDiagramResult =
         orientationStatus?: NativeOrientationStatus;
         sourceDirection?: NativeDirection;
         selectedDirection?: NativeDirection;
-        erRankPolicy?: "staggered";
+        erRankPolicy?: "staggered" | "staggered-continuation";
         erStaggeredApplied?: boolean;
       };
       svg: string;
@@ -452,13 +453,17 @@ export async function drawStandardDiagram(
     const requestedErRankPolicy = request.erRankPolicy;
     const erRankPolicy =
       requestedErRankPolicy === undefined ? "separate" : requestedErRankPolicy;
-    if (!["separate", "staggered"].includes(erRankPolicy))
+    if (
+      !["separate", "staggered", "staggered-continuation"].includes(
+        erRankPolicy,
+      )
+    )
       throw new EngineError(
         "request.invalid",
         "erRankPolicy",
-        "ER図の表配置には separate または staggered を指定してください。",
+        "ER図の表配置には separate、staggered、staggered-continuation のいずれかを指定してください。",
       );
-    if (erRankPolicy === "staggered" && (!print || type !== "erDiagram"))
+    if (erRankPolicy !== "separate" && (!print || type !== "erDiagram"))
       throw new EngineError(
         "er-rank-policy-unsupported",
         "erRankPolicy",
@@ -499,7 +504,7 @@ export async function drawStandardDiagram(
         "nativeOrientation",
         "向きの自動比較はクラス図・状態図・ER図で使用できます。この図種は元の配置を使用してください。",
       );
-    if (erRankPolicy === "staggered" && orientation !== "preserve")
+    if (erRankPolicy !== "separate" && orientation !== "preserve")
       throw new EngineError(
         "request.invalid",
         "erRankPolicy",
@@ -868,15 +873,18 @@ export async function drawStandardDiagram(
             let c4AuthoredFinal: C4AuthoredSnapshot | undefined;
             let erWidthBudget: ErWidthBudget | undefined;
             let erStaggeredApplied = false;
-            const tryErStaggeredBranch = (svg: SVGSVGElement) => {
+            const tryErStaggeredLayout = (svg: SVGSVGElement) => {
               if (
                 !paper ||
-                erRankPolicy !== "staggered" ||
+                erRankPolicy === "separate" ||
                 orientation !== "preserve" ||
                 strategy !== "wrapped"
               )
                 return false;
-              erStaggeredApplied = reflowErStaggeredBranch(svg, paper, source);
+              erStaggeredApplied =
+                erRankPolicy === "staggered-continuation"
+                  ? reflowErStaggeredContinuation(svg, paper, source)
+                  : reflowErStaggeredBranch(svg, paper, source);
               return erStaggeredApplied;
             };
             const observeErWidthBudget =
@@ -940,7 +948,7 @@ export async function drawStandardDiagram(
                         orientation === "preserve" && strategy === "wrapped",
                         observeErWidthBudget,
                       ) &&
-                      !tryErStaggeredBranch(svg) &&
+                      !tryErStaggeredLayout(svg) &&
                       !reflowErFourTable(
                         svg,
                         paper,
@@ -1941,7 +1949,7 @@ export async function drawStandardDiagram(
                     selected: index === drawing.trialIndex,
                   })),
                   profile,
-                  ...(erRankPolicy === "staggered" && {
+                  ...(erRankPolicy !== "separate" && {
                     erRankPolicy,
                     erStaggeredApplied: drawing.erStaggeredApplied,
                   }),

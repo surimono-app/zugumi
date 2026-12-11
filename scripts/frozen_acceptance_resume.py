@@ -1,4 +1,4 @@
-"""Resume only a complete RC40 plan with the same committed source and inputs.
+"""Resume a complete supported release plan with unchanged source and inputs.
 
 A retained prefix is re-read with the original stage validators. Unfinished
 outputs never become passes: a byte-verified copy is preserved outside the
@@ -33,6 +33,13 @@ GIT_OVERRIDES = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR")
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def protocol_release(version):
+    """Keep older receipts readable without accepting another release's run."""
+    supported = {"0.1.0-rc.40": "rc40", "0.1.0-rc.41": "rc41"}
+    require(version in supported, "Unsupported resumable release")
+    return supported[version]
 
 
 def fingerprint(value):
@@ -182,12 +189,13 @@ def prefix_inventory(steps):
 
 
 def validate_resume_record(record, required, output, identities, *, expected_environment=None,
-                           expected_source=None, plan_context=None):
+                           expected_source=None, plan_context=None, expected_version="0.1.0-rc.40"):
     """Validate protocol identity and a contiguous prefix without changing it."""
     require(isinstance(record, dict), "Acceptance receipt must be an object")
     names = [stage.name for stage in required]
-    require(record.get("kind") == "rc40-browser-acceptance" and record.get("version") == "0.1.0-rc.40",
-            "Resume is supported only for the full RC40 protocol")
+    release = protocol_release(expected_version)
+    require(record.get("kind") == release + "-browser-acceptance" and record.get("version") == expected_version,
+            "Resume release differs from the requested full protocol")
     require(record.get("requiredStages") == names and record.get("selectedStages") == names
             and record.get("fullAcceptanceRequested") is True, "Resume requires the exact full ordered plan")
     require(record.get("inputSHA256") == identities and record.get("coreSHA256") == identities["dist/zugumi.js"]
@@ -301,7 +309,8 @@ def preserved_transaction(output, receipt_bytes, record, completed, active, extr
             saved.flush()
             os.fsync(saved.fileno())
         require(digest(target) == value, "Interrupted output copy differs: " + name)
-    manifest = {"kind": "rc40-interrupted-stage-preservation", "resumeId": transaction_id,
+    release = protocol_release(record["version"])
+    manifest = {"kind": release + "-interrupted-stage-preservation", "resumeId": transaction_id,
                 "previousReceiptSHA256": sha256(receipt_bytes).hexdigest(), "filesSHA256": extras}
     atomic_json(destination / "preservation.json", manifest)
     protocol = record["resumeProtocol"]
@@ -315,14 +324,15 @@ def preserved_transaction(output, receipt_bytes, record, completed, active, extr
                  quarantinedFilesSHA256=extras, quarantineDirectory=str(destination),
                  quarantineManifestSHA256=digest(destination / "preservation.json"),
                  **{key: protocol[key] for key in ("runId", "source", "inputSHA256", "planSHA256", "environmentSHA256")})
-    transaction = {"kind": "rc40-resume-transaction", "event": event}
+    transaction = {"kind": release + "-resume-transaction", "event": event}
     atomic_json(recovery_path(output), transaction)
     return transaction
 
 
 def finish_recovery(output, record, receipt_bytes, completed, frozen, transaction):
     event = transaction.get("event")
-    require(transaction.get("kind") == "rc40-resume-transaction" and isinstance(event, dict), "Invalid pending resume transaction")
+    release = protocol_release(record["version"])
+    require(transaction.get("kind") == release + "-resume-transaction" and isinstance(event, dict), "Invalid pending resume transaction")
     destination = plain_path(event.get("quarantineDirectory", ""), exists=True, directory=True)
     expected_parent = output.parent / (output.name + ".interrupted")
     require(destination.parent == expected_parent and destination.name == event.get("resumeId"), "Quarantine path differs")
@@ -332,7 +342,7 @@ def finish_recovery(output, record, receipt_bytes, completed, frozen, transactio
             "Preserved previous receipt changed")
     extras = event.get("quarantinedFilesSHA256")
     manifest = json.loads((destination / "preservation.json").read_text())
-    require(manifest == {"kind": "rc40-interrupted-stage-preservation", "resumeId": event["resumeId"],
+    require(manifest == {"kind": release + "-interrupted-stage-preservation", "resumeId": event["resumeId"],
                          "previousReceiptSHA256": event["previousReceiptSHA256"], "filesSHA256": extras},
             "Preservation inventory differs")
     expected = {"acceptance.json": event["previousReceiptSHA256"], "preservation.json": event["quarantineManifestSHA256"],
@@ -386,8 +396,9 @@ def run_resumable_acceptance(*, root, version, previous_version, previous_core,
                               environment_fingerprint, plan_context, resume=False, max_stages=None):
     from frozen_acceptance import require_assertions_enabled
     require_assertions_enabled()
-    require(version == "0.1.0-rc.40" and full_requested is True and required and selected == required,
-            "Resumable execution is limited to the full ordered RC40 plan")
+    release = protocol_release(version)
+    require(full_requested is True and required and selected == required,
+            "Resumable execution is limited to the full ordered release plan")
     require(max_stages is None or type(max_stages) is int and max_stages > 0, "max_stages must be a positive integer")
     require(type(resume) is bool, "resume must be a boolean")
     names = [stage.name for stage in required]
@@ -425,7 +436,7 @@ def run_resumable_acceptance(*, root, version, previous_version, previous_core,
                     "Only an incomplete interrupted or paused execution can resume")
             completed, active, frozen = validate_resume_record(
                 record, required, output, identities, expected_environment=environment,
-                expected_source=source, plan_context=plan_context)
+                expected_source=source, plan_context=plan_context, expected_version=version)
             require(record.get("baselineVersion") == previous_version and record.get("baselineCoreSHA256") == previous_core
                     and record.get("stageBaselines") == baselines and record.get("runnerSHA256") == digest(runner_path)
                     and record.get("executorSHA256") == digest(Path(__file__).with_name("frozen_acceptance.py")),
@@ -453,7 +464,7 @@ def run_resumable_acceptance(*, root, version, previous_version, previous_core,
             record = finish_recovery(output, record, receipt_bytes, completed, frozen, transaction)
             completed, _active, frozen = validate_resume_record(record, required, output, identities,
                                                                expected_environment=environment, expected_source=source,
-                                                               plan_context=plan_context)
+                                                               plan_context=plan_context, expected_version=version)
         else:
             require(not recovery_path(output).exists() and not recovery_path(output).is_symlink(), "A stale resume journal exists")
             output.mkdir(parents=True)
@@ -462,7 +473,7 @@ def run_resumable_acceptance(*, root, version, previous_version, previous_core,
                             plan=stage_plan(required), planSHA256=fingerprint(stage_plan(required)),
                             planContext=plan_context, inputSHA256=fingerprint(identities), environment=environment,
                             environmentSHA256=fingerprint(environment))
-            record = dict(kind="rc40-browser-acceptance", version=version, baselineVersion=previous_version,
+            record = dict(kind=release + "-browser-acceptance", version=version, baselineVersion=previous_version,
                           baselineCoreSHA256=previous_core, startedAt=datetime.now(timezone.utc).isoformat(),
                           passed=False, status="running", steps=[], completeAcceptance=False,
                           requiredStages=names, selectedStages=names, fullAcceptanceRequested=True,
@@ -538,7 +549,7 @@ remain part of the immutable protocol rather than being rewritten on restore.
     if "resumeProtocol" not in record:
         require("resumeHistory" not in record, "Resume history has no protocol identity")
         return
-    require(release.VERSION == "0.1.0-rc.40", "Resume metadata is restricted to RC40")
+    protocol_release(release.VERSION)
     protocol = record["resumeProtocol"]
     require(isinstance(protocol, dict), "Resume protocol must be an object")
     context = protocol.get("planContext")
@@ -569,7 +580,8 @@ remain part of the immutable protocol rather than being rewritten on restore.
                 part = context["source"] + part[len(current_root):]
             command.append(part)
         required.append(type(stage)(stage.name, tuple(command), stage.artifact, stage.baseline))
-    completed, active, _files = validate_resume_record(record, required, output, record["inputSHA256"], plan_context=context)
+    completed, active, _files = validate_resume_record(record, required, output, record["inputSHA256"],
+                                                     plan_context=context, expected_version=release.VERSION)
     require(active is None and len(completed) == len(required), "Resumed acceptance is incomplete")
     environment = protocol["environment"]
     require(type(environment.get("schemaVersion")) is int and environment["schemaVersion"] == 1 and type(environment.get("browserTimeoutMs")) is int

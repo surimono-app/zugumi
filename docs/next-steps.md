@@ -1,74 +1,79 @@
-# Continue Zugumi with the RC40 candidate
+# Continue with the RC41 upper-continuation candidate
 
-The original renderer design and ZG01–ZG12 are complete. RC39 remains accepted.
-RC40 resumes implementation on `work/rc40-er-comment-density` after an interrupted
-second-exchange checkpoint. The owner requested another first exchange. The
-recovered complete 82-stage gate and 64-page review belong only to source
-`65378d1f1452d66067fae2e9f27baa8ddf956345`; they do not accept the newly changed
-renderer. The candidate contains the
-prioritized bounded layout repairs plus focused robustness and coverage improvements.
-Complete acceptance and Site publication remain pending for exchange 2.
-Resume that branch
-instead of applying the RC39 follow-up prototypes as accepted production code.
+RC41 adds `erRankPolicy: "staggered-continuation"` for one bounded four-table
+ER topology. It is developed on `work/rc41-er-four-table-upper`. RC39 remains
+the accepted `main` until a complete RC41 acceptance and publication cycle
+finishes. Resolve the actual branch head from the maintained handoff and the
+remote before checkout; do not replace ongoing work with an older checkpoint.
 
-## Restore current work
+The frozen RC40 source `5217d5c3ca6ae482d3d95a35e493c04549756190` completed its
+86-stage cloud run and 80-page proof inspection in the preceding exchange.
+Its interrupted raw publication was recovered separately. Selected records are
+at `887a5b8cad225e3e043990c148626277cd5e3468`, and the full raw archive is at
+`be1e2a0e03b94bd7a7005423b3708008dfbe0863`. Those results retain their original
+source and execution dates; they do not accept the changed RC41 renderer.
 
-Resolve the exact public branch and SHA from the maintained handoff, inspect
-actual remote heads and local changes, then resume that work. Git holds current
-source and state. The unchanged `zugumi-immutable-assets-rc29-rc38-v1.zip` holds
-ten RC29–RC38 distributions and the pinned Japanese fonts. The archive is a
-project reference file; use the provided copy after checking its identity.
-Build the accepted
-RC39 reference in a separate pristine checkout; never reset WIP to obtain it.
-Rebuild both exact unaccepted RC40 checkpoints named in the acceptance plan in
-separate clean checkouts. The earlier checkpoint covers the plain-branch and
-critical-frame families; the pre-A5 checkpoint covers the compound-key family.
-Neither replaces RC39 or the ten historical distributions. A prepared environment was restored from
-Git and this one ZIP. A cold host
-still needs the tools and OS libraries in [development.md](development.md).
-Historical continuation and thirteen-file instructions describe old release
-packaging, not the per-exchange handoff workflow.
+## Current behavior and limits
 
-## Implemented work awaiting full acceptance
+Exactly four complete, comment-free tables are eligible when a hub has two
+forward LR children and the originally upper child continues to one terminal.
+The adapter puts whole tables into separate vertical bands, preserves LR center
+order and source side ports, and routes complete relationships around the
+outside. It does not shorten identifiers or reduce the requested physical type.
 
-| Priority | Candidate behavior | Boundary retained |
-| --- | --- | --- |
-| ER comment density | Allocate sibling table widths before vertical expansion; preserve character paint through row changes and refuse unmeasured effects | Outer width, ownership, markers, glyph gutters and explicit settings |
-| Same-row self-call headings | Wrap eligible headings upward at scale 0.75 with a common top and the original bottom; clear their remaining keyword tab | Event times, lifelines, activations, readable type and authored rows |
-| Broader keyword tabs | Repair supported alternative, optional, parallel, critical, break and nested tabs; use bounded header space for existing conditions; clear a compact A5 critical tab from its unchanged activation and first marker by moving only the tab, keyword and frame top | Source/frame identity, unchanged A5 condition and background, member events, physical type and conservative fallback |
-| Authored-LR ER width | Fit bounded comment branches and comment-free three- and four-table A4 layouts using measured nonuniform rank widths; fit a compound-key branch on A5 after the ordinary column layout refuses | Explicit LR direction, complete keys and identifiers, requested type floors and accurate diagnostics |
-| Explicit staggered LR branch | Fit the supported long, plain three-table branch on A5 by placing tables in separate vertical bands, with a measured 8–10 pt request floor | Explicit API opt-in, LR center order, original side ports, physical gutters, marker paint and complete rollback |
-| Refused ER width explanation | Report the measured table, word, caption and marker budget of a failed separate-rank trial | Source/font/scale identity; an explanation is published only after the original SVG is restored |
+The nominated A5 / 10 pt input fits in both pinned browser engines. Other type
+floors are measured separately: ordinary 8/9 pt requests can retain the previous
+layout in Chromium while WebKit selects a safe arrangement. A refusal is not an
+improvement. Lower continuation, unsupported topology and unproved scales remain
+outside this bounded policy.
 
-See [the RC40 acceptance plan](rc40-acceptance.md) for implementation documents
-and selected measurements. Failed transactions restore the preceding SVG,
-including attributes and paint. These improvements do not establish that every
-diagram is collision-free or that every LR manuscript can fit.
+The default `"separate"` policy and the existing three-table `"staggered"`
+policy retain their behavior. Fixed fitting and explicit or required padding
+remain protected. Source/style mismatches, filled relationship paths and
+unproved marker paint retain the preceding serialized drawing. See
+[the design and numerical contract](er-staggered-continuation.md) and
+[the API](api.md).
 
-## Next exchange: freeze, accept and publish
+## Restore the exact inputs
 
-1. Restore the current work SHA and fixed baselines. Finish related repairs,
-   then freeze source and distribution bytes.
-2. Run maintained source gates and the reviewed current-source Python selection.
-   Keep the 47 named historical exclusions explicit; the distribution ZIP does
-   not recover their missing original inputs.
-3. Run all 86 RC40 stages: 66 inherited stages with their historical baselines
-   plus ten new families in both engines. The 1,440 catalogue conditions are
-   already included, compared with RC39, and must not be counted twice.
-4. Validate source-bound receipts and inspect A4/A5 saved drawings and all
-   80 final PDF pages: 20 specimens in two engines for each paper. A source change requires rebuilding and repeating affected
-   checks; passes from different source trees cannot form complete acceptance.
-5. Update the historical 82-stage / 64-page Site preparation helpers for the
-   exact new source, 86-stage plan, two checkpoint inputs and 80-page report,
-   then complete the compact Site migration. The saved preparation code does not
-   establish that the original bytes have a verified archive URL or that the
-   deployed payload is smaller. Archive and checksum originals, preserve the
-   existing route/MIME/body contracts, and measure the final expanded payload
-   before publishing the accepted RC40 review.
-6. Advance public `main` and the Site only after the full gate passes. Update
-   the handoff with exact remote heads and results. An incomplete or failed
-   gate leaves RC39 accepted and RC40 on its work branch.
+Use `zugumi-immutable-assets-rc29-rc38-v1.zip` from the project's reference
+files. Verify its fixed identity before using its ten RC29–RC38 distributions
+and complete Japanese Noto fonts. No new attachment or recurring continuation
+ZIP is required. Restore RC39 and all three unaccepted RC40 comparison builds
+from the exact sources pinned in `scripts/reproduce_rc41.py`, in separate
+pristine checkouts or byte-verified archived distributions.
 
-Generate the thirteen-file delivery set only for a formal release or an
-explicit request. Native macOS and physical-printer checks remain separate
-from routine cloud acceptance with their recorded unverified status.
+Source, state and raw evidence have different identities. A later records-only
+commit can advance the work branch without changing the tested renderer; retain
+both the actual source SHA and current work-head SHA in the handoff. Failed and
+intermediate attempts remain distinct from final focused evidence.
+
+## Next exchange
+
+1. Freeze the final source and all shipping assets. Run maintained source gates
+   and the current Python selection, preserving all 47 historical exclusions.
+2. Execute the complete 90-stage RC41 plan. It retains all 86 RC40 stages and
+   adds the new policy in both engines plus two extra RC40 catalogue comparisons.
+   Render 1,440 catalogue conditions once and compare the same output with both
+   accepted RC39 and frozen RC40. Do not merge passing prefixes from different
+   source trees.
+3. Independently read all saved receipts and artifacts, then generate the RC41
+   reader and A4/A5 proof books. Retain all 20 earlier specimens and add three
+   continuation specimens: 23 specimens in two engines, 46 pages per paper and
+   92 pages total. Inspect every page at its real size; overflows need diagnostic
+   pages instead of scaling.
+4. Adapt the RC40-only private publication readers and Site preparation to the
+   actual RC41 plan/report. Preserve the static development-status URLs added
+   during this exchange as well as the original historical routes. An existing
+   RC40 compact Worker cannot be relabeled as accepted RC41.
+5. Complete the compact Site's official preview and production delivery gates,
+   then advance the accepted source and records to `main` and the shared Site.
+   Preserve source ancestry, use expected-head checks, and record the actual
+   deployed version. A static progress update does not establish migrated
+   capacity or release acceptance.
+
+The exact runner and resume protocol are documented in
+[RC41 acceptance](rc41-acceptance.md). Full acceptance, the final proof books,
+`main` promotion and the compact Site's production checks remain pending.
+Generate the thirteen-file delivery set only for a formal release or an explicit
+request. Native device and physical-printer checks remain separately tracked.

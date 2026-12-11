@@ -144,9 +144,9 @@ def validate_rank_controls(data, require, read):
     read(inputs.get("probeFile"), inputs.get("probeSHA256"), svg=False)
 
 
-def validate_rank_width_data(data, identities, require, read):
+def validate_rank_width_data(data, identities, require, read, *, expected_version="0.1.0-rc.40"):
     require(data.get("kind") == "er-rank-width-comparison" and data.get("passed") is True
-            and data.get("version") == "0.1.0-rc.40" and data.get("strictEnvironment") is True
+            and data.get("version") == expected_version and data.get("strictEnvironment") is True
             and data.get("targetOnly") is False and data.get("failures") == []
             and data.get("pageErrors") == [] and data.get("externalRequests") == [], "Rank-width execution did not complete")
     require(data.get("baselineCoreSHA256") == BASELINE_CORE and data.get("baselineVersion") == "0.1.0-rc.39",
@@ -199,13 +199,13 @@ def validate_rank_width_data(data, identities, require, read):
     return cases, roots
 
 
-def validate_rank_width_stage(stage, output, identities):
+def validate_rank_width_stage(stage, output, identities, *, expected_version="0.1.0-rc.40"):
     path = output / stage.artifact
     def require(condition, message):
         if not condition:
             raise ValueError(stage.name + ": " + message)
     data = json.loads(path.read_text())
     read = file_reader(path.parent, require)
-    result = validate_rank_width_data(data, identities, require, read)
+    result = validate_rank_width_data(data, identities, require, read, expected_version=expected_version)
     validate_stage_width_budgets(data, identities, require, read, "four-table-continuation")
     return result

@@ -151,6 +151,13 @@ def verify_acceptance(evidence: Path, root: Path = ROOT, *, release=release) -> 
         key = "catalogueBaseline-" + engine
         allowed.add(key)
         require(identities.get(key) == checksum, "Pinned previous catalogue differs: " + engine)
+    # Additional candidate catalogues preserve an unaccepted checkpoint. They
+    # supplement the accepted release baseline and never replace its identity.
+    for key, checksum in getattr(release, "ADDITIONAL_CATALOGUE_SHA256", {}).items():
+        require(isinstance(key, str) and key not in allowed and re.fullmatch(r"[0-9a-f]{64}", checksum),
+                "Additional catalogue identity is malformed or duplicated")
+        allowed.add(key)
+        require(identities.get(key) == checksum, "Pinned additional catalogue differs: " + key)
     for role, checksum in {"previous": release.BASELINE_CORE, **release.HISTORICAL_CORES}.items():
         prefix = "baseline-" + role + "/"
         require(identities.get(prefix + "zugumi.js") == checksum, "Pinned baseline differs: " + role)

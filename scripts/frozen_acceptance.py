@@ -52,7 +52,7 @@ def run_frozen_acceptance(*, root, version, previous_version, previous_core,
             resume=resume, max_stages=max_stages,
         )
     if resume or max_stages is not None:
-        raise ValueError("Resume and execution bounds require the full RC40 resumable protocol")
+        raise ValueError("Resume and execution bounds require a supported full resumable release protocol")
     if output.exists() or output.is_symlink():
         raise ValueError("Choose a new output directory; existing evidence is never overwritten")
     output = output.resolve()

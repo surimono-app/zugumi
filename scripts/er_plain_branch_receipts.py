@@ -169,9 +169,9 @@ def validate_plain_branch_controls(data, require, read, *, case_name="long-word-
     read(inputs.get("probeFile"), inputs.get("probeSHA256"), svg=False)
 
 
-def validate_plain_branch_data(data, identities, require, read):
+def validate_plain_branch_data(data, identities, require, read, *, expected_version="0.1.0-rc.40"):
     require(data.get("kind") == "er-plain-branch-width-comparison" and data.get("passed") is True
-            and data.get("version") == "0.1.0-rc.40" and data.get("strictEnvironment") is True
+            and data.get("version") == expected_version and data.get("strictEnvironment") is True
             and data.get("targetOnly") is False and data.get("failures") == []
             and data.get("pageErrors") == [] and data.get("externalRequests") == [], "Plain-branch execution did not complete")
     require(data.get("baselineCoreSHA256") == BASELINE_CORE == identities.get("baseline-rc40-checkpoint/zugumi.js")
@@ -230,7 +230,7 @@ def validate_plain_branch_data(data, identities, require, read):
     return cases, roots
 
 
-def validate_plain_branch_stage(stage, output, identities):
+def validate_plain_branch_stage(stage, output, identities, *, expected_version="0.1.0-rc.40"):
     path = output / stage.artifact
     def require(condition, message):
         if not condition:
@@ -238,6 +238,6 @@ def validate_plain_branch_stage(stage, output, identities):
     require(stage.baseline == "rc40-checkpoint", "Plain-branch stage has no checkpoint baseline role")
     data = json.loads(path.read_text())
     read = file_reader(path.parent, require)
-    result = validate_plain_branch_data(data, identities, require, read)
+    result = validate_plain_branch_data(data, identities, require, read, expected_version=expected_version)
     validate_stage_width_budgets(data, identities, require, read, "three-table-branch")
     return result

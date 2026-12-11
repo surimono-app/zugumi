@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
-      "bytes": 604291,
+      "sha256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2",
+      "bytes": 618356,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -63,6 +63,7 @@
         "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
         "src/engines/er-staggered-branch-reflow.ts",
+        "src/engines/er-staggered-continuation-reflow.ts",
         "src/engines/er-width-budget.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/git-labels.ts",
@@ -141,6 +142,7 @@
         "src/native-er-record-graph.ts",
         "src/native-er-single-table.ts",
         "src/native-er-staggered-branch.ts",
+        "src/native-er-staggered-continuation.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er-width-budget.ts",
@@ -205,8 +207,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
-      "bytes": 604026,
+      "sha256": "82a3c588871013c1e2f021d97137d24b63e8b10717adb0021fcd8782bbed5ee5",
+      "bytes": 618091,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -231,6 +233,7 @@
         "src/engines/er-record-graph.ts",
         "src/engines/er-reflow.ts",
         "src/engines/er-staggered-branch-reflow.ts",
+        "src/engines/er-staggered-continuation-reflow.ts",
         "src/engines/er-width-budget.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/git-labels.ts",
@@ -309,6 +312,7 @@
         "src/native-er-record-graph.ts",
         "src/native-er-single-table.ts",
         "src/native-er-staggered-branch.ts",
+        "src/native-er-staggered-continuation.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er-width-budget.ts",
@@ -393,7 +397,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+      "sha256": "338236956350cc8ccca3cd107538f246af4b89b9b197c312793a37a70aacc445",
       "bytes": 8109,
       "buildInputs": [
         "integration/surimono/bridge.js"

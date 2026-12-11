@@ -40,9 +40,11 @@ export interface DiagramRequest {
    * The original source and nested directions stay intact. Default: preserve. */
   nativeOrientation?: NativeOrientation;
   /** Print ER only. Opt in to vertically separated, overlapping horizontal
-   * ranges for a bounded plain LR branch. Default: separate ranks. Fixed
-   * layout and explicit padding retain their established drawing. */
-  erRankPolicy?: "separate" | "staggered";
+   * ranges for a bounded plain LR branch. staggered supports three tables;
+   * staggered-continuation supports four with the original upper branch
+   * continuing to a terminal table. Default: separate ranks. Fixed layout
+   * and explicit padding retain their established drawing. */
+  erRankPolicy?: "separate" | "staggered" | "staggered-continuation";
   /** Lower bound for automatic changes to body and heading text at final physical size (7–12 pt). */
   minFontSizePt?: number;
   /** Print engine only. Auto folds overflow and elongated flows, preserving closed fork/join sections. */

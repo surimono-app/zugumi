@@ -81,7 +81,7 @@ export { builtinThemes, resolveTheme } from "./theme";
 export { browserGlyphCoverage } from "./theme/glyph-probe";
 export type { GlyphCoverage } from "./theme/glyphs";
 export { standardDiagramType as printDiagramType };
-export const version = "0.1.0-rc.40";
+export const version = "0.1.0-rc.41";
 
 export function surimonoPaper(
   bodyWidthPx: number,
@@ -161,7 +161,10 @@ export async function renderDiagram(
           : { ...options.appearance },
     };
     const type = standardDiagramType(options.source);
-    if (options.erRankPolicy === "staggered") {
+    if (
+      options.erRankPolicy === "staggered" ||
+      options.erRankPolicy === "staggered-continuation"
+    ) {
       if (type !== "erDiagram" || engine !== "print")
         return failure([
           {

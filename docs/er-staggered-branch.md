@@ -1,5 +1,9 @@
 # Fit a long LR branch with an explicit staggered policy
 
+This option remains restricted to three tables. The separate
+[`staggered-continuation` policy](er-staggered-continuation.md) handles a bounded
+upper four-table continuation without changing this option's topology guard.
+
 A three-table ER branch can exceed A5 because its long, indivisible identifier
 and its two horizontal ranks cannot share enough width. The optional
 `erRankPolicy: "staggered"` policy places the complete tables in separate

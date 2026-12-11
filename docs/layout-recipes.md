@@ -123,6 +123,14 @@ source-owned side ports. Keep `nativeOrientation: "preserve"` and inspect
 This is a different arrangement from separate horizontal ranks and is therefore
 not enabled by default. See [the policy and boundaries](er-staggered-branch.md).
 
+For exactly four plain tables where the original upper branch continues once,
+`erRankPolicy: "staggered-continuation"` provides a separate explicit option.
+It places the terminal table, upper branch, hub and lower branch in that vertical
+order while preserving their LR center order and source-owned side ports. Keep
+the placement scale at 1 and inspect the complete final output. The lower-child
+continuation remains a refusal control. See the [four-table contract and
+limits](er-staggered-continuation.md).
+
 ## Keep a fourth ER table and its complete records
 
 A supported LR/RL branch can include one continuation: `ACCOUNT` connects to

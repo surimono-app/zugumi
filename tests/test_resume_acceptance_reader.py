@@ -15,6 +15,8 @@ from test_frozen_acceptance_resume import Fixture
 
 
 class CompletedResumeReaderTests(unittest.TestCase):
+    VERSION = "0.1.0-rc.40"
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix="zugumi-resume-reader-")
         self.addCleanup(temporary.cleanup)
@@ -45,13 +47,13 @@ class CompletedResumeReaderTests(unittest.TestCase):
         # producer's first argument; its dispatch still identifies command[1].
         self.fixture.stages = [Stage(stage.name, (sys.executable, *stage.command[1:]), stage.artifact, stage.baseline)
                                for stage in self.fixture.stages]
-        self.fixture.paused()
-        self.assertEqual(self.fixture.run(resume=True), 0)
+        self.assertEqual(self.fixture.run(version=self.VERSION, max_stages=1), 75)
+        self.assertEqual(self.fixture.run(version=self.VERSION, resume=True), 0)
         self.record = self.fixture.read()
         def stages(controls, output, engines, runtime, catalogue):
             return [Stage(stage.name, (sys.executable, stage.name, "--output", output / Path(stage.artifact).parent),
                           stage.artifact, stage.baseline) for stage in self.fixture.stages]
-        self.release = SimpleNamespace(VERSION="0.1.0-rc.40", HISTORICAL_CORES={},
+        self.release = SimpleNamespace(VERSION=self.VERSION, HISTORICAL_CORES={},
                                        ENGINES=("chromium", "webkit"), ROOT=self.fixture.root, stages=stages)
 
     def validate(self, record=None):
@@ -117,8 +119,18 @@ class CompletedResumeReaderTests(unittest.TestCase):
 
     def test_new_resume_metadata_cannot_reclassify_historical_release(self):
         self.release.VERSION = "0.1.0-rc.39"
-        with self.assertRaisesRegex(ValueError, "restricted to RC40"):
+        with self.assertRaisesRegex(ValueError, "Unsupported resumable release"):
             self.validate()
+
+
+    def test_supported_releases_cannot_exchange_completed_receipts(self):
+        self.release.VERSION = "0.1.0-rc.41" if self.VERSION.endswith("40") else "0.1.0-rc.40"
+        with self.assertRaisesRegex(ValueError, "Resume release differs"):
+            self.validate()
+
+
+class CompletedRC41ResumeReaderTests(CompletedResumeReaderTests):
+    VERSION = "0.1.0-rc.41"
 
 
 if __name__ == "__main__":
