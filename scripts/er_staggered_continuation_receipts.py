@@ -249,6 +249,98 @@ def _expected_route_owners(pair, require):
             for index, (a, b, *_rest) in enumerate(edges)}
 
 
+def _effective_paint(element, parents, require):
+    """Read supported presentation attributes without trusting paint receipts."""
+    chain, current = [], element
+    while current is not None:
+        chain.append(current)
+        current = parents.get(current)
+    require(all(not el.get('style') for el in chain), 'Four-table paint ancestry has unsupported inline CSS')
+    require(all(el.get('display') != 'none' and el.get('visibility') not in ('hidden', 'collapse')
+                and all(el.get(field, 'none') == 'none' for field in ('clip-path', 'mask', 'filter'))
+                for el in chain), 'Four-table source paint has unmeasured visibility or clipping')
+    numeric = {'stroke-width': 1, 'stroke-miterlimit': 4, 'stroke-dashoffset': 0,
+               'fill-opacity': 1, 'stroke-opacity': 1}
+    result = {}
+    for field, default in numeric.items():
+        raw = _inherited(element, field, parents, str(default))
+        match = re.fullmatch('(' + NUMBER + r')(?:px)?', raw)
+        require(match is not None and finite(float(match[1])), 'Four-table saved paint value is nonfinite or unsupported')
+        result[field] = float(match[1])
+    for field, default in {'fill': 'black', 'stroke': 'none', 'stroke-linecap': 'butt',
+                           'stroke-linejoin': 'miter', 'stroke-dasharray': 'none', 'fill-rule': 'nonzero'}.items():
+        result[field] = re.sub(r'\s+', '', _inherited(element, field, parents, default)).lower()
+    result['opacity'] = 1
+    for el in chain:
+        raw = el.get('opacity', '1')
+        require(re.fullmatch(NUMBER, raw) is not None and finite(float(raw)), 'Four-table paint opacity is invalid')
+        result['opacity'] *= float(raw)
+    return result
+
+
+def validate_continuation_paint_identity(original, delivered, pair, require):
+    """Bind source-owned route, marker and table paint to both saved SVGs.
+
+    Geometry and generated DOM IDs can change. The complete semantic paint
+    roles and their effective presentation attributes cannot. In particular,
+    matching optimistic marker counts cannot conceal a transparent route or a
+    changed opaque table background in the delivered bytes.
+    """
+    source_tables, _edges, _direction = source_records(pair['source'], require)
+    owners = _expected_route_owners(pair, require)
+    def inventory(root):
+        elements = list(root.iter())
+        parents = {child: parent for parent in elements for child in parent}
+        position = {el: index for index, el in enumerate(elements)}
+        result, masks = {}, {}
+        nodes = [el for el in elements if tag(el) == 'g' and 'node' in classes(el)]
+        require(len(nodes) == len(source_tables) == 4, 'Four-table paint node inventory is incomplete')
+        names = set()
+        for node in nodes:
+            headings = [el for el in node if {'label', 'name'} <= classes(el)]
+            require(len(headings) == 1, 'Four-table paint owner has no unique source heading')
+            name = ''.join(headings[0].itertext())
+            require(name in source_tables and name not in names, 'Four-table table paint owner differs from source')
+            names.add(name)
+            outer = [el for el in node if 'outer-path' in classes(el)]
+            rows = [el for el in node if classes(el) & {'row-rect-odd', 'row-rect-even'}]
+            require(len(outer) == 1 and len(rows) == len(source_tables[name]),
+                    'Four-table source-owned fill or outline inventory differs')
+            for role, group in [('outer', outer[0]), *[(f'record-{index}', value) for index, value in enumerate(rows)]]:
+                require(len(group) == 2 and all(tag(el) == 'path' for el in group),
+                        'Four-table source fill or outline is incomplete')
+                for index, shape in enumerate(group):
+                    result['table', name, role, index] = _effective_paint(shape, parents, require)
+            masks[name] = position[outer[0][0]]
+        paths = [el for el in elements if tag(el) == 'path' and 'relationshipLine' in classes(el)]
+        require(len(paths) == 3 and {path.get('data-id') for path in paths} == set(owners),
+                'Four-table paint route inventory differs from source')
+        ids = {}
+        for el in elements:
+            if el.get('id'):
+                require(el.get('id') not in ids, 'Four-table saved paint contains a duplicate ID')
+                ids[el.get('id')] = el
+        for path in paths:
+            identity = path.get('data-id')
+            result['relationship', identity] = _effective_paint(path, parents, require)
+            for index, side in enumerate(('start', 'end')):
+                require(position[path] < masks[owners[identity][index]],
+                        'Four-table source owner no longer paints after its marker')
+                reference = re.fullmatch(r'url\([\"\']?#([^\"\')]+)[\"\']?\)', path.get('marker-' + side, ''))
+                require(reference is not None and reference[1] in ids and tag(ids[reference[1]]) == 'marker',
+                        'Four-table marker paint has no saved source reference')
+                marker = ids[reference[1]]
+                require(len(marker) > 0, 'Four-table marker paint is empty')
+                for part, shape in enumerate(marker):
+                    require(tag(shape) in ('path', 'circle'), 'Four-table marker paint uses an unsupported shape')
+                    result['marker', identity, side, part] = _effective_paint(shape, parents, require)
+        return result
+    before, after = inventory(original), inventory(delivered)
+    require(before.keys() == after.keys(), 'Four-table saved source paint roles changed')
+    for role in before:
+        require(before[role] == after[role], 'Four-table effective saved paint changed: ' + '/'.join(map(str, role)))
+
+
 def validate_continuation_paint(row, pair, require):
     audit = row.get('paintAudit')
     require(isinstance(audit, dict) and same_geometry(audit, row.get('reopenedPaintAudit'))
@@ -935,6 +1027,7 @@ def validate_continuation_direct_positive(original, delivered, row, pair, requir
     require(isinstance(before, dict) and isinstance(before.get('tables'), list), 'Four-table direct source tables are missing')
     projected = {**pair, 'request': request, 'control': {**control, **before}}
     saved_dimensions(delivered, measured, require)
+    validate_continuation_paint_identity(original, delivered, projected, require)
     validate_continuation_geometry(delivered, measured, projected, require)
     font_root = deepcopy(delivered)
     for element in font_root.iter():
@@ -1122,6 +1215,7 @@ def validate_continuation_data(data, identities, require, read, *, target_only=F
         require(expectation != 'retain' or after['continuationCount'] == 0,
                 'A protected four-table request used the optional layout')
         if after['continuationCount']:
+            validate_continuation_paint_identity(roots[name]['control'], roots[name]['after'], pair, require)
             validate_continuation_geometry(roots[name]['after'], after, pair, require)
         else:
             validate_continuation_retained(control, after, require)

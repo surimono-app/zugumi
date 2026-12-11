@@ -24,7 +24,7 @@ from er_staggered_continuation_receipts import (
     _float32, _marker_local_ink, _points, continuation_conditions, continuation_roles,
     source_records, validate_continuation_controls, validate_continuation_data,
     validate_continuation_geometry, validate_continuation_numerics,
-    validate_continuation_paint, validate_continuation_retained,
+    validate_continuation_paint, validate_continuation_paint_identity, validate_continuation_retained,
     validate_continuation_stage, validate_saved_continuation_geometry,
 )
 
@@ -164,6 +164,22 @@ def numerical_fixture():
     return root, deepcopy(root), row, pair
 
 
+def paint_identity_fixture():
+    root, _delivered, _row, pair = numerical_fixture()
+    tables, _edges, _direction = source_records(pair['source'], require)
+    nodes = [el for el in root if 'node' in el.get('class', '').split()]
+    paths = [el for el in root if 'relationshipLine' in el.get('class', '').split()]
+    others = [el for el in root if el not in nodes and el not in paths]
+    root[:] = [*paths, *nodes, *others]
+    for node, records in zip(nodes, tables.values()):
+        for index, _record in enumerate(records):
+            group = ET.SubElement(node, '{http://www.w3.org/2000/svg}g', {'class': 'row-rect-' + ('odd' if index % 2 else 'even')})
+            for stroke in ('none', 'black'):
+                ET.SubElement(group, '{http://www.w3.org/2000/svg}path',
+                    {'d': 'M0,0 H20 V10 H0 Z', 'fill': 'white', 'stroke': stroke, 'stroke-width': '1'})
+    return root, deepcopy(root), pair
+
+
 class ContinuationReceiptTests(unittest.TestCase):
     def test_independent_request_and_fault_matrix(self):
         produced = {case['id']: (case['sourceFile'], {key: value for key, value in case.items()
@@ -268,6 +284,39 @@ class ContinuationReceiptTests(unittest.TestCase):
             row['reopenedPaintAudit'] = deepcopy(row['paintAudit'])
             with self.assertRaises(ValueError):
                 validate_continuation_paint(row, pair, require)
+
+    def test_compares_saved_paint_by_complete_source_owned_roles(self):
+        validate_continuation_paint_identity(*paint_identity_fixture(), require)
+
+    def test_rejects_invisible_or_recolored_routes_without_trusting_receipt_paint(self):
+        for field, value in (('stroke', 'transparent'), ('stroke', 'red'), ('stroke-width', '9')):
+            before, after, pair = paint_identity_fixture()
+            next(el for el in after if 'relationshipLine' in el.get('class', '').split()).set(field, value)
+            with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, 'effective saved paint changed'):
+                validate_continuation_paint_identity(before, after, pair, require)
+
+    def test_rejects_changed_table_fill_outline_record_or_marker_parent_paint(self):
+        for role in ('table-fill', 'outline', 'record', 'marker'):
+            before, after, pair = paint_identity_fixture()
+            node = next(el for el in after if 'node' in el.get('class', '').split())
+            if role == 'table-fill':
+                node[0][0].set('fill', 'black')
+            elif role == 'outline':
+                node[0][1].set('stroke', 'red')
+            elif role == 'record':
+                next(el for el in node if el.get('class', '').startswith('row-rect-'))[0].set('fill', 'black')
+            else:
+                next(el for el in after.iter() if el.tag.endswith('}marker')).set('stroke', 'transparent')
+            with self.subTest(role=role), self.assertRaisesRegex(ValueError, 'effective saved paint changed'):
+                validate_continuation_paint_identity(before, after, pair, require)
+
+    def test_source_owner_must_still_paint_after_its_relation_marker(self):
+        before, after, pair = paint_identity_fixture()
+        path = next(el for el in after if 'relationshipLine' in el.get('class', '').split())
+        after.remove(path)
+        after.append(path)
+        with self.assertRaisesRegex(ValueError, 'owner no longer paints after'):
+            validate_continuation_paint_identity(before, after, pair, require)
 
     def test_accepts_independently_reconstructed_ports_masks_and_sample_sets(self):
         result = validate_continuation_numerics(*numerical_fixture(), require)
