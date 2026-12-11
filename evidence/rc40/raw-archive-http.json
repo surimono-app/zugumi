@@ -1,0 +1,559 @@
+{
+  "kind": "zugumi-immutable-public-archive-http",
+  "passed": true,
+  "commit": "be1e2a0e03b94bd7a7005423b3708008dfbe0863",
+  "baseURL": "https://raw.githubusercontent.com/surimono-app/zugumi/be1e2a0e03b94bd7a7005423b3708008dfbe0863/",
+  "inventorySHA256": "fd8ed0c83c68285009173a86c45b9959cccabd074977889ba9241c48e4fbb256",
+  "downloadedFiles": 44,
+  "downloadedBytes": 142412246,
+  "checkedRequests": 56,
+  "allDownloadedFilesReadBack": true,
+  "publicGitBlobIdentitiesMatched": true,
+  "logicalSiteRoutesVerified": false,
+  "checks": [
+    {
+      "path": "README.md",
+      "method": "GET",
+      "status": 200,
+      "bytes": 5779,
+      "sha256": "db985288942b432ea367ad086d46201ffc91a9e00abb947c9d700ef5205adb25",
+      "gitBlobSHA1": "eafb637e72c0e11da3cced08b42a76a4499cfe77",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "build-receipt.json",
+      "method": "GET",
+      "status": 200,
+      "bytes": 817,
+      "sha256": "5a4cb7be41bc9afe015bd65b7bc9ff584247a1adf5718bdab15c9a1e9ed58931",
+      "gitBlobSHA1": "47021d4a5b26f5a55f7cdfd6cf2d162a08e4529f",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "indexes/files-0000.json.gz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 239624,
+      "sha256": "ed5a416aa4d2df0d126a8a6bfad687cb65ecb6af2302d0ea0b5f1e20869b7463",
+      "gitBlobSHA1": "17911dd75a4f860c7e400e8620fe4058f6f527e8",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "indexes/files-0001.json.gz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 177128,
+      "sha256": "5af9020f7c2120b9ad8258dd1e372df07eefaa3ec33fb0c211e5ef685ec55120",
+      "gitBlobSHA1": "dc8a34351231ed0f39bec5ac2ea2ae426de465ae",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "indexes/files-0002.json.gz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 169140,
+      "sha256": "402a8c804c2130df344e01bb7a727fe078219f33841a75b1ae23fb6c756d7635",
+      "gitBlobSHA1": "6394eb0eaa454f412c1aa5c226d099d7074555ec",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "indexes/files-0003.json.gz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 148463,
+      "sha256": "cb7e2365400d3f7143f372780cc95723a0565f1f360c522558e0ccf5fedb6e7b",
+      "gitBlobSHA1": "9842c16cf273ad41d858e696a824bd80083bc9a3",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "indexes/files-0004.json.gz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 131687,
+      "sha256": "5df3373b2fb448922f1df4ec8391624ab911067250314fd392ca580d04836092",
+      "gitBlobSHA1": "6e7c7d4fb326efa2fd27a64c0cab12f168be0fa9",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "manifest.json",
+      "method": "GET",
+      "status": 200,
+      "bytes": 24257,
+      "sha256": "9eeebd31c6f8d5c32c32295d0624160e158f74431e78a88c7efac486fd754884",
+      "gitBlobSHA1": "c4c8302b9f02e42dc0b03a111aec99d286141bf7",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4192514,
+      "sha256": "c66ff81147e9370151c87bb49a5cd8e1bb858d0d919af755606ee61909bb6e41",
+      "gitBlobSHA1": "7c59e6602bf794fca1aed0f74fa92e2abecf71e3",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0001.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4188437,
+      "sha256": "97ca00c4abc933ad2979032f5017ea40888407a2b4ca76c3ed240ca6580ba52a",
+      "gitBlobSHA1": "a234052fce7dcb32785247e754cadfbcebf900a3",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0002.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4118752,
+      "sha256": "cba152a74da88b2567bd921ac30134f9141fa810a3ded1abbae26a1d338530b7",
+      "gitBlobSHA1": "53386a86f570e8c4f9d1c4b3fd331994edf39f47",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0003.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4175092,
+      "sha256": "59a25ad074e3994bc9ec2fdf3de43c3abbd7856132768e3960d09b1fb3a28872",
+      "gitBlobSHA1": "422f21e311cf6f4d5cd99754c625c5e0ebb1b005",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0004.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4176661,
+      "sha256": "d31e823db49a2b013a4d57779cf09653bfb09d232a1a933cf58250070ec5642d",
+      "gitBlobSHA1": "234930bb8aba3ee68bd72f7653ec1d359517b4cb",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0005.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4194091,
+      "sha256": "43d04494586d63d9b040aeddc8f797c62328111c34732a52e0c5ba0e4140c79a",
+      "gitBlobSHA1": "562a2f817b2aae7868687cc26474a00c1b92acea",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0006.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4190802,
+      "sha256": "b9603893e40d71dc8ed54d6196b84e4e23b6cd5eb9203faa04065eea297f4f4c",
+      "gitBlobSHA1": "3ab123740c4de97f28df9ba1f6e882f32203241e",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0007.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4190645,
+      "sha256": "6372219dc14b96289897c808c51e1c0ad647e9093396ef2a6f585bc4dcecea88",
+      "gitBlobSHA1": "02da16556b32d84309ff07bd627e125315642181",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0008.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4188897,
+      "sha256": "c90a763fe6ac4fdcd42e9c97ea2782556293697d39ee4c15ac26016a9a86b85c",
+      "gitBlobSHA1": "1ccd2193303b281f3d4c81fbc3e5ef10255b3057",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0009.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4167571,
+      "sha256": "26ed619587301019019fb56f6a433f318a726ef360a6db0253794268adc5e327",
+      "gitBlobSHA1": "b7181fa0ddb085489151623cd22a682d1454b49d",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0010.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4181157,
+      "sha256": "6a66bf8ebfd68c1cbb5b0425793f0a4b4dbc84f7aa67dfc0f5b25cf12e587dce",
+      "gitBlobSHA1": "88ad17364d53fdaf6e861960139410b9da99fa40",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0011.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4184433,
+      "sha256": "a028212e5af074dc90371e066443e1babe01df77e4bed052cbb72c9596cc73b0",
+      "gitBlobSHA1": "ab2517fe0b33337d73d07300ffc008fbc84059cd",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0012.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4190420,
+      "sha256": "cb66e37b6024b481aef14d8eef3c154bd244fff58fe23b398709d5200de64c50",
+      "gitBlobSHA1": "0e0c93f70dc6d447b725ed8a6f8197909d8202cc",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0013.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4187939,
+      "sha256": "8fbb0a4531bd88ca465ce0c15605b46f7be8a4a8949772d08a9d698c8e6e8ed0",
+      "gitBlobSHA1": "070ef56dea50b1643501d5c2dce93e1f82b8cbd7",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0014.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4146345,
+      "sha256": "d41ab9b9cad0108bda2e4db19ae6414dccfbf69734fff01901dcbe1a876fbb6e",
+      "gitBlobSHA1": "c15f6e87be837bdf045cf668f1ff30b67d12a98c",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0015.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4190797,
+      "sha256": "5dc70ba274ca4f25ea005a118e49d0f0b47777b51b7b9688a950582e14ef6cf8",
+      "gitBlobSHA1": "3b3af21262f43269f73f3fb2b4f3734a883d0fc3",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0016.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4189310,
+      "sha256": "af54aef8faccf9b112fa6aafcae39ddd5971648466dadf69f9132edafd4fab4b",
+      "gitBlobSHA1": "e2fdf0a5d80d5e6bc2b0c5e596e1423eb9bc935e",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0017.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4184027,
+      "sha256": "80227b253b58f254b1bcf6339d8bc74361e1e7b34a95a7ff8b6ed511378e04ca",
+      "gitBlobSHA1": "30143a47da61f66c45c2189bbf0b57622ed3d05b",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0018.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4193363,
+      "sha256": "9af9915ccddbb3d4a2c39520881601171e242ee5e343182ea78f9d97391e1af3",
+      "gitBlobSHA1": "3c759dd042407a48a984e634d95a16439e0335e3",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0019.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4172855,
+      "sha256": "feed2e99da99b5c9fa447e304fe6246ad3c776a063c5876b373d6d78c0384737",
+      "gitBlobSHA1": "bb9fe62be18150abba32d5391f67cd007f171fee",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0020.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4193976,
+      "sha256": "74b5b3f4f10606d554d6a8e456e331d89798569d1921b481a7fa48ba97d8880f",
+      "gitBlobSHA1": "16600ae7388190840bfae88479f032aa66e5745c",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0021.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4189932,
+      "sha256": "2e2695141e4e32738746db53b44aef9c9a2881fcd6f630d811e60047c8ca43ee",
+      "gitBlobSHA1": "c9b4b3671022b92e9b9678db4a3d1051fcf0f0cc",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0022.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4192870,
+      "sha256": "ec10d7233db326b238d3eb8435172c3a09e7ab04cac97ea9c37e7d1239ba4f02",
+      "gitBlobSHA1": "8e413199bf16090a689990bfccc40eaa4a3e2083",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0023.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4177347,
+      "sha256": "ff6da59b26984bf936c8748d6405215d66d60b57f98405690219630ac99175d8",
+      "gitBlobSHA1": "a9cdb497406be0a6b8bc3ffa2d395b35706cb1d0",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0024.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4185973,
+      "sha256": "62e6a8648524a194c8d1261a6fe28fd97b1e6d9ddfe55595c30e546ba24a43b7",
+      "gitBlobSHA1": "34559c00637396a30dc0b981ccd0f0a62de6a0fd",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0025.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4190638,
+      "sha256": "e70a5aea2dfae78e34c62c741472467c55a78ca84b751a8b3726998f4566bcd4",
+      "gitBlobSHA1": "4abb575f0886091a71c1df5fe9f694871c2e8df9",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0026.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4193697,
+      "sha256": "dc59cb048898308418844fabd0c7ee42ff0d74ee955d6864154d98367f6dfa00",
+      "gitBlobSHA1": "52ab111c8a27d2164887382963ba2738c861d164",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0027.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4188896,
+      "sha256": "f8dff0bf58d62efd465b1b1032b0a4b78ec40148ed198126c2e00f406a8ac8ba",
+      "gitBlobSHA1": "4298a884ba44f531212521ff4fa8809fbfb12855",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0028.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4180780,
+      "sha256": "50a2ef305a2dcfc633ff39076b6ecb2909e5cb26687e6a14b8ee5e455d6a070b",
+      "gitBlobSHA1": "b40d4c6ec05bed82ec9cefd7ebcaf881b0d177c4",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0029.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4160854,
+      "sha256": "7b977ca5919b9ca18e3da200a1e6fec80315b4085eeaeb1778db8baabf16336d",
+      "gitBlobSHA1": "45189a5b56f5eac5c1bdb2d0f8dfcbdafe9e40c0",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0030.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4193370,
+      "sha256": "6addae4ae81a36d4d40f12769f74cf2683580b6d48daa08aaff258f3b90e8b1a",
+      "gitBlobSHA1": "e7ac1c3aecb26f8cb616ad0cbfb953637f38265f",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0031.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4162067,
+      "sha256": "f3ec2fadc6d04560ce4eb1d5ae4ec57e9d8eb73291916d12fad89a0165cdda98",
+      "gitBlobSHA1": "acabaffb08a5615068e3bd3d81c5812947eb3e02",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0032.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 4188380,
+      "sha256": "e66b5744c750958c4754a354266a7dbd0a66980e371ac2df80cb858621db7806",
+      "gitBlobSHA1": "71968fcc4f7d9d7156170c72baa14dbd1f72a0e0",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0033.bin",
+      "method": "GET",
+      "status": 200,
+      "bytes": 3487988,
+      "sha256": "834b2df9c261afdc6333188c047cb15d5a13051eeb491d0d17be1bb42d455f89",
+      "gitBlobSHA1": "b7162a2214d7379ef1bd78de494332b6e2ddd866",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "publication.json",
+      "method": "GET",
+      "status": 200,
+      "bytes": 7697,
+      "sha256": "9ecedab807f595966d0c3d85d4f40d45ebf2ed1d72be32b7daf900f23bdc59be",
+      "gitBlobSHA1": "f55a514e054b31d694f51bee57fadf88bf80f704",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "restore.py",
+      "method": "GET",
+      "status": 200,
+      "bytes": 16778,
+      "sha256": "ffa8c423c02b01188a4fe3b1e1e150f41a18f6371c7fe44add7910060ccdfe55",
+      "gitBlobSHA1": "3d05db282ab59c27b3afd2e513c2ede985cb0f27",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentLength": "4192514"
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "RANGE",
+      "range": "bytes=0-96",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "e3aa101751bd0d2180f57790fa411af340e9a7b2a00517b208072045f0314cc2",
+      "contentRange": "bytes 0-96/4192514"
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "RANGE",
+      "range": "bytes=2096209-2096305",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "78f6c332879f79618325312f5c3ca827ccfec94b0c9c07ae7617f200b2a24d0b",
+      "contentRange": "bytes 2096209-2096305/4192514"
+    },
+    {
+      "path": "packs/pack-0000.bin",
+      "method": "RANGE",
+      "range": "bytes=4192417-4192513",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "bf1dd6613cc95b00d016971564366e434fef62a903366bff49980424b52b1885",
+      "contentRange": "bytes 4192417-4192513/4192514"
+    },
+    {
+      "path": "packs/pack-0017.bin",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentLength": "4184027"
+    },
+    {
+      "path": "packs/pack-0017.bin",
+      "method": "RANGE",
+      "range": "bytes=0-96",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "fe8bffe536724fc0e3fbe6f7bae70ec06d44c6b3d79dfcdb84a9cd670bb5ee38",
+      "contentRange": "bytes 0-96/4184027"
+    },
+    {
+      "path": "packs/pack-0017.bin",
+      "method": "RANGE",
+      "range": "bytes=2091965-2092061",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "6321c768aa3bcda909a6c61c2d34a0071ab8c21b75c8ee4d9bbe5eec29d43afa",
+      "contentRange": "bytes 2091965-2092061/4184027"
+    },
+    {
+      "path": "packs/pack-0017.bin",
+      "method": "RANGE",
+      "range": "bytes=4183930-4184026",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "83b66b75f7fe5246f7c9954853eb7acacd45e78fbb9693262eec883b560d61cf",
+      "contentRange": "bytes 4183930-4184026/4184027"
+    },
+    {
+      "path": "packs/pack-0033.bin",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "contentLength": "3487988"
+    },
+    {
+      "path": "packs/pack-0033.bin",
+      "method": "RANGE",
+      "range": "bytes=0-96",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "81fbbd97b4016f2d8acd7ad9cf46e525e798f151fc1d4b39c2b1e2f51c9cda27",
+      "contentRange": "bytes 0-96/3487988"
+    },
+    {
+      "path": "packs/pack-0033.bin",
+      "method": "RANGE",
+      "range": "bytes=1743946-1744042",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "0420b4bb3ca2deaa1aeecd5883db0a182d07cca86ee4b61ff6f04e6511f416ce",
+      "contentRange": "bytes 1743946-1744042/3487988"
+    },
+    {
+      "path": "packs/pack-0033.bin",
+      "method": "RANGE",
+      "range": "bytes=3487891-3487987",
+      "status": 206,
+      "bytes": 97,
+      "sha256": "22561316b3522a8beaa20c61cf942ddbb1e943cc9629970930b83422574ca35e",
+      "contentRange": "bytes 3487891-3487987/3487988"
+    }
+  ],
+  "verifiedAt": "2026-12-11T02:18:37.224987+00:00",
+  "validatorSHA256": "2e44fc96ad133a0a6ffde3043ff23ca0ec20f07d918e7ca35e91f5d363d0c89f"
+}

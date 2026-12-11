@@ -1,0 +1,210 @@
+{
+  "kind": "zugumi-rc40-cycle2-source-gates",
+  "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+  "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+  "sourceStatus": "",
+  "startedAtUTC": "2026-12-11T00:41:16.785860+00:00",
+  "passed": true,
+  "completeAcceptance": false,
+  "results": [
+    {
+      "name": "lint",
+      "command": [
+        "bun",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "startedAtUTC": "2026-12-11T00:41:17.315150+00:00",
+      "completedAtUTC": "2026-12-11T00:41:18.367786+00:00",
+      "seconds": 1.0526354729990999,
+      "log": "lint.log",
+      "logSHA256": "93530b9fdffd1bd702e7718ceee60a1d6f0225e15169ac33aa2d737bc78ab1ca",
+      "logBytes": 19202,
+      "sourceBefore": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAfter": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAndDistributionUnchanged": true
+    },
+    {
+      "name": "typecheck",
+      "command": [
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "startedAtUTC": "2026-12-11T00:41:18.871750+00:00",
+      "completedAtUTC": "2026-12-11T00:41:20.662660+00:00",
+      "seconds": 1.7909079529999872,
+      "log": "typecheck.log",
+      "logSHA256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
+      "logBytes": 15,
+      "sourceBefore": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAfter": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAndDistributionUnchanged": true
+    },
+    {
+      "name": "bun-tests",
+      "command": [
+        "bun",
+        "test"
+      ],
+      "exitCode": 0,
+      "startedAtUTC": "2026-12-11T00:41:21.198674+00:00",
+      "completedAtUTC": "2026-12-11T00:41:32.352033+00:00",
+      "seconds": 11.15335759700065,
+      "log": "bun-tests.log",
+      "logSHA256": "16fa7ce0a63e692674dd939ca5bbb5f55081baf919055eeccc7e542f29de5f7c",
+      "logBytes": 102144,
+      "sourceBefore": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAfter": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAndDistributionUnchanged": true
+    },
+    {
+      "name": "build",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "startedAtUTC": "2026-12-11T00:41:33.044765+00:00",
+      "completedAtUTC": "2026-12-11T00:41:35.393817+00:00",
+      "seconds": 2.349070570000549,
+      "log": "build.log",
+      "logSHA256": "eceeb9481bf73f00ad5188cf464253dbe68b63d096cb8c55b0b1048beb5f553d",
+      "logBytes": 201,
+      "sourceBefore": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAfter": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAndDistributionUnchanged": true
+    },
+    {
+      "name": "bundle-audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/inspect_bundle.py"
+      ],
+      "exitCode": 0,
+      "startedAtUTC": "2026-12-11T00:41:35.922994+00:00",
+      "completedAtUTC": "2026-12-11T00:41:36.914562+00:00",
+      "seconds": 0.9915696269999899,
+      "log": "bundle-audit.log",
+      "logSHA256": "35fb559c0e025664a04a2b0fc26a3ba235386b5011dee0044fdb1e088a433da3",
+      "logBytes": 108,
+      "sourceBefore": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAfter": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAndDistributionUnchanged": true
+    },
+    {
+      "name": "python-source",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/check_python_source.py",
+        "--source",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source",
+        "--selection",
+        "/workspace/scratch/3c49ac5bde33/zugumi-source/scripts/python-source-selection.json",
+        "--output",
+        "/workspace/scratch/3c49ac5bde33/results/exchange2-rc40-20261211/source-gates/python-source-checks.json"
+      ],
+      "exitCode": 0,
+      "startedAtUTC": "2026-12-11T00:41:37.603050+00:00",
+      "completedAtUTC": "2026-12-11T00:42:06.373919+00:00",
+      "seconds": 28.770863171999736,
+      "log": "python-source.log",
+      "logSHA256": "f2b6206965b0bc634031ffee5f301500996162270a38114f2a00ac5e6246b2e8",
+      "logBytes": 272,
+      "sourceBefore": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAfter": {
+        "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+        "sourceTree": "d761460235281bd63f3e878707ca8fec0adfb5fa",
+        "sourceStatus": ""
+      },
+      "sourceAndDistributionUnchanged": true
+    }
+  ],
+  "sourceUnchanged": true,
+  "distribution": {
+    "zugumi.js": {
+      "sha256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+      "bytes": 604291
+    },
+    "index.js": {
+      "sha256": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
+      "bytes": 604026
+    },
+    "beautiful-1.1.3.js": {
+      "sha256": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+      "bytes": 1573778
+    },
+    "surimono-bridge.js": {
+      "sha256": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5",
+      "bytes": 8109
+    }
+  },
+  "sourceSnapshotBeforeSHA256": "1bacbe3909be093516b60342b2a7334b31aadefefc9ea479e4194412b3c93551",
+  "acceptanceSHA256": "6f5b5eacb9428739e027f20ec2b240850170c487bd24efc9820d0c2a58fd330f",
+  "automaticRetry": false,
+  "orchestrationSHA256": "7cb93f3fbb8c288d7cf084349af0c4087c6b633f42ac94e69bb9bac0974254fb",
+  "privateReaderCommit": "f6d5942c6632997b48dad3a051f928cce83682b4",
+  "privateReaderSHA256": "af83ad209922674d4b51e8a8af696f2e82dfc13c6ee870b7fd09b97b37e491d1",
+  "bun": {
+    "tests": 972,
+    "failures": 0,
+    "assertions": 21357
+  },
+  "completedAtUTC": "2026-12-11T00:42:07.081267+00:00",
+  "seconds": 50.293912757000726,
+  "sourceSnapshotAfterSHA256": "1bacbe3909be093516b60342b2a7334b31aadefefc9ea479e4194412b3c93551",
+  "pythonCounts": {
+    "discovered": 1312,
+    "selected": 1265,
+    "executed": 1265,
+    "successful": 1265,
+    "historicalExcludedNotRun": 47
+  }
+}

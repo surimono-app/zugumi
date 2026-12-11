@@ -1,0 +1,1735 @@
+{
+  "kind": "rc40-physical-proof",
+  "version": "0.1.0-rc.40",
+  "passed": true,
+  "coreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+  "printBrowser": "chromium",
+  "drawingBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "environment": {
+    "engine": "chromium",
+    "chromium": "158.0.8127.0",
+    "fonts": {
+      "Noto Sans CJK JP": {
+        "family": "Noto Sans CJK JP",
+        "index": 0,
+        "postScriptName": "NotoSansCJKjp-Regular",
+        "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+        "filename": "NotoSansCJK-Regular.ttc"
+      },
+      "Noto Serif CJK JP": {
+        "family": "Noto Serif CJK JP",
+        "index": 0,
+        "postScriptName": "NotoSerifCJKjp-Regular",
+        "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+        "filename": "NotoSerifCJK-Regular.ttc"
+      }
+    },
+    "playwrightPython": "1.62.0",
+    "pillowPython": "13.0.0"
+  },
+  "externalRequests": [],
+  "pageErrors": [],
+  "books": {
+    "A4": {
+      "file": "proof-A4.pdf",
+      "sha256": "e4149ec342961a66775d035a8510c49c53f0081d86c3d2deee7b237e1fd31b4a",
+      "pageCount": 40,
+      "pages": [
+        {
+          "id": "er-comment-density",
+          "drawingBrowser": "chromium",
+          "page": 1,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "279d36e0f8bdfc425e3de18c7a0b91d4ba8dc2843afe3d6d179068ed4850493e",
+          "diagnostics": [],
+          "widthPt": 488.91796875,
+          "heightPt": 224.296875,
+          "marginsMm": [
+            18.75647786458333,
+            14.998567708333333,
+            18.760611979166665,
+            202.87340494791667
+          ],
+          "minPrintedTextPt": 8.392499923706055
+        },
+        {
+          "id": "same-row-self-calls",
+          "drawingBrowser": "chromium",
+          "page": 2,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "7ac77cfaa81e718dbcaf36b97b2aa310d6198de436b3f879dda1a3f06a7a40fa",
+          "diagnostics": [],
+          "widthPt": 291.9375,
+          "heightPt": 322.3125,
+          "marginsMm": [
+            53.503710937499996,
+            14.998567708333333,
+            53.503710937499996,
+            168.29567057291666
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "ordinary-keyword-clearance",
+          "drawingBrowser": "chromium",
+          "page": 3,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "e7fae230410d583f2f47b61a10fe07ebb5b4989e61882fdf851463d810bff076",
+          "diagnostics": [],
+          "widthPt": 377.2265625,
+          "heightPt": 301.6875,
+          "marginsMm": [
+            38.45966796875,
+            14.998567708333333,
+            38.45966796875,
+            175.57171223958332
+          ],
+          "minPrintedTextPt": 9.247499465942383
+        },
+        {
+          "id": "nested-keyword-tabs",
+          "drawingBrowser": "chromium",
+          "page": 4,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+          "svgSHA256": "ee02ee3df37a83d4b3e14d2e9008c4dc413cf000d846bf222f2cd24602d6668b",
+          "diagnostics": [],
+          "widthPt": 415.5,
+          "heightPt": 357.75,
+          "marginsMm": [
+            31.708658854166668,
+            14.998567708333333,
+            31.708658854166668,
+            155.79410807291666
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "joint-nested-triple",
+          "drawingBrowser": "chromium",
+          "page": 5,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+          "svgSHA256": "3bc0453f43d7370c3c1fd7071118dea41a0142243e28917c71804d9c36aa1e56",
+          "diagnostics": [],
+          "widthPt": 451.5,
+          "heightPt": 432.75,
+          "marginsMm": [
+            25.358658854166666,
+            14.998567708333333,
+            25.358658854166666,
+            129.33577473958334
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "joint-critical-narrow",
+          "drawingBrowser": "chromium",
+          "page": 6,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+          "svgSHA256": "cb023c1e0973cd8b7d842d50ce16c870df964b668f46161565267bdecbcd9c87",
+          "diagnostics": [],
+          "widthPt": 491.3203125,
+          "heightPt": 457.640625,
+          "marginsMm": [
+            18.334798177083332,
+            14.998567708333333,
+            18.334798177083332,
+            120.55491536458332
+          ],
+          "minPrintedTextPt": 11.992500305175781
+        },
+        {
+          "id": "joint-nested-caption",
+          "drawingBrowser": "chromium",
+          "page": 7,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+          "svgSHA256": "60012ec8db52ce8611a1ed626813dac970a5755280fc93650999f08bb3863b6b",
+          "diagnostics": [],
+          "widthPt": 451.5,
+          "heightPt": 442.5,
+          "marginsMm": [
+            25.358658854166666,
+            14.998567708333333,
+            25.358658854166666,
+            125.89619140625
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "authored-lr-comments",
+          "drawingBrowser": "chromium",
+          "page": 8,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+          "svgSHA256": "d7290180ef524f6c36e23915bab6a60847eef81d59d4ebb32c7f9b5d78e435a5",
+          "diagnostics": [],
+          "widthPt": 510.234375,
+          "heightPt": 237.73828125,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            14.998567708333333,
+            198.1315755208333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-mixed-records",
+          "drawingBrowser": "chromium",
+          "page": 9,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+          "svgSHA256": "a4e77cbaa9224dce326291f1ddca2c7d5dfdde0fe0d36afb6bedbfc56213d039",
+          "diagnostics": [],
+          "widthPt": 510.234375,
+          "heightPt": 237.73828125,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            14.998567708333333,
+            198.1315755208333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-mixed-tables",
+          "drawingBrowser": "chromium",
+          "page": 10,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+          "svgSHA256": "fcac3ddf1a7cf230a8a84e19f6185036000ac37d06e1972ed946afc2f8665ad3",
+          "diagnostics": [],
+          "widthPt": 510.234375,
+          "heightPt": 332.96484375,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            14.998567708333333,
+            164.53776041666666
+          ],
+          "minPrintedTextPt": 8.8125
+        },
+        {
+          "id": "authored-lr-limit",
+          "drawingBrowser": "chromium",
+          "page": 11,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+          "svgSHA256": "ca3e55a41b940de8f6c6725412402b92b81af3183d1130c7dd4bc2c6cdb7540d",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 510.23622047244095,
+              "actual": 1161.4037272135415,
+              "message": "配置の幅は 409.7 mm、本文は 180.0 mmです。超過は 229.7 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "nonuniform-rank-width",
+          "drawingBrowser": "chromium",
+          "page": 12,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+          "svgSHA256": "afccd98b487134397a7b8a5fc9eda72c43a19ec4eceebce9f6f6ba639cc3f282",
+          "diagnostics": [],
+          "widthPt": 509.484375,
+          "heightPt": 183.75,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.130859375,
+            217.17744140624998
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "nonuniform-rank-width-floor10",
+          "drawingBrowser": "chromium",
+          "page": 13,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+          "svgSHA256": "8c89927a3c6fb8a470f64835330ad137e1993cc865f1a15f5e57194161942f77",
+          "diagnostics": [],
+          "widthPt": 509.484375,
+          "heightPt": 222,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.130859375,
+            203.68369140624998
+          ],
+          "minPrintedTextPt": 9.997499465942383
+        },
+        {
+          "id": "plain-branch-rank-width",
+          "drawingBrowser": "chromium",
+          "page": 14,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "3a69ff18556924208181e2a32acfb176d511a39d5466f5eb5bad79035e9ddcc6",
+          "diagnostics": [],
+          "widthPt": 492.0703125,
+          "heightPt": 216,
+          "marginsMm": [
+            18.202506510416665,
+            14.998567708333333,
+            18.202506510416665,
+            205.80035807291665
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "plain-branch-rank-width-floor10",
+          "drawingBrowser": "chromium",
+          "page": 15,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "52c31fc160e0de3cf65311d6eb529733cf4d4f26003d1651f6c28f7e581a85b5",
+          "diagnostics": [],
+          "widthPt": 509.484375,
+          "heightPt": 245.25,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.130859375,
+            195.48160807291666
+          ],
+          "minPrintedTextPt": 9.997499465942383
+        },
+        {
+          "id": "critical-activation-clearance",
+          "drawingBrowser": "chromium",
+          "page": 16,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+          "svgSHA256": "ccd7341a867e50e4971f5a788b75a5de5f2ed816cfb7ff5ba4974d719e6a3d3f",
+          "diagnostics": [],
+          "widthPt": 491.3203125,
+          "heightPt": 457.640625,
+          "marginsMm": [
+            18.334798177083332,
+            14.998567708333333,
+            18.334798177083332,
+            120.55491536458332
+          ],
+          "minPrintedTextPt": 11.992500305175781
+        },
+        {
+          "id": "compound-key-branch",
+          "drawingBrowser": "chromium",
+          "page": 17,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+          "svgSHA256": "e73ca32f7e15bc135f76aea3f26b9e594eadd94b171b253543d75d665d273801",
+          "diagnostics": [],
+          "widthPt": 447.9140625,
+          "heightPt": 174.75,
+          "marginsMm": [
+            25.991178385416664,
+            14.998567708333333,
+            25.991178385416664,
+            220.35244140625
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "compound-key-branch-floor10",
+          "drawingBrowser": "chromium",
+          "page": 18,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+          "svgSHA256": "8ffbd85afeb9bd09beb02f9a0dded979fa3d6ee53e1de0ce2c976bc49eb2f615",
+          "diagnostics": [],
+          "widthPt": 479.54296875,
+          "heightPt": 183.75,
+          "marginsMm": [
+            20.410123697916664,
+            14.998567708333333,
+            20.4142578125,
+            217.17744140624998
+          ],
+          "minPrintedTextPt": 9.997499465942383
+        },
+        {
+          "id": "staggered-plain-branch",
+          "drawingBrowser": "chromium",
+          "page": 19,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "fc4ba481d45efb5d8413b4b82cb77a7a4f9f193ff9b55bffc10e3e405a90c7b4",
+          "diagnostics": [],
+          "widthPt": 492.0703125,
+          "heightPt": 216,
+          "marginsMm": [
+            18.202506510416665,
+            14.998567708333333,
+            18.202506510416665,
+            205.80035807291665
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "staggered-plain-branch-floor10",
+          "drawingBrowser": "chromium",
+          "page": 20,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "024c9e566d66ed50998f5b4f3e21bd7cfd1da66f9a73cb62b06c7de7e98e3fd8",
+          "diagnostics": [],
+          "widthPt": 509.484375,
+          "heightPt": 245.25,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.130859375,
+            195.48160807291666
+          ],
+          "minPrintedTextPt": 9.997499465942383
+        },
+        {
+          "id": "er-comment-density",
+          "drawingBrowser": "webkit",
+          "page": 21,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "5314e9683265aea53c3d8f18f9e3be66831252b19bb07d03c3b8228629e79d0e",
+          "diagnostics": [],
+          "widthPt": 487.7109375,
+          "heightPt": 224.296875,
+          "marginsMm": [
+            18.971451822916666,
+            14.998567708333333,
+            18.971451822916666,
+            202.87340494791667
+          ],
+          "minPrintedTextPt": 8.392499923706055
+        },
+        {
+          "id": "same-row-self-calls",
+          "drawingBrowser": "webkit",
+          "page": 22,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "1271e25007f8a0581f3d02258ed4bb7b5e12a9682d8a2b1f5cc7da9a7eb80ca8",
+          "diagnostics": [],
+          "widthPt": 291.9375,
+          "heightPt": 322.3125,
+          "marginsMm": [
+            53.503710937499996,
+            14.998567708333333,
+            53.503710937499996,
+            168.29567057291666
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "ordinary-keyword-clearance",
+          "drawingBrowser": "webkit",
+          "page": 23,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "c536161d2a1b0db092b3585548e8348b00a83c9eefb6930722c0e835597e978e",
+          "diagnostics": [],
+          "widthPt": 376.03125,
+          "heightPt": 301.6875,
+          "marginsMm": [
+            38.6705078125,
+            14.998567708333333,
+            38.6705078125,
+            175.57171223958332
+          ],
+          "minPrintedTextPt": 9.247499465942383
+        },
+        {
+          "id": "nested-keyword-tabs",
+          "drawingBrowser": "webkit",
+          "page": 24,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+          "svgSHA256": "be32d89d43296a4859ea14b188d7bfce4337fa49fd146ab74f17067c8be431dd",
+          "diagnostics": [],
+          "widthPt": 415.5,
+          "heightPt": 357.75,
+          "marginsMm": [
+            31.708658854166668,
+            14.998567708333333,
+            31.708658854166668,
+            155.79410807291666
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "joint-nested-triple",
+          "drawingBrowser": "webkit",
+          "page": 25,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+          "svgSHA256": "2da41c54068499d6b24da4e67e803b5d4d967009d897a394b3f3da7969d0c51c",
+          "diagnostics": [],
+          "widthPt": 451.5,
+          "heightPt": 432.75,
+          "marginsMm": [
+            25.358658854166666,
+            14.998567708333333,
+            25.358658854166666,
+            129.33577473958334
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "joint-critical-narrow",
+          "drawingBrowser": "webkit",
+          "page": 26,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+          "svgSHA256": "911dd277eff0e8126220caef4397e62914e000c48cec320af7134c716b93b08c",
+          "diagnostics": [],
+          "widthPt": 491.3203125,
+          "heightPt": 457.6875,
+          "marginsMm": [
+            18.334798177083332,
+            14.998567708333333,
+            18.334798177083332,
+            120.53837890624999
+          ],
+          "minPrintedTextPt": 11.992500305175781
+        },
+        {
+          "id": "joint-nested-caption",
+          "drawingBrowser": "webkit",
+          "page": 27,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+          "svgSHA256": "b7efe8eacff555fff7b68b8903f471f89566451b8d1bee26016003a89c6de591",
+          "diagnostics": [],
+          "widthPt": 451.5,
+          "heightPt": 424.5,
+          "marginsMm": [
+            25.358658854166666,
+            14.998567708333333,
+            25.358658854166666,
+            132.24619140625
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "authored-lr-comments",
+          "drawingBrowser": "webkit",
+          "page": 28,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+          "svgSHA256": "c7ef07af23041505a1269ff7a624ab03185003329396ac4b60bb437e1ddd34af",
+          "diagnostics": [],
+          "widthPt": 508.72265625,
+          "heightPt": 237.78515625,
+          "marginsMm": [
+            15.263151041666665,
+            14.998567708333333,
+            15.267285156249999,
+            198.11503906250002
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-mixed-records",
+          "drawingBrowser": "webkit",
+          "page": 29,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+          "svgSHA256": "d220d77446d659e13708d90cdde53ad33153c6528ed45752019fc0e1913fdb6f",
+          "diagnostics": [],
+          "widthPt": 508.72265625,
+          "heightPt": 237.78515625,
+          "marginsMm": [
+            15.263151041666665,
+            14.998567708333333,
+            15.267285156249999,
+            198.11503906250002
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-mixed-tables",
+          "drawingBrowser": "webkit",
+          "page": 30,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+          "svgSHA256": "00fe22ddc9494652e85c8b492684a2b931d89e70a7f1fc9bbce91e9d1683d07c",
+          "diagnostics": [],
+          "widthPt": 510.234375,
+          "heightPt": 333.90234375,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            14.998567708333333,
+            164.20703125
+          ],
+          "minPrintedTextPt": 8.834999084472656
+        },
+        {
+          "id": "authored-lr-limit",
+          "drawingBrowser": "webkit",
+          "page": 31,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+          "svgSHA256": "80f3ee0198051a2efc9dc4a17ab086919473675bc6b9d74dee59f9a79fda1e94",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 510.23622047244095,
+              "actual": 1161.0144042968748,
+              "message": "配置の幅は 409.6 mm、本文は 180.0 mmです。超過は 229.6 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "nonuniform-rank-width",
+          "drawingBrowser": "webkit",
+          "page": 32,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+          "svgSHA256": "5a364b813c0b1f892d76e3990c01f88152d6ec179f2b9c5e75830a83a74e6c7b",
+          "diagnostics": [],
+          "widthPt": 509.484375,
+          "heightPt": 183.7734375,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.130859375,
+            217.1691731770833
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "nonuniform-rank-width-floor10",
+          "drawingBrowser": "webkit",
+          "page": 33,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+          "svgSHA256": "925037646b03ca96a3dff57df767e8f2e71911c2d395cb718173de28a099e699",
+          "diagnostics": [],
+          "widthPt": 509.484375,
+          "heightPt": 222.0703125,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.130859375,
+            203.65888671874998
+          ],
+          "minPrintedTextPt": 9.997499465942383
+        },
+        {
+          "id": "plain-branch-rank-width",
+          "drawingBrowser": "webkit",
+          "page": 34,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "34fbb4839a4060daef1d389005987f9a4bebd1f55f31723adc87f2318b71003a",
+          "diagnostics": [],
+          "widthPt": 491.77734375,
+          "heightPt": 216.046875,
+          "marginsMm": [
+            18.252115885416668,
+            14.998567708333333,
+            18.256249999999998,
+            205.7838216145833
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "plain-branch-rank-width-floor10",
+          "drawingBrowser": "webkit",
+          "page": 35,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "5480e443601aa68868b0a6b8ee1976ca7874863341921c0adea09f532aea7cc3",
+          "diagnostics": [],
+          "widthPt": 509.484375,
+          "heightPt": 245.3203125,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.130859375,
+            195.45680338541663
+          ],
+          "minPrintedTextPt": 9.997499465942383
+        },
+        {
+          "id": "critical-activation-clearance",
+          "drawingBrowser": "webkit",
+          "page": 36,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+          "svgSHA256": "96ec8261cf68be2e2a0cdb972882b3a6de3ca18ccad18efb133263e2cf7684a4",
+          "diagnostics": [],
+          "widthPt": 491.3203125,
+          "heightPt": 457.6875,
+          "marginsMm": [
+            18.334798177083332,
+            14.998567708333333,
+            18.334798177083332,
+            120.53837890624999
+          ],
+          "minPrintedTextPt": 11.992500305175781
+        },
+        {
+          "id": "compound-key-branch",
+          "drawingBrowser": "webkit",
+          "page": 37,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+          "svgSHA256": "3e3212de993f61ab16cceb5e0fc807eec87ca2ca7d1731e63ecf9089f57bcec4",
+          "diagnostics": [],
+          "widthPt": 506.19140625,
+          "heightPt": 202.9453125,
+          "marginsMm": [
+            15.709635416666666,
+            14.998567708333333,
+            15.71376953125,
+            210.40576171875
+          ],
+          "minPrintedTextPt": 9.0
+        },
+        {
+          "id": "compound-key-branch-floor10",
+          "drawingBrowser": "webkit",
+          "page": 38,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+          "svgSHA256": "fdaf843027c2cfd73a5ec246ad6f879aa42372a4c689777cce99e15897d105dc",
+          "diagnostics": [],
+          "widthPt": 470.5078125,
+          "heightPt": 183.8203125,
+          "marginsMm": [
+            22.00589192708333,
+            14.998567708333333,
+            22.00589192708333,
+            217.15263671874996
+          ],
+          "minPrintedTextPt": 9.997499465942383
+        },
+        {
+          "id": "staggered-plain-branch",
+          "drawingBrowser": "webkit",
+          "page": 39,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "9d72f8bb237d5dcab05bf4bd312fbbac027ecc1add093765c70700c9f07876ac",
+          "diagnostics": [],
+          "widthPt": 491.77734375,
+          "heightPt": 216.046875,
+          "marginsMm": [
+            18.252115885416668,
+            14.998567708333333,
+            18.256249999999998,
+            205.7838216145833
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "staggered-plain-branch-floor10",
+          "drawingBrowser": "webkit",
+          "page": 40,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "aabacb10b3d865aa1c9b7fc43ecb9c8119a74a2c77a40452408981d885d32aca",
+          "diagnostics": [],
+          "widthPt": 509.484375,
+          "heightPt": 245.3203125,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.130859375,
+            195.45680338541663
+          ],
+          "minPrintedTextPt": 9.997499465942383
+        }
+      ],
+      "fonts": {
+        "embedded": true,
+        "subset": true,
+        "unicodeMaps": true,
+        "resources": [
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes      7  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     41  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     50  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    114  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    117  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    119  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    144  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    147  0",
+          "BAAAAA+NotoSerifCJKjp-Regular        Type 3            Custom           yes yes yes    152  0",
+          "CAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    192  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    197  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    199  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    201  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    206  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    208  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    210  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    214  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    216  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    218  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    222  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    224  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    226  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    230  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    233  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    237  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    239  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    243  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    245  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    253  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    260  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    264  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    266  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    268  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    273  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    275  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    279  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    281  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    283  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    287  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    289  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    293  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    297  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    299  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    301  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    306  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    308  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    312  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    314  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    318  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    322  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    324  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    328  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    332  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    334  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    338  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    342  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    346  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    350  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    354  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    356  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    360  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    364  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    366  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    370  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    372  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    376  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    380  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    382  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    386  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    390  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    394  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    398  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    402  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    404  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    408  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    410  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    414  0"
+        ]
+      }
+    },
+    "A5": {
+      "file": "proof-A5.pdf",
+      "sha256": "567498d85b0827030dadea1a18b9db2c2baea0e8e22440e5c899fe269dcc4b9b",
+      "pageCount": 40,
+      "pages": [
+        {
+          "id": "er-comment-density",
+          "drawingBrowser": "chromium",
+          "page": 1,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "ec045ca66260588b51f7d598f134d94de28b3462379825987bc2d56c87651ba4",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 235.1015625,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            112.05930989583332
+          ],
+          "minPrintedTextPt": 7.829999923706055
+        },
+        {
+          "id": "same-row-self-calls",
+          "drawingBrowser": "chromium",
+          "page": 2,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "00e7500ad4bdb43903e3cc96098ca0bb4d99205efd0dd8bbe2d59d71773520c6",
+          "diagnostics": [],
+          "widthPt": 331.04296875,
+          "heightPt": 328.5,
+          "marginsMm": [
+            15.606282552083334,
+            14.998567708333333,
+            15.606282552083334,
+            79.11041666666667
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "ordinary-keyword-clearance",
+          "drawingBrowser": "chromium",
+          "page": 3,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "497e44e07cb06d9e8c57ac94f15f99f86b1141202ee6b960e363367aff9ff7b3",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 312.9609375,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            84.59225260416666
+          ],
+          "minPrintedTextPt": 9.157500267028809
+        },
+        {
+          "id": "nested-keyword-tabs",
+          "drawingBrowser": "chromium",
+          "page": 4,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+          "svgSHA256": "e764b4c356ac831009da2d054dd8838f4725f8ca751fb924bcb9ff81b7653af2",
+          "diagnostics": [],
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "marginsMm": [
+            20.286100260416664,
+            14.998567708333333,
+            20.290234375,
+            64.29375
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "joint-nested-triple",
+          "drawingBrowser": "chromium",
+          "page": 5,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+          "svgSHA256": "1a87438ec1c670d2d1349c11ec212c08872d3389a2dbdcd46404ddf3607d04f0",
+          "diagnostics": [],
+          "widthPt": 249,
+          "heightPt": 329.25,
+          "marginsMm": [
+            30.07568359375,
+            14.998567708333333,
+            30.079817708333334,
+            78.84583333333333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "joint-critical-narrow",
+          "drawingBrowser": "chromium",
+          "page": 6,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+          "svgSHA256": "6ec4b49fb2bc54a979cc062ac794a14d83e0faedda86faa68dd20c1d0fafb105",
+          "diagnostics": [],
+          "widthPt": 278.25,
+          "heightPt": 327,
+          "marginsMm": [
+            24.91630859375,
+            14.998567708333333,
+            24.92044270833333,
+            79.63958333333333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "joint-nested-caption",
+          "drawingBrowser": "chromium",
+          "page": 7,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+          "svgSHA256": "26a3fce09b5398c3853cc0657139953c8a44f3e0c6b4b6c720617cce7d8b13a8",
+          "diagnostics": [],
+          "widthPt": 249,
+          "heightPt": 327,
+          "marginsMm": [
+            30.07568359375,
+            14.998567708333333,
+            30.079817708333334,
+            79.63958333333333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-comments",
+          "drawingBrowser": "chromium",
+          "page": 8,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+          "svgSHA256": "09e15e467cc1b4f5ac61f1b33d8e4bda19ddc8d20d32f35fe52436dd36b117d3",
+          "diagnostics": [],
+          "widthPt": 334.44140625,
+          "heightPt": 202.79296875,
+          "marginsMm": [
+            15.0068359375,
+            14.998567708333333,
+            15.0068359375,
+            123.45706380208333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-mixed-records",
+          "drawingBrowser": "chromium",
+          "page": 9,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+          "svgSHA256": "71432a05fc79778f8f71e0e1bd4388e367ce1d154382c991f5bd2b3527eb625e",
+          "diagnostics": [],
+          "widthPt": 334.44140625,
+          "heightPt": 202.79296875,
+          "marginsMm": [
+            15.0068359375,
+            14.998567708333333,
+            15.0068359375,
+            123.45706380208333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-mixed-tables",
+          "drawingBrowser": "chromium",
+          "page": 10,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+          "svgSHA256": "00a9f22a06166c3ff91f55d68254771f129249fddc5e8d288aa054c9ce3b280e",
+          "diagnostics": [],
+          "widthPt": 334.44140625,
+          "heightPt": 283.79296875,
+          "marginsMm": [
+            15.0068359375,
+            14.998567708333333,
+            15.0068359375,
+            94.88206380208334
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-limit",
+          "drawingBrowser": "chromium",
+          "page": 11,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+          "svgSHA256": "e7afdef39e520262393e99cd5f6ed73d8dec5b5180ba3cadd4ce3b268c135272",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 1105.0025227864583,
+              "message": "配置の幅は 389.8 mm、本文は 118.0 mmです。超過は 271.8 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "nonuniform-rank-width",
+          "drawingBrowser": "chromium",
+          "page": 12,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+          "svgSHA256": "16cd1f6f72eb0daac84cdd9cddc920d393f28da7db7c718f5ab172dc1b23e83e",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 630.0061442057294,
+              "message": "配置の幅は 222.3 mm、本文は 118.0 mmです。超過は 104.3 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "nonuniform-rank-width-floor10",
+          "drawingBrowser": "chromium",
+          "page": 13,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+          "svgSHA256": "989c5a52af867c42c8859f7a0da0e2fb71abe65befa6b67cc9bf579b65f76c5c",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 763.5213136190179,
+              "message": "配置の幅は 269.4 mm、本文は 118.0 mmです。超過は 151.4 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "plain-branch-rank-width",
+          "drawingBrowser": "chromium",
+          "page": 14,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "8ae60d278bf730c932f35d9a9f0506006dd1e57a67cba39e4ae612ad976d260a",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 501.01350911458326,
+              "message": "配置の幅は 176.7 mm、本文は 118.0 mmです。超過は 58.7 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "plain-branch-rank-width-floor10",
+          "drawingBrowser": "chromium",
+          "page": 15,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "9f935da99ae2a85871f57d2a03a05c2681f8c0699e51929a64036b1e777b8975",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 612.1198031705154,
+              "message": "配置の幅は 215.9 mm、本文は 118.0 mmです。超過は 97.9 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "critical-activation-clearance",
+          "drawingBrowser": "chromium",
+          "page": 16,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+          "svgSHA256": "3f1ba2cac937d869fc19c94514e4dda304a33b02aacc0695e3d1696928e92455",
+          "diagnostics": [],
+          "widthPt": 278.25,
+          "heightPt": 327,
+          "marginsMm": [
+            24.91630859375,
+            14.998567708333333,
+            24.92044270833333,
+            79.63958333333333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "compound-key-branch",
+          "drawingBrowser": "chromium",
+          "page": 17,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+          "svgSHA256": "f0f6cfbe46eb9981b65bcf9159f5808a45143219fe0c4b0362a58d25fcef0ae0",
+          "diagnostics": [],
+          "widthPt": 333.7265625,
+          "heightPt": 216,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.134993489583332,
+            118.79791666666665
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "compound-key-branch-floor10",
+          "drawingBrowser": "chromium",
+          "page": 18,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+          "svgSHA256": "dbddf4a2d8c50afb0dfb528f7d1498ef7fc0d122846c38c0645b593c0a8767bd",
+          "diagnostics": [],
+          "widthPt": 333.7265625,
+          "heightPt": 245.25,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.134993489583332,
+            108.47916666666667
+          ],
+          "minPrintedTextPt": 9.9975004196167
+        },
+        {
+          "id": "staggered-plain-branch",
+          "drawingBrowser": "chromium",
+          "page": 19,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "f2450b01976d62c0bb68b5c3a87fc54ebe4d0ac71c89c63d5cff9eb58e217956",
+          "diagnostics": [],
+          "widthPt": 316.171875,
+          "heightPt": 365.4375,
+          "marginsMm": [
+            18.227311197916666,
+            14.998567708333333,
+            18.2314453125,
+            66.07968749999999
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "staggered-plain-branch-floor10",
+          "drawingBrowser": "chromium",
+          "page": 20,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "b4ac0008188e76aa7eb4f5b66653754da940b659acf17a7261681eb1742c29d5",
+          "diagnostics": [],
+          "widthPt": 334.40625,
+          "heightPt": 381.9375,
+          "marginsMm": [
+            15.010970052083332,
+            14.998567708333333,
+            15.015104166666665,
+            60.25885416666666
+          ],
+          "minPrintedTextPt": 9.997499465942383
+        },
+        {
+          "id": "er-comment-density",
+          "drawingBrowser": "webkit",
+          "page": 21,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+          "svgSHA256": "3848d92ee219084100a4ef3d39f0b55ee011541c6b82e472ecdfd161dcfd0328",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 235.8046875,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            111.81126302083332
+          ],
+          "minPrintedTextPt": 7.852499961853027
+        },
+        {
+          "id": "same-row-self-calls",
+          "drawingBrowser": "webkit",
+          "page": 22,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "becd71df40b8e2bccabbe9ebddb27221152f61e2d4cf5c1ff9a4f5d39e45500f",
+          "diagnostics": [],
+          "widthPt": 331.04296875,
+          "heightPt": 328.53515625,
+          "marginsMm": [
+            15.606282552083334,
+            14.998567708333333,
+            15.606282552083334,
+            79.09801432291665
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "ordinary-keyword-clearance",
+          "drawingBrowser": "webkit",
+          "page": 23,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+          "svgSHA256": "faeb6ed2f3bf3584c468067722f94303adeac47854c572dd4de06297e1b2c26d",
+          "diagnostics": [],
+          "widthPt": 334.4765625,
+          "heightPt": 312.99609375,
+          "marginsMm": [
+            14.998567708333333,
+            14.998567708333333,
+            15.002701822916665,
+            84.57985026041666
+          ],
+          "minPrintedTextPt": 9.157500267028809
+        },
+        {
+          "id": "nested-keyword-tabs",
+          "drawingBrowser": "webkit",
+          "page": 24,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+          "svgSHA256": "faeb72c40cfa6fa0e31f4cefd021f651eaff4e751b537b1506d2c806aff69db3",
+          "diagnostics": [],
+          "widthPt": 304.5,
+          "heightPt": 370.5,
+          "marginsMm": [
+            20.286100260416664,
+            14.998567708333333,
+            20.290234375,
+            64.29375
+          ],
+          "minPrintedTextPt": 12.0
+        },
+        {
+          "id": "joint-nested-triple",
+          "drawingBrowser": "webkit",
+          "page": 25,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+          "svgSHA256": "6c984ea0fdebb77d89807e20577b2e56e4c575775709fc821681e68891c22052",
+          "diagnostics": [],
+          "widthPt": 249,
+          "heightPt": 329.25,
+          "marginsMm": [
+            30.07568359375,
+            14.998567708333333,
+            30.079817708333334,
+            78.84583333333333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "joint-critical-narrow",
+          "drawingBrowser": "webkit",
+          "page": 26,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+          "svgSHA256": "4bfadf8a593da745d44390ad30be83ef4b6c4012f602a068d6f26963bd909cf1",
+          "diagnostics": [],
+          "widthPt": 277.5,
+          "heightPt": 327,
+          "marginsMm": [
+            25.048600260416666,
+            14.998567708333333,
+            25.052734375,
+            79.63958333333333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "joint-nested-caption",
+          "drawingBrowser": "webkit",
+          "page": 27,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+          "svgSHA256": "99373c769fff8a896713a314d5c736a8e41fd570bb9f3afd5d7bc0796cc0ecd6",
+          "diagnostics": [],
+          "widthPt": 249,
+          "heightPt": 327,
+          "marginsMm": [
+            30.07568359375,
+            14.998567708333333,
+            30.079817708333334,
+            79.63958333333333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-comments",
+          "drawingBrowser": "webkit",
+          "page": 28,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+          "svgSHA256": "589244ec3d5f03b30328043e3511f540ac5c7e176d1b1745dcb454a5e7c81cfe",
+          "diagnostics": [],
+          "widthPt": 334.44140625,
+          "heightPt": 202.828125,
+          "marginsMm": [
+            15.0068359375,
+            14.998567708333333,
+            15.0068359375,
+            123.44466145833333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-mixed-records",
+          "drawingBrowser": "webkit",
+          "page": 29,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+          "svgSHA256": "493a1b4ea75dbe6e7d097365642ed2524af175987b235a21fa2c1079c00929dc",
+          "diagnostics": [],
+          "widthPt": 334.44140625,
+          "heightPt": 202.828125,
+          "marginsMm": [
+            15.0068359375,
+            14.998567708333333,
+            15.0068359375,
+            123.44466145833333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-mixed-tables",
+          "drawingBrowser": "webkit",
+          "page": 30,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+          "svgSHA256": "5e409ddaf673daebdb8f72a96c873c7396a0933a592ce1c10cc80dcdb481a421",
+          "diagnostics": [],
+          "widthPt": 334.44140625,
+          "heightPt": 283.83984375,
+          "marginsMm": [
+            15.0068359375,
+            14.998567708333333,
+            15.0068359375,
+            94.86552734374999
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "authored-lr-limit",
+          "drawingBrowser": "webkit",
+          "page": 31,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+          "svgSHA256": "46416ab39595e815d344b3b1abb2c6e209404fa6875fd8255e86f9c72723e500",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 1104.2232259114583,
+              "message": "配置の幅は 389.5 mm、本文は 118.0 mmです。超過は 271.5 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "nonuniform-rank-width",
+          "drawingBrowser": "webkit",
+          "page": 32,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+          "svgSHA256": "97d8e654531efc29f83f3ddd298d012fc046cb7b790beeaa4d1f3285e0f01ce2",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 625.2604166666666,
+              "message": "配置の幅は 220.6 mm、本文は 118.0 mmです。超過は 102.6 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "nonuniform-rank-width-floor10",
+          "drawingBrowser": "webkit",
+          "page": 33,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+          "svgSHA256": "3b1af263619a3cdc94bf4fb9bb8bfa978a9e459444516fd4508b1a2d5796bcd6",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 757.8477732611336,
+              "message": "配置の幅は 267.4 mm、本文は 118.0 mmです。超過は 149.4 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "plain-branch-rank-width",
+          "drawingBrowser": "webkit",
+          "page": 34,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "87a4dda862ef6f15b5d0230acc25d3a7964ea1ac322db1ce7039f22bdee60897",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 498.0416666666667,
+              "message": "配置の幅は 175.7 mm、本文は 118.0 mmです。超過は 57.7 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "plain-branch-rank-width-floor10",
+          "drawingBrowser": "webkit",
+          "page": 35,
+          "drawingPrinted": false,
+          "fits": false,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "99d0f7a32f60715cb9f99ae94ef375f854f37dfc0803f0e0579081082f0f281f",
+          "diagnostics": [
+            {
+              "code": "paper.overflow",
+              "path": "paper.widthPt",
+              "expected": 334.48818897637796,
+              "actual": 609.2782036089819,
+              "message": "配置の幅は 214.9 mm、本文は 118.0 mmです。超過は 96.9 mmです。",
+              "engine": "print"
+            }
+          ]
+        },
+        {
+          "id": "critical-activation-clearance",
+          "drawingBrowser": "webkit",
+          "page": 36,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+          "svgSHA256": "f1ecc59109757c66a4e1a26fdebc5c654c80b07884ab8870c28385825459740b",
+          "diagnostics": [],
+          "widthPt": 277.5,
+          "heightPt": 327,
+          "marginsMm": [
+            25.048600260416666,
+            14.998567708333333,
+            25.052734375,
+            79.63958333333333
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "compound-key-branch",
+          "drawingBrowser": "webkit",
+          "page": 37,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+          "svgSHA256": "10bc9e506e113496582ad0f6edb17d2ff85cc3c24df69e78380c3425fb1867cb",
+          "diagnostics": [],
+          "widthPt": 333.7265625,
+          "heightPt": 216.046875,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.134993489583332,
+            118.78138020833332
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "compound-key-branch-floor10",
+          "drawingBrowser": "webkit",
+          "page": 38,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+          "svgSHA256": "bb40024b8a5161aaf9ecd410c8a2022127158482c3ad9f96e37650f14e6cc5b0",
+          "diagnostics": [],
+          "widthPt": 333.7265625,
+          "heightPt": 245.3203125,
+          "marginsMm": [
+            15.130859375,
+            14.998567708333333,
+            15.134993489583332,
+            108.45436197916666
+          ],
+          "minPrintedTextPt": 9.9975004196167
+        },
+        {
+          "id": "staggered-plain-branch",
+          "drawingBrowser": "webkit",
+          "page": 39,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "a0aaa38eb7a6ab3b565ecb6637af1be3a83d8208a7b437ea09a865a748feafd7",
+          "diagnostics": [],
+          "widthPt": 315.703125,
+          "heightPt": 365.5078125,
+          "marginsMm": [
+            18.30999348958333,
+            14.998567708333333,
+            18.314127604166668,
+            66.0548828125
+          ],
+          "minPrintedTextPt": 8.992500305175781
+        },
+        {
+          "id": "staggered-plain-branch-floor10",
+          "drawingBrowser": "webkit",
+          "page": 40,
+          "drawingPrinted": true,
+          "fits": true,
+          "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+          "svgSHA256": "3c645c93cb701234faebab49fb62b7d883dc3473fce0fe84206b468f2d9c09b7",
+          "diagnostics": [],
+          "widthPt": 333.9375,
+          "heightPt": 382.0546875,
+          "marginsMm": [
+            15.09365234375,
+            14.998567708333333,
+            15.097786458333331,
+            60.21751302083333
+          ],
+          "minPrintedTextPt": 9.9975004196167
+        }
+      ],
+      "fonts": {
+        "embedded": true,
+        "subset": true,
+        "unicodeMaps": true,
+        "resources": [
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes      7  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     41  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes     51  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    115  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    118  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    121  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    146  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    149  0",
+          "BAAAAA+NotoSerifCJKjp-Regular        Type 3            Custom           yes yes yes    152  0",
+          "CAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    192  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    197  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    199  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    201  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    206  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    208  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    210  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    214  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    216  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    218  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    222  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    224  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    226  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    230  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    233  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    237  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    239  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    243  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    245  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    253  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    260  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    264  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    266  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    270  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    274  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    278  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    282  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    284  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    288  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    290  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    292  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    297  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    299  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    303  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    305  0",
+          "BAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    307  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    312  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    314  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    318  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    322  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    326  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    328  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    332  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    336  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    340  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    342  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    346  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    350  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    354  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    358  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    362  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    366  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    368  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    372  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    374  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    378  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    382  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    386  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    390  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    394  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    398  0",
+          "AAAAAA+NotoSansCJKjp-Regular         Type 3            Custom           yes yes yes    402  0"
+        ]
+      }
+    }
+  },
+  "macOSWKWebViewChecked": false,
+  "physicalPrinterChecked": false
+}
