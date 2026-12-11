@@ -1,8 +1,0 @@
-flowchart TB
-  begin["送信側"]
-  middle["受信側"]
-  done["監査記録"]
-  begin -->|要求| middle
-  begin -.->|通知| middle
-  begin <-->|確認| middle
-  middle --> done

@@ -1,5 +1,0 @@
-# Upstream verification uses the exact published bytes, including line endings.
-integration/*/upstream/* -text
-integration/*/upstream/LICENSE -text whitespace=-blank-at-eof
-licenses/elk-wrappers/* -text
-licenses/elk-wrappers/umd-3.0.3-LICENSE.txt -text whitespace=cr-at-eol

@@ -1,7 +1,0 @@
-flowchart LR
-  apply["受講申込"] --> age{"受講区分は？"}
-  age -->|一般| adult["本人確認"]
-  age -->|子ども| child["保護者確認"]
-  adult --> seat["席を確保"]
-  child --> seat
-  seat --> mail["連絡"]

@@ -1,8 +1,0 @@
-flowchart BT
-  label["宛名を読む"] --> zone{"配達地域を選ぶ"}
-  zone -->|市内| local["自転車便"]
-  zone -->|近郊| van["集配車"]
-  zone -->|遠方| rail["鉄道便"]
-  local --> count["個数を記す"]
-  van --> count
-  rail --> count
