@@ -40,7 +40,10 @@ import { separateJourneyActorPairs } from "./engines/journey-actor-spacing";
 import { fitJourneyLabels } from "./engines/journey-labels";
 import { officialParseError, withMermaidInstance } from "./engines/official";
 import { diagramId, type NormalizeOptions, normalizeSvg } from "./engines/svg";
-import { spaceTimelineSections } from "./engines/timeline-labels";
+import {
+  plainTimelineForPortableBaseline,
+  spaceTimelineSections,
+} from "./engines/timeline-labels";
 import {
   aborted,
   type EngineDiagnostic,
@@ -922,6 +925,10 @@ export async function drawStandardDiagram(
             const options: NormalizeOptions = {
               nativeType: type,
               measureNative: !!print,
+              portableTimelineBaseline:
+                !!print &&
+                type === "timeline" &&
+                plainTimelineForPortableBaseline(source),
               background: print?.paper ?? "#ffffff",
               configure: (svg) => {
                 restoreChartLabels(svg, chartPlan);
