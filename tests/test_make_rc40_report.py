@@ -3,6 +3,7 @@
 from copy import deepcopy
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -42,6 +43,14 @@ def plain_branch_row(count=3):
 
 
 class FrozenReportTests(unittest.TestCase):
+    def test_shared_specimen_titles_do_not_claim_a_single_paper(self):
+        # These titles head both proof books, including the retained overflow pages.
+        # The current paper badge and the per-paper notes supply the actual outcome.
+        for specimen in report.SPECS:
+            with self.subTest(specimen=specimen["id"]):
+                sizes = set(re.findall(r"\bA[45]\b", specimen["title"]))
+                self.assertTrue(not sizes or sizes == set(report.PAPERS), specimen["title"])
+
     def test_focused_or_partial_success_cannot_create_a_report(self):
         identities = dict(kind="rc40-browser-acceptance", version=report.VERSION,
                           baselineVersion=report.BASELINE_VERSION, baselineCoreSHA256=report.BASELINE_CORE,
