@@ -36,6 +36,7 @@ import {
   planGanttLabels,
 } from "./engines/gantt-labels";
 import { fitGitLabels } from "./engines/git-labels";
+import { separateJourneyActorPairs } from "./engines/journey-actor-spacing";
 import { fitJourneyLabels } from "./engines/journey-labels";
 import { officialParseError, withMermaidInstance } from "./engines/official";
 import { diagramId, type NormalizeOptions, normalizeSvg } from "./engines/svg";
@@ -1160,7 +1161,16 @@ export async function drawStandardDiagram(
                     if (fit !== "fixed" && paddingPx === undefined)
                       fitC4Viewport(svg);
                   }
-                  if (type === "journey") fitJourneyLabels(svg, print);
+                  if (type === "journey") {
+                    fitJourneyLabels(svg, print);
+                    if (
+                      paper &&
+                      fit !== "fixed" &&
+                      paddingPx === undefined &&
+                      !/^\s*(?:classDef|style|linkStyle)\b/imu.test(source)
+                    )
+                      separateJourneyActorPairs(svg);
+                  }
                   if (type === "timeline") {
                     spaceTimelineSections(svg);
                     if (paper && fit !== "fixed" && paddingPx === undefined)
