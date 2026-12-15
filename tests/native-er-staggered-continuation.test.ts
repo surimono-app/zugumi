@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import {
   erContinuationClipPreserved,
   erContinuationEndpoint,
+  erContinuationSourceEndpoint,
   inspectErUpperContinuation,
   planErStaggeredContinuation,
 } from "../src/native-er-staggered-continuation";
@@ -40,6 +41,39 @@ test("endpoint evidence is bound to its own Float32 write and rejects shifted ob
       { x: 1e9, y: 0 },
     ),
   ).toBeUndefined();
+});
+
+test("the original SVG parser may select either exact Float32 at a true midpoint", () => {
+  const low = 493.968017578125;
+  const high = low + 2 ** -15;
+  const tie = 493.96803283691406;
+  const source = { x: tie, y: 45 };
+  expect(Math.fround(tie)).toBe(low);
+  expect(erContinuationSourceEndpoint(source, { x: low, y: 45 })).toBe(true);
+  expect(erContinuationSourceEndpoint(source, { x: high, y: 45 })).toBe(true);
+  expect(
+    erContinuationEndpoint(source, { e: 0, f: 0 }, { x: high, y: 45 }),
+  ).toBeUndefined();
+
+  // A neighboring representable value cannot pass without an exact tie.
+  expect(
+    erContinuationSourceEndpoint({ x: tie - 1e-12, y: 45 }, { x: high, y: 45 }),
+  ).toBe(false);
+  expect(erContinuationSourceEndpoint(source, { x: high + 1e-12, y: 45 })).toBe(
+    false,
+  );
+  expect(erContinuationSourceEndpoint(source, { x: high, y: 45.00001 })).toBe(
+    false,
+  );
+  expect(erContinuationSourceEndpoint(source, { x: Number.NaN, y: 45 })).toBe(
+    false,
+  );
+  expect(
+    erContinuationSourceEndpoint(
+      { x: 4096 + 1 / 4096, y: 45 },
+      { x: 4096 + 1 / 2048, y: 45 },
+    ),
+  ).toBe(false);
 });
 
 test("continuous marker clipping permits only the endpoint-specific rounding band", () => {

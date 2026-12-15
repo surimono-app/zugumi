@@ -24,7 +24,7 @@
     "tests/test_er_rank_width_receipts.py": "5073b75655649c2cd46bd21e23b5e46734f02394b634f33f91cbb84bcc537580",
     "tests/test_er_spacing.py": "959ab2eec1b5f3c3aedbdd5b3662c6c13327bdeb294bacceda73d09a4e115b5a",
     "tests/test_er_staggered_branch_receipts.py": "dfe4bb5d74ebebf20016a71c25f5404231c50f4fd03778afac1e022ca2b230bb",
-    "tests/test_er_staggered_continuation_receipts.py": "1317fd0110ffff6f9b31bfbabf77989f2330ed10c5a7878ea7ddcb2ea6ba529b",
+    "tests/test_er_staggered_continuation_receipts.py": "0d3fd77990cb3ba8221a00943bff4e0e403fab645f126dcc098c45591ccb4998",
     "tests/test_er_width_budget_public_equivalence.py": "970304ca5063fd4a6ef6c56a8bde63310e7e549fdc8e08511a2f49fe11251f93",
     "tests/test_er_width_trial_receipts.py": "c209688f4f757a9129fb8d4e355b62ea2cb3081c7577b444db243bc855a17a1e",
     "tests/test_export_diagrams.py": "d6ec0690df05fb994760700c25d575bd4791d96f352a864e642a1b156f67286b",
@@ -123,8 +123,8 @@
     "tests/test_verify_rc40_focus.py": "1dfc364a64910814d426aaf424a1f50cc302febedf5e7de3a82124c5342c27f7"
   },
   "exclusionsSHA256": "7db3feec6cb1a24dd45f3c3e630203eaf35e956cc40031ccff9d5e3d79d1c1d0",
-  "discoveredTests": 1403,
-  "selectedTests": 1356,
+  "discoveredTests": 1404,
+  "selectedTests": 1357,
   "selectedTestIds": [
     "test_acceptance_environment.EnvironmentFingerprintTests.test_added_distribution_file_changes_identity",
     "test_acceptance_environment.EnvironmentFingerprintTests.test_python_package_cache_is_excluded_but_distributed_source_is_bound",
@@ -362,6 +362,7 @@
     "test_er_staggered_continuation_receipts.ContinuationReceiptTests.test_direct_normalizer_rejects_unreported_preexisting_path_change",
     "test_er_staggered_continuation_receipts.ContinuationReceiptTests.test_direct_normalizer_requires_the_named_fill_mutation",
     "test_er_staggered_continuation_receipts.ContinuationReceiptTests.test_independent_request_and_fault_matrix",
+    "test_er_staggered_continuation_receipts.ContinuationReceiptTests.test_only_original_svg_endpoint_reconstruction_allows_an_exact_float32_tie",
     "test_er_staggered_continuation_receipts.ContinuationReceiptTests.test_rebuilds_quadratic_marker_extrema",
     "test_er_staggered_continuation_receipts.ContinuationReceiptTests.test_reconstructs_route_points_when_both_geometry_snapshots_are_updated",
     "test_er_staggered_continuation_receipts.ContinuationReceiptTests.test_rejects_actual_endpoint_shift_despite_unchanged_path_bytes",

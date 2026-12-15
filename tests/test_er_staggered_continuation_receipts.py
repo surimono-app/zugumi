@@ -21,7 +21,7 @@ from er_staggered_continuation_controls import NAMES
 from er_staggered_continuation_receipts import (
     BASELINE_CORE, BASELINE_MODULE, CONTROL_NAMES, MARK, POLICY, TARGET,
     _bind_direct_original, _browser_rectangle, _control_source, _expected_route_owners,
-    _float32, _marker_local_ink, _points, continuation_conditions, continuation_roles,
+    _float32, _marker_local_ink, _original_float32, _points, continuation_conditions, continuation_roles,
     source_records, validate_continuation_controls, validate_continuation_data,
     validate_continuation_geometry, validate_continuation_numerics,
     validate_continuation_paint, validate_continuation_paint_identity, validate_continuation_retained,
@@ -323,6 +323,15 @@ class ContinuationReceiptTests(unittest.TestCase):
         self.assertTrue(result['rawSampleSetsEqual'])
         self.assertEqual(result['maximumContinuousClipDifference'], 0)
         self.assertFalse(result['exactContinuousInkIdentityClaimed'])
+
+    def test_only_original_svg_endpoint_reconstruction_allows_an_exact_float32_tie(self):
+        local = 493.96803283691406
+        low, high = 493.968017578125, 493.968048095703125
+        self.assertEqual(_float32(local), low)
+        self.assertEqual(_original_float32(local, low), low)
+        self.assertEqual(_original_float32(local, high), high)
+        self.assertEqual(_original_float32(local - 1e-12, high), low)
+        self.assertEqual(_original_float32(local, high + 1e-12), low)
 
     def test_rejects_actual_endpoint_shift_despite_unchanged_path_bytes(self):
         original, delivered, row, pair = numerical_fixture()

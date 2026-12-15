@@ -393,6 +393,7 @@ export async function drawStandardDiagram(
   print?: EngineTheme,
   paddingPx?: number,
   allowSequenceFrameClearance = false,
+  continuationMidpoint?: { allow: boolean; onSelected: () => void },
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -873,6 +874,7 @@ export async function drawStandardDiagram(
             let c4AuthoredFinal: C4AuthoredSnapshot | undefined;
             let erWidthBudget: ErWidthBudget | undefined;
             let erStaggeredApplied = false;
+            let erSourceMidpointApplied = false;
             const tryErStaggeredLayout = (svg: SVGSVGElement) => {
               if (
                 !paper ||
@@ -883,7 +885,12 @@ export async function drawStandardDiagram(
                 return false;
               erStaggeredApplied =
                 erRankPolicy === "staggered-continuation"
-                  ? reflowErStaggeredContinuation(svg, paper, source)
+                  ? reflowErStaggeredContinuation(svg, paper, source, {
+                      allowSourceMidpoint: continuationMidpoint?.allow,
+                      onAppliedMidpoint: () => {
+                        erSourceMidpointApplied = true;
+                      },
+                    })
                   : reflowErStaggeredBranch(svg, paper, source);
               return erStaggeredApplied;
             };
@@ -1260,6 +1267,7 @@ export async function drawStandardDiagram(
               sequenceTabInsets,
               c4AuthoredFinal,
               erStaggeredApplied,
+              erSourceMidpointApplied,
               trialIndex,
               sequenceRender:
                 sequenceRenderKey === undefined
@@ -1933,6 +1941,8 @@ export async function drawStandardDiagram(
             }
           }
           const { svg, viewBox, smallestTextPt, placement, geometry } = drawing;
+          if (drawing.erSourceMidpointApplied)
+            continuationMidpoint?.onSelected();
           return {
             svg,
             viewBox,

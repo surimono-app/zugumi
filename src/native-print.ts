@@ -123,6 +123,35 @@ function resizeNative(native: SuccessfulNative, scale: number) {
   return { svg: new XMLSerializer().serializeToString(svg), viewBox };
 }
 
+/** An original-path midpoint may rescue overflow, not replace an existing printable layout. */
+export async function retainEstablishedErMidpointLayout<
+  T extends {
+    ok: boolean;
+    fits?: boolean;
+    diagnostics: readonly { code: string }[];
+  },
+>(
+  candidate: T,
+  appliedMidpoint: boolean,
+  preceding: () => Promise<T>,
+): Promise<T> {
+  if (!appliedMidpoint || !candidate.ok || candidate.fits !== true)
+    return candidate;
+  const legacy = await preceding();
+  if (legacy.diagnostics.some(({ code }) => code === "aborted")) return legacy;
+  return legacy.ok &&
+    legacy.fits === true &&
+    !legacy.diagnostics.some(
+      ({ code }) =>
+        code === "paper.below-minimum" ||
+        code === "native-label-geometry" ||
+        code === "native-label-overflow" ||
+        code === "native-label-readability",
+    )
+    ? legacy
+    : candidate;
+}
+
 async function renderNativePrint(
   options: DiagramRequest,
   originalSource: string,
@@ -130,6 +159,7 @@ async function renderNativePrint(
   mode: Mode,
   theme: ResolvedTheme,
   paper: PaperInput,
+  allowErSourceMidpoint = true,
 ): Promise<DiagramResult> {
   const diagnostics: Diagnostic[] = [];
   function fail(issues: Diagnostic[]): DiagramResult {
@@ -163,6 +193,7 @@ async function renderNativePrint(
   diagnostics.push(...resolved.value.diagnostics);
   const auto = engine === "print" && options.paperFit !== "fixed";
   for (const retry of [false, true]) {
+    let selectedErMidpoint = false;
     const config = settings(
       theme,
       fonts,
@@ -190,6 +221,14 @@ async function renderNativePrint(
         options.appearance === undefined &&
         options.minFontSizePt === undefined &&
         theme.requiredProperties.length === 0,
+      auto && options.erRankPolicy === "staggered-continuation"
+        ? {
+            allow: allowErSourceMidpoint,
+            onSelected: () => {
+              selectedErMidpoint = true;
+            },
+          }
+        : undefined,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(
@@ -363,7 +402,7 @@ async function renderNativePrint(
       if (mode === "proof") return fail([issue]);
       diagnostics.push(issue);
     }
-    return {
+    const result: DiagramResult = {
       ok: true,
       source: originalSource,
       engine,
@@ -384,6 +423,19 @@ async function renderNativePrint(
       sourceStyles: [],
       nativeLayout,
     };
+    if (allowErSourceMidpoint && selectedErMidpoint)
+      return retainEstablishedErMidpointLayout(result, selectedErMidpoint, () =>
+        renderNativePrint(
+          options,
+          originalSource,
+          engine,
+          mode,
+          theme,
+          paper,
+          false,
+        ),
+      );
+    return result;
   }
   return fail([
     {
