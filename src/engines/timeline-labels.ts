@@ -59,3 +59,133 @@ export function spaceTimelineSections(svg: SVGSVGElement) {
     );
   }
 }
+
+/** Do not reinterpret timeline graphics supplied through authored styling,
+ * HTML labels or initialization directives. The source will still render. */
+export function plainTimelineForPortableBaseline(source: string) {
+  return (
+    source.length <= 8192 &&
+    !/^\s*---(?:\r?\n|$)/u.test(source) &&
+    !/%%\{|<\/?[A-Za-z]|^\s*(?:classDef|class|cssClass|style|linkStyle)\b/imu.test(
+      source,
+    )
+  );
+}
+
+function hasPositionOverride(node: Element, names: readonly string[]) {
+  return names.some((name) => node.hasAttribute(name));
+}
+
+const defaultBaselineShift = new Set(["", "0", "0px", "baseline", "normal"]);
+
+function baselineShiftIsDefault(run: Element) {
+  return (
+    defaultBaselineShift.has(run.getAttribute("baseline-shift") ?? "") &&
+    defaultBaselineShift.has(
+      getComputedStyle(run).getPropertyValue("baseline-shift"),
+    )
+  );
+}
+
+export const plainTimelineCardLine = (value: string) =>
+  value.length <= 64 &&
+  !!value.trim() &&
+  !/[\r\n\u0085\u2028\u2029]/u.test(value);
+
+function plainSingleLineCard(text: SVGTextElement) {
+  const span = text.firstElementChild;
+  if (
+    text.getAttribute("data-zg-role") !== "node" ||
+    text.getAttribute("text-anchor") !== "middle" ||
+    text.getAttribute("alignment-baseline") !== "middle" ||
+    text.getAttribute("dominant-baseline") !== "middle" ||
+    text.getAttribute("dy") !== "1em" ||
+    hasPositionOverride(text, [
+      "x",
+      "y",
+      "dx",
+      "transform",
+      "textLength",
+      "lengthAdjust",
+      "rotate",
+      "style",
+    ]) ||
+    text.childNodes.length !== 1 ||
+    span?.localName !== "tspan" ||
+    span.childNodes.length !== 1 ||
+    span.firstChild?.nodeType !== Node.TEXT_NODE ||
+    !plainTimelineCardLine(span.textContent ?? "") ||
+    span.getAttribute("x") !== "0" ||
+    span.getAttribute("dy") !== "1em" ||
+    hasPositionOverride(span, [
+      "y",
+      "dx",
+      "transform",
+      "textLength",
+      "lengthAdjust",
+      "rotate",
+      "style",
+    ]) ||
+    getComputedStyle(text).fontSize !== getComputedStyle(span).fontSize ||
+    !baselineShiftIsDefault(text) ||
+    !baselineShiftIsDefault(span)
+  )
+    return false;
+  return true;
+}
+
+function measuredLine(text: SVGTextElement) {
+  try {
+    const count = text.getNumberOfChars();
+    const box = text.getBBox();
+    if (!count || count > 64 || box.width <= 0 || box.height <= 0) return;
+    const first = text.getStartPositionOfChar(0);
+    const last = text.getEndPositionOfChar(count - 1);
+    // The same XML run can still have more than one painted line.
+    if (Math.abs(first.y - last.y) > 0.00001) return;
+    const values = [
+      count,
+      first.x,
+      first.y,
+      last.x,
+      last.y,
+      box.x,
+      box.y,
+      box.width,
+      box.height,
+      text.getComputedTextLength(),
+    ];
+    if (values.every(Number.isFinite)) return values;
+  } catch {
+    return;
+  }
+}
+
+/** In a stock one-run timeline card, the first tspan's explicit dy wins in
+ * standards SVG layout. Some standalone importers add the earlier parent dy
+ * again and place the label on the rule. Keep the child dy and remove only the
+ * redundant parent offset, committing only if the live layout is identical. */
+export function removeDuplicateTimelineLineOffset(svg: SVGSVGElement) {
+  const labels = [
+    ...svg.querySelectorAll<SVGTextElement>("g.timeline-node > g > text"),
+  ];
+  if (!svg.isConnected || labels.length > 48) return;
+  const edits: Array<{ text: SVGTextElement; measurement: number[] }> = [];
+  for (const text of labels) {
+    if (!plainSingleLineCard(text)) continue;
+    const measurement = measuredLine(text);
+    if (measurement) edits.push({ text, measurement });
+  }
+  let keep = false;
+  try {
+    for (const { text } of edits) text.removeAttribute("dy");
+    keep = edits.every(({ text, measurement }) => {
+      const after = measuredLine(text);
+      return after?.every(
+        (value, i) => Math.abs(value - measurement[i]) <= 0.00001,
+      );
+    });
+  } finally {
+    if (!keep) for (const { text } of edits) text.setAttribute("dy", "1em");
+  }
+}

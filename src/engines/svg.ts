@@ -11,6 +11,7 @@ import {
   cssGeometry,
   verifyMetricSpace,
 } from "./svg-geometry";
+import { removeDuplicateTimelineLineOffset } from "./timeline-labels";
 import { EngineError } from "./types";
 
 export const SVG_NS = "http://www.w3.org/2000/svg";
@@ -184,6 +185,7 @@ export interface NormalizeOptions {
   background?: string;
   nativeType?: string;
   measureNative?: boolean;
+  portableTimelineBaseline?: boolean;
   configure?: (svg: SVGSVGElement) => void;
   observe?: (svg: SVGSVGElement) => void;
 }
@@ -382,6 +384,8 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
       for (const [key, value] of geometricCss.get(node) ?? [])
         node.style.setProperty(key, value);
     });
+    if (options.nativeType === "timeline" && options.portableTimelineBaseline)
+      removeDuplicateTimelineLineOffset(svg);
     svg.setAttribute("width", String(box[2]));
     svg.setAttribute("height", String(box[3]));
     return { svg: new XMLSerializer().serializeToString(svg), viewBox: box };
