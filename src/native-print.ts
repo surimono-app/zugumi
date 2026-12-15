@@ -55,7 +55,10 @@ export interface NativeLayout {
   sourceDirection?: NativeDirection;
   selectedDirection?: NativeDirection;
   /** Present only for an explicitly requested staggered ER policy. */
-  erRankPolicy?: "staggered" | "staggered-continuation";
+  erRankPolicy?:
+    | "staggered"
+    | "staggered-continuation"
+    | "staggered-lower-continuation";
   erStaggeredApplied?: boolean;
 }
 

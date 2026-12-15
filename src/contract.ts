@@ -42,9 +42,14 @@ export interface DiagramRequest {
   /** Print ER only. Opt in to vertically separated, overlapping horizontal
    * ranges for a bounded plain LR branch. staggered supports three tables;
    * staggered-continuation supports four with the original upper branch
-   * continuing to a terminal table. Default: separate ranks. Fixed layout
+   * continuing to a terminal table. Experimental staggered-lower-continuation
+   * requires the original lower child instead. Default: separate ranks. Fixed layout
    * and explicit padding retain their established drawing. */
-  erRankPolicy?: "separate" | "staggered" | "staggered-continuation";
+  erRankPolicy?:
+    | "separate"
+    | "staggered"
+    | "staggered-continuation"
+    | "staggered-lower-continuation";
   /** Lower bound for automatic changes to body and heading text at final physical size (7–12 pt). */
   minFontSizePt?: number;
   /** Print engine only. Auto folds overflow and elongated flows, preserving closed fork/join sections. */
