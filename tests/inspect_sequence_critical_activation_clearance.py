@@ -33,6 +33,11 @@ def require(condition, message):
     if not condition:
         raise ValueError(message)
 
+def receipt_versions(version, observed):
+    """Keep the observed comparison runtime separate from the candidate."""
+    return dict(version=version, runtimeVersion=observed["after"],
+                baselineRuntimeVersion=observed["before"], baselineVersion=observed["before"])
+
 
 def run(args):
     args.output.mkdir(parents=True, exist_ok=True)
@@ -154,9 +159,9 @@ def run(args):
         failures.append(["distribution-changed-during-comparison"])
     if versions != {"before": "0.1.0-rc.40", "after": version}:
         failures.append(["runtime-version-mismatch"])
-    receipt = dict(kind="sequence-critical-activation-clearance", version=version, runtimeVersion=versions["after"],
-        baselineRuntimeVersion=versions["before"], coreSHA256=hashes["after"], moduleSHA256=modules["after"],
-        baselineCoreSHA256=hashes["before"], baselineModuleSHA256=modules["before"], baselineVersion=version,
+    receipt = dict(kind="sequence-critical-activation-clearance", **receipt_versions(version, versions),
+        coreSHA256=hashes["after"], moduleSHA256=modules["after"],
+        baselineCoreSHA256=hashes["before"], baselineModuleSHA256=modules["before"],
         baselineRole="unaccepted-checkpoint", baselineSourceCommit=BASELINE_SOURCE,
         browser=args.browser, strictEnvironment=args.strict_environment, environment=environment,
         cases=cases, conditions=len(cases), passed=not failures, failures=failures, pageErrors=errors,

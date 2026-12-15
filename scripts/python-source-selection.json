@@ -101,7 +101,7 @@
     "tests/test_saved_er_paper_fit.py": "da2ad269a6f80d51721eff82f427069b93bce5cc1d93101a4ce76efadb38376a",
     "tests/test_self_clearance_evidence.py": "5af6f9f53709f95b302c98b3a3768920567bb68afbec8735851fd92b6605f4fa",
     "tests/test_sequence_caption_reply_contract.py": "44bf34db8f740d731a359f4de16367f033ea6641eaf641edc8d138f74ccdc4bc",
-    "tests/test_sequence_critical_activation_receipts.py": "c3039d024020d9f6e316ff4aabdf21c75edd73d625ff209a239c88c8e1ba3d53",
+    "tests/test_sequence_critical_activation_receipts.py": "708541d7c3e9472b4fff87ecf9f14dee282d288f70b23e2bf7178caa7f52322c",
     "tests/test_sequence_fragments.py": "d80f63752cf840414d63a59d36bb7e66366990ab7563d4e1a6b1fe1d4edb5c27",
     "tests/test_sequence_header_contract.py": "9acf7823c74a1ab5d608cc19c45b010e5a3b7c7c421a30d7747d0bec25e8cd55",
     "tests/test_sequence_layout_delivery.py": "54015ab2027503b347461ded16614bc23d42c99b3f9f5d9f7895b370ebe3d4b6",
@@ -123,8 +123,8 @@
     "tests/test_verify_rc40_focus.py": "1dfc364a64910814d426aaf424a1f50cc302febedf5e7de3a82124c5342c27f7"
   },
   "exclusionsSHA256": "7db3feec6cb1a24dd45f3c3e630203eaf35e956cc40031ccff9d5e3d79d1c1d0",
-  "discoveredTests": 1404,
-  "selectedTests": 1357,
+  "discoveredTests": 1405,
+  "selectedTests": 1358,
   "selectedTestIds": [
     "test_acceptance_environment.EnvironmentFingerprintTests.test_added_distribution_file_changes_identity",
     "test_acceptance_environment.EnvironmentFingerprintTests.test_python_package_cache_is_excluded_but_distributed_source_is_bound",
@@ -1359,6 +1359,7 @@
     "test_sequence_critical_activation_receipts.CriticalFrameReceiptTests.test_every_unapproved_saved_mutation_is_rejected",
     "test_sequence_critical_activation_receipts.CriticalFrameReceiptTests.test_matrix_is_declared_without_importing_the_producer",
     "test_sequence_critical_activation_receipts.CriticalFrameReceiptTests.test_namespace_change_cannot_be_hidden_by_updated_measurements",
+    "test_sequence_critical_activation_receipts.CriticalFrameReceiptTests.test_producer_reports_measured_checkpoint_not_new_release",
     "test_sequence_critical_activation_receipts.CriticalFrameReceiptTests.test_remaining_activation_contact_is_rejected",
     "test_sequence_critical_activation_receipts.CriticalFrameReceiptTests.test_reopened_geometry_cannot_hide_a_member_change",
     "test_sequence_critical_activation_receipts.CriticalFrameReceiptTests.test_required_type_controls_use_the_supported_physical_size_on_each_paper",

@@ -146,6 +146,18 @@ def compact_marker_sample(*, end="marker-end", first=True):
 
 
 class CriticalFrameReceiptTests(unittest.TestCase):
+    def test_producer_reports_measured_checkpoint_not_new_release(self):
+        from inspect_sequence_critical_activation_clearance import receipt_versions
+
+        for current in ("0.1.0-rc.40", "0.1.0-rc.41"):
+            with self.subTest(current=current):
+                checkpoint = "0.1.0-rc.40"
+                self.assertEqual(
+                    receipt_versions(current, {"before": checkpoint, "after": current}),
+                    dict(version=current, runtimeVersion=current,
+                         baselineRuntimeVersion=checkpoint, baselineVersion=checkpoint),
+                )
+
     def test_bounded_left_extension(self):
         before, after, old, new = sample()
         summary = validate_critical_frame_pair(before, after, old, new, require)
