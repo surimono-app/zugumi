@@ -32,8 +32,11 @@ RC40 catalogue comparison per engine.
 The catalogue is rendered once per engine: 360 manuscripts × A4/A5 × two
 engines = 1,440 current drawings. Each resulting catalogue is compared with
 both accepted RC39 and the recovered frozen RC40 catalogue. This does not claim
-2,880 rendered drawings. The extra RC40 comparison is independently recomputed
-from the pinned previous record and saved current record.
+2,880 rendered drawings. The reader recomputes **both** comparisons from the
+pinned baseline records and the same saved current record. Each requires exactly
+360 manuscripts and 720 shared paper conditions per engine. Matching hashes and
+a reported zero regressions are not enough: the complete comparison must agree,
+including retained diagnostics and new clean passes.
 
 The new continuation stage contains 26 public requests and 45 direct controls
 per engine. The nominated A5/10 pt upper-continuation case must fit with four
