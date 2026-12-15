@@ -81,6 +81,37 @@ The pinned `WebPaginator.prepareDOM` checks Mermaid targets, runs `prepareMermai
 
 Historical comparison of the supplied `surimono-master-20261203-012720.zip` confirmed that five relevant pagination, export-index, body-CSS, and page-CSS files match the pinned revision. The original comparison is `evidence/rc7/host-snapshot.json` in the full-history handoff. Exposing these choices in the Surimono application's settings still requires the host to pass its settings into this request.
 
+## Qualify a new bundled version
+
+Standalone browser acceptance and Surimono compatibility are separate gates.
+A Surimono build can use the same Mermaid release and bridge entry points and
+still render a different result in its isolated macOS WebKit content world.
+Before proposing a bundle update:
+
+1. Build the candidate from a frozen commit. Compare the host and candidate
+   Mermaid bundle bytes, build the core and bridge as a matched pair, and apply
+   only the host's documented compatibility patches. Record the candidate commit,
+   build hashes, and host version or revision alongside the results.
+2. In an isolated host checkout, run the same host tests before and after
+   substituting the core and bridge. Keep the document, paper options, OS, and
+   other bundled binaries the same. The installed app and its settings should
+   not move as part of the comparison.
+3. Exercise the actual HTML exporter and PDF rendering path. Check A4/A5
+   dimensions where the host supports them, marker references, one complete
+   export from every split band, intended fallback diagnostics, and rejected
+   input preservation. Do not treat a zero exit status or an SVG from the
+   fallback engine as proof that the candidate rendered.
+4. Repeat runtime-sensitive cases on the supported macOS versions before
+   promoting the host update. Record any OS, PDF, or printer result that was
+   not exercised. Linux Chromium/WebKit coverage complements this check but
+   does not replace WKWebView or a physical proof.
+
+`erRankPolicy: "staggered-continuation"` is an explicit request field. Replacing
+the bundles alone does not turn the policy on in a host that supplies no
+`erRankPolicy`. If the host later exposes it, qualify the opt-in path separately:
+check an upper-continuation drawing on both paper sizes and verify the default,
+fixed settings, and lower-continuation refusal remain unchanged.
+
 ## Physical dimensions and scaling
 
 Ordinary CSS uses 1 pt = 96/72 px; Surimono's print coordinates use 1 pt = 1.25 px. A drawing intended to measure 100 pt therefore occupies 125 px in Surimono's body, or approximately 133.33 px under ordinary SVG/CSS conversion. The bridge preserves drawing coordinates and glyphs and converts only the outer page-placement dimensions. Every split band uses the same coordinate system.
