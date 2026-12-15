@@ -38,7 +38,7 @@ import {
 import { fitGitLabels } from "./engines/git-labels";
 import { fitJourneyLabels } from "./engines/journey-labels";
 import { officialParseError, withMermaidInstance } from "./engines/official";
-import { diagramId, normalizeSvg } from "./engines/svg";
+import { diagramId, type NormalizeOptions, normalizeSvg } from "./engines/svg";
 import { spaceTimelineSections } from "./engines/timeline-labels";
 import {
   aborted,
@@ -60,6 +60,10 @@ import {
   erCommentReadability,
   erRelationCandidate,
 } from "./native-er";
+import {
+  type ErLowerRescueTrial,
+  erLowerRescueEligible,
+} from "./native-er-staggered-continuation";
 import { protectErRelationshipLabels } from "./native-er-visibility";
 import type { ErWidthBudget } from "./native-er-width-budget";
 import {
@@ -155,7 +159,7 @@ import {
   type NativeCandidateTrial,
   type NativeTrialStrategy,
 } from "./native-trials";
-import { smallestSvgTextPt } from "./output";
+import { prepareOutput, smallestSvgTextPt } from "./output";
 import { type PaperInput, resolvePaper } from "./paper";
 import { validFontSizeMinimum } from "./request";
 import { validFontName } from "./theme/validation";
@@ -203,7 +207,7 @@ export interface StandardDiagramRequest {
   minFontSizePt?: number;
   nativeOrientation?: NativeOrientation;
   /** A print-only explicit alternative; the reference renderer retains separate ranks. */
-  erRankPolicy?: "separate" | "staggered" | "staggered-continuation";
+  erRankPolicy?: import("./contract").DiagramRequest["erRankPolicy"];
   signal?: AbortSignal;
 }
 export type StandardDiagramResult =
@@ -227,7 +231,7 @@ export type StandardDiagramResult =
         orientationStatus?: NativeOrientationStatus;
         sourceDirection?: NativeDirection;
         selectedDirection?: NativeDirection;
-        erRankPolicy?: "staggered" | "staggered-continuation";
+        erRankPolicy?: import("./native-print").NativeLayout["erRankPolicy"];
         erStaggeredApplied?: boolean;
       };
       svg: string;
@@ -455,14 +459,17 @@ export async function drawStandardDiagram(
     const erRankPolicy =
       requestedErRankPolicy === undefined ? "separate" : requestedErRankPolicy;
     if (
-      !["separate", "staggered", "staggered-continuation"].includes(
-        erRankPolicy,
-      )
+      ![
+        "separate",
+        "staggered",
+        "staggered-continuation",
+        "staggered-lower-continuation",
+      ].includes(erRankPolicy)
     )
       throw new EngineError(
         "request.invalid",
         "erRankPolicy",
-        "ER図の表配置には separate、staggered、staggered-continuation のいずれかを指定してください。",
+        "ER図の表配置には separate、staggered、staggered-continuation、staggered-lower-continuation のいずれかを指定してください。",
       );
     if (erRankPolicy !== "separate" && (!print || type !== "erDiagram"))
       throw new EngineError(
@@ -556,6 +563,7 @@ export async function drawStandardDiagram(
         try {
           let ganttPlan: GanttLabelPlan | undefined;
           const trials: NativeCandidateTrial[] = [];
+          const ordinary: ErLowerRescueTrial[] = [];
           const stateAlternative =
             !!print &&
             type === "stateDiagram-v2" &&
@@ -875,10 +883,13 @@ export async function drawStandardDiagram(
             let erWidthBudget: ErWidthBudget | undefined;
             let erStaggeredApplied = false;
             let erSourceMidpointApplied = false;
+            let rescueLower = false;
             const tryErStaggeredLayout = (svg: SVGSVGElement) => {
               if (
                 !paper ||
                 erRankPolicy === "separate" ||
+                (erRankPolicy === "staggered-lower-continuation" &&
+                  !rescueLower) ||
                 orientation !== "preserve" ||
                 strategy !== "wrapped"
               )
@@ -891,7 +902,11 @@ export async function drawStandardDiagram(
                         erSourceMidpointApplied = true;
                       },
                     })
-                  : reflowErStaggeredBranch(svg, paper, source);
+                  : erRankPolicy === "staggered-lower-continuation"
+                    ? reflowErStaggeredContinuation(svg, paper, source, {
+                        continuation: "lower",
+                      })
+                    : reflowErStaggeredBranch(svg, paper, source);
               return erStaggeredApplied;
             };
             const observeErWidthBudget =
@@ -903,7 +918,7 @@ export async function drawStandardDiagram(
                     },
                   }
                 : undefined;
-            const normalized = normalizeSvg(drawing.svg, {
+            const options: NormalizeOptions = {
               nativeType: type,
               measureNative: !!print,
               background: print?.paper ?? "#ffffff",
@@ -1233,11 +1248,97 @@ export async function drawStandardDiagram(
                   }
                 }
               },
-            });
-            const smallestTextPt = smallestSvgTextPt(normalized.svg, !!print);
-            const placement =
+            };
+            const measure = () => {
+              const normalized = normalizeSvg(drawing.svg, options);
+              const smallestTextPt = smallestSvgTextPt(normalized.svg, !!print);
+              const placement =
+                paper &&
+                nativePlacement(normalized.viewBox, smallestTextPt, paper);
+              return {
+                normalized,
+                smallestTextPt,
+                placement,
+                geometry,
+                erStaggeredApplied,
+                erWidthBudget,
+              };
+            };
+            let chosen = measure();
+            // Reuse the exact Mermaid bytes (never rerender), and keep the
+            // ordinary result untouched if the optional normalization fails.
+            if (
+              erRankPolicy === "staggered-lower-continuation" &&
+              print &&
               paper &&
-              nativePlacement(normalized.viewBox, smallestTextPt, paper);
+              paper.plannedScale === 1 &&
+              fit !== "fixed" &&
+              paddingPx === undefined &&
+              orientation === "preserve" &&
+              chosen.geometry &&
+              chosen.placement
+            ) {
+              try {
+                const output = prepareOutput(
+                  chosen.normalized.svg,
+                  chosen.normalized.viewBox,
+                  paper,
+                  true,
+                );
+                const g = chosen.geometry;
+                ordinary.push({
+                  strategy,
+                  textKey: g.textKey,
+                  widthPt: output.after.widthPt,
+                  bodyPt: Math.min(
+                    ...output.appearance.text
+                      .filter((t) => t.role !== "edge")
+                      .map((t) => t.sizePt),
+                  ),
+                  clean:
+                    output.diagnostics.length === 0 &&
+                    g.textCount > 0 &&
+                    g.overlappingLabels === 0 &&
+                    g.outsideLabels === 0 &&
+                    !g.overfullLabels,
+                });
+                const budget = chosen.erWidthBudget;
+                if (
+                  strategy === "wrapped" &&
+                  budget?.topology === "four-table-continuation" &&
+                  budget.source === source &&
+                  budget.shortfallPt > 0 &&
+                  erLowerRescueEligible(
+                    ordinary,
+                    paper.widthPt,
+                    minFontSizePt ?? 8,
+                  )
+                ) {
+                  rescueLower = true;
+                  erWidthBudget = undefined;
+                  const rescue = measure();
+                  if (
+                    rescue.erStaggeredApplied &&
+                    rescue.geometry &&
+                    rescue.placement &&
+                    rescue.placement.scale === 1 &&
+                    (rescue.placement.smallestTextPt ?? 0) >=
+                      (minFontSizePt ?? 8) &&
+                    preferNativeCandidate(
+                      { ...g, ...chosen.placement },
+                      { ...rescue.geometry, ...rescue.placement },
+                    )
+                  )
+                    chosen = rescue;
+                }
+              } catch (error) {
+                if (request.signal?.aborted) throw error;
+              }
+            }
+            const { normalized, smallestTextPt, placement } = chosen;
+            geometry = chosen.geometry;
+            erStaggeredApplied = chosen.erStaggeredApplied;
+            erWidthBudget = chosen.erWidthBudget;
             if (paper && geometry && placement)
               trials[trialIndex] = {
                 ...describeNativeTrial(

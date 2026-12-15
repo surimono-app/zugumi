@@ -118,14 +118,57 @@ export interface ErContinuationEdge {
   captionHeight: number;
 }
 
-/** Classify before reshaping: only the original upper child may continue.
- * Directed source roles are checked independently of geometric adjacency. */
-export function inspectErUpperContinuation(
+export interface ErLowerRescueTrial {
+  strategy: string;
+  textKey: string;
+  widthPt: number;
+  bodyPt: number;
+  clean: boolean;
+}
+
+/** A rejected allocator is not proof of overflow. Each complete ordinary
+ * normalization must independently exceed the paper width, even if the host
+ * scales it as far as the body type floor permits. Never infer a width failure
+ * from a missing render, clipped label, change of content or unreadable text. */
+export function erLowerRescueEligible(
+  trials: readonly ErLowerRescueTrial[],
+  availablePt: number,
+  minimumPt: number,
+) {
+  return (
+    Number.isFinite(availablePt) &&
+    availablePt > 0 &&
+    Number.isFinite(minimumPt) &&
+    minimumPt > 0 &&
+    trials.length === 3 &&
+    trials.every(
+      (trial, index) =>
+        trial.strategy === ["standard", "compact", "wrapped"][index] &&
+        trial.clean &&
+        trial.textKey.length > 0 &&
+        trial.textKey === trials[0].textKey &&
+        Number.isFinite(trial.widthPt) &&
+        trial.widthPt > availablePt + 0.01 &&
+        Number.isFinite(trial.bodyPt) &&
+        trial.bodyPt >= minimumPt &&
+        (trial.bodyPt * availablePt) / trial.widthPt < minimumPt - 0.01,
+    )
+  );
+}
+
+export type ErContinuationSide = "upper" | "lower";
+
+/** Never infer permission from the source. Require the requested child in
+ * the original measured order, independently of entity and edge indices. */
+export function inspectErContinuation(
   boxes: ErBranchBox[],
   ends: Array<[number, number]>,
+  side: ErContinuationSide,
 ) {
+  if (side !== "upper" && side !== "lower") return;
   const branch = erFourTableBranch(boxes, ends, 1);
-  if (!branch || branch.through !== branch.branches[0]) return;
+  if (!branch || branch.through !== branch.branches[side === "upper" ? 0 : 1])
+    return;
   const expected = new Set([
     `${branch.hub}:${branch.branches[0]}`,
     `${branch.hub}:${branch.branches[1]}`,
@@ -140,14 +183,22 @@ export function inspectErUpperContinuation(
   return branch;
 }
 
-/** Four disjoint bands keep the original upper continuation above its hub.
- * Unlike separate ranks, horizontal table ranges may overlap explicitly. */
+export function inspectErUpperContinuation(
+  boxes: ErBranchBox[],
+  ends: Array<[number, number]>,
+) {
+  return inspectErContinuation(boxes, ends, "upper");
+}
+
+/** Reverse only the band order and terminal travel for a lower continuation.
+ * Never reflect the SVG, the source-relative ports, glyphs or marker paint. */
 export function planErStaggeredContinuation(input: {
   tables: ReadonlyArray<{ width: number; height: number }>;
   hub: number;
   upper: number;
   lower: number;
   terminal: number;
+  continuation?: ErContinuationSide;
   edges: ReadonlyArray<ErContinuationEdge>;
   availableWidth: number;
   availableHeight: number;
@@ -168,11 +219,14 @@ export function planErStaggeredContinuation(input: {
   } = input;
   const positive = (values: number[]) =>
     values.every((value) => Number.isFinite(value) && value > 0);
+  const { continuation: side = "upper" } = input;
+  if (side !== "upper" && side !== "lower") return;
+  const through = side === "upper" ? upper : lower;
   const roles = [hub, upper, lower, terminal];
   const expected = new Set([
     `${hub}:${upper}`,
     `${hub}:${lower}`,
-    `${upper}:${terminal}`,
+    `${through}:${terminal}`,
   ]);
   if (
     tables.length !== 4 ||
@@ -211,7 +265,7 @@ export function planErStaggeredContinuation(input: {
         .map((edge) => edge.startGap + edge.forward),
     ) +
     leg;
-  const continuation = edges.find((edge) => edge.from === upper);
+  const continuation = edges.find((edge) => edge.from === through);
   if (!continuation) return;
   const secondOutside =
     firstOutside + continuation.startGap + continuation.forward + leg;
@@ -223,7 +277,10 @@ export function planErStaggeredContinuation(input: {
       1 +
       tables[terminal].width / 2,
   );
-  const order = [terminal, upper, hub, lower];
+  const order =
+    side === "upper"
+      ? [terminal, upper, hub, lower]
+      : [upper, hub, lower, terminal];
   const positions = tables.map(() => ({ x: 0, y: 0 }));
   let top = outer;
   for (const id of order) {
@@ -250,7 +307,7 @@ export function planErStaggeredContinuation(input: {
     bottom: positions[id].y + table.height / 2,
   }));
   const routes = edges.map((edge) => {
-    const direction = edge.to === lower ? 1 : -1;
+    const direction = positions[edge.to].y > positions[edge.from].y ? 1 : -1;
     const start = {
       x: boxes[edge.from].right + edge.startGap,
       y: positions[edge.from].y + edge.startY * tables[edge.from].height,

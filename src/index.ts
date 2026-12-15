@@ -163,7 +163,8 @@ export async function renderDiagram(
     const type = standardDiagramType(options.source);
     if (
       options.erRankPolicy === "staggered" ||
-      options.erRankPolicy === "staggered-continuation"
+      options.erRankPolicy === "staggered-continuation" ||
+      options.erRankPolicy === "staggered-lower-continuation"
     ) {
       if (type !== "erDiagram" || engine !== "print")
         return failure([

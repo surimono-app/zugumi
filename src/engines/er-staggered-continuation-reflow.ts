@@ -8,10 +8,11 @@ import {
 import { plainErCellRecords } from "../native-er-comments";
 import { erSegmentHitsBox } from "../native-er-staggered-branch";
 import {
+  type ErContinuationSide,
   erContinuationClipPreserved,
   erContinuationEndpoint,
   erContinuationSourceEndpoint,
-  inspectErUpperContinuation,
+  inspectErContinuation,
   planErStaggeredContinuation,
 } from "../native-er-staggered-continuation";
 import { erRelationshipMarkerBounds } from "../native-er-visibility";
@@ -29,6 +30,7 @@ function applyStaggeredContinuation(
   source: string,
   outer: number,
   leg: number,
+  continuation: ErContinuationSide,
   allowSourceMidpoint: boolean,
 ) {
   const records = plainErCellRecords(source);
@@ -57,9 +59,10 @@ function applyStaggeredContinuation(
   // its implicit closing polygon, which is outside that proven contract.
   if (routes.some((route) => getComputedStyle(route.path).fill !== "none"))
     return false;
-  const branch = inspectErUpperContinuation(
+  const branch = inspectErContinuation(
     tables.map((table) => table.box),
     routes.map((route) => route.ids),
+    continuation,
   );
   if (branch?.side !== 1 || routes.some((route) => route.sign !== 1))
     return false;
@@ -355,6 +358,7 @@ function applyStaggeredContinuation(
     upper: branch.branches[0],
     lower: branch.branches[1],
     terminal: branch.end,
+    continuation,
     edges: measured.map(({ route, caption, forward, backward, original }) => ({
       from: route.ids[0],
       to: route.ids[1],
@@ -391,7 +395,7 @@ function applyStaggeredContinuation(
       "transform",
       `translate(${plan.positions[index].x - matrix.e},${plan.positions[index].y - matrix.f})`,
     );
-    write(table.node, MARK, "true");
+    write(table.node, MARK, continuation === "lower" ? "lower" : "true");
   }
   const markers: Array<{ owner: number; edge: number; bounds: ErBox }> = [];
   // Construct from the actual new rectangle and the source's measured ports.
@@ -675,10 +679,17 @@ export function reflowErStaggeredContinuation(
   svg: SVGSVGElement,
   paper: PaperInput,
   source: string,
-  options: {
-    allowSourceMidpoint?: boolean;
-    onAppliedMidpoint?: () => void;
-  } = {},
+  options:
+    | {
+        continuation?: "upper";
+        allowSourceMidpoint?: boolean;
+        onAppliedMidpoint?: () => void;
+      }
+    | {
+        continuation: "lower";
+        allowSourceMidpoint?: never;
+        onAppliedMidpoint?: never;
+      } = {},
 ) {
   const original = svg.innerHTML;
   const attributes = [...svg.attributes].map(
@@ -693,13 +704,15 @@ export function reflowErStaggeredContinuation(
   };
   for (const [outer, leg] of [[10, 8]]) {
     try {
+      const continuation = options.continuation ?? "upper";
       const applied = applyStaggeredContinuation(
         svg,
         paper,
         source,
         outer,
         leg,
-        options.allowSourceMidpoint !== false,
+        continuation,
+        continuation === "upper" && options.allowSourceMidpoint !== false,
       );
       if (applied) {
         if (applied.usedSourceMidpoint) options.onAppliedMidpoint?.();

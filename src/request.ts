@@ -190,9 +190,12 @@ export function invalidInput(
     return "nativeOrientation";
   if (
     options.erRankPolicy !== undefined &&
-    !["separate", "staggered", "staggered-continuation"].includes(
-      options.erRankPolicy,
-    )
+    ![
+      "separate",
+      "staggered",
+      "staggered-continuation",
+      "staggered-lower-continuation",
+    ].includes(options.erRankPolicy)
   )
     return "erRankPolicy";
   if (
