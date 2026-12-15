@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import {
   planSequenceSelfMessageShift,
+  sequenceInactiveInsetStockPath,
   sequenceMessageSource,
   sequenceSelfMarkerMatches,
   sequenceSelfMessageSource,
@@ -177,4 +178,39 @@ test("既存の左向き移動や不正な列境界を候補にしない", () =>
     ).toBeUndefined();
   const shifted = { ...label, left: 150, right: 190 };
   expect(planSequenceSelfMessageShift(shifted, lane, [])).toBeUndefined();
+});
+
+test("matches only the pinned native inactive self-call inset and cubic", () => {
+  const curve = "M 173,203 C 233,193 233,233 173,223";
+  expect(sequenceInactiveInsetStockPath(curve, 172)).toBe(true);
+  expect(sequenceInactiveInsetStockPath(curve, 173)).toBe(false);
+  expect(sequenceInactiveInsetStockPath(curve, 171)).toBe(false);
+  expect(
+    sequenceInactiveInsetStockPath(curve.replace("233,193", "233,194"), 172),
+  ).toBe(false);
+  expect(
+    sequenceInactiveInsetStockPath(curve.replace("173,223", "174,223"), 172),
+  ).toBe(false);
+  expect(sequenceInactiveInsetStockPath(`${curve} L 173,226`, 172)).toBe(false);
+});
+
+test("known inset caption starts above its own unchanged curve without occupying a neighbouring participant", () => {
+  const title = { left: 101, right: 245, top: 462, bottom: 480 };
+  const lane = { origin: 173, right: 334, curveRight: 218 };
+  const owner = { left: 171, right: 173, top: 38, bottom: 600 };
+  expect(planSequenceSelfMessageShift(title, lane, [owner])).toBeUndefined();
+  expect(
+    planSequenceSelfMessageShift(
+      title,
+      { ...lane, stockInsetLeadingEdge: true },
+      [owner],
+    ),
+  ).toBe(74.25);
+  expect(
+    planSequenceSelfMessageShift(
+      title,
+      { ...lane, stockInsetLeadingEdge: true, right: 315 },
+      [owner],
+    ),
+  ).toBeUndefined();
 });

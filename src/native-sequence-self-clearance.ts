@@ -190,12 +190,42 @@ const combine = (boxes: SequenceMessageBox[]): SequenceMessageBox => ({
 const overlaps = (a: SequenceMessageBox, b: SequenceMessageBox) =>
   a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 
+/** Match only the pinned native, inactive cubic drawn one unit to the
+ * right of its owning lifeline. These are exact route measurements, not a
+ * wider endpoint tolerance for custom paths or active bars. */
+export function sequenceInactiveInsetStockPath(path: string, lifeline: number) {
+  if (!sequenceHeightSelfCurve(path) || !Number.isFinite(lifeline))
+    return false;
+  const values = path
+    .match(/[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?/giu)
+    ?.map(Number);
+  if (values?.length !== 8) return false;
+  const [x, y, firstX, firstY, lastX, lastY, endX, endY] = values;
+  return (
+    x === lifeline + 1 &&
+    endX === x &&
+    firstX === x + 60 &&
+    lastX === firstX &&
+    firstY === y - 10 &&
+    endY === y + 20 &&
+    lastY === endY + 10
+  );
+}
+
+type SelfLane = {
+  origin: number;
+  right: number;
+  curveRight: number;
+  stockInsetLeadingEdge?: boolean;
+};
+
 /** Move only the text belonging to a verified self event. A source frame is
  * identified by its closing statement, so a spare neighbouring lane never
  * becomes permission to move a label to a different branch or participant. */
 export function clearSequenceSelfMessageInk(
   svg: SVGSVGElement,
   source: string,
+  enableStockInactiveInset = false,
 ): boolean {
   let original: string | undefined;
   try {
@@ -340,7 +370,7 @@ export function clearSequenceSelfMessageInk(
     const targets: {
       rows: SVGTextElement[];
       bounds: SequenceMessageBox;
-      lane: { origin: number; right: number; curveRight: number };
+      lane: SelfLane;
     }[] = [];
     const view = svg.viewBox.baseVal;
     if (
@@ -432,6 +462,29 @@ export function clearSequenceSelfMessageInk(
       const actor = actors.get(expected.from);
       if (!actor || curve.top < actor.top || curve.bottom > actor.bottom)
         return false;
+      const stockOwnedInset =
+        enableStockInactiveInset &&
+        expected.active === 0 &&
+        expected.arrow === "->>" &&
+        expected.frames.length > 0 &&
+        rows.length === 1 &&
+        /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]{3,12}$/u.test(
+          expected.text,
+        ) &&
+        rows[0].textContent === expected.text &&
+        rows[0].getAttribute("text-anchor") === "middle" &&
+        getComputedStyle(rows[0]).textAnchor === "middle" &&
+        !event.hasAttribute("transform") &&
+        !rows[0].hasAttribute("transform") &&
+        transform.a === 1 &&
+        transform.e === 0 &&
+        matrix(rows[0])?.a === 1 &&
+        matrix(rows[0])?.e === 0 &&
+        same(Number(rows[0].getAttribute("x")), origin) &&
+        sequenceInactiveInsetStockPath(
+          event.getAttribute("d") ?? "",
+          actor.left,
+        );
       const owner =
         expected.active > 0
           ? activeBoxes.some(
@@ -445,17 +498,25 @@ export function clearSequenceSelfMessageInk(
                 actual.top <= startY &&
                 actual.bottom >= endY,
             )
-          : same(origin, actor.left);
+          : same(origin, actor.left) || stockOwnedInset;
       if (!owner) return false;
       const bounds = combine(
         rows.map((row) => ink.get(row) as SequenceMessageBox),
       );
+      // Do not move another label merely because it shares the native inset.
+      // It must visibly cross this call's actual owning participant line.
+      if (
+        stockOwnedInset &&
+        !(bounds.left + 0.25 < actor.left && bounds.right - 0.25 > actor.left)
+      )
+        continue;
       const position = parsed.participants.indexOf(expected.from);
       const next = actors.get(parsed.participants[position + 1]);
       const lane = {
         origin,
         right: Math.min(next?.left ?? view.x + view.width, view.x + view.width),
         curveRight: curve.right,
+        ...(stockOwnedInset ? { stockInsetLeadingEdge: true } : {}),
       };
       let admissible = true;
       for (const [id, frame] of frames) {
@@ -509,7 +570,7 @@ export function clearSequenceSelfMessageInk(
 
     const planned: {
       rows: SVGTextElement[];
-      lane: { origin: number; right: number; curveRight: number };
+      lane: SelfLane;
     }[] = [];
     const changes: { row: SVGTextElement; x: number }[] = [];
     for (const target of targets) {
@@ -606,11 +667,11 @@ export function clearSequenceSelfMessageInk(
 
 export function planSequenceSelfMessageShift(
   label: SequenceMessageBox,
-  lane: { origin: number; right: number; curveRight: number },
+  lane: SelfLane,
   obstacles: SequenceMessageBox[],
 ): number | undefined {
   if (
-    !Object.values(lane).every(Number.isFinite) ||
+    ![lane.origin, lane.right, lane.curveRight].every(Number.isFinite) ||
     lane.right <= lane.origin ||
     lane.curveRight <= lane.origin
   )
@@ -620,9 +681,16 @@ export function planSequenceSelfMessageShift(
     label,
     {
       // Keep the whole label beside its own participant and keep its centre
-      // above the unchanged curve. Never use an empty lane to its left.
+      // above the unchanged curve. A known native inactive inset can
+      // instead start above it and read to the right, without widening the
+      // curve or changing neighbouring lifelines or the original time row.
+      // Never use an empty lane to its left.
       left: Math.max(label.left, lane.origin + 2.25),
-      right: Math.min(lane.right - 2.25, lane.curveRight + width / 2),
+      right: Math.min(
+        lane.right - 2.25,
+        lane.curveRight +
+          (lane.stockInsetLeadingEdge ? width - 2.25 : width / 2),
+      ),
     },
     obstacles,
     2.25,

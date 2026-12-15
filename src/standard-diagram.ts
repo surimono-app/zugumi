@@ -161,7 +161,7 @@ import {
   type NativeTrialStrategy,
 } from "./native-trials";
 import { prepareOutput, smallestSvgTextPt } from "./output";
-import { type PaperInput, resolvePaper } from "./paper";
+import { type PaperInput, paperPreset, resolvePaper } from "./paper";
 import { validFontSizeMinimum } from "./request";
 import { validFontName } from "./theme/validation";
 
@@ -444,6 +444,10 @@ export async function drawStandardDiagram(
     if (checkedPaper && !checkedPaper.ok)
       return { ok: false, diagnostics: checkedPaper.diagnostics };
     const paper = checkedPaper?.value;
+    // Cap the newly admitted stock self-label clearance to the supported
+    // portrait paper bodies we've validated. The event/ink proof below,
+    // not a named paper or one exact size, decides each placement.
+    const stockSelfBody = type === "sequenceDiagram" && paperPreset("A4");
     const requestedFit = request.paperFit;
     if (
       requestedFit !== undefined &&
@@ -1059,7 +1063,17 @@ export async function drawStandardDiagram(
                       );
                     }
                     clearSequenceMessageInk(svg, source);
-                    clearSequenceSelfMessageInk(svg, source);
+                    clearSequenceSelfMessageInk(
+                      svg,
+                      source,
+                      !!print &&
+                        paper.plannedScale === 1 &&
+                        stockSelfBody !== false &&
+                        paper.widthPt <= stockSelfBody.widthPt + 0.001 &&
+                        paper.heightPt <= stockSelfBody.heightPt + 0.001 &&
+                        paper.widthPt < paper.heightPt &&
+                        !/<br\s*\/?\s*>|^\s*%%\s*zugumi\b/imu.test(source),
+                    );
                     if (paddingPx === undefined && repairSequenceCaptions)
                       redistributeSequenceSelfMessageColumns(
                         svg,
