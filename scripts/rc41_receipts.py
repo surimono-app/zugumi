@@ -3,7 +3,9 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
+from frozen_acceptance_resume import checksum, plain_path
 from reproduce_rc34 import Stage
 from rc35_receipts import validate_stage_receipt as validate_generic
 from rc37_receipts import same_json
@@ -57,6 +59,58 @@ def validate_catalogue_comparison(stage, output, identities, baseline, version, 
         raise ValueError(stage.name + ": expected exactly 360 manuscripts and 720 shared conditions")
 
 
+def validate_catalogue_artwork(stage, output):
+    """Bind each primary successful proof to its owned, saved print SVG."""
+    _, engine = stage.name.rsplit("-", 1)
+
+    def require(condition, message):
+        if not condition:
+            raise ValueError(stage.name + ": " + message)
+
+    directory = output / f"development-svg-{engine}"
+    require(stage.command.count("--artwork") == 1, "the full catalogue needs an artwork directory")
+    index = stage.command.index("--artwork") + 1
+    require(index < len(stage.command) and Path(stage.command[index]) == directory,
+            "the artwork directory differs from the full catalogue plan")
+    plain_path(directory, exists=True, directory=True)
+    require(stage.artifact == f"development-{engine}.json", "the catalogue receipt path differs from the plan")
+    record = json.loads(plain_path(output / stage.artifact, exists=True).read_bytes())
+    require(record.get("mode") == "proof", "the primary catalogue must be a proof, not a view")
+
+    expected = set()
+    for case in record["cases"]:
+        require(isinstance(case, dict), "invalid catalogue case")
+        identifier, papers = case.get("id"), case.get("papers")
+        require(isinstance(identifier, str) and identifier
+                and not any(character in identifier for character in ("/", "\\", "\0"))
+                and isinstance(papers, dict) and set(papers) == {"A4", "A5"}, "invalid A4/A5 catalogue case")
+        for paper, row in papers.items():
+            require(isinstance(row, dict) and type(row.get("ok")) is bool,
+                    f"{identifier}/{paper}: missing primary drawing status")
+            # Refusals have no primary SVG. An optional view-mode overflow
+            # measurement is a different observation and is not written to disk.
+            if not row["ok"]:
+                continue
+            require(row.get("engine") == "print", f"{identifier}/{paper}: primary drawing must use the print engine")
+            filename = f"{identifier}-{paper}.svg"
+            require(row.get("svgFile") == filename and checksum(row.get("svgSHA256")) and filename not in expected,
+                    f"{identifier}/{paper}: primary SVG identity differs from the artwork plan")
+            expected.add(filename)
+            data = plain_path(directory / filename, exists=True).read_bytes()
+            require(sha256(data).hexdigest() == row["svgSHA256"], f"{filename}: primary SVG bytes differ from receipt")
+            try:
+                root = ET.fromstring(data)
+            except ET.ParseError as error:
+                raise ValueError(f"{stage.name}: {filename} is not a static SVG") from error
+            require(root.tag == "{http://www.w3.org/2000/svg}svg"
+                    and not any(node.tag.rsplit("}", 1)[-1] in {"foreignObject", "script", "parsererror"}
+                                for node in root.iter()),
+                    f"{filename} is not a static SVG")
+
+    observed = {path.name for path in directory.iterdir()}
+    require(bool(expected) and observed == expected, "the primary SVG inventory differs from successful proof rows")
+
+
 def validate_stage_receipt(stage, output, identities, baseline, version, lock):
     family = stage.name.rsplit("-", 1)[0]
     if family == "er-staggered-continuation":
@@ -68,3 +122,5 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
         validate_catalogue_comparison(stage, output, identities, baseline, version, lock)
         return
     validate_retained(stage, output, identities, baseline, version, lock)
+    if family == "catalogue":
+        validate_catalogue_artwork(stage, output)

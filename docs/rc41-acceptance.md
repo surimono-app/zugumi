@@ -36,7 +36,12 @@ both accepted RC39 and the recovered frozen RC40 catalogue. This does not claim
 pinned baseline records and the same saved current record. Each requires exactly
 360 manuscripts and 720 shared paper conditions per engine. Matching hashes and
 a reported zero regressions are not enough: the complete comparison must agree,
-including retained diagnostics and new clean passes.
+including retained diagnostics and new clean passes. Each successful primary
+A4/A5 proof must come from the print engine and name its own saved SVG. The
+reader checks the file bytes against the recorded SHA-256, checks that the file
+is a static SVG, and rejects missing or unclaimed artwork. A refused proof
+does not own an SVG; optional view-mode measurements on such a row do not
+count as saved proofs.
 
 The new continuation stage contains 26 public requests and 45 direct controls
 per engine. The nominated A5/10 pt upper-continuation case must fit with four
