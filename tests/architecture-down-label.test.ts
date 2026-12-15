@@ -1,0 +1,39 @@
+import { expect, test } from "bun:test";
+import { architectureDownSources } from "../src/native-architecture-label-clearance";
+
+const stock = [
+  "architecture-beta",
+  "  group bundle(database)[Illustration]",
+  "  service replica(database)[Copies] in bundle",
+  "  service origin(database)[Leader] in bundle",
+  "  origin:B --> T:replica",
+].join("\n");
+
+test("binds exact source identifiers, independently of labels or declaration order", () => {
+  expect(architectureDownSources(stock)).toEqual({
+    start: { id: "origin", group: "bundle", title: "Leader" },
+    end: { id: "replica", group: "bundle", title: "Copies" },
+    groupCount: 1,
+    serviceCount: 2,
+    edgeCount: 1,
+  });
+  expect(
+    architectureDownSources(stock.replace("[Leader]", "[Copies]"))?.start.id,
+  ).toBe("origin");
+});
+test("declines unsupported or ambiguous architecture before inspecting DOM", () => {
+  for (const authored of [
+    "%%{init:{}}%%\n" + stock,
+    stock.replace("origin:B --> T:replica", "origin:R --> L:replica"),
+    stock.replace("origin:B --> T:replica", "origin:B --> T:unknown"),
+    stock.replace("[Leader]", "[<b>Leader</b>]"),
+    stock + "\n  origin:B --> T:replica",
+    stock + "\n  origin:R --> L:replica",
+    stock.replace(
+      "service origin(database)[Leader] in bundle",
+      "service origin(database)[Leader] in other",
+    ) + "\n  group other(database)[Another]",
+    stock + "\n  junction auth in bundle",
+  ])
+    expect(architectureDownSources(authored)).toBeUndefined();
+});

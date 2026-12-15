@@ -1,3 +1,4 @@
+import { clearArchitectureDownLabel } from "./native-architecture-label-clearance";
 import {
   type C4AuthoredCaptionPlan,
   type C4AuthoredSnapshot,
@@ -949,6 +950,14 @@ export async function drawStandardDiagram(
                     else if (ganttPlan) fitGanttLabels(svg, ganttPlan, print);
                   }
                   markNativePrint(svg, print);
+                  if (
+                    type === "architecture-beta" &&
+                    fit !== "fixed" &&
+                    paddingPx === undefined &&
+                    paper &&
+                    orientation === "preserve"
+                  )
+                    clearArchitectureDownLabel(svg, source, paper);
                   if (
                     type === "stateDiagram-v2" &&
                     stateLayout === "dagre" &&
