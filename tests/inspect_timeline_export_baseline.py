@@ -162,6 +162,16 @@ def compare_native_readback(cases,values,check_unsafe_prior):
                       "stockExactToPreviousCandidate":prior_exact,"unsafePriorReproduced":prior_wrong,
                       **({"controlledBaseline":controlled_baseline} if controlled_baseline else {})}
     return receipt
+def comparison_bundle_sha256(versions):
+    keys = {
+        "before": "baselineSHA256",
+        "after": "candidateSHA256",
+        "unsafe-one-run-prior": "unsafeOneRunPriorSHA256",
+    }
+    return {keys[label]: sha256((dist / "zugumi.js").read_bytes()).hexdigest()
+            for label, dist in versions}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--baseline",type=Path,required=True)
@@ -183,15 +193,16 @@ def main():
         cases={"single-run-pre-line":cases["single-run-pre-line"]}
     elif args.one_run_focus:
         cases={key:cases[key] for key in ("multiple-A5",)+EXTRA}
+    versions=[("before",args.baseline),("after",args.candidate)]
+    if args.unsafe_one_run_prior:
+        versions.append(("unsafe-one-run-prior",args.unsafe_one_run_prior))
+    bundle_hashes=comparison_bundle_sha256(versions)
     values={}
     with browser_session(strict=args.strict,engine=args.browser) as (context,environment,network):
       context.add_init_script("""(() => {
         let n=0x81ac725d;
         Math.random=()=>{n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)/4294967296;};
       })();""")
-      versions=[("before",args.baseline),("after",args.candidate)]
-      if args.unsafe_one_run_prior:
-          versions.append(("unsafe-one-run-prior",args.unsafe_one_run_prior))
       for variant,dist in versions:
         with clean_consumer(context,dist=dist,with_beautiful=False) as page:
           faces=fonts(page,environment)
@@ -221,9 +232,10 @@ def main():
             values[variant,key]=(svg,result,metrics)
       require(not network,"unexpected external resource")
     receipt=compare_native_readback(cases,values,bool(args.unsafe_one_run_prior))
+    require(bundle_hashes==comparison_bundle_sha256(versions),
+            "a compared timeline bundle changed during the run")
     write_json(args.output/"receipt.json",{"completeReleaseAcceptance":False,"cases":receipt,
-       "environment":environment,
-       "candidateSHA256":sha256((args.candidate/"zugumi.js").read_bytes()).hexdigest()})
+       "environment":environment,**bundle_hashes})
     print(args.browser,len(receipt),"timeline single-line export checks passed")
 
 if __name__=="__main__":
