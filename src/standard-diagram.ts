@@ -14,6 +14,10 @@ import {
 } from "./c4-boundaries";
 import { auditC4Geometry, type C4GeometryAudit } from "./c4-geometry";
 import {
+  canClearC4Header,
+  clearC4BoundaryHeadingShaft,
+} from "./c4-header-clearance";
+import {
   assertC4OccurrenceSvg,
   prepareC4OccurrenceRoutes,
 } from "./c4-occurrence-routes";
@@ -40,7 +44,10 @@ import { separateJourneyActorPairs } from "./engines/journey-actor-spacing";
 import { fitJourneyLabels } from "./engines/journey-labels";
 import { officialParseError, withMermaidInstance } from "./engines/official";
 import { diagramId, type NormalizeOptions, normalizeSvg } from "./engines/svg";
-import { spaceTimelineSections } from "./engines/timeline-labels";
+import {
+  plainTimelineForPortableBaseline,
+  spaceTimelineSections,
+} from "./engines/timeline-labels";
 import {
   aborted,
   type EngineDiagnostic,
@@ -161,7 +168,7 @@ import {
   type NativeTrialStrategy,
 } from "./native-trials";
 import { prepareOutput, smallestSvgTextPt } from "./output";
-import { type PaperInput, resolvePaper } from "./paper";
+import { type PaperInput, paperPreset, resolvePaper } from "./paper";
 import { validFontSizeMinimum } from "./request";
 import { validFontName } from "./theme/validation";
 
@@ -444,6 +451,10 @@ export async function drawStandardDiagram(
     if (checkedPaper && !checkedPaper.ok)
       return { ok: false, diagnostics: checkedPaper.diagnostics };
     const paper = checkedPaper?.value;
+    // Cap the newly admitted stock self-label clearance to the supported
+    // portrait paper bodies we've validated. The event/ink proof below,
+    // not a named paper or one exact size, decides each placement.
+    const stockSelfBody = type === "sequenceDiagram" && paperPreset("A4");
     const requestedFit = request.paperFit;
     if (
       requestedFit !== undefined &&
@@ -922,6 +933,10 @@ export async function drawStandardDiagram(
             const options: NormalizeOptions = {
               nativeType: type,
               measureNative: !!print,
+              portableTimelineBaseline:
+                !!print &&
+                type === "timeline" &&
+                plainTimelineForPortableBaseline(source),
               background: print?.paper ?? "#ffffff",
               configure: (svg) => {
                 restoreChartLabels(svg, chartPlan);
@@ -1059,7 +1074,17 @@ export async function drawStandardDiagram(
                       );
                     }
                     clearSequenceMessageInk(svg, source);
-                    clearSequenceSelfMessageInk(svg, source);
+                    clearSequenceSelfMessageInk(
+                      svg,
+                      source,
+                      !!print &&
+                        paper.plannedScale === 1 &&
+                        stockSelfBody !== false &&
+                        paper.widthPt <= stockSelfBody.widthPt + 0.001 &&
+                        paper.heightPt <= stockSelfBody.heightPt + 0.001 &&
+                        paper.widthPt < paper.heightPt &&
+                        !/<br\s*\/?\s*>|^\s*%%\s*zugumi\b/imu.test(source),
+                    );
                     if (paddingPx === undefined && repairSequenceCaptions)
                       redistributeSequenceSelfMessageColumns(
                         svg,
@@ -1158,6 +1183,16 @@ export async function drawStandardDiagram(
                         paper ? paper.widthPt / paper.heightPt : undefined,
                         source,
                       );
+                    if (
+                      type === "C4Container" &&
+                      fit !== "fixed" &&
+                      paddingPx === undefined &&
+                      paper &&
+                      !authoredC4 &&
+                      !c4Occurrences &&
+                      canClearC4Header(source, paper)
+                    )
+                      clearC4BoundaryHeadingShaft(svg);
                     if (fit !== "fixed" && paddingPx === undefined)
                       fitC4Viewport(svg);
                   }

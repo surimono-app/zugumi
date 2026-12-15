@@ -344,7 +344,8 @@
         );
         if (
           state.block.isConnected &&
-          owned.length === state.block.childElementCount &&
+          // A host text or comment node is not an owned diagram band.
+          owned.length === state.block.childNodes.length &&
           !state.pre.isConnected
         ) {
           state.block.replaceChildren(state.pre);
