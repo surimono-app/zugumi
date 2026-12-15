@@ -3,6 +3,7 @@
 from copy import deepcopy
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -80,7 +81,9 @@ class PublicSourceExportTests(unittest.TestCase):
 
     def git(self, *args, cwd=None):
         return subprocess.check_output([
-            "git", "-C", str(cwd or self.repo), "-c", "user.name=Source Export Fixture",
+            "git", "-C", str(cwd or self.repo), "-c", f"core.excludesFile={os.devnull}",
+            "-c", "maintenance.auto=false", "-c", "gc.auto=0",
+            "-c", "user.name=Source Export Fixture",
             "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", *args,
         ], stderr=subprocess.PIPE).decode()
 
@@ -387,9 +390,13 @@ class PublicSourceExportTests(unittest.TestCase):
         for name in (".", "../escape", "/absolute", "a//b", "a/./b", "a/../b", "a\\b", "C:drive", ".Git/config", "a\nname"):
             with self.subTest(path=name), self.assertRaises(ValueError):
                 exporter.safe_path(name)
-        self.write("Case/first.txt", b"first")
-        self.write("case/second.txt", b"second")
-        self.commit("Case-sensitive-only directory names")
+        # Test the committed source tree, not the case sensitivity of this disk.
+        blob = self.git("rev-parse", "HEAD:README.md").strip()
+        names = {"Case/first.txt", "case/second.txt"}
+        for name in sorted(names):
+            self.git("-c", "core.ignorecase=false", "update-index", "--add", "--cacheinfo", f"100644,{blob},{name}")
+        self.git("commit", "--quiet", "-m", "Case-sensitive-only directory names")
+        self.assertTrue(names <= set(self.git("ls-tree", "-r", "--name-only", "HEAD").splitlines()))
         with self.assertRaisesRegex(ValueError, "collide"):
             self.export()
 

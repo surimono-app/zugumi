@@ -87,6 +87,9 @@ class OssHandoffPackageTests(unittest.TestCase):
     def git(self, *args, cwd=None):
         command = [
             "git", "-C", str(cwd or self.repo),
+            # Authored fixture paths must not inherit the workstation ignore file.
+            "-c", f"core.excludesFile={os.devnull}",
+            "-c", "maintenance.auto=false", "-c", "gc.auto=0",
             "-c", "user.name=Zugumi Package Fixture",
             "-c", "user.email=fixture@example.invalid",
             "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", *args,
