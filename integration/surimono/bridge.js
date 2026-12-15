@@ -76,6 +76,9 @@
     } finally {
       root.style.cssText = previous;
     }
+    // A provider can finish after the host edits the block around the PRE.
+    // Do not replace an edited block merely because the source text survived.
+    const originalChildren = [...block.childNodes];
     const token = {};
     requests.set(pre, token);
     const result = await globalThis.Zugumi.renderDiagram({
@@ -86,9 +89,12 @@
     });
     if (
       requests.get(pre) !== token ||
+      pre.getRootNode?.() !== document ||
       pre.parentElement !== block ||
       !pre.isConnected ||
-      pre.textContent !== source
+      pre.textContent !== source ||
+      block.childNodes.length !== originalChildren.length ||
+      originalChildren.some((node, index) => block.childNodes[index] !== node)
     ) {
       return failure(
         source,

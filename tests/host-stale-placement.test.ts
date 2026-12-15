@@ -104,11 +104,15 @@ function mountedBridge(page: { widthPx: number; heightPx: number }) {
       }),
     },
   });
-  async function draw(source: string) {
+  function startDrawing(source: string) {
     const block = new NodeFixture("", 1, document, Math.floor(page.widthPx));
     const pre = new NodeFixture(source);
     block.append(pre);
-    const attempt = await api.renderBlock(pre, page);
+    return { block, pre, pending: api.renderBlock(pre, page) };
+  }
+  async function draw(source: string) {
+    const { block, pre, pending } = startDrawing(source);
+    const attempt = await pending;
     expect(attempt.ok).toBe(true);
     expect(attempt.result.paper).toEqual({
       widthPt: Math.floor(page.widthPx) / 1.25,
@@ -128,7 +132,7 @@ function mountedBridge(page: { widthPx: number; heightPx: number }) {
     svg.remove();
     return second;
   }
-  return { api, checked, indexed, draw, loseFirstStrip };
+  return { api, checked, indexed, draw, startDrawing, loseFirstStrip };
 }
 
 const papers = [
@@ -182,6 +186,91 @@ for (const [paper, widthMM, heightMM] of papers) {
       expect(
         retained.every((node, i) => failed.block.childNodes[i] === node),
       ).toBe(true);
+    });
+  }
+}
+
+for (const [paper, widthMM, heightMM] of papers) {
+  for (const edit of ["text", "comment", "mixed"] as const) {
+    test(`${paper} async mount preserves a ${edit} host edit added beside the source`, async () => {
+      const environment = mountedBridge({
+        widthPx: (widthMM * 72 * 1.25) / 25.4,
+        heightPx: (heightMM * 72 * 1.25) / 25.4,
+      });
+      const sibling = await environment.draw("flowchart LR\nC --> D");
+      const source = "flowchart TD\nA[Draft] --> B[Proof]";
+      const target = environment.startDrawing(source);
+      // The provider returns asynchronously. The original PRE remains attached
+      // and unchanged while the host inserts independent content beside it.
+      expect(target.pre.parentElement).toBe(target.block);
+      const external = [
+        ...(edit !== "comment" ? [new NodeFixture("host text edit", 3)] : []),
+        ...(edit !== "text" ? [new NodeFixture("host comment edit", 8)] : []),
+      ];
+      target.block.append(...external);
+      const report = await target.pending;
+      // In particular, the host's actual text and Comment nodes must still be
+      // connected, not recreated from content or deleted by replaceChildren.
+      expect(
+        external.every((node) => node.parentElement === target.block),
+      ).toBe(true);
+      expect(target.block.childNodes[0]).toBe(target.pre);
+      expect(target.block.childNodes.length).toBe(1 + external.length);
+      for (const [index, node] of external.entries()) {
+        expect(target.block.childNodes[index + 1]).toBe(node);
+      }
+      expect(report).toMatchObject({
+        ok: false,
+        source,
+        diagnostics: [{ code: "host.source-changed", path: "source" }],
+      });
+      for (const registry of [environment.checked, environment.indexed]) {
+        expect([...registry]).toEqual([sibling.svg]);
+      }
+    });
+  }
+}
+
+for (const [paper, widthMM, heightMM] of papers) {
+  for (const root of ["same", "different"] as const) {
+    test(`${paper} in-flight block move to ${root} connected root`, async () => {
+      const environment = mountedBridge({
+        widthPx: (widthMM * 72 * 1.25) / 25.4,
+        heightPx: (heightMM * 72 * 1.25) / 25.4,
+      });
+      const sibling = await environment.draw("flowchart LR\nC --> D");
+      const source = "flowchart TD\nA[Draft] --> B[Proof]";
+      const target = environment.startDrawing(source);
+      const original = target.pre.getRootNode();
+      expect(original).toBeDefined();
+      const destination = new NodeFixture(
+        "",
+        1,
+        root === "same" ? original : {},
+      );
+      destination.append(target.block);
+      expect(target.pre.isConnected).toBe(true);
+      expect(target.pre.parentElement).toBe(target.block);
+      expect(target.block.childNodes[0]).toBe(target.pre);
+      expect(target.pre.getRootNode() === original).toBe(root === "same");
+      const report = await target.pending;
+      if (root === "different") {
+        expect(target.block.childNodes[0]).toBe(target.pre);
+        expect(report).toMatchObject({
+          ok: false,
+          source,
+          diagnostics: [{ code: "host.source-changed", path: "source" }],
+        });
+        for (const registry of [environment.checked, environment.indexed]) {
+          expect([...registry]).toEqual([sibling.svg]);
+        }
+      } else {
+        expect(report.ok).toBe(true);
+        expect(target.block.childNodes[0]).toBe(report.svg);
+        for (const registry of [environment.checked, environment.indexed]) {
+          expect([...registry]).toEqual([sibling.svg, report.svg]);
+        }
+      }
     });
   }
 }
