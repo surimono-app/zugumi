@@ -17,7 +17,7 @@
     "tests/test_diagnose_er_density.py": "116b9cf2797330322e9470d8d26437b8744d7f507cd57dbab51b9bf1dffb04e3",
     "tests/test_er_authored_width_limits.py": "76f25d27611f12437168f640100726298d8c6125142c8d5db5bcc2c04693016f",
     "tests/test_er_comment_branch_receipts.py": "0657ce042af2737e513754a98deeede6e788a5070f873b20a49190a4db497257",
-    "tests/test_er_compound_branch_receipts.py": "06a45a2a80a438ebe11517ec89ae3ad5c0c46fab81aeb2cd7b9f95df0a083e2f",
+    "tests/test_er_compound_branch_receipts.py": "7944feacf9cd7b0886518c2ede22209a272c90e719d48b5ff4060513c1508596",
     "tests/test_er_fit_baseline.py": "8d2bc7b91b1b768d775ce4a2d46ff3c2d70c2727c7b445092b932b82eb1c98a6",
     "tests/test_er_layout_width_budget_receipts.py": "1e7cd0418a36887a2f3ae6ab85d3ddb70df15e1b2ca36a07136ad503fd632fe1",
     "tests/test_er_plain_branch_receipts.py": "e756f6f3a5851cf8ea1ac17d56c78bf90321e9052e9b7721293389169265ecf1",
@@ -123,8 +123,8 @@
     "tests/test_verify_rc40_focus.py": "1dfc364a64910814d426aaf424a1f50cc302febedf5e7de3a82124c5342c27f7"
   },
   "exclusionsSHA256": "7db3feec6cb1a24dd45f3c3e630203eaf35e956cc40031ccff9d5e3d79d1c1d0",
-  "discoveredTests": 1405,
-  "selectedTests": 1358,
+  "discoveredTests": 1406,
+  "selectedTests": 1359,
   "selectedTestIds": [
     "test_acceptance_environment.EnvironmentFingerprintTests.test_added_distribution_file_changes_identity",
     "test_acceptance_environment.EnvironmentFingerprintTests.test_python_package_cache_is_excluded_but_distributed_source_is_bound",
@@ -284,6 +284,7 @@
     "test_er_comment_branch_receipts.CommentBranchReceiptTests.test_mixed_comments_keep_empty_fields_bound_to_their_own_records",
     "test_er_comment_branch_receipts.CommentBranchReceiptTests.test_only_the_exact_unprotected_legacy_condition_can_change",
     "test_er_comment_branch_receipts.CommentBranchReceiptTests.test_source_paint_type_route_and_saved_measurement_corruption",
+    "test_er_compound_branch_receipts.CompoundBranchProducerRuntimeTests.test_pinned_before_and_candidate_after_are_separate_runtime_roles",
     "test_er_compound_branch_receipts.CompoundBranchReceiptTests.test_cannot_relabel_fit_or_hide_a_physical_overflow",
     "test_er_compound_branch_receipts.CompoundBranchReceiptTests.test_controls_prove_column_refusal_opt_in_and_exception_boundary",
     "test_er_compound_branch_receipts.CompoundBranchReceiptTests.test_flow_binds_source_fixed_input_probe_and_frozen_script",

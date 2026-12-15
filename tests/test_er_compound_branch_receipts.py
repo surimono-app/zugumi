@@ -13,7 +13,17 @@ sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'tests')]
 from er_compound_branch_receipts import (TARGET, TARGETS, compound_branch_conditions,
     validate_compound_branch_geometry, validate_compound_flow)
 from rc40_receipt_common import file_reader
-from inspect_er_compound_branch import conditions
+from inspect_er_compound_branch import conditions, expected_runtime_version
+
+
+class CompoundBranchProducerRuntimeTests(unittest.TestCase):
+    def test_pinned_before_and_candidate_after_are_separate_runtime_roles(self):
+        for candidate in ("0.1.0-rc.40", "0.1.0-rc.41"):
+            with self.subTest(candidate=candidate):
+                self.assertEqual(expected_runtime_version("before", candidate), "0.1.0-rc.40")
+                self.assertEqual(expected_runtime_version("after", candidate), candidate)
+        with self.assertRaisesRegex(AssertionError, "Unexpected compound branch comparison phase"):
+            expected_runtime_version("unbound", "0.1.0-rc.41")
 
 
 def require(condition, message):

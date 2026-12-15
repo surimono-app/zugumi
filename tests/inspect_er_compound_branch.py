@@ -19,6 +19,7 @@ from inspect_er_plain_branch_width import GEOMETRY
 from er_plain_branch_controls import direct_controls
 from er_compound_branch_controls import FLOW_SCRIPT, flow_controls
 
+BASELINE_VERSION = '0.1.0-rc.40'
 BASELINE_CORE = 'ac86aa56086a4296dded17341ec91f03630041d7e48fa6d4c16cabe7cd9d82c3'
 BASELINE_MODULE = 'b31cea570bdf1de6d3f3b61f3ed1f0333cf33d05dd00690e58a09af5873c0cce'
 TARGET = 'fixtures/rc32-er-cases/branch-keys.mmd'
@@ -87,6 +88,12 @@ def validate_pair(pair, improved):
             assert same_geometry(before[field], after[field]), 'Protected drawing changed: ' + field
 
 
+def expected_runtime_version(phase, candidate):
+    """Bind the saved checkpoint and current build to their own releases."""
+    require(phase in ('before', 'after'), 'Unexpected compound branch comparison phase')
+    return BASELINE_VERSION if phase == 'before' else candidate
+
+
 def run(args):
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / 'svg').mkdir()
@@ -104,13 +111,16 @@ def run(args):
                  'tests/er_plain_branch_controls.py', 'tests/browser_er_compound_branch.ts',
                  'tests/er_compound_branch_controls.py'):
         inputs[path] = sha256((ROOT / path).read_bytes()).hexdigest()
+    candidate_version = json.loads((ROOT / 'package.json').read_text())['version']
     cases, failures, errors, versions, controls, control_inputs, flow, flow_inputs = {}, [], [], {}, {}, {}, {}, {}
     with browser_session(engine=args.browser, strict=True) as (context, environment, network):
         for phase, dist in (('before', args.previous_dist), ('after', args.dist)):
             with clean_consumer(context, dist=dist, with_beautiful=False) as page:
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 versions[phase] = page.evaluate('Zugumi.version')
-                assert versions[phase] == json.loads((ROOT / 'package.json').read_text())['version']
+                expected = expected_runtime_version(phase, candidate_version)
+                require(versions[phase] == expected,
+                        f"Compound branch {phase} runtime {versions[phase]!r} differs from {expected!r}")
                 for case in rows:
                     source = (ROOT / case['sourceFile']).read_text()
                     request = {k: v for k, v in case.items() if k not in ('id', 'sourceFile', 'improve')}
