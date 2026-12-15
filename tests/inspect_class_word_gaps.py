@@ -116,6 +116,53 @@ def delta(a,b):
     return 0 if a==b else math.inf
 def resolve_fonts(_page,env):
     return [env["fonts"][name]["family"] for name in PIN["fonts"]]
+DIRECT_PDF_PHRASES = {
+    "policy-A5": "depends on",
+    "tight-mixed-A5": "String deliveryRegionIdentifier",
+}
+
+
+def pdf_vector_content(path):
+    # Inspect the export, not the live SVG; do not compare volatile PDF metadata.
+    import fitz
+
+    with fitz.open(path) as document:
+        require(document.is_pdf and len(document) == 1 and not document.needs_pass,
+                "expected one reopenable class PDF")
+        page = document[0]
+        require(not page.get_image_info(), "native class PDF contains a raster image")
+        glyphs = [
+            (char["c"], char["origin"], char["bbox"], span["font"], span["size"])
+            for block in page.get_text("rawdict")["blocks"] if block["type"] == 0
+            for line in block["lines"] for span in line["spans"] for char in span["chars"]
+        ]
+        vectors = page.get_cdrawings()
+        require(glyphs and vectors, "native class PDF lacks text or vector paths")
+        return tuple(page.rect), page.get_text(), glyphs, vectors
+
+
+def verify_direct_pdf(output, available_cases):
+    records = {}
+    for key, phrase in DIRECT_PDF_PHRASES.items():
+        if key not in available_cases:
+            continue
+        before, after = (output / f"{key}-{phase}.pdf" for phase in ("before", "after"))
+        expected = pdf_vector_content(before)
+        observed = pdf_vector_content(after)
+        require(expected == observed, key + ": direct PDF text, glyphs, sheet or vector paths changed")
+        require(phrase in observed[1], key + ": expected spaced phrase not selectable in the PDF")
+        records[key] = {
+            "nativePdfVectorGeometryAndTextExact": True,
+            "searchablePhrase": phrase,
+            "glyphs": len(observed[2]),
+            "vectorPaths": len(observed[3]),
+            "baselinePDFSHA256": sha256(before.read_bytes()).hexdigest(),
+            "candidatePDFSHA256": sha256(after.read_bytes()).hexdigest(),
+        }
+    require(records, "no direct class PDF evidence reopened")
+    return records
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--baseline",type=Path,required=True)
@@ -173,7 +220,7 @@ def main():
             geometry=page.evaluate(MEASURE)
             write_json(args.output/(before_after+"-positions.json"),geometry)
             write_json(args.output/(before_after+"-metadata.json"),result)
-            if args.direct_pdf and version in ("before","after") and key in ("policy-A5","tight-mixed-A5"):
+            if args.direct_pdf and version in ("before","after") and key in DIRECT_PDF_PHRASES:
               require(args.browser=="chromium","only Chromium supports native PDF through this driver")
               page.pdf(path=args.output/(before_after+".pdf"),format=paper,print_background=True)
             rows[version,key]=(svg,result,geometry)
@@ -215,10 +262,12 @@ def main():
                     **({"mixedLiteralSurvived":True,"crossedGapProtected":True,
                         "unsafePriorReproduced":bool(args.unsafe_adjacency_prior)}
                        if key=="mixed-boundary-A5" else {})}
+    direct_pdfs = verify_direct_pdf(args.output, cases) if args.direct_pdf else None
     write_json(args.output/"receipt.json",{"environment":env,"results":results,
       "baseSha256":sha256((args.baseline/"zugumi.js").read_bytes()).hexdigest(),
       "candidateSha256":sha256((args.candidate/"zugumi.js").read_bytes()).hexdigest(),
-      "completeAcceptance":False})
+      "completeAcceptance":False,
+      **({"nativePdfReadback":direct_pdfs} if direct_pdfs is not None else {})})
     print(args.browser,len(results),"class SVG word gap/advance cases passed")
 if __name__=="__main__":
     main()
