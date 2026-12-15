@@ -125,6 +125,7 @@
     const attempt = { ok: true, svg, result };
     mounted.set(attempt, {
       block,
+      svg,
       canonical,
       pre,
       widthPx,
@@ -336,13 +337,17 @@
 
   function finishPlacement(attempt) {
     const state = mounted.get(attempt);
+    const svg = state?.svg;
+    const ownsSvg = svg !== undefined && attempt.svg === svg;
     if (
       !state ||
-      !attempt.svg.isConnected ||
-      attempt.svg.parentElement !== state.block
+      !ownsSvg ||
+      !svg.isConnected ||
+      svg.parentElement !== state.block
     ) {
-      if (state) {
-        const origin = attempt.svg.surimonoWhole ?? attempt.svg;
+      let stalePlacementReconciled = false;
+      if (state && ownsSvg) {
+        const origin = svg.surimonoWhole ?? svg;
         const owned = [...state.block.children].filter(
           (node) =>
             globalThis.surimonoCheckedDiagrams?.has(node) &&
@@ -358,8 +363,10 @@
         } else {
           for (const remaining of owned) remaining.remove();
         }
-        forget(attempt.svg);
-        mounted.delete(attempt);
+        forget(svg);
+        // Only this bridge can retire a mounted attempt. A missing state,
+        // stale diagnostic, or repeated call is not evidence of cleanup.
+        stalePlacementReconciled = mounted.delete(attempt);
       }
       return {
         ...failure(
@@ -368,13 +375,14 @@
           "svg",
           "配置対象の図が文書内にありません。",
         ),
+        ...(stalePlacementReconciled ? { stalePlacementReconciled: true } : {}),
         strips: 0,
         additionalScale: null,
         widthsPx: [],
         heightsPx: [],
       };
     }
-    const { result, svg } = attempt;
+    const { result } = attempt;
     const { block, canonical, pre, widthPx, heightPx, proof } = state;
     const whole = svg.surimonoWhole ?? svg;
     const strips = [...block.children].filter(
