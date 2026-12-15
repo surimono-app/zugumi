@@ -1,6 +1,7 @@
 import { routingQuality } from "./bypass-lanes";
 import { arrangeComponents } from "./component-layout";
 import { foldConnectedFrames } from "./connected-frames";
+import { separateFoldedBranchCaption } from "./folded-branch-caption";
 import { foldMeasuredGraph, foldToPaper } from "./folding";
 import { type DecisionMeasure, makeMeasuredGraph } from "./graph";
 import { svgBudget } from "./hierarchy";
@@ -204,7 +205,10 @@ export function arrangeForPaper(
   paper: PaperLayoutOptions,
   measure: TextMeasure,
 ) {
-  return fitPrintedPage(data, paper, measure, composePage);
+  return separateFoldedBranchCaption(
+    fitPrintedPage(data, paper, measure, composePage),
+    paper,
+  );
 }
 export function registerPaperLayout(mermaid: {
   registerLayoutLoaders: (loaders: LayoutRegistration[]) => unknown;
