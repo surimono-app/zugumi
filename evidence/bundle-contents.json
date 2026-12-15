@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2",
-      "bytes": 618356,
+      "sha256": "82072651c4e50413a0e0c226c00a7d93fbe4e3cf1e2e662747ac210b3fc09031",
+      "bytes": 629222,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -46,6 +46,7 @@
         "src/c4-geometry.ts",
         "src/c4-occurrence-routes.ts",
         "src/c4-occurrences.ts",
+        "src/c4-print-palette.ts",
         "src/c4-routes.ts",
         "src/c4-source.ts",
         "src/cancel.ts",
@@ -69,6 +70,7 @@
         "src/engines/git-labels.ts",
         "src/engines/html-label.ts",
         "src/engines/index.ts",
+        "src/engines/journey-actor-spacing.ts",
         "src/engines/journey-labels.ts",
         "src/engines/native-paint.ts",
         "src/engines/native-svg.ts",
@@ -93,6 +95,7 @@
         "src/layout/fold-lanes.ts",
         "src/layout/fold-policy.ts",
         "src/layout/fold-return.ts",
+        "src/layout/folded-branch-caption.ts",
         "src/layout/folding.ts",
         "src/layout/geometry.ts",
         "src/layout/graph.ts",
@@ -207,8 +210,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "82a3c588871013c1e2f021d97137d24b63e8b10717adb0021fcd8782bbed5ee5",
-      "bytes": 618091,
+      "sha256": "a5363d3d3be3b98c4f6036dfc8046d5da0e9011dcdb51acb14f6fb97d29a384e",
+      "bytes": 628957,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -216,6 +219,7 @@
         "src/c4-geometry.ts",
         "src/c4-occurrence-routes.ts",
         "src/c4-occurrences.ts",
+        "src/c4-print-palette.ts",
         "src/c4-routes.ts",
         "src/c4-source.ts",
         "src/cancel.ts",
@@ -239,6 +243,7 @@
         "src/engines/git-labels.ts",
         "src/engines/html-label.ts",
         "src/engines/index.ts",
+        "src/engines/journey-actor-spacing.ts",
         "src/engines/journey-labels.ts",
         "src/engines/native-paint.ts",
         "src/engines/native-svg.ts",
@@ -263,6 +268,7 @@
         "src/layout/fold-lanes.ts",
         "src/layout/fold-policy.ts",
         "src/layout/fold-return.ts",
+        "src/layout/folded-branch-caption.ts",
         "src/layout/folding.ts",
         "src/layout/geometry.ts",
         "src/layout/graph.ts",
