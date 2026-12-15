@@ -141,6 +141,7 @@ import {
   stateLabelCandidate,
   stateLayoutAlternativeEligible,
 } from "./native-state";
+import { clearStateCompositeHeading } from "./native-state-composite-heading";
 import {
   auditStateGeometry,
   type StateGeometryAudit,
@@ -942,8 +943,11 @@ export async function drawStandardDiagram(
                     paddingPx === undefined
                   )
                     compactStateTerminals(svg, source, paper);
-                  if (type === "stateDiagram-v2" && fit !== "fixed")
+                  if (type === "stateDiagram-v2" && fit !== "fixed") {
                     protectStateLabelInk(svg, source, print.paper);
+                    if (paper && paddingPx === undefined)
+                      clearStateCompositeHeading(svg, source);
+                  }
                   auditChartLabels(svg, type, displaySource);
                   if (type === "classDiagram") {
                     if (refine && paper && fit !== "fixed")
