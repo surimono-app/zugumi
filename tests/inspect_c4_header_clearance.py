@@ -1,5 +1,6 @@
 """Focused C4 proof: the monitoring label crossing only, not release acceptance."""
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -9,6 +10,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from browser_env import browser_session, clean_consumer, render, PIN, write_json
+from c4_live_css_witness import EFFECT, check_host_pair
 
 NS = "{http://www.w3.org/2000/svg}"
 LABEL = "data-zg-c4-header-clearance"
@@ -150,38 +152,24 @@ def read(page, cases, version, out, available, allow_fallback):
             page.locator("svg").screenshot(path=out/f"{name}-{version}.png")
         rows[name] = {"svg": svg, "result": result, "ink": info}
     # Each style targets only the hypothetical replacement, not baseline
-    # artwork. Comparing all outputs proves rollback of the complete drawing.
+    # artwork. A rollback verdict requires real CSS effect and real live
+    # restoration; equal output alone would also pass if the CSS were inert.
     for name, stylesheet in HOST_STYLES.items():
         # Native normalization is intentionally in a closed ShadowRoot.
         # Add only these test-only vendor styles to that measurement scope;
         # ordinary host-page styles cannot cross the existing shadow boundary.
-        page.evaluate("""css => {
-          const original=Element.prototype.attachShadow;
-          window.zugumiStyledShadowCount=0;
-          window.restoreZugumiShadow=()=>{Element.prototype.attachShadow=original;};
-          Element.prototype.attachShadow=function(options) {
-            const root=original.call(this,options);
-            if(options.mode==="closed") {
-              window.zugumiStyledShadowCount++;
-              const style=document.createElement("style");
-              style.textContent=css;
-              root.append(style);
-            }
-            return root;
-          };
-        }""", stylesheet)
+        page.evaluate(EFFECT, stylesheet)
         try:
             result = render(
                 page, DRAWING, paper="A5", mode="proof", availableFonts=available,
                 allowFontFallback=allow_fallback,
             )
-            require(page.evaluate("window.zugumiStyledShadowCount > 0"), name+": no scoped style was installed")
-            require(result.get("ok") is True and result["source"] == DRAWING, f"{version}/{name}: old drawing lost")
-            svg = result.pop("svg")
-            (out/f"{name}-{version}.svg").write_text(svg)
-            rows[name] = {"svg": svg, "result": result, "ink": {}}
         finally:
-            page.evaluate("window.restoreZugumiShadow()")
+            witness = page.evaluate("window.zugumiC4Restore()")
+        require(result.get("ok") is True and result["source"] == DRAWING, f"{version}/{name}: old drawing lost")
+        svg = result.pop("svg")
+        (out/f"{name}-{version}.svg").write_text(svg)
+        rows[name] = {"svg": svg, "result": result, "ink": {}, "witness": witness}
     return rows
 
 
@@ -194,6 +182,12 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
+    dist_roles = {"baseline":args.prior_dist, "candidate":args.dist}
+    def distribution_hashes():
+        return {role:{name:hashlib.sha256((dist/name).read_bytes()).hexdigest() for name in
+                      ("zugumi.js","index.js","beautiful-1.1.3.js","surimono-bridge.js")}
+                for role,dist in dist_roles.items()}
+    compared = distribution_hashes()
     with browser_session(engine=args.browser, strict=args.strict_environment) as (context, meta, network):
         available = [meta["fonts"][name]["family"] for name in PIN["fonts"]]
         rows = {}
@@ -204,6 +198,7 @@ def main():
                 rows[version]=read(page,CASES,version,args.output,available,not args.strict_environment)
                 require(not errors, f"{version}: browser raised {errors}")
         require(not network, "render made external requests")
+    require(compared == distribution_hashes(), "a comparison distribution changed during rendering")
     observations={}
     for name, *_ in CASES:
         before,after=rows["before"][name],rows["after"][name]
@@ -224,13 +219,19 @@ def main():
             require(canonical_svg_signature(before["svg"])==canonical_svg_signature(after["svg"]),
                     f"{name}: protected control changed")
             observations[name]={"sameSvgExceptGeneratedIds":True}
+            if name == "authored-a5":
+                require(canonical_svg_signature(before["svg"]) != canonical_svg_signature(rows["before"]["stock-a5"]["svg"]),
+                        "author's layout directive did not visibly change the baseline SVG")
+                observations[name]["authorLayoutObserved"] = True
     for name in HOST_STYLES:
-        before,after=rows["before"][name],rows["after"][name]
-        require(before["result"] == after["result"], name+": proxy host CSS altered proof metadata")
-        require(canonical_svg_signature(before["svg"]) == canonical_svg_signature(after["svg"]),
-                name+": prospective host CSS leaked a changed route, label or leader through rollback")
-        observations[name]={"sameSvgAfterRollback":True}
-    record={"engine":meta,"completeReleaseAcceptance":False,"conditions":observations}
+        observations[name] = check_host_pair(
+            name, rows["before"][name], rows["after"][name],
+            rows["before"]["stock-a5"], rows["after"]["stock-a5"], canonical_svg_signature,
+        )
+    unsupported = [name for name in HOST_STYLES if not observations[name]["rollbackProved"]]
+    record={"engine":meta,"completeReleaseAcceptance":False,
+            "completeLiveCssRollbackCoverage":not unsupported,"unsupportedLiveCapabilities":unsupported,
+            "comparedDistributionSHA256":compared,"conditions":observations}
     write_json(args.output/"receipt.json",record)
     print(json.dumps(record,ensure_ascii=False))
 
