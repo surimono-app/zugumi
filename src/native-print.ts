@@ -1,3 +1,4 @@
+import { applyC4PrintPalette } from "./c4-print-palette";
 import { abortable } from "./cancel";
 import type { DiagramRequest, DiagramResult } from "./contract";
 import type { Engine } from "./engines/types";
@@ -229,8 +230,18 @@ async function renderNativePrint(
           )
         : 1;
     const resized = resizeNative(native, scale);
+    const svg = applyC4PrintPalette(resized.svg, {
+      type: native.diagramType,
+      source: originalSource,
+      theme,
+      engine,
+      mode,
+      automatic: auto,
+      explicitAppearance:
+        options.appearance !== undefined || options.minFontSizePt !== undefined,
+    });
     const checked = checkOutput(
-      { ok: true, engine, ...resized, diagnostics: [] },
+      { ok: true, engine, ...resized, svg, diagnostics: [] },
       paper,
       theme,
       options,
