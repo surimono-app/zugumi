@@ -196,7 +196,8 @@ export function inspectErRecordGraph(
     const ends = parseEnds(path.getAttribute("d") ?? "");
     const matrix = nativeRelativeMatrix(path, svg);
     if (!ends || !matrix) return undefined;
-    const points = [ends.start, ends.end].map((point) => ({
+    const originalLocal = [ends.start, ends.end] as const;
+    const points = originalLocal.map((point) => ({
       x: point.x + matrix.e,
       y: point.y + matrix.f,
     }));
@@ -229,6 +230,7 @@ export function inspectErRecordGraph(
     return {
       path,
       original: points,
+      originalLocal,
       detour: "detour" in ends ? ends.detour : undefined,
       ids,
       offsets,

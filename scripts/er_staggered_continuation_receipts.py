@@ -625,7 +625,17 @@ def _browser_rectangle(path, parents, require):
                 top=top + y, bottom=top + _float32(box['bottom'] - box['top']) + y)
 
 
-def _port_bindings(root, audit, pair, require):
+def _original_float32(expected, measured):
+    """Select the other exact Float32 only at an original path's parsed midpoint."""
+    predicted = _float32(expected)
+    delta = measured - expected
+    if (delta != 0 and abs(delta) <= 1 / 8192 and delta == expected - predicted
+            and _float32(measured) == measured):
+        return measured
+    return predicted
+
+
+def _port_bindings(root, audit, pair, require, *, original=False):
     """Reconstruct ownership, matrix and endpoint values from actual path XML."""
     require(isinstance(audit, dict), 'Four-table endpoint observation is missing')
     elements = list(root.iter())
@@ -684,7 +694,8 @@ def _port_bindings(root, audit, pair, require):
             arithmetic = 16 * sys.float_info.epsilon * max(1, *map(abs, values))
             rounding = {}
             for axis, translation in (('x', dx), ('y', dy)):
-                predicted = _float32(expected_local[axis])
+                coordinate = expected_local[axis]
+                predicted = _original_float32(coordinate, local[axis]) if original else _float32(coordinate)
                 _near(local[axis], predicted, arithmetic, require, 'Four-table actual endpoint escaped its Float32 path value')
                 _near(point[axis], predicted + translation, arithmetic, require, 'Four-table root endpoint differs from its actual path value')
                 rounding[axis] = abs(predicted + translation - (expected_local[axis] + translation)) + arithmetic
@@ -816,7 +827,7 @@ def _bind_raw_clip(part, endpoint, require):
 
 def validate_continuation_numerics(original, delivered, row, pair, require):
     """Keep raw sample equality separate from the continuous clipping bound."""
-    before = _port_bindings(original, row.get('portAuditBefore'), pair, require)
+    before = _port_bindings(original, row.get('portAuditBefore'), pair, require, original=True)
     after = _port_bindings(delivered, row.get('portAuditAfter'), pair, require)
     require(same_geometry(row.get('portAuditAfter'), row.get('reopenedPortAudit')),
             'Four-table numerical endpoint evidence was not reopened')

@@ -40,6 +40,25 @@ export function erContinuationEndpoint(
   return { wanted, observed, rounding };
 }
 
+/** A preexisting path can be parsed directly to Float32 by the browser.
+ * At a midpoint in the JS-parsed coordinate, either adjacent Float32 can
+ * represent that source value. Outside that one exact case, require the
+ * same value as Math.fround. This does not apply to newly written routes. */
+export function erContinuationSourceEndpoint(local: Point, observed: Point) {
+  return (["x", "y"] as const).every((axis) => {
+    const value = local[axis],
+      actual = observed[axis];
+    if (![value, actual].every(Number.isFinite)) return false;
+    const rounded = Math.fround(value),
+      delta = actual - value;
+    return (
+      Math.abs(delta) <= 1 / 8192 &&
+      (actual === rounded ||
+        (Math.fround(actual) === actual && delta === value - rounded))
+    );
+  });
+}
+
 /** Compare continuous rectangular clipping in marker-local coordinates.
  * Any changed boundary must stay inside the measured endpoint's rounding band.
  * This does not claim bitwise identity of continuous ink or sampled paint. */

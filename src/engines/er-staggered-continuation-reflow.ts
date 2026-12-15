@@ -10,6 +10,7 @@ import { erSegmentHitsBox } from "../native-er-staggered-branch";
 import {
   erContinuationClipPreserved,
   erContinuationEndpoint,
+  erContinuationSourceEndpoint,
   inspectErUpperContinuation,
   planErStaggeredContinuation,
 } from "../native-er-staggered-continuation";
@@ -28,6 +29,7 @@ function applyStaggeredContinuation(
   source: string,
   outer: number,
   leg: number,
+  allowSourceMidpoint: boolean,
 ) {
   const records = plainErCellRecords(source);
   if (
@@ -142,13 +144,14 @@ function applyStaggeredContinuation(
   };
   for (const table of tables) unitTranslation(table.outer);
   for (const route of routes) unitTranslation(route.path);
+  const localEndpoint = (route: (typeof routes)[number], side: number) =>
+    route.path.getPointAtLength(side === 0 ? 0 : route.path.getTotalLength());
   const endpoint = (route: (typeof routes)[number], side: number) => {
-    const point = route.path.getPointAtLength(
-      side === 0 ? 0 : route.path.getTotalLength(),
-    );
+    const point = localEndpoint(route, side);
     return { x: point.x + route.matrix.e, y: point.y + route.matrix.f };
   };
   const oldBoxes = tables.map((table) => box(table.outer));
+  let usedSourceMidpoint = false;
   const measured = routes.map((route) => {
     const start = erRelationshipMarkerBounds(
       svg,
@@ -170,16 +173,31 @@ function applyStaggeredContinuation(
         "Staggered ER continuation marker or caption ownership is incomplete",
       );
     const original = route.ids.map((owner, side) => {
-      const point = endpoint(route, side),
-        parsed = route.original[side];
+      const local = localEndpoint(route, side);
+      const point = {
+        x: local.x + route.matrix.e,
+        y: local.y + route.matrix.f,
+      };
+      const preceding = route.original[side];
       if (
         !erContinuationEndpoint(
-          { x: parsed.x - route.matrix.e, y: parsed.y - route.matrix.f },
+          { x: preceding.x - route.matrix.e, y: preceding.y - route.matrix.f },
           route.matrix,
           point,
         )
-      )
-        throw Error("Staggered ER continuation source endpoint is unproved");
+      ) {
+        const parsed = route.originalLocal[side];
+        const usedOtherFloat32 =
+          local.x !== Math.fround(parsed.x) ||
+          local.y !== Math.fround(parsed.y);
+        if (
+          !allowSourceMidpoint ||
+          !usedOtherFloat32 ||
+          !erContinuationSourceEndpoint(parsed, local)
+        )
+          throw Error("Staggered ER continuation source endpoint is unproved");
+        usedSourceMidpoint = true;
+      }
       const owned = oldBoxes[owner],
         height = owned.bottom - owned.top;
       const gap = side === 0 ? point.x - owned.right : owned.left - point.x;
@@ -648,7 +666,7 @@ function applyStaggeredContinuation(
     svg.getAttribute("viewBox") !== viewBox
   )
     throw Error("Staggered ER continuation source, ownership or paint changed");
-  return true;
+  return { usedSourceMidpoint };
 }
 
 /** Called only by an explicit automatic-layout policy. Every refusal restores
@@ -657,6 +675,10 @@ export function reflowErStaggeredContinuation(
   svg: SVGSVGElement,
   paper: PaperInput,
   source: string,
+  options: {
+    allowSourceMidpoint?: boolean;
+    onAppliedMidpoint?: () => void;
+  } = {},
 ) {
   const original = svg.innerHTML;
   const attributes = [...svg.attributes].map(
@@ -671,8 +693,18 @@ export function reflowErStaggeredContinuation(
   };
   for (const [outer, leg] of [[10, 8]]) {
     try {
-      if (applyStaggeredContinuation(svg, paper, source, outer, leg))
+      const applied = applyStaggeredContinuation(
+        svg,
+        paper,
+        source,
+        outer,
+        leg,
+        options.allowSourceMidpoint !== false,
+      );
+      if (applied) {
+        if (applied.usedSourceMidpoint) options.onAppliedMidpoint?.();
         return true;
+      }
     } catch {
       restore();
       return false;
