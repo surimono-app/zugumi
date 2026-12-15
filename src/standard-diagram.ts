@@ -14,6 +14,10 @@ import {
 } from "./c4-boundaries";
 import { auditC4Geometry, type C4GeometryAudit } from "./c4-geometry";
 import {
+  canClearC4Header,
+  clearC4BoundaryHeadingShaft,
+} from "./c4-header-clearance";
+import {
   assertC4OccurrenceSvg,
   prepareC4OccurrenceRoutes,
 } from "./c4-occurrence-routes";
@@ -1158,6 +1162,16 @@ export async function drawStandardDiagram(
                         paper ? paper.widthPt / paper.heightPt : undefined,
                         source,
                       );
+                    if (
+                      type === "C4Container" &&
+                      fit !== "fixed" &&
+                      paddingPx === undefined &&
+                      paper &&
+                      !authoredC4 &&
+                      !c4Occurrences &&
+                      canClearC4Header(source, paper)
+                    )
+                      clearC4BoundaryHeadingShaft(svg);
                     if (fit !== "fixed" && paddingPx === undefined)
                       fitC4Viewport(svg);
                   }
