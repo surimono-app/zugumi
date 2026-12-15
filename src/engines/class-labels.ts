@@ -97,3 +97,75 @@ export function centerClassLabels(svg: SVGSVGElement) {
     }
   }
 }
+
+export function hasSingleClassWordGap(previous: string, current: string) {
+  return (
+    previous.length > 0 &&
+    /[^\s]$/u.test(previous) &&
+    /^ [^\s]+(?: [^\s]+)*$/u.test(current)
+  );
+}
+
+const xmlSpaceNamespace = "http://www.w3.org/XML/1998/namespace";
+const nativeRunAttributes = new Set([
+  "class",
+  "font-style",
+  "font-weight",
+  "baseline-shift",
+  "text-decoration",
+  "data-zg-native-scale",
+]);
+
+function plainClassRun(run: Element) {
+  if (
+    !run.matches("tspan.text-inner-tspan") ||
+    run.childNodes.length !== 1 ||
+    run.firstChild?.nodeType !== Node.TEXT_NODE ||
+    (run.nextSibling?.nodeType === Node.TEXT_NODE &&
+      run.nextSibling.textContent) ||
+    [...run.attributes].some(({ name }) => !nativeRunAttributes.has(name))
+  )
+    return;
+  return run.textContent || undefined;
+}
+
+/** Legacy standalone SVG importers can drop the first literal space of an
+ * unpositioned tspan. Mark just the existing single boundary spaces of
+ * normalized Mermaid class labels. The conformant renderer uses the already
+ * frozen normal/nowrap white-space declaration; no label metric is changed. */
+export function preserveClassWordGaps(svg: SVGSVGElement) {
+  for (const row of svg.querySelectorAll(
+    "text[data-zg-role] > tspan.text-outer-tspan.row",
+  )) {
+    const owner = row.parentElement;
+    if (
+      !owner ||
+      !["group", "edge", "node"].includes(
+        owner.getAttribute("data-zg-role") ?? "",
+      ) ||
+      !["normal", "nowrap"].includes(owner.getAttribute("white-space") ?? "") ||
+      row.hasAttribute("white-space") ||
+      row.closest("defs,marker,clipPath,symbol")
+    )
+      continue;
+    let inherited = false;
+    for (let node: Element | null = row; node; node = node.parentElement) {
+      if (node.hasAttributeNS(xmlSpaceNamespace, "space")) {
+        inherited = true;
+        break;
+      }
+    }
+    if (inherited) continue;
+    const runs = [...row.children];
+    const texts = runs.map(plainClassRun);
+    for (let i = 1; i < runs.length; i++) {
+      // Element.children skips DOM text and comments; the boundary must
+      // actually join the two renderer-generated runs, not other content.
+      if (runs[i - 1].nextSibling !== runs[i]) continue;
+      const previous = texts[i - 1];
+      const current = texts[i];
+      if (previous && current && hasSingleClassWordGap(previous, current))
+        runs[i].setAttributeNS(xmlSpaceNamespace, "xml:space", "preserve");
+    }
+  }
+}

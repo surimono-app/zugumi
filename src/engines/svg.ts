@@ -1,4 +1,7 @@
-import { restoreClassMemberModifiers } from "./class-labels";
+import {
+  preserveClassWordGaps,
+  restoreClassMemberModifiers,
+} from "./class-labels";
 import { flattenHtmlLabel, validateHtmlLabel } from "./html-label";
 import {
   includeNativeLabels,
@@ -382,6 +385,7 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
       for (const [key, value] of geometricCss.get(node) ?? [])
         node.style.setProperty(key, value);
     });
+    if (options.nativeType === "classDiagram") preserveClassWordGaps(svg);
     svg.setAttribute("width", String(box[2]));
     svg.setAttribute("height", String(box[3]));
     return { svg: new XMLSerializer().serializeToString(svg), viewBox: box };
