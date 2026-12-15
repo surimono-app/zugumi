@@ -106,10 +106,90 @@ function plainPaint(style: CSSStyleDeclaration) {
   );
 }
 
+interface InkSample {
+  width: number;
+  left: number;
+  right: number;
+  ascent: number;
+  descent: number;
+}
+
+function inkSample(m: TextMetrics, scale = 1): InkSample {
+  return {
+    width: m.width / scale,
+    left: m.actualBoundingBoxLeft / scale,
+    right: m.actualBoundingBoxRight / scale,
+    ascent: m.actualBoundingBoxAscent / scale,
+    descent: m.actualBoundingBoxDescent / scale,
+  };
+}
+
+export function selectProjectedTitleInk(
+  original: InkSample,
+  a: InkSample | undefined,
+  b: InkSample | undefined,
+): InkSample {
+  const keys = ["left", "right", "ascent", "descent"] as const;
+  if (
+    !a ||
+    !b ||
+    !Number.isFinite(a.width) ||
+    !Number.isFinite(b.width) ||
+    Math.abs(a.width - original.width) > 0.1 ||
+    Math.abs(b.width - original.width) > 0.1 ||
+    a.ascent <= 0 ||
+    b.ascent <= 0 ||
+    !keys.every(
+      (k) =>
+        Number.isFinite(a[k]) &&
+        Number.isFinite(b[k]) &&
+        Math.abs(a[k] - b[k]) <= 0.25,
+    )
+  )
+    return original;
+  const bound = (k: (typeof keys)[number]) => Math.max(a[k], b[k] + 0.125);
+  return {
+    width: original.width,
+    left: bound("left"),
+    right: bound("right"),
+    ascent: bound("ascent"),
+    descent: bound("descent"),
+  };
+}
+
+// Canvas can return whole-pixel hinted glyph bounds at normal size. When the
+// same measured run converges at two larger em sizes, keep the larger
+// projected bound and one additional high-resolution pixel. A changed or
+// inconsistent run leaves the original conservative estimate in effect.
+function projectedTitleInk(
+  canvas: CanvasRenderingContext2D,
+  value: string,
+  style: CSSStyleDeclaration,
+  original: InkSample,
+) {
+  const fontSize = px(style.fontSize);
+  if (!Number.isFinite(fontSize) || fontSize < 8 || fontSize > 36)
+    return original;
+  const font = canvas.font;
+  const sample = (factor: 4 | 8) => {
+    canvas.font = font;
+    canvas.font = `normal ${style.fontWeight} ${fontSize * factor}px ${style.fontFamily}`;
+    return canvas.font === font
+      ? undefined
+      : inkSample(canvas.measureText(value), factor);
+  };
+  try {
+    return selectProjectedTitleInk(original, sample(4), sample(8));
+  } finally {
+    canvas.font = font;
+  }
+}
+
 function drawStateTitleInk(
   text: SVGTextElement,
   canvas: CanvasRenderingContext2D,
   coordinates: DOMMatrix,
+  project = false,
 ) {
   const value = text.textContent;
   const outer = text.firstElementChild;
@@ -170,14 +250,18 @@ function drawStateTitleInk(
     Math.abs(mark.width - (last.x - start.x)) > 0.1
   )
     return;
+  const sample = inkSample(mark);
+  const extent = project
+    ? projectedTitleInk(canvas, value, style, sample)
+    : sample;
   const matrix = coordinates.multiply(screen);
   const a = new DOMPoint(
-    start.x - mark.actualBoundingBoxLeft,
-    start.y - mark.actualBoundingBoxAscent,
+    start.x - extent.left,
+    start.y - extent.ascent,
   ).matrixTransform(matrix);
   const b = new DOMPoint(
-    start.x + mark.actualBoundingBoxRight,
-    start.y + mark.actualBoundingBoxDescent,
+    start.x + extent.right,
+    start.y + extent.descent,
   ).matrixTransform(matrix);
   return { left: a.x, top: a.y, right: b.x, bottom: b.y };
 }
@@ -477,7 +561,7 @@ export function clearStateCompositeHeading(svg: SVGSVGElement, source: string) {
     };
     const canvas = svg.ownerDocument.createElement("canvas").getContext("2d");
     if (!canvas) return;
-    const before = drawStateTitleInk(text, canvas, inverse);
+    let before = drawStateTitleInk(text, canvas, inverse);
     if (!before) return;
     const observed = stockObstacleShapes(svg, title);
     if (!observed || observed.length > 192) return;
@@ -491,7 +575,23 @@ export function clearStateCompositeHeading(svg: SVGSVGElement, source: string) {
       if (shape !== outer && shape !== inner)
         obstacles.push(padded(box, ink.padding));
     }
-    const dy = planCompositeHeadingShift(before, band, obstacles);
+    let dy = planCompositeHeadingShift(before, band, obstacles);
+    let project = false;
+    if (
+      dy === undefined &&
+      before.top <= band.top &&
+      before.bottom > band.top &&
+      before.bottom < band.bottom &&
+      before.left >= band.left + 3 &&
+      before.right <= band.right - 3 &&
+      before.bottom - before.top > band.bottom - band.top - 6
+    ) {
+      const finer = drawStateTitleInk(text, canvas, inverse, true);
+      if (!finer) return;
+      before = finer;
+      dy = planCompositeHeadingShift(before, band, obstacles);
+      project = true;
+    }
     if (dy === undefined) return;
     const titleNodes = [title, ...title.querySelectorAll("*")];
     const titlePaint = titleNodes.map(paint);
@@ -501,7 +601,7 @@ export function clearStateCompositeHeading(svg: SVGSVGElement, source: string) {
     );
     let success = false;
     try {
-      const after = drawStateTitleInk(text, canvas, inverse);
+      const after = drawStateTitleInk(text, canvas, inverse, project);
       success =
         !!after &&
         sameBox(after, {

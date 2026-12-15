@@ -1,10 +1,14 @@
 """Matched composite state title proof; not complete release acceptance."""
 import argparse
+from hashlib import sha256
+from io import BytesIO
 import math
 import re
 import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
@@ -56,30 +60,71 @@ def proven_delta(before, after):
     return {"titleShiftCssPx":y2-y1}
 
 
-INK="""() => {
-   const svg=document.querySelector('svg'), m=svg.getScreenCTM().inverse();
-   const g=[...svg.querySelectorAll('.statediagram-cluster')].find(e=>e.querySelector('.cluster-label text'));
-   const label=g.querySelector('.cluster-label text'), outer=g.querySelector('rect.outer'), inner=g.querySelector('rect.inner');
-   const top=outer.getBoundingClientRect(), bottom=inner.getBoundingClientRect();
-   const borderTop=new DOMPoint(top.left,top.top).matrixTransform(m).y+parseFloat(getComputedStyle(outer).strokeWidth)/2;
-   const borderBottom=new DOMPoint(bottom.left,bottom.top).matrixTransform(m).y-parseFloat(getComputedStyle(inner).strokeWidth)/2;
-   const st=getComputedStyle(label);
-   const c=document.createElement('canvas').getContext('2d');
-   c.font=[st.fontStyle,st.fontWeight,st.fontSize,st.fontFamily].join(' ');
-   c.textBaseline="alphabetic";
-   const glyph=c.measureText(label.textContent);
-   if(Math.abs(glyph.width-label.getComputedTextLength())>.10) throw Error("unverified actual font run");
-   const start=label.getStartPositionOfChar(0), matrix=m.multiply(label.getScreenCTM());
-   const upper=new DOMPoint(start.x,start.y-glyph.actualBoundingBoxAscent).matrixTransform(matrix).y;
-   const lower=new DOMPoint(start.x,start.y+glyph.actualBoundingBoxDescent).matrixTransform(matrix).y;
-   const left=new DOMPoint(top.left,top.top).matrixTransform(m).x;
-   const right=new DOMPoint(top.right,top.top).matrixTransform(m).x;
-   const topEntry=[...svg.querySelectorAll("path[marker-end]")].filter(path=>!path.closest("defs")).some(path=>{
-     const end=path.getPointAtLength(path.getTotalLength()).matrixTransform(path.getScreenCTM()).matrixTransform(m);
-     return Math.abs(end.y-borderTop)<1 && end.x>left+2 && end.x<right-2;
-   });
-   return {upper:upper-borderTop, lower:borderBottom-lower, topEntry};
+# Reopen the final SVG, then measure only the title's painted alpha at 8×
+# without a Canvas TextMetrics estimate. Full-layout PNGs are captured before
+# hiding any other paint. Keep this fixture probe bounded and reset its page.
+INK=r"""() => {
+ const scale=8;
+ const svg=document.querySelector("svg"), box=svg.viewBox.baseVal;
+ if(!box.width||!box.height||Math.max(box.width,box.height)*scale>4096) throw Error("unbounded SVG proof");
+ document.documentElement.style.setProperty("background","transparent","important");
+ for(const [k,val] of Object.entries({margin:"0",background:"transparent",overflow:"hidden"}))
+   document.body.style.setProperty(k,val,"important");
+ for(const [k,val] of Object.entries({display:"block",position:"absolute",top:"0",left:"0","max-width":"none",
+   "max-height":"none",background:"none",overflow:"visible",width:box.width*scale+"px",height:box.height*scale+"px"}))
+   svg.style.setProperty(k,val,"important");
+ const group=[...svg.querySelectorAll("g.statediagram-cluster")].find(g=>g.querySelector(":scope > g.cluster-label text"));
+ const title=group.querySelector(":scope > g.cluster-label text"),outer=group.querySelector("rect.outer"),inner=group.querySelector("rect.inner");
+ const m=svg.getScreenCTM(), f=outer.getBoundingClientRect(), d=inner.getBoundingClientRect(), t=title.getBoundingClientRect();
+ if(!m||m.d<7.9||m.d>8.1||m.b||m.c) throw Error("non-axis or non-8× title proof");
+ const top=f.top+parseFloat(getComputedStyle(outer).strokeWidth)*m.d/2;
+ const bottom=d.top-parseFloat(getComputedStyle(inner).strokeWidth)*m.d/2;
+ if(!Number.isFinite(top)||!Number.isFinite(bottom)||top>=bottom) throw Error("unmeasured painted frame band");
+ const topEntry=[...svg.querySelectorAll("path[marker-end]")].filter(path=>!path.closest("defs")).some(path=>{
+   const last=path.getPointAtLength(path.getTotalLength()).matrixTransform(path.getScreenCTM());
+   return Math.abs(last.y-top)<m.d && last.x>f.left+2*m.a && last.x<f.right-2*m.a;
+ });
+ const x=Math.floor(t.left-32),y=Math.floor(t.top-32),width=Math.ceil(t.right+32)-x,height=Math.ceil(t.bottom+32)-y;
+ if(x<0||y<0||width>1600||height>384||width<=0||height<=0)throw Error("unbounded title proof crop");
+ for(const n of svg.querySelectorAll("circle,ellipse,path,rect,line,polygon,polyline,text")) {
+   if(n!==title&&!n.closest("defs"))n.style.setProperty("visibility","hidden","important");
+ }
+ return {top,bottom,screenScale:m.d,topEntry,clip:{x,y,width,height}};
 }"""
+
+
+def rendered_title_ink(page,svg,full_image=None):
+    page.evaluate("(svg)=>{document.body.innerHTML=svg;}",svg)
+    page.evaluate("document.fonts.ready")
+    if full_image is not None:
+        page.locator("svg").screenshot(path=full_image)
+    viewport=page.viewport_size
+    old_style=page.evaluate("()=>[document.documentElement.getAttribute('style'),document.body.getAttribute('style')]")
+    try:
+        page.set_viewport_size({"width":4096,"height":4096})
+        observed=page.evaluate(INK)
+        image=page.screenshot(clip=observed["clip"],omit_background=True)
+        with Image.open(BytesIO(image)) as im:
+            require(im.mode=="RGBA","alpha proof did not preserve transparency")
+            bb=im.getchannel("A").getbbox()
+            require(bb and 0<bb[0]<bb[2]<im.width and 0<bb[1]<bb[3]<im.height,
+                    "missing or clipped SVG title alpha")
+        pos=observed["clip"]["y"]
+        factor=observed["screenScale"]
+        return {"upper":(pos+bb[1]-observed["top"])/factor,
+                "lower":(observed["bottom"]-pos-bb[3])/factor,
+                "topEntry":observed["topEntry"]}
+    finally:
+        if viewport:
+            page.set_viewport_size(viewport)
+        page.evaluate("""([svg,styles]) => {
+          document.body.innerHTML=svg;
+          [document.documentElement,document.body].forEach((node,i)=>{
+            if(styles[i]===null)node.removeAttribute("style");
+            else node.setAttribute("style",styles[i]);
+          });
+        }""",[svg,old_style])
+
 
 # A provider may return valid but non-stock SVG. Exercise the live sanitizer
 # path with both benign and adversarial input, not a layout planner mock.
@@ -202,16 +247,31 @@ TRANSFORMS={
 }
 
 
-def paint_canary(raw,name):
+def stock_divider(raw):
+    root=ET.fromstring(raw)
+    groups=[e for e in root.iter() if "statediagram-cluster" in e.get("class","").split()]
+    require(len(groups)==1,"a measured stock control must have one composite frame")
+    inner=[e for e in groups[0] if e.tag.endswith("}rect") and e.get("class")=="inner"]
+    require(len(inner)==1,"missing or ambiguous stock divider")
+    return inner[0]
+
+
+def paint_canary(raw,name,stock_svg=None):
     root=ET.fromstring(raw)
     probe=next(e for e in root.iter() if e.get("data-state-canary")==
                (EFFECTS|TRANSFORMS)[name])
     if name=="transformed-divider-a5":
+        # The renderer can quantize the native frame differently on each
+        # pinned engine. Compare with the paired, untransformed divider from
+        # that engine, not with the integer coordinates of one browser.
+        require(stock_svg is not None,"transformed divider requires its paired stock SVG")
+        stock=stock_divider(stock_svg)
         return (probe.tag.endswith("}rect") and probe.get("class")=="inner" and
-                probe.get("stroke-width")=="1px" and
-                probe.get("transform")=="scale(1 12)" and
-                abs(float(probe.get("y"))*12-31)<0.000001 and
-                abs(float(probe.get("height"))*12-301)<0.000001)
+                probe.get("stroke-width")==stock.get("stroke-width")=="1px" and
+                probe.get("transform")=="scale(1 12)" and not stock.get("transform") and
+                all(float(probe.get(n))==float(stock.get(n)) for n in ("x","width")) and
+                all(abs(float(probe.get(n))*12-float(stock.get(n)))<0.000001
+                    for n in ("y","height")))
     if name=="thick-obstacle-a5":
         return (probe.get("d")=="M100 31 H177" and
                 probe.get("stroke-width") in ("12","12px"))
@@ -226,9 +286,9 @@ def paint_canary(raw,name):
             shadow.tag.endswith("}feDropShadow") and shadow.get("dy")=="-10")
 
 
-def observed_canary(raw, name):
+def observed_canary(raw, name, stock_svg=None):
     if name in EFFECTS or name in TRANSFORMS:
-        return paint_canary(raw,name)
+        return paint_canary(raw,name,stock_svg)
     root=ET.fromstring(raw)
     if name=="painted-title-a5":
         return any(e.tag.endswith("}circle") and e.get("r")=="3" and
@@ -267,7 +327,7 @@ def normalize_carrier_sample(result, raw, name):
 
 
 def adversarial_result(name, before, after, prior=None):
-    require(all(row["svg"] and observed_canary(row["svg"],name)
+    require(all(row["svg"] and observed_canary(row["svg"],name,row.get("stockSvg"))
                 for row in [before, after]+([prior] if prior else [])),
             name+": canary was not painted by the native SVG")
     result=normalize_carrier_sample(before["result"],before["svg"],name)
@@ -298,7 +358,18 @@ def main():
     parser.add_argument("--no-band-prior",type=Path,help="Record the unprojected band border on a custom divider")
     parser.add_argument("--browser",default="chromium",choices=("chromium","webkit"))
     parser.add_argument("--strict",action="store_true")
+    parser.add_argument("--record-webkit-a4-refusal",action="store_true",
+                        help="Keep the exact known unchanged A4 refusal visible while rechecking the other pinned controls")
     args=parser.parse_args()
+    require(not args.record_webkit_a4_refusal or (args.strict and args.browser=="webkit"),
+            "the known refusal is restricted to its pinned WebKit scope")
+    hashes={phase:{name:sha256((dist/name).read_bytes()).hexdigest() for name in ("zugumi.js","index.js")}
+            for phase,dist in (("before",args.baseline),("after",args.candidate))}
+    if args.record_webkit_a4_refusal:
+        require(hashes["before"]=={
+            "zugumi.js":"82072651c4e50413a0e0c226c00a7d93fbe4e3cf1e2e662747ac210b3fc09031",
+            "index.js":"a5363d3d3be3b98c4f6036dfc8046d5da0e9011dcdb51acb14f6fb97d29a384e",
+        },"the known refusal requires the exact f067 stock control")
     args.output.mkdir(exist_ok=False,parents=True)
     rows={}
     with browser_session(strict=args.strict,engine=args.browser) as (context,meta,network):
@@ -324,27 +395,36 @@ def main():
               page,source,paper=paper,mode="proof",availableFonts=available,allowFontFallback=not args.strict,**options)
             svg=result.pop("svg",None)
             row={"result":result,"svg":svg}
+            if name in TRANSFORMS:
+                paired=rows.get((version,"nested-a5"),rows.get(("before","nested-a5")))
+                require(paired and paired["svg"],name+": missing paired stock divider")
+                row["stockSvg"]=paired["svg"]
             write_json(args.output/f"{name}-{version}.json",result)
             if svg:
                 (args.output/f"{name}-{version}.svg").write_text(svg)
             if name in ADVERSARIAL or name in EFFECTS or name in TRANSFORMS:
                 require(result["ok"] and result["fits"] and result["source"]==source,"custom native proof did not fit: "+name)
-                require(svg and observed_canary(svg,name),"adversarial ink did not reach serialized SVG: "+name)
+                require(svg and observed_canary(svg,name,row.get("stockSvg")),
+                        "adversarial ink did not reach serialized SVG: "+name)
             elif name not in SKIPS or name in ("healthy-a5","other-nested-a5"):
                 require(result["ok"] and result["fits"] and result["source"]==source,"proof did not fit: "+name)
-                page.evaluate("(svg)=>{document.body.innerHTML=svg;}",svg)
-                page.evaluate("document.fonts.ready")
-                row["ink"]=page.evaluate(INK)
-                if name=="nested-a5":
-                    page.locator("svg").screenshot(path=args.output/f"{name}-{version}.png")
+                image=(args.output/f"{name}-{version}.png") if name in ("nested-a4","nested-a5") else None
+                row["ink"]=rendered_title_ink(page,svg,image)
             rows[version,name]=row
       require(not network, "external browser requests")
     out={}
+    blocked=[]
     for name,*_ in CASES:
         a,b=rows["before",name],rows["after",name]
         require(a["result"]==b["result"],name+": physical or native metadata changed")
-        if name not in SKIPS:
-            require(a["ink"]["upper"]<0 and min(b["ink"]["upper"],b["ink"]["lower"])>3,name+": measured before/after clearance is not proved")
+        if name=="nested-a4" and args.record_webkit_a4_refusal:
+            require(canonical(a["svg"])==canonical(b["svg"]) and a["ink"]==b["ink"] and b["ink"]["upper"]<0,
+                    name+": the scoped refusal no longer matches the original saved overlap")
+            out[name]={"same":True,"scope":"known WebKit A4 overlap retained; no clearance improvement proved","ink":b["ink"]}
+            blocked.append(name)
+        elif name not in SKIPS:
+            require(a["ink"]["upper"]<0 and min(b["ink"]["upper"],b["ink"]["lower"])>3,
+                    name+": visible before/after clearance is not proved")
             out[name]=proven_delta(a["svg"],b["svg"])
             out[name].update({"before":a["ink"],"after":b["ink"]})
         else:
@@ -366,7 +446,16 @@ def main():
     for name in TRANSFORMS:
         out[name]=adversarial_result(name,rows["before",name],rows["after",name],
                                      rows.get(("no-band-prior",name)))
-    write_json(args.output/"receipt.json",{"environment":meta,"areas":out,"completeReleaseAcceptance":False})
+    improvements=sum("titleShiftCssPx" in area for area in out.values())
+    controls=sum(area.get("same") is True and name not in blocked for name,area in out.items())
+    require((improvements,controls,len(blocked))==
+            ((1,16,1) if args.record_webkit_a4_refusal else (2,16,0)),
+            "unexpected state-heading comparison coverage")
+    write_json(args.output/"receipt.json",{"environment":meta,"distributionSHA256":hashes,"areas":out,
+                                         "counts":{"confirmedImprovements":improvements,"unchangedProtectedControls":controls,
+                                                   "blockedTargetConditions":len(blocked)},
+                                         "knownBlockedCases":blocked,"allTargetClearancesProved":not blocked,
+                                         "completeReleaseAcceptance":False})
 
 
 if __name__=="__main__":
