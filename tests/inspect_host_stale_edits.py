@@ -140,7 +140,10 @@ def run_case(page, scripts, paper, edited, *, patched):
             and [(d["code"], d["path"]) for d in report["diagnostics"]]
             == [("host.stale-placement", "svg")]
         ), (key, report)
-    assert observed["first"] == observed["second"] and observed["idempotent"], observed
+    first = dict(observed["first"])
+    assert first.pop("stalePlacementReconciled", None) is (True if patched else None), observed
+    assert "stalePlacementReconciled" not in observed["second"], observed
+    assert first == observed["second"] and observed["idempotent"], observed
     assert observed["staleBandsRemoved"] and observed["siblingUnchanged"], observed
     assert observed["siblingReport"]["ok"] and observed["siblingReport"]["strips"] == 1
     assert not observed["siblingReport"]["diagnostics"], observed["siblingReport"]
@@ -165,6 +168,7 @@ def run_case(page, scripts, paper, edited, *, patched):
         "bodyCssPx": [width, height],
         "originalBands": partitions[0],
         "staleDiagnostic": observed["first"]["diagnostics"][0]["code"],
+        "bridgeReconciledFirstStaleOnly": "stalePlacementReconciled" in observed["first"],
         "exactSourceRestored": observed["exactSourceRestored"],
         "sameTextAndCommentNodesRetained": observed["hostEditsPreserved"],
         "staleBandsAndRegistryCleared": observed["staleBandsRemoved"],
@@ -211,6 +215,7 @@ def verify(browser, dist, baseline_bridge):
     if baseline_bridge is not None:
         ownership_fields = {
             "bridge", "exactSourceRestored", "sameTextAndCommentNodesRetained",
+            "bridgeReconciledFirstStaleOnly",
         }
         for candidate, baseline in zip(cases[:4], cases[4:], strict=True):
             assert (

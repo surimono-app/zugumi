@@ -20,6 +20,8 @@ export interface MountedSurimonoDiagram {
 export interface SurimonoPlacement {
   ok: boolean;
   source: string;
+  /** Present once, only after the bridge reconciles and retires its own stale attempt. */
+  stalePlacementReconciled?: true;
   strips: number;
   /** Smallest observed artwork scale relative to planned placement. */
   additionalScale: number | null;

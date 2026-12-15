@@ -7,13 +7,27 @@ const bridge = readFileSync(
   "utf8",
 );
 
-// Only the DOM operations used up to mounting and by stale placement are
-// simulated. Actual dimensions, glyphs and pagination remain browser checks.
+// Simulate only DOM ownership and a fixed placement outcome. Actual page
+// dimensions, transforms, glyphs and pagination remain browser checks.
 class NodeFixture {
   parentElement: NodeFixture | null = null;
   childNodes: NodeFixture[] = [];
   surimonoWhole?: NodeFixture;
-  style = { cssText: "", width: "", maxWidth: "", height: "" };
+  style = {
+    cssText: "",
+    width: "",
+    maxWidth: "",
+    height: "",
+    setProperty() {},
+  };
+  viewBox = { baseVal: { x: 0, y: 0, width: 60, height: 100 } };
+
+  getScreenCTM() {
+    return { a: 1, b: 0, c: 0, d: 1 };
+  }
+  getBoundingClientRect() {
+    return { left: 0, right: 75, width: 75, height: 125 };
+  }
   private readonly attributes = new Map<string, string>();
   constructor(
     readonly textContent: string,
@@ -59,6 +73,15 @@ class NodeFixture {
     this.childNodes = [];
     this.append(...nodes);
   }
+  replaceWith(node: NodeFixture) {
+    const parent = this.parentElement;
+    if (!parent) return;
+    node.remove();
+    const index = parent.childNodes.indexOf(this);
+    parent.childNodes.splice(index, 1, node);
+    this.parentElement = null;
+    node.parentElement = parent;
+  }
   remove() {
     const parent = this.parentElement;
     if (!parent) return;
@@ -67,10 +90,14 @@ class NodeFixture {
   }
 }
 
-function mountedBridge(page: { widthPx: number; heightPx: number }) {
+function mountedBridge(
+  page: { widthPx: number; heightPx: number },
+  { proofFails = false } = {},
+) {
   const document = {
     documentElement: new NodeFixture(""),
     importNode: () => new NodeFixture("drawing"),
+    createElementNS: () => new NodeFixture("reference"),
   };
   const checked = new Set<NodeFixture>();
   const indexed = new Set<NodeFixture>();
@@ -101,6 +128,20 @@ function mountedBridge(page: { widthPx: number; heightPx: number }) {
         paper,
         svg: "<svg/>",
         placement: { after: { widthPt: 60, heightPt: 100 } },
+        stalePlacementReconciled: true, // A provider result is not cleanup evidence.
+      }),
+      inspectPlacement: () => ({
+        ok: !proofFails,
+        stalePlacementReconciled: true,
+        diagnostics: proofFails
+          ? [
+              {
+                code: "paper.overflow",
+                path: "paper.widthPt",
+                stalePlacementReconciled: true,
+              },
+            ]
+          : [],
       }),
     },
   });
@@ -168,6 +209,7 @@ for (const [paper, widthMM, heightMM] of papers) {
         additionalScale: null,
         diagnostics: [{ code: "host.stale-placement", path: "svg" }],
       });
+      expect(report.stalePlacementReconciled).toBe(true);
       // Verify node identity, not just matching text, and unaffected siblings.
       const retained = external.length ? external : [failed.pre];
       expect(failed.block.childNodes.length).toBe(retained.length);
@@ -180,9 +222,9 @@ for (const [paper, widthMM, heightMM] of papers) {
         expect([...registry]).toEqual([sibling.svg]);
       }
       // A second notification must not restore or delete anything again.
-      expect(
-        environment.api.finishPlacement(failed.attempt).diagnostics[0].code,
-      ).toBe("host.stale-placement");
+      const repeated = environment.api.finishPlacement(failed.attempt);
+      expect(repeated.diagnostics[0].code).toBe("host.stale-placement");
+      expect("stalePlacementReconciled" in repeated).toBe(false);
       expect(
         retained.every((node, i) => failed.block.childNodes[i] === node),
       ).toBe(true);
@@ -272,5 +314,97 @@ for (const [paper, widthMM, heightMM] of papers) {
         }
       }
     });
+  }
+}
+
+for (const [paper, widthMM, heightMM] of papers) {
+  const size = {
+    widthPx: (widthMM * 72 * 1.25) / 25.4,
+    heightPx: (heightMM * 72 * 1.25) / 25.4,
+  };
+  test(`${paper} foreign or copied attempt cannot claim stale reconciliation`, async () => {
+    const local = mountedBridge(size);
+    const foreign = mountedBridge(size);
+    const own = await local.draw("flowchart TD\nA --> B");
+    const other = await foreign.draw("flowchart TD\nC --> D");
+    const copied = { ...own.attempt, stalePlacementReconciled: true };
+    for (const attempt of [copied, other.attempt]) {
+      const report = local.api.finishPlacement(attempt);
+      expect(report).toMatchObject({
+        ok: false,
+        diagnostics: [{ code: "host.stale-placement", path: "svg" }],
+      });
+      expect("stalePlacementReconciled" in report).toBe(false);
+      expect(own.block.childNodes[0]).toBe(own.svg);
+      expect(other.block.childNodes[0]).toBe(other.svg);
+      expect([...local.checked]).toEqual([own.svg]);
+      expect([...local.indexed]).toEqual([own.svg]);
+      expect([...foreign.checked]).toEqual([other.svg]);
+      expect([...foreign.indexed]).toEqual([other.svg]);
+    }
+  });
+
+  test(`${paper} replacement of the mounted SVG cannot claim reconciliation`, async () => {
+    const environment = mountedBridge(size);
+    const own = await environment.draw("flowchart TD\nA --> B");
+    const sibling = await environment.draw("flowchart TD\nC --> D");
+    const originalAttempt = own.attempt;
+    originalAttempt.svg = sibling.svg;
+    const rejected = environment.api.finishPlacement(originalAttempt);
+    expect(own.attempt).toBe(originalAttempt);
+    expect(own.block.childNodes[0]).toBe(own.svg);
+    expect(sibling.block.childNodes[0]).toBe(sibling.svg);
+    for (const registry of [environment.checked, environment.indexed]) {
+      expect([...registry]).toEqual([own.svg, sibling.svg]);
+    }
+    expect(rejected).toMatchObject({
+      ok: false,
+      diagnostics: [{ code: "host.stale-placement", path: "svg" }],
+    });
+    expect("stalePlacementReconciled" in rejected).toBe(false);
+
+    // Refusing the mismatch does not retire the real attempt. The same object
+    // can still reconcile its actual original and remaining band once.
+    originalAttempt.svg = own.svg;
+    const orphan = environment.loseFirstStrip(own.svg, own.block);
+    const valid = environment.api.finishPlacement(originalAttempt);
+    expect(valid.stalePlacementReconciled).toBe(true);
+    expect(own.block.childNodes[0]).toBe(own.pre);
+    expect(orphan.isConnected).toBe(false);
+    expect(sibling.block.childNodes[0]).toBe(sibling.svg);
+    for (const registry of [environment.checked, environment.indexed]) {
+      expect([...registry]).toEqual([sibling.svg]);
+    }
+    const repeated = environment.api.finishPlacement(originalAttempt);
+    expect("stalePlacementReconciled" in repeated).toBe(false);
+  });
+
+  for (const proofFails of [false, true]) {
+    test(
+      paper +
+        " nonstale placement cannot inherit provider cleanup metadata (" +
+        String(proofFails) +
+        ")",
+      async () => {
+        const environment = mountedBridge(size, { proofFails });
+        const mounted = await environment.draw("flowchart TD\nA --> B");
+        expect(mounted.attempt.result.stalePlacementReconciled).toBe(true);
+        const report = environment.api.finishPlacement(mounted.attempt);
+        expect(report.ok).toBe(!proofFails);
+        expect(
+          report.diagnostics.map(({ code }: { code: string }) => code),
+        ).toEqual(proofFails ? ["paper.overflow"] : []);
+        expect("stalePlacementReconciled" in report).toBe(false);
+        expect(mounted.block.childNodes[0]).toBe(
+          proofFails ? mounted.pre : mounted.svg,
+        );
+        expect([...environment.checked]).toEqual(
+          proofFails ? [] : [mounted.svg],
+        );
+        expect([...environment.indexed]).toEqual(
+          proofFails ? [] : [mounted.svg],
+        );
+      },
+    );
   }
 }
