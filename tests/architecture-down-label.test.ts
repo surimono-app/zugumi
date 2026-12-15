@@ -1,5 +1,8 @@
 import { expect, test } from "bun:test";
-import { architectureDownSources } from "../src/native-architecture-label-clearance";
+import {
+  architectureClearsShaft,
+  architectureDownSources,
+} from "../src/native-architecture-label-clearance";
 
 const stock = [
   "architecture-beta",
@@ -36,4 +39,18 @@ test("declines unsupported or ambiguous architecture before inspecting DOM", () 
     stock + "\n  junction auth in bundle",
   ])
     expect(architectureDownSources(authored)).toBeUndefined();
+});
+
+test("rejects a 0.001px near-clearance miss beyond the furthest projected shaft vertex", () => {
+  const vertices = [12, 4, 12.039, 45, 12, 86];
+  const transform = { a: 2, c: 0, e: 100 };
+  const stroke = 2;
+  // Gap from first vertex: 3.079px; from rightmost raw vertex: 3.001px.
+  // The 0.001 user-unit CSS precision costs another 0.002 screen px.
+  expect(
+    architectureClearsShaft(129.079, vertices, transform, stroke),
+  ).toBeFalse();
+  expect(
+    architectureClearsShaft(129.081, vertices, transform, stroke),
+  ).toBeTrue();
 });

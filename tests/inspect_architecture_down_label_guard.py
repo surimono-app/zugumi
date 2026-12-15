@@ -145,6 +145,8 @@ def run(args):
     report={"sourceSHA256":sha(source.encode()),"cases":{},"environment":{},"coreSHA256":{
         name:sha((d/"zugumi.js").read_bytes()) for name,d in (("prior",args.prior),("candidate",args.dist))
     }}
+    if args.css_prior:
+        report["coreSHA256"]["cssPrior"]=sha((args.css_prior/"zugumi.js").read_bytes())
     errors=[]
     for engine in ("chromium","webkit"):
         with browser_session(engine=engine,strict=True,dpr=2) as (ctx,env,net):

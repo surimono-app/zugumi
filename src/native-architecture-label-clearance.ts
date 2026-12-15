@@ -80,6 +80,8 @@ export function architectureDownSources(source: string) {
 
 const tolerance = 0.04;
 const gap = 3.1;
+const minimumShaftGap = 3;
+const cssPathCoordinateTolerance = 0.001;
 function finiteBox(element: SVGGraphicsElement) {
   const box = element.getBoundingClientRect();
   const { left, right, top, bottom } = box;
@@ -408,8 +410,45 @@ function effectiveStraightRoute(edge: SVGPathElement, raw: number[]) {
   return (
     !!effective &&
     effective.every(
-      (p, i) => Number.isFinite(p) && Math.abs(p - raw[i]) <= 0.001,
+      (p, i) =>
+        Number.isFinite(p) &&
+        Math.abs(p - raw[i]) <= cssPathCoordinateTolerance,
     )
+  );
+}
+/** Admit literal label clearance from the rightmost projected line ink.
+ * Each CSSOM coordinate may differ by the same bounded precision allowed
+ * when verifying the complete effective path. Charge that possible error
+ * in screen space; no additional acceptance slack. */
+export function architectureClearsShaft(
+  labelLeft: number,
+  vertices: readonly number[],
+  matrix: Pick<DOMMatrix, "a" | "c" | "e">,
+  halfStrokeWidth: number,
+): boolean {
+  if (
+    vertices.length !== 6 ||
+    matrix.a <= 0 ||
+    halfStrokeWidth < 0 ||
+    ![
+      labelLeft,
+      ...vertices,
+      matrix.a,
+      matrix.c,
+      matrix.e,
+      halfStrokeWidth,
+    ].every(Number.isFinite)
+  )
+    return false;
+  const rightmost = Math.max(
+    matrix.a * vertices[0] + matrix.c * vertices[1] + matrix.e,
+    matrix.a * vertices[2] + matrix.c * vertices[3] + matrix.e,
+    matrix.a * vertices[4] + matrix.c * vertices[5] + matrix.e,
+  );
+  const cssPrecision =
+    (Math.abs(matrix.a) + Math.abs(matrix.c)) * cssPathCoordinateTolerance;
+  return (
+    labelLeft - (rightmost + halfStrokeWidth + cssPrecision) >= minimumShaftGap
   );
 }
 function overlap(a: Boxes, b: Boxes) {
@@ -631,6 +670,7 @@ export function clearArchitectureDownLabel(
     };
     if (
       shift <= 0 ||
+      !architectureClearsShaft(occupied.left, geometry, m, stroke) ||
       occupied.right + gap >= f.right - border ||
       occupied.top < f.top + gap ||
       occupied.bottom > f.bottom - gap
@@ -686,14 +726,18 @@ export function clearArchitectureDownLabel(
       !close(glyphs.bottom, paintedAfter.bottom) ||
       !close(glyphs.left + shift, paintedAfter.left) ||
       !close(glyphs.right + shift, paintedAfter.right) ||
-      paintedAfter.left < x0 + stroke + 3 ||
+      !architectureClearsShaft(
+        Math.min(after.bounds.left, paintedAfter.left),
+        geometry,
+        m,
+        stroke,
+      ) ||
       paintedAfter.right > f.right - border - 3 ||
       after.paint !== prior.paint ||
       !close(after.bounds.left, predicted.left) ||
       !close(after.bounds.right, predicted.right) ||
       !close(after.bounds.top, predicted.top) ||
       !close(after.bounds.bottom, predicted.bottom) ||
-      after.bounds.left < x0 + stroke + 3 ||
       after.bounds.right > f.right - border - 3 ||
       JSON.stringify(frameBefore) !== JSON.stringify(captured(frame)) ||
       inventory.some(
