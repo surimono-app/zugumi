@@ -2,7 +2,7 @@ import { type PaperInput, paperPreset } from "./paper";
 import { defaults } from "./theme/presets";
 import { fontRoles, type ResolvedTheme } from "./theme/types";
 
-const a5 = paperPreset("A5");
+const stockPapers = { A4: paperPreset("A4"), A5: paperPreset("A5") };
 
 export interface StockA5PaintContext {
   type: string;
@@ -45,6 +45,14 @@ function stockTheme(theme: ResolvedTheme) {
 }
 
 export function canPaintStockA5(options: StockA5PaintContext, family: RegExp) {
+  return canUseStockPrintPaper(options, family, ["A5"]);
+}
+
+export function canUseStockPrintPaper(
+  options: StockA5PaintContext,
+  family: RegExp,
+  papers: readonly ("A4" | "A5")[],
+) {
   const header = options.source
     .split(/\r?\n/u)
     .map((line) => line.trim())
@@ -53,7 +61,7 @@ export function canPaintStockA5(options: StockA5PaintContext, family: RegExp) {
     options.engine === "print" &&
     options.automatic &&
     !options.explicitAppearance &&
-    sameProperties(options.paper, a5) &&
+    papers.some((size) => sameProperties(options.paper, stockPapers[size])) &&
     stockTheme(options.theme) &&
     family.test(header ?? "") &&
     !/^\s*---\s*$|%%\{|<\/?[a-z]|^\s*(?:classDef|class|cssClass|style|linkStyle)\s/imu.test(

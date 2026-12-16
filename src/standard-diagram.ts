@@ -162,6 +162,7 @@ import {
   nativePaddingKey,
   nativeThemeConfig,
 } from "./native-theme";
+import { independentTimelineHeadPaint } from "./native-sectionless-timeline-title";
 import { protectTimelineTitle } from "./native-timeline-title";
 import {
   describeNativeTrial,
@@ -407,6 +408,7 @@ export async function drawStandardDiagram(
   paddingPx?: number,
   allowSequenceFrameClearance = false,
   continuationMidpoint?: { allow: boolean; onSelected: () => void },
+  onSelectedStockSectionlessShaft?: () => void,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -880,6 +882,7 @@ export async function drawStandardDiagram(
                 : await api.render(diagramId(), renderSource, holder);
             if (request.signal?.aborted) throw aborted();
             let geometry: ReturnType<typeof nativeLabelGeometry> | undefined;
+            let stockSectionlessShaft = false;
             let sequenceCaptionsClear: boolean | undefined;
             let sequenceCaptionsInkClear: boolean | undefined;
             let sequenceMessageLifelines:
@@ -1248,6 +1251,9 @@ export async function drawStandardDiagram(
                   spaceGanttTicks(svg);
               },
               observe: (svg) => {
+                if (onSelectedStockSectionlessShaft && print && compact &&
+                    type === "timeline" && fit !== "fixed" && paddingPx === undefined)
+                  stockSectionlessShaft = independentTimelineHeadPaint(svg);
                 if (authoredC4) {
                   c4AuthoredFinal = captureC4AuthoredCaptions(svg, authoredC4);
                   if (!sameC4AuthoredDrawing(c4AuthoredNative, c4AuthoredFinal))
@@ -1421,6 +1427,7 @@ export async function drawStandardDiagram(
               sequenceCaptionsCrowded,
               sequenceTabInsets,
               c4AuthoredFinal,
+              stockSectionlessShaft,
               erStaggeredApplied,
               erSourceMidpointApplied,
               trialIndex,
@@ -2098,6 +2105,7 @@ export async function drawStandardDiagram(
           const { svg, viewBox, smallestTextPt, placement, geometry } = drawing;
           if (drawing.erSourceMidpointApplied)
             continuationMidpoint?.onSelected();
+          if (drawing.stockSectionlessShaft) onSelectedStockSectionlessShaft?.();
           return {
             svg,
             viewBox,

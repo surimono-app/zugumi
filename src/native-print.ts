@@ -13,6 +13,11 @@ import type {
 } from "./native-orientation";
 import { applyStockRadarAppearance } from "./native-radar-appearance";
 import { applyStockSankeyPaintOrder } from "./native-sankey-paint-order";
+import {
+  readStockSectionlessTimeline,
+  trimPlacedTimelineTitle,
+} from "./native-sectionless-timeline-title";
+import { canUseStockPrintPaper } from "./native-stock-a5-paint";
 import { nativeThemeDifferences } from "./native-theme";
 import type { NativeCandidateTrial } from "./native-trials";
 import { checkOutput, prepareOutput } from "./output";
@@ -199,7 +204,16 @@ async function renderNativePrint(
   let fonts = resolved.value.fonts;
   diagnostics.push(...resolved.value.diagnostics);
   const auto = engine === "print" && options.paperFit !== "fixed";
+  const sectionlessHead = !options.allowVerticalPagination &&
+    canUseStockPrintPaper({
+      source: originalSource, type: "timeline", engine, paper, theme,
+      automatic: auto,
+      explicitAppearance: options.appearance !== undefined ||
+        options.minFontSizePt !== undefined,
+    }, /^timeline$/u, ["A4", "A5"])
+    ? readStockSectionlessTimeline(originalSource) : undefined;
   for (const retry of [false, true]) {
+    let selectedStockShaft = false;
     let selectedErMidpoint = false;
     const config = settings(
       theme,
@@ -236,6 +250,7 @@ async function renderNativePrint(
             },
           }
         : undefined,
+      sectionlessHead ? () => { selectedStockShaft = true; } : undefined,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(
@@ -424,14 +439,16 @@ async function renderNativePrint(
       if (mode === "proof") return fail([issue]);
       diagnostics.push(issue);
     }
+    const outputSvg = sectionlessHead && selectedStockShaft && checked.value.fits
+      ? trimPlacedTimelineTitle(checked.value.svg, sectionlessHead)
+      : checked.value.svg;
     const result: DiagramResult = {
       ok: true,
       source: originalSource,
       engine,
       requestedEngine: engine,
-      // Preserve the canonical measured geometry and its report identifiers.
-      // The eligible Sankey pass changes only the final SVG's paint order.
-      svg: applyStockSankeyPaintOrder(checked.value.svg, { ...paint, paper }),
+      // Preserve canonical measured geometry and report identifiers.
+      svg: applyStockSankeyPaintOrder(outputSvg, { ...paint, paper }),
       diagnostics: [...diagnostics, ...checked.value.diagnostics].map((d) => ({
         ...d,
         engine,
