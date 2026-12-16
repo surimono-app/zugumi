@@ -4,14 +4,21 @@ import {
   timelineHeadWithinGap,
 } from "../src/native-sectionless-timeline-title";
 
-const incident = "timeline\n    title 注文遅延の対応\n    09時 : 遅延を検知\n         : 通知を確認\n    10時 : 投入量を制限\n    11時 : 滞留を解消\n         : 通常運用へ復帰\n";
+const incident =
+  "timeline\n    title 注文遅延の対応\n    09時 : 遅延を検知\n         : 通知を確認\n    10時 : 投入量を制限\n    11時 : 滞留を解消\n         : 通常運用へ復帰\n";
 
 describe("sectionless timeline source and guarded head interval", () => {
   test("ordinary periods and continuation events retain independent order", () => {
     expect(readStockSectionlessTimeline(incident)).toEqual({
       title: "注文遅延の対応",
       periods: ["09時", "10時", "11時"],
-      events: ["遅延を検知", "通知を確認", "投入量を制限", "滞留を解消", "通常運用へ復帰"],
+      events: [
+        "遅延を検知",
+        "通知を確認",
+        "投入量を制限",
+        "滞留を解消",
+        "通常運用へ復帰",
+      ],
     });
   });
 
@@ -27,17 +34,24 @@ describe("sectionless timeline source and guarded head interval", () => {
       incident.replace("通知を確認", "通知:確認"),
       incident.replace("    09時", "    style 09時 fill:red\n    09時"),
       "%%{init: {}}%%\n" + incident,
-    ]) expect(readStockSectionlessTimeline(source)).toBeUndefined();
+    ])
+      expect(readStockSectionlessTimeline(source)).toBeUndefined();
   });
 
   test("measured original A4 and A5 accept only an interior two-ended gap", () => {
     for (const [current, titleBottom, firstSpurInkTop] of [
       [76.2493, 86.7283, 114.2579],
       [52.0514, 59.0209, 76.9675],
-      [76.2495, 86.2323, 114.2640],
-      [52.0522, 58.7781, 76.9720],
+      [76.2495, 86.2323, 114.264],
+      [52.0522, 58.7781, 76.972],
     ]) {
-      const head = timelineHeadWithinGap({ current, titleBottom, firstSpurInkTop, axisArrowInkTop: firstSpurInkTop + 10, gap: 2.1 });
+      const head = timelineHeadWithinGap({
+        current,
+        titleBottom,
+        firstSpurInkTop,
+        axisArrowInkTop: firstSpurInkTop + 10,
+        gap: 2.1,
+      });
       expect(head).toBeCloseTo(titleBottom + 2.1);
       expect(head).toBeLessThan(firstSpurInkTop - 2.1);
     }
@@ -48,7 +62,10 @@ describe("sectionless timeline source and guarded head interval", () => {
     const titleBottom = 115.63767558044125;
     const firstSpurInkTop = 114.25790906104245 / 0.75;
     const head = timelineHeadWithinGap({
-      current, titleBottom, firstSpurInkTop, axisArrowInkTop: firstSpurInkTop + 10,
+      current,
+      titleBottom,
+      firstSpurInkTop,
+      axisArrowInkTop: firstSpurInkTop + 10,
       gap: 2 / 0.75 + 0.25,
     });
     expect(head).toBeGreaterThan(118.26918940767223); // held V4 final head
@@ -63,16 +80,62 @@ describe("sectionless timeline source and guarded head interval", () => {
     const scale = 0.5;
     const offset = 14;
     const projectedArrowTop = (tail: number) => (tail - 20) * scale + offset;
-    const interval = { current: 23, titleBottom: 30, firstSpurInkTop: 37, gap: 2.5 };
-    expect(timelineHeadWithinGap({ ...interval, axisArrowInkTop: projectedArrowTop(53) })).toBeUndefined();
-    expect(timelineHeadWithinGap({ ...interval, axisArrowInkTop: projectedArrowTop(57) })).toBeUndefined();
-    expect(timelineHeadWithinGap({ ...interval, axisArrowInkTop: projectedArrowTop(67) })).toBe(32.5);
-    expect(timelineHeadWithinGap({ ...interval, axisArrowInkTop: Infinity })).toBeUndefined();
+    const interval = {
+      current: 23,
+      titleBottom: 30,
+      firstSpurInkTop: 37,
+      gap: 2.5,
+    };
+    expect(
+      timelineHeadWithinGap({
+        ...interval,
+        axisArrowInkTop: projectedArrowTop(53),
+      }),
+    ).toBeUndefined();
+    expect(
+      timelineHeadWithinGap({
+        ...interval,
+        axisArrowInkTop: projectedArrowTop(57),
+      }),
+    ).toBeUndefined();
+    expect(
+      timelineHeadWithinGap({
+        ...interval,
+        axisArrowInkTop: projectedArrowTop(67),
+      }),
+    ).toBe(32.5);
+    expect(
+      timelineHeadWithinGap({ ...interval, axisArrowInkTop: Infinity }),
+    ).toBeUndefined();
   });
 
   test("stops for touching guard bands, a previously clear shaft or invalid metrics", () => {
-    expect(timelineHeadWithinGap({ current: 8, titleBottom: 18, firstSpurInkTop: 22, axisArrowInkTop: 40, gap: 2 })).toBeUndefined();
-    expect(timelineHeadWithinGap({ current: 19, titleBottom: 18, firstSpurInkTop: 40, axisArrowInkTop: 50, gap: 2 })).toBeUndefined();
-    expect(timelineHeadWithinGap({ current: 8, titleBottom: 18, firstSpurInkTop: NaN, axisArrowInkTop: 40, gap: 2 })).toBeUndefined();
+    expect(
+      timelineHeadWithinGap({
+        current: 8,
+        titleBottom: 18,
+        firstSpurInkTop: 22,
+        axisArrowInkTop: 40,
+        gap: 2,
+      }),
+    ).toBeUndefined();
+    expect(
+      timelineHeadWithinGap({
+        current: 19,
+        titleBottom: 18,
+        firstSpurInkTop: 40,
+        axisArrowInkTop: 50,
+        gap: 2,
+      }),
+    ).toBeUndefined();
+    expect(
+      timelineHeadWithinGap({
+        current: 8,
+        titleBottom: 18,
+        firstSpurInkTop: NaN,
+        axisArrowInkTop: 40,
+        gap: 2,
+      }),
+    ).toBeUndefined();
   });
 });

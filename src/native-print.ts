@@ -204,14 +204,25 @@ async function renderNativePrint(
   let fonts = resolved.value.fonts;
   diagnostics.push(...resolved.value.diagnostics);
   const auto = engine === "print" && options.paperFit !== "fixed";
-  const sectionlessHead = !options.allowVerticalPagination &&
-    canUseStockPrintPaper({
-      source: originalSource, type: "timeline", engine, paper, theme,
-      automatic: auto,
-      explicitAppearance: options.appearance !== undefined ||
-        options.minFontSizePt !== undefined,
-    }, /^timeline$/u, ["A4", "A5"])
-    ? readStockSectionlessTimeline(originalSource) : undefined;
+  const sectionlessHead =
+    !options.allowVerticalPagination &&
+    canUseStockPrintPaper(
+      {
+        source: originalSource,
+        type: "timeline",
+        engine,
+        paper,
+        theme,
+        automatic: auto,
+        explicitAppearance:
+          options.appearance !== undefined ||
+          options.minFontSizePt !== undefined,
+      },
+      /^timeline$/u,
+      ["A4", "A5"],
+    )
+      ? readStockSectionlessTimeline(originalSource)
+      : undefined;
   for (const retry of [false, true]) {
     let selectedStockShaft = false;
     let selectedErMidpoint = false;
@@ -250,7 +261,11 @@ async function renderNativePrint(
             },
           }
         : undefined,
-      sectionlessHead ? () => { selectedStockShaft = true; } : undefined,
+      sectionlessHead
+        ? () => {
+            selectedStockShaft = true;
+          }
+        : undefined,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(
@@ -439,9 +454,10 @@ async function renderNativePrint(
       if (mode === "proof") return fail([issue]);
       diagnostics.push(issue);
     }
-    const outputSvg = sectionlessHead && selectedStockShaft && checked.value.fits
-      ? trimPlacedTimelineTitle(checked.value.svg, sectionlessHead)
-      : checked.value.svg;
+    const outputSvg =
+      sectionlessHead && selectedStockShaft && checked.value.fits
+        ? trimPlacedTimelineTitle(checked.value.svg, sectionlessHead)
+        : checked.value.svg;
     const result: DiagramResult = {
       ok: true,
       source: originalSource,
