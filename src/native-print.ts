@@ -10,6 +10,7 @@ import type {
   NativeOrientation,
   NativeOrientationStatus,
 } from "./native-orientation";
+import { applyStockRadarAppearance } from "./native-radar-appearance";
 import { applyStockSankeyPaintOrder } from "./native-sankey-paint-order";
 import { nativeThemeDifferences } from "./native-theme";
 import type { NativeCandidateTrial } from "./native-trials";
@@ -283,7 +284,10 @@ async function renderNativePrint(
       explicitAppearance:
         options.appearance !== undefined || options.minFontSizePt !== undefined,
     };
-    const svg = applyC4PrintPalette(resized.svg, paint);
+    const svg = applyStockRadarAppearance(
+      applyC4PrintPalette(resized.svg, paint),
+      { ...paint, paper },
+    );
     const checked = checkOutput(
       { ok: true, engine, ...resized, svg, diagnostics: [] },
       paper,
