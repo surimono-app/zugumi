@@ -10,6 +10,7 @@ import type {
   NativeOrientation,
   NativeOrientationStatus,
 } from "./native-orientation";
+import { applyStockSankeyPaintOrder } from "./native-sankey-paint-order";
 import { nativeThemeDifferences } from "./native-theme";
 import type { NativeCandidateTrial } from "./native-trials";
 import { checkOutput, prepareOutput } from "./output";
@@ -272,7 +273,7 @@ async function renderNativePrint(
           )
         : 1;
     const resized = resizeNative(native, scale);
-    const svg = applyC4PrintPalette(resized.svg, {
+    const paint = {
       type: native.diagramType,
       source: originalSource,
       theme,
@@ -281,7 +282,8 @@ async function renderNativePrint(
       automatic: auto,
       explicitAppearance:
         options.appearance !== undefined || options.minFontSizePt !== undefined,
-    });
+    };
+    const svg = applyC4PrintPalette(resized.svg, paint);
     const checked = checkOutput(
       { ok: true, engine, ...resized, svg, diagnostics: [] },
       paper,
@@ -421,7 +423,9 @@ async function renderNativePrint(
       source: originalSource,
       engine,
       requestedEngine: engine,
-      svg: checked.value.svg,
+      // Preserve the canonical measured geometry and its report identifiers.
+      // The eligible Sankey pass changes only the final SVG's paint order.
+      svg: applyStockSankeyPaintOrder(checked.value.svg, { ...paint, paper }),
       diagnostics: [...diagnostics, ...checked.value.diagnostics].map((d) => ({
         ...d,
         engine,
