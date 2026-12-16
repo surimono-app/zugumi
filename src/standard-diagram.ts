@@ -1,4 +1,3 @@
-import { clearArchitectureDownLabel } from "./native-architecture-label-clearance";
 import {
   type C4AuthoredCaptionPlan,
   type C4AuthoredSnapshot,
@@ -58,6 +57,7 @@ import {
 } from "./engines/types";
 import { canvasMeasure } from "./layout/measure";
 import { readManuscriptOptions } from "./manuscript-options";
+import { clearArchitectureDownLabel } from "./native-architecture-label-clearance";
 import {
   auditChartLabels,
   prepareChartSource,
@@ -98,6 +98,7 @@ import {
   spaceGanttTicks,
   timelineCandidate,
 } from "./native-profiles";
+import { independentTimelineHeadPaint } from "./native-sectionless-timeline-title";
 import {
   preserveSequenceFragmentText,
   sequenceCandidate,
@@ -162,7 +163,6 @@ import {
   nativePaddingKey,
   nativeThemeConfig,
 } from "./native-theme";
-import { independentTimelineHeadPaint } from "./native-sectionless-timeline-title";
 import { protectTimelineTitle } from "./native-timeline-title";
 import {
   describeNativeTrial,
@@ -1251,8 +1251,14 @@ export async function drawStandardDiagram(
                   spaceGanttTicks(svg);
               },
               observe: (svg) => {
-                if (onSelectedStockSectionlessShaft && print && compact &&
-                    type === "timeline" && fit !== "fixed" && paddingPx === undefined)
+                if (
+                  onSelectedStockSectionlessShaft &&
+                  print &&
+                  compact &&
+                  type === "timeline" &&
+                  fit !== "fixed" &&
+                  paddingPx === undefined
+                )
                   stockSectionlessShaft = independentTimelineHeadPaint(svg);
                 if (authoredC4) {
                   c4AuthoredFinal = captureC4AuthoredCaptions(svg, authoredC4);
@@ -2105,7 +2111,8 @@ export async function drawStandardDiagram(
           const { svg, viewBox, smallestTextPt, placement, geometry } = drawing;
           if (drawing.erSourceMidpointApplied)
             continuationMidpoint?.onSelected();
-          if (drawing.stockSectionlessShaft) onSelectedStockSectionlessShaft?.();
+          if (drawing.stockSectionlessShaft)
+            onSelectedStockSectionlessShaft?.();
           return {
             svg,
             viewBox,

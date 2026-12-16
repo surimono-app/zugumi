@@ -41,7 +41,7 @@
     "tests/test_make_rc36_report.py": "ce5cece6a8de98839eb9da30d1ed05842a91753dc1de587110ec68ce96409607",
     "tests/test_make_rc37_report.py": "bcc8502c9a09fb596c70e3fceccb4c0cddc3c33b716bebb9d32f7b79a44cb749",
     "tests/test_make_rc38_report.py": "e0f63d608131651f7f37136e0e7ef2151da7180b5d5cfdff02e581223aa54c08",
-    "tests/test_make_rc40_report.py": "7b399b113fb547f427112b72d8e47e9b29b931b3742422164a6e08ee27bbfc42",
+    "tests/test_make_rc40_report.py": "1b01e3107c4167c7aa36f3c33a8ff796bba24f1743235f77d469f49673572e9f",
     "tests/test_make_rc41_report.py": "94d5ab834c4b9fcf3493b6586c3f9ad62a1668223e5252d8256f44d802e48020",
     "tests/test_native_empty_rows.py": "a2d8b5d8875aaa9825653b08c84518b66d3c7bc29b93ae0fe950fbeacbb1a748",
     "tests/test_native_fit_reader.py": "d973678ad9814dc939a7897f1c9757dad69e7bb9963a3a516352e6c8f3bd3ebc",
@@ -123,8 +123,8 @@
     "tests/test_verify_rc40_focus.py": "1dfc364a64910814d426aaf424a1f50cc302febedf5e7de3a82124c5342c27f7"
   },
   "exclusionsSHA256": "7db3feec6cb1a24dd45f3c3e630203eaf35e956cc40031ccff9d5e3d79d1c1d0",
-  "discoveredTests": 1406,
-  "selectedTests": 1359,
+  "discoveredTests": 1407,
+  "selectedTests": 1360,
   "selectedTestIds": [
     "test_acceptance_environment.EnvironmentFingerprintTests.test_added_distribution_file_changes_identity",
     "test_acceptance_environment.EnvironmentFingerprintTests.test_python_package_cache_is_excluded_but_distributed_source_is_bound",
@@ -638,6 +638,7 @@
     "test_make_rc40_report.FrozenReportTests.test_reader_links_use_the_accepted_commit_and_local_receipt",
     "test_make_rc40_report.FrozenReportTests.test_report_and_tests_are_in_both_frozen_source_inventories",
     "test_make_rc40_report.FrozenReportTests.test_report_source_and_every_shared_dependency_must_be_frozen",
+    "test_make_rc40_report.FrozenReportTests.test_shared_specimen_titles_do_not_claim_a_single_paper",
     "test_make_rc40_report.FrozenReportTests.test_symlinked_output_cannot_write_into_the_source_checkout",
     "test_make_rc40_report.SelectedReportTests.test_critical_contact_count_remains_separate_from_caption_clearance",
     "test_make_rc40_report.SelectedReportTests.test_critical_specimen_preserves_condition_and_background_on_both_papers",

@@ -1,4 +1,4 @@
-import { paperPreset, type PaperInput } from "./paper";
+import { type PaperInput, paperPreset } from "./paper";
 
 type Boxes = { left: number; right: number; top: number; bottom: number };
 type Plain = { id: string; group: string; title: string };
