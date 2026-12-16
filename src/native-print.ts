@@ -4,6 +4,7 @@ import type { DiagramRequest, DiagramResult } from "./contract";
 import type { Engine } from "./engines/types";
 import { resolveDiagramFonts } from "./fonts";
 import { hasExplicitClassPadding } from "./native-class-padding";
+import { applyStockGitAppearance } from "./native-git-appearance";
 import type { NativeLabelReadabilityAudit } from "./native-label-readability";
 import type {
   NativeDirection,
@@ -284,9 +285,10 @@ async function renderNativePrint(
       explicitAppearance:
         options.appearance !== undefined || options.minFontSizePt !== undefined,
     };
-    const svg = applyStockRadarAppearance(
-      applyC4PrintPalette(resized.svg, paint),
-      { ...paint, paper },
+    const stock = { ...paint, paper };
+    const svg = applyStockGitAppearance(
+      applyStockRadarAppearance(applyC4PrintPalette(resized.svg, paint), stock),
+      stock,
     );
     const checked = checkOutput(
       { ok: true, engine, ...resized, svg, diagnostics: [] },
