@@ -1,6 +1,13 @@
 import { cssPxToPt, ptToCssPx } from "./paper";
 
 const gapPt = 2;
+const shaftStrokeWidth = 4;
+const spurStrokeWidth = 2;
+const stockArrowPath = "M 0,0 V 4 L6,2 Z";
+const stockArrowRefX = 5;
+// The frozen path's left edge is x=0. Auto orientation maps x along each
+// line, and strokeWidth marker units scale that reach by the line's width.
+const stockArrowBackward = stockArrowRefX;
 // Final readback has a separate subpixel reserve for viewport rounding;
 // never account for a font metric change using this allowance.
 const layoutReservePx = 1 / 4;
@@ -70,12 +77,12 @@ function coordinates(line: Element) {
 }
 
 export function timelineHeadWithinGap(args: {
-  current: number; titleBottom: number; firstSpurInkTop: number; gap: number;
+  current: number; titleBottom: number; firstSpurInkTop: number; axisArrowInkTop: number; gap: number;
 }): number | undefined {
-  const { current, titleBottom, firstSpurInkTop, gap } = args;
-  if (![current, titleBottom, firstSpurInkTop, gap].every(Number.isFinite) || gap <= 0) return;
+  const { current, titleBottom, firstSpurInkTop, axisArrowInkTop, gap } = args;
+  if (![current, titleBottom, firstSpurInkTop, axisArrowInkTop, gap].every(Number.isFinite) || gap <= 0) return;
   const head = titleBottom + gap;
-  if (titleBottom > current && head < firstSpurInkTop - gap) return head;
+  if (titleBottom > current && head < firstSpurInkTop - gap && head < axisArrowInkTop) return head;
 }
 
 function cleanPaint(node: Element, root: SVGSVGElement): boolean {
@@ -203,12 +210,12 @@ function trimFrozenTimelineHead(svg: SVGSVGElement, parsed: Readings): boolean {
     const shafts = lines.filter(({ coords: [x1, y1, x2, y2] }) => x1 === x2 && y2 > y1);
     if (shafts.length !== 1) return false;
     const shaft = shafts[0], [x, y, , tail] = shaft.coords, axis = shaft.node;
-    const axisPaint = branchStyle(axis, 4);
+    const axisPaint = branchStyle(axis, shaftStrokeWidth);
     const originalHead = axis.getAttribute("y1");
     if (!axisPaint || originalHead !== "18") return false;
     const spurs = lines.filter((l) => l !== shaft).sort((a, b) => a.coords[1] - b.coords[1]);
     for (const [i, spur] of spurs.entries()) {
-      const [sx, sy, ex, ey] = spur.coords, ink = branchStyle(spur.node, 2);
+      const [sx, sy, ex, ey] = spur.coords, ink = branchStyle(spur.node, spurStrokeWidth);
       const event = events[i], owner = graphicsBox(event), eventMatrix = upright(event);
       const crossY = sy * shaft.m.d + shaft.m.f;
       const endpoint = ex * shaft.m.a + shaft.m.e;
@@ -228,14 +235,14 @@ function trimFrozenTimelineHead(svg: SVGSVGElement, parsed: Readings): boolean {
         marker.getAttribute("orient") !== "auto" ||
         !["", "strokeWidth"].includes(marker.getAttribute("markerUnits") ?? "") ||
         marker.childElementCount !== 1 || !arrow?.matches("path") ||
-        arrow.getAttribute("d") !== "M 0,0 V 4 L6,2 Z" ||
+        arrow.getAttribute("d") !== stockArrowPath ||
         !cleanPaint(marker, svg) || !cleanPaint(arrow, svg) ||
         getComputedStyle(arrow).stroke !== "none" ||
         ["viewBox", "transform", "style", "overflow"].some((name) => marker.hasAttribute(name)) ||
         ["transform", "style", "filter", "clip-path", "mask", "marker-start", "marker-mid", "marker-end"]
           .some((name) => arrow.hasAttribute(name)) ||
         marker.getAttribute("markerWidth") !== "6" || marker.getAttribute("markerHeight") !== "4" ||
-        marker.getAttribute("refX") !== "5" || marker.getAttribute("refY") !== "2") return false;
+        marker.getAttribute("refX") !== String(stockArrowRefX) || marker.getAttribute("refY") !== "2") return false;
 
     const gap = ptToCssPx(gapPt) + layoutReservePx;
     const t = measuredTitle(title);
@@ -243,14 +250,20 @@ function trimFrozenTimelineHead(svg: SVGSVGElement, parsed: Readings): boolean {
     const shaftX = x * shaft.m.a + shaft.m.e;
     const headY = y * shaft.m.d + shaft.m.f;
     const endY = tail * shaft.m.d + shaft.m.f;
-    const width = 2 * shaft.m.a;
+    const width = shaftStrokeWidth / 2 * shaft.m.a;
     if (!t || !first || (shaftX - width >= t.right || shaftX + width <= t.left) ||
         (headY >= t.bottom || endY <= t.top)) return false;
-    const firstInkTop = (first.coords[1] - 1) * shaft.m.d + shaft.m.f;
-    const newTop = timelineHeadWithinGap({ current: headY, titleBottom: t.bottom, firstSpurInkTop: firstInkTop, gap });
-    if (newTop === undefined || endY - newTop <= 8 * shaft.m.d) return false;
+    const firstInkTop = (first.coords[1] - spurStrokeWidth / 2) * shaft.m.d + shaft.m.f;
+    // A downwards axis rotates marker x into positive local y. Keep the
+    // arrow below the new head, so the latter is the first painted axis ink.
+    const axisArrowInkTop = (tail - stockArrowBackward * shaftStrokeWidth) * shaft.m.d + shaft.m.f;
+    const newTop = timelineHeadWithinGap({
+      current: headY, titleBottom: t.bottom, firstSpurInkTop: firstInkTop, axisArrowInkTop, gap,
+    });
+    if (newTop === undefined) return false;
     // The frozen arrow at each spur lies outside the shaft's swept ink strip.
-    if (spurs.some(({ coords: [, , ex] }) => ex - x <= 2 + 10)) return false;
+    if (spurs.some(({ coords: [, , ex] }) =>
+      ex - x <= shaftStrokeWidth / 2 + stockArrowBackward * spurStrokeWidth)) return false;
 
     const strip = { left: shaftX - width, right: shaftX + width, top: headY, bottom: newTop };
     const paint = [...svg.querySelectorAll<SVGGraphicsElement>("path,rect,line,polyline,polygon,circle,ellipse,text,tspan")];
@@ -278,7 +291,7 @@ function trimFrozenTimelineHead(svg: SVGSVGElement, parsed: Readings): boolean {
       axisPaint.markerEnd, first.node.getAttribute("y1"), first.node.getAttribute("x1")]);
     edited = { axis, y1: originalHead };
     axis.setAttribute("y1", String(next));
-    const after = upright(svg), a = branchStyle(axis, 4);
+    const after = upright(svg), a = branchStyle(axis, shaftStrokeWidth);
     const echo = coordinates(axis), moved = upright(axis);
     const inkHead = axis.getPointAtLength(0);
     const afterTitle = measuredTitle(title);
@@ -286,7 +299,7 @@ function trimFrozenTimelineHead(svg: SVGSVGElement, parsed: Readings): boolean {
     accepted = !!after && !!a && !!echo && !!moved && sameMatrix(moved, shaft.m) &&
       !!afterTitle && finalY !== undefined && Number.isFinite(finalY) &&
       cssPxToPt(finalY - afterTitle.bottom) >= gapPt &&
-      cssPxToPt(firstInkTop - finalY) >= gapPt &&
+      cssPxToPt(firstInkTop - finalY) >= gapPt && finalY < axisArrowInkTop &&
       echo[0] === x && echo[1] === next && echo[2] === x && echo[3] === tail &&
       JSON.stringify([afterTitle, after.a, after.d, after.e, after.f, svg.getAttribute("viewBox"),
         svg.getAttribute("width"), svg.getAttribute("height"), a.stroke, a.strokeWidth,

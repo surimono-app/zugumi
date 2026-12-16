@@ -37,7 +37,7 @@ describe("sectionless timeline source and guarded head interval", () => {
       [76.2495, 86.2323, 114.2640],
       [52.0522, 58.7781, 76.9720],
     ]) {
-      const head = timelineHeadWithinGap({ current, titleBottom, firstSpurInkTop, gap: 2.1 });
+      const head = timelineHeadWithinGap({ current, titleBottom, firstSpurInkTop, axisArrowInkTop: firstSpurInkTop + 10, gap: 2.1 });
       expect(head).toBeCloseTo(titleBottom + 2.1);
       expect(head).toBeLessThan(firstSpurInkTop - 2.1);
     }
@@ -48,16 +48,31 @@ describe("sectionless timeline source and guarded head interval", () => {
     const titleBottom = 115.63767558044125;
     const firstSpurInkTop = 114.25790906104245 / 0.75;
     const head = timelineHeadWithinGap({
-      current, titleBottom, firstSpurInkTop, gap: 2 / 0.75 + 0.25,
+      current, titleBottom, firstSpurInkTop, axisArrowInkTop: firstSpurInkTop + 10,
+      gap: 2 / 0.75 + 0.25,
     });
     expect(head).toBeGreaterThan(118.26918940767223); // held V4 final head
     expect((head! - titleBottom) * 0.75).toBeCloseTo(2.1875, 9);
     expect((firstSpurInkTop - head!) * 0.75).toBeGreaterThan(2);
   });
 
+  test("refuses a short or touching axis marker even with room before the first spur", () => {
+    // Frozen auto-oriented marker: the path starts at x=0, refX=5,
+    // stroke-width=4. The tail arrow therefore starts 20 SVG units above y2.
+    // Use a scaled viewport with an offset; only the physical coordinates are comparable.
+    const scale = 0.5;
+    const offset = 14;
+    const projectedArrowTop = (tail: number) => (tail - 20) * scale + offset;
+    const interval = { current: 23, titleBottom: 30, firstSpurInkTop: 37, gap: 2.5 };
+    expect(timelineHeadWithinGap({ ...interval, axisArrowInkTop: projectedArrowTop(53) })).toBeUndefined();
+    expect(timelineHeadWithinGap({ ...interval, axisArrowInkTop: projectedArrowTop(57) })).toBeUndefined();
+    expect(timelineHeadWithinGap({ ...interval, axisArrowInkTop: projectedArrowTop(67) })).toBe(32.5);
+    expect(timelineHeadWithinGap({ ...interval, axisArrowInkTop: Infinity })).toBeUndefined();
+  });
+
   test("stops for touching guard bands, a previously clear shaft or invalid metrics", () => {
-    expect(timelineHeadWithinGap({ current: 8, titleBottom: 18, firstSpurInkTop: 22, gap: 2 })).toBeUndefined();
-    expect(timelineHeadWithinGap({ current: 19, titleBottom: 18, firstSpurInkTop: 40, gap: 2 })).toBeUndefined();
-    expect(timelineHeadWithinGap({ current: 8, titleBottom: 18, firstSpurInkTop: NaN, gap: 2 })).toBeUndefined();
+    expect(timelineHeadWithinGap({ current: 8, titleBottom: 18, firstSpurInkTop: 22, axisArrowInkTop: 40, gap: 2 })).toBeUndefined();
+    expect(timelineHeadWithinGap({ current: 19, titleBottom: 18, firstSpurInkTop: 40, axisArrowInkTop: 50, gap: 2 })).toBeUndefined();
+    expect(timelineHeadWithinGap({ current: 8, titleBottom: 18, firstSpurInkTop: NaN, axisArrowInkTop: 40, gap: 2 })).toBeUndefined();
   });
 });
