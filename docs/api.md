@@ -70,7 +70,7 @@ const paper = {
 
 `paperPreset("A4", 15, 1)` yields 180 × 267 mm. `paperPreset("A5", 15, 1)` yields 118 × 180 mm. Both presets are portrait. Supply an explicit text area for landscape pages, multiple columns, or custom sizes.
 
-`placement.before` is the intrinsic size used for placement; `placement.after` is the effective size after the recorded scale. `placement.samples` records the measured edge text and rule widths used for the final minimum-size checks. `nativeLayout.smallestTextPt`, when available, describes the final native diagram's smallest text.
+`placement.before` is the intrinsic size used for placement; `placement.after` is the effective size after the recorded scale. `placement.samples` records the measured edge text and rule widths used for the final minimum-size checks. Anonymous sample paths identify those pre-paint measurements; they are not selectors into the returned SVG. `nativeLayout.smallestTextPt`, when available, describes the final native diagram's smallest text.
 
 If a host applies another scale after rendering, recheck it against the original measurements:
 
