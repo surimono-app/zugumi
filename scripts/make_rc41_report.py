@@ -135,14 +135,14 @@ def selected_measurements(row, request):
                         sourceDirection="LR", selectedDirection="LR", **gutters)
 
 
-def select_continuation_drawings(evidence, output, receipt):
+def select_continuation_drawings(evidence, output, receipt, *, expected_version=VERSION):
     """Keep all three saved phases; proof helpers consume only the after phase."""
     selected = []
     records = {}
     for engine in ENGINES:
         folder = evidence / FAMILY / engine
         record = checked_json(folder / f"{FAMILY}-{engine}.json")
-        require(record.get("version") == VERSION and record.get("baselineVersion") == release.previous.VERSION
+        require(record.get("version") == expected_version and record.get("baselineVersion") == release.previous.VERSION
                 and record.get("baselineAccepted") is False
                 and record.get("baselineSourceCommit") == release.FROZEN_COMMIT
                 and record.get("baselineCoreSHA256") == release.FROZEN_JS["zugumi.js"]
@@ -181,18 +181,20 @@ def select_continuation_drawings(evidence, output, receipt):
                     (output / filename).write_text(embed_drawing(raw_path.read_text(), dimensions))
                     item["browsers"][engine][paper][phase] = dict(
                         file=filename, svgSHA256=digest(output / filename), rawSvgSHA256=row["svgSHA256"],
-                        version=release.previous.VERSION if phase == "previous" else VERSION,
+                        version=release.previous.VERSION if phase == "previous" else expected_version,
                         request=request, fits=row["fits"], minPt=minimum, diagnostics=row["diagnostics"],
                         measurements=measurements, **dimensions)
         selected.append(item)
     return selected
 
 
-def select_drawings(evidence, output, receipt):
+def select_drawings(evidence, output, receipt, *, expected_version=VERSION):
     selected = retained.select_drawings(evidence, output)
     require([item["id"] for item in selected] == [spec["id"] for spec in retained.SPECS],
             "Inherited representative selection differs")
-    return selected + select_continuation_drawings(evidence, output, receipt)
+    if expected_version == VERSION:
+        return selected + select_continuation_drawings(evidence, output, receipt)
+    return selected + select_continuation_drawings(evidence, output, receipt, expected_version=expected_version)
 
 
 def measurement_text(row):
@@ -218,12 +220,12 @@ def focused_summary(evidence):
     return focused
 
 
-def make_reader(evidence, output, receipt, selected, focused, proofs):
-    """Describe RC41 directly without changing inherited producer globals."""
+def specimen_cards(selected, release_label, describe):
+    """Render saved phases with the label and measurements of the requested reader."""
     cards = []
     for item in selected:
-        phases = (("previous", item["baseline"]["label"]), ("control", "RC41 separate control"), ("after", "RC41 opt-in")) \
-            if item["family"] == FAMILY else (("before", item["baseline"]["label"]), ("after", "RC41"))
+        phases = (("previous", item["baseline"]["label"]), ("control", release_label + " separate control"), ("after", release_label + " opt-in")) \
+            if item["family"] == FAMILY else (("before", item["baseline"]["label"]), ("after", release_label))
         groups = []
         for engine in ENGINES:
             for paper in PAPERS:
@@ -232,7 +234,7 @@ def make_reader(evidence, output, receipt, selected, focused, proofs):
                     row = item["browsers"][engine][paper][phase]
                     codes = ", ".join(entry.get("code", "unknown") for entry in row["diagnostics"]) or "none"
                     panels.append(f'<section class="panel"><h4>{engine.title()} · {paper} / {escape(label)}</h4>'
-                        f'<p class="metric">{escape(metric(row))}</p><p>{escape(measurement_text(row))}</p>'
+                        f'<p class="metric">{escape(metric(row))}</p><p>{escape(describe(item["family"], row))}</p>'
                         f'<p>Diagnostics: {escape(codes)}</p><a href="{row["file"]}"><img loading="lazy" '
                         f'src="{row["file"]}" alt="{escape(item["title"])}: {escape(label)}, {engine}, {paper}"></a>'
                         f'<p><a href="{row["file"]}">Open full-size SVG</a></p></section>')
@@ -242,6 +244,11 @@ def make_reader(evidence, output, receipt, selected, focused, proofs):
         cards.append(f'<article class="case" id="{item["id"]}"><h3>{escape(item["title"])}</h3>'
                      f'<p>{escape(item["note"])}</p>{origin}{"".join(groups)}'
                      f'<p><a href="{item["source"]}" download>Download the exact manuscript</a></p></article>')
+    return cards
+
+
+def make_reader(evidence, output, receipt, selected, focused, proofs):
+    cards = specimen_cards(selected, "RC41", lambda family, row: measurement_text(row))
     comparisons = {role: {engine: checked_json(evidence / f"{prefix}catalogue-comparison-{engine}.json")
                          for engine in ENGINES}
                    for role, prefix in (("accepted RC39", ""), ("frozen RC40 (unaccepted)", "rc40-"))}
