@@ -99,7 +99,7 @@ This validates the recorded edge-text and rule minimums and the available text a
 | `paperFoldLanes` | Unspecified | Request an integer number of rows or columns, at least 2 |
 | `paperFoldWhen` | Depends on fold mode | `overflow`, or also slender charts with `elongated`; auto folding considers slender charts by default |
 | `nativeOrientation` | `"preserve"` | Opt into an orthogonal candidate with `auto` for class, state, and ER diagrams only |
-| `erRankPolicy` | `"separate"` | Print ER: `"staggered"` supports a bounded three-table LR branch; `"staggered-continuation"` supports an upper four-table continuation. Both require preserved direction. |
+| `erRankPolicy` | `"separate"` | Print ER with preserved direction: `"staggered"` for a three-table LR branch, `"staggered-continuation"` for an upper four-table continuation, or experimental `"staggered-lower-continuation"` for a lower four-table continuation. |
 | `minFontSizePt` | 8 | Automatic body and heading floor, from 7 to 12 pt |
 | `fillPaperHeight` | `false` | Expand vertical flowchart rank spacing toward available height without enlarging ink |
 | `useManuscriptOptions` | `true` | Read supported preamble comments |
@@ -112,13 +112,23 @@ and explicit padding retain their preceding drawing. An explicit staggered
 request reports `nativeLayout.erRankPolicy` and whether the selected candidate
 used it in `nativeLayout.erStaggeredApplied`.
 
-The separate [four-table continuation policy](er-staggered-continuation.md)
-requires the original upper child to continue to one terminal table. It retains
-the existing default and three-table policies. Unsupported topology, a lower
-continuation, uncertain geometry and placement scales other than 1 retain the
-preceding drawing and its diagnostics. Its numerical port and clipping contract
-is documented with the policy; successful fitting is not a claim that arbitrary
-four-table diagrams can fit the same page.
+The [upper four-table policy](er-staggered-continuation.md) requires the
+original upper child to continue to a terminal table. A lower continuation
+in the upper-policy verification fixture is a refusal control for that option.
+
+The [experimental lower four-table policy](er-staggered-lower-continuation-experiment.md)
+requires a separate `erRankPolicy: "staggered-lower-continuation"` request.
+Both four-table policies require a plain LR branch, automatic fitting,
+preserved direction, and placement scale 1. Fixed fitting and explicit padding
+preserve the preceding drawing.
+
+The lower policy retries the wrapped drawing only when the original lower child
+continues to the terminal table. The standard, compact and wrapped trials must
+retain the same measured text, pass their label and output checks, and all
+exceed the usable width even at the requested body-size floor. The wrapped
+allocator must also report a width shortfall for this source. The retry must
+preserve relationships and pass geometry, type-size and placement checks.
+An existing fit or an ineligible trial retains the ordinary result.
 
 A refused plain ER allocator can report a source-bound
 [`erWidthBudget`](er-width-budget.md) on its native trial. This describes the

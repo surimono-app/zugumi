@@ -5,36 +5,39 @@ entries expose the same API and keep third-party rendering engines separate.
 Rendering requires a browser DOM; importing the module and using scalar helpers
 such as `paperPreset` does not.
 
-The public GitHub repository contains the buildable source and normal development
-fixtures. Its Git history starts with the RC28 MIT source import. The public-history
-download preserves that actual public history; it does not reconstruct the earlier
-original development history. The continuation and verification downloads retain
-the current accepted rendering evidence and identify their exact comparison inputs.
-See the [public-source handoff guide](public-handoff.md) for their contents and
-restoration checks. No package has been published to an npm registry as part of this
-release; `private: true` prevents an accidental publish.
+Build RC41 from its Git source. Its [acceptance record](rc41-acceptance.md)
+identifies the pinned comparison assets. The RC39 handoff archives document
+that earlier release. The SDK uses `private: true` to prevent npm publication.
 
 ## Build an installable package
+
+From the RC41 source checkout, build with Bun 1.3.14. Installing the build
+dependencies requires registry access or a populated Bun cache. The remaining
+commands use local files.
 
 ```sh
 bun install --frozen-lockfile
 bun run build
-npm pack --ignore-scripts
+npm pack --offline --ignore-scripts
 ```
 
-This produces a `zugumi-<version>.tgz` archive. Install that file into your
-application with your package manager, for example:
+Install the resulting tarball in a new, empty consumer directory. Copy the
+pinned Mermaid provider from the same checkout. The SDK package expects the
+host to supply this asset.
 
 ```sh
-npm install /path/to/zugumi-0.1.0-rc.39.tgz
+sdk_source="$PWD"
+consumer=$(mktemp -d)
+cd "$consumer"
+npm install --offline --ignore-scripts --no-audit --fund=false "$sdk_source/zugumi-0.1.0-rc.41.tgz"
+cp "$sdk_source/comparison/vendor/mermaid-12.2.0.min.js" ./mermaid-12.2.0.min.js
 ```
 
 The package includes compiled JavaScript, TypeScript declarations, English
 guides, the original-code license, and the notices and corresponding sources
 for the optional bundled Beautiful engine. It excludes development fixtures,
 test output, historical evidence, source files, and dependencies installed in
-the repository. Use the continuation or verification download when you need the
-accepted rendering records; the installable SDK does not contain that evidence.
+the repository.
 
 `npm pack` without `--ignore-scripts` runs the `prepack` build and therefore needs
 Bun on `PATH`. Building explicitly first makes it clear which output is being
@@ -42,31 +45,144 @@ packed. Neither command publishes to a registry.
 
 ## ES module entry
 
-```js
-import { renderDiagram, paperPreset, builtinThemes } from "zugumi";
+Use the exported `renderDiagram` function with your own Mermaid instance.
+The example below imports `zugumi` in a browser without a bundler.
 
-const result = await renderDiagram({
-  source: "flowchart LR\nA[Draft] --> B[Review] --> C[Print]",
-  mermaid: hostMermaid,
-  engine: "print",
-  theme: {
-    ...builtinThemes.aizuri,
-    fonts: {
-      node: ["Arial", "Liberation Sans", "Helvetica"],
-      edge: ["Arial", "Liberation Sans", "Helvetica"],
-      group: ["Arial", "Liberation Sans", "Helvetica"],
-    },
-  },
-  paper: paperPreset("A5", 15, 1),
-  allowFontFallback: true,
-});
+### Render, save and print from the installed ES module
+
+Save this page as `index.html` in the consumer directory. The import map
+resolves the package name to its installed ESM entry. The local Mermaid script
+provides the instance passed to the renderer.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Paper diagram proof</title>
+  <style>
+    body { font: 1rem system-ui, sans-serif; }
+    textarea, label, output { display: block; margin-bottom: .5rem; }
+    output { white-space: pre-line; }
+    img[src] { display: block; }
+    img:not([src]) { display: none; }
+    @media print {
+      body { margin: 0; }
+      #controls { display: none; }
+    }
+  </style>
+  <style id="page-size">@page { size: A5 portrait; margin: 15mm; }</style>
+  <script src="./mermaid-12.2.0.min.js"></script>
+  <script type="importmap">
+    { "imports": { "zugumi": "./node_modules/zugumi/dist/index.js" } }
+  </script>
+</head>
+<body>
+  <div id="controls">
+    <label>Paper
+      <select id="paper"><option>A4</option><option selected>A5</option></select>
+    </label>
+    <label for="source">Mermaid manuscript</label>
+    <textarea id="source" rows="4" cols="42">flowchart LR
+  A[Draft] --> B[Review]
+  B --> C[Print]</textarea>
+    <button id="render" type="button">Render proof</button>
+    <a id="save" download="diagram.svg" hidden>Save SVG</a>
+    <output id="status" aria-live="polite">Ready to render.</output>
+  </div>
+  <img id="preview" alt="Rendered diagram">
+
+  <script type="module">
+    import { builtinThemes, paperPreset, renderDiagram } from "zugumi";
+
+    const byId = (id) => document.getElementById(id);
+    const paper = byId("paper");
+    const source = byId("source");
+    const preview = byId("preview");
+    const save = byId("save");
+    const status = byId("status");
+    const latin = ["Arial", "Liberation Sans", "Helvetica"];
+    let generation = 0;
+    let svgURL;
+
+    function invalidate() {
+      generation++;
+      preview.removeAttribute("src");
+      save.removeAttribute("href");
+      save.hidden = true;
+      if (svgURL) URL.revokeObjectURL(svgURL);
+      svgURL = undefined;
+      byId("page-size").textContent =
+        `@page { size: ${paper.value} portrait; margin: 15mm; }`;
+      status.textContent = "Ready to render.";
+    }
+
+    source.addEventListener("input", invalidate);
+    paper.addEventListener("change", invalidate);
+    byId("render").addEventListener("click", async () => {
+      invalidate();
+      const current = generation;
+      status.textContent = "Rendering…";
+      try {
+        const result = await renderDiagram({
+          source: source.value,
+          mermaid: globalThis.mermaid,
+          engine: "print",
+          mode: "proof",
+          theme: {
+            ...builtinThemes.aizuri,
+            fonts: { node: latin, edge: latin, group: latin },
+          },
+          paper: paperPreset(paper.value, 15, 1),
+          allowFontFallback: true,
+        });
+        if (current !== generation) return;
+
+        const accepted = result.ok && result.fits;
+        const codes = result.diagnostics.map((diagnostic) => diagnostic.code);
+        status.textContent = [
+          accepted ? "Proof fits." : "No fitting proof.",
+          ...codes,
+        ].join("\n");
+        if (!accepted) return;
+
+        svgURL = URL.createObjectURL(new Blob([result.svg], {
+          type: "image/svg+xml",
+        }));
+        preview.src = svgURL;
+        save.href = svgURL;
+        save.hidden = false;
+      } catch (error) {
+        if (current === generation) status.textContent = String(error);
+      }
+    });
+  </script>
+</body>
+</html>
 ```
 
-`hostMermaid` is the Mermaid 12.2.0 instance already loaded by your application.
-Zugumi does not install or initialize a second copy at module import time. The
-ES module does not assign `globalThis.Zugumi`; use its named exports directly.
-The generated declarations support both TypeScript's `Bundler` and `NodeNext`
-module resolution. There is no CommonJS `require` entry.
+In that directory run `python3 -m http.server 8000 --bind 127.0.0.1`, open
+[the local page](http://127.0.0.1:8000/), choose A4 or A5 and select **Render
+proof**. **Save SVG** downloads the same SVG shown in the preview. To print
+a fitting proof, choose the matching paper in the browser's print dialog,
+set scale to 100% and turn off headers and footers. The page reserves 15 mm
+on each edge and displays the SVG at its intrinsic physical size.
+
+Use trusted local manuscripts with this example. The preview loads an image
+from a Blob URL. Editing the manuscript or paper clears both the preview and
+download, including when a previous render finishes later. The host can reject
+additional diagnostic codes even when the proof fits. For example, reject
+`paper-fold-unavailable` if an exact lane count is mandatory. Diagnostic
+messages are primarily Japanese; the example displays every diagnostic code.
+
+The example permits font fallback and requests installed Latin families for
+its English text. The exported SVG references its fonts without embedding
+them. Make the resolved fonts available wherever the SVG will be viewed or
+printed. See [font handling](api.md#fonts).
+
+The ESM entry exposes named exports. Its generated declarations support
+TypeScript's `Bundler` and `NodeNext` module resolution. There is no CommonJS
+`require` entry.
 
 The optional Beautiful adapter can be loaded explicitly:
 
@@ -92,8 +208,7 @@ scripts rather than relying on browser-specific `file:` module import rules:
 ```
 
 From a source checkout, copy the SDK files from `dist/` and the pinned
-`comparison/vendor/mermaid-12.2.0.min.js` into the same delivery directory. The
-standard recipient-facing runtime ZIP already includes both. This entry
+`comparison/vendor/mermaid-12.2.0.min.js` into the same delivery directory. This entry
 exposes `globalThis.Zugumi`. Load `beautiful-1.1.3.js` only when selecting
 the Beautiful engine. Choose one SDK entry per browser world to avoid creating
 independent instances of the same rendering coordinator.
@@ -108,6 +223,8 @@ independent instances of the same rendering coordinator.
 
 ## Check the package as a recipient
 
+Run these checks from the source checkout.
+
 ```sh
 bun run build
 python3 tests/inspect_package.py --output /tmp/zugumi-package-check
@@ -120,8 +237,8 @@ license/source assets are present and that development evidence is absent. It
 does not use installed repository dependencies to resolve the consumer API and
 does not publish or fetch packages.
 
-For the classic runtime, rebuild and inspect its dependency graph before making
-the ZIP:
+To build a classic runtime ZIP locally, rebuild the scripts and inspect their
+dependency graph:
 
 ```sh
 bun run build
@@ -130,7 +247,7 @@ python3 scripts/package_runtime.py /tmp/zugumi-runtime.zip
 python3 -m unittest discover -s tests -p test_runtime_package.py
 ```
 
-The runtime package binds each shipped script to the build audit, includes the
+The generated ZIP binds each included script to the build audit, includes the
 MIT license and an English offline notice page, and retains the matching
 third-party sources. The package check does not replace browser rendering,
 macOS WKWebView acceptance, or physical printing checks.
