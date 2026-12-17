@@ -1,6 +1,0 @@
-C4Context
- Person(editor, "編集者", "共同で内容を編集する")
- System(workspace, "共同編集", "操作履歴を保持して変更を配信する")
- System_Ext(permission, "権限管理", "組織ごとの権限を管理する")
- BiRel(editor, workspace, "編集操作を送信し他の利用者の変更を受信する", "WebSocket / Edit event")
- Rel(workspace, permission, "公開範囲に応じた編集権限を問い合わせる", "HTTPS / Permission API")
