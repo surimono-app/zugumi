@@ -39,7 +39,7 @@ const typography =
   "font-family font-size font-weight font-style font-stretch font-variant letter-spacing word-spacing text-decoration text-anchor dominant-baseline alignment-baseline baseline-shift direction unicode-bidi white-space".split(
     " ",
   );
-const properties = [...paint, ...typography];
+export const frozenSvgProperties = Object.freeze([...paint, ...typography]);
 const initialNonInherited: Record<string, string> = {
   opacity: "1",
   display: "inline",
@@ -55,7 +55,7 @@ const initialNonInherited: Record<string, string> = {
   "flood-opacity": "1",
 };
 const cssAllowed = new Set([
-  ...properties,
+  ...frozenSvgProperties,
   ...cssGeometry,
   "background",
   "background-color",
@@ -172,7 +172,7 @@ function inspectAttributes(element: Element) {
       const allowed = safeDeclarations((element as SVGElement).style);
       if (allowed.length) element.setAttribute("style", allowed.join(";"));
       else element.removeAttribute("style");
-    } else if (properties.includes(name) || cssAllowed.has(name)) {
+    } else if (frozenSvgProperties.includes(name) || cssAllowed.has(name)) {
       checkResourceTokens(value);
     } else if (!geometry.has(name)) {
       throw new EngineError(
@@ -191,6 +191,9 @@ export interface NormalizeOptions {
   portableTimelineBaseline?: boolean;
   configure?: (svg: SVGSVGElement) => void;
   observe?: (svg: SVGSVGElement) => void;
+  // Final DOM context, including paper-dependent CSS. Only for in-place
+  // changes that preserve the measured label geometry and drawing extent.
+  onPaper?: (svg: SVGSVGElement, paper: SVGRectElement) => void;
 }
 
 function prepared(source: string, nativeType?: string) {
@@ -304,6 +307,7 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
       rect.style.setProperty("stroke", "none", "important");
       rect.setAttribute("data-zg-role", "paper");
       svg.prepend(rect);
+      options.onPaper?.(svg, rect);
     }
     const nodes = [svg, ...svg.querySelectorAll<SVGElement>("*:not(style)")];
     const geometricCss = captureGeometry(svg);
@@ -347,11 +351,11 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
           "svg.stroke",
           "この罫は配置倍率に応じて太さが変わらないため、通常の線幅として仕上がりを判定できません。",
         );
-      const values = properties.map((key) => cs.getPropertyValue(key));
+      const values = frozenSvgProperties.map((key) => cs.getPropertyValue(key));
       const parent = node.parentElement
         ? computed.get(node.parentElement)
         : undefined;
-      for (const [i, key] of properties.entries()) {
+      for (const [i, key] of frozenSvgProperties.entries()) {
         const value = values[i];
         if (!value) continue;
         const baseline = initialNonInherited[key] ?? parent?.[i];

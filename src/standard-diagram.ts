@@ -41,6 +41,7 @@ import {
 } from "./engines/gantt-labels";
 import { fitGitLabels } from "./engines/git-labels";
 import { separateJourneyActorPairs } from "./engines/journey-actor-spacing";
+import { separateJourneyActorTriples } from "./engines/journey-actor-triple";
 import { fitJourneyLabels } from "./engines/journey-labels";
 import { officialParseError, withMermaidInstance } from "./engines/official";
 import { diagramId, type NormalizeOptions, normalizeSvg } from "./engines/svg";
@@ -409,6 +410,7 @@ export async function drawStandardDiagram(
   allowSequenceFrameClearance = false,
   continuationMidpoint?: { allow: boolean; onSelected: () => void },
   onSelectedStockSectionlessShaft?: () => void,
+  allowStockJourneyTriples = false,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -942,6 +944,16 @@ export async function drawStandardDiagram(
                 type === "timeline" &&
                 plainTimelineForPortableBaseline(source),
               background: print?.paper ?? "#ffffff",
+              onPaper:
+                print &&
+                type === "journey" &&
+                allowStockJourneyTriples &&
+                paper &&
+                fit !== "fixed" &&
+                paddingPx === undefined
+                  ? (svg, background) =>
+                      separateJourneyActorTriples(svg, source, background)
+                  : undefined,
               configure: (svg) => {
                 restoreChartLabels(svg, chartPlan);
                 if (type === "sequenceDiagram")
