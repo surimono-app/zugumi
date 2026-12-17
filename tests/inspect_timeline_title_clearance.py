@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from browser_env import browser_session, clean_consumer
 from verify_rc24 import canonical_svg_signature
+from timeline_portable_receipts import (GLYPHS, PORTABLE_FLAG, PROTOCOL, digest, outside_axis_pixels,
+                                        pixel_mask, project_for_legacy, valid_glyph_trace)
 
 RC30_CORE = "d566c38989851120d051a3544757e7cde05324495ed7d88da371f61cc81b8aec"
 
@@ -95,7 +97,33 @@ def masks(page, output, key):
         page.locator("svg").first.screenshot(path=str(path))
         images[state] = Image.open(path).convert("L").point(lambda value: 255 if value < 128 else 0)
     overlap = ImageChops.multiply(images["axis"], images["title"])
-    return {"darkPixelIntersectionCount": sum(value > 0 for value in overlap.getdata()), "intersectionBoxPx": overlap.getbbox()}
+    return {"darkPixelIntersectionCount": overlap.histogram()[255], "intersectionBoxPx": overlap.getbbox()}
+
+
+def measure_portable_projection(page, folder, key, before, shipped, shown, *, target):
+    """Measure one reconstruction without replacing the actual exported SVG."""
+    prior = (folder / before["svg"]).read_bytes()
+    projection, restored = project_for_legacy(prior, shipped.encode(), target=target)
+    (folder / f"{key}-legacy-projection.svg").write_bytes(projection)
+    metrics = page.evaluate(MEASURE, {"svg": projection.decode(), "title": "",
+                                       "widthPt": before["dimensions"]["widthPt"]})
+    glyphs = page.evaluate(GLYPHS)
+    if shown != glyphs or not valid_glyph_trace(shown, shipped):
+        raise ValueError("Portable SVG and restored parent offset have different glyph geometry")
+    png = folder / f"{key}-legacy-projection.png"
+    page.locator("svg").first.screenshot(path=str(png))
+    with Image.open(folder / f"{key}-after.png") as actual, Image.open(png) as legacy:
+        if pixel_mask(actual, legacy).getbbox() is not None:
+            raise ValueError("Portable SVG and restored parent offset have different final pixels")
+    if outside_axis_pixels(folder, key, target=target):
+        raise ValueError("The retained browser image changed outside the removed rule endpoint")
+    png_names = ["before.png", "after.png", "legacy-projection.png"]
+    if target:
+        png_names += [f"{side}-{mask}.png" for side in ("before", "after") for mask in ("axis", "title")]
+    witness = {"restoredParentDyOrdinals": restored, "projectionSHA256": digest(projection),
+               "shippedGlyphTrace": shown, "projectionGlyphTrace": glyphs,
+               "pngSHA256": {name: digest((folder / f"{key}-{name}").read_bytes()) for name in png_names}}
+    return metrics, witness
 
 
 def run(args):
@@ -105,7 +133,7 @@ def run(args):
     if before_hash != RC30_CORE:
         raise ValueError("Use the exact final RC30 distribution for this comparison")
     current_hash = sha256((args.dist / "zugumi.js").read_bytes()).hexdigest()
-    records, failures, errors, direct = {}, [], [], None
+    records, failures, errors, direct, portability = {}, [], [], None, {}
     with browser_session(engine=args.browser, strict=True) as (context, environment, network):
         for phase, dist in (("before", args.previous_dist), ("after", args.dist)):
             with clean_consumer(context, dist=dist, with_beautiful=False) as page:
@@ -115,6 +143,7 @@ def run(args):
                         key = f"{name}-{paper}"
                         row = page.evaluate(RENDER, {"source": spec["source"], "paper": paper, "options": spec.get("options", {})})
                         pair = records.setdefault(key, {"source": spec["source"], "sourceSHA256": sha256(spec["source"].encode()).hexdigest(), "title": spec["title"], "options": spec.get("options", {})})
+                        shown = None
                         if row["ok"]:
                             svg = row.pop("svg")
                             file = args.output / f"{key}-{phase}.svg"
@@ -122,6 +151,8 @@ def run(args):
                             measured = page.evaluate(MEASURE, {"svg": svg, "title": spec["title"], "widthPt": row["dimensions"]["widthPt"]})
                             row.update(measured, svg=file.name, svgSHA256=sha256(svg.encode()).hexdigest())
                             page.locator("svg").first.screenshot(path=str(args.output / f"{key}-{phase}.png"))
+                            if args.prove_portable_offset and phase == "after":
+                                shown = page.evaluate(GLYPHS)
                             if measured["hasAxis"] and measured["hasTitle"]:
                                 row["rasterContact"] = masks(page, args.output, f"{key}-{phase}")
                         pair[phase] = row
@@ -137,15 +168,22 @@ def run(args):
                             continue
                         for field in ("text", "dimensions", "fits", "diagnostics", "native"):
                             check(before[field] == row[field], field + " changed")
+                        legacy_row = row
+                        if args.prove_portable_offset:
+                            try:
+                                legacy_row, portability[key] = measure_portable_projection(
+                                    page, args.output, key, before, svg, shown, target=bool(spec.get("target")))
+                            except ValueError as problem:
+                                failures.append(key + ": " + str(problem))
                         if spec.get("target"):
                             check(row["hasAxis"] and row["hasTitle"], "recognized title or vertical axis missing")
-                            check(same_drawing_signature(before, row, omit_axis_start=True), "geometry or paint beyond the upper axis endpoint changed")
+                            check(same_drawing_signature(before, legacy_row, omit_axis_start=True), "geometry or paint beyond the upper axis endpoint changed")
                             check(row["clearancePt"] is not None and row["clearancePt"] >= 1.8, "the upper axis endpoint lacks physical title clearance")
                             check(row.get("rasterContact", {}).get("darkPixelIntersectionCount") == 0, "title glyphs still intersect the axis")
                             if name == "multiple-events":
                                 check(before.get("rasterContact", {}).get("darkPixelIntersectionCount", 0) > 0, "the immutable baseline did not reproduce the defect")
                         if spec.get("unchanged"):
-                            check(same_drawing_signature(before, row), "protected control changed")
+                            check(same_drawing_signature(before, legacy_row), "protected control changed")
         if not args.target_only:
             with tempfile.TemporaryDirectory(prefix="zugumi-timeline-title-") as temporary:
                 helper = Path(temporary) / "probe.js"
@@ -166,6 +204,9 @@ def run(args):
                "previousSHA256": before_hash, "coreSHA256": current_hash, "targetOnly": args.target_only,
                "cases": records, "direct": direct, "failures": failures, "externalRequests": network, "pageErrors": errors,
                "measurement": "Final serialized SVG is reloaded before physical text-box clearance and separate unchanged title/axis raster masks are measured. Only the upper axis endpoint may change."}
+    if args.prove_portable_offset:
+        receipt["portableOffsetProof"] = {"kind": PROTOCOL, "cases": portability,
+                                          "liveGlyphMeasureSHA256": digest(GLYPHS.encode())}
     (args.output / f"timeline-title-clearance-{args.browser}.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"browser": args.browser, "cases": len(records), "passed": not failures, "failures": failures}))
     if failures:
@@ -179,4 +220,9 @@ if __name__ == "__main__":
     parser.add_argument("--dist", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--target-only", action="store_true")
-    run(parser.parse_args())
+    parser.add_argument(PORTABLE_FLAG, action="store_true",
+                        help="RC41 only: prove the reversible stock parent-dy export change")
+    args = parser.parse_args()
+    if args.prove_portable_offset and args.target_only:
+        parser.error("The portable proof requires all ten A4/A5 conditions")
+    run(args)

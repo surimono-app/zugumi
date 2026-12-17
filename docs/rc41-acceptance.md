@@ -57,6 +57,26 @@ A filled relationship path is refused because rerouting would also change its
 implicit closing polygon. Later geometry or identity changes must restore the
 complete serialized input and namespaced root attributes.
 
+### Retained timeline clearance and portable export
+
+The two inherited timeline stages still use the immutable RC30 renderer, ten
+A4/A5 conditions, and the original clearance thresholds and direct controls.
+RC41 preserves the portable SVG export fix: the same stock single-line card
+once stored a parent and a child `dy="1em"`. An alternate vector PDF importer
+adds both and lowers the card label, while the pinned browsers use the child's
+position without the duplicate parent offset.
+
+The stage keeps the real exported SVG and restores only the known duplicate
+parent attribute in a separately saved comparison SVG. The original timeline
+guard compares that reconstruction with RC30. Independently, the pinned
+browser reopens both current SVGs and requires identical glyph coordinates,
+bounds, and pixels. The reader rebuilds the reconstruction from the retained
+raw SVGs, rehashes the image witnesses, and rechecks the isolated rule/title
+masks. Arbitrary text offsets, changed child offsets, authored positioning,
+and other geometry or paint changes are not ignored. A failure in either leg
+stops the stage. This remains part of the same 90 stages, not an additional
+browser catalogue run or native PDF/printing acceptance.
+
 ## Execute from a frozen source
 
 Before starting the full run, confirm the representative selection in

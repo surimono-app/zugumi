@@ -16,6 +16,7 @@ import reproduce_rc40 as previous
 from reproduce_rc28 import ROOT, acceptance_inputs, digest
 from reproduce_rc34 import Stage
 from reproduce_rc39 import replace_argument
+from timeline_portable_receipts import PORTABLE_FLAG
 
 VERSION = "0.1.0-rc.41"
 BASELINE_VERSION = previous.BASELINE_VERSION
@@ -75,6 +76,8 @@ def stages(distributions, output, engines, runtime, catalogue_directory):
                     output / f"rc40-catalogue-comparison-{engine}.json")
                 yield Stage(f"rc40-catalogue-comparison-{engine}", checkpoint,
                             f"rc40-catalogue-comparison-{engine}.json", FROZEN_ROLE)
+            elif stage.name == f"timeline-title-clearance-{engine}":
+                yield Stage(stage.name, (*stage.command, PORTABLE_FLAG), stage.artifact, stage.baseline)
             else:
                 yield stage
 

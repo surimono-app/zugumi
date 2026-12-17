@@ -124,3 +124,6 @@ def validate_stage_receipt(stage, output, identities, baseline, version, lock):
     validate_retained(stage, output, identities, baseline, version, lock)
     if family == "catalogue":
         validate_catalogue_artwork(stage, output)
+    if family == "timeline-title-clearance":
+        from timeline_portable_receipts import validate_portable_stage
+        validate_portable_stage(stage, output, identities)

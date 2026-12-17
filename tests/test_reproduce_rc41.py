@@ -40,6 +40,9 @@ class ReleasePlanTests(unittest.TestCase):
             with self.subTest(stage=stage.name):
                 command = (replace_argument(stage.command, '--after-version', release.VERSION)
                            if stage.name.startswith('catalogue-comparison-') else stage.command)
+                if stage.name.startswith("timeline-title-clearance-"):
+                    self.assertNotIn(release.PORTABLE_FLAG, stage.command)
+                    command = (*command, release.PORTABLE_FLAG)
                 self.assertEqual(lookup[stage.name].command, command)
                 self.assertEqual(lookup[stage.name].baseline, stage.baseline)
                 self.assertEqual(lookup[stage.name].artifact, stage.artifact)
@@ -89,7 +92,8 @@ class ReleasePlanTests(unittest.TestCase):
         self.assertEqual(producer, source_inputs(release.ROOT, release=release))
         for name in ('scripts/reproduce_rc41.py', 'scripts/rc41_receipts.py',
                      'scripts/er_staggered_continuation_receipts.py', 'tests/browser_er_continuation_ports.js',
-                     'tests/browser_er_continuation_paint.js', 'tests/er_staggered_continuation_controls.py'):
+                     'tests/browser_er_continuation_paint.js', 'tests/er_staggered_continuation_controls.py',
+                     'scripts/timeline_portable_receipts.py'):
             self.assertIn(name, producer)
 
     def cli(self, root):
