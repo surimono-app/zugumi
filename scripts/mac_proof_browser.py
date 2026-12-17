@@ -12,7 +12,10 @@ from pathlib import Path
 import fitz
 from browser_env import ROOT, browser_session, write_json
 from host_roundtrip_driver import read_upstream, source_index
-from mac_proof import CASES, INPUTS, LABELS, PAPERS, inspect_original
+from mac_proof import (
+    CASES, INPUTS, LABELS, PAPERS, REJECTED, SANKEY,
+    check_rejection, digest, inspect_original, inspect_sankey,
+)
 from mac_proof_audit import measure
 
 HTML = """<!doctype html><html lang="ja"><meta charset="utf-8">
@@ -27,7 +30,7 @@ SCRIPTS = (
 )
 SOURCES = {
     p: (ROOT / p).read_text()
-    for p in ("fixtures/field-notes.mmd", "fixtures/unsupported/sankey.mmd")
+    for p in ("fixtures/field-notes.mmd", SANKEY, REJECTED)
 }
 
 
@@ -90,8 +93,9 @@ def chromium_print_control(page, clean_pdf, name, paper, drawing, save_dir):
     }
 
 
-def run_one(engine, strict, image_dir, pdf_dir):
+def run_one(engine, strict, image_dir, pdf_dir, drawings):
     rows = []
+    controls = {}
     _, anchor_js = read_upstream()
     with browser_session(engine=engine, strict=strict) as (
         context,
@@ -101,7 +105,7 @@ def run_one(engine, strict, image_dir, pdf_dir):
         page = context.new_page()
         page_errors = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
-        for name in [*CASES, "rejected"]:
+        for name in [*CASES, "sankey", "rejected"]:
             paper, scale = CASES.get(name, ("A5", 1))
             w, h = PAPERS[paper]
             margin = 15 * 72 / 25.4
@@ -111,32 +115,33 @@ def run_one(engine, strict, image_dir, pdf_dir):
             page.set_content(HTML)
             for script in SCRIPTS:
                 page.add_script_tag(path=ROOT / script)
-            source = SOURCES[
-                "fixtures/unsupported/sankey.mmd"
-                if name == "rejected"
-                else "fixtures/field-notes.mmd"
-            ]
+            source = SOURCES[{"sankey": SANKEY, "rejected": REJECTED}.get(name, "fixtures/field-notes.mmd")]
             result = page.evaluate(
                 "input => globalThis.runZugumiMacProof(input)",
                 {
                     "source": source,
+                    "scenario": name,
                     "widthPx": width,
                     "heightPx": height,
                     "scale": scale,
                     "font": "Noto Sans CJK JP",
                 },
             )
+            assert result.pop("source") == source
+            result["sourceSHA256"] = hashlib.sha256(source.encode()).hexdigest()
             if name == "rejected":
-                assert (
-                    not result["ok"]
-                    and result["sourcePreserved"]
-                    and result["svgCount"] == 0
-                ), result
-                assert "source-unsupported" in result["diagnostics"], result
-                rows.append({"id": name, **result})
+                check_rejection(result, digest(ROOT / REJECTED))
+                controls["rejection"] = result
                 continue
             assert result["ok"] and result["fits"] and result["sourcePreserved"], result
-            assert result.pop("source") == source
+            if name == "sankey":
+                for variant in ("whole", "paper"):
+                    path = drawings / f"{engine}-sankey-{variant}.svg"
+                    path.write_text(result.pop(variant), encoding="utf-8")
+                    inspect_sankey(path, source)
+                    result[variant + "SHA256"] = digest(path)
+                controls["sankey"] = result
+                continue
             assert result["fonts"] == dict.fromkeys(
                 ("node", "edge", "group"), "Noto Sans CJK JP"
             )
@@ -192,13 +197,13 @@ def run_one(engine, strict, image_dir, pdf_dir):
                     **result,
                     "geometry": dims,
                     "labelsVerified": list(LABELS),
-                    "sourceSHA256": hashlib.sha256(source.encode()).hexdigest(),
                 }
             )
         assert not page_errors and not network, (page_errors, network)
     return {
         "environment": environment,
         "cases": rows,
+        **controls,
         "externalRequests": network,
         "pageErrors": page_errors,
     }
@@ -208,18 +213,24 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--strict-environment", action="store_true")
     p.add_argument(
-        "--report", type=Path, default=ROOT / "evidence/mac-proof-linux.json"
+        "--report", type=Path, default=ROOT / "evidence/mac-proof-linux-v2.json"
     )
     p.add_argument("--capture-dir", type=Path)
     p.add_argument(
         "--pdf-dir", type=Path, help="A5の負の対照の実PDFを2枚保存するディレクトリ"
     )
     args = p.parse_args()
+    drawings = args.report.parent / (args.report.stem + "-drawings")
+    if args.report.exists() or drawings.exists():
+        p.error("新しい検証記録の出力先を指定してください。")
+    drawings.mkdir(parents=True)
     records = {
-        engine: run_one(engine, args.strict_environment, args.capture_dir, args.pdf_dir)
+        engine: run_one(engine, args.strict_environment, args.capture_dir, args.pdf_dir, drawings)
         for engine in ("chromium", "webkit")
     }
     report = {
+        "schema": 2,
+        "drawings": drawings.name,
         "scope": "Browser-side staging on Linux; regular content world. Native macOS print, PDF and physical paper are pending.",
         "assetSHA256": {
             p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in INPUTS

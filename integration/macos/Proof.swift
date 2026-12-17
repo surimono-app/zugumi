@@ -125,7 +125,13 @@ private final class NativeProof {
         return text
     }
 
-    func runCase(_ paper: Paper, percent: Int, rejected: Bool) async throws -> [String: Any] {
+    enum Scenario: String {
+        case manuscript = "fixtures/field-notes.mmd"
+        case sankey = "fixtures/unsupported/sankey.mmd"
+        case rejected = "fixtures/unsupported/multi-target-style.mmd"
+    }
+
+    func runCase(_ paper: Paper, percent: Int, scenario: Scenario) async throws -> [String: Any] {
         let start = ProcessInfo.processInfo.systemUptime
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
@@ -149,20 +155,37 @@ private final class NativeProof {
         try await loader.load(web)
         let ready = ProcessInfo.processInfo.systemUptime
 
-        let source = try text(rejected ? "fixtures/unsupported/sankey.mmd" : "fixtures/field-notes.mmd")
+        let source = try text(scenario.rawValue)
         let scale = Double(percent) / 100
-        let input: [String: Any] = ["source": source, "widthPx": paper.columnWidth * 1.25,
+        let input: [String: Any] = ["source": source, "scenario": scenario == .sankey ? "sankey" : "flowchart", "widthPx": paper.columnWidth * 1.25,
                                     "heightPx": paper.columnHeight * 1.25, "scale": scale, "font": family]
         let call = "return JSON.stringify(await globalThis.runZugumiMacProof(input));"
-        let answer = try await web.callAsyncJavaScript(call, arguments: ["input": input], in: nil, in: world)
+        let answer = try await web.callAsyncJavaScript(call, arguments: ["input": input], in: nil, contentWorld: world)
         guard let string = answer as? String,
               var row = try JSONSerialization.jsonObject(with: Data(string.utf8)) as? [String: Any]
         else { throw ProofFailure("JavaScriptから校正結果を取得できませんでした。") }
-        if rejected {
-            guard row["ok"] as? Bool == false else { throw ProofFailure("循環原稿にSVGが生成されました。") }
+        if scenario != .manuscript {
+            guard let returned = row.removeValue(forKey: "source") as? String, returned == source else {
+                throw ProofFailure("検査対象の原文を照合できません。")
+            }
+            row["sourceSHA256"] = sha256(Data(returned.utf8))
+        }
+        if scenario == .rejected {
+            guard row["ok"] as? Bool == false else { throw ProofFailure("拒否対象の原稿にSVGが生成されました。") }
             return row
         }
         guard row["ok"] as? Bool == true else { throw ProofFailure("校正を通過しませんでした。\(row)") }
+        if scenario == .sankey {
+            for variant in ["whole", "paper"] {
+                guard let drawing = row.removeValue(forKey: variant) as? String else {
+                    throw ProofFailure("サンキー図を保存できません。")
+                }
+                let data = Data(drawing.utf8)
+                try data.write(to: output.appendingPathComponent("sankey-" + variant + ".svg"), options: .atomic)
+                row[variant + "SHA256"] = sha256(data)
+            }
+            return row
+        }
         let id = "\(paper.name.lowercased())-\(percent)"
         guard let svg = row.removeValue(forKey: "svg") as? String,
               let returned = row.removeValue(forKey: "source") as? String, returned == source
@@ -224,7 +247,7 @@ private final class NativeProof {
         -> (diagram: RenderedDiagram, hash: String) {
         let token = UUID().uuidString
         let body = DiagramGeometry.anchors(printWidth: paper.columnWidth * 1.25, token: token)
-        let value = try await web.callAsyncJavaScript(body, arguments: [:], in: nil, in: world)
+        let value = try await web.callAsyncJavaScript(body, arguments: [:], in: nil, contentWorld: world)
         guard let string = value as? String else { throw ProofFailure("図の回収結果を読めません。") }
         let sources = try JSONDecoder().decode([DiagramGeometry.Source].self, from: Data(string.utf8))
         guard sources.count == 1 else { throw ProofFailure("図の回収数が1件ではありません。") }
@@ -371,7 +394,7 @@ private final class NativeProof {
             for percent in [100, 80] {
                 print("WKWebView印刷 \(paper.name) \(percent)%")
                 do {
-                    rows.append(try await runCase(paper, percent: percent, rejected: false))
+                    rows.append(try await runCase(paper, percent: percent, scenario: .manuscript))
                 } catch {
                     let id = "\(paper.name.lowercased())-\(percent)"
                     rows.append(["id": id, "paper": paper.name, "scale": Double(percent)/100,
@@ -380,14 +403,17 @@ private final class NativeProof {
                 }
             }
         }
+        let sankey: [String: Any]
+        do { sankey = try await runCase(a5, percent: 100, scenario: .sankey) }
+        catch { sankey = ["failure": error.localizedDescription] }
         let rejection: [String: Any]
-        do { rejection = try await runCase(a5, percent: 100, rejected: true) }
+        do { rejection = try await runCase(a5, percent: 100, scenario: .rejected) }
         catch { rejection = ["failure": error.localizedDescription] }
         let framework = Bundle(for: WKWebView.self)
         let webkit = (framework.object(forInfoDictionaryKey: "CFBundleVersion") as? String) ?? ""
-        try json(["schema": 1, "platform": "macOS", "route": "WKWebView.printOperation",
+        try json(["schema": 2, "platform": "macOS", "route": "WKWebView.printOperation",
                   "systemVersion": ProcessInfo.processInfo.operatingSystemVersionString, "webKitVersion": webkit,
-                  "inputSHA256": manifest, "cases": rows, "rejection": rejection],
+                  "inputSHA256": manifest, "cases": rows, "sankey": sankey, "rejection": rejection],
                  to: output.appendingPathComponent("native.json"))
     }
 }

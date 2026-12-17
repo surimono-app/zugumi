@@ -147,10 +147,10 @@ def main(report):
                     """() => [...document.querySelectorAll('svg text')].filter(t=>t.textContent.trim()).every(t=>t.getBBox().width>0)"""
                 )
                 assert result and not requests
-            refused = invoke(paths[0], ROOT / "fixtures/unsupported/sankey.mmd")
+            refused = invoke(paths[0], ROOT / "fixtures/unsupported/multi-target-style.mmd")
             assert (
                 refused.returncode
-                and "source-unsupported" in refused.stderr
+                and "source-unsupported [source.line[3]]" in refused.stderr
                 and kit.exists()
             )
             assert sha256(kit.read_bytes()).hexdigest() == before

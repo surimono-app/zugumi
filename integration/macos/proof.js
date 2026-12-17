@@ -32,8 +32,12 @@ globalThis.runZugumiMacProof = async (input) => {
         attempt.source === input.source &&
         pre.isConnected &&
         pre.textContent === input.source,
+      source: attempt.source,
       svgCount: document.querySelectorAll(".mermaid-block > svg").length,
-      diagnostics: attempt.diagnostics.map((d) => d.code),
+      diagnostics: attempt.diagnostics.map(({ code, path }) => ({
+        code,
+        path,
+      })),
     };
   }
   const finished = globalThis.ZugumiSurimono.finishPlacement(attempt);
@@ -47,6 +51,18 @@ globalThis.runZugumiMacProof = async (input) => {
     throw new Error("用紙用SVGと保存用原図を独立して登録できませんでした。");
   }
   await document.fonts.ready;
+  if (input.scenario === "sankey") {
+    const xml = new XMLSerializer();
+    return {
+      ok: true,
+      fits: attempt.result.fits,
+      sourcePreserved:
+        attempt.result.source === input.source && !pre.isConnected,
+      source: attempt.result.source,
+      whole: xml.serializeToString(whole),
+      paper: xml.serializeToString(attempt.svg),
+    };
+  }
   const pageBox = attempt.svg.getBoundingClientRect();
   const positionChecks = [
     "観察記録を募る",

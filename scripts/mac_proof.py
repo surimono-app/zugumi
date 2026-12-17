@@ -1,6 +1,8 @@
 """Build and run the offline WKWebView proof, or recheck a saved native report."""
 
 import argparse
+import csv
+from collections import Counter
 import hashlib
 import json
 import math
@@ -18,6 +20,8 @@ import mac_proof_calibration as calibration
 
 ROOT = Path(__file__).resolve().parents[1]
 NATIVE = Path("integration/macos")
+SANKEY = "fixtures/unsupported/sankey.mmd"
+REJECTED = "fixtures/unsupported/multi-target-style.mmd"
 INPUTS = (
     "dist/zugumi.js",
     "comparison/vendor/mermaid-12.2.0.min.js",
@@ -30,7 +34,8 @@ INPUTS = (
     "integration/macos/PDFMetrics.h",
     "scripts/mac_proof_calibration.py",
     "fixtures/field-notes.mmd",
-    "fixtures/unsupported/sankey.mmd",
+    SANKEY,
+    REJECTED,
 )
 PAPERS = {
     key: tuple(mm * 72 / 25.4 for mm in pair)
@@ -158,6 +163,84 @@ def inspect_original(path):
     return points
 
 
+def inspect_sankey(path, source):
+    """Read both topology and quantities back from a serialized Mermaid Sankey."""
+    rows = csv.reader(line for line in source.splitlines()[1:] if line.strip())
+    links = {}
+    incoming, outgoing = Counter(), Counter()
+    for start, end, quantity in rows:
+        value = int(quantity)
+        outgoing[start] += value
+        incoming[end] += value
+        links[start, end] = value
+    names = list(dict.fromkeys(name for pair in links for name in pair))
+    expected = [name + str(max(incoming[name], outgoing[name])) for name in names]
+    svg = ET.parse(path).getroot()
+    require(svg.tag == SVG + "svg", "サンキー図がSVGではありません")
+    labels = svg.findall(f".//{SVG}g[@class='node-labels']/{SVG}text")
+    require(["".join("".join(x.itertext()).split()) for x in labels] == expected,
+            "サンキー図のラベルまたは数量が原文と違います")
+
+    number = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+    nodes = svg.findall(f".//{SVG}g[@class='nodes']/{SVG}g[@class='node']")
+    require(len(nodes) == len(names), "サンキー図のノード数が違います")
+    boxes = []
+    for node in nodes:
+        origin = re.fullmatch(rf"translate\(\s*({number})[, ]+({number})\s*\)",
+                              node.get("transform", ""))
+        rect = node.find(SVG + "rect")
+        require(origin and rect is not None, "サンキー図のノード矩形を確認できません")
+        x, y = map(float, origin.groups())
+        width, height = (float(rect.get(k, "nan")) for k in ("width", "height"))
+        require(all(math.isfinite(v) for v in (x, y, width, height)) and min(width, height) > 0,
+                "サンキー図の矩形寸法が不正です")
+        boxes.append((x + float(rect.get("x", 0)), y + float(rect.get("y", 0)), width, height))
+
+    def endpoint(x, y, right):
+        hits = [name for name, (left, top, w, h) in zip(names, boxes)
+                if abs(x - (left + w if right else left)) < 0.1 and top - 0.1 <= y <= top + h + 0.1]
+        require(len(hits) == 1, "サンキー図の結線端がノードに一致しません")
+        return hits[0]
+
+    # An ID collision anywhere in the same SVG makes a paint reference ambiguous.
+    ids = Counter(node.get("id") for node in svg.iter() if node.get("id"))
+    gradients = {
+        node.get("id") for node in svg.iter()
+        if node.tag in (SVG + "linearGradient", SVG + "radialGradient")
+        and node.find(SVG + "stop") is not None
+    }
+    ratios = {}
+    pair = rf"({number})[, ]+({number})"
+    for edge in svg.findall(f".//{SVG}g[@class='links']/{SVG}g[@class='link']/{SVG}path"):
+        paint = edge.get("stroke", "").strip()
+        require(bool(paint) and paint != "none", "サンキー図の線色がありません")
+        if paint.lower().startswith("url("):
+            reference = re.fullmatch(r"url\(#([^\s()]+)\)", paint)
+            require(reference and ids[reference[1]] == 1 and reference[1] in gradients,
+                    "サンキー図の線のグラデーションを一意に解決できません")
+        curve = re.fullmatch(rf"M{pair}C{pair}[, ]+{pair}[, ]+{pair}", edge.get("d", ""))
+        stroke = re.fullmatch(rf"({number})(?:px)?", edge.get("stroke-width", ""))
+        require(curve and stroke, "サンキー図の結線または線幅が不正です")
+        coords = list(map(float, curve.groups()))
+        key = endpoint(*coords[:2], right=True), endpoint(*coords[-2:], right=False)
+        require(key in links and key not in ratios, "サンキー図の結線が原文と違います")
+        ratio = float(stroke[1]) / links[key]
+        require(math.isfinite(ratio) and ratio > 0, "サンキー図の線幅が不正です")
+        ratios[key] = ratio
+    require(ratios.keys() == links.keys() and max(ratios.values()) - min(ratios.values()) < 0.001,
+            "サンキー図の結線数または数量比が原文と違います")
+
+
+def check_rejection(row, source_hash):
+    require(isinstance(row, dict) and "failure" not in row and row.get("ok") is False
+            and row.get("sourcePreserved") is True and row.get("sourceSHA256") == source_hash
+            and type(row.get("svgCount")) is int and row["svgCount"] == 0
+            and isinstance(row.get("diagnostics"), list)
+            and any(isinstance(d, dict) and d.get("code") == "source-unsupported"
+                    and d.get("path") == "source.line[3]" for d in row["diagnostics"]),
+            "拒否原稿の source-unsupported・行番号・原文保存・出力なしを確認できません")
+
+
 def check_index(directory, row, expected_pt):
     name = row["id"]
     index = row.get("hostIndex")
@@ -216,7 +299,7 @@ def verify(directory, root):
     )
     require(
         isinstance(raw, dict)
-        and raw.get("schema") == 1
+        and raw.get("schema") == 2
         and raw.get("platform") == "macOS"
         and raw.get("route") == "WKWebView.printOperation"
         and all(
@@ -364,19 +447,25 @@ def verify(directory, root):
                 )
             }
         )
-    negative = raw.get("rejection", {})
-    require(
-        isinstance(negative, dict)
-        and negative.get("sourcePreserved") is True
-        and type(negative.get("svgCount")) is int
-        and negative["svgCount"] == 0
-        and isinstance(negative.get("diagnostics"), list)
-        and "source-unsupported" in negative["diagnostics"]
-        and not any(
-            (directory / f"rejected.{suffix}").exists() for suffix in ("pdf", "svg")
-        ),
-        "校正で拒否したサンキー図に期待する source-unsupported・元の原文・出力なしを確認できません",
-    )
+    sankey = raw.get("sankey")
+    require(isinstance(sankey, dict) and "failure" not in sankey
+            and all(sankey.get(key) is True for key in ("ok", "fits", "sourcePreserved"))
+            and sankey.get("sourceSHA256") == raw["inputSHA256"][SANKEY],
+            "サンキー図の描画・収まり・原文保存を確認できません")
+    for variant in ("whole", "paper"):
+        path = directory / f"sankey-{variant}.svg"
+        require(digest(path) == sankey.get(variant + "SHA256"), "サンキー図のSHA-256が違います")
+        inspect_sankey(path, (root / SANKEY).read_text(encoding="utf-8"))
+    check_rejection(raw.get("rejection"), raw["inputSHA256"][REJECTED])
+    allowed = {"native.json", "scanner-check.json", "report.json", "index",
+               "sankey-whole.svg", "sankey-paper.svg"}
+    for name in CASES:
+        allowed.update((name + ".pdf", name + ".svg", name + ".png", "index/" + name + ".pdf"))
+    for path in directory.rglob("*"):
+        relative = path.relative_to(directory).as_posix()
+        finder_metadata = relative in (".DS_Store", "index/.DS_Store") and path.is_file()
+        require(not path.is_symlink() and (relative in allowed or finder_metadata),
+                f"拒否検査で予期しない出力が見つかりました。{relative}")
     return {
         "nativePdf": "passed",
         "physicalPaper": "pending",
@@ -384,7 +473,17 @@ def verify(directory, root):
         "systemVersion": raw["systemVersion"],
         "webKitVersion": raw["webKitVersion"],
         "cases": summary,
+        "sankey": sankey,
+        "rejection": raw["rejection"],
     }
+
+
+def check_driver_diagnostics(stderr):
+    for line in stderr.splitlines():
+        if re.search(r"(?:^|/)Proof\.swift:\d+:\d+: (?:warning|error):", line):
+            require(not any(fragment in line for fragment in (
+                "no 'async' operations occur within 'await'", "inferred to have type '()'", "cast from '()'"
+            )), "Proof.swift の非同期JavaScript呼び出しをコンパイラが拒否しました。")
 
 
 def run_native(output):
@@ -446,7 +545,7 @@ def run_native(output):
             check=True,
             timeout=180,
         )
-        subprocess.run(
+        compiled = subprocess.run(
             [
                 "xcrun",
                 "--sdk",
@@ -476,9 +575,14 @@ def run_native(output):
                 "-o",
                 binary,
             ],
-            check=True,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=False,
             timeout=300,
         )
+        sys.stderr.write(compiled.stderr)
+        check_driver_diagnostics(compiled.stderr)
+        compiled.check_returncode()
         fixture = build / "calibration.pdf"
         fixture.write_bytes(calibration.build_pdf())
         measured = subprocess.run(
