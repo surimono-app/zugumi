@@ -2,6 +2,20 @@
 
 Zugumi uses pinned upstream renderers and validates the results it can understand. Supporting a declaration does not guarantee that every construct, theme, font, or page size in that diagram family can be rendered successfully.
 
+## Integrating and upgrading the SDK
+
+**Load one SDK entry per browser world.** Import named exports from `zugumi` or load the classic script and use `globalThis.Zugumi`. Supply Mermaid 12.2.0 for the official and print engines. Load the separate Beautiful adapter when using that engine. Rendering needs browser DOM, SVG, Canvas and font APIs. A Node.js import can check scalar helpers. For offline use, deliver the assets and fonts locally. [Package and entry points](package.md)
+
+**Pass the usable page body.** `widthPt` and `heightPt` are points (72 per inch) after margins and reserved space. `paperPreset("A5", 15, 1)` takes its margin in millimeters and yields a 118 × 180 mm body. `plannedScale` is a positive multiplier. Invalid `paperPreset` arguments throw a synchronous `RangeError`. The 1.25 pixels per point used by `surimonoPaper` belongs to the Surimono print host. [Paper and physical dimensions](api.md#paper-and-physical-dimensions)
+
+**Choose who controls each option.** For supported hints, an explicit host field takes precedence over matching manuscript rules, common manuscript settings and SDK defaults, in that order. Matching rules apply in source order. Appearance merges by field. Enabled hints are validated even when overridden. Supported source-authored styles take precedence over the corresponding theme styles. A conflict with a mandatory theme property can cause a proof refusal. [Manuscript options](manuscript-options.md#host-precedence)
+
+**Branch on the render result.** `await renderDiagram(request)` returns the original input string and diagnostics on both branches. An unreadable source yields an empty string and `request.invalid`. On failure, keep the manuscript for editing. On success, use the complete `svg`, inspect `fits`, and handle diagnostic codes with a default for unfamiliar codes. Proof uses the requested engine. Viewing can try explicitly listed fallbacks. Explicit `allowVerticalPagination: true` can accept a height-only overflow in proof mode with `fits: false`. Check each final slice. Viewing mode can also accept overflow with `allowOverflow: true`. [Browser API](api.md#proof-and-viewing-policies)
+
+**Keep the chosen fonts available through printing.** `availableFonts` supplies the exact inventory. Omit it to combine discovery with `additionalFonts`. Permitted fallback can change layout. Proof protects mandatory and source-authored fonts. `registerDiagramFont` can reject its promise; successful registration lasts until disposal and the SVG carries no registered font bytes. [Font handling](api.md#fonts)
+
+**Check the output you ship.** Use the public request types for inputs. Optional layout trials and measured paths describe a render. Missing measurements mean coverage is unknown. Generated IDs, SVG nesting, route coordinates and pixels can change with layout or font metrics. For an upgrade, compile your consumer against the packed declarations, then render a representative manuscript with your provider, fonts and page body. Check labels, edges, diagnostics and physical size in the final output. Browser SVG, browser PDF, native WKWebView PDF and paper each need their own evidence. [Current limitations](#current-limitations)
+
 ## Rendering engines
 
 | Engine | Intended use | Compatibility boundary |
