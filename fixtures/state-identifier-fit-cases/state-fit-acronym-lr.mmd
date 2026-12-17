@@ -1,7 +1,0 @@
-stateDiagram-v2
- direction LR
- state "HTTPRequestAuthenticationService" as Request
- state "JSONResponseValidationService" as Response
- [*] --> Request
- Request --> Response : accepted
- Response --> [*]

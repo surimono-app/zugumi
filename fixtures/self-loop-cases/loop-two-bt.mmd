@@ -1,8 +1,0 @@
-flowchart BT
-  begin["受付"]
-  review["確認"]
-  done["完了"]
-  begin --> review
-  review -->|再読| review
-  review -.->|再照会| review
-  review --> done

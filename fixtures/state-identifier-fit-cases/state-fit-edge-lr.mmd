@@ -1,7 +1,0 @@
-stateDiagram-v2
- direction LR
- state "RequestValidationService" as A
- state "ResultRecordingService" as B
- [*] --> A
- A --> B : AuthenticationResultAvailable
- B --> [*]

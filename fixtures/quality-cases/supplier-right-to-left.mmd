@@ -1,9 +1,0 @@
-flowchart RL
-  request[仕入依頼] --> price[価格を確認]
-  request --> delivery[納期を確認]
-  price --> approve{条件に合意}
-  delivery --> approve
-  approve -->|はい| order[発注を記録]
-  approve -->|条件を変更| revise[依頼を修正]
-  revise --> request
-  order --> notify[担当者に通知]
