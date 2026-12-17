@@ -1,9 +1,0 @@
-sequenceDiagram
-  participant A as 一覧API
-  participant D as DB
-  A->>D: 文書を取得
-  D-->>A: 文書の一覧
-  loop 文書ごと
-    A->>D: 担当者を照会
-    D-->>A: 担当者名
-  end

@@ -1,9 +1,0 @@
-flowchart TB
-  diff[変更ファイルを確認] --> layers{変更範囲}
-  layers -->|画面| ui[画面テスト]
-  layers -->|API| api[APIテスト]
-  layers -->|両方| contract[契約テスト]
-  contract --> ui
-  contract --> api
-  ui --> result[結果を集約]
-  api --> result

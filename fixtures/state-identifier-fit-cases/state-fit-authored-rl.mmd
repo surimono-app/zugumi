@@ -1,7 +1,0 @@
-stateDiagram-v2
- direction RL
- state "Authentication<br/>ServiceAccountRegistration" as A
- state "AccountToken<br/>Validation" as B
- [*] --> A
- A --> B : validation complete
- B --> [*]

@@ -1,9 +1,0 @@
-flowchart TB
-  begin["受付"]
-  review{"照合"}
-  done["完了"]
-  begin --> review
-  review o--o|再読| review
-  review -.->|再照会| review
-  review -->|追記| review
-  review --> done

@@ -1,8 +1,0 @@
-C4Dynamic
-  Container(api, "注文API", "Web", "注文を受理")
-  Container(stock, "在庫管理", "Service", "仮押さえを保持")
-  Container(pay, "決済窓口", "Adapter", "決済を予約")
-  Rel(api, stock, "在庫を仮押さえ")
-  Rel(api, pay, "決済を予約")
-  Rel(api, stock, "在庫を確定")
-  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

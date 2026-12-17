@@ -1,9 +1,0 @@
-flowchart TB
-  %% zugumi: fold=auto when=elongated style=auto fit=auto minFontPt=8
-  add[新列を追加] --> dual[新旧列へ書く]
-  dual --> backfill[既存行を補完]
-  backfill --> check{件数と値が一致}
-  check -->|不一致| repair[差分を補修]
-  repair --> backfill
-  check -->|一致| read[新列から読む]
-  read --> drain[旧版の終了を確認] --> stop[旧列への書込終了] --> drop[旧列を削除]

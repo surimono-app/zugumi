@@ -1,7 +1,0 @@
-stateDiagram-v2
- direction LR
- state AuthenticationServiceAccountRegistration
- state AccountTokenValidation
- [*] --> AuthenticationServiceAccountRegistration
- AuthenticationServiceAccountRegistration --> AccountTokenValidation : accepted
- AccountTokenValidation --> [*]

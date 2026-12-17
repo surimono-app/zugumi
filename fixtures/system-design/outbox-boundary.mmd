@@ -1,8 +1,0 @@
-flowchart TB
-subgraph tx[同一トランザクション]
-  change[注文を更新] --> enqueue[通知予定を記録] --> commit[確定]
-end
-subgraph sender[配信ワーカー]
-  fetch[未配信を取得] --> send[外部へ送信] --> mark[配信済みに更新]
-end
-commit -. 次の巡回 .-> fetch
