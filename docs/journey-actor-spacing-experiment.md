@@ -42,9 +42,25 @@ bun run build
 python tests/inspect_journey_actor_triple_frozen_paint.py
 ```
 
-The live test turns the two shared tasks in the on-call handoff fixture into
-trios. It checks stock A4 output, independent rollback for immediate and
-paper-dependent CSS, and strict A5 proof output. In the pinned WPE WebKit
-A5 drawing the second caption (次の操作に合意) already enters the marker band.
-Its original dots remain overlapped; the first task can still improve. This
-is a deliberate refusal, not a fix for caption wrapping or a release gate.
+### Wrapped-caption clearance
+
+A narrow stock card can have a generated three-line caption whose first line
+enters the marker band. Moving the circles further right does not clear that
+line. Try at most six SVG units of downward motion for the complete caption,
+without changing its text, size, breaks, x positions or any other row. Require
+the measured text boxes to retain their cell inset and clear the markers.
+Reject decorated or stroked captions and test the caption's full sweep
+against other painted shapes, including a margin for measurement rounding.
+
+This is one transaction: combined movement of the caption and the three
+markers either passes the same final-context CSS audit or rolls back together.
+If the proof is unavailable, keep the original caption and marker positions.
+The fallback is geometry-driven rather than browser-specific.
+
+The live test turns two shared tasks in the on-call handoff fixture into trios
+and checks A4, strict A5 proof output and both rollback paths. On pinned WPE
+WebKit, the second caption (次の操作に合意) moves down by 5.75 SVG units
+to clear its newly separated markers. It needs no movement in the pinned
+Chromium drawing. A paper-dependent CSS selector that reacts to the trial
+changes the apparent ink, so the whole row returns to its previous drawing;
+the first task still improves. This is not physical-print acceptance.
