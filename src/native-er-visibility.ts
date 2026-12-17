@@ -199,7 +199,7 @@ function bounds(
     ? undefined
     : transformed(erExpanded(box, pad), matrix);
 }
-function captionBounds(
+export function captionBounds(
   group: SVGGElement,
   svg: SVGSVGElement,
 ): ErBox | undefined {
@@ -218,7 +218,10 @@ function captionBounds(
 }
 // Only a solid, square, fully opaque background proves that a route is
 // covered. A transparent or unrecognized fill is preserved, never enlarged.
-function opaqueBackground(background: SVGRectElement, svg: SVGSVGElement) {
+export function opaqueBackground(
+  background: SVGRectElement,
+  svg: SVGSVGElement,
+) {
   const style = getComputedStyle(background);
   if (
     !/^rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)$/u.test(style.fill) ||
@@ -246,6 +249,7 @@ function markerBounds(
   side: "start" | "end",
   endpoint: { x: number; y: number },
   sign: number,
+  downwardKind?: keyof typeof markerSpecs,
 ): ErBox[] | undefined {
   const style = getComputedStyle(path),
     reference = side === "start" ? style.markerStart : style.markerEnd;
@@ -260,6 +264,7 @@ function markerBounds(
   ).find((name) => marker.classList.contains(name));
   if (
     !kind ||
+    (downwardKind && kind !== downwardKind) ||
     marker.classList.length !== 3 ||
     !marker.classList.contains("marker") ||
     !marker.classList.contains("er")
@@ -279,7 +284,11 @@ function markerBounds(
   )
     return;
   const units = marker.getAttribute("markerUnits") ?? "strokeWidth";
-  if (!["strokeWidth", "userSpaceOnUse"].includes(units)) return;
+  if (
+    !["strokeWidth", "userSpaceOnUse"].includes(units) ||
+    (downwardKind && units !== "strokeWidth")
+  )
+    return;
   const unit =
     units === "strokeWidth" ? Number.parseFloat(style.strokeWidth) : 1;
   if (!Number.isFinite(unit) || unit <= 0 || unit > 16) return;
@@ -304,7 +313,7 @@ function markerBounds(
     return;
   const matrix = new DOMMatrix()
     .translate(endpoint.x, endpoint.y)
-    .rotate(sign > 0 ? 0 : 180)
+    .rotate(downwardKind ? 90 : sign > 0 ? 0 : 180)
     .scale(unit)
     .translate(-spec.x, -spec.y);
   const result: ErBox[] = [];
@@ -315,9 +324,31 @@ function markerBounds(
       !plainPaint(shape, svg)
     )
       return;
+    if (downwardKind) {
+      const paint = getComputedStyle(shape);
+      if (
+        !/^rgb\(/u.test(paint.stroke) ||
+        Number(paint.strokeOpacity) !== 1 ||
+        Number.parseFloat(paint.strokeWidth) <= 0 ||
+        (shape.localName === "circle" &&
+          (!/^rgb\(/u.test(paint.fill) || Number(paint.fillOpacity) !== 1))
+      )
+        return;
+      for (let e: Element | null = shape; e; e = e.parentElement) {
+        const cs = getComputedStyle(e);
+        if (
+          Number(cs.opacity) !== 1 ||
+          cs.visibility !== "visible" ||
+          cs.display === "none"
+        )
+          return;
+        if (e === svg) break;
+      }
+    }
     const b = shape.getBBox(),
       pad = strokePad(shape);
-    if (pad === undefined) return;
+    if (pad === undefined || (downwardKind && !(b.width > 0 && b.height > 0)))
+      return;
     const box = transformed(
       erExpanded(
         { left: b.x, top: b.y, right: b.x + b.width, bottom: b.y + b.height },
@@ -329,6 +360,17 @@ function markerBounds(
     result.push(box);
   }
   return result;
+}
+
+export function downwardErMarker(
+  svg: SVGSVGElement,
+  path: SVGPathElement,
+  side: "start" | "end",
+  point: { x: number; y: number },
+  kind: keyof typeof markerSpecs,
+) {
+  const boxes = markerBounds(svg, path, side, point, 1, kind);
+  return boxes && erUnion(boxes);
 }
 
 /** Table reflow shares this exact marker contract with caption clearance.
@@ -659,4 +701,4 @@ export function protectErRelationshipLabels(
 }
 
 // Shared by the bounded four-table adapter to reserve actual marker ink.
-export { markerBounds as erRelationshipMarkerBounds };
+export { bounds as erPaintBounds, markerBounds as erRelationshipMarkerBounds };

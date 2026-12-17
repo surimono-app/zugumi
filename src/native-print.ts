@@ -20,7 +20,7 @@ import {
   readStockSectionlessTimeline,
   trimPlacedTimelineTitle,
 } from "./native-sectionless-timeline-title";
-import { canUseStockPrintPaper } from "./native-stock-a5-paint";
+import { canUseStockPrintPaper, stockTheme } from "./native-stock-a5-paint";
 import { nativeThemeDifferences } from "./native-theme";
 import type { NativeCandidateTrial } from "./native-trials";
 import { checkOutput, prepareOutput } from "./output";
@@ -241,6 +241,20 @@ async function renderNativePrint(
     )
       ? parseBlockGrid(originalSource)
       : null;
+  const allowErStartBend =
+    auto &&
+    originalSource === options.source &&
+    options.nativeOrientation === undefined &&
+    options.erRankPolicy === undefined &&
+    options.minFontSizePt === undefined &&
+    options.appearance === undefined &&
+    options.fillPaperHeight === undefined &&
+    options.allowVerticalPagination === undefined &&
+    options.paperFold === undefined &&
+    options.paperFoldWhen === undefined &&
+    options.paperFoldStyle === undefined &&
+    options.paperFoldLanes === undefined &&
+    stockTheme(theme);
   const portableGanttMilestones =
     options.nativeOrientation === undefined &&
     options.erRankPolicy === undefined &&
@@ -358,6 +372,7 @@ async function renderNativePrint(
       classFieldSpaces,
       stockBlockGrid,
       portableGanttMilestones,
+      allowErStartBend,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(

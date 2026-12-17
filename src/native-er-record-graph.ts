@@ -77,7 +77,11 @@ export interface ErRecordRelation {
 
 /** Bind each source relation occurrence to its ordered endpoints and glyphs.
  * Aliases, markup, cardinality prose and unknown declarations stay native. */
-export function erRecordRelations(source: string, expectedCount: 2 | 3) {
+export function erRecordRelations(
+  source: string,
+  expectedCount: 2 | 3,
+  expectedDirections: 0 | 1 = 1,
+) {
   if (source.length > 8192) return;
   const result: ErRecordRelation[] = [];
   let inside = false,
@@ -130,7 +134,7 @@ export function erRecordRelations(source: string, expectedCount: 2 | 3) {
     });
   }
   return declaration &&
-    directions === 1 &&
+    directions === expectedDirections &&
     !inside &&
     result.length === expectedCount
     ? result

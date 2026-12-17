@@ -34,6 +34,7 @@ import { reflowErFourTable } from "./engines/er-four-table-reflow";
 import { reflowErChain } from "./engines/er-reflow";
 import { reflowErStaggeredBranch } from "./engines/er-staggered-branch-reflow";
 import { reflowErStaggeredContinuation } from "./engines/er-staggered-continuation-reflow";
+import { clearErStartBend } from "./engines/er-start-bend";
 import {
   fitGanttLabels,
   type GanttLabelPlan,
@@ -418,6 +419,7 @@ export async function drawStandardDiagram(
   allowClassFieldSpaces = false,
   stockBlockGrid: BlockGrid | null = null,
   portableGanttMilestones = false,
+  allowErStartBend = false,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -1064,8 +1066,11 @@ export async function drawStandardDiagram(
                       if (!padded && erProfile !== "single-table")
                         padErTableRows(svg, source, paper);
                     }
-                  if (type === "erDiagram" && paper && fit !== "fixed")
+                  if (type === "erDiagram" && paper && fit !== "fixed") {
                     protectErRelationshipLabels(svg, paper);
+                    if (allowErStartBend && paddingPx === undefined)
+                      clearErStartBend(svg, source, paper);
+                  }
                   if (type === "gitGraph") fitGitLabels(svg, print);
                   if (type === "sequenceDiagram")
                     preserveSequenceFragmentText(svg, source);
