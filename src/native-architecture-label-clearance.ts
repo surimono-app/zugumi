@@ -10,7 +10,7 @@ const nodeLine = new RegExp(
   "^service " + ident + icon + "\\[" + title + "\\] in " + ident + "$",
 );
 const routeLine = new RegExp(
-  "^" + ident + ":([LRTB]) --> ([LRTB]):" + ident + "$",
+  "^" + ident + ":([LRTB]) (-->|--) ([LRTB]):" + ident + "$",
 );
 const numeric = "-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?";
 const point = "(" + numeric + ")(?:\\s*,\\s*|\\s+)(" + numeric + ")";
@@ -30,7 +30,13 @@ export function architectureDownSources(source: string) {
   const groups = new Set<string>();
   const services = new Map<string, Plain>();
   const keys = new Set<string>();
-  const paths: { from: string; to: string; start: string; end: string }[] = [];
+  const paths: {
+    from: string;
+    to: string;
+    start: string;
+    end: string;
+    directed: boolean;
+  }[] = [];
   for (const line of lines) {
     const group = groupLine.exec(line),
       node = nodeLine.exec(line),
@@ -43,10 +49,16 @@ export function architectureDownSources(source: string) {
       services.set(node[1], { id: node[1], title: node[2], group: node[3] });
     } else if (
       path &&
-      path[1] !== path[4] &&
-      !paths.some((p) => p.from === path[1] && p.to === path[4])
+      path[1] !== path[5] &&
+      !paths.some((p) => p.from === path[1] && p.to === path[5])
     ) {
-      paths.push({ from: path[1], start: path[2], end: path[3], to: path[4] });
+      paths.push({
+        from: path[1],
+        start: path[2],
+        end: path[4],
+        to: path[5],
+        directed: path[3] === "-->",
+      });
     } else return;
   }
   if (
@@ -55,23 +67,36 @@ export function architectureDownSources(source: string) {
     paths.some((path) => !services.has(path.from) || !services.has(path.to))
   )
     return;
-  const downward = paths.filter(
-    (path) => path.start === "B" && path.end === "T",
+  const undirected = paths.some((path) => !path.directed);
+  if (undirected && paths.some((path) => path.directed)) return;
+  const vertical = paths.filter(
+    (path) =>
+      (path.start === "B" && path.end === "T") ||
+      (undirected && path.start === "T" && path.end === "B"),
   );
-  if (downward.length !== 1) return;
-  const { from, to } = downward[0];
-  const start = services.get(from),
-    end = services.get(to);
-  if (
-    !start ||
-    !end ||
-    start.group !== end.group ||
-    paths.filter((path) => path.from === from).length !== 1
-  )
+  if (vertical.length !== 1) return;
+  const target = vertical[0];
+  if (undirected) {
+    // The provider ID uses authored order, even on an upward arrowless path.
+    // Require one relationship per unordered pair and only stock side links.
+    if (
+      paths.some(
+        (p) =>
+          paths.some((q) => q.from === p.to && q.to === p.from) ||
+          (p !== target && (p.start !== "R" || p.end !== "L")),
+      )
+    )
+      return;
+  } else if (paths.filter((path) => path.from === target.from).length !== 1)
     return;
+  const upperFirst = target.start === "B";
+  const start = services.get(upperFirst ? target.from : target.to),
+    end = services.get(upperFirst ? target.to : target.from);
+  if (!start || !end || start.group !== end.group) return;
   return {
     start,
     end,
+    ...(undirected ? { undirected: { from: target.from, to: target.to } } : {}),
     serviceCount: services.size,
     groupCount: groups.size,
     edgeCount: paths.length,
@@ -502,11 +527,13 @@ export function clearArchitectureDownLabel(
   source: string,
   paper: PaperInput,
 ): boolean {
-  const a5 = paperPreset("A5");
   if (
     paper.plannedScale !== 1 ||
-    !close(paper.widthPt, a5.widthPt) ||
-    !close(paper.heightPt, a5.heightPt)
+    ![paperPreset("A4"), paperPreset("A5")].some(
+      (preset) =>
+        close(paper.widthPt, preset.widthPt) &&
+        close(paper.heightPt, preset.heightPt),
+    )
   )
     return false;
   const parsed = architectureDownSources(source);
@@ -538,19 +565,22 @@ export function clearArchitectureDownLabel(
       frameSelector,
       svg.id + "-group-" + parsed.start.group,
     );
+    const from = parsed.undirected?.from ?? parsed.start.id;
+    const to = parsed.undirected?.to ?? parsed.end.id;
     const edge = byId<SVGPathElement>(
       routeSelector,
-      svg.id + "-L_" + parsed.start.id + "_" + parsed.end.id + "_0",
+      svg.id + "-L_" + from + "_" + to + "_0",
     );
     if (
       !start ||
       !end ||
       !frame ||
-      !edge ||
-      !edge.parentElement ||
-      edge.parentElement.children.length !== 2 ||
-      edge.nextElementSibling?.localName !== "polygon" ||
-      !edge.nextElementSibling?.classList.contains("arrow")
+      !edge?.parentElement ||
+      (parsed.undirected
+        ? edge.parentElement.children.length !== 1
+        : edge.parentElement.children.length !== 2 ||
+          edge.nextElementSibling?.localName !== "polygon" ||
+          !edge.nextElementSibling?.classList.contains("arrow"))
     )
       return false;
     const iconA = direct<SVGSVGElement>(start, ":scope > g > g > svg"),
@@ -614,17 +644,24 @@ export function clearArchitectureDownLabel(
     )
       return false;
     const [x, y, mx, my, ex, ey] = geometry;
-    if (!close(x, mx) || !close(x, ex) || !(y < my && my < ey)) return false;
+    const sign = from === parsed.start.id ? 1 : -1;
+    if (
+      !close(x, mx) ||
+      !close(x, ex) ||
+      (my - y) * sign <= 0 ||
+      (ey - my) * sign <= 0
+    )
+      return false;
     const m = axis(edge),
       x0 = m.a * x + m.e,
-      y0 = m.d * y + m.f,
-      y1 = m.d * ey + m.f;
+      y0 = m.d * Math.min(y, ey) + m.f,
+      y1 = m.d * Math.max(y, ey) + m.f;
     const length = edge.getTotalLength();
     if (
-      !close(length, ey - y) ||
+      !close(length, (ey - y) * sign) ||
       [0, length / 2, length].some((at) => {
         const p = edge.getPointAtLength(at);
-        return !close(p.x, x) || !close(p.y, y + at);
+        return !close(p.x, x) || !close(p.y, y + sign * at);
       })
     )
       return false;
