@@ -364,7 +364,13 @@ def verify():
     print("Candidate evidence and local guide links agree.")
 
 
-def verify_release(release, *, previous=None, runtime=None):
+def verify_release(release, *, previous=None, runtime=None, acceptance=None):
+    if release == "0.1.0-rc.42":
+        if acceptance is None or previous is not None or runtime is not None:
+            raise ValueError("RC42 browser acceptance requires --acceptance EVIDENCE_DIRECTORY")
+        return import_module("rc42_receipts").verify_and_report(acceptance)
+    if acceptance is not None:
+        raise ValueError("--acceptance selects the RC42 frozen browser reader")
     candidate = re.fullmatch(r"0\.1\.0-rc\.([1-9][0-9]*)", release)
     if candidate and int(candidate[1]) >= 3:
         module = import_module("verify_rc" + candidate[1])
@@ -385,6 +391,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--runtime", type=Path)
+    parser.add_argument("--acceptance", type=Path, help="Complete frozen browser evidence directory for RC42")
     args = parser.parse_args()
     verify_release(json.loads((ROOT / "package.json").read_text())["version"],
-                   previous=args.previous, runtime=args.runtime)
+                   previous=args.previous, runtime=args.runtime, acceptance=args.acceptance)

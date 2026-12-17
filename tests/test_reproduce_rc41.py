@@ -171,7 +171,7 @@ class ReleaseResumeTests(unittest.TestCase):
     def test_unknown_release_is_rejected_before_creating_output(self):
         fixture = self.fixture()
         with self.assertRaisesRegex(ValueError, 'Unsupported resumable release'):
-            fixture.run(version='0.1.0-rc.42')
+            fixture.run(version='0.1.0-rc.43')
         self.assertFalse(fixture.output.exists())
 
 

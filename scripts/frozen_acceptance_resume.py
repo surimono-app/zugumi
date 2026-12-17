@@ -37,7 +37,7 @@ def require(condition, message):
 
 def protocol_release(version):
     """Keep older receipts readable without accepting another release's run."""
-    supported = {"0.1.0-rc.40": "rc40", "0.1.0-rc.41": "rc41"}
+    supported = {"0.1.0-rc.40": "rc40", "0.1.0-rc.41": "rc41", "0.1.0-rc.42": "rc42"}
     require(version in supported, "Unsupported resumable release")
     return supported[version]
 
@@ -547,6 +547,7 @@ builder. Restored evidence can live elsewhere; its original execution paths
 remain part of the immutable protocol rather than being rewritten on restore.
 """
     if "resumeProtocol" not in record:
+        require(release.VERSION != "0.1.0-rc.42", "RC42 requires its frozen full-plan protocol")
         require("resumeHistory" not in record, "Resume history has no protocol identity")
         return
     protocol_release(release.VERSION)

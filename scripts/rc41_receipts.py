@@ -14,7 +14,6 @@ from rc40_receipts import validate_stage_receipt as validate_retained
 
 def validate_catalogue_comparison(stage, output, identities, baseline, version, lock):
     """Recompute both comparisons from the pinned records and one saved current catalogue."""
-    from compare_catalogues import compare_catalogues
     import reproduce_rc41 as release
 
     family, engine = stage.name.rsplit("-", 1)
@@ -33,6 +32,14 @@ def validate_catalogue_comparison(stage, output, identities, baseline, version, 
     else:
         validate_retained(stage, output, identities, baseline, version, lock)
 
+    reread_catalogue(stage, output, identities, baseline, version, key, pinned)
+
+
+def reread_catalogue(stage, output, identities, baseline, version, key, pinned):
+    """Recompute the exact frozen comparison from the two saved input records."""
+    from compare_catalogues import compare_catalogues
+    _, engine = stage.name.rsplit("-", 1)
+    core = identities["dist/zugumi.js"]
     # Honor --previous-catalogue-dir at execution; the independent reader
     # reconstructs the same plan with the checked-in copy of those exact bytes.
     before = Path(stage.command[stage.command.index("--before") + 1]).read_bytes()

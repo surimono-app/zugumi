@@ -1135,9 +1135,9 @@ def _validate_environment(data, identities, require):
                 'Four-table font bytes or selected Japanese face differ')
 
 
-def validate_continuation_data(data, identities, require, read, *, target_only=False):
+def validate_continuation_data(data, identities, require, read, *, target_only=False, expected_version='0.1.0-rc.41'):
     require(isinstance(data, dict) and data.get('kind') == 'er-staggered-continuation-comparison'
-            and data.get('passed') is True and data.get('version') == '0.1.0-rc.41'
+            and data.get('passed') is True and data.get('version') == expected_version
             and data.get('strictEnvironment') is True and data.get('targetOnly') is target_only
             and data.get('failures') == data.get('pageErrors') == data.get('externalRequests') == []
             and data.get('completeReleaseAcceptance') is False,
@@ -1237,13 +1237,14 @@ def validate_continuation_data(data, identities, require, read, *, target_only=F
     return cases, roots
 
 
-def validate_continuation_stage(stage, output, identities):
+def validate_continuation_stage(stage, output, identities, *, expected_version='0.1.0-rc.41'):
     path = output / stage.artifact
     def require(condition, message):
         if not condition:
             raise ValueError(stage.name + ': ' + message)
     require(stage.baseline == 'rc40-frozen', 'Four-table stage has no frozen unaccepted RC40 checkpoint role')
-    return validate_continuation_data(json.loads(path.read_text()), identities, require, file_reader(path.parent, require))
+    return validate_continuation_data(json.loads(path.read_text()), identities, require, file_reader(path.parent, require),
+                                      expected_version=expected_version)
 
 
 def _main():
@@ -1254,11 +1255,14 @@ def _main():
     parser.add_argument('--previous-dist', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--target-only', action='store_true')
+    parser.add_argument('--expected-version', choices=('0.1.0-rc.41', '0.1.0-rc.42'), default='0.1.0-rc.41')
     args = parser.parse_args()
     def require(condition, message):
         if not condition:
             raise ValueError(message)
     require(not args.output.exists(), 'Independent readback output already exists')
+    require(json.loads((args.source / 'package.json').read_text())['version'] == args.expected_version,
+            'Focused candidate source version differs')
     raw = args.receipt.read_bytes()
     data = json.loads(raw)
     identities = {path.relative_to(args.source).as_posix(): sha256(path.read_bytes()).hexdigest()
@@ -1273,7 +1277,8 @@ def _main():
         for name in ('zugumi.js', 'index.js'):
             identities[f'{role}/{name}'] = sha256((folder / name).read_bytes()).hexdigest()
     cases, _roots = validate_continuation_data(data, identities, require,
-        file_reader(args.receipt.parent, require), target_only=args.target_only)
+        file_reader(args.receipt.parent, require), target_only=args.target_only,
+        expected_version=args.expected_version)
     summary = dict(kind='er-staggered-continuation-independent-readback', passed=True,
         version=data['version'], engine=data['browser']['engine'], targetOnly=args.target_only,
         conditions=len(cases), applied=[name for name, pair in cases.items() if pair['after']['continuationCount'] == 4],
