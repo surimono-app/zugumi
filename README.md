@@ -6,11 +6,12 @@ Zugumi lays out diagrams for a real text area, such as an A4 or A5 page, while p
 
 The project is a **v0.1 release candidate**. It runs offline after its JavaScript assets and fonts are available. A host application does not need Node.js, Bun, a server, or a remote rendering service at runtime.
 
-[Host API](docs/api.md) · [Layout recipes](docs/layout-recipes.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC39 changes](docs/releases/rc39.md)
+[Host API](docs/api.md) · [Layout recipes](docs/layout-recipes.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC41 changes](docs/releases/rc41.md)
 
-This work branch develops the explicit four-table ER continuation policy for
-RC41. Complete RC41 acceptance is pending; RC39 remains the accepted release.
-See [current development and remaining gates](docs/next-steps.md).
+**RC41** improves small-paper readability. In the [SVG comparisons](evidence/rc41/README.md),
+three Journey participants have space around their markers and the A5 class example
+keeps identifiers intact with an explicit `minFontSizePt: 10`. [Try the offline example](docs/package.md#render-save-and-print-from-the-installed-es-module)
+to render, save and print a diagram with a 15 mm margin.
 
 ## What it does
 
@@ -74,13 +75,14 @@ const result = await Zugumi.renderDiagram({
   allowFontFallback: true,
 });
 
-if (result.ok) {
+if (result.ok && result.fits) {
   const parsed = new DOMParser().parseFromString(result.svg, "image/svg+xml");
   document.getElementById("diagram").replaceChildren(
     document.importNode(parsed.documentElement, true),
   );
   console.log(result.fits, result.placement.after, result.diagnostics);
 } else {
+  document.getElementById("diagram").replaceChildren();
   console.error(result.diagnostics);
 }
 ```
@@ -117,7 +119,15 @@ Explicit host options take precedence over manuscript options. Page dimensions, 
 
 The source repository retains the development fixtures and license sources. The RC27 baseline includes 26 supported declaration families and 360 engineering manuscripts. Historical acceptance reports, original design documents, and large rendered artifacts remain in the full-history handoff. These earlier records describe their own releases only; they are not a claim that later source changes reran those checks.
 
-RC39 clears self-message contacts at a 1.25 host scale, gives long ER identifiers horizontal cell room by using an empty inner table gap, and clears a loop keyword from its tab border. Complete labels, physical type, event and entity relationships, fixed layout and explicit settings remain protected. The acceptance plan contains 66 browser stages and retains ten exact comparison builds. Some smaller-scale contacts, authored-direction ER width limits and reduced-scale comment density remain measured limits. See [the release notes](docs/releases/rc39.md), [the current-source Python gate](docs/python-source-checks.md), [the continuation guide](docs/public-handoff.md), and [next implementation work](docs/next-steps.md). Earlier [RC38](docs/releases/rc38.md), [RC37](docs/releases/rc37.md), [RC36](docs/releases/rc36.md), [RC35](docs/releases/rc35.md), [RC34](docs/releases/rc34.md), [RC33](docs/releases/rc33.md), [RC32](docs/releases/rc32.md), [RC31](docs/releases/rc31.md), [RC30](docs/releases/rc30.md), [RC29](docs/releases/rc29.md), and [RC28](docs/releases/rc28.md) records remain specific to their own releases.
+RC41 used one [90-stage browser plan](docs/rc41-acceptance.md) for 360 manuscripts
+on A4 and A5 in Chromium and WebKit. The [verification record](evidence/rc41/verification.json)
+separates the 1,440 conditions from the two baseline comparisons. The [A4](evidence/rc41/review-2/proof-A4.pdf)
+and [A5](evidence/rc41/review-2/proof-A5.pdf) proof books show the selected drawings
+at their measured sizes or give the reason a drawing cannot fit.
+
+See the [current-source Python gate](docs/python-source-checks.md), [continuation guide](docs/public-handoff.md),
+[next implementation work](docs/next-steps.md) and the [RC39 baseline](docs/releases/rc39.md).
+Earlier [RC38](docs/releases/rc38.md), [RC37](docs/releases/rc37.md), [RC36](docs/releases/rc36.md), [RC35](docs/releases/rc35.md), [RC34](docs/releases/rc34.md), [RC33](docs/releases/rc33.md), [RC32](docs/releases/rc32.md), [RC31](docs/releases/rc31.md), [RC30](docs/releases/rc30.md), [RC29](docs/releases/rc29.md), and [RC28](docs/releases/rc28.md) records remain specific to their own releases.
 
 Maintained guides and new contributions use English. Japanese layout fixtures remain in the source repository. Original Japanese design and release records remain unchanged in the historical handoff.
 

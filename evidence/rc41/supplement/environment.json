@@ -1,0 +1,556 @@
+{
+  "acceptanceReadbackSHA256": "172327570ef5a54f93498e319bfee35f6ee3052189dc46f3785373cc91a78bd2",
+  "acceptanceSHA256": "9c06c8feebae63006f0a583b0de8e956d321c35c284ccc3eac1df07d06758cef",
+  "archiveReceiptSHA256": "53e966431926ca3ddc097754b84bb739f93e426a4ff1fdabef96b7609120fa77",
+  "archiveVerifierSHA256": "cdb537fbef3822b9dcbd00e024bff30d8347fb126d5ebce58ef848c514f18969",
+  "coreSHA256": "06d91b3c83ec520b7f83be7b7005380bf525257a6ee728ca48a1a71f8237825e",
+  "environmentScope": "The additional fonts were available to all stages in both Chromium and WebKit. They can change text widths, line breaks, pagination and raster output wherever fallback is used. The strict environment fingerprint covers the recorded Noto Sans CJK JP and Noto Serif CJK JP identities for both engines. It does not enumerate generic font fallback. Generic face selection in historical comparison environments is unknown. The failed runner reported Liberation Mono for sans-serif, serif and Open Sans. The qualified runner selected DejaVu Sans, DejaVu Serif and DejaVu Sans respectively, with DejaVu Sans Mono for monospace. Arial remained Liberation Sans. Host-collected start and end markers are matching process self-reports. They do not continuously measure fonts, attest a trusted host, or establish which face drew every glyph.",
+  "fontSetup": "Eight TTF files were copied from the two extracted Debian packages into $HOME/.local/share/fonts/truetype/dejavu/, with HOME=/tmp/zugumi-home inside each container. The packages were not installed and their bundled fontconfig configuration was not activated. Using another location or activating the package configuration can change generic family selection.",
+  "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+  "hostInventorySHA256": "056d510094ba5b65baccdf0d39fc98fc07db97bd5bd9be895be976af96a60706",
+  "imageSHA256": "6640fad93ae6ea0c0762851b673e9eabf13e6d76697766117767c7441a1b295c",
+  "inputSHA256": "9796559ce458928b8ef0c7d61f28b784ac1ea14b9446e3a95dc76dee62101279",
+  "intervals": [
+    {
+      "cumulativeStages": 3,
+      "filesSHA256": {
+        "created.json": "6506196e1e81b54f98c1875b7a1a137b597e94e0926e59ba78deabd1eba4014d",
+        "exit.json": "63558cdd7e99e8093783d091bb5904819bfcb2f367833ec43f0e8a020f7273aa",
+        "expect.json": "05abf5b6a99badf821f5e8b91db40105101c155c29b40ee9eaabb6fed5921a0e",
+        "runtime.log": "cc127e2b7dd3060468f2aa4694d4f2748eb3f95d594a2db2285a7d3e096b45b6",
+        "start.json": "bed8b38a1c8f498cde63d4160997ca9e33ac49dead7e8f754bf6b147e68657d8"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 1,
+      "matchingFontBoundaries": 2,
+      "ordinal": 1,
+      "receiptSHA256": "5fc0f668b141d708690a9fb57824f6fa9217f322189d012944927eb66b7bafa3",
+      "verifiedSHA256": "d311e5d53c4d02f4249c067516b0ece24355ca0ab202d7fcf40626bc04f08619"
+    },
+    {
+      "cumulativeStages": 6,
+      "filesSHA256": {
+        "created.json": "880f0b01b99169aa153e00c8433a45cfad531a021443622a86ac4e9770d28b6a",
+        "exit.json": "b317433f3ce5e40adbca8e1c4b17cac48501206be4621ae2ef3cb198ec7d047d",
+        "expect.json": "87ff8a6e9636967aea79ab6ce4b94bb62e315b910f561814b25ddeb3ae617b0a",
+        "runtime.log": "edfc3a13361da484b5fec0abd3a80017640c13b562b4a85e67fd6ffccb3974c0",
+        "start.json": "04b839bd82526db0368a7890110b0505990c159182b17486b8c9ffe95b982426"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 4,
+      "matchingFontBoundaries": 2,
+      "ordinal": 2,
+      "receiptSHA256": "10f040b70e069abd5154d01289b8a94143b40f0affb9a73010de136d6f139852",
+      "verifiedSHA256": "68683c6806165cb51019465e4cccae4a4b4c63483bc2bcdf27a350a63b4ab2e4"
+    },
+    {
+      "cumulativeStages": 11,
+      "filesSHA256": {
+        "created.json": "c2666e6f5e7e348c71c378b08cb59a8290258c151fb4479f76294a21a72db4f7",
+        "exit.json": "58cffd21898757e1588b95db76dc12883442cd50c3d473dbea21e17cd0939cc1",
+        "expect.json": "f7d8150ad19c61c4af7d2bbb8a97f789662ddd6581077259db37fb3a92ff95a4",
+        "runtime.log": "c0ac0623b9a58a7b2130a0d0090985aa98d3c2f51536e3b54a5a2f7ea3a9d2f6",
+        "start.json": "4b9702f477cd0a09957cb7f4ca0b0aae317df2c52f23c03a20ef84336d76cad3"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 7,
+      "matchingFontBoundaries": 2,
+      "ordinal": 3,
+      "receiptSHA256": "e0b8461e593eb942febeb74229e9ee869c2cf2500c3b9ed937fefbb1622b5af8",
+      "verifiedSHA256": "8711f998af06e09199b509bd4afc6c24e2061c584c8970eabe206f5815d82008"
+    },
+    {
+      "cumulativeStages": 16,
+      "filesSHA256": {
+        "created.json": "14aa8479ae2c2b1546c1c6c83a8b6d7fe17d32ebf7237eb61c1dc7f83de07eee",
+        "exit.json": "3d45c5b98baef6a070a0d6f5ed66f308f6b9db58bdc3d9e32da8baa62e0a9330",
+        "expect.json": "3ffd2463583cbfddddde020d51934aad7174c43699968ce34d58982c30435d87",
+        "runtime.log": "3fadec0aac212ae3d132349b3e281673e08dfad605172c49e75101f5b5a62ab0",
+        "start.json": "e9234af52fba76faee6f89c16f8f5aca1ab384bc487284395009bc4c56dd5aad"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 12,
+      "matchingFontBoundaries": 2,
+      "ordinal": 4,
+      "receiptSHA256": "42268304d11505620dd8bc53b3c3095d911301c802060dfed6190d840714f02e",
+      "verifiedSHA256": "61f588214cc1eb75b6d93c6edb52d61f45a43f9689ba38303f7df182ec34a9d6"
+    },
+    {
+      "cumulativeStages": 21,
+      "filesSHA256": {
+        "created.json": "02eaeda5ad81613b5b2bad9ba543f30b7cb47fbb36c7f9e7cbbb26f6007284ad",
+        "exit.json": "52bebb30a179f6c9cb7191c2efe15d056463837f8add9c7144c73a5d77de5179",
+        "expect.json": "c8c63051d2a1f177dc5858cbd3b4306b8ff5c58a8e6eb2557725f34f2f4d53e9",
+        "runtime.log": "74ea1b0be30e20f603c1dc44c898a3324089d4be3083f4228104125d603e505b",
+        "start.json": "c8b0dffd1255b900b885dd4015d946688c5c7f52c5b593794d109b3dba075ccc"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 17,
+      "matchingFontBoundaries": 2,
+      "ordinal": 5,
+      "receiptSHA256": "f6e780516e36c8f9ca91cb34f150831d4ad288301223f4d57fd561c77334838a",
+      "verifiedSHA256": "f1761bff583e0d4abd1aece40b3a1a0d7b88a3cb75e6b1c50fff2da5f9e21ba4"
+    },
+    {
+      "cumulativeStages": 26,
+      "filesSHA256": {
+        "created.json": "4b7bbc5d2133a0ff4b773ebc843b2fa62c4cd0fddd45e9753a9f66f0532a935e",
+        "exit.json": "a184552af4b4618672fe7d717cd72b5082a2f307c527a3c2dff5737b8f497752",
+        "expect.json": "e0c55218d7a04431054b5e930c7cd6d97bb8331c20cec8099e20342336957ec8",
+        "runtime.log": "30b2d5996525d776c1948e86576ab1bb6bed74c326bc127f9a93a3d30371d223",
+        "start.json": "3900c419f7a9fdb0e640ad6f72dabd428784aaa936a8a68840a30017877386cf"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 22,
+      "matchingFontBoundaries": 2,
+      "ordinal": 6,
+      "receiptSHA256": "3551cc922daadfe3bad18d3fcea3a29bed5643372116522a37e63973335c07eb",
+      "verifiedSHA256": "9aa4612b109dff590423ca0d459e3c4fcbbe4458a2b8156075fb509cac59061a"
+    },
+    {
+      "cumulativeStages": 31,
+      "filesSHA256": {
+        "created.json": "cdf4eed06a3481d3b23b71a0daa9c7176302e323fa5506fa815b3821d9035660",
+        "exit.json": "5fc7b654dd4ba442271cb3195c82678edc12f360cc0d43b4a9a36baea9037cda",
+        "expect.json": "3df45fae38ec472722f1a9f3f4574d4990f1a76b34c39b8af5102dce72706f9e",
+        "runtime.log": "100a46bb283a79d1fdefb1766b3cdffbe8b6338f690f47b26967c9b0f0d0c34d",
+        "start.json": "5a68c7af77f21ebb48187c4489d3ea45cad7a4de4017ef9751ab1ea72fa6b963"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 27,
+      "matchingFontBoundaries": 2,
+      "ordinal": 7,
+      "receiptSHA256": "b1a77f6e62d0f5e8d8bd608dd6a16a7297bf9279aa441bdd82c9cba80338e3ab",
+      "verifiedSHA256": "c845a0aefab251a9a73833c66f08d0feeaa21ab423aebbe853a649066932f616"
+    },
+    {
+      "cumulativeStages": 36,
+      "filesSHA256": {
+        "created.json": "ebbf88052cd5c460a5e5a572e17082b9d158c86cf9ca93521001b3503aa742fe",
+        "exit.json": "eebb94c452913d3c49b670cc96673b77d43c0b603db64dbd2e225e312b936232",
+        "expect.json": "32762dc4eaed30ed7c04988d440f68b08a62c4f1de011633195d9a1a3ce5156c",
+        "runtime.log": "be60d1d77987fbff67d4e6aca9e05810057cefca55b99ce35361a72c80f96c55",
+        "start.json": "0356361efc0f911fc64834ca4f51badaed6b3ffb30a8972137cb3d1c3bbbf706"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 32,
+      "matchingFontBoundaries": 2,
+      "ordinal": 8,
+      "receiptSHA256": "09e6ba526a012897db0a46b8f84d65b9583a13fd6fc7192f07dc5d3bfd115c91",
+      "verifiedSHA256": "329fbc2ad21117a3b0c65a05192bd4d720214c9435e93ca7dd47c5eeba0a8b41"
+    },
+    {
+      "cumulativeStages": 41,
+      "filesSHA256": {
+        "created.json": "eff685ef7d2d0aa176258cc09ffff8909808a3a37daa0d0332ef96d123183a1d",
+        "exit.json": "75566854c21b9dedac8828a433348d46b9d584f11b23494e81dc8e10492544e0",
+        "expect.json": "d17841cbf5644006f54f2df818bb336f7b22218723b913e87e7ebb6598f2e49f",
+        "runtime.log": "4ec5258c6e4e40ee5686d65bc22638a244714a01cbc1bfadf8d37510b0ebdb78",
+        "start.json": "1c593cd35567a1ef788c44863e96064c341792255a46602676317ab32b766e74"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 37,
+      "matchingFontBoundaries": 2,
+      "ordinal": 9,
+      "receiptSHA256": "d7136f1e39c2ec424dedaecafe2c75cc41663df91df6b91e37e7365d785b3710",
+      "verifiedSHA256": "6ce24715dd14e18d436507843bb60b8b259bc36e54db35a5da22b4ea39d238aa"
+    },
+    {
+      "cumulativeStages": 45,
+      "filesSHA256": {
+        "created.json": "e559a3ef757d039ca5b7cb71be61adfb9875535804617ac98e996e5ed9479016",
+        "exit.json": "c3082eedaffb753cf9c5a120cb3ed752cf227ee36c0a58cede7a6cab5d92ba7b",
+        "expect.json": "6888cf956f5e8d8b4e6bf3fa1eb2ae2072bc93d8d15d926efd342b1b0ab67d37",
+        "runtime.log": "7673c7632d850362aed62ff9b3efc31c39f34894b5bc794adf07f35e3c9a08bc",
+        "start.json": "d63e4da41987dde332e24d317ee5db269d445d3a141ea8eef21e9bee873c4f8d"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 42,
+      "matchingFontBoundaries": 2,
+      "ordinal": 10,
+      "receiptSHA256": "baf1ed574acf2460e3913ce343af85bc2ac524543c177d75bd4a35c5f3c21107",
+      "verifiedSHA256": "3fe4fc575bd8935ccf2ad89f1807bb46a80dfd0dac9c39c9fa62340c6891de2a"
+    },
+    {
+      "cumulativeStages": 50,
+      "filesSHA256": {
+        "created.json": "2777fa9211e02b0a8276b7985e86679433753f9c136c4c4baeb8fe7d8c7b9572",
+        "exit.json": "a3ccd99954ed75a73e50284cc9e635e624416c2509d171859e2139c055173acb",
+        "expect.json": "e89b39b1ac98f52b28d54343c329234bca13f21055a6588b41b1c2f57d7ab203",
+        "runtime.log": "562f0f6e198ec50386aaccb4a55a60ce667025ed59af6eafcaf6e38474e6c51d",
+        "start.json": "6730857529ea5fb89a7e3ce73b3d9e0d2bc27f8186350963011988c753222df1"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 46,
+      "matchingFontBoundaries": 2,
+      "ordinal": 11,
+      "receiptSHA256": "0cc548955d5eca5d53590a4286fea0a196c913c2e909ebb3132f66a6b90c2a7e",
+      "verifiedSHA256": "8ba27e9ac5f6be4532d8a3939da84cea00b4086b43231b5ef712f5a66920e106"
+    },
+    {
+      "cumulativeStages": 55,
+      "filesSHA256": {
+        "created.json": "390a10afcd30d7b0ebb14ff4e3511fe4adeb9425ad51cba837417b6a85208f47",
+        "exit.json": "dc6bc9e06a77401128b915250bf7321b516f10bc14a544836db4d31f95631441",
+        "expect.json": "db33478ef4e47e69ed8159f9cf32a6ca97e733a0c5877c053f77ab123574f6a3",
+        "runtime.log": "d3eff802e297a20de1a099da7c50d61f0a626a8abdb71cb5000fda178a8daf7d",
+        "start.json": "7a4fe1b5430728ad30413b709f2d45d1e28d2f50e23575243f3da7cf2e1e8f34"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 51,
+      "matchingFontBoundaries": 2,
+      "ordinal": 12,
+      "receiptSHA256": "9714e5a374ff3af8c478be182f28b91e0e1d79932e7f06dbe269fecf2060b96a",
+      "verifiedSHA256": "e968f87e99733f5709cf2690389644bd84eb034e56bd77e17e1dfe6215dd4f94"
+    },
+    {
+      "cumulativeStages": 60,
+      "filesSHA256": {
+        "created.json": "579a1d106fb20828bf1d77adae67940b2eafbc3d21d7c9392ba5e26c7d2d205d",
+        "exit.json": "78ace20f6bf8b221acf343dd0993266682558f8bf91ef935f5a3fd3807b45158",
+        "expect.json": "d5227aba1e86e5f9bee544555e3fd83d4209eb87c6427a63fc77c8b7579432a4",
+        "runtime.log": "75dc362c842c64de78dbe93c03c9dfc24351efce9b56e85e5173a352c369261c",
+        "start.json": "ad2c8ae9f581cd44f0048eb849c0571f8eef9ab50a3e19a8a29d6a8cf3c87493"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 56,
+      "matchingFontBoundaries": 2,
+      "ordinal": 13,
+      "receiptSHA256": "b6fbbffdfd62baef629afefe0ee9ec64c56749d5c35f9c7663b75bc4e929f2b7",
+      "verifiedSHA256": "e320ee32b0b8103645e49a80daab473ecab8a2c8def2e7534a8e8a293a239eca"
+    },
+    {
+      "cumulativeStages": 65,
+      "filesSHA256": {
+        "created.json": "0f9bc4bae85d41d442d08cd96aba606488e3cfe6eeab5bcab93496eaeba42bdf",
+        "exit.json": "6f65f45a453a852d2724132894e61cb5701d3f7f79224318e3f0768ef2c7e1e1",
+        "expect.json": "cf89c1d76d959fba5eac800737b66493f256bfeba6a42f15786eecc3215088c3",
+        "runtime.log": "ee1581816b8e0c472d7b1c0e42f7fc43c1f1468b11e7b4501b58d60dbfac4f47",
+        "start.json": "cceb1754f370e26aadf060f685a95a86c14f3ebd921261b42aa77690f80e4956"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 61,
+      "matchingFontBoundaries": 2,
+      "ordinal": 14,
+      "receiptSHA256": "72271568d80a9977d07f47b0c4ab9532f999b64aafce848fa5b5b29cfc2e2efa",
+      "verifiedSHA256": "76fd25ac4918b19e9bff19f818b0d511e8ace5e79a599e95f7c344306217cc62"
+    },
+    {
+      "cumulativeStages": 70,
+      "filesSHA256": {
+        "created.json": "5ad7ed3673079427da9665ac478da7fe8543d6b7b97f8ff7074678ed42eae610",
+        "exit.json": "cd0163873b50e1edd568d5ef95839bd017ea9a68fd8353cc6e7383981756abe2",
+        "expect.json": "78414ffb274d1559d16e9fc96ee842dae16d96656ecb3110b961f3af481d9fc8",
+        "runtime.log": "df9dbeae6a7d6257df92e5fbf5f5dace7a11dd4c5d3556d240845c96c8e1dd58",
+        "start.json": "2632fe19f6a66df8fa397da46ee87e4f50ba503face1325d0340688dac9aefff"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 66,
+      "matchingFontBoundaries": 2,
+      "ordinal": 15,
+      "receiptSHA256": "c0a4f89d28c0c3e5cc5252b7beeea76428c01dcd72bba99ece86e60188bbf542",
+      "verifiedSHA256": "459a89a1889e00c0254d28a380048b629ea4ebad990d482986255d528c9155f0"
+    },
+    {
+      "cumulativeStages": 75,
+      "filesSHA256": {
+        "created.json": "cb8ae73935eed66f6b6d111ac17e3f686d7309db1faefa5a8a4ed829be9ed7bd",
+        "exit.json": "c4a6fa17aa244056ab6197f6d2c613830488ede7570c04a38ed6706907bab9a2",
+        "expect.json": "b7864a697005cbb5fd3a219bee08cdd09ee8e3a441423d5d3c0b81efe9332192",
+        "runtime.log": "7a85ab5150c64e58c3f6d7189b648151afd6f9d1c5756f406b689e96ec3ff41d",
+        "start.json": "d7518f636339be91f261348bd5faae6e3e31086c839bba12ff39870a2297fbfc"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 71,
+      "matchingFontBoundaries": 2,
+      "ordinal": 16,
+      "receiptSHA256": "4bdb1001205d75319d0d5f1e7d83571a60fcf205c42ce669cf81a968ec1b854c",
+      "verifiedSHA256": "8bd017524a869463e5bf71251dda4cd45a88d6aa5de835e2e7ac6159fbefd949"
+    },
+    {
+      "cumulativeStages": 80,
+      "filesSHA256": {
+        "created.json": "a525e6fc2cafdea13440b97cc30cf676d56ffc1f799f7600431b5a7d758819ab",
+        "exit.json": "2456f1c471bc0e9303c7da75112776ca35a6b534161c6a780bb6c19774ad19ec",
+        "expect.json": "a0cc7bfdb4353bb563d6cf4041135cf0a7380f6075cea392911cd947fd882408",
+        "runtime.log": "02754a5d7bc38a8d411a9b77aab671d224b65ea3acc8abd48c039ae92ed3b3a3",
+        "start.json": "5b314c7e1be5787e2cbcf9e422659b9c1d567a2494dc9725a1322e3cd4bb74bd"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 76,
+      "matchingFontBoundaries": 2,
+      "ordinal": 17,
+      "receiptSHA256": "e41fa652f64e57030ebc66f73c07a13c039eb37b06cd53c81a332033b49aac2f",
+      "verifiedSHA256": "9ac665bf2fa4da486fb2bc5c8276f895035dd2ae96f325a9268b055cbe9e5301"
+    },
+    {
+      "cumulativeStages": 85,
+      "filesSHA256": {
+        "created.json": "40b9b186e025f8ad632a007a7357746ea1d7ff3b79b19e33539ba43787ee6279",
+        "exit.json": "b7035f580bc9ce4e386cb02eea199e1a5337aa27682bebccd3793f6c1067ee28",
+        "expect.json": "0dbfb88b1d5c82c4fe42854d1b3459670ca77e04ed6c81b9c80c99485346a7eb",
+        "runtime.log": "23892a6822d81deda5927969c6eab55c55b8db18533d15daf046d55b53df9623",
+        "start.json": "1cf3792dac9147fefec61d565d375ee64a9c34d7af950a461254f6d4d9c217fa"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 81,
+      "matchingFontBoundaries": 2,
+      "ordinal": 18,
+      "receiptSHA256": "e5feab931c09ded7a7471e75b2953ae4d3b0612ea49be85b051abfb129fa5d5f",
+      "verifiedSHA256": "4ad053894bda36f74cd7009db813b2a1770c9eb847e0f030d6c9ebfae48a5d23"
+    },
+    {
+      "cumulativeStages": 90,
+      "filesSHA256": {
+        "created.json": "86306c98b882be9ec528f0e4201a18136237bdda80f7e5c68afd40f129ec723d",
+        "exit.json": "d473faee3b85b62d05cca66bbe54f583970eef706317d9e873f506738909eb1d",
+        "expect.json": "44093a20867d4c0463199313738b9ec2fad16d2363b73f5bb314d9db8c9464f8",
+        "runtime.log": "634c734d09849a66f3d57056b2e6f2a553fdba3adb6b8b5c41a57e267a314b49",
+        "start.json": "620c9806f1017cc2ea906ec95114869b92b441d56cf3f9fdbb4f13b0409c59ef"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "fromStage": 86,
+      "matchingFontBoundaries": 2,
+      "ordinal": 19,
+      "receiptSHA256": "9c06c8feebae63006f0a583b0de8e956d321c35c284ccc3eac1df07d06758cef",
+      "verifiedSHA256": "b50a5acb7f3eb0fedbdd3f9c503b4e886c80bb8c621715aaac2aaeb9f09a9335"
+    }
+  ],
+  "kind": "zugumi-rc41-supplemental-font-environment",
+  "packages": {
+    "fonts-dejavu-core": {
+      "debSHA256": "86635b3d25b3655fc11cb3ecc3af59f0bf19643b02b94f2de48bd10253cdba12",
+      "ttfSHA256": {
+        "DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+        "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+        "DejaVuSerif-Bold.ttf": "aac3f559445d23f0f567a243f91f3f6ad6cb4b5cafa1521a3479fffe0637f0bd",
+        "DejaVuSerif.ttf": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7"
+      },
+      "url": "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-8_all.deb",
+      "version": "2.37-8"
+    },
+    "fonts-dejavu-mono": {
+      "debSHA256": "3003e98a5debfdeadc7040a7f715fe9fe6fb67f68deacf6049b54e30f07fc014",
+      "ttfSHA256": {
+        "DejaVuSansMono-Bold.ttf": "0d3c03d1b667192f91223660a3163325cf83132662fe4d9f7d6e596bf7a995c2",
+        "DejaVuSansMono-BoldOblique.ttf": "2084995adab143b149258f5944b7f863804796b753014526bd7f7915b1b20770",
+        "DejaVuSansMono-Oblique.ttf": "710323dd803666c37988df68e736c233d96efdf5c770c8ee28f4c4f4b84fb32d",
+        "DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8"
+      },
+      "url": "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-mono_2.37-8_all.deb",
+      "version": "2.37-8"
+    }
+  },
+  "planSHA256": "332fffd4d52f76e9fa520825f29a67a91dd8d167acf9354f6ba645b64c9ffdab",
+  "priorRun": {
+    "creditedStages": 0,
+    "failedStage": 72,
+    "passedStages": 71,
+    "receiptSHA256": "85b035eec0ce29a3836eca59bc382e71f27b2fba59c7bf94f6d2bd0aed715c1c"
+  },
+  "qualification": {
+    "filesSHA256": {
+      "created.json": "5c14d5a1224464c66460e2591751517dd51306e42d4ab1b2cd1d0657b90c5ac6",
+      "exit.json": "cf7d206d7e6388db48e4b112b64389704458b05cda3a224f1c7c61f533063d04",
+      "expect.json": "acb83150d43fff34a7ae42e4017f13b1ae4dc199ac31ebc967fcb34d1ac9e438",
+      "runtime.log": "1609a8207179be1ed5d3b6685f7d9a86ec3e66dc6d2b593079c47b5dd5acbd85",
+      "start.json": "a2b3caae73cab4e988be073468c5168d857585f00bf3d400a025bab4bff745db"
+    },
+    "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+    "matchingFontBoundaries": 2,
+    "verifiedSHA256": "e90dc693aac4d1ccea3de9fb9df497b85e0408fe60d3ad24a7f34cdc5b7c7e9b"
+  },
+  "runtimeArchiveSHA256": "be502a3887a7b37dca5d30982d6a9ad4f01a28f41ba28df3d5e8f0092454b139",
+  "schemaVersion": 1,
+  "selectedFiles": 331,
+  "selectedInventorySHA256": "915bd82b6c595987396fce32caccf3a5a8c6786dcd724a5ca32983aedcb77af7",
+  "sourceCommit": "989eb600c6cd097138afe40b67ffd8bc7725125a",
+  "sourceTree": "d2c7a8b3225b79dca1e46599ffa1ffd58a3b659d",
+  "strictEnvironmentSHA256": "d1f9dc1f528b292faf855151e266a3574e1784e784ddcd36a789bf56a7ae0219",
+  "tools": {
+    "before-23": {
+      "bindingSHA256": "2f17cfef6275dd72bb42f4d59484c854d8d38eb56d92c8eb15603c454a4e51a2",
+      "boundFilesSHA256": {
+        "distribution.sha256": "d03b03817852cbf1d4f69ea6db8b5aacb7dc265190fb8eee426825d97add9603"
+      },
+      "filesSHA256": {
+        "created.json": "cdca042fc2d9edc6d800bec6ade2ea0277ba3ecfa12e4b097298df46d1f0a774",
+        "exit.json": "84f01507b31e8fbfc074290853fa285781d1c991125082e526e8051143e0930a",
+        "expect.json": "39393938ba47d08a442267c53efea3d2b6d571d03536257933fa180153ab14f0",
+        "runtime.log": "d0b9b2c6d1bba1f9906472fd147db6324c7bd4c0c1dcc48afbb7bff78251daa9",
+        "start.json": "ae112270e5ee997bf8bd22bbbb035da67eb8c17177490a5633d02bfead545bca"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "1f9612b79ca179dcc2a96a689f029d6fbfaadc7d8515a123900d5948d263dd92"
+    },
+    "browser-pins": {
+      "bindingSHA256": "11a6ca71148f4ece44f8e38f66779633fce2b1c6a6dd56c533617fac9ee0d300",
+      "boundFilesSHA256": {
+        "zugumi-0.1.0-rc.41-runtime.zip": "be502a3887a7b37dca5d30982d6a9ad4f01a28f41ba28df3d5e8f0092454b139"
+      },
+      "filesSHA256": {
+        "created.json": "f84ac1335022a650e4ba20c80402cf02bfaef51e847318ca2c2b55bd526524cb",
+        "exit.json": "90ed86e5e781380ca8657459df1ce723f9b5763efe8ab7842daaca6870bbf325",
+        "expect.json": "ceb6682096b584a78ea49b5f76a94fcc0aa676ed49296925099f667ab4755154",
+        "runtime.log": "cb35554ff50f6f44ab53e4e6ee9ac1c027fc76a1366e632c9dacc5c0bb74efa0",
+        "start.json": "83631d4b3756c009d574ca79d54804d551f8fc544c0b95ce5dbdf14daa4465d8"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "83f816f2f70de452955beee8d65b7c10fd27e9afac0f76d67df20bb1f8cf9d72"
+    },
+    "focus": {
+      "bindingSHA256": "9d77a50d0681b51b7bcf0eca763f7c7e49391e986c0736d8c3cffd969eaed136",
+      "boundFilesSHA256": {
+        "focus/focus.json": "e9f45133a45d423dba69c691fe679c864f61be45c1fe70f2817d0d4137e4ab16"
+      },
+      "filesSHA256": {
+        "created.json": "ceb95352cd09be6327ca67968a4e684764d5c6ed2ffbf28568e7efc128f0e64a",
+        "exit.json": "d8a3e31259859af78c6071642140905d31a57074d2820a6f03a1e0380b6db696",
+        "expect.json": "13c551037baeace6b3150df276a85e42f3792f50bc1c6c728d21bda958c87f4f",
+        "runtime.log": "bbb75b34c927ea78a44ae6867fbcd240afcee4080174a17569f03fad81948167",
+        "start.json": "d4d793c8908bd7ec78c3a07fcfa2949a83c62b3c9b1a4713c8438152eaa6b153"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "88895331c01eb26e172bdba09ac985d875de61360c12aa45d9e8b05bb7fe6fa8"
+    },
+    "lower-chromium": {
+      "bindingSHA256": "f77ee22a3f32cdb2f154e3f649e174c770f388416babef19e6495d598e662c41",
+      "boundFilesSHA256": {
+        "chromium/lower-continuation-smoke.json": "da638aea7656eb748c0f8203a1d49d7904c88b926613df6ed3ca3d7897fdb8da"
+      },
+      "filesSHA256": {
+        "created.json": "ded2622add0eae16021bf9797d6e87ab4bd0cb08457647c23e7a559c6953efd8",
+        "exit.json": "02af22e3e9dc0570aede1ec1747c07628f69632b42c77f339ba10624328d1505",
+        "expect.json": "40b2e2fb52c876dbbb79c50fa5b3c0e0f8e38a7dc267dedcf019384816a7e87f",
+        "runtime.log": "49a5c859741ea815c1e863230849e98d7231f14bce4f94684d7c517e7940268f",
+        "start.json": "e191faec9a75cdcda417b716fa4430db5d65d472e50c22f613762dda33ee1c99"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "6c905851a61247922456df7dfc0b2dde33beb06a483100f53800cf925539dec9"
+    },
+    "lower-freeze": {
+      "bindingSHA256": "3315598138e0d54743d6687717c913859f8e4050ae5850d5d77c05759aa9b581",
+      "boundFilesSHA256": {
+        "freeze/freeze.json": "01d38fd5995b10b10e1824ea95198aed4bfbf9b01bc85199a54319aa2406fa72"
+      },
+      "filesSHA256": {
+        "created.json": "58e2c6eaa796b141cff915df7b69eaeabc74f06e12b1b44627a4db112df2493a",
+        "exit.json": "7f7057ce2d282408c4680a6318009df016c3f2b143f4710a97bdd81520098117",
+        "expect.json": "c527b708f497931b3afa90cbef89af5384cc87af83215bb25145e1b8de539a41",
+        "runtime.log": "2e8fe69586171d6ea9aaa5123341bda8ac177a055a20116434faad91c94d621e",
+        "start.json": "7bf3de47a232c7b3398181c46a45acf17567e1946c4d1b2ec77625c4ab6a588c"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "b4c00397c6f237eb038b96092425294766095b9f334b7845721770e9bf0d697e"
+    },
+    "lower-replay-chromium": {
+      "bindingSHA256": "595277b804dac4600c11746a9bab4aa4a52eb96da96e377442bc00bc5e64a674",
+      "boundFilesSHA256": {
+        "chromium/private.json": "547a706bdf6002d63a3c00392300d0d5d90e9655624cd603ee79e485e1b600bc",
+        "chromium/public.json": "513322a8913e2243251af9366ed3675512cac38f22249aab2422cdb2be1e2bc1"
+      },
+      "filesSHA256": {
+        "created.json": "d7be19ca88094590f440ceef5d60a8caf2d85763bed1fae5ba5740d301c2f0be",
+        "exit.json": "fdb14f039da5bc49f19d6ee9da7529e50bcdc5497a0eba41f518fdf156ff5cbc",
+        "expect.json": "8b36158b17eab4f236916d46c084f92d8dc41ce4f138b41c5fa118ba0b604121",
+        "runtime.log": "b79fe80fc78c3e192757ab10f268f824e4f85a9df3f2e6544cdc1c82269fab43",
+        "start.json": "b49424808678c12f8bbd63137d08496865abc195528bd682c22f94ce2a3fb6e9"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "83fddd1e6c8f0d40f593809229e73732971afacdd28ae1903b15c69550bdb7aa"
+    },
+    "lower-replay-webkit": {
+      "bindingSHA256": "de07a6fd58fee335944b96a5d96ee70254647749732de53b691ec0fdbdc20473",
+      "boundFilesSHA256": {
+        "webkit/private.json": "dc38996ee2e0c4886bf4dcf9f9bd1d456bdbaebe81b75b788807b51706d7bdd4",
+        "webkit/public.json": "2268c81ee8b2ee8688eb38daac7b46706fb7376133e9c1b70a2a16348647a395"
+      },
+      "filesSHA256": {
+        "created.json": "d862abed21c26443574bf4638b57fb73a921cdb8920e647f3c9c63a3e0c05147",
+        "exit.json": "3984a821dfca6a370aa3898c93ca90775d9cdb139989c8a6313a846c3c91832c",
+        "expect.json": "5fdf007ee1d982698bb3a5cc56720fca01e96c70f5116519f715923a65373a24",
+        "runtime.log": "b79fe80fc78c3e192757ab10f268f824e4f85a9df3f2e6544cdc1c82269fab43",
+        "start.json": "a2d97cbf4e5e87864df31559b85393f7380f4447093412c01d9ecbaf6da41c4b"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "750525b85b09f64ea540eaa18e642cc6a2a18db7552b65fed4109c10616520c3"
+    },
+    "lower-webkit": {
+      "bindingSHA256": "c7cb2e44da6f51d105f205fde257977da26d29a8875979c7313d298bcb0b0e77",
+      "boundFilesSHA256": {
+        "webkit/lower-continuation-smoke.json": "02645a59f77abea48d3081e0765cfd42216e5ea4d747ceed4268def87b1f6bc2"
+      },
+      "filesSHA256": {
+        "created.json": "b5da4b33f12dba60897cf41b2db95972ec490f1eaf33a642c86cb9dbcf91eebb",
+        "exit.json": "57ea1a43d6ef7a4c5bdc91cc10f4aec133cfd4cc98796f4f639ccea2b3284258",
+        "expect.json": "84fa985e98f929abab2ddb92182bd440045b5b4065e69a5ec59ea0e7f0709d2a",
+        "runtime.log": "49a5c859741ea815c1e863230849e98d7231f14bce4f94684d7c517e7940268f",
+        "start.json": "63f84724ce1b851ba48e68926f6715f890607721dc2f4233b54516d5c06960c2"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "329418e9e838ae38e7d68a93572057961353a86d76d6d858c22324855540eea4"
+    },
+    "proof-books": {
+      "bindingSHA256": "892520efc1f628f115a702a76238274783ee0e8b7dbc81dd81e3ff78c75d3ddc",
+      "boundFilesSHA256": {
+        "review/acceptance.json": "9c06c8feebae63006f0a583b0de8e956d321c35c284ccc3eac1df07d06758cef",
+        "review/proof-A4.pdf": "85cac21e1c691c8926a3c8ac93926124c46afb8f704f31f13366d4b16e2c4f59",
+        "review/proof-A5.pdf": "1d3e3a21c4904cc22403241c39c09bc780ebf625e3363f20b5090e847a5a8464",
+        "review/report.json": "6089fe0427981aa01984b627f8dd5dd51618525ebd299727db18dd4fad229b7b"
+      },
+      "filesSHA256": {
+        "created.json": "0416317263a9eaa1982383d36fa554cd4982af6ac81e4e19815ddf83ecfa7631",
+        "exit.json": "b86eda89a03f63bb4bf1585a67e39738862bdfa0b7b4988370b13d99ad425692",
+        "expect.json": "07eecc0abc43bf7e7f8940c859f8d5f2319087d84fcefd6aca1dd231b57d7ac3",
+        "runtime.log": "bfc1e63b5188002b0c0e700ba5af1d5b2d91d16a36df8b79d30da7b81a0d2473",
+        "start.json": "6788ebf59a7c0f792d8f59450ebd64e479761d933b63e04668693bafe999892c"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "9c2fd1addaa417316c6c480c4e71f7429f17fde3d71e367d7138eca2b3ec1d61"
+    },
+    "sdk-frozen": {
+      "bindingSHA256": "12987b7d1cd7de90b9f815d2eb78ae730d6fd711b7d5cd13e5ead59d37bffd31",
+      "boundFilesSHA256": {
+        "prepared.json": "4a2ba2d5df6848127359c449b829e4e64346cc3795d5e846efe256fa93451e5f",
+        "sdk-proof.json": "82bec80dc9dfcc1ca5992c2b30b4ebce1c46b0486f46e542f576c5939f75a947"
+      },
+      "filesSHA256": {
+        "created.json": "9547c10e4435d218c3678b020cb18c64e5bacae9a0e0b558f02a7c7569c8a5f8",
+        "exit.json": "8bca135364dc809b11c93e8ba899eb68c3b3b9fc30c41c34adc17b2d0c1c2d8f",
+        "expect.json": "74bf0d85296c3514a986fce6c9e74a402c5339168faf66d463e736457651628a",
+        "runtime.log": "0a729eeecaeef73272ff9c0ae2f2908b1abf69db227d8d65b616dba625725302",
+        "start.json": "a5b2503f0e0a4762550c5f0e6c3b545443e594c6e098103b0e7d4fe3eee21a43"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "3fd06a5dafbeca8a0e9e665a515f2fe2bac15178727db7596b4b9d310820296f"
+    },
+    "source-audit-final": {
+      "bindingSHA256": "b83994c39597e0c086ca6dac59487077ea9bf2d53a14b67ebeda94d5a550b4f6",
+      "boundFilesSHA256": {
+        "source-gates/source-gates.json": "b3f8f106fb255ff7e40cef92846dc9c7fe17dee56c248787e44faa6499b7579e",
+        "validation/source-readback.json": "bff52f3c31d4a4037d82e587354c9f85e77023bf08bcd82bd62c6c28ebef61d1"
+      },
+      "filesSHA256": {
+        "created.json": "35ad6c747fe3a3817e79914a01f2457689cf0871e570002244e78b9099b52487",
+        "exit.json": "3fd6f0619f21b15785665de9406b6f7007ba9c3f1e703af3aec2579aa299c42d",
+        "expect.json": "9796bdb7ce3fc470e92d861ef3fe276a425c70ecad4bbc8a02899a46d7153415",
+        "runtime.log": "0b25b4944b4896147c0976d54cf02dac40cebd55b52864dee29f1164e7417567",
+        "start.json": "87768c7629dd0bbcb14538e06427d26de3705b6307409cfa02df9c30931f21a9"
+      },
+      "fontSnapshotSHA256": "0e0bebc208d11de483be304c1b7d53a319e74f49f769e19ac5c7dbd86d44739e",
+      "matchingFontBoundaries": 2,
+      "verifiedSHA256": "05a681e82dab94e932f9d13b2a77ebc3cd7d4dc8f0856958841e3c6280cfbaa0"
+    }
+  },
+  "verificationSHA256": "9ad2e91a20f9d7747f13d56de7e80573f9050f079828d3bcb9ed2b9eacb8e32d"
+}

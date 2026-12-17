@@ -1,79 +1,91 @@
-# Continue with the RC41 upper-continuation candidate
+# Continue from the recorded RC41 renderer
 
-RC41 adds `erRankPolicy: "staggered-continuation"` for one bounded four-table
-ER topology. It is developed on `work/rc41-er-four-table-upper`. RC39 remains
-the accepted `main` until a complete RC41 acceptance and publication cycle
-finishes. Resolve the actual branch head from the maintained handoff and the
-remote before checkout; do not replace ongoing work with an older checkpoint.
+Use the [release notes](releases/rc41.md) for the changes visible on paper.
+The [evidence index](../evidence/rc41/README.md) separates the frozen implementation,
+the later records and the full raw archive. Start work on a clean branch from the
+current accepted head. Verify the remote SHA and preserve local edits before
+switching branches.
 
-The frozen RC40 source `5217d5c3ca6ae482d3d95a35e493c04549756190` completed its
-86-stage cloud run and 80-page proof inspection in the preceding exchange.
-Its interrupted raw publication was recovered separately. Selected records are
-at `887a5b8cad225e3e043990c148626277cd5e3468`, and the full raw archive is at
-`be1e2a0e03b94bd7a7005423b3708008dfbe0863`. Those results retain their original
-source and execution dates; they do not accept the changed RC41 renderer.
+## Inspect the final drawing
 
-## Current behavior and limits
+Open the [A4 proof](../evidence/rc41/review-2/proof-A4.pdf) beside the
+[A5 proof](../evidence/rc41/review-2/proof-A5.pdf). Pages 1–23 use Chromium
+drawings and pages 24–46 use WebKit drawings.
 
-Exactly four complete, comment-free tables are eligible when a hub has two
-forward LR children and the originally upper child continues to one terminal.
-The adapter puts whole tables into separate vertical bands, preserves LR center
-order and source side ports, and routes complete relationships around the
-outside. It does not shorten identifiers or reduce the requested physical type.
+- On pages 8–9 and 31–32 of A4, follow the lower relationship out of
+  `PURCHASE`. Its circle sits outside the first turn. The same geometry is
+  present in RC39. The stacked A5 fields now fit, but the last character in
+  the `CUSTOMER` comment sits on its own line. Preserve the written identifier
+  and the direction when improving either result.
+- On A5 pages 25–26, the second Japanese line in each participant heading is
+  close to its bottom border. Compare the space above and below the glyphs
+  with pages 2–3. Keep the self-call names intact and the first message clear.
+- Pages 21 and 44 show the four-table upper continuation at 10 pt. On A5
+  pages 23 and 46 the lower branch retains its width diagnosis by design.
+  Check that a change to the upper path leaves the refusal intact.
 
-The nominated A5 / 10 pt input fits in both pinned browser engines. Other type
-floors are measured separately: ordinary 8/9 pt requests can retain the previous
-layout in Chromium while WebKit selects a safe arrangement. A refusal is not an
-improvement. Lower continuation, unsupported topology and unproved scales remain
-outside this bounded policy.
+For the rest of the catalogue, start with these checks.
 
-The default `"separate"` policy and the existing three-table `"staggered"`
-policy retain their behavior. Fixed fitting and explicit or required padding
-remain protected. Source/style mismatches, filled relationship paths and
-unproved marker paint retain the preceding serialized drawing. See
-[the design and numerical contract](er-staggered-continuation.md) and
-[the API](api.md).
+- **Sequence diagrams.** Can a reader distinguish the return arrow from the
+  bottom rule of its containing frame? Check the painted marker and the dash
+  pattern, then the next message and adjacent frames.
+- **C4 diagrams.** Can a reader trace a caption to its relationship when the
+  leader runs beside a dashed system boundary? Keep the attached endpoint,
+  relationship geometry, headers and author positions stable.
+- **State diagrams.** Do composite titles clear their top rule and divider?
+  Does the connector show through a transition label? Check the exported ink
+  in each browser. Measure the actual glyphs, including the font selected for
+  Japanese text, before moving a title.
+- **Gantt diagrams.** Open both [migration examples](releases/rc41.md) in
+  the producing browser and a standalone SVG reader. Compare a copy with
+  only the milestone rectangle removed. Check the diamond against the
+  labeled date and task row. Include a tall drawing and test for a
+  diamond on the wrong date as well as a missing one. Check whether the
+  vertical grid crosses the task caption beside a bar.
+- **Block diagrams.** An earlier `block-beta` output suggests that the
+  inbound arrows from transformation and verification to storage turn back
+  inside the cylinder. Compare the source directions with the final SVG
+  and check where the arrow shafts emerge and how much remains visible.
+  Repeat for A4 and A5 in Chromium and WebKit.
 
-## Restore the exact inputs
+Treat each observation as a hypothesis. Capture a failing final SVG with its
+source, paper, minimum type, fonts and browser. Compare the same area at the same
+scale after a focused repair. Check fixed layout, explicit appearance settings,
+authored breaks and styles, other scripts and nearby controls. If ownership or
+measurement is uncertain, keep the original. Retain the failed example as a test.
 
-Use `zugumi-immutable-assets-rc29-rc38-v1.zip` from the project's reference
-files. Verify its fixed identity before using its ten RC29–RC38 distributions
-and complete Japanese Noto fonts. No new attachment or recurring continuation
-ZIP is required. Restore RC39 and all three unaccepted RC40 comparison builds
-from the exact sources pinned in `scripts/reproduce_rc41.py`, in separate
-pristine checkouts or byte-verified archived distributions.
+Keep the [lower ER experiment](er-staggered-lower-continuation-experiment.md)
+separate. Before promoting that policy, require a dedicated acceptance receipt
+and an independent readback of its applied and refused cases, including saved
+SVGs and the measured print constraints.
 
-Source, state and raw evidence have different identities. A later records-only
-commit can advance the work branch without changing the tested renderer; retain
-both the actual source SHA and current work-head SHA in the handoff. Failed and
-intermediate attempts remain distinct from final focused evidence.
+## Preserve the comparison history
 
-## Next exchange
+The [RC41 procedure](rc41-acceptance.md) specifies the four shipping scripts,
+three RC40 checkpoints and the RC39 baseline. The unchanged
+`zugumi-immutable-assets-rc29-rc38-v1.zip` provides the ten older releases and
+the pinned Noto fonts. The two RC40 comparisons in the catalogue use the
+[recovered records](../evidence/rc40/acceptance-2/development-chromium.json)
+and the corresponding [WebKit record](../evidence/rc40/acceptance-2/development-webkit.json).
+Their measurements remain specific to their own renderer.
+The [RC41 environment supplement](../evidence/rc41/supplement/environment.json)
+records the eight Debian DejaVu TTF files used in both engines for the entire
+fresh Linux run. With generic fallback, changing the fonts can change text
+widths, wraps, pagination and raster output. The strict fingerprint measures
+the Japanese Noto faces. Generic font selections in historical environments
+are unknown.
 
-1. Freeze the final source and all shipping assets. Run maintained source gates
-   and the current Python selection, preserving all 47 historical exclusions.
-2. Execute the complete 90-stage RC41 plan. It retains all 86 RC40 stages and
-   adds the new policy in both engines plus two extra RC40 catalogue comparisons.
-   Render 1,440 catalogue conditions once and compare the same output with both
-   accepted RC39 and frozen RC40. Do not merge passing prefixes from different
-   source trees.
-3. Independently read all saved receipts and artifacts, then generate the RC41
-   reader and A4/A5 proof books. Retain all 20 earlier specimens and add three
-   continuation specimens: 23 specimens in two engines, 46 pages per paper and
-   92 pages total. Inspect every page at its real size; overflows need diagnostic
-   pages instead of scaling.
-4. Adapt the RC40-only private publication readers and Site preparation to the
-   actual RC41 plan/report. Preserve the static development-status URLs added
-   during this exchange as well as the original historical routes. An existing
-   RC40 compact Worker cannot be relabeled as accepted RC41.
-5. Complete the compact Site's official preview and production delivery gates,
-   then advance the accepted source and records to `main` and the shared Site.
-   Preserve source ancestry, use expected-head checks, and record the actual
-   deployed version. A static progress update does not establish migrated
-   capacity or release acceptance.
+For the next renderer, add the two RC41 catalogues as references alongside the
+existing baselines. Keep inherited checks and add focused cases to cover each
+new behavior. Freeze the candidate before starting a new run. Every resume must
+preserve its plan, source, runtime, inputs, environment and saved evidence.
+Recheck all source gates and review the resulting proof pages individually.
+Publish measured limitations and current comparisons with the accepted source.
 
-The exact runner and resume protocol are documented in
-[RC41 acceptance](rc41-acceptance.md). Full acceptance, the final proof books,
-`main` promotion and the compact Site's production checks remain pending.
-Generate the thirteen-file delivery set only for a formal release or an explicit
-request. Native device and physical-printer checks remain separately tracked.
+## Keep host checks separate
+
+The [browser example](package.md) runs without the desktop application.
+The [Surimono bridge](../integration/surimono/README.md) translates host units
+and preserves manuscript edits. Keep its integration tests separate from the
+standalone [WKWebView PDF procedure](../integration/macos/README.md) and from
+the final check of a sheet printed with a named printer and driver.

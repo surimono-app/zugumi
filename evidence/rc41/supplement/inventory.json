@@ -1,0 +1,86 @@
+{
+  "files": {
+    "environment.json": {
+      "bytes": 33170,
+      "sha256": "50e42566ac1ec97e785211ff5afa4639ad7d6e4d160b29d3072a967f16610f11"
+    },
+    "lower/chromium/lower-A4-10-after.png": {
+      "bytes": 28046,
+      "sha256": "197a5487c53a3e2f986079215a837072b28ca4e8aaba4df725d02861c5c8c7da"
+    },
+    "lower/chromium/lower-A4-10-control.png": {
+      "bytes": 28046,
+      "sha256": "197a5487c53a3e2f986079215a837072b28ca4e8aaba4df725d02861c5c8c7da"
+    },
+    "lower/chromium/lower-A5-10-after.png": {
+      "bytes": 28677,
+      "sha256": "fe5ff9466a30f3e262c94fcfb68526e902683950ea4610961f3de3ca0fb8f5ca"
+    },
+    "lower/chromium/lower-A5-10-control.png": {
+      "bytes": 27027,
+      "sha256": "3ea81f2e0f4fad5868ff34ac5f1ffba6bc1c9404714388e9b2382bcd08e5c56d"
+    },
+    "lower/chromium/public.json": {
+      "bytes": 13028,
+      "sha256": "513322a8913e2243251af9366ed3675512cac38f22249aab2422cdb2be1e2bc1"
+    },
+    "lower/webkit/lower-A4-10-after.png": {
+      "bytes": 33659,
+      "sha256": "9db12aa68eb523a55b130507ad1bf01d3c145b288ca6eac39b655999e1b2510b"
+    },
+    "lower/webkit/lower-A4-10-control.png": {
+      "bytes": 33659,
+      "sha256": "9db12aa68eb523a55b130507ad1bf01d3c145b288ca6eac39b655999e1b2510b"
+    },
+    "lower/webkit/lower-A5-10-after.png": {
+      "bytes": 34388,
+      "sha256": "9a7ac2b2655786f4a5c0d8f6ac73042039e520d2eacf7b873754311b246c24e0"
+    },
+    "lower/webkit/lower-A5-10-control.png": {
+      "bytes": 32156,
+      "sha256": "6268cb562802a75194347019acd2e2f409d06f2b0d24e4747b2a1e8adbbbb2ee"
+    },
+    "lower/webkit/public.json": {
+      "bytes": 13023,
+      "sha256": "2268c81ee8b2ee8688eb38daac7b46706fb7376133e9c1b70a2a16348647a395"
+    },
+    "sdk/chromium/A4.svg": {
+      "bytes": 4328,
+      "sha256": "822826b5c2e85f11085b924fa9f0c7aef56fde14630654588a494697615313b5"
+    },
+    "sdk/chromium/A5.svg": {
+      "bytes": 4328,
+      "sha256": "eaad9b60af97501446e477976e776948a094dbf7b65b9a12ffe34d0f8cbaee63"
+    },
+    "sdk/prepared.json": {
+      "bytes": 38999,
+      "sha256": "4a2ba2d5df6848127359c449b829e4e64346cc3795d5e846efe256fa93451e5f"
+    },
+    "sdk/sdk-proof.json": {
+      "bytes": 11704,
+      "sha256": "82bec80dc9dfcc1ca5992c2b30b4ebce1c46b0486f46e542f576c5939f75a947"
+    },
+    "sdk/webkit/A4.svg": {
+      "bytes": 5043,
+      "sha256": "80660c31b50b23f6d180aebe02166d11d7a9e271754d1591c24e216c989013d0"
+    },
+    "sdk/webkit/A5.svg": {
+      "bytes": 5043,
+      "sha256": "aa4efc8ce0600f06595e27bc7d23821846cd616add3a81f17d2cab871a8d586d"
+    }
+  },
+  "guide": {
+    "path": "docs/package.md",
+    "sha256": "e7182871f150ea4d010e738f8c27504652c8ed7d29d3e87099c9534f66b1d322"
+  },
+  "kind": "zugumi-rc41-supplement-inventory",
+  "originalVerificationSHA256": "9ad2e91a20f9d7747f13d56de7e80573f9050f079828d3bcb9ed2b9eacb8e32d",
+  "recordsReadme": {
+    "originalSHA256": "98ad3dd1effabc379801863441bdbb069ccf1af743f954f3652eec2a8643edc5",
+    "path": "evidence/rc41/README.md",
+    "withSupplementSHA256": "857f3557c361c67130bd69a704bec93fec85ba57092a0100c8f7c9c69bb7b266"
+  },
+  "schemaVersion": 1,
+  "sourceCommit": "989eb600c6cd097138afe40b67ffd8bc7725125a",
+  "sourceTree": "d2c7a8b3225b79dca1e46599ffa1ffd58a3b659d"
+}

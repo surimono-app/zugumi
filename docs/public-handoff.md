@@ -10,13 +10,15 @@ The same packaging path supports a normal checkout and a detached linked
 worktree. Its history bundle contains the captured Git refs and that checkout's
 own HEAD. Linked-worktree pseudo-refs are not added to the history manifest.
 
-The current unaccepted RC40 work uses the Git handoff and the unchanged project
-asset ZIP described in [next steps](next-steps.md). Its expanded acceptance
-requires 84 stages, both separately pinned RC40 checkpoints and a fresh
-72-page proof review. The recovered 82-stage results remain specific to source
-`65378d1f1452d66067fae2e9f27baa8ddf956345`. This first exchange does not generate
-a new delivery pack; the RC39 archive example below retains its own release
-contract.
+Use the [RC41 evidence index](../evidence/rc41/README.md) to find the exact
+source, browser checks, proofs, original files and their verification receipts.
+The [RC41 reproduction procedure](rc41-acceptance.md) requires the original
+historical distributions and three RC40 checkpoints. Keep the immutable
+asset ZIP unchanged. Normal development records commits, measurements and
+remaining work in Git. Produce a distribution kit only for a requested delivery.
+
+The archive instructions below describe the older RC39 kit. Its options,
+filenames and acceptance contract apply to that release.
 
 ## Required inputs
 

@@ -82,20 +82,20 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
-## Current RC40 candidate
+## Reproduce RC41
 
-RC40 is an unaccepted work-branch candidate. Follow the
-[RC40 acceptance plan](rc40-acceptance.md) for its next full gate: 66 inherited
-stages plus eighteen focused stages for nine new comparison families in both
-engines, for 84 stages in total. Its implementation focus selects 34 stages;
-the complete next-exchange proof review contains 72 pages. Ordinary development uses the maintained
-[current-source Python selection](python-source-checks.md), with the 47 named
-historical tests explicitly excluded. Unrestricted historical discovery is not
-a substitute for that reviewed selection.
+Choose the exact [implementation commit](https://github.com/surimono-app/zugumi/tree/989eb600c6cd097138afe40b67ffd8bc7725125a)
+for this run. The [RC41 plan](rc41-acceptance.md) lists the pinned predecessor
+distributions, environment, runtime and resume procedure. Keep browser output
+outside the source tree. Its order covers 45 Chromium stages and 45 WebKit
+stages. The same 720 paper conditions per engine are compared twice. Review all
+46 pages of each proof book, including every overflow explanation.
 
-The maintained handoff consists of Git state and one unchanged asset ZIP.
-Historical continuation archives and thirteen-file deliveries are not required
-for every development exchange.
+Use the [current-source Python selection](python-source-checks.md). Keep the
+47 named historical exclusions visible. The [RC41 evidence](../evidence/rc41/README.md)
+links source results, individual observations, layout comparisons and restoration
+data for the full archived run. RC40 is a historical checkpoint. The recovered
+86-stage run belongs to source `5217d5c3ca6ae482d3d95a35e493c04549756190`.
 
 ## Archived RC39 acceptance
 

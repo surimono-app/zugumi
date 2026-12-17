@@ -1,0 +1,60 @@
+{
+  "kind": "zugumi-rc41-source-gates-verification",
+  "schemaVersion": 1,
+  "version": "0.1.0-rc.41",
+  "passed": true,
+  "sourceCommit": "989eb600c6cd097138afe40b67ffd8bc7725125a",
+  "sourceTree": "d2c7a8b3225b79dca1e46599ffa1ffd58a3b659d",
+  "bundleAuditSHA256": "c2661748b6e255fb3d3cdce3963bcdf867f17d863893b477d682f807b098f88b",
+  "distribution": {
+    "beautiful-1.1.3.js": {
+      "bytes": 1573778,
+      "sha256": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8"
+    },
+    "index.js": {
+      "bytes": 692540,
+      "sha256": "96ba9b87e702c5bdad5556e06681a75734f468892987ffdd4e21353ba69ee40d"
+    },
+    "surimono-bridge.js": {
+      "bytes": 8296,
+      "sha256": "b9f8bc94ff26eac7924c45b1188f2ed4d7abe6c39321c5da7fc69cc026a9ecca"
+    },
+    "zugumi.js": {
+      "bytes": 692805,
+      "sha256": "06d91b3c83ec520b7f83be7b7005380bf525257a6ee728ca48a1a71f8237825e"
+    }
+  },
+  "fullDistributionInventorySHA256": "420d52e058df10fb59657bf9a2d0f696ee20e9997ccecf5d10f12617b5943072",
+  "evidenceInventorySHA256": "6a82ef0a9ec2710a0c7f89fa9d4cc89b3172dd9edaa43caac45238c78f47af99",
+  "sourceGateReceiptSHA256": "b3f8f106fb255ff7e40cef92846dc9c7fe17dee56c248787e44faa6499b7579e",
+  "sourceInputInventorySHA256": "0159e2181946bce2fbc127b09a7c837561ab28db231c32b70dcc681398e8d078",
+  "bunTests": {
+    "tests": 1090,
+    "failures": 0,
+    "assertions": 22522,
+    "files": 144
+  },
+  "pythonTests": {
+    "discovered": 1412,
+    "executed": 1365,
+    "historicalExcludedNotRun": 47
+  },
+  "pythonSelectionSHA256": "5d0b8ab3daa8376d87f25f234f835e9852d509e275ca74cdcd6187e57371aed5",
+  "pythonReceiptSHA256": "ae2276d524a94ef5ae82763a9564b70e78b74069dad3780cfc26625173a52955",
+  "checkedStages": [
+    "lint",
+    "typecheck",
+    "bun-tests",
+    "build",
+    "bundle-audit",
+    "python-selection",
+    "python-source"
+  ],
+  "reexecutedCommands": false,
+  "completeHistoricalSuitePassed": false,
+  "completeReleaseAcceptance": false,
+  "physicalPrinterChecked": false,
+  "publicationReady": false,
+  "verifiedAtUTC": "2026-12-17T17:09:14.730460+00:00",
+  "externalDriverSHA256": "c5fadc6da8617b89db7f350f9d632cbc8987b5b2cf4c31b619ed6009fb69fc98"
+}

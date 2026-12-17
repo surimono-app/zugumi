@@ -1,0 +1,2463 @@
+{
+  "schema": 1,
+  "bundleSha256": {
+    "before": "f1e323c2de799b95bf63c8f76be8d2e2d9d9fb37bbff77dd14ce48f1160dfd66",
+    "after": "06d91b3c83ec520b7f83be7b7005380bf525257a6ee728ca48a1a71f8237825e"
+  },
+  "mermaidSha256": "a8a6a6f805b074a8261a2825c86f99c8054acb3b35f50bb7e24a4f9f2c3c3b9f",
+  "browserLockSha256": "095c0a3cd1a82d4fb15dfcc55b6a61edd4fd8557b241ba7c6db131908bf3e1e7",
+  "fixture": {
+    "path": "fixtures/quality-cases/journey-oncall-handoff.mmd",
+    "sha256": "53d44f3c90686061e2b3f28b6852381ddc78c875fd31064ad147f816bec1f91d"
+  },
+  "manuscripts": {
+    "stock": {
+      "path": "stock.mmd",
+      "sha256": "fd3896fee5ecf7e4eeaeb77dad438eb6a05e433e9f02aab1f1c25ba95e44366b"
+    },
+    "declared-fixed": {
+      "path": "declared-fixed.mmd",
+      "sha256": "68f720b5cac8fb5876d2922a04e83a619575379a2aa08dafc79c2efa1262e348"
+    },
+    "declared-padding": {
+      "path": "declared-padding.mmd",
+      "sha256": "ce7d9d96e3256422ea307178a0014aae0d70badc713fc3dbfec1d7fb7632fc4a"
+    }
+  },
+  "requests": {
+    "A4": {
+      "stock": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A4",
+        "mode": "view",
+        "allowOverflow": true,
+        "paperFit": "auto"
+      },
+      "host-fixed": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A4",
+        "mode": "view",
+        "allowOverflow": true,
+        "paperFit": "fixed"
+      },
+      "declared-fixed": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A4",
+        "mode": "view",
+        "allowOverflow": true
+      },
+      "host-padding": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A4",
+        "mode": "view",
+        "allowOverflow": true,
+        "appearance": {
+          "paddingPt": 10
+        }
+      },
+      "declared-padding": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A4",
+        "mode": "view",
+        "allowOverflow": true
+      }
+    },
+    "A5": {
+      "stock": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A5",
+        "mode": "proof",
+        "allowOverflow": false,
+        "paperFit": "auto"
+      },
+      "host-fixed": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A5",
+        "mode": "view",
+        "allowOverflow": true,
+        "paperFit": "fixed"
+      },
+      "declared-fixed": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A5",
+        "mode": "view",
+        "allowOverflow": true
+      },
+      "host-padding": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A5",
+        "mode": "view",
+        "allowOverflow": true,
+        "appearance": {
+          "paddingPt": 10
+        }
+      },
+      "declared-padding": {
+        "engine": "print",
+        "theme": "sumikei",
+        "paper": "A5",
+        "mode": "view",
+        "allowOverflow": true
+      }
+    }
+  },
+  "browsers": {
+    "chromium": {
+      "environment": {
+        "engine": "chromium",
+        "chromium": "158.0.8127.0",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "papers": {
+        "A4": {
+          "stock": {
+            "sourceAndVisibleTextPreserved": true,
+            "visibleText": [
+              [
+                "text",
+                "当番"
+              ],
+              [
+                "text",
+                "承認者"
+              ],
+              [
+                "text",
+                "次担当"
+              ],
+              [
+                "text",
+                "状況整理"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "text",
+                "観測を記録"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "text",
+                "対応済みを整理"
+              ],
+              [
+                "text",
+                "引き継ぎ"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "title",
+                "承認者"
+              ],
+              [
+                "text",
+                "残作業を確認"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "title",
+                "承認者"
+              ],
+              [
+                "text",
+                "次の操作に合意"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "text",
+                "監視を継続"
+              ],
+              [
+                "text",
+                "障害対応の引き継ぎ"
+              ]
+            ],
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-before-stock.svg",
+                  "sha256": "5db5a8828f0770fb6dda5d77ae1f7647845a3d891bab1405f929da5c4c6bdee1"
+                },
+                "png": {
+                  "path": "chromium-A4-before-stock.png",
+                  "sha256": "762aad845929dc7d0b7c85ac543b472f3f0c6062dcb3d338eff3c7fdcd3b2549",
+                  "pixels": [
+                    681,
+                    528
+                  ]
+                }
+              },
+              "rows": {
+                "残作業を確認": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    342.0,
+                    352.0,
+                    362.0
+                  ],
+                  "captionRuns": [
+                    "残作業",
+                    "を確認"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      342,
+                      148,
+                      7.5
+                    ],
+                    [
+                      352,
+                      148,
+                      7.5
+                    ],
+                    [
+                      362,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.54998779296875
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      354.5192565917969,
+                      164.21939086914062,
+                      42.29714584350586,
+                      20.461204528808594
+                    ],
+                    [
+                      354.5192565917969,
+                      180.3193817138672,
+                      42.29714584350586,
+                      20.461204528808594
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    -5.0,
+                    5.0,
+                    -5.0
+                  ],
+                  "captionBoxGap": 8.719390869140625
+                },
+                "次の操作に合意": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    447.0,
+                    457.0,
+                    467.0
+                  ],
+                  "captionRuns": [
+                    "次の操",
+                    "作に合意"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      447,
+                      148,
+                      7.5
+                    ],
+                    [
+                      457,
+                      148,
+                      7.5
+                    ],
+                    [
+                      467,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.54998779296875
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      459.5192565917969,
+                      164.21939086914062,
+                      42.29714584350586,
+                      20.461204528808594
+                    ],
+                    [
+                      452.5256652832031,
+                      180.3193817138672,
+                      56.284297943115234,
+                      20.461204528808594
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    -5.0,
+                    5.0,
+                    -5.0
+                  ],
+                  "captionBoxGap": 8.719390869140625
+                }
+              },
+              "fit": true,
+              "profile": "compact",
+              "layoutScale": 0.977464023893565,
+              "overlappingLabels": 0,
+              "diagnostics": [],
+              "sizePt": {
+                "widthPt": 510.23622047244095,
+                "heightPt": 395.8729296768938
+              }
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-after-stock.svg",
+                  "sha256": "133f7b609f239142246b14e8e321f6ad1d8e4d626d463159da9a6888dd0c0568"
+                },
+                "png": {
+                  "path": "chromium-A4-after-stock.png",
+                  "sha256": "d935788caf3f18fa7bc8ddeca36568c72068f20085940942ecd788ccf5f75dc0",
+                  "pixels": [
+                    681,
+                    528
+                  ]
+                }
+              },
+              "rows": {
+                "残作業を確認": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    337.5,
+                    354.0,
+                    370.5
+                  ],
+                  "captionRuns": [
+                    "残作業",
+                    "を確認"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      337.5,
+                      148,
+                      7.5
+                    ],
+                    [
+                      354,
+                      148,
+                      7.5
+                    ],
+                    [
+                      370.5,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.54998779296875
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      354.5192565917969,
+                      164.21939086914062,
+                      42.29714584350586,
+                      20.461204528808594
+                    ],
+                    [
+                      354.5192565917969,
+                      180.3193817138672,
+                      42.29714584350586,
+                      20.461204528808594
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    1.5,
+                    18.0,
+                    1.5
+                  ],
+                  "captionBoxGap": 8.719390869140625
+                },
+                "次の操作に合意": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    442.5,
+                    459.0,
+                    475.5
+                  ],
+                  "captionRuns": [
+                    "次の操",
+                    "作に合意"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      442.5,
+                      148,
+                      7.5
+                    ],
+                    [
+                      459,
+                      148,
+                      7.5
+                    ],
+                    [
+                      475.5,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.54998779296875
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      459.5192565917969,
+                      164.21939086914062,
+                      42.29714584350586,
+                      20.461204528808594
+                    ],
+                    [
+                      452.5256652832031,
+                      180.3193817138672,
+                      56.284297943115234,
+                      20.461204528808594
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    1.5,
+                    18.0,
+                    1.5
+                  ],
+                  "captionBoxGap": 8.719390869140625
+                }
+              },
+              "fit": true,
+              "profile": "compact",
+              "layoutScale": 0.977464023893565,
+              "overlappingLabels": 0,
+              "diagnostics": [],
+              "sizePt": {
+                "widthPt": 510.23622047244095,
+                "heightPt": 395.8729296768938
+              }
+            },
+            "clearanceComparison": {
+              "残作業を確認": {
+                "minimumActorGap": [
+                  -5.0,
+                  1.5
+                ],
+                "captionBoxGap": [
+                  8.719390869140625,
+                  8.719390869140625
+                ],
+                "captionBaselinesChanged": false
+              },
+              "次の操作に合意": {
+                "minimumActorGap": [
+                  -5.0,
+                  1.5
+                ],
+                "captionBoxGap": [
+                  8.719390869140625,
+                  8.719390869140625
+                ],
+                "captionBaselinesChanged": false
+              }
+            }
+          },
+          "host-fixed": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-before-host-fixed.svg",
+                  "sha256": "083597c7ef2546c87884ad1a67c555d365ce05b1997a820aef5098dcf40dbb3e"
+                }
+              },
+              "fits": false
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-after-host-fixed.svg",
+                  "sha256": "7863c36b54cc3c2fcc3caa0464d9c0c1202f034da60f99fefa45bbc0cdaed8fc"
+                }
+              },
+              "fits": false
+            },
+            "cx": {
+              "残作業を確認": [
+                394.0,
+                404.0,
+                414.0
+              ],
+              "次の操作に合意": [
+                539.0,
+                549.0,
+                559.0
+              ]
+            }
+          },
+          "declared-fixed": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-before-declared-fixed.svg",
+                  "sha256": "0d394a4f8e9b4d22dd25649fe4aca7b9d1b1455d6adcd5ae2e7bf3c0b856ad9f"
+                }
+              },
+              "fits": false
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-after-declared-fixed.svg",
+                  "sha256": "ce8daf6489d7afd147e8b3eaf2a46f26f6b0557211106ffdeaf6c6f2e54dcb45"
+                }
+              },
+              "fits": false
+            },
+            "cx": {
+              "残作業を確認": [
+                394.0,
+                404.0,
+                414.0
+              ],
+              "次の操作に合意": [
+                539.0,
+                549.0,
+                559.0
+              ]
+            }
+          },
+          "host-padding": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-before-host-padding.svg",
+                  "sha256": "b2854034a6045826eefd0f43b69ac80f59d67d201d4075bf9c5c92ac806d4135"
+                }
+              },
+              "fits": true
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-after-host-padding.svg",
+                  "sha256": "6bb99dda3dc38744fd98dea569b2be2bcdc60aa326f620aa202b9fe15dbf23a9"
+                }
+              },
+              "fits": true
+            },
+            "cx": {
+              "残作業を確認": [
+                342.0,
+                352.0,
+                362.0
+              ],
+              "次の操作に合意": [
+                447.0,
+                457.0,
+                467.0
+              ]
+            }
+          },
+          "declared-padding": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-before-declared-padding.svg",
+                  "sha256": "12d112185ac3a4661d4bc58ef0886a7fe526f1ec3e3c06af72827cccc159fa28"
+                }
+              },
+              "fits": true
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A4-after-declared-padding.svg",
+                  "sha256": "9491a3c17cfb94b685802ed121c098d6f20960a126edf5813bc88e75bdcb4c28"
+                }
+              },
+              "fits": true
+            },
+            "cx": {
+              "残作業を確認": [
+                342.0,
+                352.0,
+                362.0
+              ],
+              "次の操作に合意": [
+                447.0,
+                457.0,
+                467.0
+              ]
+            }
+          },
+          "hostDeclarationParity": {
+            "fixed": true,
+            "padding": true
+          }
+        },
+        "A5": {
+          "stock": {
+            "sourceAndVisibleTextPreserved": true,
+            "visibleText": [
+              [
+                "text",
+                "当番"
+              ],
+              [
+                "text",
+                "承認者"
+              ],
+              [
+                "text",
+                "次担当"
+              ],
+              [
+                "text",
+                "状況整理"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "text",
+                "観測を記録"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "text",
+                "対応済みを整理"
+              ],
+              [
+                "text",
+                "引き継ぎ"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "title",
+                "承認者"
+              ],
+              [
+                "text",
+                "残作業を確認"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "title",
+                "承認者"
+              ],
+              [
+                "text",
+                "次の操作に合意"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "text",
+                "監視を継続"
+              ],
+              [
+                "text",
+                "障害対応の引き継ぎ"
+              ]
+            ],
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-before-stock.svg",
+                  "sha256": "f0ddc9ff3efb025811a59d2c41c718ad47149698b2fc9de08b997193c5959401"
+                },
+                "png": {
+                  "path": "chromium-A5-before-stock.png",
+                  "sha256": "0852d31b92679911ec1cdd6d662dd25978f2f9f3c806523d5ddf80014e4e4637",
+                  "pixels": [
+                    446,
+                    427
+                  ]
+                }
+              },
+              "rows": {
+                "残作業を確認": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    276.0,
+                    286.0,
+                    296.0
+                  ],
+                  "captionRuns": [
+                    "残作業",
+                    "を確認"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      276,
+                      148,
+                      7.5
+                    ],
+                    [
+                      286,
+                      148,
+                      7.5
+                    ],
+                    [
+                      296,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.5500030517578
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      272.0144958496094,
+                      164.33270263671875,
+                      41.97098922729492,
+                      20.234601974487305
+                    ],
+                    [
+                      272.0144958496094,
+                      180.4326934814453,
+                      41.97098922729492,
+                      20.234601974487305
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    -5.0,
+                    5.0,
+                    -5.0
+                  ],
+                  "captionBoxGap": 8.83270263671875
+                },
+                "次の操作に合意": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    348.0,
+                    358.0,
+                    368.0
+                  ],
+                  "captionRuns": [
+                    "次の",
+                    "操作に",
+                    "合意"
+                  ],
+                  "captionBaselines": [
+                    166.4,
+                    182.5,
+                    198.6
+                  ],
+                  "circles": [
+                    [
+                      348,
+                      148,
+                      7.5
+                    ],
+                    [
+                      358,
+                      148,
+                      7.5
+                    ],
+                    [
+                      368,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    166.39999389648438,
+                    182.49998474121094,
+                    198.60000610351562
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      351.0096435546875,
+                      156.28268432617188,
+                      27.980661392211914,
+                      20.234601974487305
+                    ],
+                    [
+                      344.01446533203125,
+                      172.3826904296875,
+                      41.97098922729492,
+                      20.234601974487305
+                    ],
+                    [
+                      351.0096435546875,
+                      188.48269653320312,
+                      27.980661392211914,
+                      20.234601974487305
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    -5.0,
+                    5.0,
+                    -5.0
+                  ],
+                  "captionBoxGap": 0.782684326171875
+                }
+              },
+              "fit": true,
+              "profile": "compact",
+              "layoutScale": 0.7907522198023119,
+              "overlappingLabels": 0,
+              "diagnostics": [],
+              "sizePt": {
+                "widthPt": 334.48818897637796,
+                "heightPt": 320.2546490199363
+              }
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-after-stock.svg",
+                  "sha256": "a8a4134808e9d2532b99a7ee04566dacdd886631d335efafeaacffc574c0ba58"
+                },
+                "png": {
+                  "path": "chromium-A5-after-stock.png",
+                  "sha256": "8f0d26fff627910c09d2cfc1fdadd5cb5ce2b5e1b3d98ed69ea1a5a981877b33",
+                  "pixels": [
+                    446,
+                    427
+                  ]
+                }
+              },
+              "rows": {
+                "残作業を確認": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    271.5,
+                    288.0,
+                    304.5
+                  ],
+                  "captionRuns": [
+                    "残作業",
+                    "を確認"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      271.5,
+                      148,
+                      7.5
+                    ],
+                    [
+                      288,
+                      148,
+                      7.5
+                    ],
+                    [
+                      304.5,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.5500030517578
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      272.0144958496094,
+                      164.33270263671875,
+                      41.97098922729492,
+                      20.234601974487305
+                    ],
+                    [
+                      272.0144958496094,
+                      180.4326934814453,
+                      41.97098922729492,
+                      20.234601974487305
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    1.5,
+                    18.0,
+                    1.5
+                  ],
+                  "captionBoxGap": 8.83270263671875
+                },
+                "次の操作に合意": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    343.5,
+                    360.0,
+                    376.5
+                  ],
+                  "captionRuns": [
+                    "次の",
+                    "操作に",
+                    "合意"
+                  ],
+                  "captionBaselines": [
+                    166.4,
+                    182.5,
+                    198.6
+                  ],
+                  "circles": [
+                    [
+                      343.5,
+                      148,
+                      7.5
+                    ],
+                    [
+                      360,
+                      148,
+                      7.5
+                    ],
+                    [
+                      376.5,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    166.39999389648438,
+                    182.49998474121094,
+                    198.60000610351562
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      351.0096435546875,
+                      156.28268432617188,
+                      27.980661392211914,
+                      20.234601974487305
+                    ],
+                    [
+                      344.01446533203125,
+                      172.3826904296875,
+                      41.97098922729492,
+                      20.234601974487305
+                    ],
+                    [
+                      351.0096435546875,
+                      188.48269653320312,
+                      27.980661392211914,
+                      20.234601974487305
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    1.5,
+                    18.0,
+                    1.5
+                  ],
+                  "captionBoxGap": 0.782684326171875
+                }
+              },
+              "fit": true,
+              "profile": "compact",
+              "layoutScale": 0.7907522198023119,
+              "overlappingLabels": 0,
+              "diagnostics": [],
+              "sizePt": {
+                "widthPt": 334.48818897637796,
+                "heightPt": 320.2546490199363
+              }
+            },
+            "clearanceComparison": {
+              "残作業を確認": {
+                "minimumActorGap": [
+                  -5.0,
+                  1.5
+                ],
+                "captionBoxGap": [
+                  8.83270263671875,
+                  8.83270263671875
+                ],
+                "captionBaselinesChanged": false
+              },
+              "次の操作に合意": {
+                "minimumActorGap": [
+                  -5.0,
+                  1.5
+                ],
+                "captionBoxGap": [
+                  0.782684326171875,
+                  0.782684326171875
+                ],
+                "captionBaselinesChanged": false
+              }
+            }
+          },
+          "host-fixed": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-before-host-fixed.svg",
+                  "sha256": "37a0d300fdafd19912ddd1af07c904e6b783b6bcea39786fd922b95c913ad624"
+                }
+              },
+              "fits": false
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-after-host-fixed.svg",
+                  "sha256": "6b478988d28964a4d3940ed5d5f645fe521b7612e20052cff9e24180929abca7"
+                }
+              },
+              "fits": false
+            },
+            "cx": {
+              "残作業を確認": [
+                394.0,
+                404.0,
+                414.0
+              ],
+              "次の操作に合意": [
+                539.0,
+                549.0,
+                559.0
+              ]
+            }
+          },
+          "declared-fixed": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-before-declared-fixed.svg",
+                  "sha256": "c256790ca7dd82c6a521cddba56f83463d5cd2e5b6c8060745ed91446477ffc5"
+                }
+              },
+              "fits": false
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-after-declared-fixed.svg",
+                  "sha256": "d39cc3565a7bfab1c6f9e7743277c540e40b9bf10b4639ea875170a697e4794b"
+                }
+              },
+              "fits": false
+            },
+            "cx": {
+              "残作業を確認": [
+                394.0,
+                404.0,
+                414.0
+              ],
+              "次の操作に合意": [
+                539.0,
+                549.0,
+                559.0
+              ]
+            }
+          },
+          "host-padding": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-before-host-padding.svg",
+                  "sha256": "0f1ed3a3934cc3b76804b29cd22c41af90f3115b4dc3744987b069e3170be886"
+                }
+              },
+              "fits": true
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-after-host-padding.svg",
+                  "sha256": "0fe1173151fe6e4a2ee26abb9638671bb7f6cc33bd631d6fe4f50a5414a274f4"
+                }
+              },
+              "fits": true
+            },
+            "cx": {
+              "残作業を確認": [
+                276.0,
+                286.0,
+                296.0
+              ],
+              "次の操作に合意": [
+                348.0,
+                358.0,
+                368.0
+              ]
+            }
+          },
+          "declared-padding": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-before-declared-padding.svg",
+                  "sha256": "a579984385bb1e5a6c5b1f8b18316abad0b2d8ccfa42dbbf66d1f823c90a11f6"
+                }
+              },
+              "fits": true
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "chromium-A5-after-declared-padding.svg",
+                  "sha256": "2627cdb5ee10538869d74c5b51c807081459d5ae1effda48471fead0dff184ed"
+                }
+              },
+              "fits": true
+            },
+            "cx": {
+              "残作業を確認": [
+                276.0,
+                286.0,
+                296.0
+              ],
+              "次の操作に合意": [
+                348.0,
+                358.0,
+                368.0
+              ]
+            }
+          },
+          "hostDeclarationParity": {
+            "fixed": true,
+            "padding": true
+          }
+        }
+      }
+    },
+    "webkit": {
+      "environment": {
+        "engine": "webkit",
+        "webkit": "26.5",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+            "filename": "NotoSansCJK-Regular.ttc"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+            "filename": "NotoSerifCJK-Regular.ttc"
+          }
+        },
+        "playwrightPython": "1.62.0",
+        "pillowPython": "13.0.0"
+      },
+      "papers": {
+        "A4": {
+          "stock": {
+            "sourceAndVisibleTextPreserved": true,
+            "visibleText": [
+              [
+                "text",
+                "当番"
+              ],
+              [
+                "text",
+                "承認者"
+              ],
+              [
+                "text",
+                "次担当"
+              ],
+              [
+                "text",
+                "状況整理"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "text",
+                "観測を記録"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "text",
+                "対応済みを整理"
+              ],
+              [
+                "text",
+                "引き継ぎ"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "title",
+                "承認者"
+              ],
+              [
+                "text",
+                "残作業を確認"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "title",
+                "承認者"
+              ],
+              [
+                "text",
+                "次の操作に合意"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "text",
+                "監視を継続"
+              ],
+              [
+                "text",
+                "障害対応の引き継ぎ"
+              ]
+            ],
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-before-stock.svg",
+                  "sha256": "3472623fdb7850f87a61e261478cd83a85a2d8c6f7cc959d54726e0931b467aa"
+                },
+                "png": {
+                  "path": "webkit-A4-before-stock.png",
+                  "sha256": "c99a60515e2c600a2ab0482304072c5b3c41573b9d0d7b395a314abbdbba3d7b",
+                  "pixels": [
+                    681,
+                    528
+                  ]
+                }
+              },
+              "rows": {
+                "残作業を確認": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    342.0,
+                    352.0,
+                    362.0
+                  ],
+                  "captionRuns": [
+                    "残作業",
+                    "を確認"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      342,
+                      148,
+                      7.5
+                    ],
+                    [
+                      352,
+                      148,
+                      7.5
+                    ],
+                    [
+                      362,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.5500030517578
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      354.515625,
+                      158.078125,
+                      41.96875,
+                      36.578125
+                    ],
+                    [
+                      354.515625,
+                      158.078125,
+                      41.96875,
+                      36.578125
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    -5.0,
+                    5.0,
+                    -5.0
+                  ],
+                  "captionBoxGap": 2.578125
+                },
+                "次の操作に合意": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    447.0,
+                    457.0,
+                    467.0
+                  ],
+                  "captionRuns": [
+                    "次の操",
+                    "作に合意"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      447,
+                      148,
+                      7.5
+                    ],
+                    [
+                      457,
+                      148,
+                      7.5
+                    ],
+                    [
+                      467,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.5500030517578
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      452.515625,
+                      158.078125,
+                      55.96875,
+                      36.578125
+                    ],
+                    [
+                      452.515625,
+                      158.078125,
+                      55.96875,
+                      36.578125
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    -5.0,
+                    5.0,
+                    -5.0
+                  ],
+                  "captionBoxGap": 2.578125
+                }
+              },
+              "fit": true,
+              "profile": "compact",
+              "layoutScale": 0.977464023893565,
+              "overlappingLabels": 0,
+              "diagnostics": [],
+              "sizePt": {
+                "widthPt": 510.23622047244095,
+                "heightPt": 395.8729296768938
+              }
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-after-stock.svg",
+                  "sha256": "990f0616d5c83df76e17d842c0ae72dbe6376b027b29cbc42edb636e5356d5f3"
+                },
+                "png": {
+                  "path": "webkit-A4-after-stock.png",
+                  "sha256": "1dea2530c3f59d627020a861e5b16113449a0fb9ba248d01af36c2a6ec122309",
+                  "pixels": [
+                    681,
+                    528
+                  ]
+                }
+              },
+              "rows": {
+                "残作業を確認": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    337.5,
+                    354.0,
+                    370.5
+                  ],
+                  "captionRuns": [
+                    "残作業",
+                    "を確認"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      337.5,
+                      148,
+                      7.5
+                    ],
+                    [
+                      354,
+                      148,
+                      7.5
+                    ],
+                    [
+                      370.5,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.5500030517578
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      354.515625,
+                      158.078125,
+                      41.96875,
+                      36.578125
+                    ],
+                    [
+                      354.515625,
+                      158.078125,
+                      41.96875,
+                      36.578125
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    1.5,
+                    18.0,
+                    1.5
+                  ],
+                  "captionBoxGap": 2.578125
+                },
+                "次の操作に合意": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    442.5,
+                    459.0,
+                    475.5
+                  ],
+                  "captionRuns": [
+                    "次の操",
+                    "作に合意"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      442.5,
+                      148,
+                      7.5
+                    ],
+                    [
+                      459,
+                      148,
+                      7.5
+                    ],
+                    [
+                      475.5,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.5500030517578
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      452.515625,
+                      158.078125,
+                      55.96875,
+                      36.578125
+                    ],
+                    [
+                      452.515625,
+                      158.078125,
+                      55.96875,
+                      36.578125
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    1.5,
+                    18.0,
+                    1.5
+                  ],
+                  "captionBoxGap": 2.578125
+                }
+              },
+              "fit": true,
+              "profile": "compact",
+              "layoutScale": 0.977464023893565,
+              "overlappingLabels": 0,
+              "diagnostics": [],
+              "sizePt": {
+                "widthPt": 510.23622047244095,
+                "heightPt": 395.8729296768938
+              }
+            },
+            "clearanceComparison": {
+              "残作業を確認": {
+                "minimumActorGap": [
+                  -5.0,
+                  1.5
+                ],
+                "captionBoxGap": [
+                  2.578125,
+                  2.578125
+                ],
+                "captionBaselinesChanged": false
+              },
+              "次の操作に合意": {
+                "minimumActorGap": [
+                  -5.0,
+                  1.5
+                ],
+                "captionBoxGap": [
+                  2.578125,
+                  2.578125
+                ],
+                "captionBaselinesChanged": false
+              }
+            }
+          },
+          "host-fixed": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-before-host-fixed.svg",
+                  "sha256": "af256ace41f9eecc9d19fefc6a6c319752d36b71e0f90249148010063337bbf2"
+                }
+              },
+              "fits": false
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-after-host-fixed.svg",
+                  "sha256": "1ad3e125df9c58bd467e9a8200b11cb854c8f544da963c905b9d6dce17b67b65"
+                }
+              },
+              "fits": false
+            },
+            "cx": {
+              "残作業を確認": [
+                394.0,
+                404.0,
+                414.0
+              ],
+              "次の操作に合意": [
+                539.0,
+                549.0,
+                559.0
+              ]
+            }
+          },
+          "declared-fixed": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-before-declared-fixed.svg",
+                  "sha256": "ae66a33e662a8c7fb031fb3d95a15b2a9c7ada9b38613e615bb9d0ab4f6fc660"
+                }
+              },
+              "fits": false
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-after-declared-fixed.svg",
+                  "sha256": "40b20ac1d3da4eb9b8a5f0c83236e43b6069a26a000e4028471d28c39db1f15b"
+                }
+              },
+              "fits": false
+            },
+            "cx": {
+              "残作業を確認": [
+                394.0,
+                404.0,
+                414.0
+              ],
+              "次の操作に合意": [
+                539.0,
+                549.0,
+                559.0
+              ]
+            }
+          },
+          "host-padding": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-before-host-padding.svg",
+                  "sha256": "2c59d68bff543f80130629222284ca0e03bbbc5716dfde6b3a4baba27f0207d7"
+                }
+              },
+              "fits": true
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-after-host-padding.svg",
+                  "sha256": "db7b4d8d5d9d104ad7e6103e29ede1ddbd9f0b8b71f32efcf728f92ea487857a"
+                }
+              },
+              "fits": true
+            },
+            "cx": {
+              "残作業を確認": [
+                342.0,
+                352.0,
+                362.0
+              ],
+              "次の操作に合意": [
+                447.0,
+                457.0,
+                467.0
+              ]
+            }
+          },
+          "declared-padding": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-before-declared-padding.svg",
+                  "sha256": "996aa997fd03583f6aabb857e17065945933cf9db891b645bc3e922bfe102466"
+                }
+              },
+              "fits": true
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A4-after-declared-padding.svg",
+                  "sha256": "f85152968c3e1ec91315f8c6ab32958b85f83105c90fd2d96696b943be6892c1"
+                }
+              },
+              "fits": true
+            },
+            "cx": {
+              "残作業を確認": [
+                342.0,
+                352.0,
+                362.0
+              ],
+              "次の操作に合意": [
+                447.0,
+                457.0,
+                467.0
+              ]
+            }
+          },
+          "hostDeclarationParity": {
+            "fixed": true,
+            "padding": true
+          }
+        },
+        "A5": {
+          "stock": {
+            "sourceAndVisibleTextPreserved": true,
+            "visibleText": [
+              [
+                "text",
+                "当番"
+              ],
+              [
+                "text",
+                "承認者"
+              ],
+              [
+                "text",
+                "次担当"
+              ],
+              [
+                "text",
+                "状況整理"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "text",
+                "観測を記録"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "text",
+                "対応済みを整理"
+              ],
+              [
+                "text",
+                "引き継ぎ"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "title",
+                "承認者"
+              ],
+              [
+                "text",
+                "残作業を確認"
+              ],
+              [
+                "title",
+                "当番"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "title",
+                "承認者"
+              ],
+              [
+                "text",
+                "次の操作に合意"
+              ],
+              [
+                "title",
+                "次担当"
+              ],
+              [
+                "text",
+                "監視を継続"
+              ],
+              [
+                "text",
+                "障害対応の引き継ぎ"
+              ]
+            ],
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-before-stock.svg",
+                  "sha256": "723d1b152ec2817520c2fadf8f93377aa6b595feeb8ced773a3325839cf3d624"
+                },
+                "png": {
+                  "path": "webkit-A5-before-stock.png",
+                  "sha256": "56294c4ed0e6eed87174224f02f2cbf7a77a93365555ba947bd697340ee21d9a",
+                  "pixels": [
+                    446,
+                    427
+                  ]
+                }
+              },
+              "rows": {
+                "残作業を確認": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    276.0,
+                    286.0,
+                    296.0
+                  ],
+                  "captionRuns": [
+                    "残作業",
+                    "を確認"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      276,
+                      148,
+                      7.5
+                    ],
+                    [
+                      286,
+                      148,
+                      7.5
+                    ],
+                    [
+                      296,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.5500030517578
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      272,
+                      158,
+                      42,
+                      36.359375
+                    ],
+                    [
+                      272,
+                      158,
+                      42,
+                      36.359375
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    -5.0,
+                    5.0,
+                    -5.0
+                  ],
+                  "captionBoxGap": 2.5
+                },
+                "次の操作に合意": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    348.0,
+                    358.0,
+                    368.0
+                  ],
+                  "captionRuns": [
+                    "次の",
+                    "操作に",
+                    "合意"
+                  ],
+                  "captionBaselines": [
+                    166.4,
+                    182.5,
+                    198.6
+                  ],
+                  "circles": [
+                    [
+                      348,
+                      148,
+                      7.5
+                    ],
+                    [
+                      358,
+                      148,
+                      7.5
+                    ],
+                    [
+                      368,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    166.39999389648438,
+                    182.5,
+                    198.60000610351562
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      344,
+                      149.953125,
+                      42,
+                      52.453125
+                    ],
+                    [
+                      344,
+                      149.953125,
+                      42,
+                      52.453125
+                    ],
+                    [
+                      344,
+                      149.953125,
+                      42,
+                      52.453125
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    -5.0,
+                    5.0,
+                    -5.0
+                  ],
+                  "captionBoxGap": -5.546875
+                }
+              },
+              "fit": true,
+              "profile": "compact",
+              "layoutScale": 0.7907522198023119,
+              "overlappingLabels": 0,
+              "diagnostics": [],
+              "sizePt": {
+                "widthPt": 334.48818897637796,
+                "heightPt": 320.2546490199363
+              }
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-after-stock.svg",
+                  "sha256": "36f5d345ec2c8d33495bd9d97a19746ece0202838616d7d5b05a12fdbab26398"
+                },
+                "png": {
+                  "path": "webkit-A5-after-stock.png",
+                  "sha256": "dbed9b5a9af3c5431bfa80962eb34bfe2741e620ef847df607dc68769c90708e",
+                  "pixels": [
+                    446,
+                    427
+                  ]
+                }
+              },
+              "rows": {
+                "残作業を確認": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    271.5,
+                    288.0,
+                    304.5
+                  ],
+                  "captionRuns": [
+                    "残作業",
+                    "を確認"
+                  ],
+                  "captionBaselines": [
+                    174.45,
+                    190.55
+                  ],
+                  "circles": [
+                    [
+                      271.5,
+                      148,
+                      7.5
+                    ],
+                    [
+                      288,
+                      148,
+                      7.5
+                    ],
+                    [
+                      304.5,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    174.4499969482422,
+                    190.5500030517578
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      272,
+                      158,
+                      42,
+                      36.359375
+                    ],
+                    [
+                      272,
+                      158,
+                      42,
+                      36.359375
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    1.5,
+                    18.0,
+                    1.5
+                  ],
+                  "captionBoxGap": 2.5
+                },
+                "次の操作に合意": {
+                  "actorTitles": [
+                    "当番",
+                    "次担当",
+                    "承認者"
+                  ],
+                  "actorClasses": [
+                    "actor-0",
+                    "actor-2",
+                    "actor-1"
+                  ],
+                  "cx": [
+                    343.5,
+                    360.0,
+                    376.5
+                  ],
+                  "captionRuns": [
+                    "次の",
+                    "操作に",
+                    "合意"
+                  ],
+                  "captionBaselines": [
+                    172.15,
+                    188.25,
+                    204.35
+                  ],
+                  "circles": [
+                    [
+                      343.5,
+                      148,
+                      7.5
+                    ],
+                    [
+                      360,
+                      148,
+                      7.5
+                    ],
+                    [
+                      376.5,
+                      148,
+                      7.5
+                    ]
+                  ],
+                  "paintedBaselines": [
+                    172.14999389648438,
+                    188.25,
+                    204.35000610351562
+                  ],
+                  "captionRunBoxes": [
+                    [
+                      344,
+                      155.703125,
+                      42,
+                      52.453125
+                    ],
+                    [
+                      344,
+                      155.703125,
+                      42,
+                      52.453125
+                    ],
+                    [
+                      344,
+                      155.703125,
+                      42,
+                      52.453125
+                    ]
+                  ],
+                  "actorPairGaps": [
+                    1.5,
+                    18.0,
+                    1.5
+                  ],
+                  "captionBoxGap": 0.203125
+                }
+              },
+              "fit": true,
+              "profile": "compact",
+              "layoutScale": 0.7907522198023119,
+              "overlappingLabels": 0,
+              "diagnostics": [],
+              "sizePt": {
+                "widthPt": 334.48818897637796,
+                "heightPt": 320.2546490199363
+              }
+            },
+            "clearanceComparison": {
+              "残作業を確認": {
+                "minimumActorGap": [
+                  -5.0,
+                  1.5
+                ],
+                "captionBoxGap": [
+                  2.5,
+                  2.5
+                ],
+                "captionBaselinesChanged": false
+              },
+              "次の操作に合意": {
+                "minimumActorGap": [
+                  -5.0,
+                  1.5
+                ],
+                "captionBoxGap": [
+                  -5.546875,
+                  0.203125
+                ],
+                "captionBaselinesChanged": true
+              }
+            }
+          },
+          "host-fixed": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-before-host-fixed.svg",
+                  "sha256": "958d882e48e16f978254d3c9519e7c148401ade5286688bf0cc61731b3fcdaaa"
+                }
+              },
+              "fits": false
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-after-host-fixed.svg",
+                  "sha256": "dc9238bf7d195a5a05af9e5ad29efb95e512025ee62a31d8a8562db48dda8952"
+                }
+              },
+              "fits": false
+            },
+            "cx": {
+              "残作業を確認": [
+                394.0,
+                404.0,
+                414.0
+              ],
+              "次の操作に合意": [
+                539.0,
+                549.0,
+                559.0
+              ]
+            }
+          },
+          "declared-fixed": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-before-declared-fixed.svg",
+                  "sha256": "251ade2198e28d87d1755dd36b21ce76777c59510c2dfcdbb851ce5ee380927c"
+                }
+              },
+              "fits": false
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-after-declared-fixed.svg",
+                  "sha256": "9b61c5a6dfbcd3bb0aa05fc97e875bcb85dd59070044c20251e7e4aae0a34e95"
+                }
+              },
+              "fits": false
+            },
+            "cx": {
+              "残作業を確認": [
+                394.0,
+                404.0,
+                414.0
+              ],
+              "次の操作に合意": [
+                539.0,
+                549.0,
+                559.0
+              ]
+            }
+          },
+          "host-padding": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-before-host-padding.svg",
+                  "sha256": "adab36d53cda46e785cee2caa6a714855caa07e0c35d533dd4b1cfe94b7807c2"
+                }
+              },
+              "fits": true
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-after-host-padding.svg",
+                  "sha256": "9ad5994ad2f5db62df5bc7fccb25cb21925e319fc09af170ec7a8ea73030debb"
+                }
+              },
+              "fits": true
+            },
+            "cx": {
+              "残作業を確認": [
+                276.0,
+                286.0,
+                296.0
+              ],
+              "次の操作に合意": [
+                348.0,
+                358.0,
+                368.0
+              ]
+            }
+          },
+          "declared-padding": {
+            "unchanged": true,
+            "before": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-before-declared-padding.svg",
+                  "sha256": "29dec5c0de305e1c62ec6804f91912b3d94b185c37d10c4bbd4f754c8da449a3"
+                }
+              },
+              "fits": true
+            },
+            "after": {
+              "files": {
+                "svg": {
+                  "path": "webkit-A5-after-declared-padding.svg",
+                  "sha256": "5942050c61c301c6e4f9b7d0938d51bbec9c0a12188793526f2eeb8efa44668a"
+                }
+              },
+              "fits": true
+            },
+            "cx": {
+              "残作業を確認": [
+                276.0,
+                286.0,
+                296.0
+              ],
+              "次の操作に合意": [
+                348.0,
+                358.0,
+                368.0
+              ]
+            }
+          },
+          "hostDeclarationParity": {
+            "fixed": true,
+            "padding": true
+          }
+        }
+      }
+    }
+  }
+}

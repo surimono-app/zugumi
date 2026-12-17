@@ -1,0 +1,145 @@
+{
+  "kind": "zugumi-rc41-publication-intake-readback",
+  "schemaVersion": 1,
+  "version": "0.1.0-rc.41",
+  "sourceCommit": "989eb600c6cd097138afe40b67ffd8bc7725125a",
+  "sourceTree": "d2c7a8b3225b79dca1e46599ffa1ffd58a3b659d",
+  "coreSHA256": "06d91b3c83ec520b7f83be7b7005380bf525257a6ee728ca48a1a71f8237825e",
+  "moduleSHA256": "96ba9b87e702c5bdad5556e06681a75734f468892987ffdd4e21353ba69ee40d",
+  "bundleAuditSHA256": "c2661748b6e255fb3d3cdce3963bcdf867f17d863893b477d682f807b098f88b",
+  "runtimeArchiveSHA256": "be502a3887a7b37dca5d30982d6a9ad4f01a28f41ba28df3d5e8f0092454b139",
+  "pythonSelectionSHA256": "5d0b8ab3daa8376d87f25f234f835e9852d509e275ca74cdcd6187e57371aed5",
+  "passed": true,
+  "receipts": {
+    "sourceReadback": "bff52f3c31d4a4037d82e587354c9f85e77023bf08bcd82bd62c6c28ebef61d1",
+    "acceptanceReadback": "172327570ef5a54f93498e319bfee35f6ee3052189dc46f3785373cc91a78bd2",
+    "proofReview": "e42a472e55440487c8158bb42a1a123ff0c7173243a9f4ddb8c63dae3a013078",
+    "sourceGates": "b3f8f106fb255ff7e40cef92846dc9c7fe17dee56c248787e44faa6499b7579e",
+    "acceptance": "9c06c8feebae63006f0a583b0de8e956d321c35c284ccc3eac1df07d06758cef",
+    "report": "6089fe0427981aa01984b627f8dd5dd51618525ebd299727db18dd4fad229b7b",
+    "proofs": "1933ef3ec2b7591da9b512fc7f941dd15deb3e37d8d79ba371fdeacc953aeceb"
+  },
+  "comparisonRoles": {
+    "previous": {
+      "role": "previous-release",
+      "version": "0.1.0-rc.39",
+      "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "accepted": true,
+      "javascriptSHA256": {
+        "zugumi.js": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+        "index.js": "f0aac092d311941db3ac13d764595e7d9c1bde19bcee1a7b0297760811a353bd",
+        "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+        "surimono-bridge.js": "8bc0e00fb962a86ead0dafeae7a45430f6b1428a4959845a68efe1539a30db29"
+      }
+    },
+    "rc40-checkpoint": {
+      "role": "unaccepted-checkpoint",
+      "version": "0.1.0-rc.40",
+      "sourceCommit": "4b1ca871fca5d8a34eb637a7e1d45376a435ac37",
+      "coreSHA256": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df",
+      "accepted": false,
+      "javascriptSHA256": {
+        "zugumi.js": "0c5542a1f1ebb7113fc74d22f65b8bb2bcad9cda0ca58dd8fb6a300f4f0f62df",
+        "index.js": "8614b770732b981de598d5adf27f3f3aa226f677e4ce3262fe6b7f1885c7774e",
+        "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+        "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+      }
+    },
+    "rc40-pre-a5": {
+      "role": "unaccepted-checkpoint",
+      "version": "0.1.0-rc.40",
+      "sourceCommit": "65378d1f1452d66067fae2e9f27baa8ddf956345",
+      "coreSHA256": "ac86aa56086a4296dded17341ec91f03630041d7e48fa6d4c16cabe7cd9d82c3",
+      "accepted": false,
+      "javascriptSHA256": {
+        "zugumi.js": "ac86aa56086a4296dded17341ec91f03630041d7e48fa6d4c16cabe7cd9d82c3",
+        "index.js": "b31cea570bdf1de6d3f3b61f3ed1f0333cf33d05dd00690e58a09af5873c0cce",
+        "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+        "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+      }
+    },
+    "rc40-frozen": {
+      "role": "unaccepted-checkpoint",
+      "version": "0.1.0-rc.40",
+      "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190",
+      "coreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+      "accepted": false,
+      "javascriptSHA256": {
+        "zugumi.js": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+        "index.js": "3cc30daa268edc55043286c8af869dfa9ad7be02f092ae1144b18275e374595c",
+        "beautiful-1.1.3.js": "42ff4e37f4a09d67fd8181585949fa0f72b0b5545b79f931d202d09a9a44e3c8",
+        "surimono-bridge.js": "0f1aacf67d21b3821459218f4455e28f0e7fa9b640ffc9ba8f1d5e2e9008d1d5"
+      }
+    }
+  },
+  "catalogueComparisons": {
+    "acceptedRC39": {
+      "accepted": true,
+      "version": "0.1.0-rc.39",
+      "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "engines": {
+        "chromium": {
+          "documents": 360,
+          "conditions": 720,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "comparisonSHA256": "a86acd6d261859743c6f3b929903090e77f7cbba8fcf264bfc29eae6a3432fdf",
+          "baselineCatalogueSHA256": "6ca45dbedf705480cb971e1be4d25cd86e8a6e0078458a5848c844a5f5b9e87d",
+          "currentCatalogueSHA256": "a10ebabf23833f53f05dd2368d3654da074c5588d420653a9c83111839cbb505"
+        },
+        "webkit": {
+          "documents": 360,
+          "conditions": 720,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "comparisonSHA256": "5f414a798f73e2975edea75cd25de0dfcbbc425e5db7657b6322ce92cabb2ba6",
+          "baselineCatalogueSHA256": "3f3337b81f6b7288ac13fadece6eb8b35b218f08e91530f19c789f172037f866",
+          "currentCatalogueSHA256": "1040dbe49b626679c34f74bdce1f17e28097a06763055d547916f774aec0d44c"
+        }
+      }
+    },
+    "unacceptedRC40": {
+      "accepted": false,
+      "version": "0.1.0-rc.40",
+      "coreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+      "engines": {
+        "chromium": {
+          "documents": 360,
+          "conditions": 720,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "comparisonSHA256": "2558cc2dc4a667ac2a33f86c4512a1b5dca564ed23e15590ad2e728b209e38a2",
+          "baselineCatalogueSHA256": "c084b0917ebee5a22cdd3107dc964d1d73bbd5f696a2941d592dc433f1ea98f9",
+          "currentCatalogueSHA256": "a10ebabf23833f53f05dd2368d3654da074c5588d420653a9c83111839cbb505"
+        },
+        "webkit": {
+          "documents": 360,
+          "conditions": 720,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "comparisonSHA256": "875a348492aecef5fdb73ff254155157103c96cf458bd133235f96596f8c0bc8",
+          "baselineCatalogueSHA256": "ad9f6a559ec4c05571e392821c0e9f20127b4177449c92e5b11790af587ee3ef",
+          "currentCatalogueSHA256": "1040dbe49b626679c34f74bdce1f17e28097a06763055d547916f774aec0d44c"
+        }
+      },
+      "sourceCommit": "5217d5c3ca6ae482d3d95a35e493c04549756190"
+    }
+  },
+  "acceptedBrowserStages": 90,
+  "uniqueCatalogueConditions": 1440,
+  "selectedSpecimens": 23,
+  "reviewedProofPages": 92,
+  "drawingPages": 78,
+  "diagnosticPages": 14,
+  "sourceGatesLinked": true,
+  "browserAcceptanceLinked": true,
+  "proofReviewLinked": true,
+  "gatesReexecuted": false,
+  "proofRastersRegenerated": false,
+  "siteInspected": false,
+  "macosWKWebViewChecked": false,
+  "physicalPrinterChecked": false,
+  "publicationReady": false,
+  "verifiedAtUTC": "2026-12-17T21:12:28.640746+00:00",
+  "externalDriverSHA256": "e4c1772d3ed20301a998e6fc2507e6097a6cbe8bb142e80e1ee6f69f6a85fabe"
+}

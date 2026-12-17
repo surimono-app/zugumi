@@ -1,10 +1,12 @@
 # RC41 acceptance and promotion
 
-RC41 adds an explicit four-table upper-continuation policy. It remains a
-work-branch candidate until the complete checks below pass for one committed
-source and its exact four shipping JavaScript files. RC39 remains the accepted
-release; RC40's recovered full run is an additional unaccepted checkpoint.
-Neither the RC40 pass nor an RC41 focused pass substitutes for a new RC41 run.
+The [RC41 implementation](https://github.com/surimono-app/zugumi/tree/989eb600c6cd097138afe40b67ffd8bc7725125a)
+and its four shipping JavaScript files are the subject of this procedure.
+The [evidence index](../evidence/rc41/README.md) identifies the original run,
+independent checks, A4 and A5 books and additional Journey and class comparisons.
+A later records commit carries the documentation and verified files. For a
+reproduction, select the implementation commit and put all new results in a
+fresh directory.
 
 ## Required comparison inputs
 
@@ -14,13 +16,13 @@ Neither the RC40 pass nor an RC41 focused pass substitutes for a new RC41 run.
 | Historical regressions | All exact RC29 through RC38 distributions from the immutable project reference |
 | Inherited RC40 checkpoints | Source `4b1ca871fca5d8a34eb637a7e1d45376a435ac37` and pre-A5 source `65378d1f1452d66067fae2e9f27baa8ddf956345` |
 | New frozen RC40 comparison | Source `5217d5c3ca6ae482d3d95a35e493c04549756190`, core `a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d` |
-| Recovered RC40 records | `evidence/rc40/acceptance-2`; both catalogue hashes are pinned by the runner |
-| Browser/font environment | The checked-in browser lock and complete Japanese Noto font files |
+| Recovered RC40 records | `evidence/rc40/acceptance-2` with both catalogue hashes pinned by the runner |
+| Browser/font environment | The checked-in browser lock, complete Japanese Noto font files and the [supplemental DejaVu setup](../evidence/rc41/supplement/environment.json) |
 
 The new checkpoint pins all four shipping files, including the ESM entry. Its
 catalogue records come from the completed RC40 run, not from a reconstruction of
-individual passed stages. The accepted baseline is still RC39 in the receipt;
-RC40 is explicitly identified as `unaccepted-checkpoint`.
+individual passed stages. The receipt identifies RC39 as the accepted
+baseline. RC40 is explicitly identified as `unaccepted-checkpoint`.
 
 ## Ninety-stage plan
 
@@ -29,24 +31,23 @@ comparison distributions and all 66 earlier stages. It adds the complete
 four-table continuation matrix in Chromium and WebKit, plus one additional
 RC40 catalogue comparison per engine.
 
-The catalogue is rendered once per engine: 360 manuscripts × A4/A5 × two
-engines = 1,440 current drawings. Each resulting catalogue is compared with
-both accepted RC39 and the recovered frozen RC40 catalogue. This does not claim
-2,880 rendered drawings. The reader recomputes **both** comparisons from the
-pinned baseline records and the same saved current record. Each requires exactly
-360 manuscripts and 720 shared paper conditions per engine. Matching hashes and
-a reported zero regressions are not enough: the complete comparison must agree,
-including retained diagnostics and new clean passes. Each successful primary
+The catalogue contains 360 manuscripts on two papers in each of two engines,
+giving 1,440 distinct conditions. Compare each engine's results against both
+RC39 and frozen RC40. This uses the same output for both comparisons and
+retains diagnostics for refused requests. The reader recomputes the full
+comparison from each pinned baseline and the saved current record. Require
+360 manuscripts and 720 shared paper conditions per engine, with matching
+counts of retained diagnostics and new clean passes. Each successful primary
 A4/A5 proof must come from the print engine and name its own saved SVG. The
 reader checks the file bytes against the recorded SHA-256, checks that the file
-is a static SVG, and rejects missing or unclaimed artwork. A refused proof
-does not own an SVG; optional view-mode measurements on such a row do not
-count as saved proofs.
+is a static SVG, and rejects missing or unclaimed artwork. Refused proofs
+carry diagnostics without a saved proof SVG. Any separate view-mode
+measurements remain outside the proof count.
 
 The new continuation stage contains 26 public requests and 45 direct controls
 per engine. The nominated A5/10 pt upper-continuation case must fit with four
-complete tables. Other upper cases are measured independently; a safe refusal
-is not relabeled an improvement. Lower continuation, fixed fitting, explicit
+complete tables. Measure other upper cases independently and keep safe
+refusals visible. Lower continuation, fixed fitting, explicit
 padding, the default and three-table policies, unsupported scales and source or
 paint mismatches retain the preceding drawing.
 
@@ -61,8 +62,8 @@ complete serialized input and namespaced root attributes.
 
 The two inherited timeline stages still use the immutable RC30 renderer, ten
 A4/A5 conditions, and the original clearance thresholds and direct controls.
-RC41 preserves the portable SVG export fix: the same stock single-line card
-once stored a parent and a child `dy="1em"`. An alternate vector PDF importer
+RC41 preserves the portable SVG export fix. A stock single-line card
+once stored both a parent and a child `dy="1em"`. An alternate vector PDF importer
 adds both and lowers the card label, while the pinned browsers use the child's
 position without the duplicate parent offset.
 
@@ -74,8 +75,8 @@ bounds, and pixels. The reader rebuilds the reconstruction from the retained
 raw SVGs, rehashes the image witnesses, and rechecks the isolated rule/title
 masks. Arbitrary text offsets, changed child offsets, authored positioning,
 and other geometry or paint changes are not ignored. A failure in either leg
-stops the stage. This remains part of the same 90 stages, not an additional
-browser catalogue run or native PDF/printing acceptance.
+stops the stage. The 90-stage plan includes these two checks. Native PDF
+conversion and physical printing have separate acceptance procedures.
 
 ## Execute from a frozen source
 
@@ -83,11 +84,36 @@ Before starting the full run, confirm the representative selection in
 `scripts/make_rc41_report.py`, commit all source and verification files, rebuild,
 and refresh the bundle audit. Report code added after the freeze requires a new full run.
 Keep evidence outside the source checkout and prepare a new RC41 runtime ZIP.
-The runtime ZIP is a test input; it is not the thirteen-file distribution pack.
+The runtime ZIP supplies an input for these tests. Release packaging is separate.
+
+### Reproduce the Linux font setup
+
+Run `b09f5b69` stopped at Stage 46 after 45 passes. Run `cd8c15a1` stopped
+at Stage 72 after 71 passes when Mermaid raised `svg element not in render tree`
+in the direct WebKit C4 check. A later diagnostic measured the string
+`global` as 0 × 0. The accepted run restarted at Stage 1 with source
+`989eb600` and the same Linux image. Neither earlier attempt contributed stages.
+
+Use the image digest and package URLs in the
+[environment record](../evidence/rc41/supplement/environment.json).
+Verify the recorded hashes for Debian's `fonts-dejavu-core` and
+`fonts-dejavu-mono` packages (version `2.37-8`) and their eight TTF files.
+Extract the TTFs to `$HOME/.local/share/fonts/truetype/dejavu/` with
+`HOME=/tmp/zugumi-home` inside each container. Leave the Debian packages
+uninstalled and their fontconfig configuration inactive. Use this setup
+throughout all 19 intervals covering all 90 stages in both browsers.
+
+The strict fingerprint measures the recorded Noto Sans CJK JP and Noto Serif
+CJK JP faces in both engines. The supplement records the additional fonts and
+the matching start and end reports from each process. Generic fallback can
+change text widths, line breaks, pagination and raster output. The historical
+comparisons have no complete generic font inventory. The recorded Linux setup
+covers browser acceptance. Surimono, native macOS WKWebView and physical
+print output require separate checks.
 
 Pass every baseline explicitly. The ten historical options have the form
-`--rc29-regression-dist`, through `--rc38-regression-dist`. The remaining
-required options are:
+`--rc29-regression-dist`, through `--rc38-regression-dist`. Supply the remaining
+options as shown below.
 
 ```text
 python -B scripts/reproduce_rc41.py
@@ -122,14 +148,15 @@ artifact inventory. Preserve failed attempts separately.
 
 The final report must retain all 20 RC40 representative specimens and add the
 upper continuation at 10 pt, an ordinary 8 pt case showing engine differences,
-and the lower-continuation refusal. Inspect every A4/A5 proof page from both
-engines. Keep physical dimensions and minimum type; an overflow needs an honest
-diagnostic page. It must not be made to fit by scaling the proof. Native macOS
+and the refusal of a lower branch by the upper policy. The separate
+[experimental lower policy](er-staggered-lower-continuation-experiment.md)
+has its own request value. Inspect every A4/A5 proof page from both
+engines. Keep physical dimensions and minimum type. When the drawing exceeds
+the page, retain the diagnostic page at its original size. Native macOS
 WKWebView and physical printing remain separate checks.
 
-Only then publish the exact evidence and promote the accepted source to `main`.
-The shared Site must distinguish its accepted renderer from a development
-status update. The first-exchange static status update does not complete the
-compact Worker migration. That migration still needs its official preview and
-production delivery checks, including original paths, bodies, status, MIME and
-redirects; offline restoration alone does not establish production behavior.
+Publish the accepted source with its verified evidence after checking the
+expected remote head and source ancestry. Check the shared Site separately.
+Verify the original paths, response bodies, statuses, MIME types and redirects
+in the preview and after deployment. Preserve both the earlier development
+status pages and the previous published renderer under their historical paths.
