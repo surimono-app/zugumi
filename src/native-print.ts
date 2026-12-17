@@ -4,6 +4,7 @@ import type { DiagramRequest, DiagramResult } from "./contract";
 import type { Engine } from "./engines/types";
 import { resolveDiagramFonts } from "./fonts";
 import { hasExplicitClassPadding } from "./native-class-padding";
+import { canTryWholeClassWords } from "./native-class-whole-words";
 import { applyStockGitAppearance } from "./native-git-appearance";
 import type { NativeLabelReadabilityAudit } from "./native-label-readability";
 import type {
@@ -284,6 +285,12 @@ async function renderNativePrint(
           }
         : undefined,
       stockJourney,
+      auto &&
+        !options.allowVerticalPagination &&
+        options.appearance === undefined &&
+        options.minFontSizePt === 10 &&
+        originalSource === options.source &&
+        canTryWholeClassWords(originalSource, paper, theme),
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(

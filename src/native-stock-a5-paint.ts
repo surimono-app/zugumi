@@ -23,7 +23,7 @@ function sameProperties(actual: object, expected: object) {
   );
 }
 
-function stockTheme(theme: ResolvedTheme) {
+export function stockTheme(theme: ResolvedTheme) {
   return (
     theme.schemaVersion === defaults.schemaVersion &&
     theme.id === defaults.id &&

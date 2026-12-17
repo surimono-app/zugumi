@@ -194,6 +194,10 @@ export interface NormalizeOptions {
   // Final DOM context, including paper-dependent CSS. Only for in-place
   // changes that preserve the measured label geometry and drawing extent.
   onPaper?: (svg: SVGSVGElement, paper: SVGRectElement) => void;
+  observeFrozen?: (
+    svg: SVGSVGElement,
+    presentation: ReadonlyMap<Element, readonly string[]>,
+  ) => void;
 }
 
 function prepared(source: string, nativeType?: string) {
@@ -396,6 +400,7 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
       removeDuplicateTimelineLineOffset(svg);
     svg.setAttribute("width", String(box[2]));
     svg.setAttribute("height", String(box[3]));
+    options.observeFrozen?.(svg, computed);
     return { svg: new XMLSerializer().serializeToString(svg), viewBox: box };
   } finally {
     div.remove();

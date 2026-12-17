@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "e1f0af34b6201e57d69cec24c152b6339f46c388790cf1d762a9aee786338007",
-      "bytes": 686494,
+      "sha256": "06d91b3c83ec520b7f83be7b7005380bf525257a6ee728ca48a1a71f8237825e",
+      "bytes": 692805,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -137,6 +137,7 @@
         "src/native-chart-profiles.ts",
         "src/native-class-padding.ts",
         "src/native-class-title.ts",
+        "src/native-class-whole-words.ts",
         "src/native-er-branch.ts",
         "src/native-er-cell-space.ts",
         "src/native-er-clearance.ts",
@@ -219,8 +220,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "81d0e2bb1fb46ec26cc271a181ea2ffc13ad1a95d84b8a4fb4a208ff0f82fb2c",
-      "bytes": 686229,
+      "sha256": "96ba9b87e702c5bdad5556e06681a75734f468892987ffdd4e21353ba69ee40d",
+      "bytes": 692540,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -319,6 +320,7 @@
         "src/native-chart-profiles.ts",
         "src/native-class-padding.ts",
         "src/native-class-title.ts",
+        "src/native-class-whole-words.ts",
         "src/native-er-branch.ts",
         "src/native-er-cell-space.ts",
         "src/native-er-clearance.ts",
