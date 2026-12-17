@@ -7,6 +7,10 @@ import {
   preserveReflowedClassSpaces,
   restoreClassMemberModifiers,
 } from "./class-labels";
+import {
+  hasStockMilestoneTransform,
+  serializeGanttMilestones,
+} from "./gantt-milestone";
 import { flattenHtmlLabel, validateHtmlLabel } from "./html-label";
 import {
   includeNativeLabels,
@@ -197,6 +201,7 @@ export interface NormalizeOptions {
   measureNative?: boolean;
   portableTimelineBaseline?: boolean;
   collectClassFieldSpaces?: boolean;
+  portableGanttMilestones?: boolean;
   configure?: (svg: SVGSVGElement, classFields?: ClassFieldPairs) => void;
   observe?: (svg: SVGSVGElement) => void;
   // Final DOM context, including paper-dependent CSS. Only for in-place
@@ -321,6 +326,10 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
   document.body.append(div);
   try {
     shadow.append(svg);
+    const portableGantt =
+      options.nativeType === "gantt" &&
+      options.portableGanttMilestones &&
+      hasStockMilestoneTransform(svg);
     freezeInheritedLanguage(svg);
     for (const fo of svg.querySelectorAll<SVGForeignObjectElement>(
       "foreignObject",
@@ -433,7 +442,12 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
     svg.setAttribute("width", String(box[2]));
     svg.setAttribute("height", String(box[3]));
     options.observeFrozen?.(svg, computed);
-    return { svg: new XMLSerializer().serializeToString(svg), viewBox: box };
+    return {
+      svg: portableGantt
+        ? serializeGanttMilestones(svg)
+        : new XMLSerializer().serializeToString(svg),
+      viewBox: box,
+    };
   } finally {
     div.remove();
   }

@@ -241,6 +241,34 @@ async function renderNativePrint(
     )
       ? parseBlockGrid(originalSource)
       : null;
+  const portableGanttMilestones =
+    options.nativeOrientation === undefined &&
+    options.erRankPolicy === undefined &&
+    options.allowVerticalPagination === undefined &&
+    options.fillPaperHeight === undefined &&
+    options.paperFold === undefined &&
+    options.paperFoldWhen === undefined &&
+    options.paperFoldStyle === undefined &&
+    options.paperFoldLanes === undefined &&
+    originalSource === options.source &&
+    !/^\s*(?:topAxis|inclusiveEndDates|tickInterval|todayMarker|weekend|weekday|includes|excludes)\b/imu.test(
+      originalSource,
+    ) &&
+    canUseStockPrintPaper(
+      {
+        source: originalSource,
+        type: "gantt",
+        engine,
+        paper,
+        theme,
+        automatic: auto,
+        explicitAppearance:
+          options.appearance !== undefined ||
+          options.minFontSizePt !== undefined,
+      },
+      /^gantt$/u,
+      ["A4", "A5"],
+    );
   const stockJourney =
     !options.allowVerticalPagination &&
     canUseStockPrintPaper(
@@ -329,6 +357,7 @@ async function renderNativePrint(
         canTryWholeClassWords(originalSource, paper, theme),
       classFieldSpaces,
       stockBlockGrid,
+      portableGanttMilestones,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(

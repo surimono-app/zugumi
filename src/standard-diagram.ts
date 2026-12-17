@@ -417,6 +417,7 @@ export async function drawStandardDiagram(
   allowWholeWords = false,
   allowClassFieldSpaces = false,
   stockBlockGrid: BlockGrid | null = null,
+  portableGanttMilestones = false,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -960,6 +961,7 @@ export async function drawStandardDiagram(
                   : undefined,
               nativeType: type,
               measureNative: !!print,
+              portableGanttMilestones,
               portableTimelineBaseline:
                 !!print &&
                 type === "timeline" &&
