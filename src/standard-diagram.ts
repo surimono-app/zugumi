@@ -64,6 +64,7 @@ import {
   restoreChartLabels,
 } from "./native-chart-profiles";
 import { hasExplicitClassPadding } from "./native-class-padding";
+import { betterClassWords, readClassProof } from "./native-class-whole-words";
 import {
   erCommentCandidate,
   erCommentReadability,
@@ -409,6 +410,7 @@ export async function drawStandardDiagram(
   allowSequenceFrameClearance = false,
   continuationMidpoint?: { allow: boolean; onSelected: () => void },
   onSelectedStockSectionlessShaft?: () => void,
+  allowWholeWords = false,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -883,6 +885,8 @@ export async function drawStandardDiagram(
             if (request.signal?.aborted) throw aborted();
             let geometry: ReturnType<typeof nativeLabelGeometry> | undefined;
             let stockSectionlessShaft = false;
+            let wholeWords = false;
+            let classProof: ReturnType<typeof readClassProof>;
             let sequenceCaptionsClear: boolean | undefined;
             let sequenceCaptionsInkClear: boolean | undefined;
             let sequenceMessageLifelines:
@@ -935,6 +939,17 @@ export async function drawStandardDiagram(
                   }
                 : undefined;
             const options: NormalizeOptions = {
+              observeFrozen:
+                allowWholeWords &&
+                type === "classDiagram" &&
+                strategy === "wrapped" &&
+                orientation === "preserve" &&
+                fit !== "fixed" &&
+                paddingPx === undefined
+                  ? (svg, presentation) => {
+                      classProof = readClassProof(svg, presentation);
+                    }
+                  : undefined,
               nativeType: type,
               measureNative: !!print,
               portableTimelineBaseline:
@@ -979,6 +994,7 @@ export async function drawStandardDiagram(
                         paper,
                         paddingPx === undefined ? source : undefined,
                         paddingPx,
+                        wholeWords,
                       );
                     centerClassLabels(svg);
                   }
@@ -1326,11 +1342,44 @@ export async function drawStandardDiagram(
                 smallestTextPt,
                 placement,
                 geometry,
+                classProof,
                 erStaggeredApplied,
                 erWidthBudget,
               };
             };
             let chosen = measure();
+            // A single same-render trial. Only trade stock horizontal inset
+            // for intact words if the original and its replacement both fit.
+            if (
+              chosen.classProof?.splits &&
+              chosen.placement?.scale === 1 &&
+              chosen.geometry &&
+              chosen.geometry.overlappingLabels === 0 &&
+              !chosen.geometry.outsideLabels &&
+              !chosen.geometry.overfullLabels
+            ) {
+              try {
+                wholeWords = true;
+                const trial = measure();
+                if (
+                  trial.placement?.scale === 1 &&
+                  trial.placement.heightPt <= chosen.placement.heightPt &&
+                  chosen.smallestTextPt !== undefined &&
+                  trial.smallestTextPt !== undefined &&
+                  Math.abs(trial.smallestTextPt - chosen.smallestTextPt) <
+                    1e-8 &&
+                  trial.geometry &&
+                  trial.geometry.textKey === chosen.geometry.textKey &&
+                  trial.geometry.overlappingLabels === 0 &&
+                  !trial.geometry.outsideLabels &&
+                  !trial.geometry.overfullLabels &&
+                  betterClassWords(chosen.classProof, trial.classProof)
+                )
+                  chosen = trial;
+              } catch {
+                if (request.signal?.aborted) throw aborted();
+              }
+            }
             // Reuse the exact Mermaid bytes (never rerender), and keep the
             // ordinary result untouched if the optional normalization fails.
             if (

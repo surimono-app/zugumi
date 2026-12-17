@@ -280,8 +280,9 @@ function reshapeClass(
   maximumWidth: number,
   texts: Map<SVGTextElement, PreparedText>,
   headings: Map<SVGTextElement, Box>,
+  inset: number,
 ) {
-  const horizontalPadding = item.padding ?? 8;
+  const horizontalPadding = item.padding ?? inset;
   const verticalPadding = item.padding ?? 4;
   const parts = item.sections.map((groups) =>
     groups.flatMap((group) =>
@@ -363,6 +364,7 @@ function reflowKnownClassChain(
   paper: PaperInput,
   authoredTitles?: Map<string, string[]>,
   paddingPx?: number,
+  wholeWords = false,
 ): boolean {
   if (paddingPx !== undefined && (!Number.isFinite(paddingPx) || paddingPx < 0))
     return false;
@@ -518,6 +520,8 @@ function reflowKnownClassChain(
     )
   )
     return false;
+  if (wholeWords && (!horizontal || paddingPx !== undefined)) return false;
+  const inset = wholeWords ? 3.5 : 8;
   const gaps = relations
     .map((edge) => ({
       index: Math.min(edge.first, edge.last),
@@ -546,7 +550,7 @@ function reflowKnownClassChain(
   const headings = new Map<SVGTextElement, Box>();
   const columns: Array<{ used: number; preferred: number }> = [];
   for (const item of items) {
-    const padding = 2 * (item.padding ?? 8) + 1;
+    const padding = 2 * (item.padding ?? inset) + 1;
     let used = 48,
       preferred = 48;
     for (const text of item.node.querySelectorAll<SVGTextElement>("text")) {
@@ -589,11 +593,18 @@ function reflowKnownClassChain(
     }
     columns.push({ used, preferred });
   }
-  const widths = horizontal
-    ? classColumnWidths(columnSpace, columns)
-    : items.map(() => maximumWidth);
+  // Keep all relation lanes at their previous lengths. Reuse only the
+  // default horizontal cell inset, reserving enough width for each measured
+  // word. Actual SVG extents decide whether this trial fits, not canvas sums.
+  const widths = wholeWords
+    ? columns.map(({ used, preferred }) => Math.max(used, preferred) + 0.01)
+    : horizontal
+      ? classColumnWidths(columnSpace, columns)
+      : items.map(() => maximumWidth);
+  if (wholeWords && (headings.size || widths.some((width) => width > 320)))
+    return false;
   for (const [index, item] of items.entries())
-    reshapeClass(item, widths[index], prepared, headings);
+    reshapeClass(item, widths[index], prepared, headings, inset);
   const cross =
     Math.max(...items.map((item) => (horizontal ? item.height : item.width))) /
       2 +
@@ -670,17 +681,18 @@ export function reflowClassChain(
   paper: PaperInput,
   source?: string,
   paddingPx?: number,
+  wholeWords = false,
 ): boolean {
   const titles =
     source === undefined ? undefined : authoredClassTitleRows(source);
   if (!titles?.size && paddingPx === undefined)
-    return reflowKnownClassChain(svg, paper);
+    return reflowKnownClassChain(svg, paper, undefined, paddingPx, wholeWords);
   const markup = svg.innerHTML;
   const attributes = [...svg.attributes].map((attribute) =>
     attribute.cloneNode(),
   );
   try {
-    return reflowKnownClassChain(svg, paper, titles, paddingPx);
+    return reflowKnownClassChain(svg, paper, titles, paddingPx, wholeWords);
   } catch {
     svg.innerHTML = markup;
     for (const attribute of [...svg.attributes])
