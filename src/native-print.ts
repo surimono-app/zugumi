@@ -3,6 +3,7 @@ import { abortable } from "./cancel";
 import type { DiagramRequest, DiagramResult } from "./contract";
 import type { Engine } from "./engines/types";
 import { resolveDiagramFonts } from "./fonts";
+import { parseBlockGrid } from "./native-block-grid";
 import { canPreserveReflowedClassSpaces } from "./native-class-field-space";
 import { hasExplicitClassPadding } from "./native-class-padding";
 import { canTryWholeClassWords } from "./native-class-whole-words";
@@ -213,6 +214,33 @@ async function renderNativePrint(
     theme,
     auto,
   );
+  const stockBlockGrid =
+    originalSource === options.source &&
+    options.nativeOrientation === undefined &&
+    options.erRankPolicy === undefined &&
+    options.paperFold === undefined &&
+    options.paperFoldWhen === undefined &&
+    options.paperFoldStyle === undefined &&
+    options.paperFoldLanes === undefined &&
+    !options.fillPaperHeight &&
+    !options.allowVerticalPagination &&
+    canUseStockPrintPaper(
+      {
+        source: originalSource,
+        type: "block-beta",
+        engine,
+        paper,
+        theme,
+        automatic: auto,
+        explicitAppearance:
+          options.appearance !== undefined ||
+          options.minFontSizePt !== undefined,
+      },
+      /^block-beta$/u,
+      ["A4", "A5"],
+    )
+      ? parseBlockGrid(originalSource)
+      : null;
   const stockJourney =
     !options.allowVerticalPagination &&
     canUseStockPrintPaper(
@@ -300,6 +328,7 @@ async function renderNativePrint(
         originalSource === options.source &&
         canTryWholeClassWords(originalSource, paper, theme),
       classFieldSpaces,
+      stockBlockGrid,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(

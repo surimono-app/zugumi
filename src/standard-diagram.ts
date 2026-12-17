@@ -59,6 +59,8 @@ import {
 import { canvasMeasure } from "./layout/measure";
 import { readManuscriptOptions } from "./manuscript-options";
 import { clearArchitectureDownLabel } from "./native-architecture-label-clearance";
+import { repairNativeBlockGrid } from "./native-block-dom";
+import type { BlockGrid } from "./native-block-grid";
 import {
   auditChartLabels,
   prepareChartSource,
@@ -172,7 +174,7 @@ import {
   type NativeTrialStrategy,
 } from "./native-trials";
 import { prepareOutput, smallestSvgTextPt } from "./output";
-import { type PaperInput, paperPreset, resolvePaper } from "./paper";
+import { type PaperInput, paperPreset, ptToCssPx, resolvePaper } from "./paper";
 import { validFontSizeMinimum } from "./request";
 import { validFontName } from "./theme/validation";
 
@@ -390,7 +392,7 @@ export function standardDiagramConfig(family?: string, compact = false) {
             "external_system_queue",
             "boundary",
             "message",
-          ].map((key) => [key + "FontFamily", family]),
+          ].map((key) => [`${key}FontFamily`, family]),
         )),
     },
     gitGraph: { useMaxWidth: false, rotateCommitLabel: false },
@@ -414,6 +416,7 @@ export async function drawStandardDiagram(
   allowStockJourneyTriples = false,
   allowWholeWords = false,
   allowClassFieldSpaces = false,
+  stockBlockGrid: BlockGrid | null = null,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -889,6 +892,8 @@ export async function drawStandardDiagram(
             let geometry: ReturnType<typeof nativeLabelGeometry> | undefined;
             let stockSectionlessShaft = false;
             let wholeWords = false;
+            let tryBlockGrid = false;
+            let blockApplied = false;
             let classProof: ReturnType<typeof readClassProof>;
             let sequenceCaptionsClear: boolean | undefined;
             let sequenceCaptionsInkClear: boolean | undefined;
@@ -987,6 +992,12 @@ export async function drawStandardDiagram(
                     else if (ganttPlan) fitGanttLabels(svg, ganttPlan, print);
                   }
                   markNativePrint(svg, print);
+                  if (tryBlockGrid && stockBlockGrid && paper) {
+                    blockApplied = repairNativeBlockGrid(svg, stockBlockGrid, {
+                      width: ptToCssPx(paper.widthPt),
+                      height: ptToCssPx(paper.heightPt),
+                    });
+                  }
                   if (
                     type === "architecture-beta" &&
                     fit !== "fixed" &&
@@ -1368,6 +1379,42 @@ export async function drawStandardDiagram(
               };
             };
             let chosen = measure();
+            // Try the same provider bytes in an independent DOM. Keep the
+            // first normalized drawing available if any check fails.
+            if (
+              stockBlockGrid &&
+              type === "block-beta" &&
+              !compact &&
+              print &&
+              paper?.plannedScale === 1 &&
+              fit === "auto" &&
+              paddingPx === undefined &&
+              orientation === "preserve" &&
+              chosen.placement?.scale === 1 &&
+              chosen.smallestTextPt !== undefined &&
+              chosen.geometry
+            ) {
+              try {
+                tryBlockGrid = true;
+                const trial = measure();
+                if (
+                  blockApplied &&
+                  trial.placement?.scale === 1 &&
+                  trial.smallestTextPt === chosen.smallestTextPt &&
+                  trial.geometry &&
+                  trial.geometry.textCount === stockBlockGrid.nodes.length &&
+                  trial.geometry.textKey === chosen.geometry.textKey &&
+                  trial.geometry.overlappingLabels === 0 &&
+                  trial.geometry.outsideLabels === 0 &&
+                  trial.geometry.overfullLabels === 0
+                )
+                  chosen = trial;
+              } catch {
+                if (request.signal?.aborted) throw aborted();
+              } finally {
+                tryBlockGrid = false;
+              }
+            }
             // A single same-render trial. Only trade stock horizontal inset
             // for intact words if the original and its replacement both fit.
             if (
