@@ -1,4 +1,0 @@
-START environment-before
-PASS environment-before
-START producer
-{"status": "failed", "passed": false, "completeAcceptance": false, "acceptedStageContribution": 0}

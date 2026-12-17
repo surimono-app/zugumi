@@ -1,0 +1,30 @@
+{
+  "acceptanceSHA256": "9c06c8feebae63006f0a583b0de8e956d321c35c284ccc3eac1df07d06758cef",
+  "archiveHTTPVerified": false,
+  "currentFiles": 518,
+  "inheritedFiles": 271,
+  "inlineCurrentFiles": 31,
+  "inlineSHA256": "6a5fe3c31efe33325785590f49bfb80432d61047667f580b84794cecbc5561b2",
+  "kind": "zugumi-current-assets-pack-build",
+  "largestPackBytes": 4738883,
+  "manifestSHA256": "947821851978a5a813470703a2eb1105efe63d23dea72acf508aac9aba14f8d1",
+  "moduleSHA256": {
+    "rc41_assets.py": "4b63a6600068fddf88182d5ebf51b5091ba648098fbf77b1c4c2073340a4f199",
+    "rc41_contract.py": "eef0d700dcbf02ea0d08e36ec30beaab4635a7394e88ba9cefa451521e0a4670",
+    "rc41_inline.py": "e59aa23b805e66974377b6b202a25a5cd07224bb44155df6fb89a71d1cb35bff"
+  },
+  "onlineRecordsSHA256": "e3e52cba03769b29d577e46e6bfb708ff2852cc1b7ab0cb8b104d3b217875014",
+  "originalFilesSHA256": "f1c1cf864b0884615db85d3f21076d7070570845621de43b614bfcd5f6b49ad6",
+  "originalSiteCommit": "655a55d7db45754a28a08ed486688ad7854712b1",
+  "packCount": 8,
+  "packTargetBytes": 4194304,
+  "packedBytes": 29780921,
+  "passed": true,
+  "preparedFiles": 789,
+  "recordsCommit": "4061c4c01955abfe9e2643f3bc1a474f39ea7890",
+  "reportSHA256": "6089fe0427981aa01984b627f8dd5dd51618525ebd299727db18dd4fad229b7b",
+  "schemaVersion": 1,
+  "siteDeploymentVerified": false,
+  "sourceCommit": "989eb600c6cd097138afe40b67ffd8bc7725125a",
+  "validatedLocalHTMLLinks": 1627
+}

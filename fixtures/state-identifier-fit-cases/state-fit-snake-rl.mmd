@@ -1,7 +1,0 @@
-stateDiagram-v2
- direction RL
- state "authentication_service_account_registration" as Auth
- state "account_token_validation" as Verify
- [*] --> Auth
- Auth --> Verify : accepted
- Verify --> [*]

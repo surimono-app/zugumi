@@ -1,8 +1,0 @@
-sequenceDiagram
-  actor C as 一覧
-  participant A as API
-  participant D as DB
-  C->>A: 続きを要求
-  A->>D: 時刻とIDで絞る
-  D-->>A: 続きの二行
-  A-->>C: 行と次カーソル

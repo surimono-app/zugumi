@@ -1,8 +1,0 @@
-stateDiagram-v2
- direction LR
- state "申請内容を確認中" as Review
- state "担当者の承認待ち" as Approval
- [*] --> Review
- Review --> Approval : 必要な情報が揃う
- Approval --> Review : 追加の調査が必要
- Approval --> [*]
