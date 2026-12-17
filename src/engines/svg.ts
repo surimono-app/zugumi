@@ -1,5 +1,10 @@
 import {
+  ClassFieldPairs,
+  conflictingClassWhitespace,
+  discardOverriddenClassPair,
+  excludedClassOwners,
   preserveClassWordGaps,
+  preserveReflowedClassSpaces,
   restoreClassMemberModifiers,
 } from "./class-labels";
 import { flattenHtmlLabel, validateHtmlLabel } from "./html-label";
@@ -92,7 +97,7 @@ function checkResourceTokens(value: string) {
     unsafe("SVGのスタイルは図内の参照とローカルな描画値だけを使用できます。");
 }
 
-function checkCss(css: string): string {
+function checkCss(css: string, conflictingSelectors?: string[]): string {
   // Beautiful 1.1.3 emits this stylesheet import for every SVG. The local
   // font has already been resolved by the caller. Never attach this @import.
   const local = css
@@ -111,6 +116,8 @@ function checkCss(css: string): string {
       unsafe("この種類のスタイル規則を静的SVGに変換できません。");
     // Drop animation, pointer handling, layout-media and UI-only rules. Native
     // shapes and text are captured below using their computed presentation.
+    if (conflictingSelectors && conflictingClassWhitespace(rule.style))
+      conflictingSelectors.push(rule.selectorText);
     const declarations = safeDeclarations(rule.style);
     if (declarations.length)
       rules.push(`${rule.selectorText}{${declarations.join(";")}}`);
@@ -189,7 +196,8 @@ export interface NormalizeOptions {
   nativeType?: string;
   measureNative?: boolean;
   portableTimelineBaseline?: boolean;
-  configure?: (svg: SVGSVGElement) => void;
+  collectClassFieldSpaces?: boolean;
+  configure?: (svg: SVGSVGElement, classFields?: ClassFieldPairs) => void;
   observe?: (svg: SVGSVGElement) => void;
   // Final DOM context, including paper-dependent CSS. Only for in-place
   // changes that preserve the measured label geometry and drawing extent.
@@ -200,7 +208,7 @@ export interface NormalizeOptions {
   ) => void;
 }
 
-function prepared(source: string, nativeType?: string) {
+function prepared(source: string, nativeType?: string, excluded?: number[]) {
   if (/<!DOCTYPE|<\?xml-stylesheet/i.test(source))
     unsafe("文書型宣言や外部スタイルシートは使用できません。");
   const xml = new DOMParser().parseFromString(source, "image/svg+xml");
@@ -218,6 +226,18 @@ function prepared(source: string, nativeType?: string) {
   if (nativeType === "timeline") resolveTimelineMarker(root);
   if (nativeType === "journey") useJourneySvgLabels(root);
   if (nativeType === "classDiagram") restoreClassMemberModifiers(root);
+  let sanitizedSheets: Map<Element, string> | undefined;
+  if (excluded) {
+    const selectors: string[] = [];
+    sanitizedSheets = new Map();
+    for (const sheet of root.querySelectorAll("style"))
+      if (sheet.namespaceURI === SVG_NS && !sheet.closest("foreignObject"))
+        sanitizedSheets.set(
+          sheet,
+          checkCss(sheet.textContent ?? "", selectors),
+        );
+    excluded.push(...excludedClassOwners(root, selectors));
+  }
   function visit(element: Element) {
     if (
       element.namespaceURI === SVG_NS &&
@@ -230,7 +250,8 @@ function prepared(source: string, nativeType?: string) {
       unsafe(`「${element.localName}」を印刷SVGへ取り込めません。`);
     inspectAttributes(element);
     if (element.localName === "style")
-      element.textContent = checkCss(element.textContent ?? "");
+      element.textContent =
+        sanitizedSheets?.get(element) ?? checkCss(element.textContent ?? "");
     else for (const child of element.children) visit(child);
   }
   visit(root);
@@ -285,9 +306,18 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
   div.style.cssText =
     "all:initial!important;position:fixed!important;left:-100000px!important;top:0!important;pointer-events:none!important;color:black!important;font:16px sans-serif!important;visibility:visible!important";
   const shadow = div.attachShadow({ mode: "closed" });
-  const parsed = prepared(source, options.nativeType);
+  const excluded =
+    options.collectClassFieldSpaces && options.nativeType === "classDiagram"
+      ? ([] as number[])
+      : undefined;
+  const parsed = prepared(source, options.nativeType, excluded);
   let box = viewBoxOf(parsed);
   const svg = document.importNode(parsed, true) as unknown as SVGSVGElement;
+  const classFields = excluded ? new ClassFieldPairs() : undefined;
+  if (classFields && excluded?.length) {
+    const owners = svg.querySelectorAll("g.members-group text");
+    for (const index of excluded) classFields.excludedOwners.add(owners[index]);
+  }
   document.body.append(div);
   try {
     shadow.append(svg);
@@ -296,7 +326,7 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
       "foreignObject",
     ))
       flattenHtmlLabel(fo);
-    options.configure?.(svg);
+    options.configure?.(svg, classFields);
     if (options.nativeType) {
       includeNativeLabels(svg);
       box = viewBoxOf(svg);
@@ -344,6 +374,7 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
     // children would silently change inherited colours, fonts or CSS variables.
     const computed = new Map<Element, string[]>();
     const frozen = nodes.map((node) => {
+      if (classFields) discardOverriddenClassPair(node, classFields);
       const cs = getComputedStyle(node);
       const pairs: [string, string][] = [];
       if (
@@ -396,6 +427,7 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
         node.style.setProperty(key, value);
     });
     if (options.nativeType === "classDiagram") preserveClassWordGaps(svg);
+    if (classFields) preserveReflowedClassSpaces(svg, classFields);
     if (options.nativeType === "timeline" && options.portableTimelineBaseline)
       removeDuplicateTimelineLineOffset(svg);
     svg.setAttribute("width", String(box[2]));

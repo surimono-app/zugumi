@@ -413,6 +413,7 @@ export async function drawStandardDiagram(
   onSelectedStockSectionlessShaft?: () => void,
   allowStockJourneyTriples = false,
   allowWholeWords = false,
+  allowClassFieldSpaces = false,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -969,7 +970,13 @@ export async function drawStandardDiagram(
                   ? (svg, background) =>
                       separateJourneyActorTriples(svg, source, background)
                   : undefined,
-              configure: (svg) => {
+              collectClassFieldSpaces:
+                allowClassFieldSpaces &&
+                strategy === "wrapped" &&
+                orientation === "preserve" &&
+                fit !== "fixed" &&
+                paddingPx === undefined,
+              configure: (svg, classFields) => {
                 restoreChartLabels(svg, chartPlan);
                 if (type === "sequenceDiagram")
                   restoreSequenceBlankLines(svg, source);
@@ -1007,6 +1014,7 @@ export async function drawStandardDiagram(
                         paddingPx === undefined ? source : undefined,
                         paddingPx,
                         wholeWords,
+                        classFields,
                       );
                     centerClassLabels(svg);
                   }

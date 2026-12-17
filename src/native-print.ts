@@ -3,6 +3,7 @@ import { abortable } from "./cancel";
 import type { DiagramRequest, DiagramResult } from "./contract";
 import type { Engine } from "./engines/types";
 import { resolveDiagramFonts } from "./fonts";
+import { canPreserveReflowedClassSpaces } from "./native-class-field-space";
 import { hasExplicitClassPadding } from "./native-class-padding";
 import { canTryWholeClassWords } from "./native-class-whole-words";
 import { applyStockGitAppearance } from "./native-git-appearance";
@@ -205,6 +206,13 @@ async function renderNativePrint(
   let fonts = resolved.value.fonts;
   diagnostics.push(...resolved.value.diagnostics);
   const auto = engine === "print" && options.paperFit !== "fixed";
+  const classFieldSpaces = canPreserveReflowedClassSpaces(
+    options,
+    originalSource,
+    paper,
+    theme,
+    auto,
+  );
   const stockJourney =
     !options.allowVerticalPagination &&
     canUseStockPrintPaper(
@@ -291,6 +299,7 @@ async function renderNativePrint(
         options.minFontSizePt === 10 &&
         originalSource === options.source &&
         canTryWholeClassWords(originalSource, paper, theme),
+      classFieldSpaces,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(

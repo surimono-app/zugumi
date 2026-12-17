@@ -5,6 +5,8 @@ import {
 } from "../native-class-title";
 import type { PaperInput } from "../paper";
 
+import { type ClassFieldPairs, recordClassFieldPair } from "./class-labels";
+
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
 function classBreak(letters: string[], at: number): number {
@@ -246,7 +248,12 @@ function wordWidth(prepared: PreparedText) {
   return width;
 }
 
-function wrapText(text: SVGTextElement, width: number, prepared: PreparedText) {
+function wrapText(
+  text: SVGTextElement,
+  width: number,
+  prepared: PreparedText,
+  classFields?: ClassFieldPairs,
+) {
   const { original, row, runs, size, measure } = prepared;
   const measuredLines = classSoftLines(original, width - 1, measure);
   if (!measuredLines || measuredLines.join("") !== original) return false;
@@ -256,6 +263,7 @@ function wrapText(text: SVGTextElement, width: number, prepared: PreparedText) {
     outer.setAttribute("x", "0");
     outer.setAttribute("y", String(i * size * 1.35));
     outer.removeAttribute("dy");
+    let last: { run: StyledRun; span: SVGTSpanElement } | undefined;
     for (const run of runs) {
       const a = Math.max(at, run.start),
         b = Math.min(at + line.length, run.start + run.text.length);
@@ -263,6 +271,18 @@ function wrapText(text: SVGTextElement, width: number, prepared: PreparedText) {
       const span = run.element.cloneNode(false) as SVGTSpanElement;
       span.textContent = run.text.slice(a - run.start, b - run.start);
       outer.append(span);
+      if (classFields) {
+        if (last)
+          recordClassFieldPair(
+            classFields,
+            text,
+            last.run.element,
+            run.element,
+            last.span,
+            span,
+          );
+        last = { run, span };
+      }
     }
     at += line.length;
     return outer;
@@ -281,6 +301,7 @@ function reshapeClass(
   texts: Map<SVGTextElement, PreparedText>,
   headings: Map<SVGTextElement, Box>,
   inset: number,
+  classFields?: ClassFieldPairs,
 ) {
   const horizontalPadding = item.padding ?? inset;
   const verticalPadding = item.padding ?? 4;
@@ -300,7 +321,12 @@ function reshapeClass(
               throw new Error("Class reflow cannot shrink an authored heading");
           } else if (
             !prepared ||
-            !wrapText(text, maximumWidth - 2 * horizontalPadding, prepared)
+            !wrapText(
+              text,
+              maximumWidth - 2 * horizontalPadding,
+              prepared,
+              group.matches("g.members-group") ? classFields : undefined,
+            )
           )
             throw new Error("Class reflow needs plain styled text rows");
           return { group, label, box: text.getBBox() };
@@ -365,6 +391,7 @@ function reflowKnownClassChain(
   authoredTitles?: Map<string, string[]>,
   paddingPx?: number,
   wholeWords = false,
+  classFields?: ClassFieldPairs,
 ): boolean {
   if (paddingPx !== undefined && (!Number.isFinite(paddingPx) || paddingPx < 0))
     return false;
@@ -604,7 +631,14 @@ function reflowKnownClassChain(
   if (wholeWords && (headings.size || widths.some((width) => width > 320)))
     return false;
   for (const [index, item] of items.entries())
-    reshapeClass(item, widths[index], prepared, headings, inset);
+    reshapeClass(
+      item,
+      widths[index],
+      prepared,
+      headings,
+      inset,
+      horizontal ? undefined : classFields,
+    );
   const cross =
     Math.max(...items.map((item) => (horizontal ? item.height : item.width))) /
       2 +
@@ -682,17 +716,32 @@ export function reflowClassChain(
   source?: string,
   paddingPx?: number,
   wholeWords = false,
+  classFields?: ClassFieldPairs,
 ): boolean {
   const titles =
     source === undefined ? undefined : authoredClassTitleRows(source);
   if (!titles?.size && paddingPx === undefined)
-    return reflowKnownClassChain(svg, paper, undefined, paddingPx, wholeWords);
+    return reflowKnownClassChain(
+      svg,
+      paper,
+      undefined,
+      paddingPx,
+      wholeWords,
+      classFields,
+    );
   const markup = svg.innerHTML;
   const attributes = [...svg.attributes].map((attribute) =>
     attribute.cloneNode(),
   );
   try {
-    return reflowKnownClassChain(svg, paper, titles, paddingPx, wholeWords);
+    return reflowKnownClassChain(
+      svg,
+      paper,
+      titles,
+      paddingPx,
+      wholeWords,
+      classFields,
+    );
   } catch {
     svg.innerHTML = markup;
     for (const attribute of [...svg.attributes])
