@@ -204,6 +204,23 @@ async function renderNativePrint(
   let fonts = resolved.value.fonts;
   diagnostics.push(...resolved.value.diagnostics);
   const auto = engine === "print" && options.paperFit !== "fixed";
+  const stockJourney =
+    !options.allowVerticalPagination &&
+    canUseStockPrintPaper(
+      {
+        source: originalSource,
+        type: "journey",
+        engine,
+        paper,
+        theme,
+        automatic: auto,
+        explicitAppearance:
+          options.appearance !== undefined ||
+          options.minFontSizePt !== undefined,
+      },
+      /^journey$/u,
+      ["A4", "A5"],
+    );
   const sectionlessHead =
     !options.allowVerticalPagination &&
     canUseStockPrintPaper(
@@ -266,6 +283,7 @@ async function renderNativePrint(
             selectedStockShaft = true;
           }
         : undefined,
+      stockJourney,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(
