@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "e101423ce01d6891e6ff0c49d9c1e2a8de990f3c97895a1fa85f131e675262b1",
-      "bytes": 684297,
+      "sha256": "e1f0af34b6201e57d69cec24c152b6339f46c388790cf1d762a9aee786338007",
+      "bytes": 686494,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -73,6 +73,7 @@
         "src/engines/index.ts",
         "src/engines/journey-actor-spacing.ts",
         "src/engines/journey-actor-triple.ts",
+        "src/engines/journey-caption-placement.ts",
         "src/engines/journey-labels.ts",
         "src/engines/native-paint.ts",
         "src/engines/native-svg.ts",
@@ -218,8 +219,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "d115005570f395aac50f340373c8743c4b432b19387a32bfd5ec38d9dc57206c",
-      "bytes": 684032,
+      "sha256": "81d0e2bb1fb46ec26cc271a181ea2ffc13ad1a95d84b8a4fb4a208ff0f82fb2c",
+      "bytes": 686229,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -254,6 +255,7 @@
         "src/engines/index.ts",
         "src/engines/journey-actor-spacing.ts",
         "src/engines/journey-actor-triple.ts",
+        "src/engines/journey-caption-placement.ts",
         "src/engines/journey-labels.ts",
         "src/engines/native-paint.ts",
         "src/engines/native-svg.ts",

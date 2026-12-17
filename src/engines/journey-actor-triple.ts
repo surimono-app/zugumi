@@ -1,3 +1,10 @@
+import {
+  CAPTION_BBOX_EPSILON,
+  type CaptionBox,
+  captionInCard,
+  captionSweepAvoids,
+  journeyCaptionNudge,
+} from "./journey-caption-placement";
 import { frozenSvgProperties } from "./svg";
 import { captureGeometry } from "./svg-geometry";
 
@@ -24,7 +31,7 @@ export function ordinaryJourneySource(source: string): boolean {
   return trios > 0 && trios <= 8;
 }
 
-type Box = { x: number; y: number; width: number; height: number };
+type Box = CaptionBox;
 const ink = 7.5,
   inset = 2,
   pitch = 2 * ink + 1.5;
@@ -234,10 +241,85 @@ type Row = {
   card: SVGRectElement;
   line: SVGLineElement;
   actors: SVGCircleElement[];
+  caption: SVGTextElement;
   box: Box;
   old: number[];
   next: number[];
 };
+
+type CaptionNudge = {
+  down: number;
+  box: Box;
+  boxes: ReadonlyMap<SVGGraphicsElement, Box>;
+  lines: { node: SVGTSpanElement; y: string }[];
+};
+
+function rectangle(node: SVGGraphicsElement): Box {
+  const { x, y, width, height } = node.getBBox();
+  return { x, y, width, height };
+}
+
+function planCaptionNudge(row: Row): CaptionNudge | undefined {
+  const { caption } = row;
+  // fitJourneyLabels has replaced this single source label with three simple
+  // native runs. Preserve their exact text, breaks, x positions and style.
+  if (
+    caption.children.length !== 3 ||
+    [...caption.childNodes].some((node) => node.nodeType !== Node.ELEMENT_NODE)
+  )
+    return;
+  const box = rectangle(caption);
+  if (sweptTrioClears(row.old, row.next, row.box.y, box)) return;
+  const down = journeyCaptionNudge(row.box, box);
+  if (down === undefined) return;
+  const boxes = new Map<SVGGraphicsElement, Box>([[caption, box]]);
+  const lines = [];
+  let previous: number | undefined;
+  for (const node of caption.children) {
+    if (
+      !(node instanceof SVGTextPositioningElement) ||
+      node.localName !== "tspan" ||
+      node.children.length !== 0 ||
+      !node.textContent?.trim() ||
+      ["dx", "dy", "rotate", "textLength", "lengthAdjust"].some((key) =>
+        node.hasAttribute(key),
+      )
+    )
+      return;
+    const y = node.getAttribute("y") ?? "";
+    if (
+      !/^\d+(?:\.\d+)?$/u.test(y) ||
+      node.x.baseVal.numberOfItems !== 1 ||
+      node.x.baseVal.getItem(0).value !== row.box.x + row.box.width / 2 ||
+      (previous !== undefined && !(Number(y) > previous))
+    )
+      return;
+    const run = rectangle(node);
+    if (
+      !(run.width > 0 && run.height > 0) ||
+      run.x < box.x ||
+      run.y < box.y ||
+      run.x + run.width > box.x + box.width ||
+      run.y + run.height > box.y + box.height
+    )
+      return;
+    boxes.set(node, run);
+    previous = Number(y);
+    lines.push({ node: node as SVGTSpanElement, y });
+  }
+  return { down, box, boxes, lines };
+}
+
+function sameCaptionInk(before: Box, actual: Box, delta: number) {
+  // Tolerate a single text-layout quantum. Actual moved bounds still pass the
+  // inset and marker checks; the foreign-ink sweep covers the resulting drift.
+  return (
+    Math.abs(before.x - actual.x) <= CAPTION_BBOX_EPSILON &&
+    Math.abs(before.width - actual.width) <= CAPTION_BBOX_EPSILON &&
+    Math.abs(before.height - actual.height) <= CAPTION_BBOX_EPSILON &&
+    Math.abs(before.y + delta - actual.y) <= CAPTION_BBOX_EPSILON
+  );
+}
 
 // Compare every value downstream serialization can freeze, not just the
 // glyph metrics. A supplied Mermaid adapter can attach conditional selectors
@@ -248,6 +330,8 @@ function witness(
   row: Row,
   centers: number[],
   paper: SVGRectElement,
+  captionPlan?: CaptionNudge,
+  after = false,
 ) {
   const root = svg.getScreenCTM();
   if (root?.a !== 1 || root.d !== 1 || root.b !== 0 || root.c !== 0) return;
@@ -267,6 +351,9 @@ function witness(
     observations.push(paint);
     if (node.closest("defs") || node.matches("desc,title")) continue;
     if (!plain(cs) || !(node instanceof SVGGraphicsElement)) return;
+    // The geometry of decorations may not appear in getBBox, and they may
+    // propagate from an ancestor. Check all visible nodes for this fallback.
+    if (captionPlan && cs.textDecorationLine !== "none") return;
     const screen = node.getScreenCTM();
     if (!screen) return;
     const m = root.inverse().multiply(screen);
@@ -288,7 +375,28 @@ function witness(
     )
       continue;
     const bounds = obstacle(svg, node, cs, m);
-    if (!bounds || !sweptTrioClears(old, next, box.y, bounds)) return;
+    if (!bounds) return;
+    const captionBefore = captionPlan?.boxes.get(node);
+    if (captionPlan && captionBefore) {
+      // Match the actual, translated run boxes, never suppress the final ink
+      // check. The only tolerated starting collision is this caption itself.
+      if (
+        stroke(cs) !== 0 ||
+        !opaque(cs.fill) ||
+        cs.fillOpacity !== "1" ||
+        !captionInCard(box, bounds) ||
+        !sameCaptionInk(captionBefore, bounds, after ? captionPlan.down : 0) ||
+        (after && !sweptTrioClears(old, next, box.y, bounds))
+      )
+        return;
+      continue;
+    }
+    if (!sweptTrioClears(old, next, box.y, bounds)) return;
+    if (
+      captionPlan &&
+      !captionSweepAvoids(captionPlan.box, captionPlan.down, bounds)
+    )
+      return;
     observations.push([bounds.x, bounds.y, bounds.width, bounds.height]);
   }
   return JSON.stringify(observations);
@@ -305,11 +413,13 @@ function trio(card: SVGRectElement): Row | undefined {
   )
     return;
   const line = group.querySelector<SVGLineElement>(":scope > line.task-line");
+  const caption = group.querySelector<SVGTextElement>(":scope > text.task");
   const actors = [
     ...group.querySelectorAll<SVGCircleElement>(":scope > circle"),
   ].filter((c) => [...c.classList].some((name) => name.startsWith("actor-")));
   if (
     !line ||
+    !caption ||
     actors.length !== 3 ||
     new Set(actors.map((a) => a.getAttribute("class"))).size !== 3 ||
     new Set(actors.map((a) => a.textContent?.trim())).size !== 3 ||
@@ -331,7 +441,42 @@ function trio(card: SVGRectElement): Row | undefined {
   };
   const old = actors.map((a) => a.cx.baseVal.value);
   const next = journeyTrioCenters(box.x, box.width, old);
-  if (next) return { card, line, actors, box, old, next };
+  if (next) return { card, line, actors, caption, box, old, next };
+}
+
+function tryRow(
+  svg: SVGSVGElement,
+  nodes: SVGElement[],
+  row: Row,
+  paper: SVGRectElement,
+  captionPlan?: CaptionNudge,
+): boolean {
+  const raw = row.actors.map((a) => a.getAttribute("cx"));
+  if (raw.some((value) => value === null)) return false;
+  let wrote = false,
+    keep = false;
+  try {
+    const before = witness(svg, nodes, row, row.old, paper, captionPlan);
+    if (!before) return false;
+    wrote = true;
+    for (const [i, actor] of row.actors.entries())
+      actor.setAttribute("cx", String(row.next[i]));
+    if (captionPlan)
+      for (const { node, y } of captionPlan.lines)
+        node.setAttribute("y", String(Number(y) + captionPlan.down));
+    keep =
+      witness(svg, nodes, row, row.next, paper, captionPlan, true) === before;
+  } catch {
+    // A missing measurement is not evidence of clearance.
+  } finally {
+    if (wrote && !keep) {
+      for (const [i, actor] of row.actors.entries())
+        actor.setAttribute("cx", String(raw[i]));
+      if (captionPlan)
+        for (const { node, y } of captionPlan.lines) node.setAttribute("y", y);
+    }
+  }
+  return keep;
 }
 
 export function separateJourneyActorTriples(
@@ -354,23 +499,12 @@ export function separateJourneyActorTriples(
     .filter((row) => row !== undefined);
   if (rows.length > 8) return;
   for (const row of rows) {
-    const raw = row.actors.map((a) => a.getAttribute("cx"));
-    if (raw.some((value) => value === null)) continue;
-    let wrote = false,
-      keep = false;
+    if (tryRow(svg, nodes, row, paper)) continue;
     try {
-      const before = witness(svg, nodes, row, row.old, paper);
-      if (!before) continue;
-      wrote = true;
-      for (const [i, actor] of row.actors.entries())
-        actor.setAttribute("cx", String(row.next[i]));
-      keep = witness(svg, nodes, row, row.next, paper) === before;
+      const captionPlan = planCaptionNudge(row);
+      if (captionPlan) tryRow(svg, nodes, row, paper, captionPlan);
     } catch {
-      // A missing measurement is not evidence of clearance.
-    } finally {
-      if (wrote && !keep)
-        for (const [i, actor] of row.actors.entries())
-          actor.setAttribute("cx", String(raw[i]));
+      // Keep the existing readable caption when the fallback cannot prove it.
     }
   }
 }

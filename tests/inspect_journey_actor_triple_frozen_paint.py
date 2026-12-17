@@ -32,7 +32,17 @@ g:has(> circle[cx="342"], > circle[cx="337.5"]) > text.task {
 g:has(> circle[cx="337.5"]) > text.task {paint-order: stroke fill markers !important;}
 '''
 
-OBSERVE_PRODUCER = r"""(css)=>{
+CAPTION_BLOCK_STYLE = """
+svg:has(> [data-zg-role="paper"])
+g:has(> circle[cx="343.5"]) > text.task
+tspan:not([y="166.4"], [y="182.5"], [y="198.6"]) {
+  fill: rgb(214, 112, 28) !important;
+}
+"""
+
+OBSERVE_PRODUCER = r"""(options)=>{
+  const css=typeof options==='string'?options:options.css;
+  const probe=typeof options==='string'?'残作業を確認':options.probe;
   const original=window.mermaid;
   const nativeGet=window.getComputedStyle;
   const observed=[];
@@ -50,12 +60,15 @@ OBSERVE_PRODUCER = r"""(css)=>{
     const out=nativeGet.call(this,node,...args);
     const parent=node.getRootNode();
     if(observed.length<150 && parent instanceof ShadowRoot && parent.host.style.left==='-100000px'
-       && node.matches('text.task') && node.textContent.replace(/\s/g,'')==='残作業を確認' && node.isConnected){
+       && node.matches('text.task') && node.textContent.replace(/\s/g,'')===probe && node.isConnected){
       const c=[...node.parentElement.children].filter(n=>n.localName==='circle'&&/^actor-\d+$/.test(n.getAttribute('class')||'')).map(n=>Number(n.getAttribute('cx')));
       if(c.length===3){
         const b=node.getBBox(),m=node.getScreenCTM();
         observed.push({matchingCx:c,paintOrder:out.paintOrder,stroke:out.stroke,strokeWidth:out.strokeWidth,
-           bbox:[b.x,b.y,b.width,b.height],ctm:[m.a,m.b,m.c,m.d,m.e,m.f]});
+           bbox:[b.x,b.y,b.width,b.height],ctm:[m.a,m.b,m.c,m.d,m.e,m.f],
+           lines:[...node.querySelectorAll(':scope > tspan')].map(n=>({
+             y:n.getAttribute('y'),fill:nativeGet.call(window,n).fill
+           }))});
       }
     }
     return out;
@@ -115,6 +128,10 @@ def normalized_rows(rendered, source):
         rows[name] = {
             "cx": [float(actor.attrib["cx"]) for actor in actors],
             "paint": caption.get("paint-order"),
+            "lines": [
+                [node.get("x"), node.get("y"), node.get("fill"), node.text]
+                for node in caption.findall("./{*}tspan")
+            ],
         }
     require(set(rows) == {TARGET, OTHER}, ("Trio rows", rows))
     return rows, summary
@@ -172,20 +189,6 @@ def check_browser(engine, dist, source, late):
                 and stock[OTHER]["cx"] == NEIGHBOR,
                 (engine, "Stock request did not move both rows", stock),
             )
-            # The second caption wraps into the marker band on pinned WPE
-            # WebKit at A5. Retain all three original centers on that card.
-            if not late:
-                small, _ = normalized_rows(
-                    render(page, source, paper="A5", mode="proof",
-                           allowOverflow=False, paperFit="auto"),
-                    source,
-                )
-                second = [348, 358, 368] if engine == "webkit" else [343.5, 360, 376.5]
-                require(
-                    small[TARGET]["cx"] == [271.5, 288, 304.5]
-                    and small[OTHER]["cx"] == second,
-                    (engine, "Unexpected A5 caption clearance", small),
-                )
             css = CONDITIONAL_STYLE
             if late:
                 # Record the actual drawing after the paper rectangle is inserted.
@@ -223,9 +226,88 @@ def check_browser(engine, dist, source, late):
     }
 
 
+def check_small_caption(engine, dist, source):
+    original_y = [166.4, 182.5, 198.6]
+    proposed_y = [172.15, 188.25, 204.35]
+    moved = [343.5, 360, 376.5]
+
+    def request(page):
+        return render(
+            page, source, paper="A5", mode="proof", allowOverflow=False,
+            paperFit="auto",
+        )
+
+    def describe(rows):
+        return [
+            (float(line[0]), float(line[1]), line[2], line[3])
+            for line in rows[OTHER]["lines"]
+        ]
+
+    errors = []
+    with browser_session(engine=engine, strict=True) as (ctx, environment, net):
+        with clean_consumer(ctx, dist=dist, with_beautiful=False) as page:
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            stock, expected = normalized_rows(request(page), source)
+            expected_y = proposed_y if engine == "webkit" else original_y
+            require(
+                stock[TARGET]["cx"] == [271.5, 288, 304.5]
+                and stock[OTHER]["cx"] == moved
+                and describe(stock) == [
+                    (365, y, None, label)
+                    for y, label in zip(expected_y, ["次の", "操作に", "合意"])
+                ],
+                (engine, "Expected the same caption and all three visible markers", stock),
+            )
+            page.evaluate(OBSERVE_PRODUCER, {"css": CAPTION_BLOCK_STYLE, "probe": OTHER})
+            try:
+                guarded, geometry = normalized_rows(request(page), source)
+            finally:
+                trace = page.evaluate("globalThis.__finishJourneyFrozenPaintTest()")
+            require(not errors and not net, (engine, errors, net))
+    require(expected == geometry and guarded[TARGET] == stock[TARGET], (engine, geometry, guarded))
+    collision = next(
+        (
+            row for row in trace["observed"]
+            if row["matchingCx"] == moved
+            and len(row["lines"]) == 3
+            and all(line["fill"] == "rgb(214, 112, 28)" for line in row["lines"])
+            and [float(line["y"]) for line in row["lines"]] == proposed_y
+        ), None,
+    )
+    if engine == "webkit":
+        require(
+            collision is not None and trace["sourceResponses"] > 0,
+            (engine, "Did not observe an active post-paper selector", trace),
+        )
+        require(
+            guarded[OTHER]["cx"] == [348, 358, 368]
+            and describe(guarded) == [
+                (365, y, None, label)
+                for y, label in zip(original_y, ["次の", "操作に", "合意"])
+            ],
+            (engine, "Actor centers and caption baselines must roll back together", guarded),
+        )
+    else:
+        require(
+            collision is None and stock == guarded,
+            (engine, "Unneeded caption shift or unexpected frozen presentation", guarded),
+        )
+    return {
+        "engine": engine,
+        "version": environment[engine],
+        "case": "A5-caption",
+        "stock": stock[OTHER],
+        "tentativeStyleChange": collision,
+        "guarded": guarded[OTHER],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", choices=("chromium", "webkit"))
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--a4-only", action="store_true")
+    modes.add_argument("--a5-only", action="store_true")
     parser.add_argument("--dist", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
     dist = args.dist.resolve()
@@ -237,8 +319,12 @@ def main():
     require(source.count("当番, 次担当, 承認者") == 2, "Stock fixture changed")
     engines = (args.engine,) if args.engine else ("chromium", "webkit")
     for engine in engines:
-        for late in (False, True):
-            report = check_browser(engine, dist, source, late)
+        if not args.a5_only:
+            for late in (False, True):
+                report = check_browser(engine, dist, source, late)
+                print(json.dumps(report, ensure_ascii=False))
+        if not args.a4_only:
+            report = check_small_caption(engine, dist, source)
             print(json.dumps(report, ensure_ascii=False))
 
 
