@@ -2,7 +2,7 @@
 
 A host supplies Mermaid source, the usable text area, a theme, and an acceptance policy. Zugumi returns one complete SVG or a set of diagnostics. The host remains responsible for storing manuscripts, choosing pages, paginating, exporting PDFs, and printing.
 
-Load the classic scripts shown in the [README](../README.md#embed-a-diagram), or use the [ESM package entry](package.md). Both expose the same rendering contract. Rendering needs a browser DOM, SVG measurement, Canvas, and font APIs; the renderer is not a headless Node.js layout engine.
+Load the classic scripts shown in the [README](../README.md#open-a-diagram-offline), or use the [ESM package entry](package.md). Both expose the same rendering contract. Rendering needs a browser DOM, SVG measurement, Canvas, and font APIs; the renderer is not a headless Node.js layout engine.
 
 ## Render one complete diagram
 
