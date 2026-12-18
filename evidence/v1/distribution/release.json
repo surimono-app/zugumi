@@ -1,0 +1,59 @@
+{
+  "acceptanceSHA256": "c8106b1946ca013229bdc2119a5a37585d07e7c1049206e7be60a77627c81776",
+  "catalogueConditions": 1440,
+  "coreSHA256": "97665508c6cd1cd7c8667f99c2ffe919901b03b0749a81f54636a78da4e87ac5",
+  "files": {
+    "README.md": {
+      "bytes": 2974,
+      "sha256": "c296b68df76d59f7530e445ea04d9bccc66ecaac551f4fd88753cb79a4f5b608"
+    },
+    "Zugumi-Gantt.pdf": {
+      "bytes": 138510,
+      "sha256": "fa5d20596f819ee1a6744fd52a76990885931b87f358ef4ca10c8ddfc7da4d40"
+    },
+    "Zugumi-Requirement.pdf": {
+      "bytes": 99517,
+      "sha256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64"
+    },
+    "index.html": {
+      "bytes": 1824,
+      "sha256": "a0e40cfc216f4c36d735837aed8515eb61d03c40130712c5e29e4eae57092c56"
+    },
+    "zugumi-1.0.0-comparison.zip": {
+      "bytes": 1130041,
+      "sha256": "b43ed322c4f4bec1b58521f0ea4858816e64e9f2e6810398df90997a134af8f7"
+    },
+    "zugumi-1.0.0-review.zip": {
+      "bytes": 10527486,
+      "sha256": "cf23d1207973bc9171ef58b2a208783aa4a91fc23876f823135047aef38a9e7a"
+    },
+    "zugumi-1.0.0-runtime-host.zip": {
+      "bytes": 15290197,
+      "sha256": "9081fedd123a3d51e3e9df5726f2ade590255bcc91cba3a499865a7cad38f8ba"
+    },
+    "zugumi-1.0.0-runtime.zip": {
+      "bytes": 16859238,
+      "sha256": "23a049e596b21db2a2d5a64134df59d3bb426f57a68de83c24666df4380a59af"
+    },
+    "zugumi-1.0.0.tgz": {
+      "bytes": 16678734,
+      "sha256": "d22db4c7b31b01e4f49faad89ecd3c09c8677b945db238872b7c174bb3b16274"
+    }
+  },
+  "formalStages": 102,
+  "guideCommit": "f5a214d8ea259a3cdde586ada2bef44a8336cd4a",
+  "kind": "zugumi-browser-sdk-and-proof-delivery",
+  "nativeWKWebViewPages": 4,
+  "physicalPrintChecked": false,
+  "registryPublication": false,
+  "releaseSummarySHA256": "b2bae6e493b841a59cfd82a216b5ca1b0be539251b61224c4ed106c643fa296f",
+  "retainedProofPages": 100,
+  "runId": "4c8a4320ca4a4b10afed70f07a12fb36",
+  "sdkReadbackSHA256": "c35548b6dcab5f1a8248c6f279bf03144a657ae2b192ca368931fec5d0e79ef1",
+  "sourceCommit": "7bbfeb298337ddca3a7a2edfedc2705da237d6aa",
+  "sourceReadbackSHA256": "dc3a49bf903aeec8485c695aff597899c8b082ee9b4d169c9bc83c38d5b8f624",
+  "sourceTree": "a836849a0a254f013f435216b20d10d46d50dfbd",
+  "surimonoAppChecked": false,
+  "vectorPages": 22,
+  "version": "1.0.0"
+}

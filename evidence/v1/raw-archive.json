@@ -1,0 +1,21 @@
+{
+  "acceptanceSHA256": "c8106b1946ca013229bdc2119a5a37585d07e7c1049206e7be60a77627c81776",
+  "archiveCommit": "ea5b85fb7200759b7b0dbe8994e6240441b18c9b",
+  "archiveTree": "ceff42657481b001a9734e0467b6e217e84f2ebc",
+  "archiveURL": "https://github.com/surimono-app/zugumi/tree/ea5b85fb7200759b7b0dbe8994e6240441b18c9b",
+  "archivedFiles": 12521,
+  "bytes": 953108489,
+  "httpReadback": "validation/raw-http.json",
+  "kind": "zugumi-v1-raw-archive",
+  "manifestSHA256": "9d8c927b11e5abbeeecf69860c23c222b06abda577782341402c2b4fbd9a4898",
+  "publicationInventorySHA256": "e0a20c5ad462f9618ca5fe2c9fd7e8b2f203a996d34568b815cdba5d34071d20",
+  "rawInventorySHA256": "ae17807c98712076a6a84cd6cbc60cb213c8267ec2decb1ae74e35798388bba1",
+  "restorationGuide": "https://github.com/surimono-app/zugumi/blob/ea5b85fb7200759b7b0dbe8994e6240441b18c9b/README.md",
+  "runId": "4c8a4320ca4a4b10afed70f07a12fb36",
+  "sourceCommit": "7bbfeb298337ddca3a7a2edfedc2705da237d6aa",
+  "uploadInventorySHA256": "db5423a2135756d49beb8adf61f3748ea8154f5166dbbc611ec88be1e5471855",
+  "verification": "validation/raw-restored.json",
+  "verifiedAfterRetrieval": true,
+  "verifiedObjects": 46,
+  "version": "1.0.0"
+}

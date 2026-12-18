@@ -1,0 +1,222 @@
+{
+  "acceptanceSHA256": "c8106b1946ca013229bdc2119a5a37585d07e7c1049206e7be60a77627c81776",
+  "formalStagesCredited": 0,
+  "kind": "zugumi-offline-readers",
+  "passed": true,
+  "releaseManifestSHA256": "2cc9785acdf01fb782942bb23f5a91bff001e1c8e3fe4fd8c0b17111bd9be5e1",
+  "results": {
+    "chromium": {
+      "errors": 0,
+      "externalRequests": 0,
+      "index": {
+        "decodedImages": 212,
+        "localTargets": 243
+      },
+      "views": [
+        {
+          "book": "Zugumi-Gantt.pdf#page=5",
+          "overflow": 0,
+          "selection": "webkit-A4-gantt",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=1",
+          "overflow": 0,
+          "selection": "chromium-A4-gantt",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=6",
+          "overflow": 0,
+          "selection": "webkit-A5-gantt",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=2",
+          "overflow": 0,
+          "selection": "chromium-A5-gantt",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=8",
+          "overflow": 0,
+          "selection": "webkit-A4-fields",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=1",
+          "overflow": 0,
+          "selection": "chromium-A4-fields",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=9",
+          "overflow": 0,
+          "selection": "webkit-A5-fields",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=2",
+          "overflow": 0,
+          "selection": "chromium-A5-fields",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=5",
+          "overflow": 0,
+          "selection": "webkit-A4-gantt",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=1",
+          "overflow": 0,
+          "selection": "chromium-A4-gantt",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=6",
+          "overflow": 0,
+          "selection": "webkit-A5-gantt",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=2",
+          "overflow": 0,
+          "selection": "chromium-A5-gantt",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=8",
+          "overflow": 0,
+          "selection": "webkit-A4-fields",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=1",
+          "overflow": 0,
+          "selection": "chromium-A4-fields",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=9",
+          "overflow": 0,
+          "selection": "webkit-A5-fields",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=2",
+          "overflow": 0,
+          "selection": "chromium-A5-fields",
+          "width": 1280
+        }
+      ]
+    },
+    "webkit": {
+      "errors": 0,
+      "externalRequests": 0,
+      "index": {
+        "decodedImages": 212,
+        "localTargets": 243
+      },
+      "views": [
+        {
+          "book": "Zugumi-Gantt.pdf#page=5",
+          "overflow": 0,
+          "selection": "webkit-A4-gantt",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=1",
+          "overflow": 0,
+          "selection": "chromium-A4-gantt",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=6",
+          "overflow": 0,
+          "selection": "webkit-A5-gantt",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=2",
+          "overflow": 0,
+          "selection": "chromium-A5-gantt",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=8",
+          "overflow": 0,
+          "selection": "webkit-A4-fields",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=1",
+          "overflow": 0,
+          "selection": "chromium-A4-fields",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=9",
+          "overflow": 0,
+          "selection": "webkit-A5-fields",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=2",
+          "overflow": 0,
+          "selection": "chromium-A5-fields",
+          "width": 360
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=5",
+          "overflow": 0,
+          "selection": "webkit-A4-gantt",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=1",
+          "overflow": 0,
+          "selection": "chromium-A4-gantt",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=6",
+          "overflow": 0,
+          "selection": "webkit-A5-gantt",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Gantt.pdf#page=2",
+          "overflow": 0,
+          "selection": "chromium-A5-gantt",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=8",
+          "overflow": 0,
+          "selection": "webkit-A4-fields",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=1",
+          "overflow": 0,
+          "selection": "chromium-A4-fields",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=9",
+          "overflow": 0,
+          "selection": "webkit-A5-fields",
+          "width": 1280
+        },
+        {
+          "book": "Zugumi-Requirement.pdf#page=2",
+          "overflow": 0,
+          "selection": "chromium-A5-fields",
+          "width": 1280
+        }
+      ]
+    }
+  },
+  "version": "1.0.0"
+}

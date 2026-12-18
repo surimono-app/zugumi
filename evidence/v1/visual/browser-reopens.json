@@ -1,0 +1,219 @@
+{
+  "formalStagesCredited": 0,
+  "imagesViewed": 16,
+  "inspectedAt": "2026-12-18T16:22:49.208771+00:00",
+  "kind": "zugumi-reopened-browser-observations",
+  "pairs": [
+    {
+      "case": "statuses-A4",
+      "dimensions": [
+        680,
+        296
+      ],
+      "engine": "chromium",
+      "images": [
+        {
+          "name": "gantt-milestones-chromium/statuses-A4/before/reopened.png",
+          "sha256": "24df8081bac3ab6d56affcfd9430ddcba88c1042de92480d76569d8eb3e61b68",
+          "side": "before"
+        },
+        {
+          "name": "gantt-milestones-chromium/statuses-A4/after/reopened.png",
+          "sha256": "c76236720b1d29debad4bbba8bbb591e55beff167f755cc975b60624dbad61ba",
+          "side": "after"
+        }
+      ],
+      "observed": "Only the white active marker gains a visible dashed edge. The red marker remains at April 8. The grid still crosses labels.",
+      "rgbaDifferenceBounds": [
+        384,
+        160,
+        408,
+        185
+      ],
+      "stage": 1
+    },
+    {
+      "case": "statuses-A5",
+      "dimensions": [
+        445,
+        296
+      ],
+      "engine": "chromium",
+      "images": [
+        {
+          "name": "gantt-milestones-chromium/statuses-A5/before/reopened.png",
+          "sha256": "dbb9747a1dfd128644f709f9a8ed34069bed329beba0661fe3745141e9d6239e",
+          "side": "before"
+        },
+        {
+          "name": "gantt-milestones-chromium/statuses-A5/after/reopened.png",
+          "sha256": "35f562f62ad5af3c89417186b19aba5fe81d8a26149fc0e94cd37d1ddc3f7b38",
+          "side": "after"
+        }
+      ],
+      "observed": "Only the white active marker gains a visible dashed edge. The red marker remains at April 8. The grid still crosses labels.",
+      "rgbaDifferenceBounds": [
+        247,
+        160,
+        271,
+        185
+      ],
+      "stage": 1
+    },
+    {
+      "case": "recover-A4",
+      "dimensions": [
+        182,
+        392
+      ],
+      "engine": "chromium",
+      "images": [
+        {
+          "name": "requirement-fields-chromium/recover-A4/before/reopened.png",
+          "sha256": "f5c05028d4e955ac6a0d771d5b99963d73491723031e3e4a7de934640ece27ed",
+          "side": "before"
+        },
+        {
+          "name": "requirement-fields-chromium/recover-A4/after/reopened.png",
+          "sha256": "f5c05028d4e955ac6a0d771d5b99963d73491723031e3e4a7de934640ece27ed",
+          "side": "after"
+        }
+      ],
+      "observed": "The four words after Text were legible in both exports inside the browser. The verifies arrow ends at the Restore box.",
+      "rgbaDifferenceBounds": null,
+      "stage": 2
+    },
+    {
+      "case": "recover-A5",
+      "dimensions": [
+        182,
+        392
+      ],
+      "engine": "chromium",
+      "images": [
+        {
+          "name": "requirement-fields-chromium/recover-A5/before/reopened.png",
+          "sha256": "f5c05028d4e955ac6a0d771d5b99963d73491723031e3e4a7de934640ece27ed",
+          "side": "before"
+        },
+        {
+          "name": "requirement-fields-chromium/recover-A5/after/reopened.png",
+          "sha256": "f5c05028d4e955ac6a0d771d5b99963d73491723031e3e4a7de934640ece27ed",
+          "side": "after"
+        }
+      ],
+      "observed": "The four words after Text were legible in both exports inside the browser. The verifies arrow ends at the Restore box.",
+      "rgbaDifferenceBounds": null,
+      "stage": 2
+    },
+    {
+      "case": "statuses-A4",
+      "dimensions": [
+        680,
+        296
+      ],
+      "engine": "webkit",
+      "images": [
+        {
+          "name": "gantt-milestones-webkit/statuses-A4/before/reopened.png",
+          "sha256": "d2ff5bb67f51fcc28faaf3493731655d755d1ed1f77dcc8031cffb32b736214b",
+          "side": "before"
+        },
+        {
+          "name": "gantt-milestones-webkit/statuses-A4/after/reopened.png",
+          "sha256": "4db33c8e8a039556750fbb7f0f9304c4aca0aa06ed4e7f165f1754f2b707099d",
+          "side": "after"
+        }
+      ],
+      "observed": "Only the white active marker gains a visible dashed edge. The red marker remains at April 8. The grid still crosses labels.",
+      "rgbaDifferenceBounds": [
+        384,
+        160,
+        408,
+        185
+      ],
+      "stage": 52
+    },
+    {
+      "case": "statuses-A5",
+      "dimensions": [
+        445,
+        296
+      ],
+      "engine": "webkit",
+      "images": [
+        {
+          "name": "gantt-milestones-webkit/statuses-A5/before/reopened.png",
+          "sha256": "79b5dfef870060e88ef3627ce0a9c8344d4868bfb4715596836954720a29b9f8",
+          "side": "before"
+        },
+        {
+          "name": "gantt-milestones-webkit/statuses-A5/after/reopened.png",
+          "sha256": "12b818bde56e1e7a06b118688a17c0c5c29a7a40310809f1f08c4bd8e922a114",
+          "side": "after"
+        }
+      ],
+      "observed": "Only the white active marker gains a visible dashed edge. The red marker remains at April 8. The grid still crosses labels.",
+      "rgbaDifferenceBounds": [
+        247,
+        160,
+        271,
+        185
+      ],
+      "stage": 52
+    },
+    {
+      "case": "recover-A4",
+      "dimensions": [
+        181,
+        393
+      ],
+      "engine": "webkit",
+      "images": [
+        {
+          "name": "requirement-fields-webkit/recover-A4/before/reopened.png",
+          "sha256": "ae68903952445afb4168324656c4d5f38a77b7328b40772dcb0a700d7813a920",
+          "side": "before"
+        },
+        {
+          "name": "requirement-fields-webkit/recover-A4/after/reopened.png",
+          "sha256": "ae68903952445afb4168324656c4d5f38a77b7328b40772dcb0a700d7813a920",
+          "side": "after"
+        }
+      ],
+      "observed": "The four words after Text were legible in both exports inside the browser. The verifies arrow ends at the Restore box.",
+      "rgbaDifferenceBounds": null,
+      "stage": 53
+    },
+    {
+      "case": "recover-A5",
+      "dimensions": [
+        181,
+        393
+      ],
+      "engine": "webkit",
+      "images": [
+        {
+          "name": "requirement-fields-webkit/recover-A5/before/reopened.png",
+          "sha256": "ae68903952445afb4168324656c4d5f38a77b7328b40772dcb0a700d7813a920",
+          "side": "before"
+        },
+        {
+          "name": "requirement-fields-webkit/recover-A5/after/reopened.png",
+          "sha256": "ae68903952445afb4168324656c4d5f38a77b7328b40772dcb0a700d7813a920",
+          "side": "after"
+        }
+      ],
+      "observed": "The four words after Text were legible in both exports inside the browser. The verifies arrow ends at the Restore box.",
+      "rgbaDifferenceBounds": null,
+      "stage": 53
+    }
+  ],
+  "prefixReceiptSHA256": "eb788315b22ecb35d1c8e3a0d3a32c5a2f677ba45082b4b41ffec201dbd3378a",
+  "prefixStages": 54,
+  "reviewer": "Codex",
+  "runId": "4c8a4320ca4a4b10afed70f07a12fb36",
+  "scope": "Reopened PNG pairs in the original engines. PDF conversion, native printing and physical output have separate checks.",
+  "sourceCommit": "7bbfeb298337ddca3a7a2edfedc2705da237d6aa",
+  "version": "1.0.0"
+}

@@ -1,0 +1,127 @@
+{
+  "kind": "zugumi-immutable-public-archive-http",
+  "passed": true,
+  "commit": "66893ae868323914b76ca6132fa7b27daa914c21",
+  "baseURL": "https://raw.githubusercontent.com/surimono-app/zugumi/66893ae868323914b76ca6132fa7b27daa914c21/",
+  "inventorySHA256": "663e69873cf147364be0b6f2a0fc130909272dab8b57689c02dcd991f1b42595",
+  "downloadedFiles": 11,
+  "downloadedBytes": 60731671,
+  "checkedRequests": 11,
+  "allDownloadedFilesReadBack": true,
+  "publicGitBlobIdentitiesMatched": true,
+  "logicalSiteRoutesVerified": false,
+  "checks": [
+    {
+      "path": "README.md",
+      "method": "GET",
+      "status": 200,
+      "bytes": 2974,
+      "sha256": "c296b68df76d59f7530e445ea04d9bccc66ecaac551f4fd88753cb79a4f5b608",
+      "gitBlobSHA1": "edff3dc2db0521980c49c80f743df43d37e4aca8",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "method": "GET",
+      "status": 200,
+      "bytes": 858,
+      "sha256": "1e48451f943527bde51691ead717b7c66e0789c16748292870a2beb7e8c802ba",
+      "gitBlobSHA1": "48618cb0685c5a5b5f7f02c8fbcebb4a164cc131",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "Zugumi-Gantt.pdf",
+      "method": "GET",
+      "status": 200,
+      "bytes": 138510,
+      "sha256": "fa5d20596f819ee1a6744fd52a76990885931b87f358ef4ca10c8ddfc7da4d40",
+      "gitBlobSHA1": "2b14ad1e35cd68ebad2c86a535f42433b9794ca9",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "Zugumi-Requirement.pdf",
+      "method": "GET",
+      "status": 200,
+      "bytes": 99517,
+      "sha256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "gitBlobSHA1": "0c15d2885a9928376a09fb3eda417b754b767d36",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    },
+    {
+      "path": "index.html",
+      "method": "GET",
+      "status": 200,
+      "bytes": 1824,
+      "sha256": "a0e40cfc216f4c36d735837aed8515eb61d03c40130712c5e29e4eae57092c56",
+      "gitBlobSHA1": "68dde1d68e6c1be9cf50c0460c1a3da842769439",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "release.json",
+      "method": "GET",
+      "status": 200,
+      "bytes": 2292,
+      "sha256": "2cc9785acdf01fb782942bb23f5a91bff001e1c8e3fe4fd8c0b17111bd9be5e1",
+      "gitBlobSHA1": "bcee01298c863d44fec0a3ca0307bc5205053e26",
+      "contentType": "text/plain; charset=utf-8",
+      "contentEncoding": null
+    },
+    {
+      "path": "zugumi-1.0.0-comparison.zip",
+      "method": "GET",
+      "status": 200,
+      "bytes": 1130041,
+      "sha256": "b43ed322c4f4bec1b58521f0ea4858816e64e9f2e6810398df90997a134af8f7",
+      "gitBlobSHA1": "cd2f2aa365d3dcb7b101913b5af37f7e1d007d87",
+      "contentType": "application/zip",
+      "contentEncoding": null
+    },
+    {
+      "path": "zugumi-1.0.0-review.zip",
+      "method": "GET",
+      "status": 200,
+      "bytes": 10527486,
+      "sha256": "cf23d1207973bc9171ef58b2a208783aa4a91fc23876f823135047aef38a9e7a",
+      "gitBlobSHA1": "1791025fcc37da822c4221b00f5654e23dee0aa5",
+      "contentType": "application/zip",
+      "contentEncoding": null
+    },
+    {
+      "path": "zugumi-1.0.0-runtime-host.zip",
+      "method": "GET",
+      "status": 200,
+      "bytes": 15290197,
+      "sha256": "9081fedd123a3d51e3e9df5726f2ade590255bcc91cba3a499865a7cad38f8ba",
+      "gitBlobSHA1": "c179cebe68325e2a6003e3623ef7420734787ca1",
+      "contentType": "application/zip",
+      "contentEncoding": null
+    },
+    {
+      "path": "zugumi-1.0.0-runtime.zip",
+      "method": "GET",
+      "status": 200,
+      "bytes": 16859238,
+      "sha256": "23a049e596b21db2a2d5a64134df59d3bb426f57a68de83c24666df4380a59af",
+      "gitBlobSHA1": "034766c6817d87d41583eab6984c566f154f0ddd",
+      "contentType": "application/zip",
+      "contentEncoding": null
+    },
+    {
+      "path": "zugumi-1.0.0.tgz",
+      "method": "GET",
+      "status": 200,
+      "bytes": 16678734,
+      "sha256": "d22db4c7b31b01e4f49faad89ecd3c09c8677b945db238872b7c174bb3b16274",
+      "gitBlobSHA1": "18ce1c0330860cf0e9985545dc10faf689e47ad6",
+      "contentType": "application/octet-stream",
+      "contentEncoding": null
+    }
+  ],
+  "verifiedAt": "2026-12-18T18:57:23.342232+00:00",
+  "validatorSHA256": "2e44fc96ad133a0a6ffde3043ff23ca0ec20f07d918e7ca35e91f5d363d0c89f"
+}

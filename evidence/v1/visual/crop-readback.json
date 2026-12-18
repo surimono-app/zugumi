@@ -1,0 +1,804 @@
+{
+  "bookProofSHA256": "91949d26170649e3d2d796fa62f45dc3f23ecd4b56c9e05b9f14c280199cfc08",
+  "crops": [
+    {
+      "after": {
+        "labels": [
+          "Baseline sampling",
+          "Mark m0",
+          "Mark m1",
+          "Mark m2",
+          "Mark m3",
+          "Mark m4",
+          "Mark m5",
+          "Intake",
+          "Signoff",
+          "Field station schedule"
+        ],
+        "markerCropPx": [
+          745.000088,
+          337.5
+        ],
+        "markerPagePt": [
+          230.88781727559058,
+          487.375
+        ],
+        "name": "pages/chromium-A4-gantt-after.png",
+        "rectPt": [
+          44.63779527559058,
+          403.0,
+          521.6377952755906,
+          614.0
+        ],
+        "redPixels": {
+          "displaced": 0,
+          "intended": 1024
+        },
+        "sha256": "c4f443a6af746fe9b4f7979b94f9fab14e42d217657f99833bbecc191fb58512"
+      },
+      "before": {
+        "labels": [
+          "Baseline sampling",
+          "Mark m0",
+          "Mark m1",
+          "Mark m2",
+          "Mark m3",
+          "Mark m4",
+          "Mark m5",
+          "Intake",
+          "Signoff",
+          "Field station schedule"
+        ],
+        "markerCropPx": [
+          220.24812,
+          611.671996
+        ],
+        "markerPagePt": [
+          99.69982527559057,
+          292.917999
+        ],
+        "name": "pages/chromium-A4-gantt-before.png",
+        "rectPt": [
+          44.63779527559058,
+          140.0,
+          521.6377952755906,
+          351.0
+        ],
+        "redPixels": {
+          "displaced": 1024,
+          "intended": 0
+        },
+        "sha256": "d23f5dda1e5b949bc33d70d0597f2c98e7ac8e9e485a7ce834c727691629f6ad"
+      },
+      "book": "Zugumi-Gantt.pdf",
+      "bookSHA256": "fa5d20596f819ee1a6744fd52a76990885931b87f358ef4ca10c8ddfc7da4d40",
+      "engine": "chromium",
+      "feature": {
+        "date": "2040-04-08",
+        "displacedPt": [
+          57.06203,
+          155.917999
+        ],
+        "intendedPt": [
+          188.25,
+          87.375
+        ],
+        "label": "Mark m1"
+      },
+      "kind": "gantt",
+      "offsetPt": [
+        2,
+        3,
+        479,
+        214
+      ],
+      "page": 1,
+      "paper": "A4",
+      "pixels": [
+        1908,
+        844
+      ],
+      "pixelsPerPoint": 4,
+      "source": "statuses-A4"
+    },
+    {
+      "after": {
+        "labels": [
+          "Baseline sampling",
+          "Mark m0",
+          "Mark m1",
+          "Mark m2",
+          "Mark m3",
+          "Mark m4",
+          "Mark m5",
+          "Intake",
+          "Signoff",
+          "Field station schedule"
+        ],
+        "markerCropPx": [
+          495.000056,
+          333.5
+        ],
+        "markerPagePt": [
+          166.63879352755907,
+          410.375
+        ],
+        "name": "pages/chromium-A5-gantt-after.png",
+        "rectPt": [
+          42.88877952755908,
+          327.0,
+          359.8887795275591,
+          549.0
+        ],
+        "redPixels": {
+          "displaced": 0,
+          "intended": 1024
+        },
+        "sha256": "758118c6b22ceaa2d46c16041c597bac083d93a9aacc7f48f035dc0a5d8329d6"
+      },
+      "before": {
+        "labels": [
+          "Baseline sampling",
+          "Mark m0",
+          "Mark m1",
+          "Mark m2",
+          "Mark m3",
+          "Mark m4",
+          "Mark m5",
+          "Intake",
+          "Signoff",
+          "Field station schedule"
+        ],
+        "markerCropPx": [
+          82.312056,
+          461.72
+        ],
+        "markerPagePt": [
+          63.466793527559076,
+          194.43
+        ],
+        "name": "pages/chromium-A5-gantt-before.png",
+        "rectPt": [
+          42.88877952755908,
+          79.0,
+          359.8887795275591,
+          301.0
+        ],
+        "redPixels": {
+          "displaced": 679,
+          "intended": 0
+        },
+        "sha256": "ceb13858e936a98201cdc0d98c17959ed6c4a59e08f7b66ceb9da8f2ad880d40"
+      },
+      "book": "Zugumi-Gantt.pdf",
+      "bookSHA256": "fa5d20596f819ee1a6744fd52a76990885931b87f358ef4ca10c8ddfc7da4d40",
+      "engine": "chromium",
+      "feature": {
+        "date": "2040-04-08",
+        "displacedPt": [
+          20.578014,
+          119.43
+        ],
+        "intendedPt": [
+          123.75,
+          87.375
+        ],
+        "label": "Mark m1"
+      },
+      "kind": "gantt",
+      "offsetPt": [
+        0,
+        4,
+        317,
+        226
+      ],
+      "page": 2,
+      "paper": "A5",
+      "pixels": [
+        1268,
+        888
+      ],
+      "pixelsPerPoint": 4,
+      "source": "statuses-A5"
+    },
+    {
+      "after": {
+        "labels": [
+          "Baseline sampling",
+          "Mark m0",
+          "Mark m1",
+          "Mark m2",
+          "Mark m3",
+          "Mark m4",
+          "Mark m5",
+          "Intake",
+          "Signoff",
+          "Field station schedule"
+        ],
+        "markerCropPx": [
+          745.000088,
+          337.5
+        ],
+        "markerPagePt": [
+          230.88781727559058,
+          487.375
+        ],
+        "name": "pages/webkit-A4-gantt-after.png",
+        "rectPt": [
+          44.63779527559058,
+          403.0,
+          521.6377952755906,
+          614.0
+        ],
+        "redPixels": {
+          "displaced": 0,
+          "intended": 1024
+        },
+        "sha256": "c4f443a6af746fe9b4f7979b94f9fab14e42d217657f99833bbecc191fb58512"
+      },
+      "before": {
+        "labels": [
+          "Baseline sampling",
+          "Mark m0",
+          "Mark m1",
+          "Mark m2",
+          "Mark m3",
+          "Mark m4",
+          "Mark m5",
+          "Intake",
+          "Signoff",
+          "Field station schedule"
+        ],
+        "markerCropPx": [
+          220.24812,
+          611.671996
+        ],
+        "markerPagePt": [
+          99.69982527559057,
+          292.917999
+        ],
+        "name": "pages/webkit-A4-gantt-before.png",
+        "rectPt": [
+          44.63779527559058,
+          140.0,
+          521.6377952755906,
+          351.0
+        ],
+        "redPixels": {
+          "displaced": 1024,
+          "intended": 0
+        },
+        "sha256": "d23f5dda1e5b949bc33d70d0597f2c98e7ac8e9e485a7ce834c727691629f6ad"
+      },
+      "book": "Zugumi-Gantt.pdf",
+      "bookSHA256": "fa5d20596f819ee1a6744fd52a76990885931b87f358ef4ca10c8ddfc7da4d40",
+      "engine": "webkit",
+      "feature": {
+        "date": "2040-04-08",
+        "displacedPt": [
+          57.06203,
+          155.917999
+        ],
+        "intendedPt": [
+          188.25,
+          87.375
+        ],
+        "label": "Mark m1"
+      },
+      "kind": "gantt",
+      "offsetPt": [
+        2,
+        3,
+        479,
+        214
+      ],
+      "page": 5,
+      "paper": "A4",
+      "pixels": [
+        1908,
+        844
+      ],
+      "pixelsPerPoint": 4,
+      "source": "statuses-A4"
+    },
+    {
+      "after": {
+        "labels": [
+          "Baseline sampling",
+          "Mark m0",
+          "Mark m1",
+          "Mark m2",
+          "Mark m3",
+          "Mark m4",
+          "Mark m5",
+          "Intake",
+          "Signoff",
+          "Field station schedule"
+        ],
+        "markerCropPx": [
+          495.000056,
+          333.5
+        ],
+        "markerPagePt": [
+          166.63879352755907,
+          410.375
+        ],
+        "name": "pages/webkit-A5-gantt-after.png",
+        "rectPt": [
+          42.88877952755908,
+          327.0,
+          359.8887795275591,
+          549.0
+        ],
+        "redPixels": {
+          "displaced": 0,
+          "intended": 1024
+        },
+        "sha256": "758118c6b22ceaa2d46c16041c597bac083d93a9aacc7f48f035dc0a5d8329d6"
+      },
+      "before": {
+        "labels": [
+          "Baseline sampling",
+          "Mark m0",
+          "Mark m1",
+          "Mark m2",
+          "Mark m3",
+          "Mark m4",
+          "Mark m5",
+          "Intake",
+          "Signoff",
+          "Field station schedule"
+        ],
+        "markerCropPx": [
+          82.312056,
+          461.72
+        ],
+        "markerPagePt": [
+          63.466793527559076,
+          194.43
+        ],
+        "name": "pages/webkit-A5-gantt-before.png",
+        "rectPt": [
+          42.88877952755908,
+          79.0,
+          359.8887795275591,
+          301.0
+        ],
+        "redPixels": {
+          "displaced": 679,
+          "intended": 0
+        },
+        "sha256": "ceb13858e936a98201cdc0d98c17959ed6c4a59e08f7b66ceb9da8f2ad880d40"
+      },
+      "book": "Zugumi-Gantt.pdf",
+      "bookSHA256": "fa5d20596f819ee1a6744fd52a76990885931b87f358ef4ca10c8ddfc7da4d40",
+      "engine": "webkit",
+      "feature": {
+        "date": "2040-04-08",
+        "displacedPt": [
+          20.578014,
+          119.43
+        ],
+        "intendedPt": [
+          123.75,
+          87.375
+        ],
+        "label": "Mark m1"
+      },
+      "kind": "gantt",
+      "offsetPt": [
+        0,
+        4,
+        317,
+        226
+      ],
+      "page": 6,
+      "paper": "A5",
+      "pixels": [
+        1268,
+        888
+      ],
+      "pixelsPerPoint": 4,
+      "source": "statuses-A5"
+    },
+    {
+      "after": {
+        "labels": [
+          "ID: R1",
+          "Text: Restore the audit log",
+          "Risk: High",
+          "Verification: Test"
+        ],
+        "name": "pages/chromium-A4-fields-after.png",
+        "rectPt": [
+          366.30100498049285,
+          361.0,
+          480.30100498049285,
+          430.0
+        ],
+        "sha256": "573acd89daf1d1e1778a2192e5261df9aaa40c2f461ceca42da580d020786c83"
+      },
+      "before": {
+        "labels": [
+          "ID:R1",
+          "Text:Restoretheauditlog",
+          "Risk:High",
+          "Verification:Test"
+        ],
+        "name": "pages/chromium-A4-fields-before.png",
+        "rectPt": [
+          111.18289474427232,
+          361.0,
+          225.18289474427232,
+          430.0
+        ],
+        "sha256": "3b3da62b39286a4ac75a02ddcfd8b82f1926d8a0a1a737f40bb845e11f6199d7"
+      },
+      "book": "Zugumi-Requirement.pdf",
+      "bookSHA256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "engine": "chromium",
+      "kind": "fields",
+      "offsetPt": [
+        9,
+        213,
+        123,
+        282
+      ],
+      "page": 1,
+      "paper": "A4",
+      "pixels": [
+        912,
+        552
+      ],
+      "pixelsPerPoint": 8,
+      "source": "recover-A4"
+    },
+    {
+      "after": {
+        "labels": [
+          "Text: Restore the audit log"
+        ],
+        "name": "pages/chromium-A4-word-after.png",
+        "rectPt": [
+          366.30100498049285,
+          378.0,
+          480.30100498049285,
+          396.0
+        ],
+        "sha256": "5912a37416ba24319b700381757299f36c62b23d49790b6a60bff504f4af1c5c"
+      },
+      "before": {
+        "labels": [
+          "Text:Restoretheauditlog"
+        ],
+        "name": "pages/chromium-A4-word-before.png",
+        "rectPt": [
+          111.18289474427232,
+          378.0,
+          225.18289474427232,
+          396.0
+        ],
+        "sha256": "1f6284166313bb6faa7ea0459a78ef06bc8bcad47846a612a39c69f145f00bd8"
+      },
+      "book": "Zugumi-Requirement.pdf",
+      "bookSHA256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "engine": "chromium",
+      "kind": "word",
+      "offsetPt": [
+        9,
+        230,
+        123,
+        248
+      ],
+      "page": 1,
+      "paper": "A4",
+      "pixels": [
+        912,
+        144
+      ],
+      "pixelsPerPoint": 8,
+      "source": "recover-A4"
+    },
+    {
+      "after": {
+        "labels": [
+          "ID: R1",
+          "Text: Restore the audit log",
+          "Risk: High",
+          "Verification: Test"
+        ],
+        "name": "pages/chromium-A5-fields-after.png",
+        "rectPt": [
+          242.2498238781306,
+          311.0,
+          356.2498238781306,
+          380.0
+        ],
+        "sha256": "573acd89daf1d1e1778a2192e5261df9aaa40c2f461ceca42da580d020786c83"
+      },
+      "before": {
+        "labels": [
+          "ID:R1",
+          "Text:Restoretheauditlog",
+          "Risk:High",
+          "Verification:Test"
+        ],
+        "name": "pages/chromium-A5-fields-before.png",
+        "rectPt": [
+          59.48604435057153,
+          311.0,
+          173.48604435057155,
+          380.0
+        ],
+        "sha256": "3b3da62b39286a4ac75a02ddcfd8b82f1926d8a0a1a737f40bb845e11f6199d7"
+      },
+      "book": "Zugumi-Requirement.pdf",
+      "bookSHA256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "engine": "chromium",
+      "kind": "fields",
+      "offsetPt": [
+        9,
+        213,
+        123,
+        282
+      ],
+      "page": 2,
+      "paper": "A5",
+      "pixels": [
+        912,
+        552
+      ],
+      "pixelsPerPoint": 8,
+      "source": "recover-A5"
+    },
+    {
+      "after": {
+        "labels": [
+          "Text: Restore the audit log"
+        ],
+        "name": "pages/chromium-A5-word-after.png",
+        "rectPt": [
+          242.2498238781306,
+          328.0,
+          356.2498238781306,
+          346.0
+        ],
+        "sha256": "5912a37416ba24319b700381757299f36c62b23d49790b6a60bff504f4af1c5c"
+      },
+      "before": {
+        "labels": [
+          "Text:Restoretheauditlog"
+        ],
+        "name": "pages/chromium-A5-word-before.png",
+        "rectPt": [
+          59.48604435057153,
+          328.0,
+          173.48604435057155,
+          346.0
+        ],
+        "sha256": "1f6284166313bb6faa7ea0459a78ef06bc8bcad47846a612a39c69f145f00bd8"
+      },
+      "book": "Zugumi-Requirement.pdf",
+      "bookSHA256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "engine": "chromium",
+      "kind": "word",
+      "offsetPt": [
+        9,
+        230,
+        123,
+        248
+      ],
+      "page": 2,
+      "paper": "A5",
+      "pixels": [
+        912,
+        144
+      ],
+      "pixelsPerPoint": 8,
+      "source": "recover-A5"
+    },
+    {
+      "after": {
+        "labels": [
+          "ID: R1",
+          "Text: Restore the audit log",
+          "Risk: High",
+          "Verification: Test"
+        ],
+        "name": "pages/webkit-A4-fields-after.png",
+        "rectPt": [
+          366.39802226870086,
+          361.0,
+          480.39802226870086,
+          430.0
+        ],
+        "sha256": "99498c87e8ab87e15981fc87476e3f39f985155126fde3a88cbd4605c6852811"
+      },
+      "before": {
+        "labels": [
+          "ID:R1",
+          "Text:Restoretheauditlog",
+          "Risk:High",
+          "Verification:Test"
+        ],
+        "name": "pages/webkit-A4-fields-before.png",
+        "rectPt": [
+          111.27991203248033,
+          361.0,
+          225.27991203248033,
+          430.0
+        ],
+        "sha256": "30f64378d1a290bb879c48f48ca0b7704313b875ca5c96c8663a2fb983151ce6"
+      },
+      "book": "Zugumi-Requirement.pdf",
+      "bookSHA256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "engine": "webkit",
+      "kind": "fields",
+      "offsetPt": [
+        9,
+        213,
+        123,
+        282
+      ],
+      "page": 8,
+      "paper": "A4",
+      "pixels": [
+        912,
+        552
+      ],
+      "pixelsPerPoint": 8,
+      "source": "recover-A4"
+    },
+    {
+      "after": {
+        "labels": [
+          "Text: Restore the audit log"
+        ],
+        "name": "pages/webkit-A4-word-after.png",
+        "rectPt": [
+          366.39802226870086,
+          378.0,
+          480.39802226870086,
+          396.0
+        ],
+        "sha256": "8768ad251fc9f81177ec6c00b7dfd2de46655d3488c315a714036b01a4097af7"
+      },
+      "before": {
+        "labels": [
+          "Text:Restoretheauditlog"
+        ],
+        "name": "pages/webkit-A4-word-before.png",
+        "rectPt": [
+          111.27991203248033,
+          378.0,
+          225.27991203248033,
+          396.0
+        ],
+        "sha256": "85cb2a0cdd47696891529b9e2d842a8e6acfe9a9affe05612e8f1a600f04be27"
+      },
+      "book": "Zugumi-Requirement.pdf",
+      "bookSHA256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "engine": "webkit",
+      "kind": "word",
+      "offsetPt": [
+        9,
+        230,
+        123,
+        248
+      ],
+      "page": 8,
+      "paper": "A4",
+      "pixels": [
+        912,
+        144
+      ],
+      "pixelsPerPoint": 8,
+      "source": "recover-A4"
+    },
+    {
+      "after": {
+        "labels": [
+          "ID: R1",
+          "Text: Restore the audit log",
+          "Risk: High",
+          "Verification: Test"
+        ],
+        "name": "pages/webkit-A5-fields-after.png",
+        "rectPt": [
+          242.3468411663386,
+          311.0,
+          356.3468411663386,
+          380.0
+        ],
+        "sha256": "99498c87e8ab87e15981fc87476e3f39f985155126fde3a88cbd4605c6852811"
+      },
+      "before": {
+        "labels": [
+          "ID:R1",
+          "Text:Restoretheauditlog",
+          "Risk:High",
+          "Verification:Test"
+        ],
+        "name": "pages/webkit-A5-fields-before.png",
+        "rectPt": [
+          59.58306163877954,
+          311.0,
+          173.58306163877955,
+          380.0
+        ],
+        "sha256": "30f64378d1a290bb879c48f48ca0b7704313b875ca5c96c8663a2fb983151ce6"
+      },
+      "book": "Zugumi-Requirement.pdf",
+      "bookSHA256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "engine": "webkit",
+      "kind": "fields",
+      "offsetPt": [
+        9,
+        213,
+        123,
+        282
+      ],
+      "page": 9,
+      "paper": "A5",
+      "pixels": [
+        912,
+        552
+      ],
+      "pixelsPerPoint": 8,
+      "source": "recover-A5"
+    },
+    {
+      "after": {
+        "labels": [
+          "Text: Restore the audit log"
+        ],
+        "name": "pages/webkit-A5-word-after.png",
+        "rectPt": [
+          242.3468411663386,
+          328.0,
+          356.3468411663386,
+          346.0
+        ],
+        "sha256": "8768ad251fc9f81177ec6c00b7dfd2de46655d3488c315a714036b01a4097af7"
+      },
+      "before": {
+        "labels": [
+          "Text:Restoretheauditlog"
+        ],
+        "name": "pages/webkit-A5-word-before.png",
+        "rectPt": [
+          59.58306163877954,
+          328.0,
+          173.58306163877955,
+          346.0
+        ],
+        "sha256": "85cb2a0cdd47696891529b9e2d842a8e6acfe9a9affe05612e8f1a600f04be27"
+      },
+      "book": "Zugumi-Requirement.pdf",
+      "bookSHA256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "engine": "webkit",
+      "kind": "word",
+      "offsetPt": [
+        9,
+        230,
+        123,
+        248
+      ],
+      "page": 9,
+      "paper": "A5",
+      "pixels": [
+        912,
+        144
+      ],
+      "pixelsPerPoint": 8,
+      "source": "recover-A5"
+    }
+  ],
+  "formalStagesAdded": 0,
+  "guideSHA256": "ca1b27de76bd6a04906b19a57f7752eca488ecfda74cc002f9d7f1b1a558ef4c",
+  "preview": false,
+  "run": "4c8a4320ca4a4b10afed70f07a12fb36",
+  "schema": "zugumi-site-crops-1",
+  "scriptSHA256": "19928bd8ae4b0ccca34e427338fd79e7ecb577150e8dc2f28299b7f727ab6125",
+  "source": "7bbfeb298337ddca3a7a2edfedc2705da237d6aa"
+}

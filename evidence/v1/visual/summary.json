@@ -1,0 +1,680 @@
+{
+  "acceptanceSHA256": "c8106b1946ca013229bdc2119a5a37585d07e7c1049206e7be60a77627c81776",
+  "browserStages": 102,
+  "bun": {
+    "assertions": 23061,
+    "failures": 0,
+    "files": 154,
+    "tests": 1167
+  },
+  "comparisons": {
+    "accepted RC39": {
+      "accepted": true,
+      "coreSHA256": "9ac261c0c58f262e51616d4c098a9985b4b9bd20b3ff70c7249cbd32604d09b2",
+      "engines": {
+        "chromium": {
+          "conditions": 720,
+          "limits": [
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A5"
+            }
+          ],
+          "newCleanPasses": 0,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "sha256": "513f73305ace6327d3a1d433e832e53d3cf9855dff230c06019fd707c9f6152a"
+        },
+        "webkit": {
+          "conditions": 720,
+          "limits": [
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A5"
+            }
+          ],
+          "newCleanPasses": 0,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "sha256": "d4be66555e683e6b0b968afe731cebf9b91cf37f6680c323a68a84b158dd2db5"
+        }
+      },
+      "version": "0.1.0-rc.39"
+    },
+    "accepted RC41": {
+      "accepted": true,
+      "coreSHA256": "06d91b3c83ec520b7f83be7b7005380bf525257a6ee728ca48a1a71f8237825e",
+      "engines": {
+        "chromium": {
+          "conditions": 720,
+          "limits": [
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A5"
+            }
+          ],
+          "newCleanPasses": 0,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "sha256": "4b9b193a33579542d88ecc764c6b6b7266ced933316215f453ba5ab10737a529"
+        },
+        "webkit": {
+          "conditions": 720,
+          "limits": [
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A5"
+            }
+          ],
+          "newCleanPasses": 0,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "sha256": "31a7d98227ddb13f1b08655bde56cb3f6a428c9ed205ad3f3bc89c42c0fb3033"
+        }
+      },
+      "version": "0.1.0-rc.41"
+    },
+    "accepted RC42": {
+      "accepted": true,
+      "coreSHA256": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb",
+      "engines": {
+        "chromium": {
+          "conditions": 720,
+          "limits": [
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A5"
+            }
+          ],
+          "newCleanPasses": 0,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "sha256": "54372f06860aeaa3d8967176e94e45a81f94c350aeb03959c7cab659fda5d05c"
+        },
+        "webkit": {
+          "conditions": 720,
+          "limits": [
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A5"
+            }
+          ],
+          "newCleanPasses": 0,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "sha256": "80cf6d63e7dc0b4b26c30843aaaf733f713209205529dedceb4489c6da7137bc"
+        }
+      },
+      "version": "0.1.0-rc.42"
+    },
+    "frozen RC40 (unaccepted)": {
+      "accepted": false,
+      "coreSHA256": "a154852bfff740a615efaf53291e77acec2057dfd9d250204b81d63b5f16ef3d",
+      "engines": {
+        "chromium": {
+          "conditions": 720,
+          "limits": [
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A5"
+            }
+          ],
+          "newCleanPasses": 0,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "sha256": "2847fcda9dd13d19001636d642f484fb816ed59b73bd410a2a718ec03e917e48"
+        },
+        "webkit": {
+          "conditions": 720,
+          "limits": [
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "paper.overflow",
+                  "count": 1,
+                  "path": "paper.widthPt"
+                }
+              ],
+              "id": "er-fit-unbroken-lr",
+              "paper": "A5"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A4"
+            },
+            {
+              "diagnostics": [
+                {
+                  "code": "native-orientation-unsupported",
+                  "count": 1,
+                  "path": "nativeOrientation"
+                }
+              ],
+              "id": "sequence-orientation-unsupported",
+              "paper": "A5"
+            }
+          ],
+          "newCleanPasses": 0,
+          "regressions": 0,
+          "retainedDiagnosticConditions": 4,
+          "sha256": "f909509e511e7d183a9f415f69fa2b5c5df662058d8e4b1ad531954819d800f5"
+        }
+      },
+      "version": "0.1.0-rc.40"
+    }
+  },
+  "conditions": 1440,
+  "coreSHA256": "97665508c6cd1cd7c8667f99c2ffe919901b03b0749a81f54636a78da4e87ac5",
+  "distributionSHA256": {
+    "zugumi-1.0.0-runtime-host.zip": "9081fedd123a3d51e3e9df5726f2ade590255bcc91cba3a499865a7cad38f8ba",
+    "zugumi-1.0.0-runtime.zip": "23a049e596b21db2a2d5a64134df59d3bb426f57a68de83c24666df4380a59af",
+    "zugumi-1.0.0.tgz": "d22db4c7b31b01e4f49faad89ecd3c09c8677b945db238872b7c174bb3b16274"
+  },
+  "files": {
+    "focus/focus.json": {
+      "bytes": 11319,
+      "sha256": "1eee4d2db25c4c1ebe166aa0c2bd7f84422e2d726914fbae6577c8db24be89c5"
+    },
+    "focus/lower-replay-chromium.json": {
+      "bytes": 13646,
+      "sha256": "8abb14d90aa6df6fa7bb3cc64d35cbccf7a3b0a45998c833dff4120b8e7a92c8"
+    },
+    "focus/lower-replay-webkit.json": {
+      "bytes": 13639,
+      "sha256": "a2fd4c4ac1db759ead4728c22917a132909855abdc2a1d25ee0bc85d51508415"
+    },
+    "native/measurements.json": {
+      "bytes": 2146,
+      "sha256": "efba6a9422937b08c11ec55436299b60dd16f88b54138c13fa41bcba790963ef"
+    },
+    "native/wkwebview.json": {
+      "bytes": 2891,
+      "sha256": "7900e41c6d36c0924e202b045b6f288257c31e6888319f3f65fa6907c2252d7f"
+    },
+    "review/A4.pdf": {
+      "bytes": 615651,
+      "sha256": "2245012d15edfdb597b3191574aa11e01c99ffc8da780f1265a19773a05904b6"
+    },
+    "review/A5.pdf": {
+      "bytes": 567558,
+      "sha256": "ec0a70355c975224f2c6130a3096baf55b25aeaf3746a264410c55e737c547dd"
+    },
+    "sdk/clients.json": {
+      "bytes": 3557,
+      "sha256": "c35548b6dcab5f1a8248c6f279bf03144a657ae2b192ca368931fec5d0e79ef1"
+    },
+    "sdk/distribution-package-check.json": {
+      "bytes": 1032,
+      "sha256": "3f1d3d3548e95897394f60b9f68a003eae8895359aad1e30dff089624ef2da76"
+    },
+    "sdk/guide-change.json": {
+      "bytes": 762,
+      "sha256": "e0400aa2a4bd8ee33a0399522ee286889f4498642108de41ad336f21bf9f8301"
+    },
+    "sdk/images.json": {
+      "bytes": 2923,
+      "sha256": "e73f8767d86cfe806f5d37f198e79aa13c58109f490b449ff8e54cc9e7571d26"
+    },
+    "sdk/package-check.json": {
+      "bytes": 1032,
+      "sha256": "c348a8da6de6037599ad6be66027180f1c4be0b20747919a9314e2315ed2cd50"
+    },
+    "validation/intervals.json": {
+      "bytes": 15908,
+      "sha256": "4b6cbba6a498d744b1f4a2a4de2db85294e078361694d27e6590f2c479ef8b4f"
+    },
+    "vector/gantt.pdf": {
+      "bytes": 138510,
+      "sha256": "fa5d20596f819ee1a6744fd52a76990885931b87f358ef4ca10c8ddfc7da4d40"
+    },
+    "vector/requirement.pdf": {
+      "bytes": 99517,
+      "sha256": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64"
+    },
+    "visual/crop-readback.json": {
+      "bytes": 19018,
+      "sha256": "669eb2b643fe2310e2daa5ff76d9fc1456174d12ad2eb8ba733761a506bedf14"
+    },
+    "visual/retained-pages.json": {
+      "bytes": 165939,
+      "sha256": "034b8b19c3c437efeea7b41903d09f8bda9565058cef778d949733651147e07c"
+    },
+    "visual/retained-pdf-readback.json": {
+      "bytes": 122084,
+      "sha256": "fc0f58e1789fa05646a13218bb2ad15f9674f8c45079970c8d3585fba0d5f66d"
+    },
+    "visual/vector-measurements.json": {
+      "bytes": 485377,
+      "sha256": "91949d26170649e3d2d796fa62f45dc3f23ecd4b56c9e05b9f14c280199cfc08"
+    },
+    "visual/vector-pages.json": {
+      "bytes": 15685,
+      "sha256": "282d5cfe2d556cdb6a958c7da0fd7ae433fa0c90679da3579b46c8005388a15e"
+    }
+  },
+  "formalStagesAddedBySupplements": 0,
+  "guideCommit": "f5a214d8ea259a3cdde586ada2bef44a8336cd4a",
+  "kind": "zugumi-1.0.0-proof-and-delivery",
+  "nativeWKWebViewPages": 4,
+  "offlineReadme": 4,
+  "passed": true,
+  "physicalPrintChecked": false,
+  "python": {
+    "discovered": 1517,
+    "executed": 1470,
+    "historicalExcludedNotRun": 47
+  },
+  "registeredPackagePublished": false,
+  "retained": {
+    "diagnosticPages": 14,
+    "manuscriptsMatched": 25,
+    "printBrowser": "chromium",
+    "printedDrawings": 86,
+    "rawSVGsMatched": 212,
+    "reviewedPages": 100
+  },
+  "runId": "4c8a4320ca4a4b10afed70f07a12fb36",
+  "sdkImagesOpened": 10,
+  "sdkReadbackSHA256": "c35548b6dcab5f1a8248c6f279bf03144a657ae2b192ca368931fec5d0e79ef1",
+  "sourceChecks": [
+    "lint",
+    "typecheck",
+    "bun-tests",
+    "build",
+    "bundle-audit",
+    "python-selection",
+    "python-source"
+  ],
+  "sourceCommit": "7bbfeb298337ddca3a7a2edfedc2705da237d6aa",
+  "sourceReadbackSHA256": "dc3a49bf903aeec8485c695aff597899c8b082ee9b4d169c9bc83c38d5b8f624",
+  "sourceTree": "a836849a0a254f013f435216b20d10d46d50dfbd",
+  "surimonoAppChecked": false,
+  "vector": {
+    "byEngine": {
+      "chromium": {
+        "gantt": {
+          "maxCenterErrorPt": 3.8e-05,
+          "onDateAndRow": {
+            "after": 16,
+            "before": 0
+          },
+          "targets": 16
+        },
+        "outsidePixels": {
+          "MuPDF": 0,
+          "Poppler": 0
+        },
+        "pairs": 9,
+        "protected": 7,
+        "requirements": {
+          "boundaries": 61,
+          "boundariesByDistinctAfterSVG": 35,
+          "browserPixelIdentical": 5,
+          "distinctAfterSVGs": 3,
+          "gainedBlankPx": {
+            "MuPDF": [
+              9,
+              11
+            ],
+            "Poppler": [
+              9,
+              12
+            ]
+          },
+          "gapPt": {
+            "after": [
+              2.34,
+              2.493
+            ],
+            "before": [
+              -0.0001,
+              0.0
+            ]
+          }
+        }
+      },
+      "webkit": {
+        "gantt": {
+          "maxCenterErrorPt": 3.8e-05,
+          "onDateAndRow": {
+            "after": 16,
+            "before": 0
+          },
+          "targets": 16
+        },
+        "outsidePixels": {
+          "MuPDF": 0,
+          "Poppler": 0
+        },
+        "pairs": 9,
+        "protected": 7,
+        "requirements": {
+          "boundaries": 61,
+          "boundariesByDistinctAfterSVG": 35,
+          "browserPixelIdentical": 5,
+          "distinctAfterSVGs": 3,
+          "gainedBlankPx": {
+            "MuPDF": [
+              9,
+              11
+            ],
+            "Poppler": [
+              9,
+              12
+            ]
+          },
+          "gapPt": {
+            "after": [
+              2.34,
+              2.493
+            ],
+            "before": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "pages": 22
+  },
+  "version": "1.0.0"
+}

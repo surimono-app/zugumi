@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "NodeNext",
+    "Bundler"
+  ],
+  "correctedTgzSHA256": "d22db4c7b31b01e4f49faad89ecd3c09c8677b945db238872b7c174bb3b16274",
+  "entryPointsUnchanged": true,
+  "formalStagesCredited": 0,
+  "guideRevision": "f5a214d8ea259a3cdde586ada2bef44a8336cd4a",
+  "members": 388,
+  "priorTgzSHA256": "9deb01db35da8a00ea9b6fd0d6cdf45347e8c19608959974554bba3448d0f046",
+  "readmeTarget": "open-a-diagram-offline",
+  "replacement": {
+    "afterSHA256": "053adc5b7bec895b87f97d4369a5a3f180745ee27eb3817cfdaf7e30bb336834",
+    "beforeSHA256": "1a05ebcb3c72cf05e9fcd51b445ea455943cd7faa77ff767398f4a4e280ed1f4",
+    "path": "package/docs/api.md"
+  },
+  "sourceCommit": "7bbfeb298337ddca3a7a2edfedc2705da237d6aa",
+  "unchangedMembers": 387,
+  "version": "1.0.0"
+}

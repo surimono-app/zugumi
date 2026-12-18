@@ -1,0 +1,296 @@
+{
+  "kind": "zugumi-vector-page-inspection",
+  "version": "1.0.0",
+  "sourceCommit": "7bbfeb298337ddca3a7a2edfedc2705da237d6aa",
+  "runId": "4c8a4320ca4a4b10afed70f07a12fb36",
+  "acceptanceSHA256": "c8106b1946ca013229bdc2119a5a37585d07e7c1049206e7be60a77627c81776",
+  "reviewer": "Codex",
+  "checkedAtUTC": "2026-12-18T18:32:28Z",
+  "proofSHA256": "91949d26170649e3d2d796fa62f45dc3f23ecd4b56c9e05b9f14c280199cfc08",
+  "cropProofSHA256": "669eb2b643fe2310e2daa5ff76d9fc1456174d12ad2eb8ba733761a506bedf14",
+  "passed": true,
+  "formalStagesCredited": 0,
+  "physicalPrint": false,
+  "macOSWKWebView": false,
+  "browserPrint": false,
+  "pages": [
+    {
+      "name": "pages/gantt-01-chromium.png",
+      "sha256": "d25af1cd8233c58adc1b784e21084a099fe6404ff56f537e4644993020dcd2d9",
+      "opened": true,
+      "observation": "The stock six-state sample restores all six diamonds to the April columns. Mark m3 has a dashed edge. A vertical grid line still crosses its italic text in both details."
+    },
+    {
+      "name": "pages/gantt-02-chromium.png",
+      "sha256": "42ab9725df3ad28b0523ab1066957b557b2524b8dd9db43d3c8df868ef3480bb",
+      "opened": true,
+      "observation": "On the narrow sheet the RC42 red mark obscures Signoff. It moves to the 8 April row for m1 in 1.0.0. The final m5 label sits to the left of its symbol."
+    },
+    {
+      "name": "pages/gantt-03-chromium.png",
+      "sha256": "a0e50e2a4c9570a49e318b3176fe0480274ab840baf14abcbddc3eced67401a9",
+      "opened": true,
+      "observation": "Both previously missing Observatory markers are visible in the lower panel. The open diamond follows calibration on April 9 and the red one ends the second bar on April 11."
+    },
+    {
+      "name": "pages/gantt-04-chromium.png",
+      "sha256": "83f6f49e8412d4b8df9029ac82d36078ded2bf1c986bb6d02bfbbd11b643fe9c",
+      "opened": true,
+      "observation": "The RC42 open symbol hangs below the ticks. Both symbols sit inside their intended rows after conversion. Instruments remains very close to the first vertical rule on A5."
+    },
+    {
+      "name": "pages/gantt-05-webkit.png",
+      "sha256": "da449ced8a7d8215a93514fc3bc4555cb87cc66064828f581804c0f87b1bd11a",
+      "opened": true,
+      "observation": "The old Mark m3 detail has only letters and grid lines. In the lower right crop the white diamond has an unambiguous broken outline, centered on the left grid line."
+    },
+    {
+      "name": "pages/gantt-06-webkit.png",
+      "sha256": "2dc74235ab5038266d76ff9cbbd70c98036e8bdc1088211f5c812ee3220c0ac0",
+      "opened": true,
+      "observation": "WebKit A5 shows Signoff clear of the red m1 diamond after export. All six markers progress by one day and m5 stays fully on the sheet."
+    },
+    {
+      "name": "pages/gantt-07-webkit.png",
+      "sha256": "a798d5c25b00d400760da1b511594151b2b8a5a56848d107edc5b823d897fb78",
+      "opened": true,
+      "observation": "The two enlarged comparisons show the Sensors ready outline on the left of that label and the red survey diamond to the right. The two bars remain intact."
+    },
+    {
+      "name": "pages/gantt-08-webkit.png",
+      "sha256": "7069dc8fee725a3895d90b8d4729268c3e5e8273a04833304ce53fed7f0a7087",
+      "opened": true,
+      "observation": "The stray open diamond below the RC42 date scale is gone from the new lower margin. The release mark sits on 11 April. Sensors ready still intersects calendar lines."
+    },
+    {
+      "name": "pages/requirement-01-chromium.png",
+      "sha256": "21351bab0a02d537242c7e1e9e8dcae8964be8f382d84826af5989ca395fdcfb",
+      "opened": true,
+      "observation": "The recovery comparison separates integration and test in the right upper box. Restore the audit log now has each word break and the verifies arrow is intact."
+    },
+    {
+      "name": "pages/requirement-02-chromium.png",
+      "sha256": "541977c48a4e107200560fe16823834f75a414501971b691bc932121a6ffcdd2",
+      "opened": true,
+      "observation": "A5 keeps both dashed vertical verifies links between their boxes. The enlarged Text field gains spaces through log without overflowing the right frame."
+    },
+    {
+      "name": "pages/requirement-03-chromium.png",
+      "sha256": "53ace5d2fc2ef347aa786f1c554a469e0502f1f1f18069c4a3297311e55def5e",
+      "opened": true,
+      "observation": "The old audit specimen visibly joins Recordeveryacceptedchange. The side table reports 7, 6, 2 and 2, and both incoming Audit arrowheads are separate."
+    },
+    {
+      "name": "pages/requirement-04-chromium.png",
+      "sha256": "1b8dd4be27bf6e184b6552c08033d394cd6b4a7532783f0ddc6fd7735b99a27d",
+      "opened": true,
+      "observation": "The right-hand four-box drawing retains derives and verifies. Record every accepted change has four readable words, and the restored counts total 17."
+    },
+    {
+      "name": "pages/requirement-05-chromium.png",
+      "sha256": "c0867df362f118b5f9b3015cf3c7e8bad139681a6552dbd443dfdea0fc0ad42e",
+      "opened": true,
+      "observation": "The A5 original places both test boxes above Audit and joins the words of the restore and audit sentences. The 17-space caption is outside the bottom box."
+    },
+    {
+      "name": "pages/requirement-06-chromium.png",
+      "sha256": "c539dc329bddffe96ff57975c26e7f8114ec2a68158d019576e04f6d7b5277c9",
+      "opened": true,
+      "observation": "The A5 replacement keeps all four boxes and both arrows entering Audit. Recovery test, integration test and the two requirement sentences regain their spaces."
+    },
+    {
+      "name": "pages/requirement-07-chromium.png",
+      "sha256": "5c46f0633dda546458b989a656e3dad9c17d41f62ca158961896bd2d41f3441b",
+      "opened": true,
+      "observation": "The changed wording is Load the audit log in the new A5 diagram and its close-up. Restore remains the heading, and the shorter sentence fits within the frame."
+    },
+    {
+      "name": "pages/requirement-08-webkit.png",
+      "sha256": "3eb55c64a2cdcd549a87c1a9c47ae671ca9c50fd5750459d3dcf92f5ae7b93dd",
+      "opened": true,
+      "observation": "In the WebKit A4 comparison the restores are aligned vertically. The new Text row shows a blank after the colon and three blanks between words in the sentence."
+    },
+    {
+      "name": "pages/requirement-09-webkit.png",
+      "sha256": "48b1fdfce1751ee5aa9b6d9b86af730cac9264acf6ffdc41997c6b41dcf6157c",
+      "opened": true,
+      "observation": "The WebKit A5 sheet shows R1, High and Test separated from their field names. The 2.25x detail ends cleanly above the nine-space note."
+    },
+    {
+      "name": "pages/requirement-10-webkit.png",
+      "sha256": "e54c607c2c8288a75bf1dbc6436659dc0f7a0fc2dadc2f8d4f881fed5f222c0b",
+      "opened": true,
+      "observation": "The original WebKit audit shows run-together values in the lower requirement, including the four-word sentence. The three arrows and the count column remain readable."
+    },
+    {
+      "name": "pages/requirement-11-webkit.png",
+      "sha256": "c069d5fcb6ed93e7a20d7fa53e41dcc488e62dc50e12fc0214d87ea533666cc7",
+      "opened": true,
+      "observation": "The A4 corrected audit shows 17 spaces restored. The two Type values contain two words each and the long sentence remains in the lower frame."
+    },
+    {
+      "name": "pages/requirement-12-webkit.png",
+      "sha256": "20688e02d2595eb2311e0786b5b3b33687f1f2dbd6ddb10843f1dcb03ccf02d6",
+      "opened": true,
+      "observation": "On the A5 baseline the joined recoverytest and integrationtest sit beneath their bold test titles. The two arrows to Audit end above its heading."
+    },
+    {
+      "name": "pages/requirement-13-webkit.png",
+      "sha256": "ef2520009f4845bb4525ef7f2c53dc5bfb9c5cc566e59fcf25c5c2a1f771a19c",
+      "opened": true,
+      "observation": "In the narrow corrected audit, gaps appear inside both Type fields and after ID. The bottom Audit frame stays distinct from the green footer."
+    },
+    {
+      "name": "pages/requirement-14-webkit.png",
+      "sha256": "0867355c2b5ec773caff81f2c60dbe458de12929e4af70019c180b57a703259a",
+      "opened": true,
+      "observation": "The last WebKit comparison restores the four words starting with Load. Its close-up repeats that exact wording. The verifies captions and arrowheads are clear."
+    }
+  ],
+  "crops": [
+    {
+      "name": "pages/chromium-A4-gantt-before.png",
+      "sha256": "d23f5dda1e5b949bc33d70d0597f2c98e7ac8e9e485a7ce834c727691629f6ad",
+      "opened": true,
+      "observation": "Three old symbols sit outside the grid, including an open lozenge touching Signoff and a gray one obscuring 04/06."
+    },
+    {
+      "name": "pages/chromium-A4-gantt-after.png",
+      "sha256": "c4f443a6af746fe9b4f7979b94f9fab14e42d217657f99833bbecc191fb58512",
+      "opened": true,
+      "observation": "All six shapes appear beside m0 through m5, from April 7 to April 12. The dashed white m3 marker contrasts with the white sheet."
+    },
+    {
+      "name": "pages/chromium-A5-gantt-before.png",
+      "sha256": "ceb13858e936a98201cdc0d98c17959ed6c4a59e08f7b66ceb9da8f2ad880d40",
+      "opened": true,
+      "observation": "The red diamond covers letters of Signoff. The old outlined gray diamond at lower left is cut short below the date labels."
+    },
+    {
+      "name": "pages/chromium-A5-gantt-after.png",
+      "sha256": "758118c6b22ceaa2d46c16041c597bac083d93a9aacc7f48f035dc0a5d8329d6",
+      "opened": true,
+      "observation": "The red event sits on 04/08, clear of Signoff, and the last open red outline sits to the right of Mark m5. Calendar lines still cross some words."
+    },
+    {
+      "name": "pages/webkit-A4-gantt-before.png",
+      "sha256": "d23f5dda1e5b949bc33d70d0597f2c98e7ac8e9e485a7ce834c727691629f6ad",
+      "opened": true,
+      "observation": "WebKit A4 baseline shows an isolated red marker left of 04/06. A second misplaced gray marker crosses the date and the white mark touches Signoff."
+    },
+    {
+      "name": "pages/webkit-A4-gantt-after.png",
+      "sha256": "c4f443a6af746fe9b4f7979b94f9fab14e42d217657f99833bbecc191fb58512",
+      "opened": true,
+      "observation": "The new A4 schedule places a red diamond at April 8 and a dashed diamond at April 10. The Intake bar remains level across the date range."
+    },
+    {
+      "name": "pages/webkit-A5-gantt-before.png",
+      "sha256": "ceb13858e936a98201cdc0d98c17959ed6c4a59e08f7b66ceb9da8f2ad880d40",
+      "opened": true,
+      "observation": "WebKit A5 has a red lozenge behind Signoff and the lowest displaced symbol is clipped. The labels m0 to m5 remain in the chart."
+    },
+    {
+      "name": "pages/webkit-A5-gantt-after.png",
+      "sha256": "758118c6b22ceaa2d46c16041c597bac083d93a9aacc7f48f035dc0a5d8329d6",
+      "opened": true,
+      "observation": "In the WebKit narrow export Signoff is unobscured, m3 has a dotted-looking broken edge and m5 is left of the last red outline. The date text is clear."
+    },
+    {
+      "name": "pages/chromium-A4-fields-before.png",
+      "sha256": "3b3da62b39286a4ac75a02ddcfd8b82f1926d8a0a1a737f40bb845e11f6199d7",
+      "opened": true,
+      "observation": "All four labels touch their values in the old Chromium A4 detail, most visibly the joined recovery phrase."
+    },
+    {
+      "name": "pages/chromium-A4-fields-after.png",
+      "sha256": "573acd89daf1d1e1778a2192e5261df9aaa40c2f461ceca42da580d020786c83",
+      "opened": true,
+      "observation": "R1, High and Test now have leading gaps. Restore the audit log fits on the second line with room at its right."
+    },
+    {
+      "name": "pages/chromium-A4-word-before.png",
+      "sha256": "1f6284166313bb6faa7ea0459a78ef06bc8bcad47846a612a39c69f145f00bd8",
+      "opened": true,
+      "observation": "The baseline close-up shows Restoretheauditlog as one continuous run directly after the colon."
+    },
+    {
+      "name": "pages/chromium-A4-word-after.png",
+      "sha256": "5912a37416ba24319b700381757299f36c62b23d49790b6a60bff504f4af1c5c",
+      "opened": true,
+      "observation": "The isolated A4 text has visible breaks after Text and between the four words. The descender of g remains intact."
+    },
+    {
+      "name": "pages/chromium-A5-fields-before.png",
+      "sha256": "3b3da62b39286a4ac75a02ddcfd8b82f1926d8a0a1a737f40bb845e11f6199d7",
+      "opened": true,
+      "observation": "In the A5 field stack both the ID and Verification values are pressed against the punctuation."
+    },
+    {
+      "name": "pages/chromium-A5-fields-after.png",
+      "sha256": "573acd89daf1d1e1778a2192e5261df9aaa40c2f461ceca42da580d020786c83",
+      "opened": true,
+      "observation": "A5 now separates the four values from the labels and restores the spaces inside the sentence. Each row retains its baseline."
+    },
+    {
+      "name": "pages/chromium-A5-word-before.png",
+      "sha256": "1f6284166313bb6faa7ea0459a78ef06bc8bcad47846a612a39c69f145f00bd8",
+      "opened": true,
+      "observation": "In the old A5 single-line image the t following Restore abuts the preceding e with no word gap."
+    },
+    {
+      "name": "pages/chromium-A5-word-after.png",
+      "sha256": "5912a37416ba24319b700381757299f36c62b23d49790b6a60bff504f4af1c5c",
+      "opened": true,
+      "observation": "The corrected narrow export separates audit from log. Both the start of Text and the final g are visible."
+    },
+    {
+      "name": "pages/webkit-A4-fields-before.png",
+      "sha256": "30f64378d1a290bb879c48f48ca0b7704313b875ca5c96c8663a2fb983151ce6",
+      "opened": true,
+      "observation": "The WebKit A4 original has a joined Text field and a tight Risk line. The four labels themselves are intact."
+    },
+    {
+      "name": "pages/webkit-A4-fields-after.png",
+      "sha256": "99498c87e8ab87e15981fc87476e3f39f985155126fde3a88cbd4605c6852811",
+      "opened": true,
+      "observation": "WebKit A4 has clear colon gaps on all four rows after the export adjustment, including the long Verification label."
+    },
+    {
+      "name": "pages/webkit-A4-word-before.png",
+      "sha256": "85cb2a0cdd47696891529b9e2d842a8e6acfe9a9affe05612e8f1a600f04be27",
+      "opened": true,
+      "observation": "The single-line RC42 WebKit specimen joins the field label to Restore, with no gap before audit or log."
+    },
+    {
+      "name": "pages/webkit-A4-word-after.png",
+      "sha256": "8768ad251fc9f81177ec6c00b7dfd2de46655d3488c315a714036b01a4097af7",
+      "opened": true,
+      "observation": "The corrected A4 word strip has a discrete the and audit, with white space visible after the field name."
+    },
+    {
+      "name": "pages/webkit-A5-fields-before.png",
+      "sha256": "30f64378d1a290bb879c48f48ca0b7704313b875ca5c96c8663a2fb983151ce6",
+      "opened": true,
+      "observation": "The old WebKit A5 detail merges ID with R1 and both the risk and verification names with their values."
+    },
+    {
+      "name": "pages/webkit-A5-fields-after.png",
+      "sha256": "99498c87e8ab87e15981fc87476e3f39f985155126fde3a88cbd4605c6852811",
+      "opened": true,
+      "observation": "Four field-value boundaries are distinct in the new WebKit A5 specimen. The long second line stays inside the strip."
+    },
+    {
+      "name": "pages/webkit-A5-word-before.png",
+      "sha256": "85cb2a0cdd47696891529b9e2d842a8e6acfe9a9affe05612e8f1a600f04be27",
+      "opened": true,
+      "observation": "In this A5 before strip Restore and the touch as one continuous phrase, with the end of log still visible."
+    },
+    {
+      "name": "pages/webkit-A5-word-after.png",
+      "sha256": "8768ad251fc9f81177ec6c00b7dfd2de46655d3488c315a714036b01a4097af7",
+      "opened": true,
+      "observation": "The final enlarged A5 text reads Restore the audit log with breaks at every word and no loss of the last letter."
+    }
+  ]
+}
