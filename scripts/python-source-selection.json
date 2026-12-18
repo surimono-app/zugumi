@@ -1,7 +1,7 @@
 {
   "kind": "zugumi-current-source-python-selection",
   "schemaVersion": 1,
-  "version": "0.1.0-rc.42",
+  "version": "1.0.0",
   "sourceTestFiles": {
     "tests/test_acceptance_environment.py": "3fa454d05d28613ea01ddd739f233b21c7594a4ca0a718dfe4e91adda4d72c9f",
     "tests/test_archive_cleanup.py": "322df64f1245536ed482d66b2a1509d71f17fe96aeafa5aced0181cc30faf974",

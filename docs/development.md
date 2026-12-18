@@ -82,6 +82,13 @@ Separate:
 
 Some historical verification scripts are intentionally bound to an exact previous ZIP, candidate tree, or distribution hash. Use them to reproduce that historical candidate, not as generic tests against arbitrary newer source.
 
+## Reproduce 1.0.0
+
+Use the [1.0.0 acceptance procedure](v1-acceptance.md) to restore comparison
+inputs, bind both offline distributions and check the saved evidence. The
+first WebKit stage needs a fresh container. Retain the same verified output
+volume and the same frozen inputs across the browser boundary.
+
 ## Reproduce RC41
 
 Choose the exact [implementation commit](https://github.com/surimono-app/zugumi/tree/989eb600c6cd097138afe40b67ffd8bc7725125a)

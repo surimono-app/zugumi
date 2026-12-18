@@ -5,13 +5,13 @@ entries expose the same API and keep third-party rendering engines separate.
 Rendering requires a browser DOM; importing the module and using scalar helpers
 such as `paperPreset` does not.
 
-Build RC41 from its Git source. Its [acceptance record](rc41-acceptance.md)
-identifies the pinned comparison assets. The RC39 handoff archives document
-that earlier release. The SDK uses `private: true` to prevent npm publication.
+Use the 1.0.0 runtime ZIP for local browser or web-view scripts. Use an installed
+local SDK tarball for the ES module and TypeScript declarations. The package
+retains `private: true`. [Offline example](../README.md#open-a-diagram-offline) · [Release notes](releases/v1.md)
 
 ## Build an installable package
 
-From the RC41 source checkout, build with Bun 1.3.14. Installing the build
+From the 1.0.0 source checkout, build with Bun 1.3.14. Installing the build
 dependencies requires registry access or a populated Bun cache. The remaining
 commands use local files.
 
@@ -29,7 +29,7 @@ host to supply this asset.
 sdk_source="$PWD"
 consumer=$(mktemp -d)
 cd "$consumer"
-npm install --offline --ignore-scripts --no-audit --fund=false "$sdk_source/zugumi-0.1.0-rc.41.tgz"
+npm install --offline --ignore-scripts --no-audit --fund=false "$sdk_source/zugumi-1.0.0.tgz"
 cp "$sdk_source/comparison/vendor/mermaid-12.2.0.min.js" ./mermaid-12.2.0.min.js
 ```
 
@@ -207,8 +207,11 @@ scripts rather than relying on browser-specific `file:` module import rules:
 <script src="zugumi.js"></script>
 ```
 
-From a source checkout, copy the SDK files from `dist/` and the pinned
-`comparison/vendor/mermaid-12.2.0.min.js` into the same delivery directory. This entry
+In the runtime ZIP, these paths are inside `dist/`. The bundled ZIP includes
+the provider. With the host-provided ZIP, point the first script at the audited
+host copy and verify its SHA-256 against `runtime.json`. From a local build, copy
+the SDK files from `dist/` and the pinned
+`comparison/vendor/mermaid-12.2.0.min.js` into your delivery directory. This entry
 exposes `globalThis.Zugumi`. Load `beautiful-1.1.3.js` only when selecting
 the Beautiful engine. Choose one SDK entry per browser world to avoid creating
 independent instances of the same rendering coordinator.
@@ -230,7 +233,7 @@ bun run build
 python3 tests/inspect_package.py --output /tmp/zugumi-package-check
 ```
 
-The check creates a local tarball, installs its files into a temporary consumer
+The check creates a local tarball, extracts it into a temporary consumer
 directory, imports the actual public entry in Node, checks input-error behavior,
 and type-checks an API consumer with `NodeNext` and `Bundler`. It also checks that
 license/source assets are present and that development evidence is absent. It
@@ -243,11 +246,16 @@ dependency graph:
 ```sh
 bun run build
 python3 tests/inspect_bundle.py
-python3 scripts/package_runtime.py /tmp/zugumi-runtime.zip
+python3 scripts/package_runtime.py /tmp/zugumi-1.0.0-runtime.zip
+python3 scripts/package_runtime.py /tmp/zugumi-1.0.0-runtime-host.zip \
+  --host-mermaid /path/to/your/mermaid-12.2.0.min.js
 python3 -m unittest discover -s tests -p test_runtime_package.py
 ```
 
-The generated ZIP binds each included script to the build audit, includes the
-MIT license and an English offline notice page, and retains the matching
-third-party sources. The package check does not replace browser rendering,
+The first command includes the audited provider. The second checks the supplied
+provider against the pinned bytes and leaves it with the host. Both ZIPs bind
+each delivered script to the build audit and include `runtime.json`, checksums,
+the MIT license, offline notices, and matching third-party sources. Run
+`shasum -a 256 -c SHA256SUMS.txt` inside the extracted directory if available.
+Use a trusted digest of the ZIP to identify the archive itself. The package check does not replace browser rendering,
 macOS WKWebView acceptance, or physical printing checks.

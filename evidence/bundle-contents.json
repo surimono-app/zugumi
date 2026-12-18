@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb",
-      "bytes": 723285,
+      "sha256": "97665508c6cd1cd7c8667f99c2ffe919901b03b0749a81f54636a78da4e87ac5",
+      "bytes": 734531,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -68,6 +68,7 @@
         "src/engines/er-staggered-continuation-reflow.ts",
         "src/engines/er-start-bend.ts",
         "src/engines/er-width-budget.ts",
+        "src/engines/gantt-active-outline.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/gantt-milestone.ts",
         "src/engines/git-labels.ts",
@@ -81,6 +82,7 @@
         "src/engines/native-svg.ts",
         "src/engines/official.ts",
         "src/engines/presentation.ts",
+        "src/engines/requirement-fields.ts",
         "src/engines/source.ts",
         "src/engines/svg-geometry.ts",
         "src/engines/svg.ts",
@@ -171,6 +173,7 @@
         "src/native-print.ts",
         "src/native-profiles.ts",
         "src/native-radar-appearance.ts",
+        "src/native-requirement-fields.ts",
         "src/native-sankey-paint-order.ts",
         "src/native-sectionless-timeline-title.ts",
         "src/native-sequence-activation.ts",
@@ -228,8 +231,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "473ecae65206593b735b625a50efc50ddb4e3afca3a80b042d1a62e5d8b87bd4",
-      "bytes": 723020,
+      "sha256": "dd3b19632dbb86c42ac5f6dc0a15ca76d9975c8815084b22a352ed0dfa82a906",
+      "bytes": 734266,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -259,6 +262,7 @@
         "src/engines/er-staggered-continuation-reflow.ts",
         "src/engines/er-start-bend.ts",
         "src/engines/er-width-budget.ts",
+        "src/engines/gantt-active-outline.ts",
         "src/engines/gantt-labels.ts",
         "src/engines/gantt-milestone.ts",
         "src/engines/git-labels.ts",
@@ -272,6 +276,7 @@
         "src/engines/native-svg.ts",
         "src/engines/official.ts",
         "src/engines/presentation.ts",
+        "src/engines/requirement-fields.ts",
         "src/engines/source.ts",
         "src/engines/svg-geometry.ts",
         "src/engines/svg.ts",
@@ -362,6 +367,7 @@
         "src/native-print.ts",
         "src/native-profiles.ts",
         "src/native-radar-appearance.ts",
+        "src/native-requirement-fields.ts",
         "src/native-sankey-paint-order.ts",
         "src/native-sectionless-timeline-title.ts",
         "src/native-sequence-activation.ts",
@@ -439,8 +445,8 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "a9fb5a823863213f9f15f2f4ddcd523e1fe365f02036344cf415fe081dfed755",
-      "bytes": 8296,
+      "sha256": "58b0bd520cf39495c7d09fb7fc3a5fa3fdafa8b1cd299ec5e1af4ddd3498e07b",
+      "bytes": 8290,
       "buildInputs": [
         "integration/surimono/bridge.js"
       ],

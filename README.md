@@ -1,158 +1,97 @@
 # Zugumi
 
-**Paper-aware Mermaid diagrams for browsers and desktop web views.**
+Zugumi turns a Mermaid manuscript into a standalone SVG for a measured page body. A browser or embedded web view supplies fonts and measures the drawing. Your application chooses the paper, places the SVG, and handles PDF export and printing.
 
-Zugumi lays out diagrams for a real text area, such as an A4 or A5 page, while preserving the source's labels, connections, arrowheads, groups, and explicit line breaks. It returns a standalone SVG with physical dimensions, measured typography, and diagnostics that a host can use before printing.
+[1.0.0 release notes](docs/releases/v1.md) · [Browser API](docs/api.md) · [Package guide](docs/package.md) · [Diagram support](docs/compatibility.md) · [Layout recipes](docs/layout-recipes.md)
 
-The project is a **v0.1 release candidate**. It runs offline after its JavaScript assets and fonts are available. A host application does not need Node.js, Bun, a server, or a remote rendering service at runtime.
+## Open a diagram offline
 
-[Host API](docs/api.md) · [Layout recipes](docs/layout-recipes.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC42 changes](docs/releases/rc42.md)
+If you have `zugumi-1.0.0-runtime.zip`, extract it into a local directory and save the following as `index.html` beside its `dist/` folder. Open the page in a browser. The classic scripts use local files and require no server or build tool.
 
-**RC42** gives short arrows more room in eligible `block-beta` grids and
-preserves milestone geometry and class-field spaces in selected standalone SVGs.
-It also adds clearance around selected architecture labels and ER captions.
-[Install RC42 and compare your output](docs/releases/rc42.md#install-or-upgrade)
-or [inspect the A4 and A5 drawings](evidence/rc42/README.md).
+```html
+<!doctype html>
+<meta charset="utf-8">
+<title>Zugumi A5 diagram</title>
+<script src="./dist/mermaid-12.2.0.min.js"></script>
+<script src="./dist/zugumi.js"></script>
+<p id="status" role="status"></p>
+<img id="diagram" hidden alt="Draft, review, and print flowchart">
+<script>
+  (async () => {
+    const status = document.getElementById("status");
+    try {
+      const latin = ["Arial", "Liberation Sans", "Helvetica"];
+      const result = await Zugumi.renderDiagram({
+        source: "flowchart LR\nA[Draft] --> B[Review] --> C[Print]",
+        mermaid: globalThis.mermaid,
+        engine: "print",
+        mode: "proof",
+        theme: {
+          ...Zugumi.builtinThemes.aizuri,
+          fonts: { node: latin, edge: latin, group: latin },
+        },
+        paper: Zugumi.paperPreset("A5", 15, 1),
+        allowFontFallback: true,
+      });
+      const codes = new Set(result.diagnostics.map((item) => item.code));
+      if (!result.ok || !result.fits) {
+        status.textContent = ["No fitting proof.", ...codes].join(" ");
+        return;
+      }
+      const image = document.getElementById("diagram");
+      const url = URL.createObjectURL(new Blob([result.svg], { type: "image/svg+xml" }));
+      image.onload = () => {
+        URL.revokeObjectURL(url);
+        image.hidden = false;
+        const notes = ["Diagram fits the requested body."];
+        if (codes.delete("font.substitution")) {
+          notes.push("A fallback font was used. Check the labels before printing.");
+        }
+        status.textContent = [...notes, ...codes].join(" ");
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        status.textContent = "The browser could not display the SVG.";
+      };
+      image.src = url;
+    } catch (error) {
+      status.textContent = String(error);
+    }
+  })();
+</script>
+```
 
-## What it does
+If you have `zugumi-1.0.0-runtime-host.zip`, change the first script path to point to the host's exact Mermaid 12.2.0 file. Compare its SHA-256 with the archive's `runtime.json`. With either archive, keep the offline notices and corresponding source when redistributing. Use the [module and local tarball guide](docs/package.md) for an ES module or TypeScript consumer. The npm package remains private.
 
-- Measures the selected fonts in the browser and uses their actual dimensions for layout.
-- Fits and folds flowcharts into the available width and height. The default folded reading order returns to the start of each new row or column.
-- Handles flowcharts, UML, ER, C4, architecture, planning, and several quantitative diagram families through a pinned Mermaid adapter.
-- Compares a bounded set of layouts, preserving authored semantics and reporting remaining limitations.
-- Exports SVG with searchable text, local marker references, and dimensions in points.
-- Separates strict proof requests from explicitly permitted viewing substitutions.
-- Lets the host keep control of fonts, page margins, placement scale, pagination, and printing.
+If the page reports an engine error or cannot find the renderer, check both script paths and load them in the same page or web-view world. A module consumer should follow the [local HTTP example](docs/package.md#render-save-and-print-from-the-installed-es-module).
 
-`ok: true` means that the implemented acceptance checks passed for the returned result. It does not guarantee that every possible label collision has been eliminated. Check `diagnostics`, `fits`, the final measurements, and the visual result. See [current limitations](docs/compatibility.md#current-limitations).
+The example needs one of the listed Latin fonts. Its status line groups repeated warnings. The full `result.diagnostics` array records each affected role. For a Japanese manuscript use suitable local fonts as described in the [font guide](docs/api.md#fonts). SVG output refers to fonts by name. Have the resolved fonts available in the application that opens or prints the file.
 
-## Build and try it
+## Give the renderer the page body
 
-The development toolchain is pinned to **Bun 1.3.14**. The first install needs registry access or a populated local package cache.
+The paper preset takes a portrait sheet, a margin in millimeters on each edge and a planned scale. At scale 1 with 15 mm margins:
 
-The public repository contains the complete source, fixtures, pinned assets, licenses, and contributor tooling. Its initial import corresponds to the MIT-amended RC28 source at local commit `b3b91103c94f130c2408a3a75c9ea3d0aa958b7d`. The recovered development history and large historical rendering evidence remain available in the separate full-history handoff. The public Git history starts with this source import; the separate recovered history has different commit identifiers.
+| Sheet | Usable body |
+| --- | --- |
+| A4, 210 × 297 mm | 180 × 267 mm |
+| A5, 148 × 210 mm | 118 × 180 mm |
+
+For custom sizes, pass the usable `widthPt` and `heightPt`, in points, and `plannedScale`. On success, use the complete `svg`, check `fits`, and read `diagnostics` and `placement.after` before placing the drawing. If the result fails, retain the original source and show the diagnostic. Exporting a fitting result can still leave a local visual collision. Reopen the saved SVG at the intended size and check the final host output after scaling or pagination. [Paper and placement](docs/api.md#paper-and-physical-dimensions) · [Proof and viewing policies](docs/api.md#proof-and-viewing-policies)
+
+## Build from local source
+
+Use the 1.0.0 source checkout and Bun 1.3.14. Provision the locked dependencies or a populated Bun cache before an offline build.
 
 ```sh
-git clone https://github.com/surimono-app/zugumi.git
-cd zugumi
 bun install --frozen-lockfile
 bun run check
 bun run build
 ```
 
-Open [examples/browser.html](examples/browser.html) directly in a browser after building for an English playground. Edit Mermaid source, choose A4 or A5, compare engines and themes, inspect physical dimensions and diagnostics, and save the exact manuscript or an accepted standalone SVG. It uses installed Latin or Japanese fonts, works offline, and distinguishes strict proof checks from viewing with permitted style differences. Editing any input invalidates the previous download.
+Open [examples/browser.html](examples/browser.html) after building to choose A4 or A5 and render, inspect or save a diagram. The [package guide](docs/package.md#check-the-package-as-a-recipient) explains how to create both runtime ZIP variants. The core supports the `print` and `mermaid` engines with Mermaid 12.2.0. Load the optional Beautiful Mermaid 1.1.3 script only for the `beautiful` flowchart engine.
 
-The larger [comparison workbench](comparison/index.html) compares A4 and A5 side by side and exposes more layout settings. Its UI and historical example books currently use Japanese. Its bundled Japanese preview fonts work without installing a Japanese system font.
+## Evidence and licensing
 
-The generated `dist/` directory is excluded from Git. Build it before opening the workbench or using the browser API. The build creates the core renderer, optional Beautiful adapter, Surimono bridge, and TypeScript declarations. See [package usage](docs/package.md) for the ESM entry and installable package archive; no npm registry publication is implied.
+See [the architecture](docs/architecture.md), [development checks](docs/development.md), the [1.0.0 acceptance procedure](docs/v1-acceptance.md) and [remaining limitations](docs/next-steps.md). The [RC42 evidence index](evidence/rc42/README.md) documents the earlier release and its own A4/A5 proof books. Each browser, native web view, PDF path and physical print needs its own checks.
 
-## Embed a diagram
-
-Load the pinned Mermaid bundle and Zugumi in the same browser document or web-view world:
-
-```html
-<script src="comparison/vendor/mermaid-12.2.0.min.js"></script>
-<script src="dist/zugumi.js"></script>
-<div id="diagram"></div>
-```
-
-```js
-const fontFamilies = ["Arial", "Liberation Sans", "Helvetica"];
-const result = await Zugumi.renderDiagram({
-  source: "flowchart LR\nA[Draft] --> B{Review}\nB -->|Accepted| C[Print]\nB -.->|Revise| A",
-  mermaid: globalThis.mermaid,
-  engine: "print",
-  mode: "proof",
-  theme: {
-    ...Zugumi.builtinThemes.aizuri,
-    fonts: {
-      node: fontFamilies,
-      edge: fontFamilies,
-      group: fontFamilies,
-    },
-  },
-  paper: Zugumi.paperPreset("A5", 15, 1),
-  paperFold: "auto",
-  allowFontFallback: true,
-});
-
-if (result.ok && result.fits) {
-  const parsed = new DOMParser().parseFromString(result.svg, "image/svg+xml");
-  document.getElementById("diagram").replaceChildren(
-    document.importNode(parsed.documentElement, true),
-  );
-  console.log(result.fits, result.placement.after, result.diagnostics);
-} else {
-  document.getElementById("diagram").replaceChildren();
-  console.error(result.diagnostics);
-}
-```
-
-The example uses an installed Latin font from its explicit candidate list. For Japanese content, use the built-in Japanese font candidates or register an appropriate font with `registerDiagramFont`. Font availability and glyph coverage are checked; supplying a font name does not install that font. See [font handling](docs/api.md#fonts).
-
-### Three rendering engines
-
-| `engine` | Behavior | Required assets |
-| --- | --- | --- |
-| `print` | Paper-aware flowchart layout and diagram-specific improvements | `zugumi.js` and an injected Mermaid 12.2.0 instance |
-| `mermaid` | The pinned official layout as a reference, with Zugumi's output checks | `zugumi.js` and an injected Mermaid 12.2.0 instance |
-| `beautiful` | Checked flowchart subset through Beautiful Mermaid 1.1.3 | `zugumi.js` and `beautiful-1.1.3.js` |
-
-The adapters do not implement interchangeable coverage of all Mermaid syntax. [The support guide](docs/compatibility.md) describes the supported declarations, rejected constructs, and explicit fallback policy.
-
-## Keep layout preferences with a manuscript
-
-Zugumi reads optional Mermaid comments in the preamble. Ordinary Mermaid treats them as comments.
-
-```mermaid
-flowchart LR
-  %% zugumi: fold=auto style=return fit=auto
-  %% zugumi: [width<=125mm] lanes=3
-  A[Requirements] --> B[Design] --> C[Implement]
-  C --> D[Test] --> E[Review] --> F[Release]
-```
-
-Explicit host options take precedence over manuscript options. Page dimensions, font loading, and the final print scale remain under host control. [Manuscript option reference](docs/api.md#manuscript-options)
-
-## Development and evidence
-
-[CONTRIBUTING.md](CONTRIBUTING.md) describes the change and review workflow. [The development guide](docs/development.md) separates fast source checks, browser regressions, printed PDFs, and actual macOS or printer acceptance.
-
-The source repository retains the development fixtures and license sources. The RC27 baseline includes 26 supported declaration families and 360 engineering manuscripts. Historical acceptance reports, original design documents, and large rendered artifacts remain in the full-history handoff. These earlier records describe their own releases only; they are not a claim that later source changes reran those checks.
-
-The [RC42 evidence index](evidence/rc42/README.md) links the browser comparisons,
-A4 and A5 proof books, individual page observations and SDK package check.
-See the [RC41 release guide](docs/releases/rc41.md) for the earlier Journey and
-class changes and its [90-stage acceptance record](docs/rc41-acceptance.md).
-
-See the [current-source Python gate](docs/python-source-checks.md), [continuation guide](docs/public-handoff.md),
-[next implementation work](docs/next-steps.md) and the [RC39 baseline](docs/releases/rc39.md).
-Earlier [RC38](docs/releases/rc38.md), [RC37](docs/releases/rc37.md), [RC36](docs/releases/rc36.md), [RC35](docs/releases/rc35.md), [RC34](docs/releases/rc34.md), [RC33](docs/releases/rc33.md), [RC32](docs/releases/rc32.md), [RC31](docs/releases/rc31.md), [RC30](docs/releases/rc30.md), [RC29](docs/releases/rc29.md), and [RC28](docs/releases/rc28.md) records remain specific to their own releases.
-
-Maintained guides and new contributions use English. Japanese layout fixtures remain in the source repository. Original Japanese design and release records remain unchanged in the historical handoff.
-
-<a id="開発キットを検証する"></a>
-
-The fast `bun run check` suite uses the source checkout. The complete Python historical acceptance suite reads immutable SVG, PDF, and measurement records from earlier release kits and therefore requires the full-history handoff. Do not interpret missing archive inputs as new rendering failures.
-
-### Verify an archived development kit
-
-Historical source ZIPs carry a file manifest and patch provenance. From the extracted `zugumi` directory, run:
-
-```sh
-python3 scripts/check_archive.py /path/to/zugumi-0.1.0-rc.27.zip
-```
-
-The optional `--baseline-repo`, `--previous-candidate`, and `--rebuild` checks require the matching historical inputs and pinned toolchain. [Archive verification details](docs/development.md#historical-archives)
-
-## Surimono integration
-
-Zugumi was developed for [Surimono](https://github.com/phyten/surimono), but the browser renderer is independent of the host application. The optional bridge accepts the host's measured content area and preserves the complete source diagram while the host paginates it. Font size and page margins remain configurable through the theme and paper contract. [Integration responsibilities](docs/api.md#host-integration) · [Pinned Surimono integration](integration/surimono/README.md) · [macOS acceptance procedure](integration/macos/README.md)
-
-## License
-
-Original Zugumi code is licensed under the **[MIT License](LICENSE)**. It permits commercial use, modification, and redistribution, including use in proprietary applications. Include the copyright notice and permission notice in copies or substantial portions of the software.
-
-Bundled third-party software and fonts keep their own licenses. In particular, the Mermaid and Beautiful distributions include ELK/elkjs and EMF components with EPL source-availability obligations. Preserve the relevant notices and corresponding sources when distributing those assets. [Third-party notices](THIRD-PARTY-NOTICES.md) · [Distribution guide](docs/licensing.md)
-
-The initial RC28 handoff used 0BSD. The [MIT amendment](docs/releases/rc28-mit.md) changes the current source and new packages; earlier delivered versions and their verification records retain their original contents.
+Zugumi's original code is available under [MIT](LICENSE). Preserve the copyright and permission notices, and keep the notices and corresponding sources for any third-party engines and fonts you distribute. [Distribution guide](docs/licensing.md)
