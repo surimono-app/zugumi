@@ -1,8 +1,0 @@
-sequenceDiagram
-participant P1 as 認証基盤
-participant P2 as 注文受付
-participant P3 as 在庫管理
-activate P2
-P1->>P3: InventoryTransactionReady
-P3-->>P1: InventoryTransactionResult
-deactivate P2
