@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Zugumi A5 diagram</title>
+<script src="./dist/mermaid-12.2.0.min.js"></script>
+<script src="./dist/zugumi.js"></script>
+<p id="status" role="status"></p>
+<img id="diagram" hidden alt="Draft, review, and print flowchart">
+<script>
+  (async () => {
+    const status = document.getElementById("status");
+    try {
+      const latin = ["Arial", "Liberation Sans", "Helvetica"];
+      const result = await Zugumi.renderDiagram({
+        source: "flowchart LR\nA[Draft] --> B[Review] --> C[Print]",
+        mermaid: globalThis.mermaid,
+        engine: "print",
+        mode: "proof",
+        theme: {
+          ...Zugumi.builtinThemes.aizuri,
+          fonts: { node: latin, edge: latin, group: latin },
+        },
+        paper: Zugumi.paperPreset("A5", 15, 1),
+        allowFontFallback: true,
+      });
+      const codes = new Set(result.diagnostics.map((item) => item.code));
+      if (!result.ok || !result.fits) {
+        status.textContent = ["No fitting proof.", ...codes].join(" ");
+        return;
+      }
+      const image = document.getElementById("diagram");
+      const url = URL.createObjectURL(new Blob([result.svg], { type: "image/svg+xml" }));
+      image.onload = () => {
+        URL.revokeObjectURL(url);
+        image.hidden = false;
+        const notes = ["Diagram fits the requested body."];
+        if (codes.delete("font.substitution")) {
+          notes.push("A fallback font was used. Check the labels before printing.");
+        }
+        status.textContent = [...notes, ...codes].join(" ");
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        status.textContent = "The browser could not display the SVG.";
+      };
+      image.src = url;
+    } catch (error) {
+      status.textContent = String(error);
+    }
+  })();
+</script>

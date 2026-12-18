@@ -1,7 +1,0 @@
-C4Dynamic
-  Container(shop, "店舗画面", "Web", "請求額を表示")
-  Container(api, "請求API", "Rails", "照会を受理")
-  ContainerDb(db, "請求台帳", "SQL", "請求額を保持")
-  Rel(shop, api, "請求を照会")
-  Rel(api, db, "残高を取得")
-  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")

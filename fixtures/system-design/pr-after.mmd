@@ -1,5 +1,0 @@
-flowchart TB
-  req[購入を受付] --> tx[注文と通知予定を保存]
-  tx --> reply[購入完了を返す]
-  tx -. 受け渡し .-> poll[通知予定を取得]
-  poll --> send[発送を依頼] --> mark[完了を記録]

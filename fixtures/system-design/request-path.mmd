@@ -1,7 +1,0 @@
-flowchart TB
-client[購入画面] --> edge[受付]
-edge --> order[注文API]
-order --> save[注文と通知予定を保存]
-save --> done[受付完了]
-save -. 通知予定を取得 .-> worker[配送ワーカー]
-worker --> notify[発送通知]
