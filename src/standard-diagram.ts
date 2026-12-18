@@ -61,7 +61,7 @@ import { canvasMeasure } from "./layout/measure";
 import { readManuscriptOptions } from "./manuscript-options";
 import { clearArchitectureDownLabel } from "./native-architecture-label-clearance";
 import { repairNativeBlockGrid } from "./native-block-dom";
-import type { BlockGrid } from "./native-block-grid";
+import { type BlockGrid, sameBlockTextSize } from "./native-block-grid";
 import {
   auditChartLabels,
   prepareChartSource,
@@ -1407,7 +1407,10 @@ export async function drawStandardDiagram(
                 if (
                   blockApplied &&
                   trial.placement?.scale === 1 &&
-                  trial.smallestTextPt === chosen.smallestTextPt &&
+                  sameBlockTextSize(
+                    chosen.smallestTextPt,
+                    trial.smallestTextPt,
+                  ) &&
                   trial.geometry &&
                   trial.geometry.textCount === stockBlockGrid.nodes.length &&
                   trial.geometry.textKey === chosen.geometry.textKey &&

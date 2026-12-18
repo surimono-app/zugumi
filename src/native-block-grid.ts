@@ -334,3 +334,16 @@ export function planBlockGrid(
     return { status: "unsupported", reason: edges };
   return { status: "candidate", boxes: moved, edges, viewBox };
 }
+
+// Recomputing the viewBox can move a measurement by one representable
+// step. Compare unrounded, positive point sizes without a fixed tolerance.
+export function sameBlockTextSize(chosen: number, trial: number | undefined) {
+  return (
+    trial !== undefined &&
+    Number.isFinite(chosen) &&
+    Number.isFinite(trial) &&
+    chosen > 0 &&
+    trial > 0 &&
+    Math.abs(chosen - trial) <= Number.EPSILON * Math.min(chosen, trial)
+  );
+}

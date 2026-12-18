@@ -4,6 +4,7 @@ import {
   type BlockBox,
   parseBlockGrid,
   planBlockGrid,
+  sameBlockTextSize,
 } from "../src/native-block-grid";
 
 const paper = { width: 446, height: 680 };
@@ -343,4 +344,29 @@ test("distinguishes third-node intersections from route crossings", () => {
     status: "unsupported",
     reason: "Connectors intersect or lack clearance",
   });
+});
+
+// At DPR 1, WebKit gives the A5 batch fanout two adjacent representations
+// of nine points when the viewBox grows to make room for the arrow shafts.
+test("the WebKit block trial keeps a measured nine-point label", () => {
+  expect(sameBlockTextSize(9, 9.000000000000002)).toBe(true);
+  expect(sameBlockTextSize(9, 8.999999999999998)).toBe(true);
+  expect(sameBlockTextSize(9, 9)).toBe(true);
+});
+
+test("the block trial rejects a different or unmeasured type size", () => {
+  for (const trial of [
+    9.000000000000004,
+    8.999999999999996,
+    8.999,
+    10,
+    0,
+    -9,
+    Number.NaN,
+    Infinity,
+    undefined,
+  ])
+    expect(sameBlockTextSize(9, trial)).toBe(false);
+  expect(sameBlockTextSize(Infinity, Infinity)).toBe(false);
+  expect(sameBlockTextSize(0, 0)).toBe(false);
 });
