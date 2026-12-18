@@ -107,6 +107,7 @@ import {
   spaceGanttTicks,
   timelineCandidate,
 } from "./native-profiles";
+import type { RequirementFields } from "./native-requirement-fields";
 import { independentTimelineHeadPaint } from "./native-sectionless-timeline-title";
 import {
   preserveSequenceFragmentText,
@@ -424,6 +425,7 @@ export async function drawStandardDiagram(
   stockBlockGrid: BlockGrid | null = null,
   portableGanttMilestones = false,
   allowErStartBend = false,
+  requirementFields: RequirementFields | null = null,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -984,6 +986,14 @@ export async function drawStandardDiagram(
               measureNative: !!print,
               portableGanttMilestones,
               activeMilestoneAccent,
+              requirementFields:
+                type === "requirementDiagram" &&
+                print &&
+                orientation === "preserve" &&
+                fit !== "fixed" &&
+                paddingPx === undefined
+                  ? requirementFields
+                  : null,
               portableTimelineBaseline:
                 !!print &&
                 type === "timeline" &&

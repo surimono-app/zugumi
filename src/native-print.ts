@@ -15,6 +15,7 @@ import type {
   NativeOrientationStatus,
 } from "./native-orientation";
 import { applyStockRadarAppearance } from "./native-radar-appearance";
+import { stockRequirementFields } from "./native-requirement-fields";
 import { applyStockSankeyPaintOrder } from "./native-sankey-paint-order";
 import {
   readStockSectionlessTimeline,
@@ -207,6 +208,14 @@ async function renderNativePrint(
   let fonts = resolved.value.fonts;
   diagnostics.push(...resolved.value.diagnostics);
   const auto = engine === "print" && options.paperFit !== "fixed";
+  const requirementFields = stockRequirementFields(
+    options,
+    originalSource,
+    paper,
+    theme,
+    auto && mode === "proof",
+    engine,
+  );
   const classFieldSpaces = canPreserveReflowedClassSpaces(
     options,
     originalSource,
@@ -373,6 +382,7 @@ async function renderNativePrint(
       stockBlockGrid,
       portableGanttMilestones,
       allowErStartBend,
+      requirementFields,
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(

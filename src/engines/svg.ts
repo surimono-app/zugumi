@@ -1,3 +1,4 @@
+import type { RequirementFields } from "../native-requirement-fields";
 import {
   ClassFieldPairs,
   conflictingClassWhitespace,
@@ -19,6 +20,7 @@ import {
   resolveTimelineMarker,
   useJourneySvgLabels,
 } from "./native-svg";
+import { serializeRequirementFields } from "./requirement-fields";
 import {
   captureGeometry,
   cssGeometry,
@@ -202,6 +204,7 @@ export interface NormalizeOptions {
   measureNative?: boolean;
   portableTimelineBaseline?: boolean;
   collectClassFieldSpaces?: boolean;
+  requirementFields?: RequirementFields | null;
   portableGanttMilestones?: boolean;
   activeMilestoneAccent?: string;
   configure?: (svg: SVGSVGElement, classFields?: ClassFieldPairs) => void;
@@ -473,7 +476,10 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
                 }
               : undefined,
           )
-        : new XMLSerializer().serializeToString(svg),
+        : options.nativeType === "requirementDiagram" &&
+            options.requirementFields
+          ? serializeRequirementFields(svg, options.requirementFields)
+          : new XMLSerializer().serializeToString(svg),
       viewBox: box,
     };
   } finally {
