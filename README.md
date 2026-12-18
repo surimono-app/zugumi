@@ -1,97 +1,107 @@
-# Zugumi
+# Immutable raw evidence archive
 
-Zugumi turns a Mermaid manuscript into a standalone SVG for a measured page body. A browser or embedded web view supplies fonts and measures the drawing. Your application chooses the paper, places the SVG, and handles PDF export and printing.
+This format preserves named evidence files, their original bytes and empty
+directories. It is separate from the RC39 Site archive and from the compact
+current Site assets. It does not implement Site routes or MIME responses.
+Successful packing or restoration does **not** establish release acceptance.
+Only archive the final successful acceptance, source checks, review PDFs/PNGs
+and completed visual receipt after their own gates have passed.
 
-[1.0.0 release notes](docs/releases/v1.md) · [Browser API](docs/api.md) · [Package guide](docs/package.md) · [Diagram support](docs/compatibility.md) · [Layout recipes](docs/layout-recipes.md)
+The tools require Python 3.10 or later and the standard library. They make no
+network requests, read no credentials and execute no archived code. Download
+the committed objects separately when restoring from an immutable public Git
+location, then run the reviewed `restore.py` against those local files.
 
-## Open a diagram offline
+## Create once after acceptance
 
-If you have `zugumi-1.0.0-runtime.zip`, extract it into a local directory and save the following as `index.html` beside its `dist/` folder. Open the page in a browser. The classic scripts use local files and require no server or build tool.
-
-```html
-<!doctype html>
-<meta charset="utf-8">
-<title>Zugumi A5 diagram</title>
-<script src="./dist/mermaid-12.2.0.min.js"></script>
-<script src="./dist/zugumi.js"></script>
-<p id="status" role="status"></p>
-<img id="diagram" hidden alt="Draft, review, and print flowchart">
-<script>
-  (async () => {
-    const status = document.getElementById("status");
-    try {
-      const latin = ["Arial", "Liberation Sans", "Helvetica"];
-      const result = await Zugumi.renderDiagram({
-        source: "flowchart LR\nA[Draft] --> B[Review] --> C[Print]",
-        mermaid: globalThis.mermaid,
-        engine: "print",
-        mode: "proof",
-        theme: {
-          ...Zugumi.builtinThemes.aizuri,
-          fonts: { node: latin, edge: latin, group: latin },
-        },
-        paper: Zugumi.paperPreset("A5", 15, 1),
-        allowFontFallback: true,
-      });
-      const codes = new Set(result.diagnostics.map((item) => item.code));
-      if (!result.ok || !result.fits) {
-        status.textContent = ["No fitting proof.", ...codes].join(" ");
-        return;
-      }
-      const image = document.getElementById("diagram");
-      const url = URL.createObjectURL(new Blob([result.svg], { type: "image/svg+xml" }));
-      image.onload = () => {
-        URL.revokeObjectURL(url);
-        image.hidden = false;
-        const notes = ["Diagram fits the requested body."];
-        if (codes.delete("font.substitution")) {
-          notes.push("A fallback font was used. Check the labels before printing.");
-        }
-        status.textContent = [...notes, ...codes].join(" ");
-      };
-      image.onerror = () => {
-        URL.revokeObjectURL(url);
-        status.textContent = "The browser could not display the SVG.";
-      };
-      image.src = url;
-    } catch (error) {
-      status.textContent = String(error);
-    }
-  })();
-</script>
-```
-
-If you have `zugumi-1.0.0-runtime-host.zip`, change the first script path to point to the host's exact Mermaid 12.2.0 file. Compare its SHA-256 with the archive's `runtime.json`. With either archive, keep the offline notices and corresponding source when redistributing. Use the [module and local tarball guide](docs/package.md) for an ES module or TypeScript consumer. The npm package remains private.
-
-If the page reports an engine error or cannot find the renderer, check both script paths and load them in the same page or web-view world. A module consumer should follow the [local HTTP example](docs/package.md#render-save-and-print-from-the-installed-es-module).
-
-The example needs one of the listed Latin fonts. Its status line groups repeated warnings. The full `result.diagnostics` array records each affected role. For a Japanese manuscript use suitable local fonts as described in the [font guide](docs/api.md#fonts). SVG output refers to fonts by name. Have the resolved fonts available in the application that opens or prints the file.
-
-## Give the renderer the page body
-
-The paper preset takes a portrait sheet, a margin in millimeters on each edge and a planned scale. At scale 1 with 15 mm margins:
-
-| Sheet | Usable body |
-| --- | --- |
-| A4, 210 × 297 mm | 180 × 267 mm |
-| A5, 148 × 210 mm | 118 × 180 mm |
-
-For custom sizes, pass the usable `widthPt` and `heightPt`, in points, and `plannedScale`. On success, use the complete `svg`, check `fits`, and read `diagnostics` and `placement.after` before placing the drawing. If the result fails, retain the original source and show the diagnostic. Exporting a fitting result can still leave a local visual collision. Reopen the saved SVG at the intended size and check the final host output after scaling or pagination. [Paper and placement](docs/api.md#paper-and-physical-dimensions) · [Proof and viewing policies](docs/api.md#proof-and-viewing-policies)
-
-## Build from local source
-
-Use the 1.0.0 source checkout and Bun 1.3.14. Provision the locked dependencies or a populated Bun cache before an offline build.
+Use a new directory outside every input. A named input may be a directory or an
+individual file. The namespace becomes its exact relative restoration path.
 
 ```sh
-bun install --frozen-lockfile
-bun run check
-bun run build
+python pack.py \
+  --input acceptance-rc40-v2=/absolute/results/acceptance-rc40-v2 \
+  --input source-gates-v2=/absolute/results/source-gates-v2 \
+  --input review-rc40=/absolute/results/review-rc40 \
+  --input visual/proof-visual-review.json=/absolute/results/proof-visual-review.json \
+  --provenance /absolute/results/raw-archive-provenance.json \
+  --output /absolute/results/raw-archive
 ```
 
-Open [examples/browser.html](examples/browser.html) after building to choose A4 or A5 and render, inspect or save a diagram. The [package guide](docs/package.md#check-the-package-as-a-recipient) explains how to create both runtime ZIP variants. The core supports the `print` and `mermaid` engines with Mermaid 12.2.0. Load the optional Beautiful Mermaid 1.1.3 script only for the `beautiful` flowchart engine.
+Provenance is an optional JSON object. Record the tested source commit and the
+actual acceptance/report/visual-receipt hashes there. The helper preserves that
+data; the release owner remains responsible for its truth. The publication
+commit cannot be embedded in its own hashed files. Record the final immutable
+public URL and the manifest/publication hashes externally after publication.
 
-## Evidence and licensing
+Generation checks that the source files and directory inventory remain
+unchanged, decodes every segment and compares its bytes with the originals.
+It leaves a failure output in place for diagnosis and refuses to overwrite it.
+No timestamps, absolute input paths or filesystem permissions are serialized.
+The same inputs, provenance, pack limit and compression implementation produce
+the same archive objects. Original file contents and paths are preserved;
+modification times and permission bits are outside this format.
 
-See [the architecture](docs/architecture.md), [development checks](docs/development.md), the [1.0.0 acceptance procedure](docs/v1-acceptance.md) and [remaining limitations](docs/next-steps.md). The [RC42 evidence index](evidence/rc42/README.md) documents the earlier release and its own A4/A5 proof books. Each browser, native web view, PDF path and physical print needs its own checks.
+## Structure and identity
 
-Zugumi's original code is available under [MIT](LICENSE). Preserve the copyright and permission notices, and keep the notices and corresponding sources for any third-party engines and fonts you distribute. [Distribution guide](docs/licensing.md)
+- `manifest.json` has kind `zugumi-raw-evidence-segment-archive`, schema 1. It
+  identifies every pack and compressed file-index shard, total original bytes,
+  the directory inventory and supplied provenance.
+- `indexes/files-NNNN.json.gz` lists each original path, byte size, SHA-256,
+  Git blob SHA-1 and ordered segments. Index shards decode to at most 1 MiB.
+- `packs/pack-NNNN.bin` concatenates encoded segments and is at most
+  **4,194,245 bytes**. A file larger than that limit is split into independent
+  pieces. Each piece uses deterministic gzip only when smaller than its original
+  bytes; otherwise it uses identity encoding. Every piece has its own decoded
+  size and SHA-256. Empty files have no segments and retain their empty hashes.
+- All packs and index objects have their exact size, SHA-256 and Git blob SHA-1
+  in the manifest. Segments must cover their packs exactly, without overlap,
+  gaps or unused bytes. Extra pack/index files are rejected.
+- `restore.py` and this README are included for independent local recovery.
+  `build-receipt.json` records the real packing checks; it explicitly does not
+  claim release acceptance. `publication.json` supplies all upload-object
+  identities except its own, whose hash belongs in the external publication
+  record.
+
+Do not concatenate a segment's compressed bytes and then decompress the whole
+file. Decode each declared segment independently and append the decoded bytes
+in order, as the restorer does. Both segment and complete-file hashes are
+verified. Gzip trailers, excessive decoded output and trailing/extra gzip
+members are rejected.
+
+## Verify and restore with complete readback
+
+```sh
+python restore.py --archive /absolute/downloaded/raw-archive \
+  --manifest-sha256 EXPECTED_MANIFEST_SHA256 \
+  --output /absolute/results/raw-roundtrip \
+  --compare acceptance-rc40-v2=/absolute/results/acceptance-rc40-v2 \
+  --compare source-gates-v2=/absolute/results/source-gates-v2 \
+  --compare review-rc40=/absolute/results/review-rc40 \
+  --compare visual/proof-visual-review.json=/absolute/results/proof-visual-review.json \
+  --receipt /absolute/results/raw-roundtrip.json
+```
+
+Omit `--compare` when the originals are unavailable. Omit `--output` for a
+read-only integrity check; that result reports zero restored-file readbacks.
+A real roundtrip uses `--output`, writes every file exclusively into a fresh
+disjoint directory, then rereads every restored file and its exact inventory.
+The receipt must be outside the archive, restored tree and compared originals. A failed operation
+does not write a successful receipt. Empty directories and zero-byte files are
+included. Source/archive symlinks, absolute paths, parent traversal and malformed
+JSON indexes are rejected.
+
+The manifest hash must come from the trusted publication record when checking
+downloaded objects. Hashes inside an untrusted replacement manifest alone do
+not establish the intended archive identity. This tool makes no claim about
+remote HTTP status, response ranges, MIME behavior or deployed Site capacity.
+
+## Local focused tests
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s . -p test_archive.py -v
+```
+
+The tests use small temporary inputs and an intentionally smaller pack budget.
+They exercise multi-segment files, binary and compressible text, Unicode paths,
+empty files/directories, deterministic output, corruption, unsafe paths and
+protection against overwriting existing input or output.
