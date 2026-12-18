@@ -36,8 +36,8 @@
   },
   "files": {
     "zugumi.js": {
-      "sha256": "06d91b3c83ec520b7f83be7b7005380bf525257a6ee728ca48a1a71f8237825e",
-      "bytes": 692805,
+      "sha256": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb",
+      "bytes": 723285,
       "buildInputs": [
         "src/array-validation.ts",
         "src/browser.ts",
@@ -66,8 +66,10 @@
         "src/engines/er-reflow.ts",
         "src/engines/er-staggered-branch-reflow.ts",
         "src/engines/er-staggered-continuation-reflow.ts",
+        "src/engines/er-start-bend.ts",
         "src/engines/er-width-budget.ts",
         "src/engines/gantt-labels.ts",
+        "src/engines/gantt-milestone.ts",
         "src/engines/git-labels.ts",
         "src/engines/html-label.ts",
         "src/engines/index.ts",
@@ -134,7 +136,12 @@
         "src/layout/types.ts",
         "src/manuscript-options.ts",
         "src/native-architecture-label-clearance.ts",
+        "src/native-block-dom.ts",
+        "src/native-block-grid-source.ts",
+        "src/native-block-grid.ts",
+        "src/native-block-provider.ts",
         "src/native-chart-profiles.ts",
+        "src/native-class-field-space.ts",
         "src/native-class-padding.ts",
         "src/native-class-title.ts",
         "src/native-class-whole-words.ts",
@@ -151,6 +158,7 @@
         "src/native-er-single-table.ts",
         "src/native-er-staggered-branch.ts",
         "src/native-er-staggered-continuation.ts",
+        "src/native-er-start-bend.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er-width-budget.ts",
@@ -220,8 +228,8 @@
       "npmPackages": []
     },
     "index.js": {
-      "sha256": "96ba9b87e702c5bdad5556e06681a75734f468892987ffdd4e21353ba69ee40d",
-      "bytes": 692540,
+      "sha256": "473ecae65206593b735b625a50efc50ddb4e3afca3a80b042d1a62e5d8b87bd4",
+      "bytes": 723020,
       "buildInputs": [
         "src/array-validation.ts",
         "src/c4-authored-captions.ts",
@@ -249,8 +257,10 @@
         "src/engines/er-reflow.ts",
         "src/engines/er-staggered-branch-reflow.ts",
         "src/engines/er-staggered-continuation-reflow.ts",
+        "src/engines/er-start-bend.ts",
         "src/engines/er-width-budget.ts",
         "src/engines/gantt-labels.ts",
+        "src/engines/gantt-milestone.ts",
         "src/engines/git-labels.ts",
         "src/engines/html-label.ts",
         "src/engines/index.ts",
@@ -317,7 +327,12 @@
         "src/layout/types.ts",
         "src/manuscript-options.ts",
         "src/native-architecture-label-clearance.ts",
+        "src/native-block-dom.ts",
+        "src/native-block-grid-source.ts",
+        "src/native-block-grid.ts",
+        "src/native-block-provider.ts",
         "src/native-chart-profiles.ts",
+        "src/native-class-field-space.ts",
         "src/native-class-padding.ts",
         "src/native-class-title.ts",
         "src/native-class-whole-words.ts",
@@ -334,6 +349,7 @@
         "src/native-er-single-table.ts",
         "src/native-er-staggered-branch.ts",
         "src/native-er-staggered-continuation.ts",
+        "src/native-er-start-bend.ts",
         "src/native-er-title.ts",
         "src/native-er-visibility.ts",
         "src/native-er-width-budget.ts",
@@ -423,7 +439,7 @@
       ]
     },
     "surimono-bridge.js": {
-      "sha256": "b9f8bc94ff26eac7924c45b1188f2ed4d7abe6c39321c5da7fc69cc026a9ecca",
+      "sha256": "a9fb5a823863213f9f15f2f4ddcd523e1fe365f02036344cf415fe081dfed755",
       "bytes": 8296,
       "buildInputs": [
         "integration/surimono/bridge.js"
