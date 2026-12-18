@@ -68,6 +68,12 @@ test("leave unknown geometry, author classes, CSS and previously converted marke
     { width: "" },
     { rx: "0" },
     { class: "task milestone task1 custom" },
+    { class: "task milestone done" },
+    { class: "task milestone crit-1" },
+    { class: "task milestone crit1 done1" },
+    { class: "task milestone activeDone1" },
+    { class: "task milestone donecrit1" },
+    { class: "task milestone activeCrit1.5" },
     { transform: "rotate(45)" },
     { "transform-box": "fill-box" },
     { style: `${stock.style} transform-box: fill-box;` },
@@ -80,23 +86,50 @@ test("leave unknown geometry, author classes, CSS and previously converted marke
   }
 });
 
-test("serialize all milestones together or return the original bytes", () => {
-  // Mermaid's Gantt renderer emits the status followed by the section index.
-  const statuses = ["crit1", "done1", "active1", "doneCrit1", "activeCrit1"];
-  for (const condition of [
-    "stock",
-    "mixed",
-    "drift",
-    "exception",
-    ...statuses,
-  ]) {
-    const attrs: Record<string, string>[] = [{ ...stock }, { ...stock }];
+// Both pinned browsers emit one task/status token with a section index.
+const statuses = ["crit1", "done1", "active1", "doneCrit1", "activeCrit1"];
+test.each([
+  "stock",
+  "mixed",
+  "unknown-last",
+  "drift",
+  "exception",
+  "write-error",
+  "serialization-error",
+  ...statuses,
+])(
+  "serialize all milestones together or keep the original (%s)",
+  (condition) => {
+    const attrs: Record<string, string>[] = [
+      { ...stock },
+      {
+        ...stock,
+        id: "release",
+        x: "531.5",
+        y: "218",
+        "transform-origin": "542px 228.5px",
+        fill: "rgb(255, 255, 255)",
+        stroke: "rgb(255, 136, 136)",
+        "stroke-width": "2px",
+      },
+    ];
+    if (condition === "unknown-last") {
+      attrs[0].class = "task milestone  done1";
+      attrs[1].class = "task milestone  custom1";
+    }
     if (condition === "mixed") attrs[1].style = "rotate: 45deg;";
     if (statuses.includes(condition))
       attrs[1].class = `task milestone  ${condition} `;
-    const serializer = { serializeToString: () => JSON.stringify(attrs) };
+    const serializer = {
+      serializeToString: () => {
+        if (condition === "serialization-error" && attrs[0].transform)
+          throw new Error("Could not serialize transformed SVG");
+        return JSON.stringify(attrs);
+      },
+    };
     const original = serializer.serializeToString();
     const identity = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+    let writes = 0;
     const rects = attrs.map((data, index) => ({
       ...marker(data),
       localName: "rect",
@@ -111,9 +144,13 @@ test("serialize all milestones together or return the original bytes", () => {
         return identity;
       },
       removeAttribute: (key: string) => {
+        writes++;
         delete data[key];
       },
       setAttribute: (key: string, value: string) => {
+        writes++;
+        if (condition === "write-error" && key === "transform" && index === 1)
+          throw new Error("Could not set transform");
         data[key] = value;
       },
     }));
@@ -124,19 +161,26 @@ test("serialize all milestones together or return the original bytes", () => {
       }),
     } as unknown as SVGSVGElement;
     const result = serializeGanttMilestones(svg, serializer);
-    if (condition === "stock") {
+    if (condition === "stock" || statuses.includes(condition)) {
       expect(result).not.toBe(original);
-      for (const attrs of JSON.parse(result)) {
+      const previous = JSON.parse(original) as Record<string, string>[];
+      const converted = JSON.parse(result) as Record<string, string>[];
+      expect(converted).toHaveLength(previous.length);
+      for (const [index, attrs] of converted.entries()) {
+        const expected = { ...previous[index] };
+        delete expected.style;
+        delete expected["transform-origin"];
         expect(attrs.transform).toMatch(/^matrix\(/u);
-        expect(attrs.style).toBeUndefined();
-        expect(attrs["transform-origin"]).toBeUndefined();
+        expect(attrs).toEqual({ ...expected, transform: attrs.transform });
       }
       expect(serializeGanttMilestones(svg, serializer)).toBe(result);
     } else {
       expect(result).toBe(original);
-      if (statuses.includes(condition)) {
+      expect(attrs).toEqual(JSON.parse(original));
+      if (condition === "unknown-last" || condition === "mixed") {
+        expect(writes).toBe(0);
         expect(serializer.serializeToString()).toBe(original);
       }
     }
-  }
-});
+  },
+);

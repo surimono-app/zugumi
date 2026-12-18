@@ -56,7 +56,7 @@ const origin = /^(-?\d+(?:\.\d+)?)px (-?\d+(?:\.\d+)?)px$/u;
 
 export function portableMilestone(rect: Pick<Element, "getAttribute">) {
   if (
-    !/^task\s+milestone\s+task\d+$/u.test(
+    !/^task\s+milestone\s+(?:task|crit|done|active|doneCrit|activeCrit)\d+$/u.test(
       rect.getAttribute("class")?.trim() ?? "",
     ) ||
     rect.getAttribute("style") !== frozenStyle ||
@@ -89,6 +89,7 @@ export function portableMilestone(rect: Pick<Element, "getAttribute">) {
     f = cy - k * cx - k * cy;
   if (!Number.isFinite(e) || !Number.isFinite(f)) return;
   return {
+    transformOrigin: pivot[0],
     transform: `matrix(${k} ${k} ${-k} ${k} ${e} ${f})`,
     x,
     y,
@@ -118,13 +119,13 @@ function corners(
   ]);
 }
 
-/** The temporary DOM is discarded by normalizeSvg. Keep its exact original
- * serialization if any member of the set cannot be converted and verified. */
+/** Commit the converted set only after verifying and serializing every marker. */
 export function serializeGanttMilestones(
   svg: SVGSVGElement,
   serializer = new XMLSerializer(),
 ) {
   const original = serializer.serializeToString(svg);
+  const rollback: { rect: SVGRectElement; transformOrigin: string }[] = [];
   try {
     const markers = svg.querySelectorAll<SVGRectElement>(".milestone");
     if (!markers.length) return original;
@@ -141,6 +142,7 @@ export function serializeGanttMilestones(
       plans.push({ rect, plan, before });
     }
     for (const { rect, plan } of plans) {
+      rollback.push({ rect, transformOrigin: plan.transformOrigin });
       rect.removeAttribute("style");
       rect.removeAttribute("transform-origin");
       rect.setAttribute("transform", plan.transform);
@@ -150,8 +152,16 @@ export function serializeGanttMilestones(
       if (!after?.every((coord, i) => Math.abs(coord - before[i]) <= 1e-4))
         return original;
     }
-    return serializer.serializeToString(svg);
+    const converted = serializer.serializeToString(svg);
+    rollback.length = 0;
+    return converted;
   } catch {
     return original;
+  } finally {
+    for (const { rect, transformOrigin } of rollback) {
+      rect.removeAttribute("transform");
+      rect.setAttribute("transform-origin", transformOrigin);
+      rect.setAttribute("style", frozenStyle);
+    }
   }
 }
