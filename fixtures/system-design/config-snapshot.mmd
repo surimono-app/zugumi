@@ -1,7 +1,0 @@
-flowchart TB
-  issue[設定を発行] --> load[次の版を取得]
-  load --> valid{検証結果}
-  valid -->|正常| swap[参照先を交換]
-  valid -->|不正| keep[現行版を維持]
-  swap --> serve[要求を処理]
-  keep --> serve

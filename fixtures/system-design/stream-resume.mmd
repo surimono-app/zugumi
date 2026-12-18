@@ -1,9 +1,0 @@
-sequenceDiagram
-  actor U as 表示端末
-  participant S as 配信元
-  U->>S: 41番の次を要求
-  S-->>U: 42番
-  U->>U: 適用と位置保存
-  Note over U,S: 通信が切断
-  U->>S: 42番の次を要求
-  S-->>U: 43番

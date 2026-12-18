@@ -1,6 +1,0 @@
-flowchart TB
-  stats[失敗率を集計] --> short{直近五分}
-  short -->|閾値超過| long{直近一時間}
-  short -->|範囲内| log[記録のみ]
-  long -->|閾値超過| page[当番に通知]
-  long -->|範囲内| log
