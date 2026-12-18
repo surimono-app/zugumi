@@ -4,11 +4,14 @@ Fixtures are deliberately small SVGs. They do not copy release measurements or
 call the production planner, so a changed writer cannot silently update their
 expected source ownership, outside paths or numerical clipping contract.
 """
+from contextlib import redirect_stderr
 from copy import deepcopy
+import io
 import json
 import math
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
@@ -181,6 +184,34 @@ def paint_identity_fixture():
 
 
 class ContinuationReceiptTests(unittest.TestCase):
+    def test_readback_cli_accepts_stable_and_historical_versions_but_still_requires_frozen_rc40(self):
+        from er_staggered_continuation_receipts import _main
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary)
+            dist = source / 'dist'
+            dist.mkdir()
+            for name in ('zugumi.js', 'index.js'):
+                (dist / name).write_text('fictional asset')
+            receipt = source / 'receipt.json'
+            output = source / 'readback.json'
+            argv = ['reader', '--source', str(source), '--previous-dist', str(dist),
+                    '--receipt', str(receipt), '--output', str(output)]
+            for version, options in (('0.1.0-rc.41', []), ('0.1.0-rc.42', ['--expected-version', '0.1.0-rc.42']),
+                                     ('1.0.0', ['--expected-version', '1.0.0'])):
+                (source / 'package.json').write_text(json.dumps({'version': version}))
+                receipt.write_text(json.dumps(dict(kind='er-staggered-continuation-comparison',
+                    passed=True, version=version, strictEnvironment=True, targetOnly=False, failures=[],
+                    pageErrors=[], externalRequests=[], completeReleaseAcceptance=False,
+                    baselineVersion='0.1.0-rc.42')))
+                with self.subTest(version=version), patch.object(sys, 'argv', argv + options), \
+                        self.assertRaisesRegex(ValueError, 'unaccepted RC40 checkpoint identity differs'):
+                    _main()
+            with patch.object(sys, 'argv', argv + ['--expected-version', '1.0.1']), redirect_stderr(io.StringIO()), \
+                    self.assertRaises(SystemExit) as rejected:
+                _main()
+            self.assertEqual(rejected.exception.code, 2)
+            self.assertFalse(output.exists())
+
     def test_independent_request_and_fault_matrix(self):
         produced = {case['id']: (case['sourceFile'], {key: value for key, value in case.items()
             if key not in ('id', 'sourceFile', 'expectation')}, case['expectation']) for case in conditions()}

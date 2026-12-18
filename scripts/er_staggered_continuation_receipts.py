@@ -1255,7 +1255,7 @@ def _main():
     parser.add_argument('--previous-dist', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--target-only', action='store_true')
-    parser.add_argument('--expected-version', choices=('0.1.0-rc.41', '0.1.0-rc.42'), default='0.1.0-rc.41')
+    parser.add_argument('--expected-version', choices=('0.1.0-rc.41', '0.1.0-rc.42', '1.0.0'), default='0.1.0-rc.41')
     args = parser.parse_args()
     def require(condition, message):
         if not condition:
