@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FAMILY = "block-connector-clearance"
 BASELINE_VERSION = "0.1.0-rc.41"
 VERSION = "0.1.0-rc.42"
+CANDIDATE_VERSIONS = (VERSION, "1.0.0")
 # Replay the accepted RC41 core and the omitted and reversed shafts observed independently in each engine.
 BASELINE_CORE = "06d91b3c83ec520b7f83be7b7005380bf525257a6ee728ca48a1a71f8237825e"
 
@@ -272,12 +273,14 @@ def conditions():
     }
 
 
-def build_stage(distributions, output, engine):
+def build_stage(distributions, output, engine, *, candidate_version=VERSION):
     from reproduce_rc34 import Stage
+    check(candidate_version in CANDIDATE_VERSIONS, "Unsupported block comparison candidate")
+    args = () if candidate_version == VERSION else ("--candidate-version", candidate_version)
     name = FAMILY + "-" + engine
     return Stage(name, (sys.executable, ROOT/"tests/inspect_block_connector.py", "--browser", engine,
                         "--previous-dist", distributions["previous"], "--dist", ROOT/"dist",
-                        "--output", output/name), f"{name}/{name}.json", "previous")
+                        "--output", output/name, *args), f"{name}/{name}.json", "previous")
 
 
 def translated(el):
@@ -454,11 +457,11 @@ def checked_side(files, prefix, row, source, settings, slot):
     return svg.read_text()
 
 
-def positive(files, row, case, paper, side, engine, core, source):
+def positive(files, row, case, paper, side, engine, core, source, candidate_version):
     labels, expected = CASES[case][2:]
     prefix = f"{case}/{paper}/{side}"
     svg = checked_side(files,prefix,row,source,{},dict(id=case,paper=paper,side=side,engine=engine,
-                         coreSHA256=core,version=BASELINE_VERSION if side=="before" else VERSION))
+                         coreSHA256=core,version=BASELINE_VERSION if side=="before" else candidate_version))
     root, view, dims, nodes, centers, floor = inspect_svg(svg,labels,row["raw"])
     check(near(dims,[row["widthPt"],row["heightPt"]]) and near([floor],[row["minPt"]]) and
           all(v <= mm*72/25.4+.01 for v,mm in zip(dims,PAPERS[paper])) and row["fits"] is True and
@@ -569,12 +572,17 @@ def read_stage(stage, output, identities, baseline, version, lock):
     name = FAMILY+"-"+engine
     check(stage.name == name and stage.artifact == f"{name}/{name}.json" and stage.baseline == "previous",
           "Wrong block stage")
+    if version == "1.0.0":
+        command = stage.command
+        check(command.count("--candidate-version") == 1, "Missing or duplicate block candidate argument")
+        index = command.index("--candidate-version") + 1
+        check(index < len(command) and command[index] == version, "Wrong block candidate argument")
     data = json.loads((output/stage.artifact).read_bytes())
     current = identities["dist/zugumi.js"]
     check(baseline["coreSHA256"] == BASELINE_CORE == identities["baseline-previous/zugumi.js"] and
-          baseline["version"] == BASELINE_VERSION and version == VERSION and current != BASELINE_CORE,
+          baseline["version"] == BASELINE_VERSION and version in CANDIDATE_VERSIONS and current != BASELINE_CORE,
           "Wrong comparison identity")
-    verify_slots(data, version=VERSION,coreSHA256=current,moduleSHA256=identities["dist/index.js"],baselineVersion=BASELINE_VERSION,baselineCoreSHA256=BASELINE_CORE)
+    verify_slots(data, version=version,coreSHA256=current,moduleSHA256=identities["dist/index.js"],baselineVersion=BASELINE_VERSION,baselineCoreSHA256=BASELINE_CORE)
     check(data["browser"]["engine"] == engine, "Wrong browser")
     files = Files((output/name).resolve(),data["files"])
     keys = [(c,p) for c in CASES for p in PAPERS]
@@ -585,7 +593,7 @@ def read_stage(stage, output, identities, baseline, version, lock):
         verify_slots(item,sourcePath=path,sourceSHA256=checksum)
         check(digest(ROOT/path) == checksum, "Frozen manuscript differs")
         source = (ROOT/path).read_text()
-        before, after = [positive(files,item[side],case,paper,side,engine,core,source)
+        before, after = [positive(files,item[side],case,paper,side,engine,core,source,version)
                          for side,core in (("before",BASELINE_CORE),("after",current))]
         verify_baseline(before[1],BASELINE_FAILURES[engine][case+"/"+paper])
         check(not after[1], f"{case}/{paper} retains defects: {after[1]}")
@@ -610,7 +618,7 @@ def read_stage(stage, output, identities, baseline, version, lock):
         source, settings = controls[key]
         sides = [checked_side(files,f"controls/{key}/{side}",row[side],source,settings,
                               dict(id=key,paper="A5",side=side,engine=engine,coreSHA256=core,
-                                   version=BASELINE_VERSION if side=="before" else VERSION))
+                                   version=BASELINE_VERSION if side=="before" else version))
                  for side,core in (("before",BASELINE_CORE),("after",current))]
         for side in ("before","after"):
             obs = row[side]

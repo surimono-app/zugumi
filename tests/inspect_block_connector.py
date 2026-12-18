@@ -111,7 +111,7 @@ def capture_layers(page, folder, row, case):
                                  dpr=DPR,svgSHA256=row["svgSHA256"]))
 
 
-def run(engine, previous, current, output, check_controls=False):
+def run(engine, previous, current, output, check_controls=False, *, candidate_version=receipt.VERSION):
     output = output.absolute()
     observing = current is None
     prefix = "control-observation-" if check_controls else "baseline-observation-"
@@ -124,7 +124,7 @@ def run(engine, previous, current, output, check_controls=False):
     output.mkdir(parents=True,exist_ok=True)
     receipt.check(not any(output.iterdir()),"Expected an empty family directory")
     controls = receipt.conditions() if check_controls or not observing else {}
-    data = dict(version=receipt.VERSION,baselineVersion=receipt.BASELINE_VERSION,
+    data = dict(version=candidate_version,baselineVersion=receipt.BASELINE_VERSION,
                 baselineCoreSHA256=baseline,
                 strictEnvironment=True,passed=False,failures=[],externalRequests=[],pageErrors=[],
                 cases=[dict(id=case,paper=paper,sourcePath=definition[0],sourceSHA256=definition[1])
@@ -137,7 +137,7 @@ def run(engine, previous, current, output, check_controls=False):
         data.update(coreSHA256=receipt.digest(current/"zugumi.js"),moduleSHA256=receipt.digest(current/"index.js"))
         phases.append(("after",current))
     for side,dist in phases:
-        version = receipt.BASELINE_VERSION if side == "before" else receipt.VERSION
+        version = receipt.BASELINE_VERSION if side == "before" else candidate_version
         with browser_session(engine=engine,strict=True,dpr=DPR) as (ctx,env,network):
             data["browser"] = env
             with clean_consumer(ctx,dist=dist,with_beautiful=False) as host:
@@ -186,7 +186,7 @@ def run(engine, previous, current, output, check_controls=False):
         for item in data["cases"]:
             case,paper = item["id"],item["paper"]
             source = (receipt.ROOT/item["sourcePath"]).read_text()
-            _,reasons,_,_ = receipt.positive(files,item["before"],case,paper,"before",engine,baseline,source)
+            _,reasons,_,_ = receipt.positive(files,item["before"],case,paper,"before",engine,baseline,source,candidate_version)
             measured[f"{case}/{paper}"] = reasons
         files.finish("observation.json")
         observation = dict(kind="baseline-observation",browser=data["browser"],version=receipt.BASELINE_VERSION,
@@ -197,11 +197,11 @@ def run(engine, previous, current, output, check_controls=False):
     def save():
         path.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
     save()
-    stage = receipt.build_stage({"previous":previous},output.parent,engine)
+    stage = receipt.build_stage({"previous":previous},output.parent,engine,candidate_version=candidate_version)
     identities={"dist/zugumi.js":data["coreSHA256"],"dist/index.js":data["moduleSHA256"],
                 "baseline-previous/zugumi.js":baseline}
     receipt.read_stage(stage,output.parent,identities,dict(version=receipt.BASELINE_VERSION,coreSHA256=baseline),
-                       receipt.VERSION,{})
+                       candidate_version,{})
     data["passed"]=True
     save()
 
@@ -210,10 +210,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser",choices=("chromium","webkit"),required=True)
     parser.add_argument("--previous-dist",type=Path,required=True)
+    parser.add_argument("--candidate-version", choices=receipt.CANDIDATE_VERSIONS, default=receipt.VERSION)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dist",type=Path)
     mode.add_argument("--observe-baseline",action="store_true",help="Write a separate baseline observation directory")
     mode.add_argument("--check-controls",action="store_true",help="Render and read the baseline controls only")
     parser.add_argument("--output",type=Path,required=True)
     args = parser.parse_args()
-    run(args.browser,args.previous_dist,args.dist,args.output,args.check_controls)
+    run(args.browser,args.previous_dist,args.dist,args.output,args.check_controls,candidate_version=args.candidate_version)

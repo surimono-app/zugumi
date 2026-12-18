@@ -22,12 +22,28 @@ def retained_inputs(identities):
 
 
 def validate_stage_receipt(stage, output, identities, baseline, version, lock):
+    if version != release.VERSION:
+        raise ValueError("RC42 release or engine identity differs")
+    return _validate_retained(stage, output, identities, baseline, version, lock)
+
+
+def validate_v1_retained(stage, output, identities, baseline, version, lock):
+    """Read a stable candidate with the caller's RC41 controls under their historical keys."""
+    if version != "1.0.0":
+        raise ValueError("Retained v1 stages require the stable 1.0.0 candidate")
+    return _validate_retained(stage, output, identities, baseline, version, lock)
+
+
+def _validate_retained(stage, output, identities, baseline, version, lock):
     release.require_pins()
     family, engine = stage.name.rsplit("-", 1)
-    if version != release.VERSION or engine not in release.ENGINES:
+    if engine not in release.ENGINES:
         raise ValueError("RC42 release or engine identity differs")
     core = identities["dist/zugumi.js"]
-    if baseline != release.stage_baseline(stage.baseline, core):
+    expected = release.stage_baseline(stage.baseline, core)
+    if stage.baseline == "current":
+        expected = {**expected, "version": version}
+    if baseline != expected:
         raise ValueError(stage.name + ": incorrect baseline identity")
     prefix = "baseline-previous/"
     observed = {key[len(prefix):]: value for key, value in identities.items() if key.startswith(prefix)}
