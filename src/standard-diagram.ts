@@ -36,6 +36,10 @@ import { reflowErStaggeredBranch } from "./engines/er-staggered-branch-reflow";
 import { reflowErStaggeredContinuation } from "./engines/er-staggered-continuation-reflow";
 import { clearErStartBend } from "./engines/er-start-bend";
 import {
+  canRequestActiveOutline,
+  effectiveActiveOutline,
+} from "./engines/gantt-active-outline";
+import {
   fitGanttLabels,
   type GanttLabelPlan,
   planGanttLabels,
@@ -865,7 +869,22 @@ export async function drawStandardDiagram(
               throw Error(
                 "The retained sequence render has different source or configuration.",
               );
+            const checkActive =
+              portableGanttMilestones &&
+              type === "gantt" &&
+              print?.paper === "#ffffff" &&
+              canRequestActiveOutline(prior, config);
+            const inputCss = config.themeCSS;
             if (!retainedSequenceRender) api.initialize(config);
+            const activeMilestoneAccent =
+              checkActive &&
+              typeof inputCss === "string" &&
+              effectiveActiveOutline(
+                () => api.mermaidAPI?.getSiteConfig?.() ?? {},
+                inputCss,
+              )
+                ? print.accent
+                : undefined;
             if (!compact && !retainedSequenceRender) {
               try {
                 if (
@@ -964,6 +983,7 @@ export async function drawStandardDiagram(
               nativeType: type,
               measureNative: !!print,
               portableGanttMilestones,
+              activeMilestoneAccent,
               portableTimelineBaseline:
                 !!print &&
                 type === "timeline" &&

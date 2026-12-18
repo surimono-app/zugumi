@@ -1,3 +1,8 @@
+import {
+  type ActiveOutline,
+  restoreMarkerAttribute,
+  serializeActiveOutline,
+} from "./gantt-active-outline";
 import { cssGeometry } from "./svg-geometry";
 
 // Check the declaration while its selector and transform functions still
@@ -123,6 +128,7 @@ function corners(
 export function serializeGanttMilestones(
   svg: SVGSVGElement,
   serializer = new XMLSerializer(),
+  outline?: ActiveOutline,
 ) {
   const original = serializer.serializeToString(svg);
   const rollback: { rect: SVGRectElement; transformOrigin: string }[] = [];
@@ -154,14 +160,22 @@ export function serializeGanttMilestones(
     }
     const converted = serializer.serializeToString(svg);
     rollback.length = 0;
-    return converted;
+    return outline
+      ? serializeActiveOutline(
+          svg,
+          converted,
+          outline.markers,
+          outline.accent,
+          serializer,
+        )
+      : converted;
   } catch {
     return original;
   } finally {
     for (const { rect, transformOrigin } of rollback) {
-      rect.removeAttribute("transform");
-      rect.setAttribute("transform-origin", transformOrigin);
-      rect.setAttribute("style", frozenStyle);
+      restoreMarkerAttribute(rect, "transform", null);
+      restoreMarkerAttribute(rect, "transform-origin", transformOrigin);
+      restoreMarkerAttribute(rect, "style", frozenStyle);
     }
   }
 }

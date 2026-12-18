@@ -68,6 +68,7 @@ test("leave unknown geometry, author classes, CSS and previously converted marke
     { width: "" },
     { rx: "0" },
     { class: "task milestone task1 custom" },
+    { class: "task vert milestone task1" },
     { class: "task milestone done" },
     { class: "task milestone crit-1" },
     { class: "task milestone crit1 done1" },
@@ -91,10 +92,12 @@ const statuses = ["crit1", "done1", "active1", "doneCrit1", "activeCrit1"];
 test.each([
   "stock",
   "mixed",
+  "active-outline",
   "unknown-last",
   "drift",
   "exception",
   "write-error",
+  "rollback-error",
   "serialization-error",
   ...statuses,
 ])(
@@ -120,6 +123,10 @@ test.each([
     if (condition === "mixed") attrs[1].style = "rotate: 45deg;";
     if (statuses.includes(condition))
       attrs[1].class = `task milestone  ${condition} `;
+    if (condition === "active-outline") {
+      attrs[1].class = "task milestone  active1";
+      attrs[1].stroke = attrs[1].fill;
+    }
     const serializer = {
       serializeToString: () => {
         if (condition === "serialization-error" && attrs[0].transform)
@@ -149,6 +156,12 @@ test.each([
       },
       setAttribute: (key: string, value: string) => {
         writes++;
+        if (
+          condition === "rollback-error" &&
+          index === 1 &&
+          ["transform", "style"].includes(key)
+        )
+          throw Error("Rejected write");
         if (condition === "write-error" && key === "transform" && index === 1)
           throw new Error("Could not set transform");
         data[key] = value;
@@ -160,7 +173,24 @@ test.each([
         inverse: () => ({ multiply: (m: typeof identity) => m }),
       }),
     } as unknown as SVGSVGElement;
-    const result = serializeGanttMilestones(svg, serializer);
+    const result = serializeGanttMilestones(
+      svg,
+      serializer,
+      condition === "active-outline"
+        ? {
+            markers: [rects[1] as unknown as SVGRectElement],
+            accent: "#404b51",
+          }
+        : undefined,
+    );
+    if (condition === "active-outline") {
+      const converted = JSON.parse(result);
+      expect(converted[0].transform).toMatch(/^matrix\(/u);
+      expect(converted[0]["stroke-dasharray"]).toBeUndefined();
+      expect(converted[1].stroke).toBe("#404b51");
+      expect(converted[1]["stroke-dasharray"]).toBe("4 2.5");
+      return;
+    }
     if (condition === "stock" || statuses.includes(condition)) {
       expect(result).not.toBe(original);
       const previous = JSON.parse(original) as Record<string, string>[];
@@ -176,7 +206,8 @@ test.each([
       expect(serializeGanttMilestones(svg, serializer)).toBe(result);
     } else {
       expect(result).toBe(original);
-      expect(attrs).toEqual(JSON.parse(original));
+      if (condition !== "rollback-error")
+        expect(attrs).toEqual(JSON.parse(original));
       if (condition === "unknown-last" || condition === "mixed") {
         expect(writes).toBe(0);
         expect(serializer.serializeToString()).toBe(original);

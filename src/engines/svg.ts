@@ -7,6 +7,7 @@ import {
   preserveReflowedClassSpaces,
   restoreClassMemberModifiers,
 } from "./class-labels";
+import { hasWhiteActivePaper, stockActiveIds } from "./gantt-active-outline";
 import {
   hasStockMilestoneTransform,
   serializeGanttMilestones,
@@ -202,6 +203,7 @@ export interface NormalizeOptions {
   portableTimelineBaseline?: boolean;
   collectClassFieldSpaces?: boolean;
   portableGanttMilestones?: boolean;
+  activeMilestoneAccent?: string;
   configure?: (svg: SVGSVGElement, classFields?: ClassFieldPairs) => void;
   observe?: (svg: SVGSVGElement) => void;
   // Final DOM context, including paper-dependent CSS. Only for in-place
@@ -213,7 +215,12 @@ export interface NormalizeOptions {
   ) => void;
 }
 
-function prepared(source: string, nativeType?: string, excluded?: number[]) {
+function prepared(
+  source: string,
+  nativeType?: string,
+  excluded?: number[],
+  active?: { ids?: Set<string> },
+) {
   if (/<!DOCTYPE|<\?xml-stylesheet/i.test(source))
     unsafe("文書型宣言や外部スタイルシートは使用できません。");
   const xml = new DOMParser().parseFromString(source, "image/svg+xml");
@@ -228,6 +235,7 @@ function prepared(source: string, nativeType?: string, excluded?: number[]) {
       "svg",
       "エンジンの応答が有効なSVGではありません。",
     );
+  if (active) active.ids = stockActiveIds(root);
   if (nativeType === "timeline") resolveTimelineMarker(root);
   if (nativeType === "journey") useJourneySvgLabels(root);
   if (nativeType === "classDiagram") restoreClassMemberModifiers(root);
@@ -315,7 +323,9 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
     options.collectClassFieldSpaces && options.nativeType === "classDiagram"
       ? ([] as number[])
       : undefined;
-  const parsed = prepared(source, options.nativeType, excluded);
+  const active: { ids?: Set<string> } | undefined =
+    options.activeMilestoneAccent ? {} : undefined;
+  const parsed = prepared(source, options.nativeType, excluded, active);
   let box = viewBoxOf(parsed);
   const svg = document.importNode(parsed, true) as unknown as SVGSVGElement;
   const classFields = excluded ? new ClassFieldPairs() : undefined;
@@ -330,6 +340,12 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
       options.nativeType === "gantt" &&
       options.portableGanttMilestones &&
       hasStockMilestoneTransform(svg);
+    const activeMarkers =
+      portableGantt && active?.ids
+        ? [...svg.querySelectorAll<SVGRectElement>("rect.milestone")].filter(
+            (rect) => active.ids?.has(rect.id),
+          )
+        : [];
     freezeInheritedLanguage(svg);
     for (const fo of svg.querySelectorAll<SVGForeignObjectElement>(
       "foreignObject",
@@ -444,7 +460,19 @@ export function normalizeSvg(source: string, options: NormalizeOptions = {}) {
     options.observeFrozen?.(svg, computed);
     return {
       svg: portableGantt
-        ? serializeGanttMilestones(svg)
+        ? serializeGanttMilestones(
+            svg,
+            undefined,
+            options.activeMilestoneAccent &&
+              activeMarkers.length &&
+              activeMarkers.length === active?.ids?.size &&
+              hasWhiteActivePaper(svg, activeMarkers)
+              ? {
+                  markers: activeMarkers,
+                  accent: options.activeMilestoneAccent,
+                }
+              : undefined,
+          )
         : new XMLSerializer().serializeToString(svg),
       viewBox: box,
     };
