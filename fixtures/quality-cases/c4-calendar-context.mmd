@@ -1,9 +1,0 @@
-C4Context
-  Person(staff, "予約担当者", "予約枠を管理")
-  Person(customer, "来店者", "予約を申込")
-  System(booking, "予約台帳", "受付と空き枠を管理")
-  System_Ext(calendar, "外部カレンダー", "予定を共有")
-  Rel(staff, booking, "予約枠を登録")
-  Rel(customer, booking, "予約を申込")
-  Rel(booking, calendar, "確定予定を送信")
-  UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")

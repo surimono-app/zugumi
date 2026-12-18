@@ -1,0 +1,1052 @@
+{
+  "/": {
+    "file": "/index.html",
+    "kind": "file"
+  },
+  "/CONTRIBUTING": {
+    "file": "/CONTRIBUTING.html",
+    "kind": "file"
+  },
+  "/CONTRIBUTING.html": {
+    "kind": "redirect",
+    "location": "/CONTRIBUTING",
+    "status": 307
+  },
+  "/CONTRIBUTING.md": {
+    "file": "/CONTRIBUTING.md",
+    "kind": "file"
+  },
+  "/README": {
+    "file": "/README.html",
+    "kind": "file"
+  },
+  "/README.html": {
+    "kind": "redirect",
+    "location": "/README",
+    "status": 307
+  },
+  "/README.md": {
+    "file": "/README.md",
+    "kind": "file"
+  },
+  "/THIRD-PARTY-NOTICES": {
+    "file": "/THIRD-PARTY-NOTICES.html",
+    "kind": "file"
+  },
+  "/THIRD-PARTY-NOTICES.html": {
+    "kind": "redirect",
+    "location": "/THIRD-PARTY-NOTICES",
+    "status": 307
+  },
+  "/THIRD-PARTY-NOTICES.md": {
+    "file": "/THIRD-PARTY-NOTICES.md",
+    "kind": "file"
+  },
+  "/dist/index.js": {
+    "file": "/dist/index.js",
+    "kind": "file"
+  },
+  "/dist/surimono-bridge.js": {
+    "file": "/dist/surimono-bridge.js",
+    "kind": "file"
+  },
+  "/dist/types/engines/gantt-active-outline.d.ts": {
+    "file": "/dist/types/engines/gantt-active-outline.d.ts",
+    "kind": "file"
+  },
+  "/dist/types/engines/gantt-milestone.d.ts": {
+    "file": "/dist/types/engines/gantt-milestone.d.ts",
+    "kind": "file"
+  },
+  "/dist/types/engines/requirement-fields.d.ts": {
+    "file": "/dist/types/engines/requirement-fields.d.ts",
+    "kind": "file"
+  },
+  "/dist/types/engines/svg.d.ts": {
+    "file": "/dist/types/engines/svg.d.ts",
+    "kind": "file"
+  },
+  "/dist/types/index.d.ts": {
+    "file": "/dist/types/index.d.ts",
+    "kind": "file"
+  },
+  "/dist/types/native-requirement-fields.d.ts": {
+    "file": "/dist/types/native-requirement-fields.d.ts",
+    "kind": "file"
+  },
+  "/dist/types/standard-diagram.d.ts": {
+    "file": "/dist/types/standard-diagram.d.ts",
+    "kind": "file"
+  },
+  "/dist/zugumi.js": {
+    "file": "/dist/zugumi.js",
+    "kind": "file"
+  },
+  "/distribution/open-kit": {
+    "file": "/distribution/open-kit.html",
+    "kind": "file"
+  },
+  "/distribution/open-kit.html": {
+    "kind": "redirect",
+    "location": "/distribution/open-kit",
+    "status": 307
+  },
+  "/docs/acceptance-resume": {
+    "file": "/docs/acceptance-resume.html",
+    "kind": "file"
+  },
+  "/docs/acceptance-resume.html": {
+    "kind": "redirect",
+    "location": "/docs/acceptance-resume",
+    "status": 307
+  },
+  "/docs/acceptance-resume.md": {
+    "file": "/docs/acceptance-resume.md",
+    "kind": "file"
+  },
+  "/docs/api": {
+    "file": "/docs/api.html",
+    "kind": "file"
+  },
+  "/docs/api.html": {
+    "kind": "redirect",
+    "location": "/docs/api",
+    "status": 307
+  },
+  "/docs/api.md": {
+    "file": "/docs/api.md",
+    "kind": "file"
+  },
+  "/docs/architecture": {
+    "file": "/docs/architecture.html",
+    "kind": "file"
+  },
+  "/docs/architecture.html": {
+    "kind": "redirect",
+    "location": "/docs/architecture",
+    "status": 307
+  },
+  "/docs/architecture.md": {
+    "file": "/docs/architecture.md",
+    "kind": "file"
+  },
+  "/docs/browser-resource-lifecycle": {
+    "file": "/docs/browser-resource-lifecycle.html",
+    "kind": "file"
+  },
+  "/docs/browser-resource-lifecycle.html": {
+    "kind": "redirect",
+    "location": "/docs/browser-resource-lifecycle",
+    "status": 307
+  },
+  "/docs/browser-resource-lifecycle.md": {
+    "file": "/docs/browser-resource-lifecycle.md",
+    "kind": "file"
+  },
+  "/docs/c4-authored-captions": {
+    "file": "/docs/c4-authored-captions.html",
+    "kind": "file"
+  },
+  "/docs/c4-authored-captions.html": {
+    "kind": "redirect",
+    "location": "/docs/c4-authored-captions",
+    "status": 307
+  },
+  "/docs/c4-authored-captions.md": {
+    "file": "/docs/c4-authored-captions.md",
+    "kind": "file"
+  },
+  "/docs/c4-occurrences": {
+    "file": "/docs/c4-occurrences.html",
+    "kind": "file"
+  },
+  "/docs/c4-occurrences.html": {
+    "kind": "redirect",
+    "location": "/docs/c4-occurrences",
+    "status": 307
+  },
+  "/docs/c4-occurrences.md": {
+    "file": "/docs/c4-occurrences.md",
+    "kind": "file"
+  },
+  "/docs/c4-stock-print-palette": {
+    "file": "/docs/c4-stock-print-palette.html",
+    "kind": "file"
+  },
+  "/docs/c4-stock-print-palette.html": {
+    "kind": "redirect",
+    "location": "/docs/c4-stock-print-palette",
+    "status": 307
+  },
+  "/docs/c4-stock-print-palette.md": {
+    "file": "/docs/c4-stock-print-palette.md",
+    "kind": "file"
+  },
+  "/docs/compatibility": {
+    "file": "/docs/compatibility.html",
+    "kind": "file"
+  },
+  "/docs/compatibility.html": {
+    "kind": "redirect",
+    "location": "/docs/compatibility",
+    "status": 307
+  },
+  "/docs/compatibility.md": {
+    "file": "/docs/compatibility.md",
+    "kind": "file"
+  },
+  "/docs/development": {
+    "file": "/docs/development.html",
+    "kind": "file"
+  },
+  "/docs/development.html": {
+    "kind": "redirect",
+    "location": "/docs/development",
+    "status": 307
+  },
+  "/docs/development.md": {
+    "file": "/docs/development.md",
+    "kind": "file"
+  },
+  "/docs/er-comment-branch-fit": {
+    "file": "/docs/er-comment-branch-fit.html",
+    "kind": "file"
+  },
+  "/docs/er-comment-branch-fit.html": {
+    "kind": "redirect",
+    "location": "/docs/er-comment-branch-fit",
+    "status": 307
+  },
+  "/docs/er-comment-branch-fit.md": {
+    "file": "/docs/er-comment-branch-fit.md",
+    "kind": "file"
+  },
+  "/docs/er-comment-density": {
+    "file": "/docs/er-comment-density.html",
+    "kind": "file"
+  },
+  "/docs/er-comment-density.html": {
+    "kind": "redirect",
+    "location": "/docs/er-comment-density",
+    "status": 307
+  },
+  "/docs/er-comment-density.md": {
+    "file": "/docs/er-comment-density.md",
+    "kind": "file"
+  },
+  "/docs/er-compound-key-branch": {
+    "file": "/docs/er-compound-key-branch.html",
+    "kind": "file"
+  },
+  "/docs/er-compound-key-branch.html": {
+    "kind": "redirect",
+    "location": "/docs/er-compound-key-branch",
+    "status": 307
+  },
+  "/docs/er-compound-key-branch.md": {
+    "file": "/docs/er-compound-key-branch.md",
+    "kind": "file"
+  },
+  "/docs/er-density-diagnostics": {
+    "file": "/docs/er-density-diagnostics.html",
+    "kind": "file"
+  },
+  "/docs/er-density-diagnostics.html": {
+    "kind": "redirect",
+    "location": "/docs/er-density-diagnostics",
+    "status": 307
+  },
+  "/docs/er-density-diagnostics.md": {
+    "file": "/docs/er-density-diagnostics.md",
+    "kind": "file"
+  },
+  "/docs/er-plain-branch-width": {
+    "file": "/docs/er-plain-branch-width.html",
+    "kind": "file"
+  },
+  "/docs/er-plain-branch-width.html": {
+    "kind": "redirect",
+    "location": "/docs/er-plain-branch-width",
+    "status": 307
+  },
+  "/docs/er-plain-branch-width.md": {
+    "file": "/docs/er-plain-branch-width.md",
+    "kind": "file"
+  },
+  "/docs/er-rank-width": {
+    "file": "/docs/er-rank-width.html",
+    "kind": "file"
+  },
+  "/docs/er-rank-width.html": {
+    "kind": "redirect",
+    "location": "/docs/er-rank-width",
+    "status": 307
+  },
+  "/docs/er-rank-width.md": {
+    "file": "/docs/er-rank-width.md",
+    "kind": "file"
+  },
+  "/docs/er-single-table-width": {
+    "file": "/docs/er-single-table-width.html",
+    "kind": "file"
+  },
+  "/docs/er-single-table-width.html": {
+    "kind": "redirect",
+    "location": "/docs/er-single-table-width",
+    "status": 307
+  },
+  "/docs/er-single-table-width.md": {
+    "file": "/docs/er-single-table-width.md",
+    "kind": "file"
+  },
+  "/docs/er-staggered-branch": {
+    "file": "/docs/er-staggered-branch.html",
+    "kind": "file"
+  },
+  "/docs/er-staggered-branch.html": {
+    "kind": "redirect",
+    "location": "/docs/er-staggered-branch",
+    "status": 307
+  },
+  "/docs/er-staggered-branch.md": {
+    "file": "/docs/er-staggered-branch.md",
+    "kind": "file"
+  },
+  "/docs/er-staggered-continuation": {
+    "file": "/docs/er-staggered-continuation.html",
+    "kind": "file"
+  },
+  "/docs/er-staggered-continuation.html": {
+    "kind": "redirect",
+    "location": "/docs/er-staggered-continuation",
+    "status": 307
+  },
+  "/docs/er-staggered-continuation.md": {
+    "file": "/docs/er-staggered-continuation.md",
+    "kind": "file"
+  },
+  "/docs/er-staggered-lower-continuation-experiment": {
+    "file": "/docs/er-staggered-lower-continuation-experiment.html",
+    "kind": "file"
+  },
+  "/docs/er-staggered-lower-continuation-experiment.html": {
+    "kind": "redirect",
+    "location": "/docs/er-staggered-lower-continuation-experiment",
+    "status": 307
+  },
+  "/docs/er-staggered-lower-continuation-experiment.md": {
+    "file": "/docs/er-staggered-lower-continuation-experiment.md",
+    "kind": "file"
+  },
+  "/docs/er-unbroken-cell-padding": {
+    "file": "/docs/er-unbroken-cell-padding.html",
+    "kind": "file"
+  },
+  "/docs/er-unbroken-cell-padding.html": {
+    "kind": "redirect",
+    "location": "/docs/er-unbroken-cell-padding",
+    "status": 307
+  },
+  "/docs/er-unbroken-cell-padding.md": {
+    "file": "/docs/er-unbroken-cell-padding.md",
+    "kind": "file"
+  },
+  "/docs/er-width-budget": {
+    "file": "/docs/er-width-budget.html",
+    "kind": "file"
+  },
+  "/docs/er-width-budget.html": {
+    "kind": "redirect",
+    "location": "/docs/er-width-budget",
+    "status": 307
+  },
+  "/docs/er-width-budget.md": {
+    "file": "/docs/er-width-budget.md",
+    "kind": "file"
+  },
+  "/docs/journey-actor-spacing-experiment": {
+    "file": "/docs/journey-actor-spacing-experiment.html",
+    "kind": "file"
+  },
+  "/docs/journey-actor-spacing-experiment.html": {
+    "kind": "redirect",
+    "location": "/docs/journey-actor-spacing-experiment",
+    "status": 307
+  },
+  "/docs/journey-actor-spacing-experiment.md": {
+    "file": "/docs/journey-actor-spacing-experiment.md",
+    "kind": "file"
+  },
+  "/docs/layout-recipes": {
+    "file": "/docs/layout-recipes.html",
+    "kind": "file"
+  },
+  "/docs/layout-recipes.html": {
+    "kind": "redirect",
+    "location": "/docs/layout-recipes",
+    "status": 307
+  },
+  "/docs/layout-recipes.md": {
+    "file": "/docs/layout-recipes.md",
+    "kind": "file"
+  },
+  "/docs/licensing": {
+    "file": "/docs/licensing.html",
+    "kind": "file"
+  },
+  "/docs/licensing.html": {
+    "kind": "redirect",
+    "location": "/docs/licensing",
+    "status": 307
+  },
+  "/docs/licensing.md": {
+    "file": "/docs/licensing.md",
+    "kind": "file"
+  },
+  "/docs/manuscript-options": {
+    "file": "/docs/manuscript-options.html",
+    "kind": "file"
+  },
+  "/docs/manuscript-options.html": {
+    "kind": "redirect",
+    "location": "/docs/manuscript-options",
+    "status": 307
+  },
+  "/docs/manuscript-options.md": {
+    "file": "/docs/manuscript-options.md",
+    "kind": "file"
+  },
+  "/docs/next-steps": {
+    "file": "/docs/next-steps.html",
+    "kind": "file"
+  },
+  "/docs/next-steps.html": {
+    "kind": "redirect",
+    "location": "/docs/next-steps",
+    "status": 307
+  },
+  "/docs/next-steps.md": {
+    "file": "/docs/next-steps.md",
+    "kind": "file"
+  },
+  "/docs/package": {
+    "file": "/docs/package.html",
+    "kind": "file"
+  },
+  "/docs/package.html": {
+    "kind": "redirect",
+    "location": "/docs/package",
+    "status": 307
+  },
+  "/docs/package.md": {
+    "file": "/docs/package.md",
+    "kind": "file"
+  },
+  "/docs/public-handoff": {
+    "file": "/docs/public-handoff.html",
+    "kind": "file"
+  },
+  "/docs/public-handoff.html": {
+    "kind": "redirect",
+    "location": "/docs/public-handoff",
+    "status": 307
+  },
+  "/docs/public-handoff.md": {
+    "file": "/docs/public-handoff.md",
+    "kind": "file"
+  },
+  "/docs/public-source": {
+    "file": "/docs/public-source.html",
+    "kind": "file"
+  },
+  "/docs/public-source.html": {
+    "kind": "redirect",
+    "location": "/docs/public-source",
+    "status": 307
+  },
+  "/docs/public-source.md": {
+    "file": "/docs/public-source.md",
+    "kind": "file"
+  },
+  "/docs/python-source-checks": {
+    "file": "/docs/python-source-checks.html",
+    "kind": "file"
+  },
+  "/docs/python-source-checks.html": {
+    "kind": "redirect",
+    "location": "/docs/python-source-checks",
+    "status": 307
+  },
+  "/docs/python-source-checks.md": {
+    "file": "/docs/python-source-checks.md",
+    "kind": "file"
+  },
+  "/docs/rc40-acceptance": {
+    "file": "/docs/rc40-acceptance.html",
+    "kind": "file"
+  },
+  "/docs/rc40-acceptance.html": {
+    "kind": "redirect",
+    "location": "/docs/rc40-acceptance",
+    "status": 307
+  },
+  "/docs/rc40-acceptance.md": {
+    "file": "/docs/rc40-acceptance.md",
+    "kind": "file"
+  },
+  "/docs/rc41-acceptance": {
+    "file": "/docs/rc41-acceptance.html",
+    "kind": "file"
+  },
+  "/docs/rc41-acceptance.html": {
+    "kind": "redirect",
+    "location": "/docs/rc41-acceptance",
+    "status": 307
+  },
+  "/docs/rc41-acceptance.md": {
+    "file": "/docs/rc41-acceptance.md",
+    "kind": "file"
+  },
+  "/docs/rc42-acceptance": {
+    "file": "/docs/rc42-acceptance.html",
+    "kind": "file"
+  },
+  "/docs/rc42-acceptance.html": {
+    "kind": "redirect",
+    "location": "/docs/rc42-acceptance",
+    "status": 307
+  },
+  "/docs/rc42-acceptance.md": {
+    "file": "/docs/rc42-acceptance.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc28": {
+    "file": "/docs/releases/rc28.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc28-mit": {
+    "file": "/docs/releases/rc28-mit.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc28-mit.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc28-mit",
+    "status": 307
+  },
+  "/docs/releases/rc28-mit.md": {
+    "file": "/docs/releases/rc28-mit.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc28.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc28",
+    "status": 307
+  },
+  "/docs/releases/rc28.md": {
+    "file": "/docs/releases/rc28.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc29": {
+    "file": "/docs/releases/rc29.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc29.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc29",
+    "status": 307
+  },
+  "/docs/releases/rc29.md": {
+    "file": "/docs/releases/rc29.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc30": {
+    "file": "/docs/releases/rc30.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc30.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc30",
+    "status": 307
+  },
+  "/docs/releases/rc30.md": {
+    "file": "/docs/releases/rc30.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc31": {
+    "file": "/docs/releases/rc31.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc31.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc31",
+    "status": 307
+  },
+  "/docs/releases/rc31.md": {
+    "file": "/docs/releases/rc31.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc32": {
+    "file": "/docs/releases/rc32.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc32.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc32",
+    "status": 307
+  },
+  "/docs/releases/rc32.md": {
+    "file": "/docs/releases/rc32.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc33": {
+    "file": "/docs/releases/rc33.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc33.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc33",
+    "status": 307
+  },
+  "/docs/releases/rc33.md": {
+    "file": "/docs/releases/rc33.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc34": {
+    "file": "/docs/releases/rc34.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc34.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc34",
+    "status": 307
+  },
+  "/docs/releases/rc34.md": {
+    "file": "/docs/releases/rc34.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc35": {
+    "file": "/docs/releases/rc35.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc35.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc35",
+    "status": 307
+  },
+  "/docs/releases/rc35.md": {
+    "file": "/docs/releases/rc35.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc36": {
+    "file": "/docs/releases/rc36.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc36.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc36",
+    "status": 307
+  },
+  "/docs/releases/rc36.md": {
+    "file": "/docs/releases/rc36.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc37": {
+    "file": "/docs/releases/rc37.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc37.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc37",
+    "status": 307
+  },
+  "/docs/releases/rc37.md": {
+    "file": "/docs/releases/rc37.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc38": {
+    "file": "/docs/releases/rc38.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc38.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc38",
+    "status": 307
+  },
+  "/docs/releases/rc38.md": {
+    "file": "/docs/releases/rc38.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc39": {
+    "file": "/docs/releases/rc39.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc39.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc39",
+    "status": 307
+  },
+  "/docs/releases/rc39.md": {
+    "file": "/docs/releases/rc39.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc41": {
+    "file": "/docs/releases/rc41.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc41.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc41",
+    "status": 307
+  },
+  "/docs/releases/rc41.md": {
+    "file": "/docs/releases/rc41.md",
+    "kind": "file"
+  },
+  "/docs/releases/rc42": {
+    "file": "/docs/releases/rc42.html",
+    "kind": "file"
+  },
+  "/docs/releases/rc42.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/rc42",
+    "status": 307
+  },
+  "/docs/releases/rc42.md": {
+    "file": "/docs/releases/rc42.md",
+    "kind": "file"
+  },
+  "/docs/releases/v1": {
+    "file": "/docs/releases/v1.html",
+    "kind": "file"
+  },
+  "/docs/releases/v1.html": {
+    "kind": "redirect",
+    "location": "/docs/releases/v1",
+    "status": 307
+  },
+  "/docs/releases/v1.md": {
+    "file": "/docs/releases/v1.md",
+    "kind": "file"
+  },
+  "/docs/sequence-caption-repair": {
+    "file": "/docs/sequence-caption-repair.html",
+    "kind": "file"
+  },
+  "/docs/sequence-caption-repair.html": {
+    "kind": "redirect",
+    "location": "/docs/sequence-caption-repair",
+    "status": 307
+  },
+  "/docs/sequence-caption-repair.md": {
+    "file": "/docs/sequence-caption-repair.md",
+    "kind": "file"
+  },
+  "/docs/sequence-critical-activation-clearance": {
+    "file": "/docs/sequence-critical-activation-clearance.html",
+    "kind": "file"
+  },
+  "/docs/sequence-critical-activation-clearance.html": {
+    "kind": "redirect",
+    "location": "/docs/sequence-critical-activation-clearance",
+    "status": 307
+  },
+  "/docs/sequence-critical-activation-clearance.md": {
+    "file": "/docs/sequence-critical-activation-clearance.md",
+    "kind": "file"
+  },
+  "/docs/sequence-inline-activation": {
+    "file": "/docs/sequence-inline-activation.html",
+    "kind": "file"
+  },
+  "/docs/sequence-inline-activation.html": {
+    "kind": "redirect",
+    "location": "/docs/sequence-inline-activation",
+    "status": 307
+  },
+  "/docs/sequence-inline-activation.md": {
+    "file": "/docs/sequence-inline-activation.md",
+    "kind": "file"
+  },
+  "/docs/sequence-joint-header-clearance": {
+    "file": "/docs/sequence-joint-header-clearance.html",
+    "kind": "file"
+  },
+  "/docs/sequence-joint-header-clearance.html": {
+    "kind": "redirect",
+    "location": "/docs/sequence-joint-header-clearance",
+    "status": 307
+  },
+  "/docs/sequence-joint-header-clearance.md": {
+    "file": "/docs/sequence-joint-header-clearance.md",
+    "kind": "file"
+  },
+  "/docs/sequence-keyword-tab-clearance": {
+    "file": "/docs/sequence-keyword-tab-clearance.html",
+    "kind": "file"
+  },
+  "/docs/sequence-keyword-tab-clearance.html": {
+    "kind": "redirect",
+    "location": "/docs/sequence-keyword-tab-clearance",
+    "status": 307
+  },
+  "/docs/sequence-keyword-tab-clearance.md": {
+    "file": "/docs/sequence-keyword-tab-clearance.md",
+    "kind": "file"
+  },
+  "/docs/sequence-message-columns": {
+    "file": "/docs/sequence-message-columns.html",
+    "kind": "file"
+  },
+  "/docs/sequence-message-columns.html": {
+    "kind": "redirect",
+    "location": "/docs/sequence-message-columns",
+    "status": 307
+  },
+  "/docs/sequence-message-columns.md": {
+    "file": "/docs/sequence-message-columns.md",
+    "kind": "file"
+  },
+  "/docs/sequence-page-height": {
+    "file": "/docs/sequence-page-height.html",
+    "kind": "file"
+  },
+  "/docs/sequence-page-height.html": {
+    "kind": "redirect",
+    "location": "/docs/sequence-page-height",
+    "status": 307
+  },
+  "/docs/sequence-page-height.md": {
+    "file": "/docs/sequence-page-height.md",
+    "kind": "file"
+  },
+  "/docs/sequence-self-label-clearance": {
+    "file": "/docs/sequence-self-label-clearance.html",
+    "kind": "file"
+  },
+  "/docs/sequence-self-label-clearance.html": {
+    "kind": "redirect",
+    "location": "/docs/sequence-self-label-clearance",
+    "status": 307
+  },
+  "/docs/sequence-self-label-clearance.md": {
+    "file": "/docs/sequence-self-label-clearance.md",
+    "kind": "file"
+  },
+  "/docs/state-terminal-layout": {
+    "file": "/docs/state-terminal-layout.html",
+    "kind": "file"
+  },
+  "/docs/state-terminal-layout.html": {
+    "kind": "redirect",
+    "location": "/docs/state-terminal-layout",
+    "status": 307
+  },
+  "/docs/state-terminal-layout.md": {
+    "file": "/docs/state-terminal-layout.md",
+    "kind": "file"
+  },
+  "/docs/svg-language-context": {
+    "file": "/docs/svg-language-context.html",
+    "kind": "file"
+  },
+  "/docs/svg-language-context.html": {
+    "kind": "redirect",
+    "location": "/docs/svg-language-context",
+    "status": 307
+  },
+  "/docs/svg-language-context.md": {
+    "file": "/docs/svg-language-context.md",
+    "kind": "file"
+  },
+  "/docs/theme-schema": {
+    "file": "/docs/theme-schema.html",
+    "kind": "file"
+  },
+  "/docs/theme-schema.html": {
+    "kind": "redirect",
+    "location": "/docs/theme-schema",
+    "status": 307
+  },
+  "/docs/theme-schema.md": {
+    "file": "/docs/theme-schema.md",
+    "kind": "file"
+  },
+  "/docs/v1-acceptance": {
+    "file": "/docs/v1-acceptance.html",
+    "kind": "file"
+  },
+  "/docs/v1-acceptance.html": {
+    "kind": "redirect",
+    "location": "/docs/v1-acceptance",
+    "status": 307
+  },
+  "/docs/v1-acceptance.md": {
+    "file": "/docs/v1-acceptance.md",
+    "kind": "file"
+  },
+  "/documentation.json": {
+    "file": "/documentation.json",
+    "kind": "file"
+  },
+  "/editions": {
+    "kind": "redirect",
+    "location": "/editions/",
+    "status": 307
+  },
+  "/editions/": {
+    "file": "/editions/index.html",
+    "kind": "file"
+  },
+  "/editions/index.html": {
+    "kind": "redirect",
+    "location": "/editions/",
+    "status": 307
+  },
+  "/evidence/v1/Zugumi-Gantt.pdf": {
+    "file": "/evidence/v1/Zugumi-Gantt.pdf",
+    "kind": "file"
+  },
+  "/evidence/v1/Zugumi-Requirement.pdf": {
+    "file": "/evidence/v1/Zugumi-Requirement.pdf",
+    "kind": "file"
+  },
+  "/evidence/v1/compare": {
+    "file": "/evidence/v1/compare.html",
+    "kind": "file"
+  },
+  "/evidence/v1/compare.html": {
+    "kind": "redirect",
+    "location": "/evidence/v1/compare",
+    "status": 307
+  },
+  "/evidence/v1/compare.js": {
+    "file": "/evidence/v1/compare.js",
+    "kind": "file"
+  },
+  "/evidence/v1/first-diagram.txt": {
+    "file": "/evidence/v1/first-diagram.txt",
+    "kind": "file"
+  },
+  "/evidence/v1/guides.css": {
+    "file": "/evidence/v1/guides.css",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A4-fields-after.png": {
+    "file": "/evidence/v1/plates/chromium-A4-fields-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A4-fields-before.png": {
+    "file": "/evidence/v1/plates/chromium-A4-fields-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A4-gantt-after.png": {
+    "file": "/evidence/v1/plates/chromium-A4-gantt-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A4-gantt-before.png": {
+    "file": "/evidence/v1/plates/chromium-A4-gantt-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A4-word-after.png": {
+    "file": "/evidence/v1/plates/chromium-A4-word-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A4-word-before.png": {
+    "file": "/evidence/v1/plates/chromium-A4-word-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A5-fields-after.png": {
+    "file": "/evidence/v1/plates/chromium-A5-fields-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A5-fields-before.png": {
+    "file": "/evidence/v1/plates/chromium-A5-fields-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A5-gantt-after.png": {
+    "file": "/evidence/v1/plates/chromium-A5-gantt-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A5-gantt-before.png": {
+    "file": "/evidence/v1/plates/chromium-A5-gantt-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A5-word-after.png": {
+    "file": "/evidence/v1/plates/chromium-A5-word-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/chromium-A5-word-before.png": {
+    "file": "/evidence/v1/plates/chromium-A5-word-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A4-fields-after.png": {
+    "file": "/evidence/v1/plates/webkit-A4-fields-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A4-fields-before.png": {
+    "file": "/evidence/v1/plates/webkit-A4-fields-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A4-gantt-after.png": {
+    "file": "/evidence/v1/plates/webkit-A4-gantt-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A4-gantt-before.png": {
+    "file": "/evidence/v1/plates/webkit-A4-gantt-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A4-word-after.png": {
+    "file": "/evidence/v1/plates/webkit-A4-word-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A4-word-before.png": {
+    "file": "/evidence/v1/plates/webkit-A4-word-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A5-fields-after.png": {
+    "file": "/evidence/v1/plates/webkit-A5-fields-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A5-fields-before.png": {
+    "file": "/evidence/v1/plates/webkit-A5-fields-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A5-gantt-after.png": {
+    "file": "/evidence/v1/plates/webkit-A5-gantt-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A5-gantt-before.png": {
+    "file": "/evidence/v1/plates/webkit-A5-gantt-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A5-word-after.png": {
+    "file": "/evidence/v1/plates/webkit-A5-word-after.png",
+    "kind": "file"
+  },
+  "/evidence/v1/plates/webkit-A5-word-before.png": {
+    "file": "/evidence/v1/plates/webkit-A5-word-before.png",
+    "kind": "file"
+  },
+  "/evidence/v1/sheets.css": {
+    "file": "/evidence/v1/sheets.css",
+    "kind": "file"
+  },
+  "/index.html": {
+    "kind": "redirect",
+    "location": "/",
+    "status": 307
+  },
+  "/package.json": {
+    "file": "/package.json",
+    "kind": "file"
+  },
+  "/verification": {
+    "file": "/verification.html",
+    "kind": "file"
+  },
+  "/verification.html": {
+    "kind": "redirect",
+    "location": "/verification",
+    "status": 307
+  }
+}

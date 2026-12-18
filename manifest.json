@@ -1,0 +1,1412 @@
+{
+  "baseURL": "./",
+  "packs": {
+    "archive/v1-current/pack-000.bin": {
+      "bytes": 1998798,
+      "sha256": "4485bf915920d4b26fc415fd13996dabce855e3ff3cceb2b5d8021ded15a2596"
+    }
+  },
+  "routes": {
+    "/CONTRIBUTING.html": {
+      "c": 3085,
+      "n": 6417,
+      "o": 0,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "321aabb511c889ee8acdd0afcee7fca590184245cc5da61614c2a07aa1927860",
+      "t": "text/html; charset=utf-8"
+    },
+    "/CONTRIBUTING.md": {
+      "c": 1921,
+      "n": 4012,
+      "o": 3085,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "eae2878a4a5fa35568b3beeb79908784364e78b7eb6124dd63b4475a97a5ca2e",
+      "t": "text/markdown"
+    },
+    "/README.html": {
+      "c": 3864,
+      "n": 8924,
+      "o": 5006,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "512b8666814de4f416f78a7aaf0db16634d8ae8535e6d12b5d650a9fc7949acd",
+      "t": "text/html; charset=utf-8"
+    },
+    "/README.md": {
+      "c": 2705,
+      "n": 5787,
+      "o": 8870,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "fa82801c54e91b1584c8e3035a85ac767e8cc1d02d5090f18a0fbd4f23aed8ae",
+      "t": "text/markdown"
+    },
+    "/THIRD-PARTY-NOTICES.html": {
+      "c": 5014,
+      "n": 13815,
+      "o": 11575,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "a999dac56a93c32d3b9dca1af7c8e194e9601cb4fd09cb73a937d90fd064caa6",
+      "t": "text/html"
+    },
+    "/THIRD-PARTY-NOTICES.md": {
+      "c": 3701,
+      "n": 9207,
+      "o": 16589,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "2a63cb630ce74d06a59cbd00cd93d438beb516dc4034a607b259401b0c372383",
+      "t": "text/markdown"
+    },
+    "/dist/index.js": {
+      "c": 249167,
+      "n": 734266,
+      "o": 20290,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "dd3b19632dbb86c42ac5f6dc0a15ca76d9975c8815084b22a352ed0dfa82a906",
+      "t": "text/javascript"
+    },
+    "/dist/surimono-bridge.js": {
+      "c": 3831,
+      "n": 8290,
+      "o": 269457,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "58b0bd520cf39495c7d09fb7fc3a5fa3fdafa8b1cd299ec5e1af4ddd3498e07b",
+      "t": "text/javascript"
+    },
+    "/dist/types/engines/gantt-active-outline.d.ts": {
+      "c": 449,
+      "n": 1077,
+      "o": 273288,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "101e4653d0acccf170ee6381954ade5f29a9a4d2fc6bf3c33c4755baa7276cb8",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/dist/types/engines/gantt-milestone.d.ts": {
+      "c": 318,
+      "n": 577,
+      "o": 273737,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "1005f0c4a4bb2d197c0ecaf39a8be3bbe1c816ceada4023ff7c7a1be81a41cdf",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/dist/types/engines/requirement-fields.d.ts": {
+      "c": 251,
+      "n": 366,
+      "o": 274055,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "bb922188f609a8e9d87f5dbfb3a7cccf71cba249964d50a3e33d720bf4348937",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/dist/types/engines/svg.d.ts": {
+      "c": 479,
+      "n": 1058,
+      "o": 274306,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "72fbc2a92b216354f913ac8d818bfae21f366b139df8343ab227072a235b0dfd",
+      "t": "application/octet-stream"
+    },
+    "/dist/types/index.d.ts": {
+      "c": 809,
+      "n": 2365,
+      "o": 274785,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "ba00abafcb89a6d8f00e0fad9e35bf1473618035be7946b839f3f57f2c60605f",
+      "t": "application/octet-stream"
+    },
+    "/dist/types/native-requirement-fields.d.ts": {
+      "c": 271,
+      "n": 469,
+      "o": 275594,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "3b5806d744a61bbc1ad0bffdef0d676e013ce6fab784758494457d46096bffec",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/dist/types/standard-diagram.d.ts": {
+      "c": 2232,
+      "n": 10189,
+      "o": 275865,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5264af91b63a5628ad47eaf4300ac70a93e0a9e6c4af0d064337e742d7139ce1",
+      "t": "application/octet-stream"
+    },
+    "/dist/zugumi.js": {
+      "c": 249360,
+      "n": 734531,
+      "o": 278097,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "97665508c6cd1cd7c8667f99c2ffe919901b03b0749a81f54636a78da4e87ac5",
+      "t": "text/javascript"
+    },
+    "/distribution/open-kit.html": {
+      "c": 2807,
+      "n": 6294,
+      "o": 527457,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "77c902e16e32e33eb995d762b9e6215941408763de68486b67a4460c1ed5d9c4",
+      "t": "text/html"
+    },
+    "/docs/acceptance-resume.html": {
+      "c": 3351,
+      "n": 7616,
+      "o": 530264,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "10a4ef6a2cfa83aeeac1349c3490d79b828a15373405228b5a24322a2d7472ee",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/acceptance-resume.md": {
+      "c": 2153,
+      "n": 4951,
+      "o": 533615,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "0afc54dfa41f8749cc06a9e0b7e313418246267a1bfb1ce1d8048ea12d27d025",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/api.html": {
+      "c": 8078,
+      "n": 21873,
+      "o": 535768,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "0e62dafc5914dcb35992e27a6d6f2389c5919949cb6c2e79848e455bb018ddf6",
+      "t": "text/html"
+    },
+    "/docs/api.md": {
+      "c": 6595,
+      "n": 16248,
+      "o": 543846,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "053adc5b7bec895b87f97d4369a5a3f180745ee27eb3817cfdaf7e30bb336834",
+      "t": "text/markdown"
+    },
+    "/docs/architecture.html": {
+      "c": 3959,
+      "n": 9011,
+      "o": 550441,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "80f664e79426dd1d8a51ab75b1529779c322a7ddec707dc49c3b599ab9cbc8cd",
+      "t": "text/html"
+    },
+    "/docs/architecture.md": {
+      "c": 2735,
+      "n": 6091,
+      "o": 554400,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "b13d6116cd800d693e4988fb3203be77e3a71b5a3ee207ea152148482ea66872",
+      "t": "text/markdown"
+    },
+    "/docs/browser-resource-lifecycle.html": {
+      "c": 2515,
+      "n": 5404,
+      "o": 557135,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "e04efc2be9db529be9c4d0ca0ee7ea0ddfd883ed21e7abf955f7ed07474a1001",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/browser-resource-lifecycle.md": {
+      "c": 1345,
+      "n": 2887,
+      "o": 559650,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "1c201a212ac251b3aaeeb9bc20d407e4c2f04678d853d7b526371d0d4c82348a",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/c4-authored-captions.html": {
+      "c": 5306,
+      "n": 12943,
+      "o": 560995,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "9965f57959804e892535f682254730de72b83dcadebb99e2168e6b5e3d9e9444",
+      "t": "text/html"
+    },
+    "/docs/c4-authored-captions.md": {
+      "c": 4039,
+      "n": 10119,
+      "o": 566301,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "e12e1466528a8f9d61bc48f85b224f2639b53bf0f22854bd5fc70b411c3884ce",
+      "t": "text/markdown"
+    },
+    "/docs/c4-occurrences.html": {
+      "c": 3577,
+      "n": 7818,
+      "o": 570340,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "bf109b6bb71497e69517e46d348753046985c136ce3c3cdc8059bcd763fd00c8",
+      "t": "text/html"
+    },
+    "/docs/c4-occurrences.md": {
+      "c": 2395,
+      "n": 5275,
+      "o": 573917,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "53ce504f40ca5003c01c5e1b36ff33f6356d70d69eca1013754e22a264faf1a1",
+      "t": "text/markdown"
+    },
+    "/docs/c4-stock-print-palette.html": {
+      "c": 2195,
+      "n": 4085,
+      "o": 576312,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "78944f3dc22acd5cec179478bcaf8bdf1e215dd2eb8669fb429d8e984286d896",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/c4-stock-print-palette.md": {
+      "c": 1096,
+      "n": 1960,
+      "o": 578507,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "b67687950b15780787e41f432490030350843bc537ef67fb58e7ee4da116e09f",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/compatibility.html": {
+      "c": 7488,
+      "n": 19270,
+      "o": 579603,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "90c3e6090b514e45d15ca37ff0f0eb4d8ca007290f584971ad4758e4719d574a",
+      "t": "text/html"
+    },
+    "/docs/compatibility.md": {
+      "c": 6121,
+      "n": 14886,
+      "o": 587091,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "4019eaa4f591a546e09ee124cd0030700e95904d9b59784a929cde8b38dbaaab",
+      "t": "text/markdown"
+    },
+    "/docs/development.html": {
+      "c": 10986,
+      "n": 39155,
+      "o": 593212,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "3a714b08d70fad99c852e65165b59066c7c5aec222818080af84666589f3c883",
+      "t": "text/html"
+    },
+    "/docs/development.md": {
+      "c": 9478,
+      "n": 33758,
+      "o": 604198,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "4571ebc78c12f2c41a069e39de33f00545a442058d5cfab8bf96a73b09f75249",
+      "t": "text/markdown"
+    },
+    "/docs/er-comment-branch-fit.html": {
+      "c": 5570,
+      "n": 13225,
+      "o": 613676,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "83a4b084ad9cbaeb70e51261064596d4a7ab558b15cdf60bdaa1efd95c4fd72f",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-comment-branch-fit.md": {
+      "c": 4366,
+      "n": 10750,
+      "o": 619246,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "a17475c2d0590afa785083aefa4ef36e0adf0bcdee05ef8b4dd0a3ccd131218f",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/er-comment-density.html": {
+      "c": 4466,
+      "n": 10107,
+      "o": 623612,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "580774a5a742504991f1959c44eac3c332341370cf4ed2f54bd151758cf82a68",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-comment-density.md": {
+      "c": 3292,
+      "n": 7732,
+      "o": 628078,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "47f4f63849f3065745a95210350d155efffcda1ffb55d26785e9bc8e7287cab5",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/er-compound-key-branch.html": {
+      "c": 3859,
+      "n": 8299,
+      "o": 631370,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "70567999f91ff938a3054714f7ea71776e93df26f1506a6112783e0c1065a388",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-compound-key-branch.md": {
+      "c": 2683,
+      "n": 5899,
+      "o": 635229,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c7bb3b4d6ce90c6ccc4f9903e4f0737d97e433453764968e2ce93821d1a0f220",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/er-density-diagnostics.html": {
+      "c": 3336,
+      "n": 7299,
+      "o": 637912,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "1b090f48aac0700a7f0577cfa5ab877913fa452d8969a9b73cc44a332384809b",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-density-diagnostics.md": {
+      "c": 2112,
+      "n": 4584,
+      "o": 641248,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "e78baf08eda6920fa81b3e965bead604c5db15878ec26cba31d83dafe0cf8f85",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/er-plain-branch-width.html": {
+      "c": 4110,
+      "n": 9076,
+      "o": 643360,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "b7cf45fe1bdea98a9d9bd32c2c279f3925ebf498de61442c7dc18b555b946a7a",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-plain-branch-width.md": {
+      "c": 2937,
+      "n": 6642,
+      "o": 647470,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "a185f83fd79055f9b639447ee2882ca28e40351512f72d558a1c1d3b39748c0f",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/er-rank-width.html": {
+      "c": 3329,
+      "n": 7196,
+      "o": 650407,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "bb8d0f96a73eac4c3097eab51a61d50153881a7beec06f82ccee2da8b9011464",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-rank-width.md": {
+      "c": 2175,
+      "n": 4874,
+      "o": 653736,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "b1bc8d2482d3776bd207a12554d234aa8abebb8886ea6a05fed5e60ebfc46cc6",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/er-single-table-width.html": {
+      "c": 3573,
+      "n": 7712,
+      "o": 655911,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "cad663695f7bbebb9062cb14f88401f1eb364eb6844b19d8c06eeca43055c74b",
+      "t": "text/html"
+    },
+    "/docs/er-single-table-width.md": {
+      "c": 2419,
+      "n": 5406,
+      "o": 659484,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "974033b7aa6ff08afe2d391a2c47ceb1f96ed4196bbfb5103c5b9c6d7c905baf",
+      "t": "text/markdown"
+    },
+    "/docs/er-staggered-branch.html": {
+      "c": 3447,
+      "n": 7545,
+      "o": 661903,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5c4dab0fcf10aa389e1551a49cbd156fadb519329faa37d2e7133998388e54c9",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-staggered-branch.md": {
+      "c": 2254,
+      "n": 4947,
+      "o": 665350,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "6413073365dbc99d6420d3bad663f8ec2887ea04578788272a8a809c9a661a9a",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/er-staggered-continuation.html": {
+      "c": 4375,
+      "n": 9764,
+      "o": 667604,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "4a52abde88d9d8e4152f2e550e12ed28abd05d1055438453459e33514d476590",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-staggered-continuation.md": {
+      "c": 3175,
+      "n": 7154,
+      "o": 671979,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "62e74531e0385f44bb8288ae999376a1e9e342af1e2940c4f721a63afa34e396",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/er-staggered-lower-continuation-experiment.html": {
+      "c": 3624,
+      "n": 7599,
+      "o": 675154,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "57eb816cecc6e5e2ec59e9aa6e43cc4ba66da44d5930bbb3fa1705a4436c97ef",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-staggered-lower-continuation-experiment.md": {
+      "c": 2408,
+      "n": 4909,
+      "o": 678778,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "e401aab0e76a420244a5e4e9eb8fe4461fc800fc3ecfc7a62939a645bebc44b9",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/er-unbroken-cell-padding.html": {
+      "c": 5386,
+      "n": 12520,
+      "o": 681186,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5d88c9ea008e28818f7ce4d1bb4c64e407c797249ad6e020b93d7cf6ba8039f6",
+      "t": "text/html"
+    },
+    "/docs/er-unbroken-cell-padding.md": {
+      "c": 4224,
+      "n": 9998,
+      "o": 686572,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "ec07cbcee9847c8b6747da469d246fc5e3ac448a33915c680d4f44eb6a247e7d",
+      "t": "text/markdown"
+    },
+    "/docs/er-width-budget.html": {
+      "c": 3477,
+      "n": 7665,
+      "o": 690796,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "db1b7d50599acc2d956c0487d3dc49a27fbbfb91ddb4fe7ccc55ea23a8c7e37d",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/er-width-budget.md": {
+      "c": 2229,
+      "n": 4924,
+      "o": 694273,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "47bb54590769c47fde54f543e185f932111685402807e5e8c0060e132f16da31",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/journey-actor-spacing-experiment.html": {
+      "c": 3231,
+      "n": 6715,
+      "o": 696502,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "20bc82127aa590ff4d2cbb8ad6d574ce50df3529df9a988a68fa8a50fde993d6",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/journey-actor-spacing-experiment.md": {
+      "c": 2075,
+      "n": 4276,
+      "o": 699733,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "dd1e3ce5ec2974f9e5cf1c393317213f63a376de7016344dfbe409bceb612a80",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/layout-recipes.html": {
+      "c": 7451,
+      "n": 19148,
+      "o": 701808,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "6c69df6fc9e64de19bf76ce2fea946e8df3e287889ed7cf0009cfb34e4c931f6",
+      "t": "text/html"
+    },
+    "/docs/layout-recipes.md": {
+      "c": 5943,
+      "n": 14346,
+      "o": 709259,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "a05c3cc442b8569e41f6f36e33e135a89e7aefb06846b482e1896daba25045bc",
+      "t": "text/markdown"
+    },
+    "/docs/licensing.html": {
+      "c": 4311,
+      "n": 10817,
+      "o": 715202,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "dd6dedd4c3a3f62c47a295a5fbff90459955ca09da88253a2a862c8c203ea186",
+      "t": "text/html"
+    },
+    "/docs/licensing.md": {
+      "c": 3108,
+      "n": 7598,
+      "o": 719513,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "070aa91bcb11b6bca88ea4e949b5428d0f15d877dd34e7c61625e1562ba1e744",
+      "t": "text/markdown"
+    },
+    "/docs/manuscript-options.html": {
+      "c": 6290,
+      "n": 17181,
+      "o": 722621,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5cb303719b45041ef67080c9248d70ae8cfb1f8005c155812d8450437859d0a8",
+      "t": "text/html"
+    },
+    "/docs/manuscript-options.md": {
+      "c": 4855,
+      "n": 11892,
+      "o": 728911,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5c1e9a673a9e1b3708104dec98587c7a4405b51e02f7bdd983e41e1e1bd4e4f8",
+      "t": "text/markdown"
+    },
+    "/docs/next-steps.html": {
+      "c": 2176,
+      "n": 4467,
+      "o": 733766,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "df769c2995a072fd47db5c8a18dad254885e37161de71214006d0cabc7946270",
+      "t": "text/html"
+    },
+    "/docs/next-steps.md": {
+      "c": 1069,
+      "n": 2034,
+      "o": 735942,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "90edddbd2c0298759948340eabdd33d008be8273262d54f894ec7d6b1cfec813",
+      "t": "text/markdown"
+    },
+    "/docs/package.html": {
+      "c": 5714,
+      "n": 14380,
+      "o": 737011,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "8480fbdf3f9709034d329ab361e5eedb4037e9f3e8e5d13dedefd586697a7b5f",
+      "t": "text/html"
+    },
+    "/docs/package.md": {
+      "c": 4407,
+      "n": 10285,
+      "o": 742725,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "37f072e9f09cde798a9b59487b419f86fe1ec21956a02f9dadce9fea2319dd88",
+      "t": "text/markdown"
+    },
+    "/docs/public-handoff.html": {
+      "c": 4093,
+      "n": 9950,
+      "o": 747132,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "a54912cef881d8363b785a50ba8d3a15c8c49111a4fcbf2f86df15a7fcfd0275",
+      "t": "text/html"
+    },
+    "/docs/public-handoff.md": {
+      "c": 2908,
+      "n": 7189,
+      "o": 751225,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "537eb8f8629e2f5e848acd2e5758d46a7841540de4a0e08f6264af66980cf43c",
+      "t": "text/markdown"
+    },
+    "/docs/public-source.html": {
+      "c": 5119,
+      "n": 13307,
+      "o": 754133,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "8e7a872201f070ffeec630147c8f4ba404cff95054246974dc9789778422a599",
+      "t": "text/html"
+    },
+    "/docs/public-source.md": {
+      "c": 3842,
+      "n": 9830,
+      "o": 759252,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "d2841c6f422de0355fdaa529962c677aba6aeeb4ca682213946daaaa6e51f510",
+      "t": "text/markdown"
+    },
+    "/docs/python-source-checks.html": {
+      "c": 2763,
+      "n": 6109,
+      "o": 763094,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "95bd43f6e3ed6f85b444d8fe4597723b351e73a0684a3648099fc484e93cdf8a",
+      "t": "text/html"
+    },
+    "/docs/python-source-checks.md": {
+      "c": 1622,
+      "n": 3696,
+      "o": 765857,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "84f79cc2da1ce95ce24dc1a108b38d056db7684371ce82fec335f6af04a08e4f",
+      "t": "text/markdown"
+    },
+    "/docs/rc40-acceptance.html": {
+      "c": 6598,
+      "n": 18446,
+      "o": 767479,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "55ef836aab1a82eb4f311fbe807f212a5f9dc1e16f55ebfb42a2de311f02e8b1",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/rc40-acceptance.md": {
+      "c": 5275,
+      "n": 13923,
+      "o": 774077,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c9244b1ceff7f9e7ec5d84542b7148a1db9011f2746d1932abb34231aac62cc9",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/rc41-acceptance.html": {
+      "c": 5551,
+      "n": 12684,
+      "o": 779352,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "6a32fa12a97b5c6215638353f27d71fd6fc8506ecb5d8840bdb4ace6af9e21ea",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/rc41-acceptance.md": {
+      "c": 4289,
+      "n": 9460,
+      "o": 784903,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "e25de120cc6dffb6202c4ea6b0d26686722c12d2dfea5c982e538ca0a1beeb79",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/rc42-acceptance.html": {
+      "c": 4022,
+      "n": 10041,
+      "o": 789192,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "e14ca369ff1212a8ed14098642587dce354ad6eecc0a75b1332a3e734eebd38e",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/rc42-acceptance.md": {
+      "c": 2781,
+      "n": 6295,
+      "o": 793214,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "97a06ab9a14e697aa3cb97135215086c863f00c2d96e0d54963ce95f6f6f4341",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/releases/rc28-mit.html": {
+      "c": 2067,
+      "n": 4285,
+      "o": 795995,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5637741be2bd686271fb1bc5177857409f578aa8c060b56596f6b0f63043c5a1",
+      "t": "text/html"
+    },
+    "/docs/releases/rc28-mit.md": {
+      "c": 995,
+      "n": 2049,
+      "o": 798062,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "0949f192ea56e1490858247a278c86f0635c550594d472f0b584ec66870a3524",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc28.html": {
+      "c": 3551,
+      "n": 7509,
+      "o": 799057,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "4a0bde906b2b2185ff00a050fba43e2b3c4590e66b8b2e8d77296547a53229e9",
+      "t": "text/html"
+    },
+    "/docs/releases/rc28.md": {
+      "c": 2405,
+      "n": 4949,
+      "o": 802608,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "fadb60911a82225a0ab3fc867cbe22b065726820a8ac20a00f23952fca7fe492",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc29.html": {
+      "c": 4625,
+      "n": 10204,
+      "o": 805013,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "161cb3ee6ca510685e4333771b0b5ac371620b1fbb800cf429a758871b222806",
+      "t": "text/html"
+    },
+    "/docs/releases/rc29.md": {
+      "c": 3427,
+      "n": 7529,
+      "o": 809638,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "35c6536358ab85501703467455885faab6ec1ce201a712cb5755bd15b07cdc05",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc30.html": {
+      "c": 3871,
+      "n": 8423,
+      "o": 813065,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "82dd66d07454090af0c2fb713a81d2e8f4fdf99f28bfbb1d0d9732af1cc6d1cd",
+      "t": "text/html"
+    },
+    "/docs/releases/rc30.md": {
+      "c": 2673,
+      "n": 5810,
+      "o": 816936,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "e90f274c7dc7c963afa4e41dfbf155992841ca96d63acee75de936d170dd5037",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc31.html": {
+      "c": 4335,
+      "n": 9648,
+      "o": 819609,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "cf2f7e89fe1990cddcc88d17d40df7f2febd393cce18af0b0cf274ee661d685b",
+      "t": "text/html"
+    },
+    "/docs/releases/rc31.md": {
+      "c": 3041,
+      "n": 6877,
+      "o": 823944,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "a374a41e5ab79cc0b29ef2f61f40851abb849f4f25a7c5cbbec1fb7f67af3efc",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc32.html": {
+      "c": 3872,
+      "n": 8427,
+      "o": 826985,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "b21b20b09872dca9378ed8f23703611f2ed77cebf4917d25e2d0027019336d81",
+      "t": "text/html"
+    },
+    "/docs/releases/rc32.md": {
+      "c": 2673,
+      "n": 5858,
+      "o": 830857,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "afc0e18e0cc6bbf87053eee9c016f0cf841d67b559761b99f95b7c175559d3a2",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc33.html": {
+      "c": 5009,
+      "n": 11572,
+      "o": 833530,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "f4345a17520a688c7f4df868883e3a3d1e4cf987cf127c6490475a3be619d027",
+      "t": "text/html"
+    },
+    "/docs/releases/rc33.md": {
+      "c": 3738,
+      "n": 8864,
+      "o": 838539,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "6cf645ae1bc54b53832a4145065917a7597fe655fd8af8407656138a5af270c3",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc34.html": {
+      "c": 5650,
+      "n": 13359,
+      "o": 842277,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c113f244905950ad6d96f1ac798efdb817330983e96c65642f7dbfdba05e25d9",
+      "t": "text/html"
+    },
+    "/docs/releases/rc34.md": {
+      "c": 4377,
+      "n": 10559,
+      "o": 847927,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "29096a39c263108fe5ad03acfbdec0ad4a73b5c613b736e58d62f2cc75660eeb",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc35.html": {
+      "c": 4590,
+      "n": 10389,
+      "o": 852304,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "0bb2e0450f8d4c81fb4ee313f5f3eba6f2c058f30169b58d572d9e4d9290922b",
+      "t": "text/html"
+    },
+    "/docs/releases/rc35.md": {
+      "c": 3283,
+      "n": 7457,
+      "o": 856894,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "abb57ef2348100827359acec6ef0ff8b23d938397fafe91ed88e79a882e3cebf",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc36.html": {
+      "c": 4369,
+      "n": 9760,
+      "o": 860177,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "fa99320a58c8f4f2adf85a5bfd8c2f623e5d69f58d4149d074c79e83c1c4391d",
+      "t": "text/html"
+    },
+    "/docs/releases/rc36.md": {
+      "c": 3171,
+      "n": 7231,
+      "o": 864546,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "753ca2d31a3eea27abf4819d8ca5047e58a41b1dd5df40ffe7c84fbfc2e4cfbf",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc37.html": {
+      "c": 3530,
+      "n": 7688,
+      "o": 867717,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "42d765693ec43745ab783f441998de35321a411a84f1af346a9c7861da49edd6",
+      "t": "text/html"
+    },
+    "/docs/releases/rc37.md": {
+      "c": 2342,
+      "n": 5183,
+      "o": 871247,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c14ea98043b6deab4abbf6f6420f90a69d3193b75f7fca5e1bd6ca07a164e58a",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc38.html": {
+      "c": 3356,
+      "n": 7231,
+      "o": 873589,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "ada0ca57e0543bacf8f858e3e24295b5c79460e920adaabc2d75c681901e6661",
+      "t": "text/html"
+    },
+    "/docs/releases/rc38.md": {
+      "c": 2202,
+      "n": 4853,
+      "o": 876945,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "447e1dcae7fde9e0a33c8f03e933fd385f6ca272c77434a3fb2c3fc1c2786a66",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc39.html": {
+      "c": 3718,
+      "n": 8055,
+      "o": 879147,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "b1560448ddeb477c3fee0d078435c7755902a5b37c201d2bb8e0502f54ef20f2",
+      "t": "text/html"
+    },
+    "/docs/releases/rc39.md": {
+      "c": 2529,
+      "n": 5548,
+      "o": 882865,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "d89ea36690a02cbb46e20cf3496cd86a479f9e507b008d9cb2960966583c71fa",
+      "t": "text/markdown"
+    },
+    "/docs/releases/rc41.html": {
+      "c": 4310,
+      "n": 10449,
+      "o": 885394,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "be8cb7beeae368825445c83439b5d2f539362569b11d39841d7cef9c39b00fbf",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/releases/rc41.md": {
+      "c": 3110,
+      "n": 6770,
+      "o": 889704,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "cf1fb6ca122b2167c45a286f4f8a512c5187f15a94b4a636012f11aadfa50887",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/releases/rc42.html": {
+      "c": 4288,
+      "n": 10437,
+      "o": 892814,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "bf42a83eea43ed4a6a22833038e7478dd3acd9af9f111b01820514067d699b9c",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/releases/rc42.md": {
+      "c": 3059,
+      "n": 6598,
+      "o": 897102,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c405495f8639eb78e6000451a2c9861594b81fcbad226b61619d1e2246012603",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/releases/v1.html": {
+      "c": 3578,
+      "n": 8280,
+      "o": 900161,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "14279affb66ba1293ac0e6aaa09b19ab9205a50d1f97f791efdd54f80c7a67b4",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/releases/v1.md": {
+      "c": 2392,
+      "n": 5186,
+      "o": 903739,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "93426995925c1cac5f171476ed00af5c474c38de10e597db3b57c6271b793885",
+      "t": "text/markdown; charset=utf-8"
+    },
+    "/docs/sequence-caption-repair.html": {
+      "c": 3914,
+      "n": 9148,
+      "o": 906131,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c1b15f6f3f5c026576eb24b5932a85c7dd8c6cfd19778e83f3d44c89f606782d",
+      "t": "text/html"
+    },
+    "/docs/sequence-caption-repair.md": {
+      "c": 2749,
+      "n": 6425,
+      "o": 910045,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "07dfe36ac1f7b769f5b8048a1b2037bbd709baacf9e5579005d6d1544c850252",
+      "t": "text/markdown"
+    },
+    "/docs/sequence-critical-activation-clearance.html": {
+      "c": 5343,
+      "n": 12651,
+      "o": 912794,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "26e71d5b11e67df5e0f16431843444be68891eca4dfc8eb2892a6275a01c9fad",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/sequence-critical-activation-clearance.md": {
+      "c": 4108,
+      "n": 9995,
+      "o": 918137,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "6f4a5f84f2bc986dde66fe8153ac251f800840c0fe00c85b7fd50ae72fe3948e",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/sequence-inline-activation.html": {
+      "c": 4616,
+      "n": 11643,
+      "o": 922245,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "a2dd86425356509e903eb261abc4f06b2693e9744d48d1697fb3a4375bfe780f",
+      "t": "text/html"
+    },
+    "/docs/sequence-inline-activation.md": {
+      "c": 3330,
+      "n": 8359,
+      "o": 926861,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "74fb046bc170060007d06dad78a5712cf5a4b41a156d788c6ef674650bcddb53",
+      "t": "text/markdown"
+    },
+    "/docs/sequence-joint-header-clearance.html": {
+      "c": 4618,
+      "n": 10830,
+      "o": 930191,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "84104bd9fc26de9e527b6cb8d4885cca0019f0b634bcb0c20d05c4bef5cdea36",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/sequence-joint-header-clearance.md": {
+      "c": 3350,
+      "n": 7959,
+      "o": 934809,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "ca6933fceea0bfef41d4af22130bcd9c75fe778d9f111107d35840d3b5ae60c6",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/docs/sequence-keyword-tab-clearance.html": {
+      "c": 4794,
+      "n": 11544,
+      "o": 938159,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "6d164ea2edb384a414a6db59f8c7791fced9b8141627501b9e53580421ebbcbe",
+      "t": "text/html"
+    },
+    "/docs/sequence-keyword-tab-clearance.md": {
+      "c": 3631,
+      "n": 9272,
+      "o": 942953,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c6886d576447dc5c1303a1d7d8c4f4605456219aab67242de5f7330da380c70b",
+      "t": "text/markdown"
+    },
+    "/docs/sequence-message-columns.html": {
+      "c": 3817,
+      "n": 8741,
+      "o": 946584,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "168947e17267f1be722d638d561f7a91b2c748644248cde56c1d59772e45230e",
+      "t": "text/html"
+    },
+    "/docs/sequence-message-columns.md": {
+      "c": 2649,
+      "n": 6442,
+      "o": 950401,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "0a5b468cc00d8da06a974ffd578cecd450f96120e546037336def9a1b3309653",
+      "t": "text/markdown"
+    },
+    "/docs/sequence-page-height.html": {
+      "c": 3412,
+      "n": 7438,
+      "o": 953050,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "64dbc925d8489c87c0b8cf58f60c1dfd8ad91c9414e4b909283a1b434ce425cb",
+      "t": "text/html"
+    },
+    "/docs/sequence-page-height.md": {
+      "c": 2226,
+      "n": 5048,
+      "o": 956462,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "4ec1843511a3e2f964d86f652d470092a9e774f2cc0ffdbdd26b14f1fcd1047c",
+      "t": "text/markdown"
+    },
+    "/docs/sequence-self-label-clearance.html": {
+      "c": 7696,
+      "n": 20242,
+      "o": 958688,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "af4bfd0a5eb173149ec1a30bd905f400b71b7a67a11fad96b7bc65b8a0a82e00",
+      "t": "text/html"
+    },
+    "/docs/sequence-self-label-clearance.md": {
+      "c": 6448,
+      "n": 17623,
+      "o": 966384,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "d26fbcb5548c7eced96c526181a68c14da9822bd7a3cc5dfbac4455cb09a51ab",
+      "t": "text/markdown"
+    },
+    "/docs/state-terminal-layout.html": {
+      "c": 2871,
+      "n": 6038,
+      "o": 972832,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "b78329348c722f2abf8d96e034b62ff4cf001d3517d8fe6bd597701c5aa7cfbc",
+      "t": "text/html"
+    },
+    "/docs/state-terminal-layout.md": {
+      "c": 1706,
+      "n": 3628,
+      "o": 975703,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "dd6c36c778b71c4061f33500deda73ec64e9dbe0ed302c1ecd19471abaf43bfb",
+      "t": "text/markdown"
+    },
+    "/docs/svg-language-context.html": {
+      "c": 2548,
+      "n": 5348,
+      "o": 977409,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "a03e29033259b75869b2276a9e9e242fc1d78b9278ab731b18a2a637f8966a00",
+      "t": "text/html"
+    },
+    "/docs/svg-language-context.md": {
+      "c": 1450,
+      "n": 3059,
+      "o": 979957,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "1e148ea37d3934444d0d20f3de76d59b6b5b6e9e794e6f70453f90d1b44acc59",
+      "t": "text/markdown"
+    },
+    "/docs/theme-schema.html": {
+      "c": 6123,
+      "n": 17547,
+      "o": 981407,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5154e30e3e8f63df25146eabe07038bc11a4b88274286d1fef7c197972e1f2bc",
+      "t": "text/html"
+    },
+    "/docs/theme-schema.md": {
+      "c": 4711,
+      "n": 11830,
+      "o": 987530,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "b61b95c7075d59b9a76c1c5a108f0c41bc4234decc6097610f4fab12a46730b2",
+      "t": "text/markdown"
+    },
+    "/docs/v1-acceptance.html": {
+      "c": 3911,
+      "n": 9725,
+      "o": 992241,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "3170181b79335623524b9428afc7508148caf1bf1b9f76dbab2a042f2331ed8d",
+      "t": "text/html; charset=utf-8"
+    },
+    "/docs/v1-acceptance.md": {
+      "c": 2664,
+      "n": 5937,
+      "o": 996152,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c93d08fbf499328c4dfa896a4c61350a79f7f7ae6bda3097e329e93954014454",
+      "t": "text/markdown; charset=utf-8"
+    },
+    "/documentation.json": {
+      "c": 8145,
+      "n": 44039,
+      "o": 998816,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "990b7a93c4d0df88e053067670129e08bec16e38fc24412ae7622afa613e1480",
+      "t": "application/json; charset=utf-8"
+    },
+    "/editions/index.html": {
+      "c": 1438,
+      "n": 2838,
+      "o": 1006961,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "e062f46f761dee1f4fa01338ce8246f2f720f541cece965c7c41789a0bdd74d2",
+      "t": "text/html; charset=utf-8"
+    },
+    "/evidence/v1/Zugumi-Gantt.pdf": {
+      "c": 90646,
+      "n": 138510,
+      "o": 1008399,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "fa5d20596f819ee1a6744fd52a76990885931b87f358ef4ca10c8ddfc7da4d40",
+      "t": "application/pdf"
+    },
+    "/evidence/v1/Zugumi-Requirement.pdf": {
+      "c": 61672,
+      "n": 99517,
+      "o": 1099045,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "b4144c39e1bbc6aa61bfc4daafbf43131dcdf44eb96386cd7eadfa4a5ffdac64",
+      "t": "application/pdf"
+    },
+    "/evidence/v1/compare.html": {
+      "c": 2958,
+      "n": 8972,
+      "o": 1160717,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "9f9999d70ade4c807c523e4c6a8f069b6b74be591af456fa8fe53ad7ed27f3f1",
+      "t": "text/html; charset=utf-8"
+    },
+    "/evidence/v1/compare.js": {
+      "c": 2745,
+      "n": 6630,
+      "o": 1163675,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "bb10e703118bfe443dd0e9eda4b84809dc1bda0fc6e401d9fa95d0a8c25a878d",
+      "t": "text/javascript; charset=utf-8"
+    },
+    "/evidence/v1/first-diagram.txt": {
+      "c": 872,
+      "n": 1824,
+      "o": 1166420,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "a0e40cfc216f4c36d735837aed8515eb61d03c40130712c5e29e4eae57092c56",
+      "t": "text/plain; charset=utf-8"
+    },
+    "/evidence/v1/guides.css": {
+      "c": 724,
+      "n": 1824,
+      "o": 1167292,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "dcbad686c4e87d3bce0c91721f09a048aade773129f0612e71bedbaa2b7db289",
+      "t": "text/css; charset=utf-8"
+    },
+    "/evidence/v1/plates/chromium-A4-fields-after.png": {
+      "c": 29606,
+      "n": 32728,
+      "o": 1168016,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "573acd89daf1d1e1778a2192e5261df9aaa40c2f461ceca42da580d020786c83",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A4-fields-before.png": {
+      "c": 29605,
+      "n": 32721,
+      "o": 1197622,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "3b3da62b39286a4ac75a02ddcfd8b82f1926d8a0a1a737f40bb845e11f6199d7",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A4-gantt-after.png": {
+      "c": 62764,
+      "n": 70313,
+      "o": 1227227,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c4f443a6af746fe9b4f7979b94f9fab14e42d217657f99833bbecc191fb58512",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A4-gantt-before.png": {
+      "c": 58428,
+      "n": 66231,
+      "o": 1289991,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "d23f5dda1e5b949bc33d70d0597f2c98e7ac8e9e485a7ce834c727691629f6ad",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A4-word-after.png": {
+      "c": 12465,
+      "n": 13003,
+      "o": 1348419,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5912a37416ba24319b700381757299f36c62b23d49790b6a60bff504f4af1c5c",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A4-word-before.png": {
+      "c": 12495,
+      "n": 13031,
+      "o": 1360884,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "1f6284166313bb6faa7ea0459a78ef06bc8bcad47846a612a39c69f145f00bd8",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A5-fields-after.png": {
+      "c": 29606,
+      "n": 32728,
+      "o": 1373379,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "573acd89daf1d1e1778a2192e5261df9aaa40c2f461ceca42da580d020786c83",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A5-fields-before.png": {
+      "c": 29605,
+      "n": 32721,
+      "o": 1402985,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "3b3da62b39286a4ac75a02ddcfd8b82f1926d8a0a1a737f40bb845e11f6199d7",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A5-gantt-after.png": {
+      "c": 62126,
+      "n": 67030,
+      "o": 1432590,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "758118c6b22ceaa2d46c16041c597bac083d93a9aacc7f48f035dc0a5d8329d6",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A5-gantt-before.png": {
+      "c": 57897,
+      "n": 63436,
+      "o": 1494716,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "ceb13858e936a98201cdc0d98c17959ed6c4a59e08f7b66ceb9da8f2ad880d40",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A5-word-after.png": {
+      "c": 12465,
+      "n": 13003,
+      "o": 1552613,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5912a37416ba24319b700381757299f36c62b23d49790b6a60bff504f4af1c5c",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/chromium-A5-word-before.png": {
+      "c": 12495,
+      "n": 13031,
+      "o": 1565078,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "1f6284166313bb6faa7ea0459a78ef06bc8bcad47846a612a39c69f145f00bd8",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A4-fields-after.png": {
+      "c": 29705,
+      "n": 32726,
+      "o": 1577573,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "99498c87e8ab87e15981fc87476e3f39f985155126fde3a88cbd4605c6852811",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A4-fields-before.png": {
+      "c": 29604,
+      "n": 32724,
+      "o": 1607278,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "30f64378d1a290bb879c48f48ca0b7704313b875ca5c96c8663a2fb983151ce6",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A4-gantt-after.png": {
+      "c": 62764,
+      "n": 70313,
+      "o": 1636882,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "c4f443a6af746fe9b4f7979b94f9fab14e42d217657f99833bbecc191fb58512",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A4-gantt-before.png": {
+      "c": 58428,
+      "n": 66231,
+      "o": 1699646,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "d23f5dda1e5b949bc33d70d0597f2c98e7ac8e9e485a7ce834c727691629f6ad",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A4-word-after.png": {
+      "c": 12468,
+      "n": 13003,
+      "o": 1758074,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "8768ad251fc9f81177ec6c00b7dfd2de46655d3488c315a714036b01a4097af7",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A4-word-before.png": {
+      "c": 12500,
+      "n": 13032,
+      "o": 1770542,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "85cb2a0cdd47696891529b9e2d842a8e6acfe9a9affe05612e8f1a600f04be27",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A5-fields-after.png": {
+      "c": 29705,
+      "n": 32726,
+      "o": 1783042,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "99498c87e8ab87e15981fc87476e3f39f985155126fde3a88cbd4605c6852811",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A5-fields-before.png": {
+      "c": 29604,
+      "n": 32724,
+      "o": 1812747,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "30f64378d1a290bb879c48f48ca0b7704313b875ca5c96c8663a2fb983151ce6",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A5-gantt-after.png": {
+      "c": 62126,
+      "n": 67030,
+      "o": 1842351,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "758118c6b22ceaa2d46c16041c597bac083d93a9aacc7f48f035dc0a5d8329d6",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A5-gantt-before.png": {
+      "c": 57897,
+      "n": 63436,
+      "o": 1904477,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "ceb13858e936a98201cdc0d98c17959ed6c4a59e08f7b66ceb9da8f2ad880d40",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A5-word-after.png": {
+      "c": 12468,
+      "n": 13003,
+      "o": 1962374,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "8768ad251fc9f81177ec6c00b7dfd2de46655d3488c315a714036b01a4097af7",
+      "t": "image/png"
+    },
+    "/evidence/v1/plates/webkit-A5-word-before.png": {
+      "c": 12500,
+      "n": 13032,
+      "o": 1974842,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "85cb2a0cdd47696891529b9e2d842a8e6acfe9a9affe05612e8f1a600f04be27",
+      "t": "image/png"
+    },
+    "/evidence/v1/sheets.css": {
+      "c": 4470,
+      "n": 14928,
+      "o": 1987342,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "6beefb8857d18ecbc30a4ea38215967a0dfa2a53a6acde331e39fde36bbad68a",
+      "t": "text/css; charset=utf-8"
+    },
+    "/index.html": {
+      "c": 2503,
+      "n": 5701,
+      "o": 1991812,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "66cf4066c0f6e9e5dd60c4c5412d0860a0c540e616797660b44c2c537f7ac3c7",
+      "t": "text/html"
+    },
+    "/package.json": {
+      "c": 784,
+      "n": 2026,
+      "o": 1994315,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "93fc235692288b555205cd25d3cf05029583a23a5d79a12d2ed0e300bdc19d47",
+      "t": "application/json"
+    },
+    "/verification.html": {
+      "c": 3699,
+      "n": 7787,
+      "o": 1995099,
+      "p": "archive/v1-current/pack-000.bin",
+      "s": "5cfb47481c58b7fcd607b12593a8b1ae348493e9d5c438abba99a605718dd32e",
+      "t": "text/html"
+    }
+  },
+  "schemaVersion": 1
+}

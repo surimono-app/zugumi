@@ -1,0 +1,4581 @@
+{
+  "contentSHA256": "1dc6b3560b3ec79aaab118adead985a4889e30801bed3d15bb10797122eebae9",
+  "counts": {
+    "added": 44,
+    "unchanged": 121,
+    "updated": 80
+  },
+  "historyPrefix": "/history/rc42",
+  "implementation": "7bbfeb298337ddca3a7a2edfedc2705da237d6aa",
+  "kind": "zugumi-v1-route-migration",
+  "lookup": "Keys are paths relative to origin. For prior gzip bytes read [offset, offset + compressedBytes) of previousObject.url.",
+  "origin": "https://zugumi-paper-routing.phyten.chatgpt.site",
+  "packSHA256": "4485bf915920d4b26fc415fd13996dabce855e3ff3cceb2b5d8021ded15a2596",
+  "previousArchiveRevisions": {
+    "current": "39b87ca9e6c2ecf5beb265f2e37767676fd97489",
+    "original": "f093cc5f5df0941952c272d0bbf270b14878c941"
+  },
+  "previousExpectationsSHA256": "10eeb6c0aa189117d973ca4bbb080a716112d8d7357b7f4d6eec5f3bc08de131",
+  "previousRelease": "155c4b48c182ac59e41918f28cd25bcaa102fe1f",
+  "previousRouteCount": 57465,
+  "previousSiteSource": "1413473d71d8b95700daad8107b3b1ccb7fc605a",
+  "recordsCommit": "0d3709f1b71f3642f772271da57e850cc8d7ff87",
+  "redirectQueryPreserved": true,
+  "redirectStatus": 307,
+  "routes": {
+    "/": {
+      "action": "updated",
+      "current": {
+        "file": "/index.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/",
+      "previous": {
+        "bytes": 7067,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "bc0db4d2bf4744780fb82fc789c7921f095738f37845a94cad8d0eb7249c98de",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7067,
+        "compressedBytes": 2803,
+        "contentSHA256": "bc0db4d2bf4744780fb82fc789c7921f095738f37845a94cad8d0eb7249c98de",
+        "file": "/index.html",
+        "offset": 1150670,
+        "sha256": "2622d008a465c8ce8dea127460a9867b2efa7fa1ea69152458464d479a155feb",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-010.bin"
+      }
+    },
+    "/CONTRIBUTING": {
+      "action": "updated",
+      "current": {
+        "file": "/CONTRIBUTING.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/CONTRIBUTING",
+      "previous": {
+        "bytes": 5865,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "d3a12d1cdd0892e7d31dc6e74e7658d8e801451c8b7288c38c40f54ecd675b7f",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5865,
+        "compressedBytes": 2906,
+        "contentSHA256": "d3a12d1cdd0892e7d31dc6e74e7658d8e801451c8b7288c38c40f54ecd675b7f",
+        "file": "/CONTRIBUTING.html",
+        "offset": 0,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/CONTRIBUTING.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/CONTRIBUTING",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/CONTRIBUTING",
+      "preservedAt": "/history/rc42/CONTRIBUTING.html",
+      "previous": {
+        "location": "/CONTRIBUTING",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/CONTRIBUTING.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/CONTRIBUTING.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/CONTRIBUTING.md",
+      "previous": {
+        "bytes": 4012,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "eae2878a4a5fa35568b3beeb79908784364e78b7eb6124dd63b4475a97a5ca2e",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4012,
+        "compressedBytes": 1947,
+        "contentSHA256": "eae2878a4a5fa35568b3beeb79908784364e78b7eb6124dd63b4475a97a5ca2e",
+        "file": "/CONTRIBUTING.md",
+        "offset": 229411,
+        "sha256": "c95f2378afe1e423b958e1d6763bd678e5b4590741d783be0e0a7df1c632f766",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-000.bin"
+      }
+    },
+    "/README": {
+      "action": "updated",
+      "current": {
+        "file": "/README.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/README",
+      "previous": {
+        "bytes": 14685,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "486548f20cc668586742541b49696be7674cc0de474623e5e245777acd0e9e87",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 14685,
+        "compressedBytes": 5844,
+        "contentSHA256": "486548f20cc668586742541b49696be7674cc0de474623e5e245777acd0e9e87",
+        "file": "/README.html",
+        "offset": 2906,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/README.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/README",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/README",
+      "preservedAt": "/history/rc42/README.html",
+      "previous": {
+        "location": "/README",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/README.md": {
+      "action": "updated",
+      "current": {
+        "file": "/README.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/README.md",
+      "previous": {
+        "bytes": 11033,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "4a2fdf971dda8428cf663e4be4a9b8832a58bf4c7a4d7534fbbdaabd2cd203a3",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 11033,
+        "compressedBytes": 4796,
+        "contentSHA256": "4a2fdf971dda8428cf663e4be4a9b8832a58bf4c7a4d7534fbbdaabd2cd203a3",
+        "file": "/README.md",
+        "offset": 8750,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/THIRD-PARTY-NOTICES": {
+      "action": "updated",
+      "current": {
+        "file": "/THIRD-PARTY-NOTICES.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/THIRD-PARTY-NOTICES",
+      "previous": {
+        "bytes": 13244,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "cf4471158ea8325d144a38baf0265e2976aeae60fa694c4a7fd1ffb033825b0b",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 13244,
+        "compressedBytes": 4847,
+        "contentSHA256": "cf4471158ea8325d144a38baf0265e2976aeae60fa694c4a7fd1ffb033825b0b",
+        "file": "/THIRD-PARTY-NOTICES.html",
+        "offset": 13546,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/THIRD-PARTY-NOTICES.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/THIRD-PARTY-NOTICES",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/THIRD-PARTY-NOTICES",
+      "preservedAt": "/history/rc42/THIRD-PARTY-NOTICES.html",
+      "previous": {
+        "location": "/THIRD-PARTY-NOTICES",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/THIRD-PARTY-NOTICES.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/THIRD-PARTY-NOTICES.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/THIRD-PARTY-NOTICES.md",
+      "previous": {
+        "bytes": 9207,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "2a63cb630ce74d06a59cbd00cd93d438beb516dc4034a607b259401b0c372383",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9207,
+        "compressedBytes": 3709,
+        "contentSHA256": "2a63cb630ce74d06a59cbd00cd93d438beb516dc4034a607b259401b0c372383",
+        "file": "/THIRD-PARTY-NOTICES.md",
+        "offset": 18393,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/dist/index.js": {
+      "action": "updated",
+      "current": {
+        "file": "/dist/index.js",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/dist/index.js",
+      "previous": {
+        "bytes": 723020,
+        "mime": "text/javascript",
+        "range": "ignore",
+        "sha256": "473ecae65206593b735b625a50efc50ddb4e3afca3a80b042d1a62e5d8b87bd4",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 723020,
+        "compressedBytes": 243435,
+        "contentSHA256": "473ecae65206593b735b625a50efc50ddb4e3afca3a80b042d1a62e5d8b87bd4",
+        "file": "/dist/index.js",
+        "offset": 3387332,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/dist/surimono-bridge.js": {
+      "action": "updated",
+      "current": {
+        "file": "/dist/surimono-bridge.js",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/dist/surimono-bridge.js",
+      "previous": {
+        "bytes": 8296,
+        "mime": "text/javascript",
+        "range": "ignore",
+        "sha256": "a9fb5a823863213f9f15f2f4ddcd523e1fe365f02036344cf415fe081dfed755",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 8296,
+        "compressedBytes": 3782,
+        "contentSHA256": "a9fb5a823863213f9f15f2f4ddcd523e1fe365f02036344cf415fe081dfed755",
+        "file": "/dist/surimono-bridge.js",
+        "offset": 3630767,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/dist/types/engines/gantt-active-outline.d.ts": {
+      "action": "added",
+      "current": {
+        "file": "/dist/types/engines/gantt-active-outline.d.ts",
+        "kind": "file"
+      }
+    },
+    "/dist/types/engines/gantt-milestone.d.ts": {
+      "action": "updated",
+      "current": {
+        "file": "/dist/types/engines/gantt-milestone.d.ts",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/dist/types/engines/gantt-milestone.d.ts",
+      "previous": {
+        "bytes": 531,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "3312e87cfc0cf4ea848dfdae9366c117a8adb71278aec7f458790b24763768ae",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 531,
+        "compressedBytes": 315,
+        "contentSHA256": "3312e87cfc0cf4ea848dfdae9366c117a8adb71278aec7f458790b24763768ae",
+        "file": "/dist/types/engines/gantt-milestone.d.ts",
+        "offset": 3643523,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/dist/types/engines/requirement-fields.d.ts": {
+      "action": "added",
+      "current": {
+        "file": "/dist/types/engines/requirement-fields.d.ts",
+        "kind": "file"
+      }
+    },
+    "/dist/types/engines/svg.d.ts": {
+      "action": "updated",
+      "current": {
+        "file": "/dist/types/engines/svg.d.ts",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/dist/types/engines/svg.d.ts",
+      "previous": {
+        "bytes": 898,
+        "mime": "application/octet-stream",
+        "range": "ignore",
+        "sha256": "6bbdb1d36279b165de1f51789d1b86512bae55faa6a17993f5664b95c96ecf63",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 898,
+        "compressedBytes": 425,
+        "contentSHA256": "6bbdb1d36279b165de1f51789d1b86512bae55faa6a17993f5664b95c96ecf63",
+        "file": "/dist/types/engines/svg.d.ts",
+        "offset": 3644702,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/dist/types/index.d.ts": {
+      "action": "updated",
+      "current": {
+        "file": "/dist/types/index.d.ts",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/dist/types/index.d.ts",
+      "previous": {
+        "bytes": 2371,
+        "mime": "application/octet-stream",
+        "range": "ignore",
+        "sha256": "612e65143cd57c82631ba1f84944eb554f26f0a49f3dd9696681a2a4a5919c4c",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 2371,
+        "compressedBytes": 821,
+        "contentSHA256": "612e65143cd57c82631ba1f84944eb554f26f0a49f3dd9696681a2a4a5919c4c",
+        "file": "/dist/types/index.d.ts",
+        "offset": 3645686,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/dist/types/native-requirement-fields.d.ts": {
+      "action": "added",
+      "current": {
+        "file": "/dist/types/native-requirement-fields.d.ts",
+        "kind": "file"
+      }
+    },
+    "/dist/types/standard-diagram.d.ts": {
+      "action": "updated",
+      "current": {
+        "file": "/dist/types/standard-diagram.d.ts",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/dist/types/standard-diagram.d.ts",
+      "previous": {
+        "bytes": 10070,
+        "mime": "application/octet-stream",
+        "range": "ignore",
+        "sha256": "7862c0970bfb81cfacfbf963bb7df900b024217951a3408d5d7706db2887fd8e",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 10070,
+        "compressedBytes": 2212,
+        "contentSHA256": "7862c0970bfb81cfacfbf963bb7df900b024217951a3408d5d7706db2887fd8e",
+        "file": "/dist/types/standard-diagram.d.ts",
+        "offset": 3664187,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/dist/zugumi.js": {
+      "action": "updated",
+      "current": {
+        "file": "/dist/zugumi.js",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/dist/zugumi.js",
+      "previous": {
+        "bytes": 723285,
+        "mime": "text/javascript",
+        "range": "ignore",
+        "sha256": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 723285,
+        "compressedBytes": 243627,
+        "contentSHA256": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb",
+        "file": "/dist/zugumi.js",
+        "offset": 3667088,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/distribution/open-kit": {
+      "action": "updated",
+      "current": {
+        "file": "/distribution/open-kit.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/distribution/open-kit",
+      "previous": {
+        "bytes": 2079,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "2a9a155be5efb490d8069e1db6c3f09e578ca8b6566522254e43201c39cd2232",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 2079,
+        "compressedBytes": 1195,
+        "contentSHA256": "2a9a155be5efb490d8069e1db6c3f09e578ca8b6566522254e43201c39cd2232",
+        "file": "/distribution/open-kit.html",
+        "offset": 3910715,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/distribution/open-kit.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/distribution/open-kit",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/distribution/open-kit",
+      "preservedAt": "/history/rc42/distribution/open-kit.html",
+      "previous": {
+        "location": "/distribution/open-kit",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/acceptance-resume": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/acceptance-resume.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/acceptance-resume",
+      "previous": {
+        "bytes": 7051,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "81bd8d5d9e7d4fe1dcb30013284a019f33cdd4735898bd9c9c1e16a40c94f13f",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7051,
+        "compressedBytes": 3165,
+        "contentSHA256": "81bd8d5d9e7d4fe1dcb30013284a019f33cdd4735898bd9c9c1e16a40c94f13f",
+        "file": "/docs/acceptance-resume.html",
+        "offset": 3911910,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/acceptance-resume.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/acceptance-resume",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/acceptance-resume",
+      "preservedAt": "/history/rc42/docs/acceptance-resume.html",
+      "previous": {
+        "location": "/docs/acceptance-resume",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/acceptance-resume.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/acceptance-resume.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/acceptance-resume.md",
+      "previous": {
+        "bytes": 4951,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "0afc54dfa41f8749cc06a9e0b7e313418246267a1bfb1ce1d8048ea12d27d025",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4951,
+        "compressedBytes": 2180,
+        "contentSHA256": "0afc54dfa41f8749cc06a9e0b7e313418246267a1bfb1ce1d8048ea12d27d025",
+        "file": "/docs/acceptance-resume.md",
+        "offset": 3915075,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/api": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/api.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/api",
+      "previous": {
+        "bytes": 21325,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "4d9ba28adf4328bd87c12f035abfcd11a72702c4aeeb1459372d2808f7e5de54",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 21325,
+        "compressedBytes": 7915,
+        "contentSHA256": "4d9ba28adf4328bd87c12f035abfcd11a72702c4aeeb1459372d2808f7e5de54",
+        "file": "/docs/api.html",
+        "offset": 3917255,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/api.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/api",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/api",
+      "preservedAt": "/history/rc42/docs/api.html",
+      "previous": {
+        "location": "/docs/api",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/api.md": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/api.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/api.md",
+      "previous": {
+        "bytes": 16241,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "1a05ebcb3c72cf05e9fcd51b445ea455943cd7faa77ff767398f4a4e280ed1f4",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 16241,
+        "compressedBytes": 6630,
+        "contentSHA256": "1a05ebcb3c72cf05e9fcd51b445ea455943cd7faa77ff767398f4a4e280ed1f4",
+        "file": "/docs/api.md",
+        "offset": 3925170,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/architecture": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/architecture.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/architecture",
+      "previous": {
+        "bytes": 8469,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "6534cb0e0c42705678509a6010a8d24c039e82367892a3a2019dc1bedc77ca5c",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 8469,
+        "compressedBytes": 3780,
+        "contentSHA256": "6534cb0e0c42705678509a6010a8d24c039e82367892a3a2019dc1bedc77ca5c",
+        "file": "/docs/architecture.html",
+        "offset": 3931800,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/architecture.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/architecture",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/architecture",
+      "preservedAt": "/history/rc42/docs/architecture.html",
+      "previous": {
+        "location": "/docs/architecture",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/architecture.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/architecture.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/architecture.md",
+      "previous": {
+        "bytes": 6091,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "b13d6116cd800d693e4988fb3203be77e3a71b5a3ee207ea152148482ea66872",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6091,
+        "compressedBytes": 2761,
+        "contentSHA256": "b13d6116cd800d693e4988fb3203be77e3a71b5a3ee207ea152148482ea66872",
+        "file": "/docs/architecture.md",
+        "offset": 4092111,
+        "sha256": "c95f2378afe1e423b958e1d6763bd678e5b4590741d783be0e0a7df1c632f766",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-000.bin"
+      }
+    },
+    "/docs/browser-resource-lifecycle": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/browser-resource-lifecycle.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/browser-resource-lifecycle",
+      "previous": {
+        "bytes": 4829,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "16209a309ebc29f6b87588cc0d8aa74d9764a17ea454fd3bcebfca559651becb",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4829,
+        "compressedBytes": 2332,
+        "contentSHA256": "16209a309ebc29f6b87588cc0d8aa74d9764a17ea454fd3bcebfca559651becb",
+        "file": "/docs/browser-resource-lifecycle.html",
+        "offset": 3935580,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/browser-resource-lifecycle.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/browser-resource-lifecycle",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/browser-resource-lifecycle",
+      "preservedAt": "/history/rc42/docs/browser-resource-lifecycle.html",
+      "previous": {
+        "location": "/docs/browser-resource-lifecycle",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/browser-resource-lifecycle.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/browser-resource-lifecycle.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/browser-resource-lifecycle.md",
+      "previous": {
+        "bytes": 2887,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "1c201a212ac251b3aaeeb9bc20d407e4c2f04678d853d7b526371d0d4c82348a",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 2887,
+        "compressedBytes": 1361,
+        "contentSHA256": "1c201a212ac251b3aaeeb9bc20d407e4c2f04678d853d7b526371d0d4c82348a",
+        "file": "/docs/browser-resource-lifecycle.md",
+        "offset": 3937912,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/c4-authored-captions": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/c4-authored-captions.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/c4-authored-captions",
+      "previous": {
+        "bytes": 12353,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "f95f43bd1f04ff45ed7184a37509987c9409f77b378e8c348e0f1d52634f7f8c",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 12353,
+        "compressedBytes": 5114,
+        "contentSHA256": "f95f43bd1f04ff45ed7184a37509987c9409f77b378e8c348e0f1d52634f7f8c",
+        "file": "/docs/c4-authored-captions.html",
+        "offset": 3939273,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/c4-authored-captions.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/c4-authored-captions",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/c4-authored-captions",
+      "preservedAt": "/history/rc42/docs/c4-authored-captions.html",
+      "previous": {
+        "location": "/docs/c4-authored-captions",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/c4-authored-captions.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/c4-authored-captions.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/c4-authored-captions.md",
+      "previous": {
+        "bytes": 10119,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "e12e1466528a8f9d61bc48f85b224f2639b53bf0f22854bd5fc70b411c3884ce",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 10119,
+        "compressedBytes": 4079,
+        "contentSHA256": "e12e1466528a8f9d61bc48f85b224f2639b53bf0f22854bd5fc70b411c3884ce",
+        "file": "/docs/c4-authored-captions.md",
+        "offset": 4100235,
+        "sha256": "c95f2378afe1e423b958e1d6763bd678e5b4590741d783be0e0a7df1c632f766",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-000.bin"
+      }
+    },
+    "/docs/c4-occurrences": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/c4-occurrences.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/c4-occurrences",
+      "previous": {
+        "bytes": 7263,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "3b2710712677dc582e6c0a49e609a18392ac2a2c25acfff3f81110cab4ac1fba",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7263,
+        "compressedBytes": 3382,
+        "contentSHA256": "3b2710712677dc582e6c0a49e609a18392ac2a2c25acfff3f81110cab4ac1fba",
+        "file": "/docs/c4-occurrences.html",
+        "offset": 3944387,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/c4-occurrences.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/c4-occurrences",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/c4-occurrences",
+      "preservedAt": "/history/rc42/docs/c4-occurrences.html",
+      "previous": {
+        "location": "/docs/c4-occurrences",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/c4-occurrences.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/c4-occurrences.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/c4-occurrences.md",
+      "previous": {
+        "bytes": 5275,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "53ce504f40ca5003c01c5e1b36ff33f6356d70d69eca1013754e22a264faf1a1",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5275,
+        "compressedBytes": 2419,
+        "contentSHA256": "53ce504f40ca5003c01c5e1b36ff33f6356d70d69eca1013754e22a264faf1a1",
+        "file": "/docs/c4-occurrences.md",
+        "offset": 4107946,
+        "sha256": "c95f2378afe1e423b958e1d6763bd678e5b4590741d783be0e0a7df1c632f766",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-000.bin"
+      }
+    },
+    "/docs/c4-stock-print-palette": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/c4-stock-print-palette.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/c4-stock-print-palette",
+      "previous": {
+        "bytes": 3512,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "40571907f483786d731411b0a7d2de80d31933513b22aa908230703ad1ebabad",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 3512,
+        "compressedBytes": 1991,
+        "contentSHA256": "40571907f483786d731411b0a7d2de80d31933513b22aa908230703ad1ebabad",
+        "file": "/docs/c4-stock-print-palette.html",
+        "offset": 3947769,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/c4-stock-print-palette.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/c4-stock-print-palette",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/c4-stock-print-palette",
+      "preservedAt": "/history/rc42/docs/c4-stock-print-palette.html",
+      "previous": {
+        "location": "/docs/c4-stock-print-palette",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/c4-stock-print-palette.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/c4-stock-print-palette.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/c4-stock-print-palette.md",
+      "previous": {
+        "bytes": 1960,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "b67687950b15780787e41f432490030350843bc537ef67fb58e7ee4da116e09f",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 1960,
+        "compressedBytes": 1109,
+        "contentSHA256": "b67687950b15780787e41f432490030350843bc537ef67fb58e7ee4da116e09f",
+        "file": "/docs/c4-stock-print-palette.md",
+        "offset": 3949760,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/compatibility": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/compatibility.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/compatibility",
+      "previous": {
+        "bytes": 17980,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "e407723095a20b45598aaff9718730a126de2e623eb866c993d3baeb35740218",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 17980,
+        "compressedBytes": 7122,
+        "contentSHA256": "e407723095a20b45598aaff9718730a126de2e623eb866c993d3baeb35740218",
+        "file": "/docs/compatibility.html",
+        "offset": 4000841,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/compatibility.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/compatibility",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/compatibility",
+      "preservedAt": "/history/rc42/docs/compatibility.html",
+      "previous": {
+        "location": "/docs/compatibility",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/compatibility.md": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/compatibility.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/compatibility.md",
+      "previous": {
+        "bytes": 14290,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "b2aa0b985f3cefa13925c2e2ebd0a2977f57fb568f7ea385ff4f941cc0aebd85",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 14290,
+        "compressedBytes": 5955,
+        "contentSHA256": "b2aa0b985f3cefa13925c2e2ebd0a2977f57fb568f7ea385ff4f941cc0aebd85",
+        "file": "/docs/compatibility.md",
+        "offset": 4007963,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/development": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/development.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/development",
+      "previous": {
+        "bytes": 38237,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "b452bf25ea94d4da530105c93fccdf8e4f3e1ef94ef0ba20df5339f0af8049a0",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 38237,
+        "compressedBytes": 10669,
+        "contentSHA256": "b452bf25ea94d4da530105c93fccdf8e4f3e1ef94ef0ba20df5339f0af8049a0",
+        "file": "/docs/development.html",
+        "offset": 4013918,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/development.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/development",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/development",
+      "preservedAt": "/history/rc42/docs/development.html",
+      "previous": {
+        "location": "/docs/development",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/development.md": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/development.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/development.md",
+      "previous": {
+        "bytes": 33447,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "75852dc110ab6d3081cd7f57134114046577a32bfcb22f2ce234d440a81b96ce",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 33447,
+        "compressedBytes": 9431,
+        "contentSHA256": "75852dc110ab6d3081cd7f57134114046577a32bfcb22f2ce234d440a81b96ce",
+        "file": "/docs/development.md",
+        "offset": 4024587,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-comment-branch-fit": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-comment-branch-fit.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-comment-branch-fit",
+      "previous": {
+        "bytes": 12638,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "2a955a9c9f3a7adaf11d21cf1b35c30044ec8fccf76cc9cad2cadacc7c463fff",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 12638,
+        "compressedBytes": 5385,
+        "contentSHA256": "2a955a9c9f3a7adaf11d21cf1b35c30044ec8fccf76cc9cad2cadacc7c463fff",
+        "file": "/docs/er-comment-branch-fit.html",
+        "offset": 4034018,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-comment-branch-fit.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-comment-branch-fit",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-comment-branch-fit",
+      "preservedAt": "/history/rc42/docs/er-comment-branch-fit.html",
+      "previous": {
+        "location": "/docs/er-comment-branch-fit",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-comment-branch-fit.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-comment-branch-fit.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-comment-branch-fit.md",
+      "previous": {
+        "bytes": 10750,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "a17475c2d0590afa785083aefa4ef36e0adf0bcdee05ef8b4dd0a3ccd131218f",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 10750,
+        "compressedBytes": 4406,
+        "contentSHA256": "a17475c2d0590afa785083aefa4ef36e0adf0bcdee05ef8b4dd0a3ccd131218f",
+        "file": "/docs/er-comment-branch-fit.md",
+        "offset": 4039403,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-comment-density": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-comment-density.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-comment-density",
+      "previous": {
+        "bytes": 9524,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "805b5af343f53ad5881a3032a522b43e294c396a37164518052fbe2c94291800",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9524,
+        "compressedBytes": 4283,
+        "contentSHA256": "805b5af343f53ad5881a3032a522b43e294c396a37164518052fbe2c94291800",
+        "file": "/docs/er-comment-density.html",
+        "offset": 4043809,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-comment-density.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-comment-density",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-comment-density",
+      "preservedAt": "/history/rc42/docs/er-comment-density.html",
+      "previous": {
+        "location": "/docs/er-comment-density",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-comment-density.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-comment-density.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-comment-density.md",
+      "previous": {
+        "bytes": 7732,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "47f4f63849f3065745a95210350d155efffcda1ffb55d26785e9bc8e7287cab5",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7732,
+        "compressedBytes": 3321,
+        "contentSHA256": "47f4f63849f3065745a95210350d155efffcda1ffb55d26785e9bc8e7287cab5",
+        "file": "/docs/er-comment-density.md",
+        "offset": 4048092,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-compound-key-branch": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-compound-key-branch.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-compound-key-branch",
+      "previous": {
+        "bytes": 7728,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "26fbbbf181fbcac5d82396e7d6e665ba9003634dfff6b6667e7934ee5a4f2daa",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7728,
+        "compressedBytes": 3669,
+        "contentSHA256": "26fbbbf181fbcac5d82396e7d6e665ba9003634dfff6b6667e7934ee5a4f2daa",
+        "file": "/docs/er-compound-key-branch.html",
+        "offset": 4051413,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-compound-key-branch.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-compound-key-branch",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-compound-key-branch",
+      "preservedAt": "/history/rc42/docs/er-compound-key-branch.html",
+      "previous": {
+        "location": "/docs/er-compound-key-branch",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-compound-key-branch.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-compound-key-branch.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-compound-key-branch.md",
+      "previous": {
+        "bytes": 5899,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "c7bb3b4d6ce90c6ccc4f9903e4f0737d97e433453764968e2ce93821d1a0f220",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5899,
+        "compressedBytes": 2712,
+        "contentSHA256": "c7bb3b4d6ce90c6ccc4f9903e4f0737d97e433453764968e2ce93821d1a0f220",
+        "file": "/docs/er-compound-key-branch.md",
+        "offset": 4055082,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-density-diagnostics": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-density-diagnostics.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-density-diagnostics",
+      "previous": {
+        "bytes": 6734,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "b9043cde759788791ea43c6f8d7ede4485a93158628525550f00a398ab601504",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6734,
+        "compressedBytes": 3149,
+        "contentSHA256": "b9043cde759788791ea43c6f8d7ede4485a93158628525550f00a398ab601504",
+        "file": "/docs/er-density-diagnostics.html",
+        "offset": 4057794,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-density-diagnostics.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-density-diagnostics",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-density-diagnostics",
+      "preservedAt": "/history/rc42/docs/er-density-diagnostics.html",
+      "previous": {
+        "location": "/docs/er-density-diagnostics",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-density-diagnostics.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-density-diagnostics.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-density-diagnostics.md",
+      "previous": {
+        "bytes": 4584,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "e78baf08eda6920fa81b3e965bead604c5db15878ec26cba31d83dafe0cf8f85",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4584,
+        "compressedBytes": 2138,
+        "contentSHA256": "e78baf08eda6920fa81b3e965bead604c5db15878ec26cba31d83dafe0cf8f85",
+        "file": "/docs/er-density-diagnostics.md",
+        "offset": 4060943,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-plain-branch-width": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-plain-branch-width.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-plain-branch-width",
+      "previous": {
+        "bytes": 8484,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "cde51a4cfef900ea860e6d0b9a995f79773a8a27e3e56d532511cbd5a16494ae",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 8484,
+        "compressedBytes": 3920,
+        "contentSHA256": "cde51a4cfef900ea860e6d0b9a995f79773a8a27e3e56d532511cbd5a16494ae",
+        "file": "/docs/er-plain-branch-width.html",
+        "offset": 4063081,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-plain-branch-width.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-plain-branch-width",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-plain-branch-width",
+      "preservedAt": "/history/rc42/docs/er-plain-branch-width.html",
+      "previous": {
+        "location": "/docs/er-plain-branch-width",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-plain-branch-width.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-plain-branch-width.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-plain-branch-width.md",
+      "previous": {
+        "bytes": 6642,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "a185f83fd79055f9b639447ee2882ca28e40351512f72d558a1c1d3b39748c0f",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6642,
+        "compressedBytes": 2962,
+        "contentSHA256": "a185f83fd79055f9b639447ee2882ca28e40351512f72d558a1c1d3b39748c0f",
+        "file": "/docs/er-plain-branch-width.md",
+        "offset": 4067001,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-rank-width": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-rank-width.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-rank-width",
+      "previous": {
+        "bytes": 6606,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "b9db67cdf84edb008a4fb646f8937cb9a525770110173ff8da0a479520d57485",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6606,
+        "compressedBytes": 3137,
+        "contentSHA256": "b9db67cdf84edb008a4fb646f8937cb9a525770110173ff8da0a479520d57485",
+        "file": "/docs/er-rank-width.html",
+        "offset": 4069963,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-rank-width.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-rank-width",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-rank-width",
+      "preservedAt": "/history/rc42/docs/er-rank-width.html",
+      "previous": {
+        "location": "/docs/er-rank-width",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-rank-width.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-rank-width.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-rank-width.md",
+      "previous": {
+        "bytes": 4874,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "b1bc8d2482d3776bd207a12554d234aa8abebb8886ea6a05fed5e60ebfc46cc6",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4874,
+        "compressedBytes": 2213,
+        "contentSHA256": "b1bc8d2482d3776bd207a12554d234aa8abebb8886ea6a05fed5e60ebfc46cc6",
+        "file": "/docs/er-rank-width.md",
+        "offset": 4073100,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-single-table-width": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-single-table-width.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-single-table-width",
+      "previous": {
+        "bytes": 7140,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "6e608cbbf89eaeb9c413a57bf777c6e0458951f8d0b0dfe925da8ca060b31cfb",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7140,
+        "compressedBytes": 3380,
+        "contentSHA256": "6e608cbbf89eaeb9c413a57bf777c6e0458951f8d0b0dfe925da8ca060b31cfb",
+        "file": "/docs/er-single-table-width.html",
+        "offset": 4075313,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-single-table-width.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-single-table-width",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-single-table-width",
+      "preservedAt": "/history/rc42/docs/er-single-table-width.html",
+      "previous": {
+        "location": "/docs/er-single-table-width",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-single-table-width.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-single-table-width.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-single-table-width.md",
+      "previous": {
+        "bytes": 5406,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "974033b7aa6ff08afe2d391a2c47ceb1f96ed4196bbfb5103c5b9c6d7c905baf",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5406,
+        "compressedBytes": 2442,
+        "contentSHA256": "974033b7aa6ff08afe2d391a2c47ceb1f96ed4196bbfb5103c5b9c6d7c905baf",
+        "file": "/docs/er-single-table-width.md",
+        "offset": 4143612,
+        "sha256": "c95f2378afe1e423b958e1d6763bd678e5b4590741d783be0e0a7df1c632f766",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-000.bin"
+      }
+    },
+    "/docs/er-staggered-branch": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-staggered-branch.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-staggered-branch",
+      "previous": {
+        "bytes": 6961,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "3230035e196cee6434f0a5a3d6c89a63178c44015e9189c47eaf837bbb602890",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6961,
+        "compressedBytes": 3241,
+        "contentSHA256": "3230035e196cee6434f0a5a3d6c89a63178c44015e9189c47eaf837bbb602890",
+        "file": "/docs/er-staggered-branch.html",
+        "offset": 4078693,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-staggered-branch.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-staggered-branch",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-staggered-branch",
+      "preservedAt": "/history/rc42/docs/er-staggered-branch.html",
+      "previous": {
+        "location": "/docs/er-staggered-branch",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-staggered-branch.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-staggered-branch.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-staggered-branch.md",
+      "previous": {
+        "bytes": 4947,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "6413073365dbc99d6420d3bad663f8ec2887ea04578788272a8a809c9a661a9a",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4947,
+        "compressedBytes": 2275,
+        "contentSHA256": "6413073365dbc99d6420d3bad663f8ec2887ea04578788272a8a809c9a661a9a",
+        "file": "/docs/er-staggered-branch.md",
+        "offset": 4081934,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-staggered-continuation": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-staggered-continuation.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-staggered-continuation",
+      "previous": {
+        "bytes": 9195,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "5c23de590cd5a5dcc0e800afac6f46b2b784f9b699b9647a338d1269188bef9f",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9195,
+        "compressedBytes": 4192,
+        "contentSHA256": "5c23de590cd5a5dcc0e800afac6f46b2b784f9b699b9647a338d1269188bef9f",
+        "file": "/docs/er-staggered-continuation.html",
+        "offset": 4084209,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-staggered-continuation.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-staggered-continuation",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-staggered-continuation",
+      "preservedAt": "/history/rc42/docs/er-staggered-continuation.html",
+      "previous": {
+        "location": "/docs/er-staggered-continuation",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-staggered-continuation.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-staggered-continuation.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-staggered-continuation.md",
+      "previous": {
+        "bytes": 7154,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "62e74531e0385f44bb8288ae999376a1e9e342af1e2940c4f721a63afa34e396",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7154,
+        "compressedBytes": 3204,
+        "contentSHA256": "62e74531e0385f44bb8288ae999376a1e9e342af1e2940c4f721a63afa34e396",
+        "file": "/docs/er-staggered-continuation.md",
+        "offset": 4088401,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-staggered-lower-continuation-experiment": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-staggered-lower-continuation-experiment.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-staggered-lower-continuation-experiment",
+      "previous": {
+        "bytes": 7007,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "dcda5b125db9970df0f3a464cb67c19b2374d71892cd837dd3d48c31f1a72ed3",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7007,
+        "compressedBytes": 3421,
+        "contentSHA256": "dcda5b125db9970df0f3a464cb67c19b2374d71892cd837dd3d48c31f1a72ed3",
+        "file": "/docs/er-staggered-lower-continuation-experiment.html",
+        "offset": 4091605,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-staggered-lower-continuation-experiment.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-staggered-lower-continuation-experiment",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-staggered-lower-continuation-experiment",
+      "preservedAt": "/history/rc42/docs/er-staggered-lower-continuation-experiment.html",
+      "previous": {
+        "location": "/docs/er-staggered-lower-continuation-experiment",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-staggered-lower-continuation-experiment.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-staggered-lower-continuation-experiment.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-staggered-lower-continuation-experiment.md",
+      "previous": {
+        "bytes": 4909,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "e401aab0e76a420244a5e4e9eb8fe4461fc800fc3ecfc7a62939a645bebc44b9",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4909,
+        "compressedBytes": 2428,
+        "contentSHA256": "e401aab0e76a420244a5e4e9eb8fe4461fc800fc3ecfc7a62939a645bebc44b9",
+        "file": "/docs/er-staggered-lower-continuation-experiment.md",
+        "offset": 4095026,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-unbroken-cell-padding": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-unbroken-cell-padding.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-unbroken-cell-padding",
+      "previous": {
+        "bytes": 11949,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "3c24655f61bfa870a19476cd636154c7fa66e384d3a574f0250a737309535353",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 11949,
+        "compressedBytes": 5188,
+        "contentSHA256": "3c24655f61bfa870a19476cd636154c7fa66e384d3a574f0250a737309535353",
+        "file": "/docs/er-unbroken-cell-padding.html",
+        "offset": 4097454,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-unbroken-cell-padding.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-unbroken-cell-padding",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-unbroken-cell-padding",
+      "preservedAt": "/history/rc42/docs/er-unbroken-cell-padding.html",
+      "previous": {
+        "location": "/docs/er-unbroken-cell-padding",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-unbroken-cell-padding.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-unbroken-cell-padding.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-unbroken-cell-padding.md",
+      "previous": {
+        "bytes": 9998,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "ec07cbcee9847c8b6747da469d246fc5e3ac448a33915c680d4f44eb6a247e7d",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9998,
+        "compressedBytes": 4240,
+        "contentSHA256": "ec07cbcee9847c8b6747da469d246fc5e3ac448a33915c680d4f44eb6a247e7d",
+        "file": "/docs/er-unbroken-cell-padding.md",
+        "offset": 4151490,
+        "sha256": "c95f2378afe1e423b958e1d6763bd678e5b4590741d783be0e0a7df1c632f766",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-000.bin"
+      }
+    },
+    "/docs/er-width-budget": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/er-width-budget.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-width-budget",
+      "previous": {
+        "bytes": 7098,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "2e5d0ee5c011a3576949b82a556f9c54acee3aaea14817c9e9e16043af89f1a9",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7098,
+        "compressedBytes": 3272,
+        "contentSHA256": "2e5d0ee5c011a3576949b82a556f9c54acee3aaea14817c9e9e16043af89f1a9",
+        "file": "/docs/er-width-budget.html",
+        "offset": 4102642,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/er-width-budget.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/er-width-budget",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/er-width-budget",
+      "preservedAt": "/history/rc42/docs/er-width-budget.html",
+      "previous": {
+        "location": "/docs/er-width-budget",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/er-width-budget.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/er-width-budget.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/er-width-budget.md",
+      "previous": {
+        "bytes": 4924,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "47bb54590769c47fde54f543e185f932111685402807e5e8c0060e132f16da31",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4924,
+        "compressedBytes": 2245,
+        "contentSHA256": "47bb54590769c47fde54f543e185f932111685402807e5e8c0060e132f16da31",
+        "file": "/docs/er-width-budget.md",
+        "offset": 4105914,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/journey-actor-spacing-experiment": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/journey-actor-spacing-experiment.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/journey-actor-spacing-experiment",
+      "previous": {
+        "bytes": 6125,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "092d2a5a5927e48bd5ca4c5a94abd034cf83079ab5f684c12cccb2487dfc746b",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6125,
+        "compressedBytes": 3036,
+        "contentSHA256": "092d2a5a5927e48bd5ca4c5a94abd034cf83079ab5f684c12cccb2487dfc746b",
+        "file": "/docs/journey-actor-spacing-experiment.html",
+        "offset": 4108159,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/journey-actor-spacing-experiment.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/journey-actor-spacing-experiment",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/journey-actor-spacing-experiment",
+      "preservedAt": "/history/rc42/docs/journey-actor-spacing-experiment.html",
+      "previous": {
+        "location": "/docs/journey-actor-spacing-experiment",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/journey-actor-spacing-experiment.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/journey-actor-spacing-experiment.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/journey-actor-spacing-experiment.md",
+      "previous": {
+        "bytes": 4276,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "dd1e3ce5ec2974f9e5cf1c393317213f63a376de7016344dfbe409bceb612a80",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4276,
+        "compressedBytes": 2104,
+        "contentSHA256": "dd1e3ce5ec2974f9e5cf1c393317213f63a376de7016344dfbe409bceb612a80",
+        "file": "/docs/journey-actor-spacing-experiment.md",
+        "offset": 4111195,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/layout-recipes": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/layout-recipes.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/layout-recipes",
+      "previous": {
+        "bytes": 18588,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "42d3891c3028baab0f634374c10ec45702a221acc0547a0046edf0e49af64470",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 18588,
+        "compressedBytes": 7270,
+        "contentSHA256": "42d3891c3028baab0f634374c10ec45702a221acc0547a0046edf0e49af64470",
+        "file": "/docs/layout-recipes.html",
+        "offset": 4113299,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/layout-recipes.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/layout-recipes",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/layout-recipes",
+      "preservedAt": "/history/rc42/docs/layout-recipes.html",
+      "previous": {
+        "location": "/docs/layout-recipes",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/layout-recipes.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/layout-recipes.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/layout-recipes.md",
+      "previous": {
+        "bytes": 14346,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "a05c3cc442b8569e41f6f36e33e135a89e7aefb06846b482e1896daba25045bc",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 14346,
+        "compressedBytes": 5986,
+        "contentSHA256": "a05c3cc442b8569e41f6f36e33e135a89e7aefb06846b482e1896daba25045bc",
+        "file": "/docs/layout-recipes.md",
+        "offset": 4120569,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/licensing": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/licensing.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/licensing",
+      "previous": {
+        "bytes": 10263,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "775b6e4aaf301da3be0c14c735204eef8146e79d8682d0fea9b3bb314d0c685a",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 10263,
+        "compressedBytes": 4139,
+        "contentSHA256": "775b6e4aaf301da3be0c14c735204eef8146e79d8682d0fea9b3bb314d0c685a",
+        "file": "/docs/licensing.html",
+        "offset": 4126555,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/licensing.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/licensing",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/licensing",
+      "preservedAt": "/history/rc42/docs/licensing.html",
+      "previous": {
+        "location": "/docs/licensing",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/licensing.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/licensing.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/licensing.md",
+      "previous": {
+        "bytes": 7598,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "070aa91bcb11b6bca88ea4e949b5428d0f15d877dd34e7c61625e1562ba1e744",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7598,
+        "compressedBytes": 3120,
+        "contentSHA256": "070aa91bcb11b6bca88ea4e949b5428d0f15d877dd34e7c61625e1562ba1e744",
+        "file": "/docs/licensing.md",
+        "offset": 4172973,
+        "sha256": "c95f2378afe1e423b958e1d6763bd678e5b4590741d783be0e0a7df1c632f766",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-000.bin"
+      }
+    },
+    "/docs/manuscript-options": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/manuscript-options.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/manuscript-options",
+      "previous": {
+        "bytes": 16626,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "626afabf9aa8b7a08c01e18097f7c3e29f37ee01684d90a6b2ca933ae610233c",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 16626,
+        "compressedBytes": 6133,
+        "contentSHA256": "626afabf9aa8b7a08c01e18097f7c3e29f37ee01684d90a6b2ca933ae610233c",
+        "file": "/docs/manuscript-options.html",
+        "offset": 4130694,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/manuscript-options.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/manuscript-options",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/manuscript-options",
+      "preservedAt": "/history/rc42/docs/manuscript-options.html",
+      "previous": {
+        "location": "/docs/manuscript-options",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/manuscript-options.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/manuscript-options.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/manuscript-options.md",
+      "previous": {
+        "bytes": 11892,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "5c1e9a673a9e1b3708104dec98587c7a4405b51e02f7bdd983e41e1e1bd4e4f8",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 11892,
+        "compressedBytes": 4904,
+        "contentSHA256": "5c1e9a673a9e1b3708104dec98587c7a4405b51e02f7bdd983e41e1e1bd4e4f8",
+        "file": "/docs/manuscript-options.md",
+        "offset": 4182499,
+        "sha256": "c95f2378afe1e423b958e1d6763bd678e5b4590741d783be0e0a7df1c632f766",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-000.bin"
+      }
+    },
+    "/docs/next-steps": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/next-steps.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/next-steps",
+      "previous": {
+        "bytes": 7844,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "e2a01c9080f55e3d5807c699143bb478fbcf6f5a619813073470b43966e2b382",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7844,
+        "compressedBytes": 3539,
+        "contentSHA256": "e2a01c9080f55e3d5807c699143bb478fbcf6f5a619813073470b43966e2b382",
+        "file": "/docs/next-steps.html",
+        "offset": 4136827,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/next-steps.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/next-steps",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/next-steps",
+      "preservedAt": "/history/rc42/docs/next-steps.html",
+      "previous": {
+        "location": "/docs/next-steps",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/next-steps.md": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/next-steps.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/next-steps.md",
+      "previous": {
+        "bytes": 5421,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "2cab01ee7fd7e41a33ff735098728e6110e76f8196f925644662ddfd1f260c56",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5421,
+        "compressedBytes": 2603,
+        "contentSHA256": "2cab01ee7fd7e41a33ff735098728e6110e76f8196f925644662ddfd1f260c56",
+        "file": "/docs/next-steps.md",
+        "offset": 4140366,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/package": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/package.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/package",
+      "previous": {
+        "bytes": 13101,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "ad6d9a864893e53986b36545993ccc3173a10e48ee46a0d4b49b3109e2d30ff4",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 13101,
+        "compressedBytes": 5304,
+        "contentSHA256": "ad6d9a864893e53986b36545993ccc3173a10e48ee46a0d4b49b3109e2d30ff4",
+        "file": "/docs/package.html",
+        "offset": 4142969,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/package.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/package",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/package",
+      "preservedAt": "/history/rc42/docs/package.html",
+      "previous": {
+        "location": "/docs/package",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/package.md": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/package.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/package.md",
+      "previous": {
+        "bytes": 9636,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "e7182871f150ea4d010e738f8c27504652c8ed7d29d3e87099c9534f66b1d322",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9636,
+        "compressedBytes": 4189,
+        "contentSHA256": "e7182871f150ea4d010e738f8c27504652c8ed7d29d3e87099c9534f66b1d322",
+        "file": "/docs/package.md",
+        "offset": 4148273,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/public-handoff": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/public-handoff.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/public-handoff",
+      "previous": {
+        "bytes": 9383,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "e6f557e987333c3a977ec25fdcc6287436ae5105d39edb67e0a55ba21a9a81a6",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9383,
+        "compressedBytes": 3904,
+        "contentSHA256": "e6f557e987333c3a977ec25fdcc6287436ae5105d39edb67e0a55ba21a9a81a6",
+        "file": "/docs/public-handoff.html",
+        "offset": 4152462,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/public-handoff.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/public-handoff",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/public-handoff",
+      "preservedAt": "/history/rc42/docs/public-handoff.html",
+      "previous": {
+        "location": "/docs/public-handoff",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/public-handoff.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/public-handoff.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/public-handoff.md",
+      "previous": {
+        "bytes": 7189,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "537eb8f8629e2f5e848acd2e5758d46a7841540de4a0e08f6264af66980cf43c",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7189,
+        "compressedBytes": 2937,
+        "contentSHA256": "537eb8f8629e2f5e848acd2e5758d46a7841540de4a0e08f6264af66980cf43c",
+        "file": "/docs/public-handoff.md",
+        "offset": 4156366,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/public-source": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/public-source.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/public-source",
+      "previous": {
+        "bytes": 12748,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "f0479addfc99cb4802760b9fd5fbeb2eb7f813f1a88c8cadf7325062e36f001d",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 12748,
+        "compressedBytes": 4938,
+        "contentSHA256": "f0479addfc99cb4802760b9fd5fbeb2eb7f813f1a88c8cadf7325062e36f001d",
+        "file": "/docs/public-source.html",
+        "offset": 4159303,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/public-source.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/public-source",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/public-source",
+      "preservedAt": "/history/rc42/docs/public-source.html",
+      "previous": {
+        "location": "/docs/public-source",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/public-source.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/public-source.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/public-source.md",
+      "previous": {
+        "bytes": 9830,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "d2841c6f422de0355fdaa529962c677aba6aeeb4ca682213946daaaa6e51f510",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9830,
+        "compressedBytes": 3865,
+        "contentSHA256": "d2841c6f422de0355fdaa529962c677aba6aeeb4ca682213946daaaa6e51f510",
+        "file": "/docs/public-source.md",
+        "offset": 18071,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/python-source-checks": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/python-source-checks.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/python-source-checks",
+      "previous": {
+        "bytes": 5540,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "46dde11d739a8925f6d2d74a51d5a68fdfb3b828e59d9248498d9f9683a247be",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5540,
+        "compressedBytes": 2561,
+        "contentSHA256": "46dde11d739a8925f6d2d74a51d5a68fdfb3b828e59d9248498d9f9683a247be",
+        "file": "/docs/python-source-checks.html",
+        "offset": 4164241,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/python-source-checks.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/python-source-checks",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/python-source-checks",
+      "preservedAt": "/history/rc42/docs/python-source-checks.html",
+      "previous": {
+        "location": "/docs/python-source-checks",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/python-source-checks.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/python-source-checks.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/python-source-checks.md",
+      "previous": {
+        "bytes": 3696,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "84f79cc2da1ce95ce24dc1a108b38d056db7684371ce82fec335f6af04a08e4f",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 3696,
+        "compressedBytes": 1632,
+        "contentSHA256": "84f79cc2da1ce95ce24dc1a108b38d056db7684371ce82fec335f6af04a08e4f",
+        "file": "/docs/python-source-checks.md",
+        "offset": 24733,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/rc40-acceptance": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/rc40-acceptance.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/rc40-acceptance",
+      "previous": {
+        "bytes": 17882,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "a29c43218cc254954eb9f3051310f568addd7726cc2ac81dbbcf21fe927dbb6c",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 17882,
+        "compressedBytes": 6410,
+        "contentSHA256": "a29c43218cc254954eb9f3051310f568addd7726cc2ac81dbbcf21fe927dbb6c",
+        "file": "/docs/rc40-acceptance.html",
+        "offset": 4166802,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/rc40-acceptance.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/rc40-acceptance",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/rc40-acceptance",
+      "preservedAt": "/history/rc42/docs/rc40-acceptance.html",
+      "previous": {
+        "location": "/docs/rc40-acceptance",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/rc40-acceptance.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/rc40-acceptance.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/rc40-acceptance.md",
+      "previous": {
+        "bytes": 13923,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "c9244b1ceff7f9e7ec5d84542b7148a1db9011f2746d1932abb34231aac62cc9",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 13923,
+        "compressedBytes": 5293,
+        "contentSHA256": "c9244b1ceff7f9e7ec5d84542b7148a1db9011f2746d1932abb34231aac62cc9",
+        "file": "/docs/rc40-acceptance.md",
+        "offset": 4173212,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/rc41-acceptance": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/rc41-acceptance.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/rc41-acceptance",
+      "previous": {
+        "bytes": 12125,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "8e974e2b4b46353208a7dfe73e6f2a19d94fe2af7049f06faf4d7f9e50b8f867",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 12125,
+        "compressedBytes": 5356,
+        "contentSHA256": "8e974e2b4b46353208a7dfe73e6f2a19d94fe2af7049f06faf4d7f9e50b8f867",
+        "file": "/docs/rc41-acceptance.html",
+        "offset": 4178505,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/rc41-acceptance.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/rc41-acceptance",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/rc41-acceptance",
+      "preservedAt": "/history/rc42/docs/rc41-acceptance.html",
+      "previous": {
+        "location": "/docs/rc41-acceptance",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/rc41-acceptance.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/rc41-acceptance.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/rc41-acceptance.md",
+      "previous": {
+        "bytes": 9460,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "e25de120cc6dffb6202c4ea6b0d26686722c12d2dfea5c982e538ca0a1beeb79",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9460,
+        "compressedBytes": 4311,
+        "contentSHA256": "e25de120cc6dffb6202c4ea6b0d26686722c12d2dfea5c982e538ca0a1beeb79",
+        "file": "/docs/rc41-acceptance.md",
+        "offset": 4183861,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/rc42-acceptance": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/rc42-acceptance.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/rc42-acceptance",
+      "previous": {
+        "bytes": 9467,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "3a594b103fa25e9546e606f749595d3d6c411e0f6f1f546d094e92c77f393ebb",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9467,
+        "compressedBytes": 3839,
+        "contentSHA256": "3a594b103fa25e9546e606f749595d3d6c411e0f6f1f546d094e92c77f393ebb",
+        "file": "/docs/rc42-acceptance.html",
+        "offset": 4188172,
+        "sha256": "ab54f81ce4fc9a68789440a70c5fae168555c6f86ce5b91b7df9a63ead473189",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-000.bin"
+      }
+    },
+    "/docs/rc42-acceptance.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/rc42-acceptance",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/rc42-acceptance",
+      "preservedAt": "/history/rc42/docs/rc42-acceptance.html",
+      "previous": {
+        "location": "/docs/rc42-acceptance",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/rc42-acceptance.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/rc42-acceptance.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/rc42-acceptance.md",
+      "previous": {
+        "bytes": 6295,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "97a06ab9a14e697aa3cb97135215086c863f00c2d96e0d54963ce95f6f6f4341",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6295,
+        "compressedBytes": 2796,
+        "contentSHA256": "97a06ab9a14e697aa3cb97135215086c863f00c2d96e0d54963ce95f6f6f4341",
+        "file": "/docs/rc42-acceptance.md",
+        "offset": 0,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc28": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc28.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc28",
+      "previous": {
+        "bytes": 6842,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "87ef8ec2702732cf39ce4aea3e1dbd90c6f3ea8fe4eacb9a97243463b3c46867",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6842,
+        "compressedBytes": 3361,
+        "contentSHA256": "87ef8ec2702732cf39ce4aea3e1dbd90c6f3ea8fe4eacb9a97243463b3c46867",
+        "file": "/docs/releases/rc28.html",
+        "offset": 4677,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc28-mit": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc28-mit.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc28-mit",
+      "previous": {
+        "bytes": 3729,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "38a305c83fdca7840bb8c90972be6704f3a07f7dd4d2ed4d01ddd1b891f85f3f",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 3729,
+        "compressedBytes": 1881,
+        "contentSHA256": "38a305c83fdca7840bb8c90972be6704f3a07f7dd4d2ed4d01ddd1b891f85f3f",
+        "file": "/docs/releases/rc28-mit.html",
+        "offset": 2796,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc28-mit.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc28-mit",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc28-mit",
+      "preservedAt": "/history/rc42/docs/releases/rc28-mit.html",
+      "previous": {
+        "location": "/docs/releases/rc28-mit",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc28-mit.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc28-mit.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc28-mit.md",
+      "previous": {
+        "bytes": 2049,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "0949f192ea56e1490858247a278c86f0635c550594d472f0b584ec66870a3524",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 2049,
+        "compressedBytes": 1007,
+        "contentSHA256": "0949f192ea56e1490858247a278c86f0635c550594d472f0b584ec66870a3524",
+        "file": "/docs/releases/rc28-mit.md",
+        "offset": 28457,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc28.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc28",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc28",
+      "preservedAt": "/history/rc42/docs/releases/rc28.html",
+      "previous": {
+        "location": "/docs/releases/rc28",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc28.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc28.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc28.md",
+      "previous": {
+        "bytes": 4949,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "fadb60911a82225a0ab3fc867cbe22b065726820a8ac20a00f23952fca7fe492",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4949,
+        "compressedBytes": 2434,
+        "contentSHA256": "fadb60911a82225a0ab3fc867cbe22b065726820a8ac20a00f23952fca7fe492",
+        "file": "/docs/releases/rc28.md",
+        "offset": 33084,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc29": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc29.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc29",
+      "previous": {
+        "bytes": 9529,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "ed0f43221bd0a953f8ae11adcc11d9511e549a46a9a305235294e0f323416ea7",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9529,
+        "compressedBytes": 4450,
+        "contentSHA256": "ed0f43221bd0a953f8ae11adcc11d9511e549a46a9a305235294e0f323416ea7",
+        "file": "/docs/releases/rc29.html",
+        "offset": 8038,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc29.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc29",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc29",
+      "preservedAt": "/history/rc42/docs/releases/rc29.html",
+      "previous": {
+        "location": "/docs/releases/rc29",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc29.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc29.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc29.md",
+      "previous": {
+        "bytes": 7529,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "35c6536358ab85501703467455885faab6ec1ce201a712cb5755bd15b07cdc05",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7529,
+        "compressedBytes": 3466,
+        "contentSHA256": "35c6536358ab85501703467455885faab6ec1ce201a712cb5755bd15b07cdc05",
+        "file": "/docs/releases/rc29.md",
+        "offset": 40210,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc30": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc30.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc30",
+      "previous": {
+        "bytes": 7748,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "1f6812b8b38f90d07d539427697a546ce3609051be8acd647451960e3845a505",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7748,
+        "compressedBytes": 3682,
+        "contentSHA256": "1f6812b8b38f90d07d539427697a546ce3609051be8acd647451960e3845a505",
+        "file": "/docs/releases/rc30.html",
+        "offset": 12488,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc30.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc30",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc30",
+      "preservedAt": "/history/rc42/docs/releases/rc30.html",
+      "previous": {
+        "location": "/docs/releases/rc30",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc30.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc30.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc30.md",
+      "previous": {
+        "bytes": 5810,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "e90f274c7dc7c963afa4e41dfbf155992841ca96d63acee75de936d170dd5037",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5810,
+        "compressedBytes": 2697,
+        "contentSHA256": "e90f274c7dc7c963afa4e41dfbf155992841ca96d63acee75de936d170dd5037",
+        "file": "/docs/releases/rc30.md",
+        "offset": 47617,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc31": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc31.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc31",
+      "previous": {
+        "bytes": 9060,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "fe47154ee87d913f391853d97bb0eea74519647c01e34486b8a4e1a0dfa78baf",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9060,
+        "compressedBytes": 4146,
+        "contentSHA256": "fe47154ee87d913f391853d97bb0eea74519647c01e34486b8a4e1a0dfa78baf",
+        "file": "/docs/releases/rc31.html",
+        "offset": 16170,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc31.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc31",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc31",
+      "preservedAt": "/history/rc42/docs/releases/rc31.html",
+      "previous": {
+        "location": "/docs/releases/rc31",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc31.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc31.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc31.md",
+      "previous": {
+        "bytes": 6877,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "a374a41e5ab79cc0b29ef2f61f40851abb849f4f25a7c5cbbec1fb7f67af3efc",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6877,
+        "compressedBytes": 3063,
+        "contentSHA256": "a374a41e5ab79cc0b29ef2f61f40851abb849f4f25a7c5cbbec1fb7f67af3efc",
+        "file": "/docs/releases/rc31.md",
+        "offset": 54687,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc32": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc32.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc32",
+      "previous": {
+        "bytes": 7833,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "1377eed30b7dee90a8abfa03db20d1d06bfec150996763587f7dd430f650af75",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7833,
+        "compressedBytes": 3685,
+        "contentSHA256": "1377eed30b7dee90a8abfa03db20d1d06bfec150996763587f7dd430f650af75",
+        "file": "/docs/releases/rc32.html",
+        "offset": 20316,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc32.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc32",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc32",
+      "preservedAt": "/history/rc42/docs/releases/rc32.html",
+      "previous": {
+        "location": "/docs/releases/rc32",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc32.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc32.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc32.md",
+      "previous": {
+        "bytes": 5858,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "afc0e18e0cc6bbf87053eee9c016f0cf841d67b559761b99f95b7c175559d3a2",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5858,
+        "compressedBytes": 2702,
+        "contentSHA256": "afc0e18e0cc6bbf87053eee9c016f0cf841d67b559761b99f95b7c175559d3a2",
+        "file": "/docs/releases/rc32.md",
+        "offset": 61739,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc33": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc33.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc33",
+      "previous": {
+        "bytes": 10981,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "9b162e1ee4fb976e3f5c015afe977c381446af52fcc4eb33a82b80d93a53ef7d",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 10981,
+        "compressedBytes": 4821,
+        "contentSHA256": "9b162e1ee4fb976e3f5c015afe977c381446af52fcc4eb33a82b80d93a53ef7d",
+        "file": "/docs/releases/rc33.html",
+        "offset": 24001,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc33.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc33",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc33",
+      "preservedAt": "/history/rc42/docs/releases/rc33.html",
+      "previous": {
+        "location": "/docs/releases/rc33",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc33.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc33.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc33.md",
+      "previous": {
+        "bytes": 8864,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "6cf645ae1bc54b53832a4145065917a7597fe655fd8af8407656138a5af270c3",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 8864,
+        "compressedBytes": 3764,
+        "contentSHA256": "6cf645ae1bc54b53832a4145065917a7597fe655fd8af8407656138a5af270c3",
+        "file": "/docs/releases/rc33.md",
+        "offset": 69552,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc34": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc34.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc34",
+      "previous": {
+        "bytes": 12768,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "9b151bc0519a25bfdc7de13204f84e82517e9b3bf06c238d8407aadddb44fb42",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 12768,
+        "compressedBytes": 5472,
+        "contentSHA256": "9b151bc0519a25bfdc7de13204f84e82517e9b3bf06c238d8407aadddb44fb42",
+        "file": "/docs/releases/rc34.html",
+        "offset": 28822,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc34.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc34",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc34",
+      "preservedAt": "/history/rc42/docs/releases/rc34.html",
+      "previous": {
+        "location": "/docs/releases/rc34",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc34.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc34.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc34.md",
+      "previous": {
+        "bytes": 10559,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "29096a39c263108fe5ad03acfbdec0ad4a73b5c613b736e58d62f2cc75660eeb",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 10559,
+        "compressedBytes": 4407,
+        "contentSHA256": "29096a39c263108fe5ad03acfbdec0ad4a73b5c613b736e58d62f2cc75660eeb",
+        "file": "/docs/releases/rc34.md",
+        "offset": 79027,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc35": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc35.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc35",
+      "previous": {
+        "bytes": 9790,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "c358e2bab5f796ce260bdad7904ecc1da388aed1ae17ce831533e1ab1c4ac387",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9790,
+        "compressedBytes": 4416,
+        "contentSHA256": "c358e2bab5f796ce260bdad7904ecc1da388aed1ae17ce831533e1ab1c4ac387",
+        "file": "/docs/releases/rc35.html",
+        "offset": 34294,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc35.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc35",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc35",
+      "preservedAt": "/history/rc42/docs/releases/rc35.html",
+      "previous": {
+        "location": "/docs/releases/rc35",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc35.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc35.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc35.md",
+      "previous": {
+        "bytes": 7457,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "abb57ef2348100827359acec6ef0ff8b23d938397fafe91ed88e79a882e3cebf",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7457,
+        "compressedBytes": 3312,
+        "contentSHA256": "abb57ef2348100827359acec6ef0ff8b23d938397fafe91ed88e79a882e3cebf",
+        "file": "/docs/releases/rc35.md",
+        "offset": 87953,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc36": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc36.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc36",
+      "previous": {
+        "bytes": 9175,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "cf662f9dc6cffc1407ba37a55e38cc00ca11803f57b26237d3fa6f14392cc048",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9175,
+        "compressedBytes": 4193,
+        "contentSHA256": "cf662f9dc6cffc1407ba37a55e38cc00ca11803f57b26237d3fa6f14392cc048",
+        "file": "/docs/releases/rc36.html",
+        "offset": 38710,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc36.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc36",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc36",
+      "preservedAt": "/history/rc42/docs/releases/rc36.html",
+      "previous": {
+        "location": "/docs/releases/rc36",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc36.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc36.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc36.md",
+      "previous": {
+        "bytes": 7231,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "753ca2d31a3eea27abf4819d8ca5047e58a41b1dd5df40ffe7c84fbfc2e4cfbf",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7231,
+        "compressedBytes": 3203,
+        "contentSHA256": "753ca2d31a3eea27abf4819d8ca5047e58a41b1dd5df40ffe7c84fbfc2e4cfbf",
+        "file": "/docs/releases/rc36.md",
+        "offset": 95632,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc37": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc37.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc37",
+      "previous": {
+        "bytes": 7096,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "979e7693abac96438e29a6e1dcce16124c33c3bb7d098893869c08a69106acb5",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7096,
+        "compressedBytes": 3343,
+        "contentSHA256": "979e7693abac96438e29a6e1dcce16124c33c3bb7d098893869c08a69106acb5",
+        "file": "/docs/releases/rc37.html",
+        "offset": 42903,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc37.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc37",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc37",
+      "preservedAt": "/history/rc42/docs/releases/rc37.html",
+      "previous": {
+        "location": "/docs/releases/rc37",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc37.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc37.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc37.md",
+      "previous": {
+        "bytes": 5183,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "c14ea98043b6deab4abbf6f6420f90a69d3193b75f7fca5e1bd6ca07a164e58a",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5183,
+        "compressedBytes": 2377,
+        "contentSHA256": "c14ea98043b6deab4abbf6f6420f90a69d3193b75f7fca5e1bd6ca07a164e58a",
+        "file": "/docs/releases/rc37.md",
+        "offset": 102364,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc38": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc38.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc38",
+      "previous": {
+        "bytes": 6637,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "2483549d4bc050c751199683d40a6ecc5ff33cec179a993cf4f826e51a0c2c47",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6637,
+        "compressedBytes": 3166,
+        "contentSHA256": "2483549d4bc050c751199683d40a6ecc5ff33cec179a993cf4f826e51a0c2c47",
+        "file": "/docs/releases/rc38.html",
+        "offset": 46246,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc38.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc38",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc38",
+      "preservedAt": "/history/rc42/docs/releases/rc38.html",
+      "previous": {
+        "location": "/docs/releases/rc38",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc38.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc38.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc38.md",
+      "previous": {
+        "bytes": 4853,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "447e1dcae7fde9e0a33c8f03e933fd385f6ca272c77434a3fb2c3fc1c2786a66",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4853,
+        "compressedBytes": 2234,
+        "contentSHA256": "447e1dcae7fde9e0a33c8f03e933fd385f6ca272c77434a3fb2c3fc1c2786a66",
+        "file": "/docs/releases/rc38.md",
+        "offset": 108096,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc39": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc39.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc39",
+      "previous": {
+        "bytes": 7459,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "8ed07d615dcf6f212c209f256b58e29089ccba61ddf7f2ef6b13ceab5e97149c",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7459,
+        "compressedBytes": 3538,
+        "contentSHA256": "8ed07d615dcf6f212c209f256b58e29089ccba61ddf7f2ef6b13ceab5e97149c",
+        "file": "/docs/releases/rc39.html",
+        "offset": 49412,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc39.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc39",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc39",
+      "preservedAt": "/history/rc42/docs/releases/rc39.html",
+      "previous": {
+        "location": "/docs/releases/rc39",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc39.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc39.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc39.md",
+      "previous": {
+        "bytes": 5548,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "d89ea36690a02cbb46e20cf3496cd86a479f9e507b008d9cb2960966583c71fa",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5548,
+        "compressedBytes": 2567,
+        "contentSHA256": "d89ea36690a02cbb46e20cf3496cd86a479f9e507b008d9cb2960966583c71fa",
+        "file": "/docs/releases/rc39.md",
+        "offset": 114044,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc41": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc41.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc41",
+      "previous": {
+        "bytes": 9615,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "e3d92e51a356efdc6a14a913c58bf747e010cf79b46b0d85f883ca7c9630d001",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9615,
+        "compressedBytes": 4122,
+        "contentSHA256": "e3d92e51a356efdc6a14a913c58bf747e010cf79b46b0d85f883ca7c9630d001",
+        "file": "/docs/releases/rc41.html",
+        "offset": 52950,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc41.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc41",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc41",
+      "preservedAt": "/history/rc42/docs/releases/rc41.html",
+      "previous": {
+        "location": "/docs/releases/rc41",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc41.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc41.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc41.md",
+      "previous": {
+        "bytes": 6770,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "cf1fb6ca122b2167c45a286f4f8a512c5187f15a94b4a636012f11aadfa50887",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6770,
+        "compressedBytes": 3137,
+        "contentSHA256": "cf1fb6ca122b2167c45a286f4f8a512c5187f15a94b4a636012f11aadfa50887",
+        "file": "/docs/releases/rc41.md",
+        "offset": 57072,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc42": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/releases/rc42.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc42",
+      "previous": {
+        "bytes": 9858,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "e85a2a27ae2e4d2014ad048bd4a0f538c557f5a4335dddd5998750f3c5288394",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9858,
+        "compressedBytes": 4105,
+        "contentSHA256": "e85a2a27ae2e4d2014ad048bd4a0f538c557f5a4335dddd5998750f3c5288394",
+        "file": "/docs/releases/rc42.html",
+        "offset": 60209,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/rc42.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/rc42",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/releases/rc42",
+      "preservedAt": "/history/rc42/docs/releases/rc42.html",
+      "previous": {
+        "location": "/docs/releases/rc42",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/releases/rc42.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/releases/rc42.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/releases/rc42.md",
+      "previous": {
+        "bytes": 6598,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "c405495f8639eb78e6000451a2c9861594b81fcbad226b61619d1e2246012603",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6598,
+        "compressedBytes": 3087,
+        "contentSHA256": "c405495f8639eb78e6000451a2c9861594b81fcbad226b61619d1e2246012603",
+        "file": "/docs/releases/rc42.md",
+        "offset": 64314,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/releases/v1": {
+      "action": "added",
+      "current": {
+        "file": "/docs/releases/v1.html",
+        "kind": "file"
+      }
+    },
+    "/docs/releases/v1.html": {
+      "action": "added",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/releases/v1",
+        "status": 307
+      }
+    },
+    "/docs/releases/v1.md": {
+      "action": "added",
+      "current": {
+        "file": "/docs/releases/v1.md",
+        "kind": "file"
+      }
+    },
+    "/docs/sequence-caption-repair": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/sequence-caption-repair.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-caption-repair",
+      "previous": {
+        "bytes": 8588,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "0e32d8fc30bf2e0849be1ef1deb937c92157ba14dbd2288b8801d1fa1762fea3",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 8588,
+        "compressedBytes": 3715,
+        "contentSHA256": "0e32d8fc30bf2e0849be1ef1deb937c92157ba14dbd2288b8801d1fa1762fea3",
+        "file": "/docs/sequence-caption-repair.html",
+        "offset": 957064,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-caption-repair.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/sequence-caption-repair",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/sequence-caption-repair",
+      "preservedAt": "/history/rc42/docs/sequence-caption-repair.html",
+      "previous": {
+        "location": "/docs/sequence-caption-repair",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/sequence-caption-repair.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/sequence-caption-repair.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-caption-repair.md",
+      "previous": {
+        "bytes": 6425,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "07dfe36ac1f7b769f5b8048a1b2037bbd709baacf9e5579005d6d1544c850252",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6425,
+        "compressedBytes": 2777,
+        "contentSHA256": "07dfe36ac1f7b769f5b8048a1b2037bbd709baacf9e5579005d6d1544c850252",
+        "file": "/docs/sequence-caption-repair.md",
+        "offset": 124432,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/sequence-critical-activation-clearance": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/sequence-critical-activation-clearance.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-critical-activation-clearance",
+      "previous": {
+        "bytes": 12068,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "f066988a8a54a6a129bd183244b1d20825eae0ae171bc03ca0e6e898c9544d6e",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 12068,
+        "compressedBytes": 5144,
+        "contentSHA256": "f066988a8a54a6a129bd183244b1d20825eae0ae171bc03ca0e6e898c9544d6e",
+        "file": "/docs/sequence-critical-activation-clearance.html",
+        "offset": 960779,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-critical-activation-clearance.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/sequence-critical-activation-clearance",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/sequence-critical-activation-clearance",
+      "preservedAt": "/history/rc42/docs/sequence-critical-activation-clearance.html",
+      "previous": {
+        "location": "/docs/sequence-critical-activation-clearance",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/sequence-critical-activation-clearance.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/sequence-critical-activation-clearance.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-critical-activation-clearance.md",
+      "previous": {
+        "bytes": 9995,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "6f4a5f84f2bc986dde66fe8153ac251f800840c0fe00c85b7fd50ae72fe3948e",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9995,
+        "compressedBytes": 4135,
+        "contentSHA256": "6f4a5f84f2bc986dde66fe8153ac251f800840c0fe00c85b7fd50ae72fe3948e",
+        "file": "/docs/sequence-critical-activation-clearance.md",
+        "offset": 965923,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-inline-activation": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/sequence-inline-activation.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-inline-activation",
+      "previous": {
+        "bytes": 11058,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "8fff7c85e9edd301bb3a165cee94f9eadaba245468ea3fe4e612f73c6ed2063a",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 11058,
+        "compressedBytes": 4429,
+        "contentSHA256": "8fff7c85e9edd301bb3a165cee94f9eadaba245468ea3fe4e612f73c6ed2063a",
+        "file": "/docs/sequence-inline-activation.html",
+        "offset": 970058,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-inline-activation.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/sequence-inline-activation",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/sequence-inline-activation",
+      "preservedAt": "/history/rc42/docs/sequence-inline-activation.html",
+      "previous": {
+        "location": "/docs/sequence-inline-activation",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/sequence-inline-activation.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/sequence-inline-activation.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-inline-activation.md",
+      "previous": {
+        "bytes": 8359,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "74fb046bc170060007d06dad78a5712cf5a4b41a156d788c6ef674650bcddb53",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 8359,
+        "compressedBytes": 3356,
+        "contentSHA256": "74fb046bc170060007d06dad78a5712cf5a4b41a156d788c6ef674650bcddb53",
+        "file": "/docs/sequence-inline-activation.md",
+        "offset": 131884,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/sequence-joint-header-clearance": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/sequence-joint-header-clearance.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-joint-header-clearance",
+      "previous": {
+        "bytes": 10241,
+        "mime": "text/html; charset=utf-8",
+        "range": "partial",
+        "sha256": "a0f1850d8ccaf91f2de5f2931d01dece207dd061b7ce5a79f989191a8403dccd",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 10241,
+        "compressedBytes": 4418,
+        "contentSHA256": "a0f1850d8ccaf91f2de5f2931d01dece207dd061b7ce5a79f989191a8403dccd",
+        "file": "/docs/sequence-joint-header-clearance.html",
+        "offset": 974487,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-joint-header-clearance.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/sequence-joint-header-clearance",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/sequence-joint-header-clearance",
+      "preservedAt": "/history/rc42/docs/sequence-joint-header-clearance.html",
+      "previous": {
+        "location": "/docs/sequence-joint-header-clearance",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/sequence-joint-header-clearance.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/sequence-joint-header-clearance.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-joint-header-clearance.md",
+      "previous": {
+        "bytes": 7959,
+        "mime": "text/plain; charset=utf-8",
+        "range": "partial",
+        "sha256": "ca6933fceea0bfef41d4af22130bcd9c75fe778d9f111107d35840d3b5ae60c6",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 7959,
+        "compressedBytes": 3367,
+        "contentSHA256": "ca6933fceea0bfef41d4af22130bcd9c75fe778d9f111107d35840d3b5ae60c6",
+        "file": "/docs/sequence-joint-header-clearance.md",
+        "offset": 978905,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-keyword-tab-clearance": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/sequence-keyword-tab-clearance.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-keyword-tab-clearance",
+      "previous": {
+        "bytes": 10988,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "609498b52492c93f9e69bfafab8c78b1bce1bff511d68cc3a1619f09ea074176",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 10988,
+        "compressedBytes": 4613,
+        "contentSHA256": "609498b52492c93f9e69bfafab8c78b1bce1bff511d68cc3a1619f09ea074176",
+        "file": "/docs/sequence-keyword-tab-clearance.html",
+        "offset": 982272,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-keyword-tab-clearance.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/sequence-keyword-tab-clearance",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/sequence-keyword-tab-clearance",
+      "preservedAt": "/history/rc42/docs/sequence-keyword-tab-clearance.html",
+      "previous": {
+        "location": "/docs/sequence-keyword-tab-clearance",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/sequence-keyword-tab-clearance.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/sequence-keyword-tab-clearance.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-keyword-tab-clearance.md",
+      "previous": {
+        "bytes": 9272,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "c6886d576447dc5c1303a1d7d8c4f4605456219aab67242de5f7330da380c70b",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 9272,
+        "compressedBytes": 3673,
+        "contentSHA256": "c6886d576447dc5c1303a1d7d8c4f4605456219aab67242de5f7330da380c70b",
+        "file": "/docs/sequence-keyword-tab-clearance.md",
+        "offset": 986885,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-message-columns": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/sequence-message-columns.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-message-columns",
+      "previous": {
+        "bytes": 8187,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "fecd78da7dfd9d3ce615456d8e845be5ae05e2dbc042cafce25a1c4741e5bff3",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 8187,
+        "compressedBytes": 3619,
+        "contentSHA256": "fecd78da7dfd9d3ce615456d8e845be5ae05e2dbc042cafce25a1c4741e5bff3",
+        "file": "/docs/sequence-message-columns.html",
+        "offset": 990558,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-message-columns.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/sequence-message-columns",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/sequence-message-columns",
+      "preservedAt": "/history/rc42/docs/sequence-message-columns.html",
+      "previous": {
+        "location": "/docs/sequence-message-columns",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/sequence-message-columns.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/sequence-message-columns.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-message-columns.md",
+      "previous": {
+        "bytes": 6442,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "0a5b468cc00d8da06a974ffd578cecd450f96120e546037336def9a1b3309653",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6442,
+        "compressedBytes": 2678,
+        "contentSHA256": "0a5b468cc00d8da06a974ffd578cecd450f96120e546037336def9a1b3309653",
+        "file": "/docs/sequence-message-columns.md",
+        "offset": 142478,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/sequence-page-height": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/sequence-page-height.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-page-height",
+      "previous": {
+        "bytes": 6863,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "c7ea7d063ad236a78c555ca5a23353c55df895586ac451e8330256f9215e8f2c",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 6863,
+        "compressedBytes": 3212,
+        "contentSHA256": "c7ea7d063ad236a78c555ca5a23353c55df895586ac451e8330256f9215e8f2c",
+        "file": "/docs/sequence-page-height.html",
+        "offset": 994177,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-page-height.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/sequence-page-height",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/sequence-page-height",
+      "preservedAt": "/history/rc42/docs/sequence-page-height.html",
+      "previous": {
+        "location": "/docs/sequence-page-height",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/sequence-page-height.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/sequence-page-height.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-page-height.md",
+      "previous": {
+        "bytes": 5048,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "4ec1843511a3e2f964d86f652d470092a9e774f2cc0ffdbdd26b14f1fcd1047c",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5048,
+        "compressedBytes": 2259,
+        "contentSHA256": "4ec1843511a3e2f964d86f652d470092a9e774f2cc0ffdbdd26b14f1fcd1047c",
+        "file": "/docs/sequence-page-height.md",
+        "offset": 148564,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/sequence-self-label-clearance": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/sequence-self-label-clearance.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-self-label-clearance",
+      "previous": {
+        "bytes": 19678,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "14cc0d5a35454eac2622ab60842d8d7513d0619072f74d2bea246aeb5861a72b",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 19678,
+        "compressedBytes": 7510,
+        "contentSHA256": "14cc0d5a35454eac2622ab60842d8d7513d0619072f74d2bea246aeb5861a72b",
+        "file": "/docs/sequence-self-label-clearance.html",
+        "offset": 997389,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/sequence-self-label-clearance.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/sequence-self-label-clearance",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/sequence-self-label-clearance",
+      "preservedAt": "/history/rc42/docs/sequence-self-label-clearance.html",
+      "previous": {
+        "location": "/docs/sequence-self-label-clearance",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/sequence-self-label-clearance.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/sequence-self-label-clearance.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/sequence-self-label-clearance.md",
+      "previous": {
+        "bytes": 17623,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "d26fbcb5548c7eced96c526181a68c14da9822bd7a3cc5dfbac4455cb09a51ab",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 17623,
+        "compressedBytes": 6502,
+        "contentSHA256": "d26fbcb5548c7eced96c526181a68c14da9822bd7a3cc5dfbac4455cb09a51ab",
+        "file": "/docs/sequence-self-label-clearance.md",
+        "offset": 1004899,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/state-terminal-layout": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/state-terminal-layout.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/state-terminal-layout",
+      "previous": {
+        "bytes": 5469,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "05e43151ecd72e0b5305118d222d7709e1e1e4c09a5868280adf331a6ac1afb8",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 5469,
+        "compressedBytes": 2675,
+        "contentSHA256": "05e43151ecd72e0b5305118d222d7709e1e1e4c09a5868280adf331a6ac1afb8",
+        "file": "/docs/state-terminal-layout.html",
+        "offset": 1011401,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/state-terminal-layout.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/state-terminal-layout",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/state-terminal-layout",
+      "preservedAt": "/history/rc42/docs/state-terminal-layout.html",
+      "previous": {
+        "location": "/docs/state-terminal-layout",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/state-terminal-layout.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/state-terminal-layout.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/state-terminal-layout.md",
+      "previous": {
+        "bytes": 3628,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "dd6c36c778b71c4061f33500deda73ec64e9dbe0ed302c1ecd19471abaf43bfb",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 3628,
+        "compressedBytes": 1731,
+        "contentSHA256": "dd6c36c778b71c4061f33500deda73ec64e9dbe0ed302c1ecd19471abaf43bfb",
+        "file": "/docs/state-terminal-layout.md",
+        "offset": 163462,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/svg-language-context": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/svg-language-context.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/svg-language-context",
+      "previous": {
+        "bytes": 4776,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "cb3943a27c6ccca22f30a18674a12538e7c8ca1761173bdbb19f09505bb0b720",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 4776,
+        "compressedBytes": 2344,
+        "contentSHA256": "cb3943a27c6ccca22f30a18674a12538e7c8ca1761173bdbb19f09505bb0b720",
+        "file": "/docs/svg-language-context.html",
+        "offset": 1014076,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/svg-language-context.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/svg-language-context",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/svg-language-context",
+      "preservedAt": "/history/rc42/docs/svg-language-context.html",
+      "previous": {
+        "location": "/docs/svg-language-context",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/svg-language-context.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/svg-language-context.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/svg-language-context.md",
+      "previous": {
+        "bytes": 3059,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "1e148ea37d3934444d0d20f3de76d59b6b5b6e9e794e6f70453f90d1b44acc59",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 3059,
+        "compressedBytes": 1463,
+        "contentSHA256": "1e148ea37d3934444d0d20f3de76d59b6b5b6e9e794e6f70453f90d1b44acc59",
+        "file": "/docs/svg-language-context.md",
+        "offset": 167773,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/theme-schema": {
+      "action": "updated",
+      "current": {
+        "file": "/docs/theme-schema.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/theme-schema",
+      "previous": {
+        "bytes": 17005,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "cd3eefd90124fbc3988e18ad20871d969bf0d1132f65ae75ad1278e9a8342824",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 17005,
+        "compressedBytes": 5968,
+        "contentSHA256": "cd3eefd90124fbc3988e18ad20871d969bf0d1132f65ae75ad1278e9a8342824",
+        "file": "/docs/theme-schema.html",
+        "offset": 1016420,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/docs/theme-schema.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/theme-schema",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/docs/theme-schema",
+      "preservedAt": "/history/rc42/docs/theme-schema.html",
+      "previous": {
+        "location": "/docs/theme-schema",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/docs/theme-schema.md": {
+      "action": "unchanged",
+      "current": {
+        "file": "/docs/theme-schema.md",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/docs/theme-schema.md",
+      "previous": {
+        "bytes": 11830,
+        "mime": "text/markdown",
+        "range": "ignore",
+        "sha256": "b61b95c7075d59b9a76c1c5a108f0c41bc4234decc6097610f4fab12a46730b2",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 11830,
+        "compressedBytes": 4752,
+        "contentSHA256": "b61b95c7075d59b9a76c1c5a108f0c41bc4234decc6097610f4fab12a46730b2",
+        "file": "/docs/theme-schema.md",
+        "offset": 175477,
+        "sha256": "e676b9b419c54f8a87b2a6bc4c051ecf8f4e8d6987c7c9edb9580c897b4e1463",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/f093cc5f5df0941952c272d0bbf270b14878c941/archive/rc39/pack-001.bin"
+      }
+    },
+    "/docs/v1-acceptance": {
+      "action": "added",
+      "current": {
+        "file": "/docs/v1-acceptance.html",
+        "kind": "file"
+      }
+    },
+    "/docs/v1-acceptance.html": {
+      "action": "added",
+      "current": {
+        "kind": "redirect",
+        "location": "/docs/v1-acceptance",
+        "status": 307
+      }
+    },
+    "/docs/v1-acceptance.md": {
+      "action": "added",
+      "current": {
+        "file": "/docs/v1-acceptance.md",
+        "kind": "file"
+      }
+    },
+    "/documentation.json": {
+      "action": "updated",
+      "current": {
+        "file": "/documentation.json",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/documentation.json",
+      "previous": {
+        "bytes": 42172,
+        "mime": "application/json; charset=utf-8",
+        "range": "partial",
+        "sha256": "fb16ed56f5959b7cb55621a5d2bb5681c4bafbabcf0b1373bb289c77eebabbd7",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 42172,
+        "compressedBytes": 8247,
+        "contentSHA256": "fb16ed56f5959b7cb55621a5d2bb5681c4bafbabcf0b1373bb289c77eebabbd7",
+        "file": "/documentation.json",
+        "offset": 1075141,
+        "sha256": "90c57ae953ef51d872dca947dd391b3e1a80d4072edf3e6551b6509e1f89edc4",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-001.bin"
+      }
+    },
+    "/editions": {
+      "action": "added",
+      "current": {
+        "kind": "redirect",
+        "location": "/editions/",
+        "status": 307
+      }
+    },
+    "/editions/": {
+      "action": "added",
+      "current": {
+        "file": "/editions/index.html",
+        "kind": "file"
+      }
+    },
+    "/editions/index.html": {
+      "action": "added",
+      "current": {
+        "kind": "redirect",
+        "location": "/editions/",
+        "status": 307
+      }
+    },
+    "/evidence/v1/Zugumi-Gantt.pdf": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/Zugumi-Gantt.pdf",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/Zugumi-Requirement.pdf": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/Zugumi-Requirement.pdf",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/compare": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/compare.html",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/compare.html": {
+      "action": "added",
+      "current": {
+        "kind": "redirect",
+        "location": "/evidence/v1/compare",
+        "status": 307
+      }
+    },
+    "/evidence/v1/compare.js": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/compare.js",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/first-diagram.txt": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/first-diagram.txt",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/guides.css": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/guides.css",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A4-fields-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A4-fields-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A4-fields-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A4-fields-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A4-gantt-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A4-gantt-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A4-gantt-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A4-gantt-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A4-word-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A4-word-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A4-word-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A4-word-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A5-fields-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A5-fields-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A5-fields-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A5-fields-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A5-gantt-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A5-gantt-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A5-gantt-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A5-gantt-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A5-word-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A5-word-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/chromium-A5-word-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/chromium-A5-word-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A4-fields-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A4-fields-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A4-fields-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A4-fields-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A4-gantt-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A4-gantt-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A4-gantt-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A4-gantt-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A4-word-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A4-word-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A4-word-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A4-word-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A5-fields-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A5-fields-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A5-fields-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A5-fields-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A5-gantt-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A5-gantt-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A5-gantt-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A5-gantt-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A5-word-after.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A5-word-after.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/plates/webkit-A5-word-before.png": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/plates/webkit-A5-word-before.png",
+        "kind": "file"
+      }
+    },
+    "/evidence/v1/sheets.css": {
+      "action": "added",
+      "current": {
+        "file": "/evidence/v1/sheets.css",
+        "kind": "file"
+      }
+    },
+    "/index.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/",
+      "preservedAt": "/history/rc42/index.html",
+      "previous": {
+        "location": "/",
+        "range": "ignore",
+        "status": 307
+      }
+    },
+    "/package.json": {
+      "action": "updated",
+      "current": {
+        "file": "/package.json",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/package.json",
+      "previous": {
+        "bytes": 2032,
+        "mime": "application/json",
+        "range": "ignore",
+        "sha256": "8d55717808e4af0051c5575b776b603c1deea9d4c196b9b4dfc4601fb60415a4",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 2032,
+        "compressedBytes": 787,
+        "contentSHA256": "8d55717808e4af0051c5575b776b603c1deea9d4c196b9b4dfc4601fb60415a4",
+        "file": "/package.json",
+        "offset": 1153473,
+        "sha256": "2622d008a465c8ce8dea127460a9867b2efa7fa1ea69152458464d479a155feb",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-010.bin"
+      }
+    },
+    "/verification": {
+      "action": "updated",
+      "current": {
+        "file": "/verification.html",
+        "kind": "file"
+      },
+      "preservedAt": "/history/rc42/verification",
+      "previous": {
+        "bytes": 3259,
+        "mime": "text/html",
+        "range": "ignore",
+        "sha256": "b0a1e839201f0a80901acd4eb1ec7033a41b1482d1b97a03b0bc721e4e0c7c17",
+        "status": 200
+      },
+      "previousObject": {
+        "bytes": 3259,
+        "compressedBytes": 1529,
+        "contentSHA256": "b0a1e839201f0a80901acd4eb1ec7033a41b1482d1b97a03b0bc721e4e0c7c17",
+        "file": "/verification.html",
+        "offset": 1154260,
+        "sha256": "2622d008a465c8ce8dea127460a9867b2efa7fa1ea69152458464d479a155feb",
+        "url": "https://raw.githubusercontent.com/surimono-app/zugumi/39b87ca9e6c2ecf5beb265f2e37767676fd97489/archive/rc42-current/pack-010.bin"
+      }
+    },
+    "/verification.html": {
+      "action": "unchanged",
+      "current": {
+        "kind": "redirect",
+        "location": "/verification",
+        "status": 307
+      },
+      "historyLocation": "/history/rc42/verification",
+      "preservedAt": "/history/rc42/verification.html",
+      "previous": {
+        "location": "/verification",
+        "range": "ignore",
+        "status": 307
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "unlistedPolicy": "Serve the previous route at the same URL. Also serve every prior route under /history/rc42 with redirect targets rebased."
+}

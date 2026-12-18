@@ -1,6 +1,0 @@
-flowchart LR
-  %% zugumi: fit=auto
-  request["注文記録を照合"] --> check{"受領内容を確認"}
-  check -->|担当者の承認記録を照合できる場合| accept["請求準備へ進む"]
-  check -->|追加の原本確認と再調査が必要な場合| inspect["調査結果を記録"]
-  inspect -. 受領内容と更新履歴を再確認する .-> request

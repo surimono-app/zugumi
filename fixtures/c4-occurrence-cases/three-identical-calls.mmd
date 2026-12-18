@@ -1,7 +1,0 @@
-C4Dynamic
-  Container(api, "受付API", "Web", "申請を受理")
-  Container(queue, "処理待ち", "Queue", "申請を預かる")
-  Rel(api, queue, "再試行")
-  Rel(api, queue, "再試行")
-  Rel(api, queue, "再試行")
-  UpdateLayoutConfig($c4ShapeInRow="1", $c4BoundaryInRow="1")
