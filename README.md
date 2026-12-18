@@ -6,12 +6,13 @@ Zugumi lays out diagrams for a real text area, such as an A4 or A5 page, while p
 
 The project is a **v0.1 release candidate**. It runs offline after its JavaScript assets and fonts are available. A host application does not need Node.js, Bun, a server, or a remote rendering service at runtime.
 
-[Host API](docs/api.md) · [Layout recipes](docs/layout-recipes.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC41 changes](docs/releases/rc41.md)
+[Host API](docs/api.md) · [Layout recipes](docs/layout-recipes.md) · [Diagram support](docs/compatibility.md) · [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Packages](docs/package.md) · [License and distribution](docs/licensing.md) · [RC42 changes](docs/releases/rc42.md)
 
-**RC41** improves small-paper readability. In the [SVG comparisons](evidence/rc41/README.md),
-three Journey participants have space around their markers and the A5 class example
-keeps identifiers intact with an explicit `minFontSizePt: 10`. [Try the offline example](docs/package.md#render-save-and-print-from-the-installed-es-module)
-to render, save and print a diagram with a 15 mm margin.
+**RC42** gives short arrows more room in eligible `block-beta` grids and
+preserves milestone geometry and class-field spaces in selected standalone SVGs.
+It also adds clearance around selected architecture labels and ER captions.
+[Install RC42 and compare your output](docs/releases/rc42.md#install-or-upgrade)
+or [inspect the A4 and A5 drawings](evidence/rc42/README.md).
 
 ## What it does
 
@@ -119,11 +120,10 @@ Explicit host options take precedence over manuscript options. Page dimensions, 
 
 The source repository retains the development fixtures and license sources. The RC27 baseline includes 26 supported declaration families and 360 engineering manuscripts. Historical acceptance reports, original design documents, and large rendered artifacts remain in the full-history handoff. These earlier records describe their own releases only; they are not a claim that later source changes reran those checks.
 
-RC41 used one [90-stage browser plan](docs/rc41-acceptance.md) for 360 manuscripts
-on A4 and A5 in Chromium and WebKit. The [verification record](evidence/rc41/verification.json)
-separates the 1,440 conditions from the two baseline comparisons. The [A4](evidence/rc41/review-2/proof-A4.pdf)
-and [A5](evidence/rc41/review-2/proof-A5.pdf) proof books show the selected drawings
-at their measured sizes or give the reason a drawing cannot fit.
+The [RC42 evidence index](evidence/rc42/README.md) links the browser comparisons,
+A4 and A5 proof books, individual page observations and SDK package check.
+See the [RC41 release guide](docs/releases/rc41.md) for the earlier Journey and
+class changes and its [90-stage acceptance record](docs/rc41-acceptance.md).
 
 See the [current-source Python gate](docs/python-source-checks.md), [continuation guide](docs/public-handoff.md),
 [next implementation work](docs/next-steps.md) and the [RC39 baseline](docs/releases/rc39.md).

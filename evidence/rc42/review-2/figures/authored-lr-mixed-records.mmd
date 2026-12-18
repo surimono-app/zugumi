@@ -1,0 +1,14 @@
+erDiagram
+ direction LR
+ PURCHASE ||--o{ PAYMENT_ATTEMPT : requests
+ PURCHASE }o--|| CUSTOMER : belongs
+ PURCHASE {
+  string purchaseIdentifier PK "利用者に通知する注文の識別子"
+  string paymentRequestIdentifier
+ }
+ PAYMENT_ATTEMPT {
+  string paymentattemptidentifier PK "決済を再照会するための受付番号"
+ }
+ CUSTOMER {
+  string customerIdentifier PK "購入を行った利用者の識別子"
+ }

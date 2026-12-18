@@ -1,0 +1,1040 @@
+{
+  "sourceCommit": "3d59f6c0a3d3f2eb33a30ed937d623e98b6b152e",
+  "sourceTree": "4cb6b6ecc3438dfefaab5a5506592da70f9690f5",
+  "coreSHA256": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb",
+  "runId": "08fb79c6982d44379c55ea54dbd8ac0d",
+  "planSHA256": "d5855bc97ef337ea5618ca609a31b9b18a442bc8f4df7d6aa6fd5c09a2dccda1",
+  "acceptanceSHA256": "24830d544c5de5b24045568b19540858bbe4b6e279e6ef2f09215f458ca597e6",
+  "acceptanceReadbackSHA256": "6911b5fe495829db99ec6a23877a65e34fa1b630da3c95b84311125f7fd6d1d6",
+  "version": "0.1.0-rc.42",
+  "reportSHA256": "05b9985f31c1ac0aa57fcaab35363d5b6ddc848ac60f9de77002aa29a14f0204",
+  "proofsSHA256": "05b7cacf069cb86be6db0e621fdc08a133464fe2daccd583ebe993faa723fdae",
+  "assignedPaper": "A4",
+  "pages": [
+    {
+      "paper": "A4",
+      "image": "proof-A4-1.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "er-comment-density",
+      "drawingBrowser": "chromium",
+      "page": 1,
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "svgSHA256": "dab08896d33b6c4ce63ba7c7f5bf5e3284cf43b717413203a7eed4420e2568bd",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "c12788f86ceaa696f69d9c21d04d1170235679d19834c6487df6e2f576072dd7",
+      "observations": [
+        "The dense Japanese payment note wraps inside its column. Requests and belongs remain distinct between the three tables."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-2.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "same-row-self-calls",
+      "drawingBrowser": "chromium",
+      "page": 2,
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "c2cff9eb94bb7846218a6ae3cdcbc3a56ac1a24e1c5db242397452dc21cec3ce",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "cdce322aa970271c3e1aa695383ed949c81ff43b4212318fea2f296dfb911be8",
+      "observations": [
+        "All six participant headings sit above the first arrow. The two self calls use separate solid and dashed arcs within the loop."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-3.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "ordinary-keyword-clearance",
+      "drawingBrowser": "chromium",
+      "page": 3,
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "43ab09c35553851a0aaaec9f0887438ae09636bacc5db7120e3ae59b1a1a0cea",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "80082b93ab8d2422270734c6e3c5c73fe01c1d1ddb46425138eb52925b25b102",
+      "observations": [
+        "Both long inventory messages fit between the brown activation bars, with a narrow but visible gap at the right bar."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-4.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "nested-keyword-tabs",
+      "drawingBrowser": "chromium",
+      "page": 4,
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "svgSHA256": "f3774410e243d2babb6312fa8f463862ee764f406ce6b2fcb664ee59f9302ee7",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "6bc481474912292ed26b155948597483f99f708c27ee15e344927a0df65fb6bf",
+      "observations": [
+        "The outer loop and inner opt tabs have complete outlines. The processing and ready guards remain legible above their arrows."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-5.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "joint-nested-triple",
+      "drawingBrowser": "chromium",
+      "page": 5,
+      "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+      "svgSHA256": "b157ed84c75487ddf4316bf79c36a08bdeb1d0790d12062c02589b39577f4447",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "f40a2a5728518a94e93d414a1f774999a06ce749ee6efd27e112d165196391b2",
+      "observations": [
+        "The loop, opt and critical frames are distinguishable. The innermost ready guard moves below its tab without hiding verify."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-6.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "joint-critical-narrow",
+      "drawingBrowser": "chromium",
+      "page": 6,
+      "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+      "svgSHA256": "c6dacab43dd69e64ff08ab906e0cd5abbd60d74b2d5d004b85a9a2f365237dcf",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "bde67ea8e70f2614da79012e89ffebf6d16dfece93cd179417db49b83d9e0be4",
+      "observations": [
+        "ReservationService comes close to the order lifeline but remains clear under magnification. The repair condition is fully legible below the separator."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-7.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "joint-nested-caption",
+      "drawingBrowser": "chromium",
+      "page": 7,
+      "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+      "svgSHA256": "aef2a5655e121babd5f114bb1a8a461f8281ffd10f3e9bf8df6bc1586bcbd39e",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "a75f90805e84c18d1927802e54127c2c813df94cee8d41e652015da3caf8372f",
+      "observations": [
+        "The two-line AuthenticationService condition stays inside opt and separate from the outer processing remains caption."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-8.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "authored-lr-comments",
+      "drawingBrowser": "chromium",
+      "page": 8,
+      "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+      "svgSHA256": "1e6e836cce5355021f0404169dba1ae693b44e6390724b30434a9d80aea348e3",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "1d051bb2a502d6de9a444ffb011c36caab84f8a27363e3f46c0e84a0fb41553d",
+      "observations": [
+        "Purchase stays on the left, with separate requests and belongs turns. All payment comment lines and the right-hand table borders are visible."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-9.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "authored-lr-mixed-records",
+      "drawingBrowser": "chromium",
+      "page": 9,
+      "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+      "svgSHA256": "5cbc813a9aee9651675554f9674cea618a035f48c9865b03d30d44f458024e79",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "ce4c7552e041e486654f57297ee800dd6c2b8af240a810c9fa753370094ab026",
+      "observations": [
+        "The first Purchase record has the Japanese comment, while the second comment cell remains empty. All three entities have intact rules."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-10.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "authored-lr-mixed-tables",
+      "drawingBrowser": "chromium",
+      "page": 10,
+      "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+      "svgSHA256": "96a024bfbc53abab39f75276d48c44f1a542fe13f195fb1cbb6fe5197f3dbbf8",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "46d63598a9762fe29f500dfef8c0cbfac85e059762c88fe17b86fa99d0809f03",
+      "observations": [
+        "The dashed shipment branch is distinct from both solid lines. Dispatches reads in full, with very tight end spacing also present in the accepted proof."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-11.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "authored-lr-limit",
+      "drawingBrowser": "chromium",
+      "page": 11,
+      "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+      "svgSHA256": "58d8e3561d8ae669737d213a28cc2e8e6305f477498dd0e4f196366a97766ea6",
+      "fits": false,
+      "drawingPrinted": false,
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 510.23622047244095,
+          "actual": 1161.4037272135415,
+          "message": "配置の幅は 409.7 mm、本文は 180.0 mmです。超過は 229.7 mmです。",
+          "engine": "print"
+        }
+      ],
+      "imageSHA256": "069ed0a7c401be643df7bc4aa962e31f38ca49a46902a5add1b232ded3402354",
+      "observations": [
+        "The limit page states the A4 body width of 510.24 pt beside the recorded 1161.40 pt in the same block. The overflow explanation fits."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-12.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "nonuniform-rank-width",
+      "drawingBrowser": "chromium",
+      "page": 12,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "svgSHA256": "fc461871903e5af115cd21115fb5c4fbfbf11d3309b642ef383ac80512828bc5",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "595355672a3b4c9b4c3862870cd60e0a5a7f694c301418e9c2922647e75379bd",
+      "observations": [
+        "The long lower Account identifier ends before the cell border. The paired records labels remain distinct on the Ledger and Archive branches."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-13.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "nonuniform-rank-width-floor10",
+      "drawingBrowser": "chromium",
+      "page": 13,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "svgSHA256": "ab7d25b7708b203fe24c5057eab38b3b88d8886aa2bd8ebdc9b84c49a5f38881",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "fd70df4ff9cce4124d15cb7c0116b39675358a169890dab0b40806438e3c240d",
+      "observations": [
+        "The larger Account key stays on one line. Ledger and Review split their identifiers across two lines with clear internal padding."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-14.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "plain-branch-rank-width",
+      "drawingBrowser": "chromium",
+      "page": 14,
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "svgSHA256": "ad7e8b0c11518f50dac534dceebc94653310ed900a6d514dbd1605c1631c92fb",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "b706faba30f97b81c4c72caa3b92b0c0a1529924cd24e5c50bc98881a9fd7c41",
+      "observations": [
+        "The uninterrupted uppercase key clears the Operator box. Executes sits above the upper bend and targets below the lower one."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-15.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "plain-branch-rank-width-floor10",
+      "drawingBrowser": "chromium",
+      "page": 15,
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "svgSHA256": "d5ee198d2e64406e65f7fd955c847fbdbf5bac4351da49c2e0338872f624d72a",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "378670950281edb237f4676f2e14a86e88a3f20dcffe1bcece4cae491f969db6",
+      "observations": [
+        "At the larger floor the Document revision wraps before Number. The targets elbow and cardinality bars remain outside its text."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-16.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "critical-activation-clearance",
+      "drawingBrowser": "chromium",
+      "page": 16,
+      "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+      "svgSHA256": "1db4dbb406daf9ed46dee0312d1e9cd9a152640a2672eba0f199b3f575c8939d",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "e2020c85fce4a6773e67935da8960c5d835436764968c9514d056a0d1b22adc4",
+      "observations": [
+        "The critical tab ends just before the vertical activation. Reserve and repair keep separate return arrows on opposite sides of the dashed separator."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-17.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "compound-key-branch",
+      "drawingBrowser": "chromium",
+      "page": 17,
+      "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+      "svgSHA256": "c783cd315bf423019e108f1eac2b9e67c341574b35e441296c258644bdd19383",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "58d408a5f08e5d6e851f36b004399b938cd82cb6c40fc62f8a0cb1556e5209e4",
+      "observations": [
+        "The PK,FK pair is visible together on the first Operator row. The dashed executes label has little end padding but both relationship names read clearly."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-18.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "compound-key-branch-floor10",
+      "drawingBrowser": "chromium",
+      "page": 18,
+      "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+      "svgSHA256": "edbea7af2cb4c5c508117a1e8e09260646bcd4e32e7cc787aff01b594a871083",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "030e3b0cbffc8ae82a1920a5fb40351b037baf8871e445ad5fe89672ff16bf11",
+      "observations": [
+        "The expanded compound key column separates the two key rows. Four cardinality endpoints remain visible around the branching dashed lines."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-19.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "staggered-plain-branch",
+      "drawingBrowser": "chromium",
+      "page": 19,
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "svgSHA256": "75ca4ac762ab8ae2964e9f5c5b4578ced69435aa45815fadf7b22742a84716bc",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "fdbad113a75cdad344c33a00e4d623f1a61d24597a24d754638002b11b43c8c3",
+      "observations": [
+        "The Operator box ends to the left of both target tables. The two solid paths depart at different heights and reach their own rows."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-20.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "staggered-plain-branch-floor10",
+      "drawingBrowser": "chromium",
+      "page": 20,
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "svgSHA256": "e4f5e33abdd58b7fadea82855ecc4dd4abf5c91cd95bd47f3ee0a0c03d1a1ca2",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "6360e53eeed3fea15e8563161cfc22f575dff7b9bd8c6bafc04e2a5af525e0e8",
+      "observations": [
+        "The widened source retains the complete uppercase foreign key. The lower route clears the Document heading and currentRevision stays above Number."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-21.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "upper-continuation-floor10",
+      "drawingBrowser": "chromium",
+      "page": 21,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "svgSHA256": "3fc90a6fed89e470d8347e4a6a71ee85e1b4323e6f025023513767bbcafcca5b",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "01409a50984b2c596d9e4b9e3ae3376aad6fa6c145871fb03f93aa28b8029146",
+      "observations": [
+        "The tall continuation reaches Review above Ledger, with both records captions in the spaces around Account. The bottom Archive box is whole."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-22.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "upper-continuation-floor8",
+      "drawingBrowser": "chromium",
+      "page": 22,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "svgSHA256": "08f0ee358b603ff8dd8142fc82200b54dd71ec219b7c4b954b88e429e0be7297",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "5a415f5e01e99c557d21d5ca549c9cec9fdac7f947131cacddf89eb946ef0711",
+      "observations": [
+        "The compact upper continuation spans three horizontal ranks. Reviewed is above its right-hand connector and the final Review border clears the margin."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-23.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "lower-continuation-refusal",
+      "drawingBrowser": "chromium",
+      "page": 23,
+      "sourceSHA256": "caa6cf5e1ea6c7481768c2cda1d8afcde22c67546770ebc4508782a4ebf19953",
+      "svgSHA256": "db99cc1bdaced3a305e411228a8df26554bae04d329950b230244ea240e8729e",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "3b60665e8a1c6d34acbb92b05f324a881e389894a0da4e49373ec76decfaad4c",
+      "observations": [
+        "Archive remains on the upper fork. The lower Ledger to Review connector has room for its label and both endpoint symbols."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-24.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "queue-blocks",
+      "drawingBrowser": "chromium",
+      "page": 24,
+      "sourceSHA256": "b07407f0b626fac04e87ee14d63240a7c9f69cbf5db6c0cd429b440dfe6735f2",
+      "svgSHA256": "dc25a631600581fa6c20843d42892b5404da485bc136e1d1ae905746553f04c0",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "12b2999bb6b811cde9638dd93ad9e758a56bce1fbe1f7652f4462a7ced775e3d",
+      "observations": [
+        "The batch diagonal ends at the lower edge of the queue. The horizontal queue arrow and vertical arrow into storage each have a clear head."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-25.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "block-batch-fanout",
+      "drawingBrowser": "chromium",
+      "page": 25,
+      "sourceSHA256": "01ee27e997c1cbc540a86a88ebcd12fba0f5c33923e06e19c17fb49785ff79cd",
+      "svgSHA256": "ec262f12db088139b81c7d2b9d8f97cf30487f4c1e0ab6b67d5cb130414994ed",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "7a95b95c3a1551912152c2121f6bf52f1f4998c6cb7b97733d9811dbd73ec39a",
+      "observations": [
+        "The queue forks to conversion and matching with separate arrowheads. Both final diagonals reach distinct points on the storage rim."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-26.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "er-comment-density",
+      "drawingBrowser": "webkit",
+      "page": 26,
+      "sourceSHA256": "06bb277eb0fccc4d385470f4101baf1865ab9f1f10672f34109b9bdc90b2ddf0",
+      "svgSHA256": "c1d1f4c327eec997b2360401669464a0c07ac4744bfff03bea69dd7f94bc3ffc",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "bd9dc9e27247be3ec5eb590219ce490904de401311ab1a9176b6b3c2348f8505",
+      "observations": [
+        "WebKit preserves the tall narrow payment comment and the two separate Purchase descriptions. The lower belongs path clears Customer text."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-27.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "same-row-self-calls",
+      "drawingBrowser": "webkit",
+      "page": 27,
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "f0a2cf090f7f29abe035d4047602ad062746bdab84ced5f9da0d961a41d99b41",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "7e7077300d171e78328105b2d7b57bd8918f5677a283aa5b715a49aa7e9fa79b",
+      "observations": [
+        "The compact two-line Japanese headings are aligned. The solid Ready loop sits above the dashed Result loop and complete remains below the frame."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-28.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "ordinary-keyword-clearance",
+      "drawingBrowser": "webkit",
+      "page": 28,
+      "sourceSHA256": "c8e50ddbf92d83c9ba8459edd87faed4de05e2eb67cfb8cfec96adb6e899c36a",
+      "svgSHA256": "3c13cea72ef9f9ddd97c84625d06b5d35f6cfe47dfd9cb1b15398eba0076e258",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "1ca6944695255fa0d25032947abab3cc0315be1d137ff569e0dcb975fcc9c361",
+      "observations": [
+        "The colored loop tab is clear of check. The two long self-call messages approach the right activation without covering it."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-29.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "nested-keyword-tabs",
+      "drawingBrowser": "webkit",
+      "page": 29,
+      "sourceSHA256": "4c0325dd3f9d1a798eac5811c23842f9fc2ae656066abcd66601ded7b4882ff8",
+      "svgSHA256": "6f983930c8a68eeba103e0a530445448fcd038efa7a5c93dcc5e29808cd44149",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "1f9e73a0bfa27aee76edd4bd2134787a4da533d0c01f3127cc7e64ea2b66113f",
+      "observations": [
+        "The processing guard clears the top arrow. The inner opt tab, verify arrow and returning result are clearly bounded within the outer frame."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-30.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "joint-nested-triple",
+      "drawingBrowser": "webkit",
+      "page": 30,
+      "sourceSHA256": "2017809c3b0f0209d994c95e251cc164ef08f85679ceacc155dea64f6bf353e6",
+      "svgSHA256": "2ffd1ee186ed41883d073e3209d82f48c0391f4492544e3ea9b9d228e4ae9bb1",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "ee1529b94bfbc803c136f669e83f5b92b2a92a24ed2c0768369b94039e08dbbb",
+      "observations": [
+        "The opt guard fits next to the short tab. The second ready condition sits beneath critical with the two nested dotted borders still separable."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-31.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "joint-critical-narrow",
+      "drawingBrowser": "webkit",
+      "page": 31,
+      "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+      "svgSHA256": "28eabd3bd1f7ce40599716aacf317aaf5c944d7ca0c929b22bada3aa0d3bc788",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "c33cf65744b4b850da205dd0ed405bb62136913f406b81bc53a60494c2ce0c95",
+      "observations": [
+        "The two-line service guards occupy different halves of the critical frame. Neither reserve nor the repair response covers the adjacent guard."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-32.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "joint-nested-caption",
+      "drawingBrowser": "webkit",
+      "page": 32,
+      "sourceSHA256": "10fabffe426f9c5041e77b95ffeeaf1452fda4c1ec0742b3e3b353a9e9f7828e",
+      "svgSHA256": "852292189e7eaa01d04d8cfe97619eeb26169b983b5ed5ca5085b51a97ebe5a2",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "2b1847972ee413b937816ae60b5b6cb6bf35fbc19f700ce3f61f9ad7f95a6099",
+      "observations": [
+        "Processing remains is on one line between the outer lifelines. AuthenticationService wraps within the narrower frame with space before verify."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-33.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "authored-lr-comments",
+      "drawingBrowser": "webkit",
+      "page": 33,
+      "sourceSHA256": "f3226156f525f66c6fe344c77ae918996caddd32fa55e2ce6ff9dd202542d240",
+      "svgSHA256": "2fb660718c507204189b8fee7cec5afc9e3f906209e42f72400edef3b39c1923",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "b9feb746657ba49a08b072a4bdd18d6b52957292e2f01376783290b7e572cae4",
+      "observations": [
+        "All four Japanese descriptions stay in their own cells. The two Purchase connections turn in opposite directions to reach the right-hand tables."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-34.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "authored-lr-mixed-records",
+      "drawingBrowser": "webkit",
+      "page": 34,
+      "sourceSHA256": "d833807388e3bace4412a08eb004839e21dce1a434f6a56b47d19c72473ab8d6",
+      "svgSHA256": "b901f934e6e9790dd4c0baaf1b57abaa16f65640ee5eae0e065cf22c5ee9eac1",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "b674f7f6ecbec3118ad54def31f064445d6a9dc2f463f84cb1f3a525aba435a2",
+      "observations": [
+        "The lower paymentRequestIdentifier row retains an empty note cell. The two Purchase lines leave separately and the Japanese notes are intact."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-35.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "authored-lr-mixed-tables",
+      "drawingBrowser": "webkit",
+      "page": 35,
+      "sourceSHA256": "d0505cd3f0f0ec435eab9aa4f26555bdd7bbc1d182bb41f10d2c82be5744a99d",
+      "svgSHA256": "fc320beaaa2d883f5b89d5bdc7481c10971600b7f80a0f384b5379081ccd39af",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "25047212c673e520d243291d9c6bf17741d85fb646caef32e0537b0a016ec3a9",
+      "observations": [
+        "The compact Customer box has no comment column. The dashed route reaches Shipment with a readable dispatches label very close to the line ends."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-36.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "authored-lr-limit",
+      "drawingBrowser": "webkit",
+      "page": 36,
+      "sourceSHA256": "c0cb13cedb453a8b5d2a25764f904df097c2c3de38adafd01c743c4589b00c02",
+      "svgSHA256": "179c5d2f97487174048846b330f11e9baf69f63aa4a28211fdb62d24ef788e6b",
+      "fits": false,
+      "drawingPrinted": false,
+      "diagnostics": [
+        {
+          "code": "paper.overflow",
+          "path": "paper.widthPt",
+          "expected": 510.23622047244095,
+          "actual": 1161.0144042968748,
+          "message": "配置の幅は 409.6 mm、本文は 180.0 mmです。超過は 229.6 mmです。",
+          "engine": "print"
+        }
+      ],
+      "imageSHA256": "c14ff6a409a0162a10ffddbd94ac3f89ad106f064001a4b82eaf2c9e5a4234e4",
+      "observations": [
+        "The printed WebKit width of 1161.01 pt exceeds the 510.24 pt body. The overflow code and reference to the full SVG are clear."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-37.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "nonuniform-rank-width",
+      "drawingBrowser": "webkit",
+      "page": 37,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "svgSHA256": "7e960eabd570563306ccba7cd6a9df901be8a45cb1ddfa7a94c00a38701badaf",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "4782e203f548422d84a4f05afb23881a8120a95c219b1d48f64079e1e9d18e82",
+      "observations": [
+        "The unequal ranks allow the long foreign key to stay intact. The Archive relationship sits below the bottom turn without covering its endpoint."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-38.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "nonuniform-rank-width-floor10",
+      "drawingBrowser": "webkit",
+      "page": 38,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "svgSHA256": "88e31fe3ac372db8250e2e672e9387c0990011471a85a6140d9843870df4754c",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "903f4b500532d8a6694251f5c5c8cf065f3ad9ea01ad522f94225c29e23c14a6",
+      "observations": [
+        "The narrow Ledger keeps both rows and a wrapped primary identifier. The two-line Review identifier stops before its lower border."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-39.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "plain-branch-rank-width",
+      "drawingBrowser": "webkit",
+      "page": 39,
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "svgSHA256": "030b1d2ab5ba4fa0bc417a60cd337c8128c64cb6feecdc265a2506f4f8208d45",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "3aac38daefa25743fb8794e05800da99c6253c24e93f74dd967dc8daf12a1b35",
+      "observations": [
+        "The upper solid branch reaches Audit Event above Document. OperationRecordedAt and currentRevisionNumber each remain on their own single line."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-40.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "plain-branch-rank-width-floor10",
+      "drawingBrowser": "webkit",
+      "page": 40,
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "svgSHA256": "e54f63d864423465c8772bf88a80de6d41aa742be17699ff135ac9253886877f",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "a9c632abd77d2ad74345c2a347206229c15582ec592cc3d30cbc42340848abe9",
+      "observations": [
+        "The large unbroken source label still has a visible right inset. The two-line Document revision and the lower targets label do not intersect."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-41.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "critical-activation-clearance",
+      "drawingBrowser": "webkit",
+      "page": 41,
+      "sourceSHA256": "824363c9988d9e3bf9ac33b1bc112b49a6bf92850cd6446c652b1944a9189f1e",
+      "svgSHA256": "8cf5dc6ce03c717e5badb484dad215f26456edc902a15b3d09da2080ba269988",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "efdade33e6f00f32e728990f2b59732c44f31fe228c4b5088e1861c3665a03aa",
+      "observations": [
+        "The left gray activation continues under the check arrow without crossing the critical lettering. Complete returns below the lower dotted edge."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-42.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "compound-key-branch",
+      "drawingBrowser": "webkit",
+      "page": 42,
+      "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+      "svgSHA256": "41669954794afb27c8a5eee4621f98c5de4e1730bbe74ce856ca7eef9708cc66",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "9279f6c5210c28ed5a9468482a0a5b1d02e0fc4e917a4b4b62167b901a441577",
+      "observations": [
+        "The wider WebKit key cells give PK,FK visible side space. Targets has close line ends, but both dashed captions and the circles can be read."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-43.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "compound-key-branch-floor10",
+      "drawingBrowser": "webkit",
+      "page": 43,
+      "sourceSHA256": "fadc5022c95497f6f621823d24838045a9d5a46ac7c7be238635e41e20739eb7",
+      "svgSHA256": "13875c102491ba3644f36b2930f02a30c9cec2a5c505457bbf9cbb471577a82f",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "ebbcfece1ca6e3293becd66dd29cb35851c96577a72e71c935474a4cc79979fb",
+      "observations": [
+        "At 10 pt the Operator key pair shares one cell, and the remaining FK is isolated below it. The Document table clears the page edge."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-44.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "staggered-plain-branch",
+      "drawingBrowser": "webkit",
+      "page": 44,
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "svgSHA256": "8ef8b23f87a0993d50282fa00c842c19c0b3c693294f1f96a587311bbfaec3c4",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "28e26bc949098de1c10e8c442d07c7372c7f982e561fbfd4681c3cf0c336cca8",
+      "observations": [
+        "The two distinct elbows lead to aligned right-hand boxes. Executes is above its circle and targets has a separate line of space below."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-45.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "staggered-plain-branch-floor10",
+      "drawingBrowser": "webkit",
+      "page": 45,
+      "sourceSHA256": "e16cbe9378745cfc8540c52e7d8464a3903812ebca658043f8c112e6b3c4fa32",
+      "svgSHA256": "496f5988e615cfb3d7efba58665af3433b471993857dce47b1170bf4ab3e797b",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "f4d8ee70ca8730a78b17000e2b04eb8e48684c4c6cb9028d7bf187596b03cc6a",
+      "observations": [
+        "The wider 10 pt Operator row stops before both bends. The lower Document identifier and wrapped revision have separate baselines."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-46.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "upper-continuation-floor10",
+      "drawingBrowser": "webkit",
+      "page": 46,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "svgSHA256": "8d0c2e3f94c6cd5a147f7c3d044d79a6c488e54c9d8d1ad47836a0d9534d0c49",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "300c84b67d47fee1de4705f61a064360af03bce5781ebf0a16f7d7fbdcf77432",
+      "observations": [
+        "The reviewed path wraps up around Ledger to the left edge of Review. Both long return bends from Account stay outside the table rules."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-47.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "upper-continuation-floor8",
+      "drawingBrowser": "webkit",
+      "page": 47,
+      "sourceSHA256": "e47945aa177b3bd72f20c286bb6df9ac02d4f2dd01e3ff385df7b76d461c66e1",
+      "svgSHA256": "0e2ef0b610a18c0d02b04e3218dec98e973d78fe6692260eac1a7ab30a7d5df6",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "2f729bcb0287b303ade1fb44e3bf8dc786a32534d5ecde9b8b1194c5706e666f",
+      "observations": [
+        "The WebKit 8 pt request takes the tall layout. The two records captions follow separate shelves and the unbroken key fits in Account."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-48.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "lower-continuation-refusal",
+      "drawingBrowser": "webkit",
+      "page": 48,
+      "sourceSHA256": "caa6cf5e1ea6c7481768c2cda1d8afcde22c67546770ebc4508782a4ebf19953",
+      "svgSHA256": "a81328379d7ec1ce4ee32e5c2aca31ddb8a7d683c112bab39849ef7f3827fb5f",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "bd867cc3e6800be3f2bfc4ebe6b1415b5ae7a6b05b8ab6dc41323b4265836d69",
+      "observations": [
+        "The original lower continuation extends horizontally through Ledger to Review. The upper Archive and the complete right-hand outline remain distinct."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-49.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "queue-blocks",
+      "drawingBrowser": "webkit",
+      "page": 49,
+      "sourceSHA256": "b07407f0b626fac04e87ee14d63240a7c9f69cbf5db6c0cd429b440dfe6735f2",
+      "svgSHA256": "955f5c21a95b07eee829353a41020cba709c76a6a15c29cd043042c429365c05",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "63442b88fea669142ce94622a4770091e21755ca06d8f952c94fe3deb8325117",
+      "observations": [
+        "The API and batch entries meet different queue faces. The worker-to-storage arrow stops at the upper oval with room below the worker."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    },
+    {
+      "paper": "A4",
+      "image": "proof-A4-50.png",
+      "pdfSHA256": "d82c786a91dc0a32948fc3f33325a5fa0d4a9e56947a2d9b1261268ccf62183d",
+      "specimen": "block-batch-fanout",
+      "drawingBrowser": "webkit",
+      "page": 50,
+      "sourceSHA256": "01ee27e997c1cbc540a86a88ebcd12fba0f5c33923e06e19c17fb49785ff79cd",
+      "svgSHA256": "a4fab0152dca3f2a8de90572069df7e28c6cfbae60a3aa63c102bdf7d0d8f7b2",
+      "fits": true,
+      "drawingPrinted": true,
+      "diagnostics": [],
+      "imageSHA256": "1817d27d4170afaf2356caf66df572b8ecbebb9b0f4dcb9bf93563754a52ec80",
+      "observations": [
+        "The two processing boxes are separated by white space. Both downward diagonals terminate above the centered Japanese storage label."
+      ],
+      "passed": true,
+      "openedIndividually": true,
+      "pdfRasterPixelsMatch": true
+    }
+  ],
+  "kind": "rc42-proof-visual-review-partial",
+  "schemaVersion": 1,
+  "reviewedPages": 50,
+  "assignedReviewComplete": true,
+  "openedEachAssignedPageIndividually": true,
+  "inputsRecheckedAfterReview": true,
+  "actualFinalPDFRasterBindingChecked": true
+}

@@ -1,0 +1,137 @@
+{
+  "choicesSHA256": "50b6b1c82ba8ec8b7b781fefaeca40ccb2d9383697ccfe376a6c49b3435d3cdc",
+  "coreSHA256": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb",
+  "files": {
+    "README.md": {
+      "bytes": 2154,
+      "sha256": "11eecd8e3a59c2219ff361ba88c0451d8f93cf193c07ef8bd1a308c91db6dc6a"
+    },
+    "environment.json": {
+      "bytes": 17448,
+      "sha256": "2cafd8e94db2db2f3470a924d73fcfe9cca762701046b3fac72a3abbf76c4480"
+    },
+    "lower/chromium/lower-A4-10-after.png": {
+      "bytes": 28046,
+      "sha256": "197a5487c53a3e2f986079215a837072b28ca4e8aaba4df725d02861c5c8c7da"
+    },
+    "lower/chromium/lower-A4-10-control.png": {
+      "bytes": 28046,
+      "sha256": "197a5487c53a3e2f986079215a837072b28ca4e8aaba4df725d02861c5c8c7da"
+    },
+    "lower/chromium/lower-A5-10-after.png": {
+      "bytes": 28677,
+      "sha256": "fe5ff9466a30f3e262c94fcfb68526e902683950ea4610961f3de3ca0fb8f5ca"
+    },
+    "lower/chromium/lower-A5-10-control.png": {
+      "bytes": 27027,
+      "sha256": "3ea81f2e0f4fad5868ff34ac5f1ffba6bc1c9404714388e9b2382bcd08e5c56d"
+    },
+    "lower/chromium/public.json": {
+      "bytes": 13647,
+      "sha256": "d09123d628289d218ee2a428d535fffa6cf9555c65551824dca9fb35d07df636"
+    },
+    "lower/webkit/lower-A4-10-after.png": {
+      "bytes": 33659,
+      "sha256": "9db12aa68eb523a55b130507ad1bf01d3c145b288ca6eac39b655999e1b2510b"
+    },
+    "lower/webkit/lower-A4-10-control.png": {
+      "bytes": 33659,
+      "sha256": "9db12aa68eb523a55b130507ad1bf01d3c145b288ca6eac39b655999e1b2510b"
+    },
+    "lower/webkit/lower-A5-10-after.png": {
+      "bytes": 34388,
+      "sha256": "9a7ac2b2655786f4a5c0d8f6ac73042039e520d2eacf7b873754311b246c24e0"
+    },
+    "lower/webkit/lower-A5-10-control.png": {
+      "bytes": 32156,
+      "sha256": "6268cb562802a75194347019acd2e2f409d06f2b0d24e4747b2a1e8adbbbb2ee"
+    },
+    "lower/webkit/public.json": {
+      "bytes": 13640,
+      "sha256": "9383135378ca1c364ea37aba65a36beca1532ad3ebdd846d773c3407b5a03cc0"
+    },
+    "sdk/chromium/A4.svg": {
+      "bytes": 4328,
+      "sha256": "febe32fa430b4d35ff8675bb20702010a6f8ff97d54b36f2e74ced6c9878ea6d"
+    },
+    "sdk/chromium/A5.svg": {
+      "bytes": 4328,
+      "sha256": "1a002f84c1a4ead95fa35eaaba7d98382354998367b0667583f4dd324fca37e2"
+    },
+    "sdk/prepared.json": {
+      "bytes": 41345,
+      "sha256": "61d13d6d2e81f4c99405ee82b897dd324bfb5118b14744499b26fe50d7e14ed3"
+    },
+    "sdk/sdk-proof.json": {
+      "bytes": 11704,
+      "sha256": "5f7f069ee9495d9d0cd5b55800eb00ab22432c27bc8651ce592e3091b7c7b0e1"
+    },
+    "sdk/webkit/A4.svg": {
+      "bytes": 5043,
+      "sha256": "1bc980a810a084a810ff5621c0c83816ec3f0a161212112e315b745bd721f698"
+    },
+    "sdk/webkit/A5.svg": {
+      "bytes": 5043,
+      "sha256": "62df95639a6947234b72c7d32961f70930cba5594c6db13efa54970262312606"
+    }
+  },
+  "joinSHA256": "2cafd8e94db2db2f3470a924d73fcfe9cca762701046b3fac72a3abbf76c4480",
+  "kind": "zugumi-rc42-supplement-inventory",
+  "originalVerificationSHA256": "c86f70601312b4d0ef533634444967ac1ecb471bf2798188b8188b7eab0cf585",
+  "rawManifestSHA256": "8bdd7ce7a4a86a1999e4c47aa06b2f19f2816a1f97c239c36bef4496067787b3",
+  "schemaVersion": 1,
+  "sdk": {
+    "candidate": {
+      "archiveSHA256": "c5d38bc6083da95be980bd3420346be7948f5f1061ddd005e1114198e69ed361",
+      "coreSHA256": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb",
+      "exampleSHA256": "c71545615057e36b8e982d9e4565bead473d58d7357b9fad31061d5011c9658b",
+      "guideCommit": "3d59f6c0a3d3f2eb33a30ed937d623e98b6b152e",
+      "guidePath": "docs/package.md",
+      "guideSHA256": "e7182871f150ea4d010e738f8c27504652c8ed7d29d3e87099c9534f66b1d322",
+      "guideTree": "4cb6b6ecc3438dfefaab5a5506592da70f9690f5",
+      "packageCheckSHA256": "1876c0b38626e84f279f5c52677f7992eee3b43dc80f69c0d9102d2e5d44f839",
+      "preparedSHA256": "61d13d6d2e81f4c99405ee82b897dd324bfb5118b14744499b26fe50d7e14ed3",
+      "proofSHA256": "5f7f069ee9495d9d0cd5b55800eb00ab22432c27bc8651ce592e3091b7c7b0e1",
+      "rawArchiveMember": "sdk/zugumi-0.1.0-rc.42.tgz",
+      "sourceCommit": "3d59f6c0a3d3f2eb33a30ed937d623e98b6b152e",
+      "sourceGuideSHA256": "e7182871f150ea4d010e738f8c27504652c8ed7d29d3e87099c9534f66b1d322",
+      "sourceTree": "4cb6b6ecc3438dfefaab5a5506592da70f9690f5",
+      "svgSHA256": {
+        "chromium/A4.svg": "febe32fa430b4d35ff8675bb20702010a6f8ff97d54b36f2e74ced6c9878ea6d",
+        "chromium/A5.svg": "1a002f84c1a4ead95fa35eaaba7d98382354998367b0667583f4dd324fca37e2",
+        "webkit/A4.svg": "1bc980a810a084a810ff5621c0c83816ec3f0a161212112e315b745bd721f698",
+        "webkit/A5.svg": "62df95639a6947234b72c7d32961f70930cba5594c6db13efa54970262312606"
+      },
+      "variant": "candidate",
+      "version": "0.1.0-rc.42"
+    },
+    "previous": {
+      "acceptedInventorySHA256": "f40a6193a2127d093759c7ab5e12ed5ccfe1d5860aad3c9597d3ed6f29095e21",
+      "acceptedPreparedSHA256": "4a2ba2d5df6848127359c449b829e4e64346cc3795d5e846efe256fa93451e5f",
+      "archiveSHA256": "4baaa1605ea38f8306d25871c28f51261bd8f3f34cfd95492466b7417796a207",
+      "coreSHA256": "06d91b3c83ec520b7f83be7b7005380bf525257a6ee728ca48a1a71f8237825e",
+      "exampleSHA256": "c71545615057e36b8e982d9e4565bead473d58d7357b9fad31061d5011c9658b",
+      "guideCommit": "4061c4c01955abfe9e2643f3bc1a474f39ea7890",
+      "guidePath": "docs/package.md",
+      "guideSHA256": "e7182871f150ea4d010e738f8c27504652c8ed7d29d3e87099c9534f66b1d322",
+      "guideTree": "43848c52bb1958e17c3398edd59fc67281384c11",
+      "packageCheckSHA256": "c08e4024a7b411acc3f825b8481b225f0bd363405a5ab4bd1d8a7c070fa72b51",
+      "preparedSHA256": "54b54e9197fa963bd0071fe8580e75b2abd3de38ccfeb8cc7cd3ebfd867c9c06",
+      "proofSHA256": "6c19edea526c83b3da090180bd8b09571eac7086fc19aa9cebe12b35c1ed167b",
+      "rawArchiveMember": "sdk/zugumi-0.1.0-rc.41.tgz",
+      "sourceCommit": "989eb600c6cd097138afe40b67ffd8bc7725125a",
+      "sourceGuideSHA256": "9e42584f1d983626e4a20fbf702dc8e431003b0c86e265dc28b13bc0395e8d7a",
+      "sourceTree": "d2c7a8b3225b79dca1e46599ffa1ffd58a3b659d",
+      "svgSHA256": {
+        "chromium/A4.svg": "00a7ebdf8d34b816236b3824aa5decea9573594a52ff681b18984b0eb5b9b302",
+        "chromium/A5.svg": "41f94695a2bd1a19bb3bf38a060202c1d7e451ea52aba48c33dfcffbce54e282",
+        "webkit/A4.svg": "165c6a839dc518933bf6c145d6e2755b8a4511ed63fdc519e4e79b105cc2b87c",
+        "webkit/A5.svg": "30c8e7831b3f68f827300dcd615036672820adecd32a298de4c672875aa53fe1"
+      },
+      "variant": "previous",
+      "version": "0.1.0-rc.41"
+    }
+  },
+  "sourceCommit": "3d59f6c0a3d3f2eb33a30ed937d623e98b6b152e",
+  "sourceTree": "4cb6b6ecc3438dfefaab5a5506592da70f9690f5"
+}

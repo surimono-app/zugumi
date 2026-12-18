@@ -1,0 +1,10 @@
+block-beta
+  columns 3
+  intake["受付"] queue["キュー"] space
+  space workerA["変換"] workerB["照合"]
+  space store[("保管先")]:2
+  intake --> queue
+  queue --> workerA
+  queue --> workerB
+  workerA --> store
+  workerB --> store

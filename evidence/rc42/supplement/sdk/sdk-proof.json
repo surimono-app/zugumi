@@ -1,0 +1,470 @@
+{
+  "engines": {
+    "chromium": {
+      "controls": {
+        "A4": {
+          "codes": [
+            "font.substitution",
+            "font.substitution",
+            "font.substitution"
+          ],
+          "paper": {
+            "heightPt": 756.8503937007874,
+            "plannedScale": 1,
+            "widthPt": 510.23622047244095
+          },
+          "scale": 1
+        },
+        "A5": {
+          "codes": [
+            "font.substitution",
+            "font.substitution",
+            "font.substitution"
+          ],
+          "paper": {
+            "heightPt": 510.23622047244095,
+            "plannedScale": 1,
+            "widthPt": 334.48818897637796
+          },
+          "scale": 1
+        },
+        "lateA5DiscardedAfterA4": true,
+        "lateSuccessDiscarded": true,
+        "refusalCodes": [
+          "font.substitution",
+          "font.substitution",
+          "font.substitution",
+          "source-unsupported"
+        ]
+      },
+      "environment": {
+        "chromium": "158.0.8127.0",
+        "engine": "chromium",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "filename": "NotoSansCJK-Regular.ttc",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "filename": "NotoSerifCJK-Regular.ttc",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d"
+          }
+        },
+        "pillowPython": "13.0.0",
+        "playwrightPython": "1.62.0"
+      },
+      "papers": {
+        "A4": {
+          "labels": [
+            "Draft",
+            "Review",
+            "Print"
+          ],
+          "pdf": {
+            "inkBoxAt144dpi": [
+              95,
+              95,
+              355,
+              134
+            ],
+            "pagePt": [
+              594.9599609375,
+              841.9199829101562
+            ],
+            "relativeMaskError": 0.10941960385167512,
+            "svgMarginsPt": [
+              42.5,
+              42.5,
+              413.2423782348633,
+              770.4099826812744
+            ]
+          },
+          "pointSize": [
+            139.21758270263672,
+            29.010000228881836
+          ],
+          "status": "Proof fits.\nfont.substitution\nfont.substitution\nfont.substitution",
+          "svgSHA256": "febe32fa430b4d35ff8675bb20702010a6f8ff97d54b36f2e74ced6c9878ea6d"
+        },
+        "A5": {
+          "labels": [
+            "Draft",
+            "Review",
+            "Print"
+          ],
+          "pdf": {
+            "inkBoxAt144dpi": [
+              95,
+              95,
+              355,
+              134
+            ],
+            "pagePt": [
+              420.0,
+              594.9599609375
+            ],
+            "relativeMaskError": 0.10941960385167512,
+            "svgMarginsPt": [
+              42.5,
+              42.5,
+              238.28241729736328,
+              523.4499607086182
+            ]
+          },
+          "pointSize": [
+            139.21758270263672,
+            29.010000228881836
+          ],
+          "status": "Proof fits.\nfont.substitution\nfont.substitution\nfont.substitution",
+          "svgSHA256": "1a002f84c1a4ead95fa35eaaba7d98382354998367b0667583f4dd324fca37e2"
+        }
+      },
+      "requests": [
+        "/index.html",
+        "/mermaid-12.2.0.min.js",
+        "/node_modules/zugumi/dist/index.js",
+        "/index.html",
+        "/mermaid-12.2.0.min.js",
+        "/node_modules/zugumi/dist/index.js",
+        "/node_modules/zugumi/dist/index.js?actual"
+      ]
+    },
+    "webkit": {
+      "controls": {
+        "A4": {
+          "codes": [],
+          "paper": {
+            "heightPt": 756.8503937007874,
+            "plannedScale": 1,
+            "widthPt": 510.23622047244095
+          },
+          "scale": 1
+        },
+        "A5": {
+          "codes": [],
+          "paper": {
+            "heightPt": 510.23622047244095,
+            "plannedScale": 1,
+            "widthPt": 334.48818897637796
+          },
+          "scale": 1
+        },
+        "lateA5DiscardedAfterA4": true,
+        "lateSuccessDiscarded": true,
+        "refusalCodes": [
+          "source-unsupported"
+        ]
+      },
+      "environment": {
+        "engine": "webkit",
+        "fonts": {
+          "Noto Sans CJK JP": {
+            "family": "Noto Sans CJK JP",
+            "filename": "NotoSansCJK-Regular.ttc",
+            "index": 0,
+            "postScriptName": "NotoSansCJKjp-Regular",
+            "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+          },
+          "Noto Serif CJK JP": {
+            "family": "Noto Serif CJK JP",
+            "filename": "NotoSerifCJK-Regular.ttc",
+            "index": 0,
+            "postScriptName": "NotoSerifCJKjp-Regular",
+            "sha256": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d"
+          }
+        },
+        "pillowPython": "13.0.0",
+        "playwrightPython": "1.62.0",
+        "webkit": "26.5"
+      },
+      "papers": {
+        "A4": {
+          "labels": [
+            "Draft",
+            "Review",
+            "Print"
+          ],
+          "pointSize": [
+            139.21758270263672,
+            29.010000228881836
+          ],
+          "status": "Proof fits.",
+          "svgSHA256": "1bc980a810a084a810ff5621c0c83816ec3f0a161212112e315b745bd721f698"
+        },
+        "A5": {
+          "labels": [
+            "Draft",
+            "Review",
+            "Print"
+          ],
+          "pointSize": [
+            139.21758270263672,
+            29.010000228881836
+          ],
+          "status": "Proof fits.",
+          "svgSHA256": "62df95639a6947234b72c7d32961f70930cba5594c6db13efa54970262312606"
+        }
+      },
+      "requests": [
+        "/index.html",
+        "/mermaid-12.2.0.min.js",
+        "/node_modules/zugumi/dist/index.js",
+        "/index.html",
+        "/mermaid-12.2.0.min.js",
+        "/node_modules/zugumi/dist/index.js",
+        "/node_modules/zugumi/dist/index.js?actual"
+      ]
+    }
+  },
+  "kind": "supplemental SDK consumer check",
+  "loopbackOnly": {
+    "end": {
+      "addresses": [
+        [
+          "lo",
+          "127.0.0.1"
+        ],
+        [
+          "lo",
+          "::1"
+        ]
+      ],
+      "bondingControl": [
+        "regular",
+        ""
+      ],
+      "capabilities": {
+        "CapAmb": 0,
+        "CapBnd": 0,
+        "CapEff": 0,
+        "CapInh": 0,
+        "CapPrm": 0
+      },
+      "interfaces": [
+        {
+          "flags": 4098,
+          "index": 5,
+          "name": "erspan0",
+          "operstate": "down",
+          "type": 1
+        },
+        {
+          "flags": 128,
+          "index": 3,
+          "name": "gre0",
+          "operstate": "down",
+          "type": 778
+        },
+        {
+          "flags": 4098,
+          "index": 4,
+          "name": "gretap0",
+          "operstate": "down",
+          "type": 1
+        },
+        {
+          "flags": 128,
+          "index": 7,
+          "name": "ip6_vti0",
+          "operstate": "down",
+          "type": 769
+        },
+        {
+          "flags": 128,
+          "index": 10,
+          "name": "ip6gre0",
+          "operstate": "down",
+          "type": 823
+        },
+        {
+          "flags": 128,
+          "index": 9,
+          "name": "ip6tnl0",
+          "operstate": "down",
+          "type": 769
+        },
+        {
+          "flags": 128,
+          "index": 6,
+          "name": "ip_vti0",
+          "operstate": "down",
+          "type": 768
+        },
+        {
+          "flags": 9,
+          "index": 1,
+          "name": "lo",
+          "operstate": "unknown",
+          "type": 772
+        },
+        {
+          "flags": 128,
+          "index": 8,
+          "name": "sit0",
+          "operstate": "down",
+          "type": 776
+        },
+        {
+          "flags": 128,
+          "index": 2,
+          "name": "tunl0",
+          "operstate": "down",
+          "type": 768
+        }
+      ],
+      "ipv4Routes": 0,
+      "ipv6Assignments": [
+        [
+          "00000000000000000000000000000001",
+          "01",
+          "80",
+          "10",
+          "80",
+          "lo"
+        ]
+      ],
+      "ipv6Routes": 3,
+      "routesSHA256": "e2892afd6b34cc557aa3ac39e5ff57b585e765c3b5d8e2b9249310c04344297a"
+    },
+    "namespaceUnchanged": true,
+    "start": {
+      "addresses": [
+        [
+          "lo",
+          "127.0.0.1"
+        ],
+        [
+          "lo",
+          "::1"
+        ]
+      ],
+      "bondingControl": [
+        "regular",
+        ""
+      ],
+      "capabilities": {
+        "CapAmb": 0,
+        "CapBnd": 0,
+        "CapEff": 0,
+        "CapInh": 0,
+        "CapPrm": 0
+      },
+      "interfaces": [
+        {
+          "flags": 4098,
+          "index": 5,
+          "name": "erspan0",
+          "operstate": "down",
+          "type": 1
+        },
+        {
+          "flags": 128,
+          "index": 3,
+          "name": "gre0",
+          "operstate": "down",
+          "type": 778
+        },
+        {
+          "flags": 4098,
+          "index": 4,
+          "name": "gretap0",
+          "operstate": "down",
+          "type": 1
+        },
+        {
+          "flags": 128,
+          "index": 7,
+          "name": "ip6_vti0",
+          "operstate": "down",
+          "type": 769
+        },
+        {
+          "flags": 128,
+          "index": 10,
+          "name": "ip6gre0",
+          "operstate": "down",
+          "type": 823
+        },
+        {
+          "flags": 128,
+          "index": 9,
+          "name": "ip6tnl0",
+          "operstate": "down",
+          "type": 769
+        },
+        {
+          "flags": 128,
+          "index": 6,
+          "name": "ip_vti0",
+          "operstate": "down",
+          "type": 768
+        },
+        {
+          "flags": 9,
+          "index": 1,
+          "name": "lo",
+          "operstate": "unknown",
+          "type": 772
+        },
+        {
+          "flags": 128,
+          "index": 8,
+          "name": "sit0",
+          "operstate": "down",
+          "type": 776
+        },
+        {
+          "flags": 128,
+          "index": 2,
+          "name": "tunl0",
+          "operstate": "down",
+          "type": 768
+        }
+      ],
+      "ipv4Routes": 0,
+      "ipv6Assignments": [
+        [
+          "00000000000000000000000000000001",
+          "01",
+          "80",
+          "10",
+          "80",
+          "lo"
+        ]
+      ],
+      "ipv6Routes": 3,
+      "routesSHA256": "e2892afd6b34cc557aa3ac39e5ff57b585e765c3b5d8e2b9249310c04344297a"
+    }
+  },
+  "pin": {
+    "chromium": "158.0.8127.0",
+    "chromiumLinuxX64SHA256": "1f698044a68e18c1ce0cce74be25413f176806f19f15a44de5bb02cd578996af",
+    "chromiumNpm": "@sparticuz/chromium@158.0.0",
+    "chromiumNpmSHA256": "216d1badc4df6595fd12a5fc4553f78e041a5c24eee313a251d35b63a1737ed4",
+    "fontFaces": {
+      "Noto Sans CJK JP": {
+        "index": 0,
+        "postScriptName": "NotoSansCJKjp-Regular"
+      },
+      "Noto Serif CJK JP": {
+        "index": 0,
+        "postScriptName": "NotoSerifCJKjp-Regular"
+      }
+    },
+    "fonts": {
+      "Noto Sans CJK JP": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+      "Noto Serif CJK JP": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d"
+    },
+    "pillowPython": "13.0.0",
+    "playwrightPython": "1.62.0",
+    "webkit": "26.5",
+    "webkitPlaywrightRevision": "2336"
+  },
+  "preparedSHA256": "61d13d6d2e81f4c99405ee82b897dd324bfb5118b14744499b26fe50d7e14ed3"
+}

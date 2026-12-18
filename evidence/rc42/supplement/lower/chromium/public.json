@@ -1,0 +1,470 @@
+{
+  "adapterSHA256": "b7b085743f4ec31cdf4393c5929923f617136cf25844da13613c21fd8bfcd0b6",
+  "baseline": {
+    "index.js": "82a3c588871013c1e2f021d97137d24b63e8b10717adb0021fcd8782bbed5ee5",
+    "zugumi.js": "7d5a22711767fd60f32c375105f08d5602c9dbb52e779eccca97df5b1e7400c2"
+  },
+  "baselineCommit": "d1146840307fc15fc9a0517035aaefc9636d53ea",
+  "browser": "chromium",
+  "candidate": {
+    "index.js": "473ecae65206593b735b625a50efc50ddb4e3afca3a80b042d1a62e5d8b87bd4",
+    "zugumi.js": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb"
+  },
+  "captureBindingSHA256": "5fe6558f7fac19df0757cb52aa11916e57550ca580a0520371cda39adc5c03b3",
+  "cases": [
+    {
+      "case": "lower-A5-10",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "separate",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "1b5e1bf03d883f9ba0cb4be204b2538f8a608373299f4f83fbdc150a65de9835"
+    },
+    {
+      "case": "lower-A4-10",
+      "diagnostics": [],
+      "normalizedProofSHA256": "1b4aab91c7632a75568c4cd9500b03b87783e923625a2daa94aa5177687fb742",
+      "ok": true,
+      "phase": "control",
+      "proofHasSVG": true,
+      "request": {
+        "erRankPolicy": "separate",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A4"
+      },
+      "viewSHA256": "3d5327a15a168a69382a071a8d4dabdcfbd2c3750b5c960daa6d6d3de910204b"
+    },
+    {
+      "case": "lower-A5-9",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "separate",
+        "fit": "auto",
+        "minFontSizePt": 9,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "b9832428cce418c51e9d0df5e5b1c3e2e529160d88a79f7bec6250c75863e56a"
+    },
+    {
+      "case": "lower-A5-12",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "separate",
+        "fit": "auto",
+        "minFontSizePt": 12,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "93cfd79bd9a8b897769ac5cfb476385f43036c35b4d090272a2f9575743b2916"
+    },
+    {
+      "case": "upper-only",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "staggered-continuation",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "42676f5a9dddc97210a6c301ecef6dd55e879fb5b7dfe8b750ae147be3e2b7ee"
+    },
+    {
+      "case": "default",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "f57a8b29ffe053532248248c198c88167d12092b50cab32a9f257c562ba529a4"
+    },
+    {
+      "case": "fixed",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "separate",
+        "fit": "fixed",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "1098c7ebf34ffc1d623910531276178209b9e353fc88cda0c5f670712652cbd1"
+    },
+    {
+      "case": "explicit-padding",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "appearance": {
+          "paddingPt": 12
+        },
+        "erRankPolicy": "separate",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "81a013524713cf9b7336bfe81c2679141eeec554a39be93c0cd3a6706c7a4897"
+    },
+    {
+      "case": "required-padding",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "separate",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5",
+        "theme": {
+          "id": "continuation-padding",
+          "requiredProperties": [
+            "sizes.paddingPt"
+          ],
+          "schemaVersion": 1,
+          "sizes": {
+            "paddingPt": 12
+          },
+          "version": "1"
+        }
+      },
+      "viewSHA256": "e14d0c46bde366d02f715d04137a6de2472b9696f31c828e568970e6bf5ea3e4"
+    },
+    {
+      "case": "scale-075",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "separate",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5",
+        "plannedScale": 0.75
+      },
+      "viewSHA256": "bb0d60eec4b7eaeb97431715dbe3ab23c5271aa2ed4b72eb9aa348c22cea33db"
+    },
+    {
+      "case": "scale-125",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "control",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "separate",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5",
+        "plannedScale": 1.25
+      },
+      "viewSHA256": "7cab590fa19dbb3137fc07699b4329e6f171d7b7055c6d65571ecbcf1ef11545"
+    },
+    {
+      "case": "lower-A5-10",
+      "cellClearancePt": {
+        "bottom": 2.6060998896641174,
+        "left": 2.6061764198673054,
+        "right": 4.057108966456676,
+        "top": 2.6058821898453695
+      },
+      "diagnostics": [],
+      "markerInkTextContacts": 0,
+      "normalizedProofSHA256": "3e9794a4aea6af80e9da866f3fa19a2979acf3a1ee1d69006cb7dbf8b96a10eb",
+      "ok": true,
+      "opaqueOccludedInkSamples": 0,
+      "phase": "after",
+      "proofHasSVG": true,
+      "request": {
+        "erRankPolicy": "staggered-lower-continuation",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "smallestCellTextPt": 9.999767676736502,
+      "titleClearancePt": {
+        "bottom": 2.606098459193053,
+        "left": 39.133204158678204,
+        "right": 39.132145610072975,
+        "top": 2.6058846037653134
+      },
+      "viewSHA256": "453a5c12dad430f0d8b1e8185a1fcd89e58a599e02d68216b95385090b9416c1"
+    },
+    {
+      "case": "lower-A4-10",
+      "diagnostics": [],
+      "normalizedProofSHA256": "1b4aab91c7632a75568c4cd9500b03b87783e923625a2daa94aa5177687fb742",
+      "ok": true,
+      "phase": "after",
+      "proofHasSVG": true,
+      "request": {
+        "erRankPolicy": "staggered-lower-continuation",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A4"
+      },
+      "viewSHA256": "5ecc137991e832d54a47781a284022dfb4cdc120ef455c12fc3205475351282b"
+    },
+    {
+      "case": "lower-A5-9",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "after",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "staggered-lower-continuation",
+        "fit": "auto",
+        "minFontSizePt": 9,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "69e9183c8a04871e22075a167cfcaf0110e9a0c83e0c8d07644324cfa818cdb6"
+    },
+    {
+      "case": "lower-A5-12",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "after",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "staggered-lower-continuation",
+        "fit": "auto",
+        "minFontSizePt": 12,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "d7b47dc87f8df4ecfd88e21c6dc8efd20998432bdc08d97b77847571d5727f02"
+    },
+    {
+      "case": "upper-only",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "after",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "staggered-continuation",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "5557f99e6885b9aef0137596a9360355a7c1998a5e755fa49dc962b1f5e12622"
+    },
+    {
+      "case": "default",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "after",
+      "proofHasSVG": false,
+      "request": {
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "dd5f7f0429bac17e6b41861016e20dc3bf4f40bd15e208b460d37a7773d69c1b"
+    },
+    {
+      "case": "fixed",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "after",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "staggered-lower-continuation",
+        "fit": "fixed",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "55702974bba79b76a093486ce149ac1cfaa1432bb8e3670283f0aba692e76c35"
+    },
+    {
+      "case": "explicit-padding",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "after",
+      "proofHasSVG": false,
+      "request": {
+        "appearance": {
+          "paddingPt": 12
+        },
+        "erRankPolicy": "staggered-lower-continuation",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5"
+      },
+      "viewSHA256": "454a49089154b4d2bef11327dab53209deabd2da6c0b622311d5a5a96c6c2293"
+    },
+    {
+      "case": "required-padding",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "after",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "staggered-lower-continuation",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5",
+        "theme": {
+          "id": "continuation-padding",
+          "requiredProperties": [
+            "sizes.paddingPt"
+          ],
+          "schemaVersion": 1,
+          "sizes": {
+            "paddingPt": 12
+          },
+          "version": "1"
+        }
+      },
+      "viewSHA256": "278538708d08eaa84df10a45746a6917a925ae38f77581106586aa67ba15351a"
+    },
+    {
+      "case": "scale-075",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "after",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "staggered-lower-continuation",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5",
+        "plannedScale": 0.75
+      },
+      "viewSHA256": "f9632da438e08ec97f9f02ede310c8ef6d7ba7dd64dca02aec755d00ce3b9b09"
+    },
+    {
+      "case": "scale-125",
+      "diagnostics": [
+        "paper.overflow"
+      ],
+      "ok": false,
+      "phase": "after",
+      "proofHasSVG": false,
+      "request": {
+        "erRankPolicy": "staggered-lower-continuation",
+        "fit": "auto",
+        "minFontSizePt": 10,
+        "orientation": "preserve",
+        "paper": "A5",
+        "plannedScale": 1.25
+      },
+      "viewSHA256": "1255c201771504467e7119659bb9d6ded7ccb7304ed21179b8a2abc3fce9e912"
+    }
+  ],
+  "changedCondition": "lower-A5-10",
+  "collectorSHA256": "2bf9eafb7a3dc7503101736f22b3ccd8d054e2f77af0f7215531f4d141122e96",
+  "coreSHA256": "1f4527004c554b4a824a8e6da765123522daea6ac8aa4c19688794d35da436fb",
+  "excluded": [
+    "8pt",
+    "macOS WKWebView",
+    "physical paper"
+  ],
+  "fitted": 3,
+  "freezeSHA256": "7812bf638b2dbfac2674fa013a72ce20da569ddb3de364d8044d7cad9116e141",
+  "historicalToolsSHA256": {
+    "focus-tools/journey_pairs.py": "8eccb332ff897ebfea6fbc8dc1184df7e85f45d16700aabf89bb7312879debb4",
+    "lower-tools/lower.py": "142f7ecb934d252d5df24151b06d709fac604239935aa7ff90d34d2650bd9203",
+    "records-tools/focus_run.py": "9788a387753888c416f7d9a142bd4790b021d55dfba3e3227d84f9e9a4105fab"
+  },
+  "inputConditions": 11,
+  "kind": "zugumi-rc42-lower-proof-replay",
+  "manuscript": "fixtures/rc41-er-cases/lower-continuation-control.mmd",
+  "manuscriptSHA256": "caa6cf5e1ea6c7481768c2cda1d8afcde22c67546770ebc4508782a4ebf19953",
+  "manuscripts": 1,
+  "outsideRelease94Stages": true,
+  "passed": true,
+  "privateSHA256": "1fed881aada59182990e5b33c7c0ab324bc72e1d7a42421a85132b5183f1cd74",
+  "refused": 19,
+  "role": "lower-replay-chromium",
+  "screenshotSHA256": {
+    "lower-A4-10-after.png": "197a5487c53a3e2f986079215a837072b28ca4e8aaba4df725d02861c5c8c7da",
+    "lower-A4-10-control.png": "197a5487c53a3e2f986079215a837072b28ca4e8aaba4df725d02861c5c8c7da",
+    "lower-A5-10-after.png": "fe5ff9466a30f3e262c94fcfb68526e902683950ea4610961f3de3ca0fb8f5ca",
+    "lower-A5-10-control.png": "3ea81f2e0f4fad5868ff34ac5f1ffba6bc1c9404714388e9b2382bcd08e5c56d"
+  },
+  "sourceCommit": "3d59f6c0a3d3f2eb33a30ed937d623e98b6b152e",
+  "sourceTree": "4cb6b6ecc3438dfefaab5a5506592da70f9690f5",
+  "strictProofs": 22,
+  "verifierSHA256": {
+    "lower.py": "142f7ecb934d252d5df24151b06d709fac604239935aa7ff90d34d2650bd9203",
+    "test_lower.py": "bf8f209ff57ab1dcf92bc65080311b10f1a3511a20f90e1f438444fabe4f86bf"
+  }
+}
