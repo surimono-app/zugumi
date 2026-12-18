@@ -12,6 +12,7 @@ import re
 import stat
 
 import reproduce_rc35 as release
+from frozen_acceptance import STABLE_VERSION, release_key
 from package_oss_handoff import safe_name
 from reproduce_rc28 import ROOT, digest
 
@@ -105,8 +106,12 @@ def expected_stages(root, evidence, release=release):
     previous = "rc" + release.BASELINE_VERSION.rsplit(".", 1)[-1]
     controls = {role: root / "baselines" / (previous if role == "previous" else role) / "dist"
                 for role in ("previous", *release.HISTORICAL_CORES, *getattr(release, "ADDITIONAL_BASELINES", {}))}
-    return list(release.stages(controls, evidence, release.ENGINES, root / "runtime.zip",
-                               root / getattr(release, "CATALOGUE_PATH", "evidence/rc34/acceptance-5")))
+    catalogue = root / getattr(release, "CATALOGUE_PATH", "evidence/rc34/acceptance-5")
+    if release.VERSION == STABLE_VERSION:
+        return list(release.stages(controls, evidence, release.ENGINES,
+                                   root / f"zugumi-{STABLE_VERSION}-runtime.zip", catalogue,
+                                   root / f"zugumi-{STABLE_VERSION}-runtime-host.zip"))
+    return list(release.stages(controls, evidence, release.ENGINES, root / "runtime.zip", catalogue))
 
 
 def additional_baseline_inputs(identities, release=release):
@@ -128,7 +133,7 @@ def verify_acceptance(evidence: Path, root: Path = ROOT, *, release=release) -> 
     receipt_sha = digest(receipt_path)
     receipt = json.loads(receipt_path.read_text())
     require(isinstance(receipt, dict), "Acceptance receipt must be an object")
-    release_name = release.VERSION.removeprefix("0.1.0-").replace("rc.", "rc", 1)
+    release_name = release_key(release.VERSION)
     for name, expected in (
         ("kind", release_name + "-browser-acceptance"), ("version", release.VERSION),
         ("baselineVersion", release.BASELINE_VERSION), ("baselineCoreSHA256", release.BASELINE_CORE),
@@ -147,6 +152,8 @@ def verify_acceptance(evidence: Path, root: Path = ROOT, *, release=release) -> 
                 for name, value in identities.items()), "Frozen input hashes are malformed")
     local = local_inputs(root, release=release)
     allowed = set(local) | {"runtimeArchive"}
+    if release.VERSION == STABLE_VERSION:
+        allowed.add("hostRuntimeArchive")
     for engine, checksum in release.CATALOGUE_SHA256.items():
         key = "catalogueBaseline-" + engine
         allowed.add(key)
@@ -179,7 +186,7 @@ def verify_acceptance(evidence: Path, root: Path = ROOT, *, release=release) -> 
             "Acceptance runtime differs from its frozen input")
     for field, name in (("runnerSHA256", "scripts/reproduce_" + release_name + ".py"),
                         ("executorSHA256", "scripts/frozen_acceptance.py")):
-        require(receipt.get(field) == identities.get(name), "Acceptance producer differs: " + field)
+        require(name in identities and receipt.get(field) == identities[name], "Acceptance producer differs: " + field)
     stages = expected_stages(root, evidence, release=release)
     names = [stage.name for stage in stages]
     require(receipt.get("requiredStages") == names and receipt.get("selectedStages") == names,

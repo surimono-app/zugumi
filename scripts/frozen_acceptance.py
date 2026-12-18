@@ -16,6 +16,19 @@ from reproduce_rc29 import optional_source_commit
 from reproduce_rc34 import artifact_identity
 
 
+STABLE_VERSION = "1.0.0"
+
+
+def release_key(version):
+    """Name only releases served by this frozen executor and final reader."""
+    if version == STABLE_VERSION:
+        return "v1"
+    for number in range(35, 43):
+        if version == f"0.1.0-rc.{number}":
+            return f"rc{number}"
+    raise ValueError("Unsupported frozen acceptance release")
+
+
 def require_assertions_enabled():
     """Focused producers use assertions for their semantic acceptance checks."""
     if sys.flags.optimize or os.environ.get("PYTHONOPTIMIZE", "") not in ("", "0"):
@@ -53,6 +66,9 @@ def run_frozen_acceptance(*, root, version, previous_version, previous_core,
         )
     if resume or max_stages is not None:
         raise ValueError("Resume and execution bounds require a supported full resumable release protocol")
+    release = release_key(version)
+    if version == STABLE_VERSION and full_requested:
+        raise ValueError("Full v1 acceptance requires the resumable protocol")
     if output.exists() or output.is_symlink():
         raise ValueError("Choose a new output directory; existing evidence is never overwritten")
     output = output.resolve()
@@ -61,7 +77,7 @@ def run_frozen_acceptance(*, root, version, previous_version, previous_core,
     receipt = output / "acceptance.json"
     required_names = [stage.name for stage in required]
     record = dict(
-        kind=version.removeprefix("0.1.0-").replace("rc.", "rc", 1) + "-browser-acceptance",
+        kind=release + "-browser-acceptance",
         version=version, baselineVersion=previous_version,
         baselineCoreSHA256=previous_core,
         startedAt=datetime.now(timezone.utc).isoformat(),
@@ -84,6 +100,9 @@ def run_frozen_acceptance(*, root, version, previous_version, previous_core,
         if any(stage.name not in required_names for stage in selected):
             raise ValueError("Selected stage is absent from the required plan")
         paths, identities = prepare_inputs()
+        if version == STABLE_VERSION:
+            from frozen_acceptance_resume import validate_v1_archives
+            validate_v1_archives(plan_context, identities, paths)
         sources = source_paths()
         paths.update(sources)
         identities.update(input_hashes(sources))

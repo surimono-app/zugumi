@@ -21,6 +21,7 @@ import subprocess
 import sys
 import uuid
 
+from frozen_acceptance import STABLE_VERSION, release_key
 from reproduce_rc28 import digest, input_hashes
 from reproduce_rc34 import artifact_identity
 
@@ -37,9 +38,40 @@ def require(condition, message):
 
 def protocol_release(version):
     """Keep older receipts readable without accepting another release's run."""
-    supported = {"0.1.0-rc.40": "rc40", "0.1.0-rc.41": "rc41", "0.1.0-rc.42": "rc42"}
-    require(version in supported, "Unsupported resumable release")
-    return supported[version]
+    require(version in ("0.1.0-rc.40", "0.1.0-rc.41", "0.1.0-rc.42", STABLE_VERSION),
+            "Unsupported resumable release")
+    return release_key(version)
+
+
+def plan_context_keys(version):
+    protocol_release(version)
+    keys = {"source", "output", "python", "runtime", "catalogue", "distributions"}
+    if version == STABLE_VERSION:
+        keys.add("hostRuntime")
+    return keys
+
+
+def validate_context_paths(context, version):
+    require(isinstance(context, dict) and set(context) == plan_context_keys(version),
+            "Resume plan context is incomplete")
+    for key in plan_context_keys(version) - {"distributions"}:
+        value = context[key]
+        require(isinstance(value, str) and Path(value).is_absolute() and str(Path(value)) == value
+                and ".." not in Path(value).parts, "Resume plan path is invalid: " + key)
+
+
+def validate_v1_archives(context, identities, paths=None):
+    """Bind each previously admitted archive to its own path and digest."""
+    validate_context_paths(context, STABLE_VERSION)
+    for field, key, suffix in (("runtime", "runtimeArchive", "runtime"),
+                               ("hostRuntime", "hostRuntimeArchive", "runtime-host")):
+        path = Path(context[field])
+        require(path.name == f"zugumi-{STABLE_VERSION}-{suffix}.zip" and checksum(identities.get(key)),
+                "Frozen archive path or identity differs: " + field)
+        if paths is not None:
+            require(key in paths and Path(paths[key]) == path, "Prepared archive path differs: " + key)
+    require(identities["runtimeArchive"] != identities["hostRuntimeArchive"],
+            "Bundled and host archives must have distinct identities")
 
 
 def fingerprint(value):
@@ -218,6 +250,8 @@ def validate_resume_record(record, required, output, identities, *, expected_env
             and record.get("sourceCommit") == source["commit"], "Frozen committed source identity differs")
     if expected_source is not None:
         require(source == expected_source, "Committed source or tree changed; start a fresh run")
+    if expected_version == STABLE_VERSION:
+        validate_v1_archives(protocol.get("planContext"), identities)
     if plan_context is not None:
         require(protocol.get("planContext") == plan_context, "Frozen source, output or baseline paths differ")
     require(record.get("macosWKWebViewChecked") is False and record.get("physicalPrinterChecked") is False,
@@ -416,6 +450,8 @@ def run_resumable_acceptance(*, root, version, previous_version, previous_core,
                 "Resume needs existing evidence; a fresh run needs a new output directory")
         source = committed_source(root)
         paths, identities = prepare_inputs()
+        if version == STABLE_VERSION:
+            validate_v1_archives(plan_context, identities, paths)
         sources = source_paths()
         paths.update(sources)
         identities.update(input_hashes(sources))
@@ -547,19 +583,17 @@ builder. Restored evidence can live elsewhere; its original execution paths
 remain part of the immutable protocol rather than being rewritten on restore.
 """
     if "resumeProtocol" not in record:
-        require(release.VERSION != "0.1.0-rc.42", "RC42 requires its frozen full-plan protocol")
+        require(release.VERSION not in ("0.1.0-rc.42", STABLE_VERSION), "Release requires its frozen full-plan protocol")
         require("resumeHistory" not in record, "Resume history has no protocol identity")
         return
     protocol_release(release.VERSION)
     protocol = record["resumeProtocol"]
     require(isinstance(protocol, dict), "Resume protocol must be an object")
     context = protocol.get("planContext")
-    require(isinstance(context, dict) and set(context) == {"source", "output", "python", "runtime", "catalogue", "distributions"},
-            "Resume plan context is incomplete")
-    for key in ("source", "output", "python", "runtime", "catalogue"):
-        value = context[key]
-        require(isinstance(value, str) and Path(value).is_absolute() and str(Path(value)) == value
-                and ".." not in Path(value).parts, "Resume plan path is invalid: " + key)
+    if release.VERSION == STABLE_VERSION:
+        validate_v1_archives(context, record["inputSHA256"])
+    else:
+        validate_context_paths(context, release.VERSION)
     source_root, output = Path(context["source"]), Path(context["output"])
     require(source_root != output and source_root not in output.parents, "Resume evidence was written inside source")
     controls = context["distributions"]
@@ -567,8 +601,9 @@ remain part of the immutable protocol rather than being rewritten on restore.
     require(isinstance(controls, dict) and set(controls) == roles, "Resume baseline path roles differ")
     require(all(isinstance(path, str) and Path(path).is_absolute() and str(Path(path)) == path
                 and ".." not in Path(path).parts for path in controls.values()), "Resume baseline path is invalid")
+    host_archive = (Path(context["hostRuntime"]),) if release.VERSION == STABLE_VERSION else ()
     templates = list(release.stages({role: Path(path) for role, path in controls.items()}, output,
-                                    release.ENGINES, Path(context["runtime"]), Path(context["catalogue"])))
+                                    release.ENGINES, Path(context["runtime"]), Path(context["catalogue"]), *host_archive))
     current_root = str(getattr(release, "ROOT", root))
     required = []
     for stage in templates:
