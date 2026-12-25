@@ -6,12 +6,30 @@ const sans = [
   "Hiragino Sans",
   "Yu Gothic",
   "BIZ UDPGothic",
+  // Hangul and simplified Chinese characters are missing from the faces above.
+  "Noto Sans CJK KR",
+  "Noto Sans KR",
+  "Apple SD Gothic Neo",
+  "Malgun Gothic",
+  "Noto Sans CJK SC",
+  "Noto Sans SC",
+  "PingFang SC",
+  "Hiragino Sans GB",
+  "Microsoft YaHei",
 ];
 const serif = [
   "Noto Serif CJK JP",
   "Noto Serif JP",
   "Hiragino Mincho ProN",
   "Yu Mincho",
+  "Noto Serif CJK KR",
+  "Noto Serif KR",
+  "AppleMyungjo",
+  "Batang",
+  "Noto Serif CJK SC",
+  "Noto Serif SC",
+  "Songti SC",
+  "SimSun",
 ];
 
 export const defaults: ResolvedTheme = {

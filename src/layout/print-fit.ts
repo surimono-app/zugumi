@@ -46,6 +46,10 @@ function trialOptions(
   return {
     ...paper,
     lineEm,
+    ...(strategy === "whole-words" || strategy === "whole-word-rows"
+      ? { wholeWords: true, keepWords: true }
+      : {}),
+    ...(strategy === "whole-word-rows" ? { paperFold: "auto" as const } : {}),
     // This candidate improves the routes of an already printable straight
     // layout. Reflow into new lanes is assessed by the separate fold policy.
     ...(strategy === "balanced-branches"
@@ -128,7 +132,58 @@ export function fitPrintedPage(
   const history = [trace(rank)];
   let candidates = 1,
     selected = 0;
+  /** Only a drawing that still breaks a Latin word is composed again. Smaller
+   * type within the limits comes first, then more rows, unless an author or
+   * host decided on the rows. No candidate may tangle the lines instead. */
+  function keepLatinWords() {
+    if (policy.mode === "fixed") return;
+    const width = svgBudget(paper.paperWidth),
+      height = svgBudget(paper.paperHeight);
+    const pages = (layout: PrintLayout) => Math.ceil(layout.height / height);
+    const trials: Trial[] = [
+      ["whole-words", 22, 1, 1],
+      ["whole-words", 22, 0.88, 0.94],
+      ["whole-words", 36, 0.78, 0],
+      ["whole-word-rows", 36, 1, 1],
+      ["whole-word-rows", 36, 0.78, 0],
+    ];
+    for (const trial of trials) {
+      if (!rank.latinSplits) return;
+      // With automatic folding every candidate above already compared rows.
+      if (trial[0] === "whole-word-rows" && paper.paperFold !== undefined)
+        return;
+      candidates++;
+      try {
+        const layout = compose(
+          data,
+          trialOptions(paper, policy, trial),
+          cached,
+        );
+        const next = assessPrintedPage(layout, paper, policy, trial[0], labels);
+        history.push(trace(next));
+        if (
+          next.latinSplits < rank.latinSplits &&
+          next.wordSplits <= rank.wordSplits &&
+          (next.fits ||
+            (!rank.fits &&
+              layout.width <= Math.max(best.width, width) &&
+              pages(layout) <= pages(best))) &&
+          (!missesLanes(next) || missesLanes(rank)) &&
+          next.crossings <= rank.crossings &&
+          next.contacts <= rank.contacts &&
+          next.shortApproaches <= rank.shortApproaches
+        ) {
+          best = layout;
+          rank = next;
+          selected = history.length - 1;
+        }
+      } catch (error) {
+        if (!(error instanceof PaperLayoutError)) throw error;
+      }
+    }
+  }
   function finish() {
+    keepLatinWords();
     return {
       ...best,
       printFit: {

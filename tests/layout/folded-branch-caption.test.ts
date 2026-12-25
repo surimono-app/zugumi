@@ -132,6 +132,7 @@ function layout(): PrintLayout {
       detours: 0,
       lanes: 2,
       wordSplits: 0,
+      latinSplits: 0,
       smallestTextPt: 7.5,
       crampedNodes: 0,
       singleGlyphLines: 0,

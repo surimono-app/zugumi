@@ -301,6 +301,31 @@ export function preferNativeCandidate(
   );
 }
 
+/** Whether a candidate drawn for another reason keeps every label, adds no
+ * interference and does not take the type below its floor. */
+export function keepsNativeQuality(
+  base: {
+    geometry?: InkGeometry;
+    placement?: Pick<NativePlacement, "smallestTextPt">;
+  },
+  candidate: typeof base,
+  minimumPt: number,
+): boolean {
+  const before = base.geometry,
+    after = candidate.geometry;
+  if (!before || !after || before.textKey !== after.textKey) return false;
+  const size = candidate.placement?.smallestTextPt ?? 0;
+  return (
+    after.outsideLabels <= before.outsideLabels &&
+    (after.overfullLabels ?? 0) <= (before.overfullLabels ?? 0) &&
+    before.overlappingLabels !== null &&
+    after.overlappingLabels !== null &&
+    after.overlappingLabels <= before.overlappingLabels &&
+    size + 1e-5 >=
+      Math.min(minimumPt, base.placement?.smallestTextPt ?? Infinity)
+  );
+}
+
 /** Skip a caption-only render only when the existing comparison has no
  * remaining improvement axis. Ink clearance remains an acceptance gate; it
  * is not itself a reason for preferNativeCandidate to replace a drawing.

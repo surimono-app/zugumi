@@ -1,5 +1,5 @@
 import { sourceColor, sourceFont, sourcePt } from "../theme/styles";
-import { fitDecision } from "./decision-fit";
+import { fitDecision, wholeWordDiamond } from "./decision-fit";
 import { distributeWidth, sections } from "./hierarchy";
 import {
   explicitLines,
@@ -217,7 +217,14 @@ export function makeMeasuredGraph(
         const intact = wordWidth(explicitLines(raw), font, measure);
         maxWidth = Math.max(maxWidth, Math.min(spareWidth, intact + 0.001));
       }
-      return measureLabel(raw, font, maxWidth, measure, options.keepWords);
+      return measureLabel(
+        raw,
+        font,
+        maxWidth,
+        measure,
+        options.keepWords,
+        options.wholeWords,
+      );
     } catch (error) {
       if (error instanceof PaperLayoutError)
         throw new PaperLayoutError(error.code, path, error.message);
@@ -330,6 +337,7 @@ export function makeMeasuredGraph(
     raw.nodes.map((node) => [node.id, nodeAppearance(node, options)]),
   );
   const preferred = new Map<string, number>();
+  const wholeWords = new Map<string, number>();
   const naturalDecisions = new Map<string, Label>();
   for (const node of raw.nodes) {
     if (node.isGroup) continue;
@@ -349,18 +357,39 @@ export function makeMeasuredGraph(
       shape === "subroutine"
         ? subroutineRailInset(font.size, paint.strokeWidth)
         : 0;
-    const full = label.width + 2 * (options.paddingX + inset + rail);
-    const height = label.height + 2 * (options.paddingY + inset);
-    const natural =
-      shape === "circle"
-        ? Math.hypot(full, height)
-        : shape === "stadium"
-          ? stadiumWidth(full, label.height, height, inset)
-          : full * (shape === "diamond" ? 2 : 1);
-    preferred.set(
+    const widthAround = (
+      textWidth: number,
+      textHeight: number,
+      diamond = 2,
+    ) => {
+      const full = textWidth + 2 * (options.paddingX + inset + rail);
+      const height = textHeight + 2 * (options.paddingY + inset);
+      const natural =
+        shape === "circle"
+          ? Math.hypot(full, height)
+          : shape === "stadium"
+            ? stadiumWidth(full, textHeight, height, inset)
+            : full * (shape === "diamond" ? diamond : 1);
+      return (
+        Math.max(natural, font.size * 2.8, portSizes.get(node.id)?.x ?? 0) +
+        0.001
+      );
+    };
+    const natural = widthAround(label.width, label.height);
+    preferred.set(node.id, natural);
+    if (!options.wholeWords) continue;
+    const longest = wordWidth(label.lines, font, measure);
+    if (!longest) continue;
+    // Without room for the space after the word, the space takes a line alone.
+    const space = label.lines.some((line) => / /u.test(line.trim()))
+      ? measure(" ", font)
+      : 0;
+    wholeWords.set(
       node.id,
-      Math.max(natural, font.size * 2.8, portSizes.get(node.id)?.x ?? 0) +
-        0.001,
+      Math.min(
+        natural,
+        widthAround(longest + space, label.lineHeight, wholeWordDiamond),
+      ),
     );
   }
   const available = distributeWidth(
@@ -369,6 +398,7 @@ export function makeMeasuredGraph(
     options.node.size,
     preferred,
     reserved,
+    wholeWords,
   );
   const nodes: MeasuredNode[] = [],
     groups: MeasuredGroup[] = [];
@@ -453,6 +483,7 @@ export function makeMeasuredGraph(
         insetY,
         (text) => measure(text, font),
         decisionMode === "constrained",
+        options.wholeWords,
       );
       label = decision.label;
       nodeWidth = decision.width;
@@ -484,6 +515,7 @@ export function makeMeasuredGraph(
       paint,
       width: w,
       height: h,
+      wholeWordWidth: wholeWords.get(node.id),
     });
   }
   return { direction, nodes, groups, edges };

@@ -96,6 +96,7 @@ import {
   supportsNativeOrientation,
 } from "./native-orientation";
 import {
+  keepsNativeQuality,
   type NativePlacement,
   nativeLabelGeometry,
   nativePlacement,
@@ -179,6 +180,13 @@ import {
   type NativeCandidateTrial,
   type NativeTrialStrategy,
 } from "./native-trials";
+import {
+  brokenLabelWords,
+  drawnLines,
+  keepNativeWords,
+  type NativeWordLabels,
+  nativeWordLabels,
+} from "./native-word-width";
 import { prepareOutput, smallestSvgTextPt } from "./output";
 import { type PaperInput, paperPreset, ptToCssPx, resolvePaper } from "./paper";
 import { validFontSizeMinimum } from "./request";
@@ -426,6 +434,12 @@ export async function drawStandardDiagram(
   portableGanttMilestones = false,
   allowErStartBend = false,
   requirementFields: RequirementFields | null = null,
+  overflowPt: (
+    drawing: Pick<
+      Extract<StandardDiagramResult, { ok: true }>,
+      "svg" | "viewBox"
+    >,
+  ) => number = () => 0,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -601,6 +615,7 @@ export async function drawStandardDiagram(
             type === "stateDiagram-v2" &&
             fit !== "fixed" &&
             stateLayoutAlternativeEligible(source);
+          let wideLabels: NativeWordLabels | undefined;
           const draw = async (
             compact: boolean,
             refine = false,
@@ -618,25 +633,27 @@ export async function drawStandardDiagram(
               trialIndex: number;
             },
           ) => {
-            const strategy: NativeTrialStrategy = authoredC4
-              ? "c4-authored-captions"
-              : !compact
-                ? "standard"
-                : prepareSequenceTabs
-                  ? "sequence-tab-padding"
-                  : stateLayout
-                    ? "state-layout"
-                    : sequenceProfile === "fragments"
-                      ? "sequence-fragments"
-                      : erProfile === "single-table"
-                        ? "er-single-table-width"
-                        : erProfile === "readable"
-                          ? "er-readable"
-                          : displaySource !== source
-                            ? "direction"
-                            : refine
-                              ? "wrapped"
-                              : "compact";
+            const strategy: NativeTrialStrategy = wideLabels
+              ? "whole-words"
+              : authoredC4
+                ? "c4-authored-captions"
+                : !compact
+                  ? "standard"
+                  : prepareSequenceTabs
+                    ? "sequence-tab-padding"
+                    : stateLayout
+                      ? "state-layout"
+                      : sequenceProfile === "fragments"
+                        ? "sequence-fragments"
+                        : erProfile === "single-table"
+                          ? "er-single-table-width"
+                          : erProfile === "readable"
+                            ? "er-readable"
+                            : displaySource !== source
+                              ? "direction"
+                              : refine
+                                ? "wrapped"
+                                : "compact";
             const trialIndex =
               retainedSequenceRender?.trialIndex ?? trials.length;
             if (retainedSequenceRender) {
@@ -696,6 +713,14 @@ export async function drawStandardDiagram(
                     padding: 4,
                   },
                 });
+              if (paper && wideLabels)
+                keepNativeWords(
+                  config,
+                  wideLabels,
+                  paper.widthPt / (0.75 * paper.plannedScale),
+                  { family: print.nodeFont, size: print.nodeSizePx },
+                  canvasMeasure(document),
+                );
               if (type === "gantt" && compact && ganttPlan)
                 Object.assign(config, {
                   gantt: {
@@ -1593,6 +1618,12 @@ export async function drawStandardDiagram(
               erStaggeredApplied,
               erSourceMidpointApplied,
               trialIndex,
+              profileArguments: [
+                compact,
+                refine,
+                displaySource,
+                erProfile,
+              ] as const,
               sequenceRender:
                 sequenceRenderKey === undefined
                   ? undefined
@@ -2262,6 +2293,49 @@ export async function drawStandardDiagram(
               }
             } catch (error) {
               if (request.signal?.aborted) throw error;
+            }
+          }
+          // Mermaid sizes journey cells and bare entities without looking at
+          // their words. Only a chosen drawing that broke one is compared with
+          // the same drawing in wider boxes; type may not fall below its floor.
+          if (
+            print &&
+            paper &&
+            fit !== "fixed" &&
+            (type === "journey" || type === "erDiagram")
+          ) {
+            try {
+              const labels = await nativeWordLabels(api, type, source);
+              const broken = (candidate: typeof drawing) =>
+                brokenLabelWords(
+                  drawnLines(
+                    new DOMParser().parseFromString(
+                      candidate.svg,
+                      "image/svg+xml",
+                    ).documentElement,
+                  ),
+                  labels?.labels ?? [],
+                );
+              const [compact, ...rest] = drawing.profileArguments;
+              for (const dense of compact ? [true] : [false, true]) {
+                const before = broken(drawing);
+                if (!before) break;
+                wideLabels = labels;
+                considered++;
+                const candidate = await draw(dense, ...rest);
+                if (
+                  (broken(candidate) ?? before) < before &&
+                  overflowPt(candidate) <= overflowPt(drawing) &&
+                  keepsNativeQuality(drawing, candidate, minFontSizePt ?? 8)
+                ) {
+                  drawing = candidate;
+                  if (dense) profile = "compact";
+                }
+              }
+            } catch (error) {
+              if (request.signal?.aborted) throw error;
+            } finally {
+              wideLabels = undefined;
             }
           }
           const { svg, viewBox, smallestTextPt, placement, geometry } = drawing;

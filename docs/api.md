@@ -94,7 +94,8 @@ This validates the recorded edge-text and rule minimums and the available text a
 | `mode` | `"proof"` | Strict acceptance, or `view` with explicitly allowed substitutions |
 | `paper` | A4, 15 mm margins, scale 1 | Final usable area and planned placement scale |
 | `paperFit` | `"auto"` | Compare bounded layout candidates; `fixed` preserves the specified layout policy |
-| `paperFold` | `"off"` | Flowcharts: `off`, `auto`, `linear`, or `branches` |
+| `paperFold` | `"off"` | Flowcharts: `off`, `auto`, `linear`, or `branches`; see the note below for unspecified values |
+| `defaultPaperFold` | Unspecified | The host's folding for flowcharts that state none; `paperFold`, authored folding hints and `fixed` fitting win over it |
 | `paperFoldStyle` | `"return"` | Return to each lane's start, alternate with `snake`, or compare with `auto` |
 | `paperFoldLanes` | Unspecified | Request an integer number of rows or columns, at least 2 |
 | `paperFoldWhen` | Depends on fold mode | `overflow`, or also slender charts with `elongated`; auto folding considers slender charts by default |
@@ -105,7 +106,7 @@ This validates the recorded edge-text and rule minimums and the available text a
 | `useManuscriptOptions` | `true` | Read supported preamble comments |
 | `signal` | None | `AbortSignal`; an aborted request returns the original source and `aborted` |
 
-The workbench chooses `paperFold: "auto"` initially; the API itself defaults to `off`. Explicit padding and mandatory theme dimensions restrict automatic changes. The renderer does not move authored content merely because an unmeasured structure appears to have spare room.
+The workbench chooses `paperFold: "auto"` initially; the API itself defaults to `off`. When `paperFold` is unspecified and automatic fitting would still break a Latin word, the renderer also compares a layout with several rows. An explicit `"off"` keeps the single row. Explicit padding and mandatory theme dimensions restrict automatic changes. The renderer does not move authored content merely because an unmeasured structure appears to have spare room.
 
 The [staggered ER policy](er-staggered-branch.md) is an API opt-in. Fixed fitting
 and explicit padding retain their preceding drawing. An explicit staggered

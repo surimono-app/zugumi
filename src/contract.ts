@@ -54,6 +54,9 @@ export interface DiagramRequest {
   minFontSizePt?: number;
   /** Print engine only. Auto folds overflow and elongated flows, preserving closed fork/join sections. */
   paperFold?: PaperFold;
+  /** The host's preference for flowcharts whose manuscript says nothing about
+   * folding. paperFold, any authored folding hint and fixed fitting win over it. */
+  defaultPaperFold?: PaperFold;
   /** Optionally rebalance a slender chart even when the straight original fits. */
   paperFoldWhen?: PaperFoldWhen;
   /** Alternate the reading direction, return to the beginning of each lane, or compare both. */

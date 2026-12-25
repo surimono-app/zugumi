@@ -334,3 +334,13 @@ export function applyManuscriptOptions(
     appearance,
   };
 }
+
+/** A host preference fills in only what neither the request nor the manuscript
+ * decided. Call after applyManuscriptOptions, and for flowcharts alone: other
+ * families take any folding option as a reason to keep their stock layout. */
+export function applyDefaultFold(request: DiagramRequest): DiagramRequest {
+  const { defaultPaperFold, paperFold, paperFit } = request;
+  return defaultPaperFold && paperFold === undefined && paperFit !== "fixed"
+    ? { ...request, paperFold: defaultPaperFold }
+    : request;
+}

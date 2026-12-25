@@ -5,6 +5,7 @@ import { extractSourceStyles } from "./engines/source";
 import { EngineError } from "./engines/types";
 import { resolveDiagramFonts } from "./fonts";
 import {
+  applyDefaultFold,
   applyManuscriptOptions,
   parseManuscriptOptions,
 } from "./manuscript-options";
@@ -204,6 +205,7 @@ export async function renderDiagram(
         theme,
         paper,
       );
+    options = applyDefaultFold(options);
     const author = resolveStyles(
       theme,
       mode,

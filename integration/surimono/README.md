@@ -69,6 +69,8 @@ if (attempt.ok) {
 }
 ```
 
+`request.paperFold` overrides the manuscript. Use `defaultPaperFold: "auto"` instead when folding is only the host's initial choice: `fold=off`, `lanes=2` and other authored hints, including those of a matching text-area rule, then stay in force.
+
 `showFoldSummary` is an example host display function. Read the accepted order from `fold.style`. `"snake"` reverses direction in the adjacent row or column; `"return"` reads every row or column in the same direction. A horizontal manuscript returns to the start of the next row, and a vertical manuscript to the start of the next column. Authored `BT` and `RL` directions remain respected.
 
 To request exactly three return-style lanes, use `paperFold: "branches", paperFoldLanes: 3, paperFoldStyle: "return"`. The renderer considers this count even if ordinary layout already fits. If page dimensions, enclosing frames, cycle entry/exit, or routing prevent that count, it returns the original layout with a `paper-fold-unavailable` reason. Proof overflow diagnostics are reported separately.

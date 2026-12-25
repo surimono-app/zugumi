@@ -17,6 +17,7 @@ import {
 } from "./fold-policy";
 import { center, geometryIssues } from "./geometry";
 import { margin, svgBudget } from "./hierarchy";
+import { cutsMoreWords } from "./measure";
 import { placeGraph } from "./place";
 import { groupHeading, rankGutter } from "./rhythm";
 import {
@@ -392,13 +393,18 @@ export function foldMeasuredGraph(
         n.label.lines.length > original.label.lines.length
       );
     });
+  const cutsWords =
+    options.wholeWords === true &&
+    natural !== chart &&
+    chart.nodes.some((n, i) => cutsMoreWords(n.label, natural.nodes[i]?.label));
   const useNatural =
     natural !== chart &&
     (squeezed ||
+      cutsWords ||
       options.paperFoldLanes !== undefined ||
       elongatedFlow(chart, options));
   let compact = useNatural
-    ? foldToPaper(natural, options, squeezed ? natural : chart)
+    ? foldToPaper(natural, options, squeezed || cutsWords ? natural : chart)
     : chart;
   if (!compact.fold) compact = foldToPaper(chart, options);
   if (!compact.fold) compact = foldAtCycleBounds(chart, measured, options);

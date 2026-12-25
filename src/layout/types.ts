@@ -26,6 +26,9 @@ export interface PaperLayoutOptions {
   balanceBranches?: boolean;
   /** Use spare paper for a long unbroken word while retaining each explicit width limit. */
   keepWords?: boolean;
+  /** Hold every Latin word in one piece where the page has room. Set only for
+   * the candidates tried after the usual layout has broken a word. */
+  wholeWords?: boolean;
   paperFold?: PaperFold;
   paperFoldWhen?: PaperFoldWhen;
   paperFoldStyle?: PaperFoldStyle;
@@ -131,6 +134,8 @@ export interface MeasuredNode {
   paint: NodePaint;
   width: number;
   height: number;
+  /** The narrowest box around the label's longest Latin word. */
+  wholeWordWidth?: number;
 }
 export interface MeasuredGroup {
   id: string;
@@ -190,6 +195,8 @@ export type FitStrategy =
   | "compact-height"
   | "roomier"
   | "refined-type"
+  | "whole-words"
+  | "whole-word-rows"
   | "balanced-branches";
 export interface FitTrial {
   strategy: FitStrategy;
@@ -205,6 +212,8 @@ export interface FitTrial {
   wordSplits: number;
 }
 export interface FitAssessment extends FitTrial {
+  /** Automatic breaks inside Latin words or numbers alone. */
+  latinSplits: number;
   smallestTextPt: number;
   crampedNodes: number;
   singleGlyphLines: number;

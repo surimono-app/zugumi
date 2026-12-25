@@ -48,6 +48,7 @@ export function snapshotRequest(
     erRankPolicy: options.erRankPolicy,
     minFontSizePt: options.minFontSizePt,
     paperFold: options.paperFold,
+    defaultPaperFold: options.defaultPaperFold,
     paperFoldWhen: options.paperFoldWhen,
     paperFoldStyle: options.paperFoldStyle,
     paperFoldLanes: options.paperFoldLanes,
@@ -162,11 +163,12 @@ export function invalidInput(
     typeof options.checkGlyphs !== "function"
   )
     return "checkGlyphs";
-  if (
-    options.paperFold !== undefined &&
-    !["off", "auto", "linear", "branches"].includes(options.paperFold)
-  )
-    return "paperFold";
+  for (const key of ["paperFold", "defaultPaperFold"] as const)
+    if (
+      options[key] !== undefined &&
+      !["off", "auto", "linear", "branches"].includes(options[key])
+    )
+      return key;
   if (
     options.paperFoldWhen !== undefined &&
     !["overflow", "elongated"].includes(options.paperFoldWhen)
