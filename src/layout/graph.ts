@@ -369,20 +369,19 @@ export function makeMeasuredGraph(
       );
     };
     const natural = widthAround(label.width, label.height);
+    preferred.set(node.id, natural);
+    if (!options.wholeWords) continue;
+    const longest = wordWidth(label.lines, font, measure);
+    if (!longest) continue;
     // Without room for the space after the word, the space takes a line alone.
     const space = label.lines.some((line) => / /u.test(line.trim()))
       ? measure(" ", font)
       : 0;
-    preferred.set(node.id, natural);
     wholeWords.set(
       node.id,
       Math.min(
         natural,
-        widthAround(
-          wordWidth(label.lines, font, measure) + space,
-          label.lineHeight,
-          wholeWordDiamond,
-        ),
+        widthAround(longest + space, label.lineHeight, wholeWordDiamond),
       ),
     );
   }
@@ -477,6 +476,7 @@ export function makeMeasuredGraph(
         insetY,
         (text) => measure(text, font),
         decisionMode === "constrained",
+        options.wholeWords,
       );
       label = decision.label;
       nodeWidth = decision.width;

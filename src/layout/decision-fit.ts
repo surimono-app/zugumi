@@ -22,6 +22,7 @@ export function fitDecision(
   insetY: number,
   measure: (text: string) => number,
   constrainWidth = false,
+  wholeWords = false,
 ) {
   const standard = {
     label: ordinary,
@@ -29,6 +30,7 @@ export function fitDecision(
     height: 2 * (ordinary.height + 2 * insetY),
   };
   const cutsWord =
+    wholeWords &&
     natural.lines.length === 1 &&
     brokenWords(natural.lines[0], ordinary.lines) > 0;
   if (

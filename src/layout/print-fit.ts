@@ -1,3 +1,4 @@
+import { inspectLayoutRoutes } from "./fold-policy";
 import { sections, svgBudget } from "./hierarchy";
 import { measuredTextCache } from "./measure";
 import { assessPrintedPage, typePenalty } from "./print-assessment";
@@ -46,8 +47,10 @@ function trialOptions(
   return {
     ...paper,
     lineEm,
-    // Rows of whole words read better than one row of broken ones.
-    ...(strategy === "whole-words" ? { paperFold: "auto" as const } : {}),
+    ...(strategy === "whole-words" || strategy === "whole-word-rows"
+      ? { wholeWords: true, keepWords: true }
+      : {}),
+    ...(strategy === "whole-word-rows" ? { paperFold: "auto" as const } : {}),
     // This candidate improves the routes of an already printable straight
     // layout. Reflow into new lanes is assessed by the separate fold policy.
     ...(strategy === "balanced-branches"
@@ -130,7 +133,57 @@ export function fitPrintedPage(
   const history = [trace(rank)];
   let candidates = 1,
     selected = 0;
+  /** Only a drawing that still breaks a Latin word is composed again. Smaller
+   * type within the limits comes first, then more rows, unless an author or
+   * host decided on the rows. No candidate may tangle the lines instead. */
+  function keepLatinWords() {
+    if (policy.mode === "fixed") return;
+    let ink = inspectLayoutRoutes(best);
+    const trials: Trial[] = [
+      ["whole-words", 22, 1, 1],
+      ["whole-words", 22, 0.88, 0.94],
+      ["whole-words", 36, 0.78, 0],
+      ["whole-word-rows", 36, 1, 1],
+      ["whole-word-rows", 36, 0.78, 0],
+    ];
+    for (const trial of trials) {
+      if (!rank.latinSplits) return;
+      if (trial[0] === "whole-word-rows" && paper.paperFold !== undefined)
+        return;
+      candidates++;
+      try {
+        const layout = compose(
+          data,
+          trialOptions(paper, policy, trial),
+          cached,
+        );
+        const next = assessPrintedPage(layout, paper, policy, trial[0], labels);
+        history.push(trace(next));
+        const lines = inspectLayoutRoutes(layout);
+        if (
+          next.latinSplits < rank.latinSplits &&
+          next.wordSplits <= rank.wordSplits &&
+          (next.fits ||
+            (!rank.fits &&
+              layout.width <=
+                Math.max(best.width, svgBudget(paper.paperWidth)))) &&
+          (!missesLanes(next) || missesLanes(rank)) &&
+          lines.crossings <= ink.crossings &&
+          lines.contacts <= ink.contacts &&
+          lines.shortApproaches <= ink.shortApproaches
+        ) {
+          best = layout;
+          rank = next;
+          ink = lines;
+          selected = history.length - 1;
+        }
+      } catch (error) {
+        if (!(error instanceof PaperLayoutError)) throw error;
+      }
+    }
+  }
   function finish() {
+    keepLatinWords();
     return {
       ...best,
       printFit: {
@@ -253,7 +306,6 @@ export function fitPrintedPage(
       o.edge.size,
       o.keepWords === true,
       o.balanceBranches === true,
-      o.paperFold,
     ].join("/");
   const seen = new Set([keyOf(paper)]);
   let bestTrial: Trial | undefined;
@@ -275,9 +327,7 @@ export function fitPrintedPage(
           ? next.fits
           : missesLanes(next) !== missesLanes(rank)
             ? gainsLanes
-            : next.fits && !next.latinSplits !== !rank.latinSplits
-              ? !next.latinSplits
-              : next.score + 0.02 < rank.score;
+            : next.score + 0.02 < rank.score;
       const safeRoutes =
         !reference.fits ||
         (missesLanes(reference) && !missesLanes(next)) ||
@@ -308,15 +358,6 @@ export function fitPrintedPage(
       typePenalty(rank.bodyPt) < 0.05
     )
       break;
-  }
-  // Smaller type within the limits, then more rows, keep words in one piece.
-  // An author or host who ruled out folding keeps the single row.
-  if (rank.latinSplits && !missesLanes(rank)) {
-    consider(["minimum-type", 36, 0.78, 0]);
-    if (rank.latinSplits && paper.paperFold === undefined) {
-      consider(["whole-words", 36, 1, 1]);
-      if (rank.latinSplits) consider(["whole-words", 36, 0.78, 0]);
-    }
   }
   // Having obtained a printable low-type page, give back some of the lost
   // point size at the same line measure and padding. Bound this to one pass.

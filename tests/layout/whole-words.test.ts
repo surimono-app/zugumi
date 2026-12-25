@@ -127,3 +127,106 @@ test("菱形の問いも、枠に入る単語は途中で折らない", () => {
   expect(result.printFit?.fits).toBe(true);
   expect(geometryIssues(result)).toEqual([]);
 });
+
+const fixed = {
+  mode: "fixed",
+  ptPerPx: 0.75,
+  minBodyPt: 8,
+  minEdgePt: 7.5,
+  lockPadding: false,
+  paginateHeight: false,
+} as const;
+
+test("固定配置では、単語が切れても従来の配分を変えない", () => {
+  const labels = ["Weiterverarbeitung", "Prüfung der Seiten im Satz", "Ende"];
+  const result = arrangeForPaper(
+    chain(labels),
+    paper(330, { fitPolicy: fixed }),
+    width,
+  );
+  expect(lines(result)[0]).toEqual(["Weiterverarbeitun", "g"]);
+  expect(result.printFit?.trials).toHaveLength(1);
+});
+
+test("和文だけの図と、単語が切れていない図は、従来の候補のまま描く", () => {
+  const japanese: OfficialGraph = {
+    direction: "LR",
+    nodes: [
+      { id: "A", label: "検査", shape: "circle" },
+      { id: "B", label: "印" },
+      { id: "C", label: "準備をする" },
+      { id: "D", label: "完了" },
+      { id: "E", label: "入稿" },
+    ],
+    edges: [
+      ["A", "B", "その次の手順"],
+      ["B", "C"],
+      ["C", "D"],
+      ["D", "E"],
+    ].map(([start, end, label], i) => ({
+      id: `e${i}`,
+      start,
+      end,
+      label,
+      arrowTypeEnd: "arrow_point",
+    })),
+  };
+  const narrow = arrangeForPaper(
+    japanese,
+    paper(288, { paperHeight: 400 }),
+    width,
+  );
+  expect(lines(narrow).slice(3)).toEqual([
+    ["完", "了"],
+    ["入", "稿"],
+  ]);
+  const whole = arrangeForPaper(
+    chain(["Internationalization", "send it to print"]),
+    paper(260),
+    width,
+  );
+  expect(lines(whole)).toEqual([
+    ["Internationalization"],
+    ["send it to print"],
+  ]);
+  for (const { printFit } of [narrow, whole])
+    expect(
+      printFit?.trials.some(({ strategy }) => strategy.startsWith("whole")),
+    ).toBe(false);
+});
+
+test("単語を守るために、線の交差や接触を増やした候補を選ばない", () => {
+  const names = {
+    A: "Rechtschreibprüfung",
+    B: "is it printed?",
+    C: "Qualitätskontrolle",
+    D: "A B",
+    E: "A B",
+    F: "Entwurf",
+    G: "Proof the lines in order",
+  };
+  const links = ["AB", "BC", "BD", "BE", "DF", "AG", "CD", "EF"];
+  const result = arrangeForPaper(
+    {
+      direction: "LR",
+      nodes: Object.entries(names).map(([id, label]) => ({ id, label })),
+      edges: links.map(([start, end], i) => ({
+        id: `e${i}`,
+        start,
+        end,
+        label: i === 2 ? "In the next step" : undefined,
+        arrowTypeEnd: "arrow_point",
+      })),
+    },
+    paper(481, { paperHeight: 344 }),
+    width,
+  );
+  const fit = result.printFit;
+  expect(fit?.fits).toBe(true);
+  const usual = fit?.trials.filter(
+    ({ fits, strategy }) => fits && !strategy.startsWith("whole"),
+  );
+  expect(fit?.crossings).toBeLessThanOrEqual(
+    Math.min(...(usual ?? []).map(({ crossings }) => crossings)),
+  );
+});

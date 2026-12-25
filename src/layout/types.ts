@@ -26,6 +26,9 @@ export interface PaperLayoutOptions {
   balanceBranches?: boolean;
   /** Use spare paper for a long unbroken word while retaining each explicit width limit. */
   keepWords?: boolean;
+  /** Hold every Latin word in one piece where the page has room. Set only for
+   * the candidates tried after the usual layout has broken a word. */
+  wholeWords?: boolean;
   paperFold?: PaperFold;
   paperFoldWhen?: PaperFoldWhen;
   paperFoldStyle?: PaperFoldStyle;
@@ -193,6 +196,7 @@ export type FitStrategy =
   | "roomier"
   | "refined-type"
   | "whole-words"
+  | "whole-word-rows"
   | "balanced-branches";
 export interface FitTrial {
   strategy: FitStrategy;

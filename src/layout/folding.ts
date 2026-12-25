@@ -394,7 +394,7 @@ export function foldMeasuredGraph(
       );
     });
   const cutsWords =
-    options.paperFold === "auto" &&
+    options.wholeWords === true &&
     natural !== chart &&
     chart.nodes.some((n, i) => cutsMoreWords(n.label, natural.nodes[i]?.label));
   const useNatural =

@@ -44,8 +44,6 @@ export function fitHorizontalText(
     measured.edges,
     measured.direction,
   );
-  // Try to keep every Latin word in one piece before allowing a box so narrow
-  // that a word breaks.
   const wordLimits = new Map<string, number>(),
     limits = new Map<string, number>();
   const horizontalEdges = new Set<string>();
@@ -87,11 +85,20 @@ export function fitHorizontalText(
         return { nodes, widest, minimum, words };
       })
       .sort((a, b) => a.widest - b.widest);
-    for (const [floor, target] of [
-      ["words", wordLimits],
-      ["minimum", limits],
-    ] as const)
-      shareWidth(ranks, floor, over, target);
+    if (options.wholeWords) shareWidth(ranks, over, wordLimits);
+    // The minimum box widths alone can already exceed even a dense paper fit.
+    if (ranks.reduce((sum, r) => sum + r.widest - r.minimum, 0) < over)
+      continue;
+    let remaining = ranks.reduce((sum, r) => sum + r.widest, 0) - over - 0.001;
+    for (const [i, r] of ranks.entries()) {
+      const target = Math.max(
+        r.minimum,
+        Math.min(r.widest, remaining / (ranks.length - i)),
+      );
+      remaining -= target;
+      for (const n of r.nodes)
+        if (n.width > target + 0.001) limits.set(n.id, target);
+    }
   }
   const remeasure = measuredTextCache(measure);
   const attempted = new Set<string>();
@@ -123,10 +130,6 @@ export function fitHorizontalText(
     } catch (error) {
       if (!(error instanceof PaperLayoutError)) throw error;
     }
-  }
-  if (wordLimits.size) {
-    const targeted = tryWrap(wordLimits);
-    if (targeted) return targeted;
   }
 
   // A nested row can overflow as a whole even when its individual frames
@@ -173,9 +176,15 @@ export function fitHorizontalText(
     }
     return tryWrap(nodeWidths, edgeWidths);
   }
-  for (const step of steps) {
-    const candidate = tryStep(step, true);
-    if (candidate) return candidate;
+  // Try to keep every Latin word in one piece before allowing a box so narrow
+  // that a word breaks.
+  if (options.wholeWords) {
+    const targeted = wordLimits.size ? tryWrap(wordLimits) : undefined;
+    if (targeted) return targeted;
+    for (const step of steps) {
+      const candidate = tryStep(step, true);
+      if (candidate) return candidate;
+    }
   }
   if (limits.size) {
     const targeted = tryWrap(limits);
@@ -188,33 +197,31 @@ export function fitHorizontalText(
   return original;
 }
 
-/** Shares the missing width among the widest ranks, none below its floor. */
+/** Shares the missing width among the widest ranks, none below its words. */
 function shareWidth(
   ranks: {
     nodes: MeasuredNode[];
     widest: number;
-    minimum: number;
     words: number;
   }[],
-  floor: "minimum" | "words",
   over: number,
   limits: Map<string, number>,
 ) {
-  // The floors alone can already exceed even a dense paper fit.
-  if (ranks.reduce((sum, r) => sum + r.widest - r[floor], 0) < over) return;
+  // The words alone can already exceed even a dense paper fit.
+  if (ranks.reduce((sum, r) => sum + r.widest - r.words, 0) < over) return;
   let remaining = ranks.reduce((sum, r) => sum + r.widest, 0) - over - 0.001;
   const open = new Set(ranks);
-  // A rank whose floor is above an equal share takes its floor first.
+  // A rank whose word is above an equal share takes that width first.
   for (let settled = false; !settled; ) {
     settled = true;
     let rest = remaining,
       count = open.size;
     for (const r of open) {
       const share = Math.min(r.widest, rest / count--);
-      if (share < r[floor]) {
+      if (share < r.words) {
         open.delete(r);
-        remaining -= r[floor];
-        limit(r, r[floor]);
+        remaining -= r.words;
+        limit(r, r.words);
         settled = false;
         break;
       }
