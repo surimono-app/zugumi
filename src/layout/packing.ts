@@ -1,5 +1,6 @@
 import { balancedRanks } from "./balance";
 import type { LaneSide } from "./bypass-lanes";
+import { laneStep } from "./gutter-lanes";
 import { distributeWidth, margin, peerGap, sections } from "./hierarchy";
 import { orderByConnections } from "./rank-order";
 import { type ReturnTrack, returnTracks } from "./returns";
@@ -54,6 +55,7 @@ export function pack(
 ): Packed & {
   balanced: boolean;
   protectMarkers: boolean;
+  dividedRows: boolean;
   directions: Map<string, Direction>;
   tracks: Map<string, ReturnTrack>;
 } {
@@ -71,6 +73,7 @@ export function pack(
   );
   if (options.balanceBranches && !graph.foldRankBounds && !graph.framePortOrder)
     for (const section of parts.values()) orderByConnections(section);
+  const dividedRows = !!graph.foldRankBounds?.some((bound) => bound.ranksOnly);
   const portOrder = graph.framePortOrder;
   if (portOrder) {
     for (const row of parts.get(undefined)?.rows ?? [])
@@ -293,7 +296,12 @@ export function pack(
             frameRadii,
           ),
           2 * terminalApproach(options.strokeWidth) + approachInk,
-        ) + (across ? 0 : extraVerticalGap);
+        ) +
+        (across ? 0 : extraVerticalGap) +
+        // Half of the edges turn to either side, each in a lane of its own.
+        (dividedRows && !across
+          ? laneStep * Math.ceil((outgoing.length - 1) / 2)
+          : 0);
       return {
         packed,
         transverse,
@@ -495,5 +503,6 @@ export function pack(
     directions,
     tracks,
     protectMarkers: !!graph.protectMarkers,
+    dividedRows,
   };
 }

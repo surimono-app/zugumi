@@ -9,7 +9,7 @@ import {
 } from "./measure";
 import { diagramPorts, portSpans } from "./ports";
 import { returnTracks } from "./returns";
-import { localStrokeRadius } from "./rhythm";
+import { localStrokeRadius, passageWidth } from "./rhythm";
 import {
   cylinderCapRadius,
   hexagonWidth,
@@ -315,16 +315,14 @@ export function makeMeasuredGraph(
       ...(label ? { label } : {}),
     };
   });
-  const levels = sections(
-    raw.nodes.map((n) => ({
-      id: n.id,
-      parent: n.parentId ?? undefined,
-      isGroup: !!n.isGroup,
-      direction: n.dir,
-    })),
-    edges,
-    direction,
-  );
+  const items = raw.nodes.map((n) => ({
+    id: n.id,
+    parent: n.parentId ?? undefined,
+    isGroup: !!n.isGroup,
+    direction: n.dir,
+  }));
+  const rankBounds = raw.rankBounds;
+  const levels = sections(items, edges, direction, rankBounds);
   const directions = new Map<string, typeof direction>();
   for (const section of levels.values())
     for (const link of section.links)
@@ -348,6 +346,10 @@ export function makeMeasuredGraph(
   const naturalDecisions = new Map<string, Label>();
   for (const node of raw.nodes) {
     if (node.isGroup) continue;
+    if (node.passage) {
+      preferred.set(node.id, passageWidth(options.strokeWidth));
+      continue;
+    }
     const appearance = appearances.get(node.id);
     if (!appearance) throw new Error("ノードの意匠を取得できません。");
     const { font, paint } = appearance;
@@ -435,6 +437,19 @@ export function makeMeasuredGraph(
     );
     const rawText = node.label ?? node.id;
     const parent = node.parentId ? { parent: node.parentId } : {};
+    if (node.passage) {
+      const lineHeight = font.size * 1.24;
+      nodes.push({
+        id: node.id,
+        ...parent,
+        shape: "rect",
+        label: { lines: [], width: 0, height: 0, lineHeight, font },
+        paint,
+        width: passageWidth(options.strokeWidth),
+        height: lineHeight + 2 * options.paddingY,
+      });
+      continue;
+    }
     if (node.isGroup) {
       groups.push({
         id: node.id,
@@ -553,5 +568,11 @@ export function makeMeasuredGraph(
       wholeWordWidth: wholeWords.get(node.id),
     });
   }
-  return { direction, nodes, groups, edges };
+  return {
+    direction,
+    nodes,
+    groups,
+    edges,
+    ...(rankBounds ? { foldRankBounds: rankBounds } : {}),
+  };
 }

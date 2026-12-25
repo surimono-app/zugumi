@@ -9,6 +9,7 @@ import {
   selfIntersects,
   simplify,
 } from "./geometry";
+import { gutterLanes } from "./gutter-lanes";
 import { alignMergeRails } from "./merge-rails";
 import { distance, type Lane, possibleRoute } from "./orthogonal";
 import { diagramPorts, type Term, terminalPoints } from "./ports";
@@ -177,6 +178,7 @@ interface RoutingSpace {
   tracks: Map<string, ReturnTrack>;
   balanced?: boolean;
   protectMarkers?: boolean;
+  dividedRows?: boolean;
   sharedPorts?: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
@@ -531,6 +533,19 @@ function routeWithPorts(
     previous.add(segmentBox(...line), { line, frame: false, owner });
   }
   const placed = new Map<string, PlacedEdge>();
+  const planned = packed.dividedRows
+    ? gutterLanes(
+        edges,
+        directions,
+        nodes,
+        { starts, ends },
+        packed.tracks,
+        constraints,
+      )
+    : new Map<string, Point[]>();
+  for (const points of planned.values())
+    for (const line of segments(points))
+      previous.add(segmentBox(...line), { line, frame: false });
 
   // Lay straight and short edges first so a longer detour cannot steal their lane.
   const ordered = [...edges].sort((a, b) => {
@@ -597,11 +612,11 @@ function routeWithPorts(
       }
       return simplify([...points, to.outside, to.anchor]);
     }
-    let clean: Point[];
+    let clean = planned.get(edge.id) ?? [];
     try {
       // Returns get a protected path from the outset. Ordinary edges need
       // the extra visibility-grid coordinates only when a candidate revisits itself.
-      clean = draw(returns.size > 0);
+      if (!clean.length) clean = draw(returns.size > 0);
       let crossesItself = selfIntersects(clean);
       if (crossesItself && !returns.size) {
         clean = draw(true);
@@ -619,7 +634,7 @@ function routeWithPorts(
       throw error;
     }
 
-    for (const line of segments(clean))
+    for (const line of planned.has(edge.id) ? [] : segments(clean))
       previous.add(segmentBox(...line), { line, frame: false });
     placed.set(edge.id, {
       ...edge,

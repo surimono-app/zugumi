@@ -81,6 +81,10 @@ export function rankGutter(
 export function routeClearance(rule: number) {
   return Math.max(2.6, rule + 1);
 }
+/** The room that one shaft needs between two boxes beside each other. */
+export function passageWidth(rule: number) {
+  return 2 * routeClearance(rule) + rule;
+}
 export function terminalApproach(rule: number) {
   return printMarkerSize(rule) + 0.3;
 }
