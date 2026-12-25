@@ -3,9 +3,9 @@ import type { MermaidInstance } from "../src/engines/types";
 import { keepsNativeQuality } from "../src/native-paper";
 import {
   brokenLabelWords,
-  erNameWidth,
   journeyCellWidth,
   keepNativeWords,
+  longestWordWidth,
   type NativeWordLabels,
   nativeWordLabels,
 } from "../src/native-word-width";
@@ -93,12 +93,12 @@ test("属性のない実体の表示名だけから、ER図の最長の単語を
     ["B", "Zweite Qualitätskontrolle", 0],
     ["Druckvorstufe", "", 0],
   );
-  expect(erNameWidth(labels, 680, measure)).toBe(18 * 8 + 1);
+  expect(longestWordWidth(labels, 680, measure)).toBe(18 * 8 + 1);
 });
 
 test("紙に入らない長さの単語には、ER図の幅を合わせない", async () => {
   const labels = await entities(["A".repeat(80), "", 0], ["Print", "", 0]);
-  expect(erNameWidth(labels, 446, measure)).toBe(41);
+  expect(longestWordWidth(labels, 446, measure)).toBe(41);
 });
 
 test("ER図の単語に合わせて、Mermaidの二つの幅を広げる", async () => {
@@ -194,4 +194,38 @@ test("解析したラベルより多く描かれた文字があれば、分断�
   expect(brokenLabelWords([["InternationalOrder"], cut], labels)).toBe(
     undefined,
   );
+});
+
+const states = (...list: { label: string; shape?: string }[]) =>
+  nativeWordLabels(
+    parsed({
+      getData: () => ({
+        nodes: list.map(({ label, shape = "rect" }) => ({ label, shape })),
+      }),
+    }),
+    "stateDiagram-v2",
+    "stateDiagram-v2",
+  ) as Promise<NativeWordLabels>;
+
+test("状態図の箱は、状態名の最長の単語まで折り返し幅を広げる", async () => {
+  const labels = await states(
+    { label: "Rechtschreibprüfung" },
+    { label: "Weiterverarbeitungsabteilung", shape: "note" },
+    { label: "root_start", shape: "stateStart" },
+  );
+  expect(labels.labels).toEqual([{ text: "Rechtschreibprüfung", cells: 1 }]);
+  const config = {
+    state: { wrappingWidth: 110, padding: 7 },
+    flowchart: { wrappingWidth: 80 },
+  };
+  const font = { family: "sans", size: 12 };
+  keepNativeWords(config, labels, 680, font, measure);
+  expect(config).toEqual({
+    state: { wrappingWidth: 153, padding: 7 },
+    flowchart: { wrappingWidth: 80 },
+  });
+  // A word wider than the paper does not widen its box.
+  const narrow = { state: { wrappingWidth: 110 } };
+  keepNativeWords(narrow, labels, 150, font, measure);
+  expect(narrow.state.wrappingWidth).toBe(110);
 });

@@ -7,6 +7,7 @@ import { brokenWords, measuredTextCache, widestIntactWord } from "./measure";
 import { placeGraph } from "./place";
 import { localStrokeRadius } from "./rhythm";
 import { SpatialIndex, segmentBox } from "./spatial";
+import { hexagonWidth } from "./symbols";
 import {
   type Box,
   horizontal,
@@ -28,6 +29,12 @@ function boxWidth(
   const inset = localStrokeRadius(node.paint, paper.strokeWidth);
   const width = textWidth + 2 * (paper.paddingX + inset);
   if (node.shape === "diamond") return width * 2;
+  if (node.shape === "hexagon")
+    return hexagonWidth(
+      width,
+      node.label.lineHeight,
+      node.label.lineHeight + 2 * (paper.paddingY + inset),
+    );
   if (node.shape === "circle")
     return Math.hypot(
       width,
@@ -39,6 +46,15 @@ function boxWidth(
 /** The router can legitimately cross a distant shaft, but a crossing
  * inside another edge's arrowhead or X looks like a different junction. */
 export function crossesMarker(chart: PrintLayout, rule: number) {
+  return markerCrossings(chart, rule, 1) > 0;
+}
+
+/** How many times an edge touches the marker of another one, up to a limit. */
+export function markerCrossings(
+  chart: PrintLayout,
+  rule: number,
+  limit = Infinity,
+) {
   const markers = new SpatialIndex<{ owner: string; box: Box }>();
   for (const edge of chart.edges) {
     for (const [marker, tip, inner, inset] of [
@@ -55,20 +71,22 @@ export function crossesMarker(chart: PrintLayout, rule: number) {
       markers.add(box, { owner: edge.id, box });
     }
   }
+  let count = 0;
   for (const e of chart.edges) {
     const radius = rule * (e.stroke === "thick" ? 1 : 0.5);
-    for (const [a, b] of segments(e.points)) {
-      if (
-        markers
-          .near(expand(segmentBox(a, b), radius))
-          .some(
-            (m) => m.owner !== e.id && segmentHits(a, b, expand(m.box, radius)),
-          )
-      )
-        return true;
-    }
+    const touched = new Set<object>();
+    for (const [a, b] of segments(e.points))
+      for (const m of markers.near(expand(segmentBox(a, b), radius)))
+        if (
+          m.owner !== e.id &&
+          !touched.has(m) &&
+          segmentHits(a, b, expand(m.box, radius))
+        ) {
+          touched.add(m);
+          if (++count >= limit) return count;
+        }
   }
-  return false;
+  return count;
 }
 
 /** On overflow, turn only the transitions BETWEEN outer ranks. Each frame
@@ -94,21 +112,23 @@ export function foldConnectedFrames(
   const elective =
     !paper.paperFoldLanes &&
     (flat ? chart.width <= width : chart.height <= height);
-  // Overflow-only is the compatibility policy for connected frames. When
-  // elongated diagrams are explicitly requested, a broken identifier is a
-  // reason to compare a fold even in a short manuscript with only two frames.
-  if (
-    elective &&
-    (paper.paperFoldWhen !== "elongated" ||
-      !elongatedFlow({ ...chart, groups: [] }, paper, 2))
-  )
-    return chart;
   const labels = new Map(source.nodes.map((n) => [n.id, n.label ?? n.id]));
   const breaks = (layout: PrintLayout) =>
     layout.nodes.reduce(
       (sum, n) => sum + brokenWords(labels.get(n.id) ?? "", n.label.lines),
       0,
     );
+  // Overflow-only is the compatibility policy for connected frames. When
+  // elongated diagrams are explicitly requested, a broken identifier is a
+  // reason to compare a fold even in a short manuscript with only two frames.
+  // Another candidate compares it for any broken word.
+  if (
+    elective &&
+    !paper.foldForWords &&
+    (paper.paperFoldWhen !== "elongated" ||
+      !elongatedFlow({ ...chart, groups: [] }, paper, 2))
+  )
+    return chart;
   const originalBreaks = elective ? breaks(chart) : 0;
   if (elective && originalBreaks === 0) return chart;
   const levels = sections(
@@ -197,7 +217,9 @@ export function foldConnectedFrames(
       if (
         elective &&
         (breaks(result) >= originalBreaks ||
-          foldScore(result, ranks.length, paper) >= foldScore(chart, 1, paper))
+          (!paper.foldForWords &&
+            foldScore(result, ranks.length, paper) >=
+              foldScore(chart, 1, paper)))
       )
         return;
       const quality = routingQuality(result.edges);

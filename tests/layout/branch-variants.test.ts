@@ -91,6 +91,7 @@ for (const direction of ["TB", "BT"] as const)
     "subroutine",
     "circle",
     "diam",
+    "hexagon",
   ])
     test(`${direction} ${shape} の接続点も同じ軸に揃える`, () => {
       const source = graph(shape, direction);

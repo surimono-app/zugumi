@@ -1,5 +1,7 @@
+import { markerCrossings } from "./connected-frames";
 import { sections, svgBudget } from "./hierarchy";
 import { measuredTextCache } from "./measure";
+import { divideRows, joinPassages } from "./peer-rows";
 import { assessPrintedPage, typePenalty } from "./print-assessment";
 import {
   type FitAssessment,
@@ -46,10 +48,17 @@ function trialOptions(
   return {
     ...paper,
     lineEm,
-    ...(strategy === "whole-words" || strategy === "whole-word-rows"
+    ...(strategy === "whole-words" ||
+    strategy === "whole-word-rows" ||
+    strategy === "whole-word-frames" ||
+    strategy === "peer-rows"
       ? { wholeWords: true, keepWords: true }
       : {}),
+    ...(strategy === "whole-word-frames"
+      ? { foldForWords: true, paperFold: paper.paperFold ?? ("auto" as const) }
+      : {}),
     ...(strategy === "whole-word-rows" ? { paperFold: "auto" as const } : {}),
+    ...(strategy === "peer-rows" ? { paperFold: "off" as const } : {}),
     // This candidate improves the routes of an already printable straight
     // layout. Reflow into new lanes is assessed by the separate fold policy.
     ...(strategy === "balanced-branches"
@@ -146,19 +155,44 @@ export function fitPrintedPage(
       ["whole-words", 36, 0.78, 0],
       ["whole-word-rows", 36, 1, 1],
       ["whole-word-rows", 36, 0.78, 0],
+      ["whole-word-frames", 22, 1, 1],
+      ["whole-word-frames", 36, 0.78, 0],
+      ["peer-rows", 22, 1, 1],
+      ["peer-rows", 36, 0.78, 0],
     ];
+    const frames = data.nodes.filter((node) => node.isGroup).length;
     for (const trial of trials) {
       if (!rank.latinSplits) return;
+      const rearranges =
+        trial[0] === "whole-word-frames" || trial[0] === "peer-rows";
+      // Folding on overflow alone leaves a chart that fits in its rows.
+      if (rearranges && paper.paperFoldWhen === "overflow" && rank.fits)
+        continue;
       // With automatic folding every candidate above already compared rows.
       if (trial[0] === "whole-word-rows" && paper.paperFold !== undefined)
-        return;
+        continue;
+      if (
+        trial[0] === "peer-rows" &&
+        (paper.paperFoldLanes !== undefined ||
+          (paper.paperFold !== undefined && paper.paperFold !== "auto"))
+      )
+        continue;
+      if (
+        trial[0] === "whole-word-frames" &&
+        (frames < 2 || paper.paperFold === "off")
+      )
+        continue;
       candidates++;
       try {
-        const layout = compose(
-          data,
-          trialOptions(paper, policy, trial),
-          cached,
-        );
+        const options = trialOptions(paper, policy, trial);
+        const divided =
+          trial[0] === "peer-rows"
+            ? divideRows(data, options, cached)
+            : undefined;
+        if (trial[0] === "peer-rows" && !divided) continue;
+        const layout = divided
+          ? joinPassages(compose(divided, options, cached), data)
+          : compose(data, options, cached);
         const next = assessPrintedPage(layout, paper, policy, trial[0], labels);
         history.push(trace(next));
         if (
@@ -171,7 +205,11 @@ export function fitPrintedPage(
           (!missesLanes(next) || missesLanes(rank)) &&
           next.crossings <= rank.crossings &&
           next.contacts <= rank.contacts &&
-          next.shortApproaches <= rank.shortApproaches
+          next.shortApproaches <= rank.shortApproaches &&
+          // A shaft at the arrowhead of another edge reads as its end.
+          (!rearranges ||
+            markerCrossings(layout, paper.strokeWidth) <=
+              markerCrossings(best, paper.strokeWidth))
         ) {
           best = layout;
           rank = next;

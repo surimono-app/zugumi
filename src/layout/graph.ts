@@ -9,8 +9,12 @@ import {
 } from "./measure";
 import { diagramPorts, portSpans } from "./ports";
 import { returnTracks } from "./returns";
-import { localStrokeRadius } from "./rhythm";
-import { cylinderCapRadius, subroutineRailInset } from "./symbols";
+import { localStrokeRadius, passageWidth } from "./rhythm";
+import {
+  cylinderCapRadius,
+  hexagonWidth,
+  subroutineRailInset,
+} from "./symbols";
 import {
   directionOf,
   type Label,
@@ -42,6 +46,9 @@ const shapes: Record<string, Shape> = {
   circle: "circle",
   cylinder: "cylinder",
   subroutine: "subroutine",
+  hexagon: "hexagon",
+  hex: "hexagon",
+  prepare: "hexagon",
 };
 function shapeOf(node: OfficialNode): Shape {
   const name = node.shape ?? "rect";
@@ -308,16 +315,14 @@ export function makeMeasuredGraph(
       ...(label ? { label } : {}),
     };
   });
-  const levels = sections(
-    raw.nodes.map((n) => ({
-      id: n.id,
-      parent: n.parentId ?? undefined,
-      isGroup: !!n.isGroup,
-      direction: n.dir,
-    })),
-    edges,
-    direction,
-  );
+  const items = raw.nodes.map((n) => ({
+    id: n.id,
+    parent: n.parentId ?? undefined,
+    isGroup: !!n.isGroup,
+    direction: n.dir,
+  }));
+  const rankBounds = raw.rankBounds;
+  const levels = sections(items, edges, direction, rankBounds);
   const directions = new Map<string, typeof direction>();
   for (const section of levels.values())
     for (const link of section.links)
@@ -341,6 +346,10 @@ export function makeMeasuredGraph(
   const naturalDecisions = new Map<string, Label>();
   for (const node of raw.nodes) {
     if (node.isGroup) continue;
+    if (node.passage) {
+      preferred.set(node.id, passageWidth(options.strokeWidth));
+      continue;
+    }
     const appearance = appearances.get(node.id);
     if (!appearance) throw new Error("ノードの意匠を取得できません。");
     const { font, paint } = appearance;
@@ -369,7 +378,9 @@ export function makeMeasuredGraph(
           ? Math.hypot(full, height)
           : shape === "stadium"
             ? stadiumWidth(full, textHeight, height, inset)
-            : full * (shape === "diamond" ? diamond : 1);
+            : shape === "hexagon"
+              ? hexagonWidth(full, textHeight, height)
+              : full * (shape === "diamond" ? diamond : 1);
       return (
         Math.max(natural, font.size * 2.8, portSizes.get(node.id)?.x ?? 0) +
         0.001
@@ -384,12 +395,19 @@ export function makeMeasuredGraph(
     const space = label.lines.some((line) => / /u.test(line.trim()))
       ? measure(" ", font)
       : 0;
+    // The sides of a hexagon slant farther beside several rows.
+    const { height } =
+      shape === "hexagon"
+        ? labelAt(
+            `nodes.${node.id}.label`,
+            node.label ?? node.id,
+            font,
+            longest + space + 0.001,
+          )
+        : { height: label.lineHeight };
     wholeWords.set(
       node.id,
-      Math.min(
-        natural,
-        widthAround(longest + space, label.lineHeight, wholeWordDiamond),
-      ),
+      Math.min(natural, widthAround(longest + space, height, wholeWordDiamond)),
     );
   }
   const available = distributeWidth(
@@ -419,6 +437,19 @@ export function makeMeasuredGraph(
     );
     const rawText = node.label ?? node.id;
     const parent = node.parentId ? { parent: node.parentId } : {};
+    if (node.passage) {
+      const lineHeight = font.size * 1.24;
+      nodes.push({
+        id: node.id,
+        ...parent,
+        shape: "rect",
+        label: { lines: [], width: 0, height: 0, lineHeight, font },
+        paint,
+        width: passageWidth(options.strokeWidth),
+        height: lineHeight + 2 * options.paddingY,
+      });
+      continue;
+    }
     if (node.isGroup) {
       groups.push({
         id: node.id,
@@ -467,6 +498,23 @@ export function makeMeasuredGraph(
       ),
       labelBudget,
     );
+    if (shape === "hexagon") {
+      // The slanted sides take their width from the text, by its height.
+      const needed = () =>
+        hexagonWidth(
+          label.width + insetX * 2,
+          label.height,
+          label.height + insetY * 2,
+        );
+      let limit = labelBudget;
+      for (let i = 0; i < 4 && needed() > width && limit > font.size; i++) {
+        limit = Math.max(
+          font.size,
+          Math.min(limit, label.width) - (needed() - width),
+        );
+        label = labelAt(`nodes.${node.id}.label`, rawText, font, limit);
+      }
+    }
     const widthWithPadding = label.width + insetX * 2,
       heightWithPadding = label.height + insetY * 2;
     let nodeWidth =
@@ -507,6 +555,8 @@ export function makeMeasuredGraph(
     }
     if (shape === "stadium")
       w = Math.max(w, stadiumWidth(widthWithPadding, label.height, h, inset));
+    if (shape === "hexagon")
+      w = Math.max(w, hexagonWidth(widthWithPadding, label.height, h));
     nodes.push({
       id: node.id,
       ...parent,
@@ -518,5 +568,11 @@ export function makeMeasuredGraph(
       wholeWordWidth: wholeWords.get(node.id),
     });
   }
-  return { direction, nodes, groups, edges };
+  return {
+    direction,
+    nodes,
+    groups,
+    edges,
+    ...(rankBounds ? { foldRankBounds: rankBounds } : {}),
+  };
 }

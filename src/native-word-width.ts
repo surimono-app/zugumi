@@ -12,6 +12,8 @@ export interface NativeWordLabels {
   /** Journey cells side by side. */
   tasks: number;
   actors: string[];
+  /** The labels belong to state boxes, whose width has a setting of its own. */
+  states?: true;
 }
 type Measure = (text: string) => number;
 
@@ -29,7 +31,7 @@ const field = (value: unknown, key: string): unknown =>
     : undefined;
 
 /** Read the labels whose boxes Mermaid sizes without regard to a long word:
- * journey cells and entities without attributes. Anything that the parser
+ * journey cells, entities without attributes and plain states. Anything that the parser
  * does not report in the known form leaves the usual drawing alone. */
 export async function nativeWordLabels(
   api: MermaidInstance,
@@ -50,6 +52,17 @@ export async function nativeWordLabels(
       if (!attributes.length) labels.push({ text, cells: 1 });
     }
     return { labels, tasks: 0, actors: [] };
+  }
+  if (type.startsWith("stateDiagram")) {
+    const nodes = field(call(db, "getData"), "nodes");
+    if (!Array.isArray(nodes)) return;
+    for (const node of nodes) {
+      const text = field(node, "label");
+      if (field(node, "shape") !== "rect" || field(node, "isGroup")) continue;
+      if (typeof text !== "string") return;
+      labels.push({ text, cells: 1 });
+    }
+    return { labels, tasks: 0, actors: [], states: true };
   }
   const tasks = call(db, "getTasks");
   if (!Array.isArray(tasks)) return;
@@ -128,7 +141,7 @@ export function brokenLabelWords(
   return broken;
 }
 
-/** The lines of every journey cell and bare entity: the innermost spans of its
+/** The lines of every journey cell, state and bare entity: the innermost spans of its
  * text, or the text itself. A title or a legend can repeat a label. */
 export function drawnLines(svg: Element) {
   const cells = [...svg.querySelectorAll("text")].filter((text) => {
@@ -172,8 +185,8 @@ export function journeyCellWidth(
   return Math.max(cell.width, ...needed.filter((width) => width <= available));
 }
 
-/** The longest entity name word that fits the paper. */
-export function erNameWidth(
+/** The longest word of an entity name or a state that fits the paper. */
+export function longestWordWidth(
   { labels }: NativeWordLabels,
   paperWidthPx: number,
   measure: Measure,
@@ -195,7 +208,17 @@ export function keepNativeWords(
   const text = (size: number) => (value: string) =>
     measure(value, { family: font.family, size } as PrintFont);
   if (!labels.tasks) {
-    const width = erNameWidth(labels, paperWidthPx, text(font.size));
+    const width = longestWordWidth(labels, paperWidthPx, text(font.size));
+    if (labels.states) {
+      const state = Reflect.get(config, "state");
+      Object.assign(config, {
+        state: {
+          ...state,
+          wrappingWidth: Math.max(state?.wrappingWidth ?? 120, width),
+        },
+      });
+      return;
+    }
     // A name that Mermaid estimates below the least entity width wraps there.
     // Every other name wraps at the width that Mermaid shares with flowcharts.
     const flowchart = Reflect.get(config, "flowchart");

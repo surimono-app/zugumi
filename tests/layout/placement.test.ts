@@ -69,7 +69,7 @@ describe("公式解析結果から紙面への配置", () => {
   );
   test("意味のある未対応形状やリンクを診断し、部分図を返さない", () => {
     for (const node of [
-      { shape: "hexagon" },
+      { shape: "trapezoid" },
       { link: "https://example.invalid/" },
       { label: "<b>分類</b>" },
     ]) {

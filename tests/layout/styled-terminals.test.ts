@@ -10,6 +10,7 @@ for (const direction of ["TB", "BT", "LR", "RL"] as const) {
     "stadium",
     "circle",
     "diamond",
+    "hexagon",
   ] as const) {
     test(`${direction} / ${shape} の太い輪郭で両端の記号と進入距離が見える`, () => {
       const input = {

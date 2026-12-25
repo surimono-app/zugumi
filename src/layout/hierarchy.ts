@@ -16,6 +16,7 @@ export interface Link {
   end: string;
   id: string;
   minLength: number;
+  ranksOnly?: true;
 }
 export interface Section {
   id?: string;
@@ -211,6 +212,7 @@ function rankRows(ids: string[], links: Link[]): string[][] {
     const order = row
       .map((id, i) => {
         const incoming = (parents.get(id) ?? []).flatMap((e) => {
+          if (e.ranksOnly) return [];
           const x = coordinate.get(e.start);
           return x === undefined ? [] : [x];
         });

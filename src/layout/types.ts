@@ -29,6 +29,8 @@ export interface PaperLayoutOptions {
   /** Hold every Latin word in one piece where the page has room. Set only for
    * the candidates tried after the usual layout has broken a word. */
   wholeWords?: boolean;
+  /** Stack fitting connected frames if one of their words is broken. */
+  foldForWords?: boolean;
   paperFold?: PaperFold;
   paperFoldWhen?: PaperFoldWhen;
   paperFoldStyle?: PaperFoldStyle;
@@ -62,7 +64,8 @@ export type Shape =
   | "stadium"
   | "circle"
   | "cylinder"
-  | "subroutine";
+  | "subroutine"
+  | "hexagon";
 export type Marker = "none" | "arrow_point" | "arrow_circle" | "arrow_cross";
 
 export interface OfficialNode {
@@ -80,6 +83,8 @@ export interface OfficialNode {
   tooltip?: string | null;
   img?: string | null;
   icon?: string | null;
+  /** Room for one edge between the boxes of a divided row; never drawn. */
+  passage?: true;
 }
 export interface OfficialEdge {
   id: string;
@@ -97,11 +102,21 @@ export interface OfficialEdge {
   animate?: boolean;
   minlen?: number;
 }
+export interface RankBound {
+  id: string;
+  start: string;
+  end: string;
+  minLength: number;
+  /** Leaves the order within the ranks to the edges. */
+  ranksOnly?: true;
+}
 export interface OfficialGraph {
   nodes: OfficialNode[];
   edges: OfficialEdge[];
   direction?: string;
   diagramId?: string;
+  /** Ranks without an edge between them, for the rows of a divided one. */
+  rankBounds?: RankBound[];
 }
 export interface Box {
   x: number;
@@ -159,13 +174,9 @@ export interface MeasuredGraph {
   framePortOrder?: ReadonlyMap<string, number>;
   /** Keep other shafts away from printed markers on a crowded frame-fold retry. */
   protectMarkers?: boolean;
-  /** Optional ordering constraints for a compact revision-loop trial; never draw these as edges. */
-  foldRankBounds?: {
-    id: string;
-    start: string;
-    end: string;
-    minLength: number;
-  }[];
+  /** Optional ordering constraints for a compact revision-loop trial or for
+   * the rows of a divided one; never draw these as edges. */
+  foldRankBounds?: RankBound[];
   direction: Direction;
   nodes: MeasuredNode[];
   groups: MeasuredGroup[];
@@ -197,6 +208,8 @@ export type FitStrategy =
   | "refined-type"
   | "whole-words"
   | "whole-word-rows"
+  | "whole-word-frames"
+  | "peer-rows"
   | "balanced-branches";
 export interface FitTrial {
   strategy: FitStrategy;

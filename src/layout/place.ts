@@ -105,7 +105,11 @@ function placeWithLanes(graph: MeasuredGraph, options: PaperLayoutOptions) {
   const tipRoom = Math.max(7, printMarkerSize(options.strokeWidth) + 1.5);
   let quality = routingQuality(original.edges, tipRoom);
   if (!quality.crossings && !quality.contacts) return original;
-  const plan = bypassLanes(graph, quality.crowded);
+  // The edges of a divided row already pass through room of their own.
+  const divided = graph.foldRankBounds?.some((bound) => bound.ranksOnly);
+  const plan = divided
+    ? new Map<string, LaneSide>()
+    : bypassLanes(graph, quality.crowded);
   const opposite = new Map<string, LaneSide>(
     [...plan].map(([id, side]) => [id, side === "near" ? "far" : "near"]),
   );
@@ -133,6 +137,7 @@ function placeWithLanes(graph: MeasuredGraph, options: PaperLayoutOptions) {
   const major = flat ? "width" : "height",
     minor = flat ? "height" : "width";
   if (
+    !divided &&
     quality.crossings >= 2 &&
     graph.edges.length <= 24 &&
     original[major] >= 0.94 * (flat ? width : height) &&
