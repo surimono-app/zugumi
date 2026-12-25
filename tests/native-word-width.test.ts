@@ -157,3 +157,31 @@ test("ほかの文に同じ単語があっても、枠の中で切れた単語�
   expect(brokenLabelWords([["Weiterverarbeitung"], cut], labels)).toBe(1);
   expect(brokenLabelWords([["印刷"], ["の確認"]], labels)).toBe(0);
 });
+
+test("空白だけが違う名前は、空白の見える行から区別して数える", () => {
+  const labels = [
+    { text: "InternationalOrder", cells: 1 },
+    { text: "Start", cells: 2 },
+    { text: "International Order", cells: 1 },
+  ];
+  const narrow = [
+    ["International", "Order"],
+    ["Start"],
+    ["International", " Order"],
+  ];
+  const wide = [["InternationalOrder"], ["Start"], ["International", "Order"]];
+  for (const order of [labels, labels.toReversed()]) {
+    expect(brokenLabelWords(narrow, order)).toBe(1);
+    expect(brokenLabelWords(wide, order)).toBe(0);
+    // Neither row shows its space, so the drawing cannot be judged.
+    expect(
+      brokenLabelWords(
+        [
+          ["International", "Order"],
+          ["International", "Order"],
+        ],
+        order,
+      ),
+    ).toBeUndefined();
+  }
+});

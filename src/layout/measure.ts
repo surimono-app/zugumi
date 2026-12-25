@@ -8,7 +8,8 @@ import {
 const opening = /[（〔［｛〈《「『【〖〘〚‘“([{]$/u;
 const closing =
   /^[、。，．・：；？！ー々ヽヾゝゞ）〕］｝〉》」』】〗〙〛’”％‰℃!?.,:;%)\]}]/u;
-const word = /^[\p{Script=Latin}\p{N}_]\p{M}*$/u;
+const word = /^[\p{Script=Latin}\p{N}_]$/u;
+const markedWord = /^[\p{Script=Latin}\p{N}_]\p{M}*$/u;
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
 const wordSegmenter = new Intl.Segmenter("ja", { granularity: "word" });
@@ -31,10 +32,17 @@ function japaneseWordCuts(text: string) {
   return cuts;
 }
 
+/** Letters composed from combining marks join a word only in the candidates
+ * that keep Latin words whole. Other layouts retain their established breaks. */
+function joinsWord(left: string, right: string, wholeWords: boolean) {
+  const letter = wholeWords ? markedWord : word;
+  return letter.test(left) && letter.test(right);
+}
+
 /** Offsets eligible for automatic breaks in a short decision label. Preserve
  * graphemes, punctuation pairs and Latin words; use the word segmenter only
  * to rank otherwise legal Japanese breaks. The first and final cuts are free. */
-export function decisionBreaks(text: string) {
+export function decisionBreaks(text: string, wholeWords = false) {
   const characters = Array.from(
     segmenter.segment(text),
     (part) => part.segment,
@@ -52,7 +60,7 @@ export function decisionBreaks(text: string) {
     if (
       opening.test(left) ||
       closing.test(right) ||
-      (word.test(left) && word.test(right))
+      joinsWord(left, right, wholeWords)
     )
       continue;
     const penalty =
@@ -70,6 +78,7 @@ function balancePair(
   maxWidth: number,
   measure: (s: string) => number,
   keepWords = false,
+  wholeWords = false,
 ): string[] {
   if (
     lines.length !== 2 ||
@@ -91,7 +100,7 @@ function balancePair(
     if (
       opening.test(chars[i - 1]) ||
       closing.test(chars[i]) ||
-      (word.test(chars[i - 1]) && word.test(chars[i]))
+      joinsWord(chars[i - 1], chars[i], wholeWords)
     )
       continue;
     const before = chars.slice(0, i).join(""),
@@ -128,9 +137,10 @@ function balanceWrappedLines(
   maxWidth: number,
   measure: (s: string) => number,
   keepWords = false,
+  wholeWords = false,
 ): string[] {
   if (lines.length <= 2)
-    return balancePair(chars, lines, maxWidth, measure, keepWords);
+    return balancePair(chars, lines, maxWidth, measure, keepWords, wholeWords);
   if (lines.length > 8 || chars.length > 180) return lines;
   const result = [...lines];
   for (let index = result.length - 2; index >= 0; index--) {
@@ -145,6 +155,7 @@ function balanceWrappedLines(
       maxWidth,
       measure,
       keepWords,
+      wholeWords,
     );
     result[index] = balanced[0];
     result[index + 1] = balanced[1];
@@ -228,6 +239,7 @@ export function breakLabel(
   maxWidth: number,
   measure: (text: string) => number,
   keepWords = false,
+  wholeWords = false,
 ): string[] {
   if (!Number.isFinite(maxWidth) || maxWidth <= 0)
     throw new PaperLayoutError(
@@ -279,8 +291,7 @@ export function breakLabel(
           (opening.test(chars[opportunity - 1]) ||
             closing.test(chars[opportunity]) ||
             japaneseCuts?.has(offsets[opportunity]) ||
-            (word.test(chars[opportunity - 1]) &&
-              word.test(chars[opportunity])))
+            joinsWord(chars[opportunity - 1], chars[opportunity], wholeWords))
         )
           opportunity--;
         if (opportunity > start) end = opportunity;
@@ -301,7 +312,14 @@ export function breakLabel(
       start = end;
     }
     lines.push(
-      ...balanceWrappedLines(chars, wrapped, maxWidth, measure, keepWords),
+      ...balanceWrappedLines(
+        chars,
+        wrapped,
+        maxWidth,
+        measure,
+        keepWords,
+        wholeWords,
+      ),
     );
   }
   return lines;
@@ -422,12 +440,14 @@ export function measureLabel(
   maxWidth: number,
   measure: TextMeasure,
   keepWords = false,
+  wholeWords = false,
 ): Label {
   const lines = breakLabel(
     raw,
     maxWidth,
     (text) => measure(text, font),
     keepWords,
+    wholeWords,
   );
   const width = lines.reduce(
     (widest, line) => Math.max(widest, measure(line, font)),

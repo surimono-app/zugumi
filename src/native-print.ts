@@ -25,7 +25,7 @@ import { canUseStockPrintPaper, stockTheme } from "./native-stock-a5-paint";
 import { nativeThemeDifferences } from "./native-theme";
 import type { NativeCandidateTrial } from "./native-trials";
 import { checkOutput, prepareOutput } from "./output";
-import type { PaperInput } from "./paper";
+import { cssPxToPt, type PaperInput } from "./paper";
 import { settings } from "./request";
 import {
   drawStandardDiagram,
@@ -76,7 +76,7 @@ export interface NativeLayout {
 }
 
 function fitDrawing(
-  native: SuccessfulNative,
+  native: Pick<SuccessfulNative, "svg" | "viewBox">,
   paper: PaperInput,
   theme: ResolvedTheme,
   minBodyPt: number,
@@ -110,6 +110,18 @@ function fitDrawing(
   )
     return 1;
   return Math.min(1, Math.max(target, floor));
+}
+
+/** How far the drawing leaves the paper at the scale that it may be given. */
+function fittedOverflowPt(...drawing: Parameters<typeof fitDrawing>) {
+  const [native, paper, , , preserveHeight] = drawing;
+  const scale = fitDrawing(...drawing) * paper.plannedScale;
+  const [, , width, height] = native.viewBox.map(cssPxToPt);
+  return Math.max(
+    0,
+    width * scale - paper.widthPt,
+    preserveHeight ? 0 : height * scale - paper.heightPt,
+  );
 }
 
 /** Typeset the scale inside the SVG. The established host contract defines the
@@ -383,6 +395,14 @@ async function renderNativePrint(
       portableGanttMilestones,
       allowErStartBend,
       requirementFields,
+      (drawing) =>
+        fittedOverflowPt(
+          drawing,
+          paper,
+          theme,
+          options.minFontSizePt ?? 8,
+          options.allowVerticalPagination === true,
+        ),
     );
     if (!native.ok) return fail(native.diagnostics);
     const coverage = await abortable(

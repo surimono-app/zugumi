@@ -434,6 +434,12 @@ export async function drawStandardDiagram(
   portableGanttMilestones = false,
   allowErStartBend = false,
   requirementFields: RequirementFields | null = null,
+  overflowPt: (
+    drawing: Pick<
+      Extract<StandardDiagramResult, { ok: true }>,
+      "svg" | "viewBox"
+    >,
+  ) => number = () => 0,
 ): Promise<StandardDiagramResult> {
   try {
     const signal = request?.signal;
@@ -2318,7 +2324,8 @@ export async function drawStandardDiagram(
                 considered++;
                 const candidate = await draw(dense, ...rest);
                 if (
-                  broken(candidate) < before &&
+                  (broken(candidate) ?? before) < before &&
+                  overflowPt(candidate) <= overflowPt(drawing) + 0.01 &&
                   keepsNativeQuality(drawing, candidate, minFontSizePt ?? 8)
                 ) {
                   drawing = candidate;

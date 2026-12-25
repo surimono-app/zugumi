@@ -49,7 +49,7 @@ export function fitDecision(
     ? available
     : Math.max(available, standard.width);
   if (source.length > 192) return standard;
-  const cuts = decisionBreaks(source);
+  const cuts = decisionBreaks(source, wholeWords);
   if (cuts.length < (cutsWord ? 2 : 3)) return standard;
   const last = cuts.length - 1;
   const chord = cutsWord ? width / wholeWordDiamond + 0.001 : width;

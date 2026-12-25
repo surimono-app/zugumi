@@ -1,4 +1,3 @@
-import { inspectLayoutRoutes } from "./fold-policy";
 import { sections, svgBudget } from "./hierarchy";
 import { measuredTextCache } from "./measure";
 import { assessPrintedPage, typePenalty } from "./print-assessment";
@@ -138,7 +137,12 @@ export function fitPrintedPage(
    * host decided on the rows. No candidate may tangle the lines instead. */
   function keepLatinWords() {
     if (policy.mode === "fixed") return;
-    let ink = inspectLayoutRoutes(best);
+    const width = svgBudget(paper.paperWidth),
+      height = svgBudget(paper.paperHeight);
+    const pages = (layout: PrintLayout) => Math.ceil(layout.height / height);
+    const decidedRows =
+      paper.paperFold !== undefined &&
+      (paper.paperFold !== "auto" || paper.paperFoldLanes !== undefined);
     const trials: Trial[] = [
       ["whole-words", 22, 1, 1],
       ["whole-words", 22, 0.88, 0.94],
@@ -148,8 +152,7 @@ export function fitPrintedPage(
     ];
     for (const trial of trials) {
       if (!rank.latinSplits) return;
-      if (trial[0] === "whole-word-rows" && paper.paperFold !== undefined)
-        return;
+      if (trial[0] === "whole-word-rows" && decidedRows) return;
       candidates++;
       try {
         const layout = compose(
@@ -159,22 +162,20 @@ export function fitPrintedPage(
         );
         const next = assessPrintedPage(layout, paper, policy, trial[0], labels);
         history.push(trace(next));
-        const lines = inspectLayoutRoutes(layout);
         if (
           next.latinSplits < rank.latinSplits &&
           next.wordSplits <= rank.wordSplits &&
           (next.fits ||
             (!rank.fits &&
-              layout.width <=
-                Math.max(best.width, svgBudget(paper.paperWidth)))) &&
+              layout.width <= Math.max(best.width, width) &&
+              pages(layout) <= pages(best))) &&
           (!missesLanes(next) || missesLanes(rank)) &&
-          lines.crossings <= ink.crossings &&
-          lines.contacts <= ink.contacts &&
-          lines.shortApproaches <= ink.shortApproaches
+          next.crossings <= rank.crossings &&
+          next.contacts <= rank.contacts &&
+          next.shortApproaches <= rank.shortApproaches
         ) {
           best = layout;
           rank = next;
-          ink = lines;
           selected = history.length - 1;
         }
       } catch (error) {

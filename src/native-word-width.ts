@@ -74,17 +74,50 @@ export async function nativeWordLabels(
 
 const compact = (text: string) => text.replace(/\s+/gu, "");
 
-/** Words that a drawn label spreads over several lines. Each entry holds the
- * lines of one text element; other texts never stand in for a label. */
+/** Which label each text element shows. Labels that differ only in their
+ * spaces share a key: a wrapped line can lose its space, so such a drawing is
+ * settled by the elements that show theirs, or not at all. */
+function drawnLabels(
+  drawn: readonly string[][],
+  labels: readonly NativeWordLabel[],
+) {
+  const wanted = new Map<string, string[]>();
+  for (const { text } of labels) {
+    const key = compact(text);
+    wanted.set(key, [...(wanted.get(key) ?? []), text]);
+  }
+  const found: { text: string; lines: string[] }[] = [];
+  const open: { rest: string[]; lines: string[] }[] = [];
+  for (const lines of drawn) {
+    const shown = lines.join(""),
+      rest = wanted.get(compact(shown));
+    if (!rest) continue;
+    const certain = lines.length === 1 || shown !== compact(shown);
+    if (rest.every((text) => text === rest[0]))
+      found.push({ text: rest[0], lines });
+    else if (certain && rest.includes(shown)) {
+      rest.splice(rest.indexOf(shown), 1);
+      found.push({ text: shown, lines });
+    } else open.push({ rest, lines });
+  }
+  for (const { rest, lines } of open) {
+    if (!rest.length || rest.some((text) => text !== rest[0])) return;
+    found.push({ text: rest[0], lines });
+  }
+  return found;
+}
+
+/** Words that a drawn label spreads over several lines, or undefined if the
+ * drawing does not tell which label is which. Each entry holds the lines of
+ * one text element; other texts never stand in for a label. */
 export function brokenLabelWords(
   drawn: readonly string[][],
   labels: readonly NativeWordLabel[],
 ) {
-  const wanted = new Map(labels.map(({ text }) => [compact(text), text]));
   let broken = 0;
-  for (const lines of drawn) {
-    const text = wanted.get(compact(lines.join("")));
-    if (text === undefined) continue;
+  const found = drawnLabels(drawn, labels);
+  if (!found) return;
+  for (const { text, lines } of found) {
     const whole = lines.flatMap(words);
     for (const word of words(text)) {
       const at = whole.indexOf(word);

@@ -217,7 +217,14 @@ export function makeMeasuredGraph(
         const intact = wordWidth(explicitLines(raw), font, measure);
         maxWidth = Math.max(maxWidth, Math.min(spareWidth, intact + 0.001));
       }
-      return measureLabel(raw, font, maxWidth, measure, options.keepWords);
+      return measureLabel(
+        raw,
+        font,
+        maxWidth,
+        measure,
+        options.keepWords,
+        options.wholeWords,
+      );
     } catch (error) {
       if (error instanceof PaperLayoutError)
         throw new PaperLayoutError(error.code, path, error.message);

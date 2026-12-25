@@ -230,3 +230,91 @@ test("単語を守るために、線の交差や接触を増やした候補を�
     Math.min(...(usual ?? []).map(({ crossings }) => crossings)),
   );
 });
+
+test("固定配置では、合成済みの字も結合文字も従来の位置で折る", () => {
+  const marks = (text: string, font: { size: number }) =>
+    width(text.replace(/\p{M}/gu, ""), font);
+  const fixed = {
+    paperHeight: 50,
+    fitPolicy: { ...paper(98).fitPolicy, mode: "fixed" },
+  } as Partial<PaperLayoutOptions>;
+  const label = "Le de\u0301partement";
+  expect(
+    lines(arrangeForPaper(chain([label]), paper(98, fixed), marks)),
+  ).toEqual([["Le de\u0301", "partement"]]);
+  // The composed letter has always belonged to its word.
+  expect(
+    lines(
+      arrangeForPaper(chain([label.normalize("NFC")]), paper(98, fixed), marks),
+    ),
+  ).toEqual([["Le ", "départemen", "t"]]);
+});
+
+test("結合文字を含む単語も、切れたときは幅を渡して守る", () => {
+  const marks = (text: string, font: { size: number }) =>
+    width(text.replace(/\p{M}/gu, ""), font);
+  const labels = ["Approbation", "Le département", "Qualité générale", "Fin"];
+  for (const form of ["NFC", "NFD"]) {
+    const result = arrangeForPaper(
+      chain(labels.map((label) => label.normalize(form))),
+      paper(300),
+      marks,
+    );
+    expect(result.printFit?.latinSplits).toBe(0);
+  }
+});
+
+test("自動の折り返しでも、単語が切れる図は段を増やして守る", () => {
+  for (const style of [undefined, "snake"] as const) {
+    const result = arrangeForPaper(
+      chain(german),
+      paper(460, { paperFold: "auto", paperFoldStyle: style }),
+      width,
+    );
+    expect(result.printFit?.latinSplits).toBe(0);
+    expect(result.fold?.lanes).toBeGreaterThan(1);
+    if (style) expect(result.fold?.style).toBe(style);
+    expect(geometryIssues(result)).toEqual([]);
+  }
+  const asked = arrangeForPaper(
+    chain(german),
+    paper(460, { paperFold: "auto", paperFoldLanes: 2 }),
+    width,
+  );
+  expect(asked.fold?.lanes).toBe(2);
+});
+
+test("縦に分割する図は、単語を守るために用紙の枚数を増やさない", () => {
+  const graph: OfficialGraph = {
+    ...chain(
+      [
+        "Entwurf",
+        "Auslieferung",
+        "Review these pages now",
+        "Auslieferung",
+        "Rechtschreibprüfung",
+      ],
+      "TB",
+    ),
+    edges: [
+      ["n0", "n1"],
+      ["n1", "n2"],
+      ["n0", "n3"],
+      ["n0", "n4"],
+    ].map(([start, end], i) => ({
+      id: `e${i}`,
+      start,
+      end,
+      arrowTypeEnd: "arrow_point",
+    })),
+  };
+  graph.nodes[1].shape = "diamond";
+  const options = (mode: "auto" | "fixed") =>
+    paper(354, {
+      paperHeight: 70,
+      fitPolicy: { ...paper(354).fitPolicy, mode, paginateHeight: true },
+    });
+  const pages = (mode: "auto" | "fixed") =>
+    Math.ceil(arrangeForPaper(graph, options(mode), width).height / 70);
+  expect(pages("auto")).toBeLessThanOrEqual(pages("fixed"));
+});
