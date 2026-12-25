@@ -6,7 +6,22 @@ const NS = "http://www.w3.org/2000/svg";
 /** Wrap the existing SVG label within its own journey cell. A coloured marker
  * and its legend label keep the position Mermaid gave them. When a long actor
  * name needs more room the complete score plot moves together. */
-export function fitJourneyLabels(svg: SVGSVGElement, theme: EngineTheme) {
+export function fitJourneyLabels(
+  svg: SVGSVGElement,
+  theme: EngineTheme,
+  /** Room to keep right of the ink. Mermaid counts its left margin twice. */
+  rightMargin?: number,
+) {
+  fitLabels(svg, theme);
+  if (rightMargin === undefined) return;
+  const view = svg.viewBox.baseVal,
+    ink = svg.getBBox();
+  const width = Math.ceil(ink.x + ink.width + rightMargin - view.x);
+  if (ink.width > 0 && width < view.width)
+    svg.setAttribute("viewBox", [view.x, view.y, width, view.height].join(" "));
+}
+
+function fitLabels(svg: SVGSVGElement, theme: EngineTheme) {
   const canvas = document.createElement("canvas").getContext("2d");
   if (!canvas) return;
   for (const label of svg.querySelectorAll<SVGTextElement>(

@@ -616,6 +616,7 @@ export async function drawStandardDiagram(
             fit !== "fixed" &&
             stateLayoutAlternativeEligible(source);
           let wideLabels: NativeWordLabels | undefined;
+          let wideScale: number | undefined;
           const draw = async (
             compact: boolean,
             refine = false,
@@ -717,7 +718,7 @@ export async function drawStandardDiagram(
                 keepNativeWords(
                   config,
                   wideLabels,
-                  paper.widthPt / (0.75 * paper.plannedScale),
+                  paper.widthPt / (0.75 * (wideScale ?? paper.plannedScale)),
                   { family: print.nodeFont, size: print.nodeSizePx },
                   canvasMeasure(document),
                 );
@@ -844,11 +845,14 @@ export async function drawStandardDiagram(
               const measure = canvasMeasure(document);
               if (config.state)
                 Object.assign(config.state, {
-                  wrappingWidth: stateIdentifierWidth(renderSource, (text) =>
-                    measure(text, {
-                      family: print.nodeFont,
-                      size: Math.max(print.nodeSizePx, print.edgeSizePx),
-                    }),
+                  wrappingWidth: Math.max(
+                    wideLabels ? Reflect.get(config.state, "wrappingWidth") : 0,
+                    stateIdentifierWidth(renderSource, (text) =>
+                      measure(text, {
+                        family: print.nodeFont,
+                        size: Math.max(print.nodeSizePx, print.edgeSizePx),
+                      }),
+                    ),
                   ),
                 });
               renderSource = stateLabelCandidate(
@@ -1318,7 +1322,11 @@ export async function drawStandardDiagram(
                       fitC4Viewport(svg);
                   }
                   if (type === "journey") {
-                    fitJourneyLabels(svg, print);
+                    fitJourneyLabels(
+                      svg,
+                      print,
+                      wideScale === undefined ? undefined : 10,
+                    );
                     if (
                       paper &&
                       fit !== "fixed" &&
@@ -2295,14 +2303,17 @@ export async function drawStandardDiagram(
               if (request.signal?.aborted) throw error;
             }
           }
-          // Mermaid sizes journey cells and bare entities without looking at
-          // their words. Only a chosen drawing that broke one is compared with
-          // the same drawing in wider boxes; type may not fall below its floor.
+          // Mermaid sizes journey cells, states and bare entities without
+          // looking at their words. Only a chosen drawing that broke one is
+          // compared with the same drawing in wider boxes; type may not fall
+          // below its floor.
           if (
             print &&
             paper &&
             fit !== "fixed" &&
-            (type === "journey" || type === "erDiagram")
+            (type === "journey" ||
+              type === "erDiagram" ||
+              type === "stateDiagram-v2")
           ) {
             try {
               const labels = await nativeWordLabels(api, type, source);
@@ -2317,15 +2328,37 @@ export async function drawStandardDiagram(
                   labels?.labels ?? [],
                 );
               const [compact, ...rest] = drawing.profileArguments;
-              for (const dense of compact ? [true] : [false, true]) {
+              // Mermaid's own sizes come first. Then the boxes may be as wide as
+              // the least permitted type size leaves room for.
+              const { scale, smallestTextPt } = drawing.placement ?? {};
+              const floor =
+                scale && smallestTextPt
+                  ? (scale * (minFontSizePt ?? 8)) / smallestTextPt
+                  : Infinity;
+              const densities = compact ? [true] : [false, true];
+              const roomy = floor < paper.plannedScale;
+              for (const [dense, fitted] of [
+                ...densities.map((dense) => [dense, false]),
+                ...(roomy ? densities.map((dense) => [dense, true]) : []),
+              ]) {
                 const before = broken(drawing);
                 if (!before) break;
                 wideLabels = labels;
+                wideScale = fitted ? floor : undefined;
                 considered++;
                 const candidate = await draw(dense, ...rest);
+                const after = broken(candidate) ?? before;
                 if (
-                  (broken(candidate) ?? before) < before &&
+                  after < before &&
+                  // A drawing that would be refused returns only with every
+                  // word whole.
+                  (!after || !overflowPt(drawing)) &&
                   overflowPt(candidate) <= overflowPt(drawing) &&
+                  (type !== "stateDiagram-v2" ||
+                    safeStateAlternative(
+                      drawing.geometry?.stateAudit,
+                      candidate.geometry?.stateAudit,
+                    )) &&
                   keepsNativeQuality(drawing, candidate, minFontSizePt ?? 8)
                 ) {
                   drawing = candidate;
@@ -2336,6 +2369,7 @@ export async function drawStandardDiagram(
               if (request.signal?.aborted) throw error;
             } finally {
               wideLabels = undefined;
+              wideScale = undefined;
             }
           }
           const { svg, viewBox, smallestTextPt, placement, geometry } = drawing;
