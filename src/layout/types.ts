@@ -29,6 +29,8 @@ export interface PaperLayoutOptions {
   /** Hold every Latin word in one piece where the page has room. Set only for
    * the candidates tried after the usual layout has broken a word. */
   wholeWords?: boolean;
+  /** Stack fitting connected frames if one of their words is broken. */
+  foldForWords?: boolean;
   paperFold?: PaperFold;
   paperFoldWhen?: PaperFoldWhen;
   paperFoldStyle?: PaperFoldStyle;
@@ -198,6 +200,7 @@ export type FitStrategy =
   | "refined-type"
   | "whole-words"
   | "whole-word-rows"
+  | "whole-word-frames"
   | "balanced-branches";
 export interface FitTrial {
   strategy: FitStrategy;
