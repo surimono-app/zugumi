@@ -179,6 +179,7 @@ import {
   type NativeCandidateTrial,
   type NativeTrialStrategy,
 } from "./native-trials";
+import { keepNativeWords } from "./native-word-width";
 import { prepareOutput, smallestSvgTextPt } from "./output";
 import { type PaperInput, paperPreset, ptToCssPx, resolvePaper } from "./paper";
 import { validFontSizeMinimum } from "./request";
@@ -696,6 +697,15 @@ export async function drawStandardDiagram(
                     padding: 4,
                   },
                 });
+              if (paper && (type === "journey" || type === "erDiagram"))
+                keepNativeWords(
+                  type,
+                  config,
+                  displaySource,
+                  paper.widthPt / (0.75 * paper.plannedScale),
+                  { family: print.nodeFont, size: print.nodeSizePx },
+                  canvasMeasure(document),
+                );
               if (type === "gantt" && compact && ganttPlan)
                 Object.assign(config, {
                   gantt: {
