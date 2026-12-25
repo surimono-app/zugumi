@@ -240,12 +240,40 @@ export function svgBudget(value: number): number {
 export function peerGap(size: number) {
   return Math.max(8, size * 1.12);
 }
+function columnsKeptForWords(
+  row: readonly string[],
+  available: number,
+  preferred: ReadonlyMap<string, number>,
+  wholeWords: ReadonlyMap<string, number>,
+) {
+  const kept = new Set<string>();
+  const floor = (id: string) => wholeWords.get(id) ?? 0;
+  if (row.reduce((sum, id) => sum + floor(id), 0) > available) return kept;
+  for (;;) {
+    let remaining =
+      available - [...kept].reduce((sum, id) => sum + floor(id), 0);
+    const others = row.filter((id) => !kept.has(id));
+    const cut: string[] = [];
+    for (const [index, id] of others.entries()) {
+      const share = Math.min(
+        preferred.get(id) ?? Infinity,
+        remaining / (others.length - index),
+      );
+      if (share < floor(id)) cut.push(id);
+      remaining -= share;
+    }
+    if (!cut.length) return kept;
+    for (const id of cut) kept.add(id);
+  }
+}
 export function distributeWidth(
   sectionsById: Map<string | undefined, Section>,
   width: number,
   size: number,
   preferred: ReadonlyMap<string, number> = new Map(),
   reserved: ReadonlyMap<string | undefined, number> = new Map(),
+  /** The narrowest box around each label's longest word. */
+  wholeWords: ReadonlyMap<string, number> = new Map(),
 ): Map<string, number> {
   const widths = new Map<string, number>();
   function visit(key: string | undefined, available: number) {
@@ -260,15 +288,24 @@ export function distributeWidth(
         (a, b) =>
           (preferred.get(a) ?? Infinity) - (preferred.get(b) ?? Infinity),
       );
-      for (const [index, id] of ordered.entries()) {
+      // Where the row has room for every whole word, a column whose word is
+      // wider than an equal share takes that width before the others share.
+      const kept = horizontal(section.direction)
+        ? new Set<string>()
+        : columnsKeptForWords(ordered, remaining, preferred, wholeWords);
+      for (const id of kept) remaining -= wholeWords.get(id) ?? 0;
+      let sharing = ordered.length - kept.size;
+      for (const id of ordered) {
         const fair = horizontal(section.direction)
           ? available
-          : remaining / (ordered.length - index);
-        const assigned = Math.max(
-          4,
-          Math.min(preferred.get(id) ?? Infinity, fair),
-        );
-        remaining -= assigned;
+          : remaining / sharing;
+        const assigned = kept.has(id)
+          ? (wholeWords.get(id) ?? fair)
+          : Math.max(4, Math.min(preferred.get(id) ?? Infinity, fair));
+        if (!kept.has(id)) {
+          remaining -= assigned;
+          sharing--;
+        }
         widths.set(id, assigned);
         if (sectionsById.has(id)) visit(id, assigned - margin * 2);
       }

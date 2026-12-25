@@ -46,6 +46,8 @@ function trialOptions(
   return {
     ...paper,
     lineEm,
+    // Rows of whole words read better than one row of broken ones.
+    ...(strategy === "whole-words" ? { paperFold: "auto" as const } : {}),
     // This candidate improves the routes of an already printable straight
     // layout. Reflow into new lanes is assessed by the separate fold policy.
     ...(strategy === "balanced-branches"
@@ -251,6 +253,7 @@ export function fitPrintedPage(
       o.edge.size,
       o.keepWords === true,
       o.balanceBranches === true,
+      o.paperFold,
     ].join("/");
   const seen = new Set([keyOf(paper)]);
   let bestTrial: Trial | undefined;
@@ -272,7 +275,9 @@ export function fitPrintedPage(
           ? next.fits
           : missesLanes(next) !== missesLanes(rank)
             ? gainsLanes
-            : next.score + 0.02 < rank.score;
+            : next.fits && !next.latinSplits !== !rank.latinSplits
+              ? !next.latinSplits
+              : next.score + 0.02 < rank.score;
       const safeRoutes =
         !reference.fits ||
         (missesLanes(reference) && !missesLanes(next)) ||
@@ -303,6 +308,15 @@ export function fitPrintedPage(
       typePenalty(rank.bodyPt) < 0.05
     )
       break;
+  }
+  // Smaller type within the limits, then more rows, keep words in one piece.
+  // An author or host who ruled out folding keeps the single row.
+  if (rank.latinSplits && !missesLanes(rank)) {
+    consider(["minimum-type", 36, 0.78, 0]);
+    if (rank.latinSplits && paper.paperFold === undefined) {
+      consider(["whole-words", 36, 1, 1]);
+      if (rank.latinSplits) consider(["whole-words", 36, 0.78, 0]);
+    }
   }
   // Having obtained a printable low-type page, give back some of the lost
   // point size at the same line measure and padding. Bound this to one pass.

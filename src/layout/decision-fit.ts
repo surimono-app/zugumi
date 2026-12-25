@@ -1,4 +1,4 @@
-import { decisionBreaks } from "./measure";
+import { brokenWords, decisionBreaks } from "./measure";
 import type { Label } from "./types";
 
 interface RowPlan {
@@ -6,6 +6,10 @@ interface RowPlan {
   penalty: number;
   ends: number[];
 }
+
+/** A diamond this many times wider than its longest word and padding holds the
+ * word in one piece without growing out of proportion to its neighbours. */
+export const wholeWordDiamond = 1.5;
 
 /** At half-width w/2 and half-height h/2, the outline is |2x/w| +
  * |2y/h| = 1. A shorter first/last row can sit farther up/down the
@@ -24,12 +28,15 @@ export function fitDecision(
     width: 2 * (ordinary.width + 2 * insetX),
     height: 2 * (ordinary.height + 2 * insetY),
   };
+  const cutsWord =
+    natural.lines.length === 1 &&
+    brokenWords(natural.lines[0], ordinary.lines) > 0;
   if (
     ordinary.lines.length < 2 ||
     natural.lines.length !== 1 ||
     (natural.width <= 2 * ordinary.font.size &&
       available < 4.5 * ordinary.font.size) ||
-    standard.width / standard.height >= 1.6
+    (!cutsWord && standard.width / standard.height >= 1.6)
   )
     return standard;
   const { font, lineHeight } = ordinary;
@@ -41,13 +48,14 @@ export function fitDecision(
     : Math.max(available, standard.width);
   if (source.length > 192) return standard;
   const cuts = decisionBreaks(source);
-  if (cuts.length < 3) return standard;
+  if (cuts.length < (cutsWord ? 2 : 3)) return standard;
   const last = cuts.length - 1;
+  const chord = cutsWord ? width / wholeWordDiamond + 0.001 : width;
   const spans = cuts.map(({ offset }, i) => {
     const rows: { end: number; advance: number }[] = [];
     for (let j = i + 1; j <= last; j++) {
       const advance = measure(source.slice(offset, cuts[j].offset));
-      if (advance + 2 * insetX >= width) break;
+      if (advance + 2 * insetX >= chord) break;
       rows.push({ end: j, advance });
     }
     return rows;
@@ -63,7 +71,7 @@ export function fitDecision(
     penalty: number,
   ) => height + 0.18 * outer + (0.45 * (rows - 1) + penalty) * font.size;
   let best =
-    constrainWidth && standard.width > available + 0.001
+    cutsWord || (constrainWidth && standard.width > available + 0.001)
       ? Infinity
       : score(standard.height, standard.width, ordinary.lines.length, 0);
   for (

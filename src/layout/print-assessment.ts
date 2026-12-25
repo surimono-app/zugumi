@@ -1,6 +1,6 @@
 import { inspectLayoutRoutes, routePenalty } from "./fold-policy";
 import { svgBudget } from "./hierarchy";
-import { wrappingMetrics } from "./measure";
+import { brokenWords, wrappingMetrics } from "./measure";
 import { distance } from "./orthogonal";
 import type {
   FitAssessment,
@@ -48,28 +48,28 @@ export function assessPrintedPage(
   let crampedNodes = 0,
     singleGlyphLines = 0,
     extraLines = 0,
-    wordSplits = 0;
+    wordSplits = 0,
+    latinSplits = 0;
   for (const { id, label } of layout.nodes) {
     const wrap = wrappingMetrics(labels.boxes.get(id) ?? id, label.lines, true);
     wordSplits += wrap.wordSplits;
+    latinSplits += brokenWords(labels.boxes.get(id) ?? id, label.lines);
     if (wrap.addedBreaks < 2) continue;
     if (wrap.singleGlyphLines >= (wrap.addedBreaks + 1) / 2) crampedNodes++;
     singleGlyphLines += wrap.singleGlyphLines;
     extraLines += Math.max(0, wrap.addedBreaks - 2);
   }
-  for (const { id, label } of layout.groups)
-    wordSplits += wrappingMetrics(
-      labels.boxes.get(id) ?? id,
-      label.lines,
-      true,
-    ).wordSplits;
-  for (const { id, label } of layout.edges)
-    if (label)
-      wordSplits += wrappingMetrics(
-        labels.edges.get(id) ?? "",
-        label.lines,
-        true,
-      ).wordSplits;
+  for (const { id, label } of layout.groups) {
+    const raw = labels.boxes.get(id) ?? id;
+    wordSplits += wrappingMetrics(raw, label.lines, true).wordSplits;
+    latinSplits += brokenWords(raw, label.lines);
+  }
+  for (const { id, label } of layout.edges) {
+    if (!label) continue;
+    const raw = labels.edges.get(id) ?? "";
+    wordSplits += wrappingMetrics(raw, label.lines, true).wordSplits;
+    latinSplits += brokenWords(raw, label.lines);
+  }
   const ink = inspectLayoutRoutes(layout);
   // A line can run around the entire diagram without crossing another line.
   // Compare with its shortest possible orthogonal connection. Exclude returns,
@@ -130,6 +130,7 @@ export function assessPrintedPage(
     crampedNodes,
     singleGlyphLines,
     wordSplits,
+    latinSplits,
     overviewScale,
     score,
     scoreParts,

@@ -8,7 +8,7 @@ import {
 const opening = /[（〔［｛〈《「『【〖〘〚‘“([{]$/u;
 const closing =
   /^[、。，．・：；？！ー々ヽヾゝゞ）〕］｝〉》」』】〗〙〛’”％‰℃!?.,:;%)\]}]/u;
-const word = /^[\p{Script=Latin}\p{N}_]$/u;
+const word = /^[\p{Script=Latin}\p{N}_]\p{M}*$/u;
 const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
 
 const wordSegmenter = new Intl.Segmenter("ja", { granularity: "word" });
@@ -354,6 +354,16 @@ export function wrappingMetrics(
 
 export function brokenWords(raw: string, lines: string[]) {
   return wrappingMetrics(raw, lines).wordSplits;
+}
+
+/** Whether a tighter layout broke a label inside words that the other one kept. */
+export function cutsMoreWords(label: Label, other: Label | undefined) {
+  const raw = other?.lines.join("");
+  return (
+    raw !== undefined &&
+    raw === label.lines.join("") &&
+    brokenWords(raw, label.lines) > brokenWords(raw, other?.lines ?? [])
+  );
 }
 
 /** A tighter optional edge caption should keep words and their trailing

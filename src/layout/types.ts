@@ -131,6 +131,8 @@ export interface MeasuredNode {
   paint: NodePaint;
   width: number;
   height: number;
+  /** The narrowest box around the label's longest Latin word. */
+  wholeWordWidth?: number;
 }
 export interface MeasuredGroup {
   id: string;
@@ -190,6 +192,7 @@ export type FitStrategy =
   | "compact-height"
   | "roomier"
   | "refined-type"
+  | "whole-words"
   | "balanced-branches";
 export interface FitTrial {
   strategy: FitStrategy;
@@ -205,6 +208,8 @@ export interface FitTrial {
   wordSplits: number;
 }
 export interface FitAssessment extends FitTrial {
+  /** Automatic breaks inside Latin words or numbers alone. */
+  latinSplits: number;
   smallestTextPt: number;
   crampedNodes: number;
   singleGlyphLines: number;
