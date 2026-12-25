@@ -7,6 +7,7 @@ import { brokenWords, measuredTextCache, widestIntactWord } from "./measure";
 import { placeGraph } from "./place";
 import { localStrokeRadius } from "./rhythm";
 import { SpatialIndex, segmentBox } from "./spatial";
+import { hexagonWidth } from "./symbols";
 import {
   type Box,
   horizontal,
@@ -28,6 +29,12 @@ function boxWidth(
   const inset = localStrokeRadius(node.paint, paper.strokeWidth);
   const width = textWidth + 2 * (paper.paddingX + inset);
   if (node.shape === "diamond") return width * 2;
+  if (node.shape === "hexagon")
+    return hexagonWidth(
+      width,
+      node.label.lineHeight,
+      node.label.lineHeight + 2 * (paper.paddingY + inset),
+    );
   if (node.shape === "circle")
     return Math.hypot(
       width,

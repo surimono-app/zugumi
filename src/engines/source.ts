@@ -193,6 +193,26 @@ function stylesFromStatements(parsed: readonly Statement[]): ExtractedStyle[] {
   );
 }
 
+/** The one node attribute that the print layout draws: a hexagon by any of its
+ * Mermaid names. A label in the same braces would be Markdown. Without a space
+ * after the colon Mermaid reads no shape at all. */
+const hexagonShape =
+  /@\{(?:[ \t]*|[ \n]*)shape[ \t]*:[ \t]+(?:hexagon|hex|prepare)[ \t\n]*\}/g;
+const directive = /\b(?:click|href|linkStyle|link|accDescr)\b/i;
+
+/** The statements below can miss what follows "%%", a bar or a bracket in an
+ * edge label. The attribute is admitted only where nothing could be missed:
+ * no "%%" after other text on a line, and no word of an unsupported directive,
+ * not even in a label. Mermaid draws the refused ones. */
+function admitsHexagons(source: string) {
+  return source
+    .split(/[\r\n]/)
+    .every(
+      (line) =>
+        /^\s*%%/.test(line) || !(line.includes("%%") || directive.test(line)),
+    );
+}
+
 export function validateSource(source: string) {
   if (typeof source !== "string" || !source.trim())
     failSource(1, "フローチャート原文を指定してください。");
@@ -204,8 +224,11 @@ export function validateSource(source: string) {
       1,
       "この配置方式には flowchart または graph の原稿を指定してください。",
     );
+  const hexagons = admitsHexagons(source);
   for (const { text, line } of parsed) {
-    const available = text.replace(/<br\s*\/?\s*>/gi, "");
+    const available = (
+      hexagons ? text.replace(hexagonShape, "") : text
+    ).replace(/<br\s*\/?\s*>/gi, "");
     if (
       /<\/?[a-z!][\w:-]*(?:\s|\/?\s*>)/i.test(available) ||
       /@\s*\{/.test(available) ||

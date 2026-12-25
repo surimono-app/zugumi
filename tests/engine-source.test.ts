@@ -144,6 +144,60 @@ describe("原文のスタイル", () => {
       validateSource("flowchart TD\nA[誌面<br/>組版] -.-> B"),
     ).not.toThrow();
   });
+  // The line of the refusal, or none where the source is admitted.
+  const admission: [string, number?][] = [
+    // Without the attribute, "%%" is read as before.
+    ["A -- 50%% done --> B"],
+    ["A -- 50%% | ETA --> B & C"],
+    ["A -- 50%% | ETA --> B & C; linkStyle 0 interpolate stepBefore"],
+    ["A -- 50%% | ETA --> B & C\nlinkStyle 0 interpolate stepBefore", 3],
+    ["A -- 50%% | ETA --> B & C\n%% A@{ shape: cyl }"],
+    ["A -- 50%% (ETA --> B & C\n%% A@{ shape: cyl }"],
+    ["A -- 50%% done {ETA --> B & C\nB --> D\n%% A@{ shape: cyl }"],
+    ["A -- 50%% | ETA --> B & C\r\n%% A@{ shape: cyl }"],
+    ["A e1@--> B\nA -- 50%% done --> C\ne1@{ curve: stepBefore }", 4],
+    // A hexagon is admitted beside comments that take a whole line.
+    ["A@{ shape: hex } --> B"],
+    ["A@{ shape: hex } --> B\n \t%% 50%% <b>; click A x\nB --> C"],
+    ["A@{ shape: hex } --> B\r\n%% A@{ shape: cyl }\r\nB --> C"],
+    ["A@{ shape: hex } --> B\nA@{ shape: cyl }", 3],
+    // Any other "%%" refuses it, in quotes too.
+    ["A@{ shape: hex } -- 50%% done --> B", 2],
+    ["A --> B\nA@{ shape: hex } == 50%% done ==> C", 3],
+    ["A@{ shape: hex } -. 50%% done .-> B", 2],
+    ["A@{ shape: hex } -->|50%% done| B", 2],
+    ['A@{ shape: hex }\nA --> B["50%% done"]', 2],
+    ["A --> B %% note\nA@{ shape: hex }", 3],
+    [
+      "A e1@--> B\nA@{ shape: hex } -- 50%% done --> C; e1@{ curve: stepBefore }",
+      3,
+    ],
+    [
+      "A@{ shape: hex } -- 50%% | ETA --> B & C; linkStyle 0 interpolate stepBefore",
+      2,
+    ],
+    // So does a directive, which other text in an edge label could hide.
+    ["A@{ shape: hex } -- a | b --> B; linkStyle 0 interpolate basis", 2],
+    ["A@{ shape: hex } -- a | b --> B\nlinkStyle 0 interpolate basis", 2],
+    ["A@{ shape: hex } -- a (b --> B\r\n  click A callback", 2],
+    [
+      "subgraph S\nA@{ shape: hex } --> B & C\nend linkStyle 0 interpolate stepBefore",
+      3,
+    ],
+    ["A@{ shape: hex } --> B[Click here]", 2],
+  ];
+  for (const [body, line] of admission)
+    test(`${line ? `${line}行目で断る` : "通す"}: ${JSON.stringify(body)}`, () => {
+      const check = () => validateSource(`flowchart LR\n${body}`);
+      if (line === undefined) expect(check).not.toThrow();
+      else
+        expect(check).toThrow(
+          expect.objectContaining({
+            code: "source-unsupported",
+            path: `source.line[${line}]`,
+          }),
+        );
+    });
 });
 
 test("公式パーサーが辺数超過を報告したときだけ、観測できた上限を日本語で示す", () => {

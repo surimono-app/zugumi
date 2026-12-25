@@ -62,7 +62,8 @@ export type Shape =
   | "stadium"
   | "circle"
   | "cylinder"
-  | "subroutine";
+  | "subroutine"
+  | "hexagon";
 export type Marker = "none" | "arrow_point" | "arrow_circle" | "arrow_cross";
 
 export interface OfficialNode {

@@ -1,3 +1,4 @@
+import { hexagonSide } from "./symbols";
 import {
   type MeasuredGroup,
   type MeasuredNode,
@@ -8,9 +9,14 @@ import {
 
 /** Distance from the measured geometry to the outside of its SVG stroke.
  * A diamond's default miter join extends to radius / sin(angle/2). Corners
- * that exceed SVG's default miter limit of four are bevelled instead. */
+ * that exceed SVG's default miter limit of four are bevelled instead. The
+ * wide angles of a hexagon always keep their miter. */
 export function nodeStrokeExtents(node: MeasuredNode) {
   const radius = node.paint.strokeWidth / 2;
+  if (node.shape === "hexagon") {
+    const { slope } = hexagonSide(node.width, node.height, true, 0);
+    return { x: radius * Math.hypot(1, slope), y: radius };
+  }
   if (node.shape !== "diamond") return { x: radius, y: radius };
   const diagonal = Math.hypot(node.width, node.height);
   const extent = (opposite: number) => {

@@ -1,7 +1,12 @@
 import { center } from "./geometry";
 import type { ReturnTrack } from "./returns";
 import { nodeRoutingInk, nodeStrokeExtents } from "./rhythm";
-import { cylinderCapRadius, cylinderPortDepth } from "./symbols";
+import {
+  cylinderCapRadius,
+  cylinderPortDepth,
+  hexagonSide,
+  hexagonSlant,
+} from "./symbols";
 import {
   type Direction,
   horizontal,
@@ -110,7 +115,16 @@ function term(
   const outer = along / 2 + (ink ? (flat ? ink.x : ink.y) : 0);
   const offset = Math.abs(fraction - 0.5) * cross;
   let depth = along / 2 + radius;
-  if (node.shape === "diamond") {
+  const hexagon =
+    node.shape === "hexagon"
+      ? hexagonSide(node.width, node.height, flat, offset)
+      : undefined;
+  if (hexagon) {
+    depth = Math.min(
+      outer,
+      hexagon.depth + radius * Math.hypot(1, hexagon.slope),
+    );
+  } else if (node.shape === "diamond") {
     // An offset sloping edge moves farther along the routing axis than its
     // normal stroke radius. The end cap bounds a bevelled acute vertex.
     depth = Math.min(
@@ -148,11 +162,15 @@ function term(
     anchor: pointAt(depth),
     outside: pointAt(outer + markerGap),
   };
-  if (node.shape === "diamond" && marker !== "none" && offset > 0.001) {
+  if (
+    (node.shape === "diamond" || hexagon?.slope) &&
+    marker !== "none" &&
+    offset > 0.001
+  ) {
     // Off-centre ports meet a sloping side. Project the marker's painted
     // outline onto the side normal; its reference point alone is not enough.
     // A short extension of the shaft still reaches the actual connection.
-    const slope = along / cross,
+    const slope = hexagon?.slope ?? along / cross,
       size = printMarkerSize(rule);
     const support =
       marker === "arrow_point"
@@ -163,7 +181,7 @@ function term(
     const stroke = nodeStrokeExtents(node);
     const maxDepth = along / 2 + (flat ? stroke.x : stroke.y);
     const surface =
-      (along / 2) * (1 - Math.abs(fraction * 2 - 1)) +
+      (hexagon?.depth ?? (along / 2) * (1 - Math.abs(fraction * 2 - 1))) +
       (node.paint.strokeWidth / 2) * Math.hypot(1, slope);
     const inset = Math.max(
       0,
@@ -320,7 +338,12 @@ function alignPorts(
       const axis = vertical ? "x" : "y";
       const extent = vertical ? node.width : node.height;
       const start = node[axis];
-      const inside = Math.max(gap, extent * 0.1, rule * 2);
+      // A hexagon offers only the flat part of its top and bottom.
+      const corner =
+        vertical && node.shape === "hexagon"
+          ? hexagonSlant(node.width, node.height) + rule
+          : 0;
+      const inside = Math.max(gap, extent * 0.1, rule * 2, corner);
       const offset = list.map(
         (p) => (p.start ? starts : ends).get(p.edge)?.anchor[axis] ?? NaN,
       );

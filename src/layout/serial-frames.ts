@@ -189,6 +189,7 @@ export function foldSerialFrames(
             words.get(n.id) ?? 0,
           ) +
             2 * paper.paddingX) +
+          (n.shape === "hexagon" ? n.label.lineHeight / 2 : 0) +
           2 * localStrokeRadius(n.paint, paper.strokeWidth) +
           0.01,
       ]),

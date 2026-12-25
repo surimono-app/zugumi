@@ -1,6 +1,10 @@
 import { dottedPattern } from "../theme/styles";
 import { center } from "./geometry";
-import { cylinderCapRadius, subroutineRailInset } from "./symbols";
+import {
+  cylinderCapRadius,
+  hexagonSlant,
+  subroutineRailInset,
+} from "./symbols";
 import type {
   Box,
   Label,
@@ -249,7 +253,15 @@ export function drawPaperSvg(
         ...a,
         points: `${m.x},${n.y} ${n.x + n.width},${m.y} ${m.x},${n.y + n.height} ${n.x},${m.y}`,
       });
-    else if (n.shape === "circle")
+    else if (n.shape === "hexagon") {
+      const slant = hexagonSlant(n.width, n.height),
+        right = n.x + n.width,
+        bottom = n.y + n.height;
+      shape = append(g, "polygon", {
+        ...a,
+        points: `${n.x + slant},${n.y} ${right - slant},${n.y} ${right},${m.y} ${right - slant},${bottom} ${n.x + slant},${bottom} ${n.x},${m.y}`,
+      });
+    } else if (n.shape === "circle")
       shape = append(g, "circle", { ...a, cx: m.x, cy: m.y, r: n.width / 2 });
     else if (n.shape === "cylinder") {
       const cap = cylinderCapRadius(n.label.font.size, n.paint.strokeWidth),
