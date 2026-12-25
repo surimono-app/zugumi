@@ -93,16 +93,16 @@ function drawnLabels(
       rest = wanted.get(compact(shown));
     if (!rest) continue;
     const certain = lines.length === 1 || shown !== compact(shown);
-    if (rest.every((text) => text === rest[0]))
-      found.push({ text: rest[0], lines });
-    else if (certain && rest.includes(shown)) {
+    if (certain && rest.includes(shown)) {
       rest.splice(rest.indexOf(shown), 1);
       found.push({ text: shown, lines });
     } else open.push({ rest, lines });
   }
   for (const { rest, lines } of open) {
-    if (!rest.length || rest.some((text) => text !== rest[0])) return;
-    found.push({ text: rest[0], lines });
+    const text = rest[0];
+    if (rest.some((other) => other !== text)) return;
+    if (rest.pop() === undefined) return;
+    found.push({ text, lines });
   }
   return found;
 }
@@ -128,9 +128,15 @@ export function brokenLabelWords(
   return broken;
 }
 
-/** The lines of every text element: its innermost spans, or itself. */
+/** The lines of every journey cell and bare entity: the innermost spans of its
+ * text, or the text itself. A title or a legend can repeat a label. */
 export function drawnLines(svg: Element) {
-  return [...svg.querySelectorAll("text")].map((text) => {
+  const cells = [...svg.querySelectorAll("text")].filter((text) => {
+    if (text.matches(".task, .journey-section")) return true;
+    const entity = text.closest("g.node");
+    return entity !== null && !entity.querySelector(".attribute-type");
+  });
+  return cells.map((text) => {
     const spans = [...text.querySelectorAll("tspan")].filter(
       (span) => !span.querySelector("tspan"),
     );

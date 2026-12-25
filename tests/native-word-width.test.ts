@@ -185,3 +185,13 @@ test("空白だけが違う名前は、空白の見える行から区別して�
     ).toBeUndefined();
   }
 });
+
+test("解析したラベルより多く描かれた文字があれば、分断を数えない", () => {
+  const labels = [{ text: "InternationalOrder", cells: 1 }];
+  const cut = ["International", "Order"];
+  expect(brokenLabelWords([cut], labels)).toBe(1);
+  expect(brokenLabelWords([cut, cut], labels)).toBeUndefined();
+  expect(brokenLabelWords([["InternationalOrder"], cut], labels)).toBe(
+    undefined,
+  );
+});

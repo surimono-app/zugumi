@@ -2325,7 +2325,7 @@ export async function drawStandardDiagram(
                 const candidate = await draw(dense, ...rest);
                 if (
                   (broken(candidate) ?? before) < before &&
-                  overflowPt(candidate) <= overflowPt(drawing) + 0.01 &&
+                  overflowPt(candidate) <= overflowPt(drawing) &&
                   keepsNativeQuality(drawing, candidate, minFontSizePt ?? 8)
                 ) {
                   drawing = candidate;

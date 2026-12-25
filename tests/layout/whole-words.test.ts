@@ -318,3 +318,21 @@ test("縦に分割する図は、単語を守るために用紙の枚数を増�
     Math.ceil(arrangeForPaper(graph, options(mode), width).height / 70);
   expect(pages("auto")).toBeLessThanOrEqual(pages("fixed"));
 });
+
+test("折り返しが決まっている図では、段を分ける候補を足さない", () => {
+  const strategies = (more: Partial<PaperLayoutOptions>) =>
+    arrangeForPaper(
+      chain(["Internationalization"]),
+      paper(100, more),
+      width,
+    ).printFit?.trials.map((trial) => trial.strategy);
+  expect(strategies({})).toContain("whole-word-rows");
+  for (const more of [
+    { paperFold: "off" },
+    { paperFold: "auto" },
+    { paperFold: "auto", paperFoldLanes: 2 },
+  ] as const) {
+    expect(strategies(more)).toContain("whole-words");
+    expect(strategies(more)).not.toContain("whole-word-rows");
+  }
+});

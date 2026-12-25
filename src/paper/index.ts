@@ -91,7 +91,7 @@ export function paperPreset(
 }
 
 // Ignore only floating-point rounding at the magnitude of the actual measurements.
-const below = (actual: number, minimum: number) =>
+export const below = (actual: number, minimum: number) =>
   actual < minimum &&
   minimum - actual > Number.EPSILON * 8 * Math.max(actual, minimum);
 

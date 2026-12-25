@@ -25,7 +25,7 @@ import { canUseStockPrintPaper, stockTheme } from "./native-stock-a5-paint";
 import { nativeThemeDifferences } from "./native-theme";
 import type { NativeCandidateTrial } from "./native-trials";
 import { checkOutput, prepareOutput } from "./output";
-import { cssPxToPt, type PaperInput } from "./paper";
+import { below, cssPxToPt, type PaperInput } from "./paper";
 import { settings } from "./request";
 import {
   drawStandardDiagram,
@@ -117,10 +117,11 @@ function fittedOverflowPt(...drawing: Parameters<typeof fitDrawing>) {
   const [native, paper, , , preserveHeight] = drawing;
   const scale = fitDrawing(...drawing) * paper.plannedScale;
   const [, , width, height] = native.viewBox.map(cssPxToPt);
+  const beyond = (size: number, limit: number) =>
+    below(limit, size) ? size - limit : 0;
   return Math.max(
-    0,
-    width * scale - paper.widthPt,
-    preserveHeight ? 0 : height * scale - paper.heightPt,
+    beyond(width * scale, paper.widthPt),
+    preserveHeight ? 0 : beyond(height * scale, paper.heightPt),
   );
 }
 

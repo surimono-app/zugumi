@@ -140,9 +140,6 @@ export function fitPrintedPage(
     const width = svgBudget(paper.paperWidth),
       height = svgBudget(paper.paperHeight);
     const pages = (layout: PrintLayout) => Math.ceil(layout.height / height);
-    const decidedRows =
-      paper.paperFold !== undefined &&
-      (paper.paperFold !== "auto" || paper.paperFoldLanes !== undefined);
     const trials: Trial[] = [
       ["whole-words", 22, 1, 1],
       ["whole-words", 22, 0.88, 0.94],
@@ -152,7 +149,9 @@ export function fitPrintedPage(
     ];
     for (const trial of trials) {
       if (!rank.latinSplits) return;
-      if (trial[0] === "whole-word-rows" && decidedRows) return;
+      // With automatic folding every candidate above already compared rows.
+      if (trial[0] === "whole-word-rows" && paper.paperFold !== undefined)
+        return;
       candidates++;
       try {
         const layout = compose(
