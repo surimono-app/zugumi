@@ -95,6 +95,7 @@ This validates the recorded edge-text and rule minimums and the available text a
 | `paper` | A4, 15 mm margins, scale 1 | Final usable area and planned placement scale |
 | `paperFit` | `"auto"` | Compare bounded layout candidates; `fixed` preserves the specified layout policy |
 | `paperFold` | `"off"` | Flowcharts: `off`, `auto`, `linear`, or `branches`; see the note below for unspecified values |
+| `defaultPaperFold` | Unspecified | The host's folding for flowcharts that state none; `paperFold`, authored folding hints and `fixed` fitting win over it |
 | `paperFoldStyle` | `"return"` | Return to each lane's start, alternate with `snake`, or compare with `auto` |
 | `paperFoldLanes` | Unspecified | Request an integer number of rows or columns, at least 2 |
 | `paperFoldWhen` | Depends on fold mode | `overflow`, or also slender charts with `elongated`; auto folding considers slender charts by default |

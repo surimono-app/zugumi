@@ -41,7 +41,7 @@ In Markdown or Org, put the option comments inside the Mermaid code block.
 
 The theme IDs are `sumikei`, `shoseki`, `chohyo`, `aizuri`, `wakaba`, `benigara` and `senmei`. Custom theme objects belong in the host request. See the [theme schema](theme-schema.md) for appearance, font and mandatory-property behavior.
 
-If no folding hints are present, the public API defaults to `fold=off`; the comparison workbench chooses automatic folding initially. Folded layouts default to `style=return`. `fold=auto` considers eligible elongated charts by default, while the other folding modes default to overflow unless `when` is explicit.
+If no folding hints are present, the public API defaults to `fold=off`; the comparison workbench chooses automatic folding initially, and a host can set `defaultPaperFold` without overriding a manuscript that states its folding. Folded layouts default to `style=return`. `fold=auto` considers eligible elongated charts by default, while the other folding modes default to overflow unless `when` is explicit.
 
 The following shorthand is supported:
 

@@ -1,6 +1,11 @@
-import { expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
+import type { DiagramRequest } from "../src/contract";
 import { readManuscriptOptions, renderDiagram } from "../src/index";
-import { applyManuscriptOptions } from "../src/manuscript-options";
+import {
+  applyDefaultFold,
+  applyManuscriptOptions,
+  parseManuscriptOptions,
+} from "../src/manuscript-options";
 import { mmToPt, paperPreset } from "../src/paper";
 import { builtinThemes } from "../src/theme";
 
@@ -191,4 +196,52 @@ test("印刷されない紙面条件でも入力誤りの行を特定し、墨�
       diagnostics: [{ location: "source.line[2]" }],
     });
   }
+});
+
+describe("アプリの初期設定の折り返し", () => {
+  const a4 = { widthPt: mmToPt(180), heightPt: mmToPt(267) };
+  const a5 = { widthPt: mmToPt(118), heightPt: mmToPt(180) };
+  const fold = (hints: string, request = {}, paper = a4) => {
+    const source = `flowchart LR\n${hints}\nA --> B`;
+    const read = parseManuscriptOptions(source, true, paper);
+    if (!read.ok) throw new Error(JSON.stringify(read.diagnostics));
+    const { paperFold, paperFoldLanes } = applyDefaultFold(
+      applyManuscriptOptions(
+        {
+          source,
+          mermaid: {} as DiagramRequest["mermaid"],
+          defaultPaperFold: "auto",
+          ...request,
+        },
+        read.value,
+      ),
+    );
+    return [paperFold, paperFoldLanes];
+  };
+  test("指定のない原稿だけに使う", () => {
+    expect(fold("")).toEqual(["auto", undefined]);
+    expect(fold("%% zugumi: theme=aizuri")).toEqual(["auto", undefined]);
+    expect(fold("", { defaultPaperFold: undefined })).toEqual([
+      undefined,
+      undefined,
+    ]);
+  });
+  test("原稿の折り返しの指定と、固定配置を優先する", () => {
+    expect(fold("%% zugumi: fold=off")).toEqual(["off", undefined]);
+    expect(fold("%% zugumi: lanes=2")).toEqual(["branches", 2]);
+    expect(fold("%% zugumi: fold=linear lanes=3")).toEqual(["linear", 3]);
+    expect(fold("%% zugumi: fit=fixed")).toEqual([undefined, undefined]);
+  });
+  test("用紙の条件に当たるときだけ、条件つきの指定を優先する", () => {
+    const off = "%% zugumi: [width<=125mm] fold=off",
+      lanes = "%% zugumi: [width<=125mm] lanes=2";
+    expect(fold(off)).toEqual(["auto", undefined]);
+    expect(fold(off, {}, a5)).toEqual(["off", undefined]);
+    expect(fold(lanes)).toEqual(["auto", undefined]);
+    expect(fold(lanes, {}, a5)).toEqual(["branches", 2]);
+  });
+  test("描画の条件として渡した折り返しは、従来どおり最優先にする", () => {
+    expect(fold("%% zugumi: lanes=2", { paperFold: "off" })[0]).toBe("off");
+    expect(fold("", { paperFold: "linear" })[0]).toBe("linear");
+  });
 });
